@@ -1,0 +1,191 @@
+# PORTSIM: Konzept
+
+Entwurf 1 · 2026-12-25 · Arbeitstitel
+
+**Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
+
+## 1. Entschieden und vorgegeben (Leon)
+
+- Aufbau- und Managementspiel für Häfen mit hoher Detailstufe. Kleinteiliges Bauen ist der Kern.
+- Alles ist platzierbar: Kräne, Gebäude, Deko. Straßen, Schienen und Kaie werden selbst verlegt, Lagerflächen als Zonen aufgezogen.
+- Der Spieler stellt die Infrastruktur bereit. Einzelne Container setzt er nicht, sie ergeben sich aus Schiffen und Fracht.
+- Man startet klein und arbeitet sich hoch. Ein Binnenhafen als Anfang ist denkbar, langfristig kommen weitere Hafenarten dazu: Container-Tiefsee, RoRo, Kreuzfahrt, Schüttgut, Flüssigkeiten und mehr.
+- Alles ist maßstabsgetreu wie in echt. Große Tiefseeschiffe sind auch im Spiel riesig.
+- Finanzen und Reedereien werden gemanagt.
+- Reale Schiffe als Modelle im Spiel. Ein standardisierter Skill, am besten für ChatGPT, macht aus ein paar Bildern routiniert ein fertiges Modell. Ziel: über 100 Modelle.
+- Blickwinkel: schräg von oben wie im Reel „From Dusk till Dawn Winsward Harbor“ (@ergetown). Der Grafikstil dort gefällt Leon nicht so, als Inspiration dient es trotzdem.
+
+## 2. Worum es im Spiel geht
+
+**Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.
+
+Ein Schiff legt an, Kräne löschen, die Ladung wandert ins Lager und von dort auf Lkw, Bahn oder das nächste Schiff. Das passiert von selbst. Der Spieler sieht zu, erkennt den Engpass und baut um.
+
+### Die Schleife
+
+1. **Vertrag annehmen.** Eine Reederei will z. B. zweimal pro Woche mit einem 110-m-Schiff kommen und erwartet eine bestimmte Liegezeit.
+2. **Bauen.** Liegeplatz, Kran, Lagerzone, Zufahrt, Gleis.
+3. **Zusehen.** Die Anlage arbeitet, Staus und Wartezeiten sind auf der Karte sichtbar.
+4. **Verbessern.** Engpass finden, umbauen, Regeln anpassen.
+5. **Wachsen.** Zufriedene Reedereien bringen mehr und größere Schiffe, und die stellen neue Anforderungen an das alte Layout.
+
+Schritt 5 ist der Haken: Was für 110 m gereicht hat, ist bei 135 m zu kurz, und das Gleis liegt genau dort, wo jetzt der zweite Kran hin müsste. Der Spieler kämpft mit seinen eigenen früheren Entscheidungen.
+
+### Was knapp ist
+
+| Knapp | Warum es Entscheidungen erzwingt |
+|---|---|
+| Kailänge | Jeder Meter Ufer geht an genau eine Nutzung |
+| Fläche | Lager, Straßen und Gleise konkurrieren um denselben Platz |
+| Wassertiefe | Größere Schiffe brauchen Ausbaggern, das kostet laufend |
+| Zeit am Kai | Lange Liegezeiten kosten Vertragsstrafen und Ruf |
+| Geld | Kräne und Kaimauern sind teuer und zahlen sich langsam zurück |
+
+Diese Knappheit muss von Anfang an spürbar sein. Ohne sie wäre es nur ein Baukasten.
+
+## 3. Bauen
+
+- **Frei platzieren mit Einrasten.** Gebäude und Kräne rasten an Kaikanten, Straßen und Nachbarn ein, das lässt sich abschalten. Straßen und Gleise werden als Kurven gezogen.
+- **Zonen** bekommen Ladungsart und Regeln (Containerstapel, Schüttgut, Autos, Tanks). Stapel, Fahrgassen und Markierungen entstehen automatisch.
+- **Zwei Ebenen von Detail.** Funktional zählt, was den Ablauf verändert: Kaie, Kräne, Zonen, Wege, Weichen, Tore. Zäune, Licht, Bäume, Schilder und Parkplätze sind Gestaltung ohne Pflicht.
+- **Umbauen muss leicht gehen:** verschieben, Bereiche kopieren, erst planen und dann bauen lassen.
+
+## 4. Betrieb
+
+Der Spieler gibt Regeln vor, keine Einzelbefehle:
+
+- Welche Reederei bekommt welchen Liegeplatz, und wer hat Vorrang?
+- Welche Ladung geht in welche Zone, was geht direkt auf die Bahn?
+- Wie viele Schichten, wie viele Kräne pro Schiff?
+
+Dazu Ansichten, die Probleme erklären: Auslastung der Kaie, Verkehrsdichte, Füllstand der Lager und ein Liegeplan der nächsten Tage. Zu jedem verspäteten Schiff muss man die Ursache finden können.
+
+## 5. Aufstieg
+
+| Stufe | Hafen | Neu dazu | Größtes Schiff (ca.) |
+|---|---|---|---|
+| 1 | Kleiner Binnenhafen | Schüttgut und Stückgut, ein Kran, Lkw | 110 m |
+| 2 | Trimodaler Binnenhafen | Container, Gleisanschluss | 135 m, Schubverbände |
+| 3 | Seehafen, klein | Tiefgang, Schlepper, evtl. Gezeiten, erste Tanks | 150 bis 200 m |
+| 4 | Spezialisierung | RoRo, Flüssigkeiten, Massengut, Kreuzfahrt | 200 bis 350 m |
+| 5 | Tiefseeterminal | Containerbrücken, Automatisierung, Großflächen | 400 m |
+
+**Der Haken daran:** Ein Binnenhafen am Fluss kann im echten Maßstab nicht zum Tiefseehafen werden, der Fluss ist zu klein. Drei Lösungen:
+
+- **A: Eine Karte an der Flussmündung.** Man beginnt am Fluss und erweitert Richtung Meer. Alles bleibt ein Hafen, dafür braucht es eine sehr große Karte.
+- **B: Mehrere Standorte.** Man führt eine Hafengesellschaft und baut neue Häfen an neuen Orten, die alten laufen weiter und können sich gegenseitig beliefern.
+- **C: Getrennte Karten** wie Szenarien, ohne Verbindung.
+
+Empfehlung: **A** als Zielbild. Der alte kleine Hafen bleibt neben dem 400-m-Schiff sichtbar, das zeigt den Aufstieg am stärksten. B ließe sich später ergänzen. Für den Prototyp spielt die Frage noch keine Rolle.
+
+## 6. Geld und Reedereien
+
+- Einnahmen: Hafengeld, Umschlag pro Einheit, Lagergeld, Verpachtung von Flächen.
+- Ausgaben: Bau, Unterhalt, Personal, Energie, Ausbaggern, Kredite.
+- Reedereien haben Ansprüche und ein Gedächtnis: Pünktlichkeit bringt bessere Verträge, Verspätung kostet Ladung.
+- Einfach halten: eine verständliche Monatsübersicht je Bereich, keine Buchhaltung.
+
+## 7. Ansicht: 3D oder 2D?
+
+### Wie man das entscheidet
+
+Nicht danach, was schöner klingt, sondern danach, was das Spiel können muss.
+
+| Anforderung | 3D-Modelle mit schräger Kamera | Vorgerenderte 2D-Bilder |
+|---|---|---|
+| Schiff wird sichtbar entladen, jeder Zustand anders | Container sind eigene Objekte, geht direkt | Schiff in Schichten zerlegen, Überdeckung mit Kran und Ladung ist heikel |
+| Zoom vom Lkw bis zum ganzen Terminal | stufenlos | mehrere Bildgrößen nötig, nah unscharf |
+| Schiffe drehen und legen an, Straßen und Gleise in Kurven | beliebiger Winkel | feste Winkel, je mehr, desto mehr Bilder |
+| Karte drehen | möglich | alles noch einmal aus jeder Richtung |
+| Tag, Nacht, Wetter | Licht wirkt auf alles | zusätzliche Bilder oder Tricks |
+| 100+ Schiffe | ein Modell je Schiff | ein Modell je Schiff **plus** alle Bilder |
+| Sehr viele Objekte gleichzeitig | braucht Technik (Instanzen, Detailstufen) | von Haus aus sparsam, aber viel Bildspeicher |
+
+**Rechenbeispiel zum Maßstab:** Damit ein Lkw (2,5 m breit) nah betrachtet 25 Pixel breit ist, braucht man 10 Pixel pro Meter. Ein 400-m-Schiff ist dann als Bild grob 2.900 × 1.700 Pixel groß, unkomprimiert etwa 20 MB, bei acht Richtungen rund 160 MB für ein einziges Schiff.
+
+### Empfehlung: 3D
+
+Zwei Gründe geben den Ausschlag: der echte Maßstab mit großem Zoombereich und die Ladung, die sich ständig ändert. Dazu kommt: **Aus 3D-Modellen lassen sich später 2D-Bilder machen, umgekehrt nicht.** Mit 3D ist also am wenigsten verbaut.
+
+Das größte Risiko ist die Leistung bei sehr vielen Containern. Deshalb wird genau das früh getestet (Abschnitt 11).
+
+### Zwei Fragen, die man erst sieht
+
+- **Kamera:** streng isometrisch (nichts wird mit der Entfernung kleiner) oder ganz leichte Perspektive? In 3D ist das nur eine Einstellung.
+- **Look:** unabhängig vom Blickwinkel. Richtung offen, siehe Abschnitt 12.
+
+### Was das Reel gut macht
+
+- Reihen geparkter Autos neben dem Autotransporter machen die Größe des Schiffs sofort spürbar. Kleine Dinge neben großen sind der wichtigste Trick beim Maßstab.
+- Die Flächen wirken lebendig durch Markierungen, Zäune, abgestellte Fahrzeuge und Hallen mit Laderampen. Vieles davon könnte automatisch entstehen, wenn der Spieler eine Zone aufzieht.
+- Sehr verschiedene Schiffe nebeneinander. Behörden- und Marineschiffe wären später eine eigene Hafenart.
+
+## 8. Engine
+
+Empfehlung: **Godot 4**, dieselbe Engine wie bei GRIDMASTER.
+
+- Projektdateien sind Text. Damit können KI-Agenten gut arbeiten, und Änderungen sind in Git lesbar.
+- Erfahrung und Werkzeuge aus GRIDMASTER lassen sich weiter nutzen.
+- Kostenlos, ohne Lizenzgebühren.
+
+Unity und Unreal haben mehr fertige Technik für sehr große Szenen. Ein Wechsel lohnt sich nur, wenn der Leistungstest in Godot scheitert. Dieser Test kommt deshalb vor dem eigentlichen Spiel.
+
+Grundsatz für den Aufbau: Die Simulation (Schiffe, Ladung, Wege, Geld) rechnet getrennt von der Grafik. Dann lässt sie sich allein testen und im Zeitraffer betreiben.
+
+## 9. Maßstab und Zeit
+
+1 Einheit = 1 Meter, für alles. Orientierungswerte:
+
+| Objekt | Maß (ca.) |
+|---|---|
+| 40-Fuß-Container | 12,2 × 2,4 m |
+| Sattelzug | 16,5 × 2,5 m |
+| Großmotorgüterschiff | 110 × 11,4 m |
+| Autotransporter | 200 × 32 bis 38 m |
+| Güterzug | bis 740 m |
+| Größte Containerschiffe | 400 × 61 m |
+
+Der Güterzug ist die Überraschung: Er ist fast doppelt so lang wie das größte Schiff. Kleine Häfen müssen Züge teilen, das ist ein schönes Rätsel beim Gleisbau.
+
+**Zeit** ist dagegen nicht echt. Fahrzeuge bewegen sich in glaubwürdigem Tempo, aber der Kalender läuft schneller. Wie stark, zeigt der Prototyp.
+
+## 10. Schiffs-Skill
+
+1. **Eingabe:** Bilder, Schiffstyp, Länge, Breite, Tiefgang.
+2. **Steckbrief:** Der Skill beschreibt das Schiff als Datei: Rumpfform, Aufbauten, Luken, Kräne, Farben.
+3. **Bau:** Ein Skript setzt daraus das Modell aus einem Baukasten zusammen.
+4. **Prüfung:** Maße, Polygonzahl und Pflichtpunkte (Festmachen, Luken, Ladung) automatisch, dazu ein Vorschaubild zur Abnahme.
+
+Der Steckbrief ist der entscheidende Teil: Wird später der Stil geändert, baut man alle Schiffe neu, statt 100 Modelle von Hand anzufassen.
+
+Der Skill kommt erst, wenn Stil und Modellstandard feststehen. Namen und Logos echter Reedereien vor einer Veröffentlichung klären oder erfinden.
+
+## 11. Der Weg zum Spiel
+
+Jeder Schritt beantwortet eine Frage. Erst bei „ja“ geht es weiter.
+
+| Schritt | Frage | Inhalt |
+|---|---|---|
+| 1. Ansichtstest | Welche Kamera, welcher Look? | Kleine Hafenszene im echten Maßstab mit umschaltbarer Kamera, 110-m- und 400-m-Schiff nebeneinander |
+| 2. Spieltest | Macht Engpass finden und wegbauen Spaß? | Ein Kai, ein Kran, Lagerzone, Straße, Lkw. Einfache Klötze reichen |
+| 3. Leistungstest | Schafft Godot die Größe? | Tiefseeterminal mit rund 20.000 Containern und fahrendem Verkehr |
+| 4. Erste echte Version | Trägt es mehrere Stunden? | Binnenhafen mit Verträgen, Geld, Bahn und den ersten Schiffen aus dem Skill |
+
+Bewusst später: weitere Hafenarten, Personal im Detail, Wetter, Mehrspieler, Steuern einzelner Kräne von Hand.
+
+## 12. Offene Entscheidungen
+
+1. **Look:** Was stört am Reel (Pixel, Farben, Körnung), und welches Spiel sieht besser aus?
+2. **Schwerpunkt:** Mehr schönes Bauen, mehr Abläufe optimieren oder mehr Wirtschaft? Alles kommt vor, aber eines muss im Zweifel gewinnen. Empfehlung: Abläufe optimieren, weil dann jedes gebaute Detail eine Wirkung hat.
+3. **Aufstieg:** Variante A, B oder C aus Abschnitt 5?
+4. **Schiffe:** erkennbar im Typ (Baukasten) oder möglichst genauer Nachbau?
+5. **Ort:** erfundene Landschaft oder echte Orte?
+6. **Name.**
+
+## 13. Ähnliche Spiele
+
+- [Portscape](https://store.steampowered.com/app/5334580/): Hafenaufbau mit Schiff, Lkw und Bahn, Miniaturlook, Kräne auch selbst steuerbar.
+- [Port Control](https://store.steampowered.com/app/2051160/): Seehafen mit Schwerpunkt Verkehr und Automatisierung, vom Entwickler von Rail Route, für 2027 geplant.
+- [Container Terminal Simulator](https://store.steampowered.com/app/3806270/): Bahnterminal, viel Fahrzeugsteuerung.
+
+Nur nach den Steam-Beschreibungen, nicht gespielt. Die eigene Richtung wäre die Kombination aus echtem Maßstab, sehr verschiedenen Hafenarten und feinem Bauen.
