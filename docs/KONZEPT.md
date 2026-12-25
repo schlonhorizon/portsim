@@ -35,6 +35,9 @@ Entwurf 6 · 2026-12-25 · Arbeitstitel
 - Vorgehen (2026-12-25): lieber eine starke, auf viel Research gestützte Basis als eine frühe Version, die immer nur verändert und erweitert wird. Vorschlag dazu: [VORGEHEN.md](VORGEHEN.md).
 - Heimathafen (2026-12-25): Man sucht sich aus, an welchem Hafen man baut, vom kleinen Binnenhafen in Europa bis zum Riesenhafen wie Hamburg. Eventuell mehrere Häfen mit einer Firma. Ein echtes Straßennetz ist nicht unbedingt nötig, aber man sieht, wohin die Fracht soll.
 - Züge, Lkw und Co. spielen eine zentrale Rolle, nicht nur die Schiffe (2026-12-25).
+- Zeit (2026-12-25): Gegenwart mit Blick in die Zukunft, heutige Technik. Eventuell bringt ein Skilltree sie etwas weiter, z. B. Drohnen und autonome Fahrzeuge. Keine historischen Epochen.
+- Geräusche (2026-12-25): sehr wichtig. Nah herangezoomt hört man Warntöne und passende Geräusche für alle Bereiche und Fahrzeuge. Sie zeigen auch, wenn etwas klemmt.
+- Zugesagte Ideen (2026-12-25): mehrere eigene Häfen als verbundenes Netz, einer Sendung mit der Kamera folgen, Kettenreaktionen aus dem Betrieb, Baupläne speichern und tauschen.
 - Kein Vorbild: Port Control mit reiner Draufsicht und technischem Aussehen.
 
 ## 2. Worum es im Spiel geht
