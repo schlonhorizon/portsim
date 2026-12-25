@@ -33,6 +33,8 @@ Entwurf 6 · 2026-12-25 · Arbeitstitel
 - Größere Vision (2026-12-25): PORTSIM soll größer aufgezogen werden als bisher gedacht, eventuell als Veröffentlichung auf Steam. Tiefe Analysen, wie Häfen, Hafenarten und Frachtarten funktionieren. Echte Orte in verschiedenen Ländern, reale Logistiknetze, viele recherchierte Daten im Spiel.
 - Spielgefühl (2026-12-25): extrem hoher Individualisierungsgrad, sich in Details verlieren, viel zu sehen haben, staunen, bauen, managen und sich freuen, weil alles klappt.
 - Vorgehen (2026-12-25): lieber eine starke, auf viel Research gestützte Basis als eine frühe Version, die immer nur verändert und erweitert wird. Vorschlag dazu: [VORGEHEN.md](VORGEHEN.md).
+- Heimathafen (2026-12-25): Man sucht sich aus, an welchem Hafen man baut, vom kleinen Binnenhafen in Europa bis zum Riesenhafen wie Hamburg. Eventuell mehrere Häfen mit einer Firma. Ein echtes Straßennetz ist nicht unbedingt nötig, aber man sieht, wohin die Fracht soll.
+- Züge, Lkw und Co. spielen eine zentrale Rolle, nicht nur die Schiffe (2026-12-25).
 - Kein Vorbild: Port Control mit reiner Draufsicht und technischem Aussehen.
 
 ## 2. Worum es im Spiel geht

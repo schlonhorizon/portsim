@@ -2,6 +2,8 @@
 
 Vorschlag (Claude), 2026-12-25. Gilt erst, wenn Leon zustimmt.
 
+**Stand 2026-12-25:** zurückgestellt. Leon brainstormt zuerst selbst weiter und gibt dann Ideen und Wünsche zum Research vor. Bis dahin keine Research starten.
+
 **Ausgangspunkt (Leon, 2026-12-25):** Lieber mit einer starken, gut recherchierten Basis beginnen, als eine frühe Version immer weiter zu verändern.
 
 ## Grundsätze
@@ -58,9 +60,9 @@ Testspieler, Shopseite, Demo. Vorschlag für den ersten Umfang: Binnenhafen, Con
 |---|---|---|
 | World Port Index (NGA) | rund 3.700 Häfen mit Lage, Tiefe, Einrichtungen | gemeinfrei |
 | Eurostat, Seeverkehr | Güter und Passagiere je Hafen | Nutzungsbedingungen prüfen |
-| OpenStreetMap | Uferlinien, Straßen, Gleise | Nennung nötig, abgeleitete Datenbanken müssen geteilt werden |
+| OpenStreetMap | höchstens Uferlinien, ein echtes Straßennetz braucht Leon nicht unbedingt | Nennung nötig, abgeleitete Datenbanken müssen geteilt werden |
 
-- Echte Regionen und Güterströme ja. Namen, Logos und Schiffe echter Firmen erst nach Klärung der Rechte.
+- Echte Regionen und Güterströme ja. Echte Reedereien und Containeranbieter werden recherchiert und verfälscht: grob stimmiges Bild, keine verletzten Marken (Leon, 2026-12-25).
 - Steam verlangt Angaben zu KI-Inhalten, die Spieler sehen oder hören. Deshalb von Anfang an mitschreiben, was womit erstellt wurde.
 
 ## Risiken
