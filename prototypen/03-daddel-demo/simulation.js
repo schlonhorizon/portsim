@@ -174,7 +174,7 @@ class Hafen{
   if(q.direkt){if(q.direkt=='rein'){this.vomSchiff(q.schiff,s,menge);q.z.geplant-=menge;this.insLager(q.z,s,menge);}else{this.ausLager(q.z,s,menge);this.anBord(q.schiff,s,menge);}return true;}
   if(q.aufraeumen){const S=st.stapel[q.von],o=S[S.length-1];if(o&&!this.zollSperre(o)){const k=this.stapelWahl(st,o,q.von,'zeit');if(k>=0&&!st.stapel[k].some(x=>griff(x)<griff(o))){S.pop();st.stapel[k].push(o);g.stapel=k;}}return true;}
   if(q.art=='ab'){v.ladung=null;
-   if(st.stapel){let i=this.stapelWahl(st,s);if(i<0){i=0;st.stapel.forEach((x,k)=>{if(x.length<st.stapel[i].length)i=k;});}st.stapel[i].push(s);g.stapel=i;st.geplant--;this.ort(s,'zone',st);}
+   if(st.stapel){let i=this.stapelWahl(st,s);if(i<0){i=0;st.stapel.forEach((x,k)=>{if(x.length<st.stapel[i].length)i=k;});}st.stapel[i].push(s);s.gebucht=false;g.stapel=i;st.geplant--;this.ort(s,'zone',st);}
    else if(st.partien){st.geplant-=menge;this.insLager(st,s,menge);}
    else if(st.art=='bahn'){st.zug.ladung.push({s,menge});this.ort(s,'zug',st.zug);}
    else this.anBord(q.schiff,s,menge);
@@ -328,7 +328,10 @@ class Hafen{
  speichern(){const ids=new Map(),out=[],liste=[],ref=v=>{if(v===undefined)return{u:1};if(v===null||typeof v!='object')return v;if(!ids.has(v)){ids.set(v,liste.length);liste.push(v);}return{r:ids.get(v)};};ref(this);
   for(let i=0;i<liste.length;i++){const v=liste[i];if(Array.isArray(v))out.push({a:Array.from(v,ref)});else if(v instanceof Map)out.push({m:[...v].map(([a,b])=>[ref(a),ref(b)])});else{const o={};for(const k in v)if(k[0]!='_')o[k]=ref(v[k]);out.push({o});}}return JSON.stringify({v:1,out});}
  static laden(text){const{v,out}=JSON.parse(text);if(v!=1)throw new Error('Unbekannter Spielstand');const obj=out.map((e,i)=>i==0?Object.create(Hafen.prototype):e.a?[]:e.m?new Map():{}),ref=x=>x!==null&&typeof x=='object'?(x.u?undefined:obj[x.r]):x;
-  out.forEach((e,i)=>{const o=obj[i];if(e.a)for(const x of e.a)o.push(ref(x));else if(e.m)for(const[a,b]of e.m)o.set(ref(a),ref(b));else for(const k in e.o)o[k]=ref(e.o[k]);});obj[0]._klang=[];return obj[0];}
+  out.forEach((e,i)=>{const o=obj[i];if(e.a)for(const x of e.a)o.push(ref(x));else if(e.m)for(const[a,b]of e.m)o.set(ref(a),ref(b));else for(const k in e.o)o[k]=ref(e.o[k]);});obj[0]._klang=[];obj[0].heile();return obj[0];}
+ /* Ältere Spielstände: eingelagerte Einheiten ohne laufenden Auftrag wieder freigeben */
+ verwaist(){const an=new Set();for(const j of this.offen)for(const p of j.plan)an.add(p.s);for(const v of this.fahrzeuge)for(const p of v.plan)an.add(p.s);const l=[];for(const z of this.zonen)if(z.stapel)for(const S of z.stapel)for(const s of S)if(s.gebucht&&!an.has(s))l.push(s);return l;}
+ heile(){for(const s of this.verwaist())s.gebucht=false;}
 }
 const WEITER={lkw:'Lkw',bahn:'Bahn',schiff:'Schiff'};
 g.PORTSIM={Hafen,BREIT,TIEF,ZELLE,TOR,GLEIS,X0,ART,LAGER,KAI,HAUS,PREIS,SKILL,STUFEN,WEITER,idx,sp,ze,uhr,zellX,zellZ};

@@ -2,8 +2,9 @@
 require('./simulation.js');const{Hafen,ART,idx}=globalThis.PORTSIM;const assert=require('assert');
 function pruefe(h,n){const i=h.imHafen();for(const a in ART)assert.equal(h.bilanz[a].an-h.bilanz[a].ab,i[a],n+': Bilanz '+a+' Tag '+h.zeit/1440);
  for(const z of h.zonen){assert(z.geplant>=0,n+': geplant '+z.name);assert(h.inhalt(z)<=h.kapazitaet(z),n+': Kapazität '+z.name);}}
+function frei(h,n){assert.equal(h.verwaist().length,0,n+': eingelagert, aber blockiert');}
 function zeig(n,h){console.log(n.padEnd(22),'fertig',h.zahl.fertig,JSON.stringify(h.zahl.art),'pünktl.',Math.round(100*h.zahl.puenktlich/Math.max(1,h.zahl.fertig))+'%','Stufe',h.stufe,'Geld',Math.round(h.geld/1000)+'k','umgest.',h.umstapler,'Tor',h.vorTor.length,'Schiffe',h.schiffe.filter(s=>s.zustand!='kommt').map(s=>s.zustand[0]).join(''),'|',h.engpaesse().slice(0,3).map(e=>e.name).join(' / '));}
-function lauf(name,saat,bau,tage,opt){const h=new Hafen(saat,opt);bau(h);for(let t=0;t<tage*48;t++){h.lauf(30);pruefe(h,name);}zeig(name,h);return h;}
+function lauf(name,saat,bau,tage,opt){const h=new Hafen(saat,opt);bau(h);for(let t=0;t<tage*48;t++){h.lauf(30);pruefe(h,name);frei(h,name);}zeig(name,h);return h;}
 const gross=h=>{h.stufe=9;h.geld=9e6;h.kaufeLand(0);h.kaufeLand(1);const S=(c0,r0,c1,r1)=>{for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)h.setzeStrasse(idx(c,r));};
  S(0,1,13,1);S(33,1,41,1);S(1,1,1,14);S(1,7,23,7);S(12,1,12,14);S(35,1,35,14);S(1,14,46,14);
  for(const c of[14,20,27,30])assert(h.baueKai('kran',c));assert(h.baueKai('rampe',4));assert(h.baueKai('pumpe',8));
