@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 1 · 2026-12-25 · Arbeitstitel
+Entwurf 2 · 2026-12-25 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -13,7 +13,13 @@ Entwurf 1 · 2026-12-25 · Arbeitstitel
 - Alles ist maßstabsgetreu wie in echt. Große Tiefseeschiffe sind auch im Spiel riesig.
 - Finanzen und Reedereien werden gemanagt.
 - Reale Schiffe als Modelle im Spiel. Ein standardisierter Skill, am besten für ChatGPT, macht aus ein paar Bildern routiniert ein fertiges Modell. Ziel: über 100 Modelle.
-- Blickwinkel: schräg von oben wie im Reel „From Dusk till Dawn Winsward Harbor“ (@ergetown). Der Grafikstil dort gefällt Leon nicht so, als Inspiration dient es trotzdem.
+- Blickwinkel: schräg von oben wie im Reel „From Dusk till Dawn Winsward Harbor“ (@ergetown). Am Grafikstil dort stören Körnung, Pixel und blasse Farben.
+- Look (2026-12-25): Portscape geht schon sehr in die gewünschte Richtung, ist aber zu bunt-fröhlich und zu unrealistisch. PORTSIM darf bunt sein, soll aber industrieller und „dreckiger“ wirken. Hyperrealistisch muss es nicht sein.
+- Schiffe müssen echt genug aussehen. Das Containerschiff in Portscape tut das nicht.
+- Straßen und Böden sind keine einfachen Farbflächen.
+- Viele Dekoelemente, die man selbst verteilen kann.
+- Gewünscht wie in Portscape: Bahnhöfe und alle möglichen Spezialfahrzeuge für den Hafen.
+- Kein Vorbild: Port Control mit reiner Draufsicht und technischem Aussehen.
 
 ## 2. Worum es im Spiel geht
 
@@ -107,12 +113,40 @@ Nicht danach, was schöner klingt, sondern danach, was das Spiel können muss.
 
 Zwei Gründe geben den Ausschlag: der echte Maßstab mit großem Zoombereich und die Ladung, die sich ständig ändert. Dazu kommt: **Aus 3D-Modellen lassen sich später 2D-Bilder machen, umgekehrt nicht.** Mit 3D ist also am wenigsten verbaut.
 
-Das größte Risiko ist die Leistung bei sehr vielen Containern. Deshalb wird genau das früh getestet (Abschnitt 11).
+Das größte Risiko ist die Leistung bei sehr vielen Containern. Deshalb wird genau das früh getestet (Abschnitt 11). Abnutzung und viel Deko erhöhen die Last zusätzlich und gehören in den Test.
 
 ### Zwei Fragen, die man erst sieht
 
 - **Kamera:** streng isometrisch (nichts wird mit der Entfernung kleiner) oder ganz leichte Perspektive? In 3D ist das nur eine Einstellung.
-- **Look:** unabhängig vom Blickwinkel. Richtung offen, siehe Abschnitt 12.
+- **Look:** unabhängig vom Blickwinkel, Vorschlag dazu im nächsten Abschnitt.
+
+### Look: „benutzter Industriehafen“
+
+Leitidee: klare, gut lesbare Formen, aber Oberflächen, denen man Arbeit ansieht. Realismus kommt aus Proportion, Silhouette und Abnutzung, nicht aus möglichst feinen Texturen.
+
+**Farbe:** Grundflächen gedeckt (Beton, Asphalt, Stahl, dunkles Wasser, stumpfes Gras). Kräftige Farben gehören Containern, Kränen, Schiffen und Warnmarkierungen. So bleibt es bunt, ohne fröhlich zu wirken, und Wichtiges fällt auf.
+
+**Böden** bestehen aus Schichten:
+
+1. Material: Asphalt, Betonplatten mit Fugen, Pflaster, Schotter, verdichtete Erde
+2. Struktur: Flicken, Risse, Gullys, eingelassene Kranschienen
+3. Gebrauch: Reifenspuren, Ölflecken, Rostfahnen, Pfützen, Unkraut an Rändern
+4. Markierung: Fahrspuren, Sperrflächen, Stellplatznummern, teils abgefahren
+
+Schicht 3 könnte aus dem Betrieb entstehen: Wo viele Lkw fahren, nutzt sich der Boden ab. Dann sieht man dem Hafen an, wo er arbeitet, und erkennt stark belastete Wege auch ohne Datenansicht.
+
+**Schiffe:** Woran es bei einfachen Modellen meist hängt, und was der Standard deshalb verlangt:
+
+- geschwungener Rumpf mit echter Bug- und Heckform statt gerader Kanten
+- farbiger Unterwasseranstrich mit sichtbarer Wasserlinie, je nach Beladung höher oder tiefer
+- gegliederte Aufbauten: Brücke mit Nocken, Decks, Schornstein, Masten, Rettungsboote
+- Lukendeckel, Laschbrücken, Reling, Ankertaschen
+- Rostfahnen, Schrammen und verblasste Farbe, je Schiff unterschiedlich stark
+- echtes Verhältnis von Länge zu Breite und passende Containerreihen
+
+**Deko:** einzeln setzen und mit Pinsel verteilen. Gruppen: Absperrung (Zäune, Leitplanken, Poller), Lager (Paletten, Fässer, Kabeltrommeln, Schrott), Versorgung (Masten, Rohre, Trafos, Tanks), Fahrzeuge, Grün, Schilder, Verfall (alte Gleise, leere Schuppen). Neue Zonen bekommen eine Grundausstattung, die man behalten, ändern oder abschalten kann.
+
+**Spezialfahrzeuge**, je nach Hafenart: Reach Stacker, Portalhubwagen, Terminalzugmaschine, Leercontainerstapler, Radlader, Rangierlok, Schlepper, Lotsenboot, Bunkerboot, Baggerschiff.
 
 ### Was das Reel gut macht
 
@@ -175,10 +209,10 @@ Bewusst später: weitere Hafenarten, Personal im Detail, Wetter, Mehrspieler, St
 
 ## 12. Offene Entscheidungen
 
-1. **Look:** Was stört am Reel (Pixel, Farben, Körnung), und welches Spiel sieht besser aus?
+1. **Look:** Richtung ist vorgegeben (Abschnitt 1). Offen ist, wie weit Schmutz und Realismus gehen, das klärt der Ansichtstest.
 2. **Schwerpunkt:** Mehr schönes Bauen, mehr Abläufe optimieren oder mehr Wirtschaft? Alles kommt vor, aber eines muss im Zweifel gewinnen. Empfehlung: Abläufe optimieren, weil dann jedes gebaute Detail eine Wirkung hat.
 3. **Aufstieg:** Variante A, B oder C aus Abschnitt 5?
-4. **Schiffe:** erkennbar im Typ (Baukasten) oder möglichst genauer Nachbau?
+4. **Schiffe:** Sie müssen echt genug aussehen. Offen: Reicht dafür ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
 5. **Ort:** erfundene Landschaft oder echte Orte?
 6. **Name.**
 
@@ -188,4 +222,6 @@ Bewusst später: weitere Hafenarten, Personal im Detail, Wetter, Mehrspieler, St
 - [Port Control](https://store.steampowered.com/app/2051160/): Seehafen mit Schwerpunkt Verkehr und Automatisierung, vom Entwickler von Rail Route, für 2027 geplant.
 - [Container Terminal Simulator](https://store.steampowered.com/app/3806270/): Bahnterminal, viel Fahrzeugsteuerung.
 
-Nur nach den Steam-Beschreibungen, nicht gespielt. Die eigene Richtung wäre die Kombination aus echtem Maßstab, sehr verschiedenen Hafenarten und feinem Bauen.
+Portscape und Port Control sind noch nicht erschienen (Stand 2026-12-25). Einschätzung nur nach Steam-Seiten und Screenshots.
+
+Von Portscape übernehmenswert: Umschlag zwischen Schiff, Lkw und Bahn, Lichtstimmung bei Nacht, Auslastung je Lager auf einen Blick. Eigene Richtung zur Abgrenzung: echter Maßstab, sehr verschiedene Hafenarten, Start im Binnenhafen, feines Bauen und der gebrauchte Industrielook.
