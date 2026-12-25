@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 2 · 2026-12-25 · Arbeitstitel
+Entwurf 3 · 2026-12-25 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -19,6 +19,9 @@ Entwurf 2 · 2026-12-25 · Arbeitstitel
 - Straßen und Böden sind keine einfachen Farbflächen.
 - Viele Dekoelemente, die man selbst verteilen kann.
 - Gewünscht wie in Portscape: Bahnhöfe und alle möglichen Spezialfahrzeuge für den Hafen.
+- Schwerpunkt (2026-12-25): eine Mischung. Der Hafen muss wirtschaftlich sein, damit man expandieren kann. Wirtschaftlich wird er durch gute Abläufe und gutes Design. Dazu soll man schön und detailliert bauen können.
+- Aufstieg (2026-12-25): eine wachsende Karte an der Flussmündung und mehrere Standorte, beides darf hinein. Generell gibt es unterschiedliche Maps mit eigenen Schwerpunkten und Szenarien. Beispiele: Region mit Bergbau, Binnenhafen in einem Elektronikzentrum, „Welttor“ wie Hamburg oder Rotterdam, auf dem sich alle Hafenarten sinnvoll kombinieren lassen.
+- Abnutzung der Böden durch den Betrieb: gefällt Leon sehr (2026-12-25).
 - Kein Vorbild: Port Control mit reiner Draufsicht und technischem Aussehen.
 
 ## 2. Worum es im Spiel geht
@@ -76,13 +79,16 @@ Dazu Ansichten, die Probleme erklären: Auslastung der Kaie, Verkehrsdichte, Fü
 | 4 | Spezialisierung | RoRo, Flüssigkeiten, Massengut, Kreuzfahrt | 200 bis 350 m |
 | 5 | Tiefseeterminal | Containerbrücken, Automatisierung, Großflächen | 400 m |
 
-**Der Haken daran:** Ein Binnenhafen am Fluss kann im echten Maßstab nicht zum Tiefseehafen werden, der Fluss ist zu klein. Drei Lösungen:
+**Maps geben den Schwerpunkt vor.** Ein Binnenhafen am Fluss kann im echten Maßstab nicht zum Tiefseehafen werden, der Fluss ist zu klein. Deshalb entscheidet die Map, wie weit der Aufstieg geht und welche Ladung die Region braucht.
 
-- **A: Eine Karte an der Flussmündung.** Man beginnt am Fluss und erweitert Richtung Meer. Alles bleibt ein Hafen, dafür braucht es eine sehr große Karte.
-- **B: Mehrere Standorte.** Man führt eine Hafengesellschaft und baut neue Häfen an neuen Orten, die alten laufen weiter und können sich gegenseitig beliefern.
-- **C: Getrennte Karten** wie Szenarien, ohne Verbindung.
+| Map (Vorschlag) | Was die Region verlangt | Was das Bauen prägt |
+|---|---|---|
+| Bergbauregion am Fluss | Erz, Kohle, Baustoffe, schwere Züge | Halden, Förderbänder, lange Gleise, wenig Lagerhallen |
+| Elektronikzentrum am Fluss | Container, eilige und teure Ware | Pünktlichkeit, Hallen, Zoll, Lkw-Takt, knappe Fläche |
+| Flussmündung | vom Fluss zum Meer | Karte wächst Richtung Meer, der alte Hafen bleibt sichtbar |
+| Welttor | alles | sehr große Karte, alle Hafenarten, Verbindungen untereinander |
 
-Empfehlung: **A** als Zielbild. Der alte kleine Hafen bleibt neben dem 400-m-Schiff sichtbar, das zeigt den Aufstieg am stärksten. B ließe sich später ergänzen. Für den Prototyp spielt die Frage noch keine Rolle.
+So entsteht derselbe Baukasten mit jeweils anderen Rätseln. Mehrere eigene Standorte, die sich beliefern, sind eine spätere Ausbaustufe.
 
 ## 6. Geld und Reedereien
 
@@ -210,11 +216,10 @@ Bewusst später: weitere Hafenarten, Personal im Detail, Wetter, Mehrspieler, St
 ## 12. Offene Entscheidungen
 
 1. **Look:** Richtung ist vorgegeben (Abschnitt 1). Offen ist, wie weit Schmutz und Realismus gehen, das klärt der Ansichtstest.
-2. **Schwerpunkt:** Mehr schönes Bauen, mehr Abläufe optimieren oder mehr Wirtschaft? Alles kommt vor, aber eines muss im Zweifel gewinnen. Empfehlung: Abläufe optimieren, weil dann jedes gebaute Detail eine Wirkung hat.
-3. **Aufstieg:** Variante A, B oder C aus Abschnitt 5?
-4. **Schiffe:** Sie müssen echt genug aussehen. Offen: Reicht dafür ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
-5. **Ort:** erfundene Landschaft oder echte Orte?
-6. **Name.**
+2. **Maps:** Mit welcher Map beginnt die erste echte Version?
+3. **Schiffe:** Sie müssen echt genug aussehen. Offen: Reicht dafür ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
+4. **Ort:** erfundene Landschaft oder echte Orte?
+5. **Name.**
 
 ## 13. Ähnliche Spiele
 
