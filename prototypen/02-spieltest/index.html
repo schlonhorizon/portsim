@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PORTSIM Spieltest</title>
+<meta name="claude:search" content="Spielbarer Prototyp eines Hafen-Aufbauspiels mit einfacher Grafik. Man baut in einem kleinen Binnenhafen Straßen, Kräne, Containerlager und Halden, nimmt Verträge an und sorgt dafür, dass jede Sendung pünktlich mit Lkw, Bahn oder Schiff weiterkommt. Freie 3D-Kamera, Engpassanzeige und Zeitraffer.">
+<style>
+:root{color-scheme:dark;--bg:#1c1e1d;--flaeche:#262928;--linie:#3b3f3d;--ink:#eceae4;--leise:#a9aca6;--akzent:#e2a32b;--rot:#e0705a;--gruen:#7fb583;--lkw:#d07d32;--bahn:#4f86ad;--schiff:#5c9d6a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;-webkit-user-select:none;user-select:none;background:var(--bg);color:var(--ink);font:15px/1.4 "Barlow","Helvetica Neue",Arial,sans-serif}
+#bild{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;background:var(--flaeche);border:1px solid var(--linie);border-radius:3px;padding:7px 11px;cursor:pointer}
+button:hover{border-color:#6a706c}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--akzent);border-color:var(--akzent);color:#1b1608;font-weight:600}
+:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+#oben{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:18px;padding:0 14px;background:var(--bg);border-bottom:1px solid var(--linie);z-index:3;opacity:.995}
+#oben h1{font-size:17px;margin:0}
+.wert{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}.wert small{display:block;font-size:13px;line-height:1.1;color:var(--leise)}.wert b{font-size:16px;line-height:1.1}
+#tempo{margin-left:auto;display:flex;gap:4px;flex:none}#tempo button{padding:6px 10px}
+#tafel{position:fixed;top:0;padding-top:52px;left:0;bottom:0;width:330px;background:var(--bg);border-right:1px solid var(--linie);display:flex;flex-direction:column;z-index:2}
+#reiter{display:flex;border-bottom:1px solid var(--linie)}#reiter button{flex:1 1 auto;border:0;border-radius:0;background:none;padding:10px 4px;color:var(--leise);font-size:13px;letter-spacing:-.01em}
+#reiter button[aria-selected=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px var(--akzent)}
+#inhalt{padding:14px;overflow-y:auto;flex:1}
+#inhalt h2{font-size:18px;margin:0 0 8px;line-height:1.2}#inhalt h3{font-size:15px;margin:16px 0 5px}#inhalt p{margin:0 0 8px}
+.leise{color:var(--leise)}.rot{color:var(--rot)}.gruen{color:var(--gruen)}
+.zeile{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--linie)}.zeile>:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.block{padding:10px 0;border-bottom:1px solid var(--linie)}.block b{display:block}
+.balken{height:7px;background:#121413;margin:6px 0}.balken i{display:block;height:100%;background:var(--akzent)}
+.wahl{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 10px}.wahl button{flex:1 1 auto;padding:6px 8px;font-size:14px}
+.punkt{display:inline-block;width:10px;height:10px;margin-right:6px}
+#bau{position:fixed;left:330px;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;pointer-events:none;z-index:1}
+#bau>*{pointer-events:auto}#werkzeug{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:var(--bg);border:1px solid var(--linie);padding:6px;border-radius:3px}
+#werkzeug button small{display:block;color:var(--leise);font-size:13px;line-height:1.1}#werkzeug button[aria-pressed=true] small{color:#3d3110}
+#hinweis{background:var(--bg);border:1px solid var(--linie);padding:6px 12px;border-radius:3px;text-align:center}#hinweis:empty{display:none}
+.schild{position:fixed;left:0;top:0;background:rgba(28,30,29,.9);padding:2px 7px;font-size:13px;white-space:nowrap;pointer-events:none;border-radius:2px}.schild.not{background:var(--rot);color:#1f0d08;font-weight:600}
+#meldung{position:fixed;right:12px;top:64px;max-width:300px;background:var(--bg);border:1px solid var(--linie);border-left:0;padding:9px 12px;border-radius:3px;z-index:2}#meldung:empty{display:none}
+#klapp{display:none}
+@media(max-width:760px){#oben{gap:10px;padding:0 8px;overflow-x:auto}#oben h1{display:none}#tafel{top:auto;padding-top:0;width:auto;right:0;height:46%;border-right:0;border-top:1px solid var(--linie)}#tafel.zu{height:44px}#bau{left:0;bottom:46%}#bau.zu{bottom:44px}#klapp{display:block;flex:none!important}#werkzeug button{padding:6px 7px;font-size:14px;min-height:44px}}
+</style>
+</head>
+<body>
+<canvas id="bild" aria-label="3D-Ansicht des Hafens"></canvas>
+<header id="oben"><h1>PORTSIM Spieltest</h1>
+ <div class="wert"><small>Zeit</small><b id="w-zeit"></b></div><div class="wert"><small>Geld</small><b id="w-geld"></b></div><div class="wert"><small>Pünktlich</small><b id="w-quote"></b></div>
+ <div id="tempo" role="group" aria-label="Zeit"><button data-t="0">Pause</button><button data-t="1">1×</button><button data-t="4">4×</button><button data-t="12">12×</button></div></header>
+<aside id="tafel"><div id="reiter" role="tablist"></div><div id="inhalt"></div></aside>
+<div id="bau"><div id="hinweis" role="status"></div><div id="werkzeug" role="toolbar" aria-label="Bauen"></div></div>
+<div id="meldung" role="status"></div>
+<script src="simulation.js"></script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+const{Hafen,BREIT,TIEF,ZELLE,TOR,GLEIS,PREIS,WEITER,idx,sp,ze,uhr}=PORTSIM;
+const $=i=>document.getElementById(i),euro=n=>Math.round(n).toLocaleString('de-DE')+' €',wann=t=>'Tag '+(Math.floor(t/1440)+1)+', '+uhr(t),mix=(a,b,t)=>a+(b-a)*t,klemm=(x,a,b)=>Math.min(b,Math.max(a,x));
+let H=new Hafen(7);
+/* ---------- Welt ---------- */
+const canvas=$('bild'),R=new THREE.WebGLRenderer({canvas,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+const S=new THREE.Scene();S.background=new THREE.Color('#a9b9c2');S.fog=new THREE.Fog('#a9b9c2',500,1700);
+const sonne=new THREE.DirectionalLight('#fff0d8',3.4);sonne.position.set(-170,240,130);sonne.castShadow=true;sonne.shadow.mapSize.set(2048,2048);Object.assign(sonne.shadow.camera,{left:-170,right:170,top:170,bottom:-170,far:700});sonne.shadow.normalBias=.3;sonne.target.position.set(0,0,-60);S.add(sonne,sonne.target,new THREE.HemisphereLight('#c9d6df','#7d7263',2));
+const stahl=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75}),_m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_v=new THREE.Vector3(),_s=new THREE.Vector3(1,1,1),_c=new THREE.Color(),QU=new THREE.BoxGeometry(1,1,1).toNonIndexed();
+class Bau{constructor(){this.p=[];this.n=[];this.c=[];}
+ geo(g,m,f){const P=g.attributes.position,N=g.attributes.normal,nm=new THREE.Matrix3().getNormalMatrix(m);_c.set(f);for(let i=0;i<P.count;i++){_v.fromBufferAttribute(P,i).applyMatrix4(m);this.p.push(_v.x,_v.y,_v.z);_v.fromBufferAttribute(N,i).applyMatrix3(nm).normalize();this.n.push(_v.x,_v.y,_v.z);this.c.push(_c.r,_c.g,_c.b);}return this;}
+ q(w,h,t,x,y,z,f,ry=0,rx=0){return this.geo(QU,new THREE.Matrix4().compose(new THREE.Vector3(x,y+h/2,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,0)),new THREE.Vector3(w,h,t)),f);}
+ z(r1,r2,h,x,y,z,f,seg=12,rx=0){return this.geo(new THREE.CylinderGeometry(r2,r1,h,seg).toNonIndexed(),new THREE.Matrix4().compose(new THREE.Vector3(x,y+(rx?0:h/2),z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,0,0)),new THREE.Vector3(1,1,1)),f);}
+ g(){const g=new THREE.BufferGeometry();for(const[k,a]of[['position',this.p],['normal',this.n],['color',this.c]])g.setAttribute(k,new THREE.Float32BufferAttribute(a,3));return g;}
+ netz(mat=stahl){const m=new THREE.Mesh(this.g(),mat);m.castShadow=m.receiveShadow=true;return m;}}
+const wx=i=>sp(i)*ZELLE+5-120,wz=i=>-(ze(i)*ZELLE+5),W=BREIT*ZELLE,TT=TIEF*ZELLE;
+/* Strukturierter Boden aus einer kleinen, selbst gezeichneten Textur */
+function boden(f,art,wdh){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle=f;g.fillRect(0,0,512,512);let s=5;const z=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<260;i++){const x=z()*512,y=z()*512,r=10+z()*70,d=z()<.5;for(const ox of[-512,0,512])for(const oy of[-512,0,512]){const G=g.createRadialGradient(x+ox,y+oy,0,x+ox,y+oy,r);G.addColorStop(0,d?'rgba(0,0,0,.09)':'rgba(255,240,215,.055)');G.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=G;g.fillRect(x+ox-r,y+oy-r,2*r,2*r);}}
+ if(art=='platten'){g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=2;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,512);g.moveTo(0,i*128);g.lineTo(512,i*128);g.stroke();}}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...wdh);t.anisotropy=8;return new THREE.MeshStandardMaterial({map:t,roughness:.95});}
+const ebeneN=(w,t,x,y,z,m,o=0)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(w,t).rotateX(-Math.PI/2),m);p.position.set(x,y,z);p.receiveShadow=true;m.polygonOffset=true;m.polygonOffsetFactor=o;m.polygonOffsetUnits=o*4;S.add(p);return p;};
+ebeneN(3000,1500,0,-.05,-750,boden('#6f7546','gras',[70,35]),4);ebeneN(W,TT,0,0,-TT/2,boden('#84786a','erde',[6,3.5]),2);
+ebeneN(3000,1200,0,-4,600,Object.assign(boden('#41625d','wasser',[28,11]),{roughness:.3}));ebeneN(3000,1000,0,-3,760,boden('#6f7546','gras',[70,24]));
+{const b=new Bau();b.q(3000,6,1,0,-6,.5,'#7a746a').q(W,.3,1.4,0,0,.3,'#9a9488');for(let x=-116;x<120;x+=12)b.z(.35,.3,.6,x,.3,-.6,'#c9992a',8).q(1.3,2.2,.6,x+6,-2.8,1.3,'#1b1c1e');
+ for(const v of[-.75,.75])b.q(900,.16,.1,0,.2,-135+v,'#6b564a');for(let x=-450;x<450;x+=.8)b.q(.28,.14,2.6,x,.06,-135,'#5b5146');b.q(W,.05,9,0,.01,-135,'#77706a');
+ for(let x=-120;x<=120;x+=4)b.q(.09,2,.09,x,0,-142,'#8b9089');b.q(240,.07,.07,0,1.9,-142,'#8b9089').q(240,.07,.07,0,1,-142,'#8b9089');for(const s of[-1,1])for(let z=-142;z<-2;z+=4)if(s<0||Math.abs(z+75)>8)b.q(.09,2,.09,s*120.5,0,z,'#8b9089');
+ b.q(3,2.8,5,122,0,-66,'#c9c6bc').q(3.1,1,5.1,122,1.3,-66,'#1e2629').q(400,.06,8,320,.0,-75,'#55585a').q(9,.12,.16,121,1.1,-72,'#c2561f');S.add(b.netz());
+ let s=9;const z=()=>(s=(s*16807)%2147483647)/2147483647,l=[];for(let i=0;i<260;i++){const x=-600+z()*1200,y=z()<.7?-155-z()*300:270+z()*200;l.push([x,y,1.6+z()*2.4]);}
+ const st=new THREE.InstancedMesh(new Bau().z(.3,.2,3,0,0,0,'#4a3c30',6).g(),stahl,l.length),kr=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshStandardMaterial({roughness:1,flatShading:true}),l.length);l.forEach(([x,y,r],i)=>{st.setMatrixAt(i,_m.makeTranslation(x,0,y));kr.setMatrixAt(i,_m.compose(new THREE.Vector3(x,2.4+r*.7,y),_q.identity(),new THREE.Vector3(r,r,r)));kr.setColorAt(i,_c.setHSL(.2+z()*.07,.3,.22+z()*.08,THREE.SRGBColorSpace));});kr.castShadow=st.castShadow=true;S.add(st,kr);}
+/* ---------- Bausteine ---------- */
+const reif=(b,x,z,r=.52)=>b.z(r,r,.42,x,r,z,'#161718',12,Math.PI/2);
+const G={zug:(()=>{const b=new Bau();b.q(5.4,.5,2.4,0,.6,0,'#2a2d2e').q(1.9,2.1,2.3,1.6,1.1,0,'#c9942e').q(1.95,.85,2.34,1.62,2,0,'#1c2224').q(1.9,.12,2.2,1.6,3.2,0,'#c9c6bc').z(.14,.14,.4,1.4,3.3,0,'#c2561f',8);for(const x of[1.8,-1.7])for(const v of[1.05,-1.05])reif(b,x,v);return b.g();})(),
+ lkw:(()=>{const b=new Bau();b.q(5.8,.45,2.4,0,.65,0,'#2a2d2e').q(2.2,2.9,2.45,1.75,.7,0,'#8c9698').q(.1,1,2.2,2.86,2.1,0,'#1c2224').q(1,.8,2.5,2,2.1,0,'#1c2224');for(const x of[2,-1.6])for(const v of[1.05,-1.05])reif(b,x,v);return b.g();})(),
+ chassis:(()=>{const b=new Bau();for(const v of[.5,-.5])b.q(12.4,.35,.22,0,1,v,'#4a5254');for(const x of[-5.8,-2,2,5.8])b.q(.25,.3,2.4,x,1.05,0,'#4a5254');for(const x of[-5,-3.7,-2.4])for(const v of[1.02,-1.02])reif(b,x,v,.5);return b.g();})(),
+ mulde:(()=>{const b=new Bau();b.q(10,.3,2.4,0,1.1,0,'#6b4a38').q(.2,1.5,2.4,4.9,1.3,0,'#7a5542').q(.2,1.5,2.4,-4.9,1.3,0,'#7a5542');for(const v of[1,-1])b.q(10,1.5,.15,0,1.3,v*1.2,'#7a5542');for(const x of[-3.6,-2.3])for(const v of[1.02,-1.02])reif(b,x,v,.5);return b.g();})(),
+ stapler:(()=>{const b=new Bau(),y='#c9942e';b.q(7,1.6,3.2,0,1.1,0,y).q(2,2.2,1.8,-.6,2.7,0,'#1c2224').q(2.1,.2,1.9,-.6,4.9,0,y).q(2.6,1.4,3,-3,2.5,0,'#4a4e4c').q(2.2,.4,11.8,5.2,7.6,0,'#c2561f');for(let i=0;i<8;i++)b.q(1.25,.9,.9,-2.6+i,4.1+i*.5,0,y);for(const x of[2.6,-2.6])for(const v of[1.4,-1.4])reif(b,x,v,.85);return b.g();})(),
+ lader:(()=>{const b=new Bau(),y='#c9942e';b.q(5,1.3,2.4,-.8,1.1,0,y).q(1.7,1.8,1.7,-.4,2.4,0,'#1c2224').q(1.8,.16,1.8,-.4,4.2,0,y).q(3,.35,.35,2.6,1.4,.8,y).q(3,.35,.35,2.6,1.4,-.8,y).q(1.5,1.3,3.1,4.6,.5,0,'#55564f');for(const x of[1.5,-2.2])for(const v of[1.15,-1.15])reif(b,x,v,.85);return b.g();})()};
+const FARBE={lkw:'#c06f28',bahn:'#46789c',schiff:'#4f8f5e'},ECHT=['#8c3a26','#7a2f24','#2c4a63','#39637a','#4d6a55','#a89f8c','#b5752c','#5d5f60','#8f9696','#3c5b8a'];
+let farbArt='weiter';const cg=new THREE.BoxGeometry(12.1,2.5,2.38),cm=new THREE.MeshStandardMaterial({roughness:.75});
+{const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,256,64);for(let x=0;x<256;x+=6){g.fillStyle='rgba(0,0,0,.16)';g.fillRect(x,3,2,58);}g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=4;g.strokeRect(1,1,254,62);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;cm.map=t;}
+const pick=[];function contNetz(max,ziel=S){const m=new THREE.InstancedMesh(cg,cm,max);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.count=0;m.setColorAt(0,_c.set('#fff'));m.userData.l=[];ziel.add(m);pick.push(m);return m;}
+function fuelle(m,l){m.count=Math.min(l.length,m.instanceMatrix.count);m.userData.l=l.map(x=>x.s);for(let i=0;i<m.count;i++){const{s,x,y,z,ry=0}=l[i];m.setMatrixAt(i,_m.compose(_v.set(x,y+1.27,z),_q.setFromEuler(_e.set(0,ry,0)),_s));_c.set(farbArt=='weiter'?FARBE[s.weiter]:ECHT[s.farbe%ECHT.length]);if(s==auswahl)_c.set('#fff');else if(farbArt=='weiter')_c.multiplyScalar(.85+(s.farbe%7)*.045);m.setColorAt(i,_c);}
+ m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true;m.boundingSphere=null;}
+const inst=(geo,n,mat=stahl)=>{const m=new THREE.InstancedMesh(geo,mat,n);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.count=0;S.add(m);return m;};
+const NF=240,iZug=inst(G.zug,60),iLkw=inst(G.lkw,NF),iCh=inst(G.chassis,NF),iMu=inst(G.mulde,NF),iSt=inst(G.stapler,40),iLa=inst(G.lader,40),lastM=new THREE.MeshStandardMaterial({roughness:1}),iLast=inst(new THREE.BoxGeometry(9.6,1.1,2.1),NF,lastM);iLast.setColorAt(0,_c.set('#fff'));
+const cLager=contNetz(3000),cFahrt=contNetz(NF);
+/* ---------- Gebaute Welt, neu bei Änderung ---------- */
+const strasseM=new THREE.InstancedMesh(new THREE.PlaneGeometry(10.02,10.02).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({roughness:.95,polygonOffset:true,polygonOffsetFactor:0}),BREIT*TIEF);strasseM.receiveShadow=true;strasseM.frustumCulled=false;strasseM.setColorAt(0,_c.set('#fff'));S.add(strasseM);
+const gebaut=new THREE.Group();S.add(gebaut);let bv=-1,zellL=[],verkehrAn=false;const kranN=new Map(),haldeN=new Map();
+function neuBauen(){bv=H.version;gebaut.clear();zellL=[];const b=new Bau();
+ H.feld.forEach((f,i)=>{if(f?.typ!='strasse')return;strasseM.setMatrixAt(zellL.length,_m.makeTranslation(wx(i),.02,wz(i)));zellL.push(i);
+  const n=H.nachbarn(i).filter(k=>H.feld[k]?.typ=='strasse'),x=wx(i),z=wz(i);for(const k of n){const dx=(k-i==1)-(k-i==-1),dz=(k-i==-BREIT)-(k-i==BREIT);if(n.length<=2)b.q(dx?2.4:.16,.012,dz?2.4:.16,x+dx*2.6,.03,z+dz*2.6,'#cfccc2');}
+  for(const[dx,dz,k]of[[1,0,i+1],[-1,0,i-1],[0,-1,i+BREIT],[0,1,i-BREIT]])if(!n.includes(k))b.q(dx?.25:10,.12,dz?.25:10,x+dx*4.9,.0,z+dz*4.9,'#8f897c');});
+ strasseM.count=zellL.length;strasseM.instanceMatrix.needsUpdate=true;
+ haldeN.clear();for(const z of H.zonen){const w=(z.c1-z.c0+1)*10,t=(z.r1-z.r0+1)*10,x=z.c0*10-120+w/2,y=-(z.r0*10+t/2);z.mx=x;z.mz=y;
+  b.q(w-.5,.04,t-.5,x,0,y,z.art=='container'?'#96918a':'#6f675c');const f=z.art=='container'?'#d4b04a':'#8f897c',h=z.art=='container'?.05:1.1,d=z.art=='container'?.25:.6;
+  b.q(w-1,h,d,x,.03,y-t/2+.6,f).q(d,h,t-1,x-w/2+.6,.03,y,f).q(d,h,t-1,x+w/2-.6,.03,y,f);if(z.art=='container')b.q(w-1,h,d,x,.03,y+t/2-.6,f);
+  if(z.art=='schuett'){const g=new THREE.PlaneGeometry(w-3,t-3,26,22).rotateX(-Math.PI/2),P=g.attributes.position;for(let i=0;i<P.count;i++){const X=P.getX(i)*2/(w-3),Z=P.getZ(i)*2/(t-3),e=1-Math.pow(Math.pow(Math.abs(X),3.5)+Math.pow(Math.abs(Z),3.5),1/3.5);P.setY(i,Math.max(0,e)*(1+.12*Math.sin(P.getX(i)*1.1)*Math.cos(P.getZ(i)*.9))-.02);}g.computeVertexNormals();
+   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({roughness:1,color:z.sorte=='Kies'?'#8b877e':'#b99a5e'}));m.position.set(x,.03,y);m.castShadow=m.receiveShadow=true;gebaut.add(m);haldeN.set(z,m);}}
+ {const m=b.netz();m.castShadow=false;gebaut.add(m);}
+ for(const[k,o]of kranN)if(!H.kraene.includes(k)){S.remove(o.g);kranN.delete(k);}
+ for(const k of H.kraene)if(!kranN.has(k)){const g=new THREE.Group(),f='#b5852c',d='#33393a',u=new Bau();u.q(7,1.3,7,0,1,0,d);for(const s of[1,-1])for(const v of[1,-1])u.q(1.6,.35,1.6,s*4,0,v*4,'#55564f').q(1,.6,4,s*3.6,.9,v*2.6,d,s*v*.7);u.z(1.5,1.2,11,0,2.2,0,f,12);
+   const ob=new THREE.Group();ob.position.y=13;const o=new Bau();o.q(5,3.2,4,-1,0,0,f).q(2.4,3.4,4.2,-4,-.1,0,'#5b5d58').q(1.8,1.9,1.8,1.6,1.2,1.7,'#c9c6bc').q(1.9,1,1.9,1.7,1.7,1.7,'#1b2022').q(.9,6,.9,-1.5,3,0,f);ob.add(o.netz());
+   const arm=new Bau();for(const v of[.6,-.6])arm.q(.35,.45,1,v,-.2,.5,f);for(let i=0;i<8;i++)arm.q(1.2,.2,.02,0,0,i/8+.06,f);const a=arm.netz(),seil=new Bau().q(.12,1,.12,0,0,0,'#161616').netz(),gr=new Bau().q(2.2,1.5,2.2,0,0,0,d).netz(),sp_=new Bau().q(11.8,.4,2.2,0,0,0,'#c2561f').netz();
+   g.add(u.netz(),ob,a,seil,gr,sp_);g.position.set(wx(idx(k.c,0)),0,-5);S.add(g);kranN.set(k,{g,ob,a,seil,gr,sp:sp_,p:new THREE.Vector3(0,8,-9)});}
+ for(const m of gebaut.children)m.updateMatrixWorld();lv=-1;strassenFarbe();}
+function strassenFarbe(){let mx=60;for(const i of zellL)mx=Math.max(mx,H.feld[i].verkehr);zellL.forEach((i,k)=>{const v=H.feld[i].verkehr;if(verkehrAn)_c.setHSL(.33-.33*Math.min(1,v/mx),.6,.35);else{const a=v/(v+500);_c.set('#77787a').lerp(new THREE.Color('#3b3a39'),a*.9+.05);}strasseM.setColorAt(k,_c);});strasseM.instanceColor.needsUpdate=true;}
+/* Lagerplätze der Container */
+let lv=-1;const stapelOrt=(z,i)=>{const a=Math.floor(i/z.nb),b=i%z.nb,L=(a-(z.na-1)/2)*12.8,Q=(b-(z.nb-1)/2)*2.75;return z.quer?[z.mx+Q,z.mz+L,Math.PI/2]:[z.mx+L,z.mz+Q,0];};
+function lagerNeu(){lv=H.ladeVersion;const l=[];for(const z of H.zonen)if(z.art=='container')z.stapel.forEach((st,i)=>{const[x,y,ry]=stapelOrt(z,i);st.forEach((s,e)=>l.push({s,x,y:.05+e*2.55,z:y,ry}));});fuelle(cLager,l);for(const[,o]of schiffN)o.v=-1;zugN.v=-1;}
+/* ---------- Schiffe und Zug ---------- */
+const schiffN=new Map();
+function schiffBau(X){const g=new THREE.Group(),c=X.art=='container',L=c?110:86,B=c?11.4:9.6,sh=new THREE.Shape(),h=B/2;sh.moveTo(-L/2,-h*.8);sh.quadraticCurveTo(-L/2+2,-h,-L/2+6,-h);sh.lineTo(L/2-13,-h);sh.quadraticCurveTo(L/2-2,-h*.8,L/2,0);sh.quadraticCurveTo(L/2-2,h*.8,L/2-13,h);sh.lineTo(-L/2+6,h);sh.quadraticCurveTo(-L/2+2,h,-L/2,h*.8);
+ const ex=(t,y,f,k=1)=>{const G2=new THREE.ExtrudeGeometry(sh,{depth:t,bevelEnabled:false}).rotateX(-Math.PI/2);G2.scale(k,1,k);const m=new THREE.Mesh(G2,new THREE.MeshStandardMaterial({color:f,roughness:.7}));m.position.y=y;m.castShadow=m.receiveShadow=true;g.add(m);};
+ ex(1.2,-1.2,'#6a2a22');ex(1.9,0,c?'#2c3f4a':'#3c4a3b');const b=new Bau(),w='#d6d3c8',a=-L/2;b.q(L-30,1.1,.2,2,1.9,B/2-.7,'#8a8d84').q(L-30,1.1,.2,2,1.9,-B/2+.7,'#8a8d84').q(L-30,.06,B-1.6,2,1.86,0,'#2a2622');
+ b.q(9.5,2.3,B-2.6,a+8,1.8,0,w).q(4,2.4,4.4,a+11,4.1,0,w).q(4.1,1,4.5,a+11,5.1,0,'#1e2426').q(4.7,.15,5.2,a+11,6.5,0,'#a9a69c').q(4.2,.7,1.7,a+5.5,4.1,1.5,'#7b2c25').q(2.3,.55,1.5,a+5.3,4.8,1.5,'#1e2426').q(4,1.4,5,L/2-9,1.9,0,w);g.add(b.netz());
+ const o={g,L,B,plaetze:new Map(),v:-1};if(c){o.c=contNetz(90,g);X.loeschen.forEach((l,i)=>o.plaetze.set(l.s,X.loeschen.length-1-i));}else{const hg=new THREE.SphereGeometry(1,20,10,0,Math.PI*2,0,Math.PI/2);o.h=new THREE.Mesh(hg,new THREE.MeshStandardMaterial({color:X.vertrag.sorte=='Kies'?'#8b877e':'#b99a5e',roughness:1}));o.h.position.set(2,1.9,0);o.h.castShadow=true;g.add(o.h);o.voll=X.anBord.reduce((a,l)=>a+l.menge,0);}
+ S.add(g);schiffN.set(X,o);return o;}
+const platzX=p=>p?62:-62;
+function schiffe(dt){let n=0;for(const X of H.schiffe){if(X.zustand=='kommt')continue;const o=schiffN.get(X)||schiffBau(X);const zk=1.6+o.B/2,e=klemm((H.zeit-X.seit)/30,0,1),k=e*e*(3-2*e);let x,z;
+  if(X.zustand=='wartet'){x=-190-(n%2)*125;z=60+Math.floor(n/2)*18;n++;}else if(X.zustand=='einfahrt'){x=mix(-250,platzX(X.platz),k);z=mix(60,zk,k**2);}else if(X.zustand=='ausfahrt'){x=mix(platzX(X.platz),420,k**2);z=mix(zk,46,k);}else{x=platzX(X.platz);z=zk;}
+  o.x=x;o.z=z;o.g.position.set(x,-3.4+.05*Math.sin(H.zeit*.4),z);
+  if(o.c&&o.v!=H.ladeVersion){o.v=H.ladeVersion;const da=new Set(X.anBord.map(l=>l.s));for(const s of[...o.plaetze.keys()])if(!da.has(s))o.plaetze.delete(s);const bel=new Set(o.plaetze.values());for(const s of da)if(!o.plaetze.has(s)){let p=0;while(bel.has(p))p++;bel.add(p);o.plaetze.set(s,p);}
+   fuelle(o.c,[...o.plaetze].map(([s,p])=>({s,x:-30+(Math.floor(p/3)%6)*12.8,y:1.95+Math.floor(p/18)*2.55,z:(p%3-1)*2.7})));}
+  if(o.h){const f=X.anBord.reduce((a,l)=>a+l.menge,0)/o.voll;o.h.visible=f>.001;o.h.scale.set(26,.4+2.6*f,3.6);}}
+ for(const[X,o]of schiffN)if(!H.schiffe.includes(X)){S.remove(o.g);if(o.c)pick.splice(pick.indexOf(o.c),1);schiffN.delete(X);}}
+const zugN={g:new THREE.Group(),x:500,v:-1,l:null};{const b=new Bau();for(let i=0;i<14;i++){const x=-96+i*14.2;b.q(13.2,.4,2.3,x,1,0,'#45403a');for(const s of[4.6,-4.6])for(const o of[.9,-.9])for(const v of[.75,-.75])b.z(.45,.45,.14,x+s+o,.65,v,'#1c1a19',10,Math.PI/2);}
+ const x=111;b.q(17,1,2.8,x,.9,0,'#2a2b2b').q(5,2.6,2.9,x-1,1.9,0,'#8c3a26').q(5.1,.95,2.95,x-1,3,0,'#1c2123').q(7,1.9,2,x+5,1.9,0,'#8c3a26').q(5,1.7,2,x-6,1.9,0,'#8c3a26');zugN.g.add(b.netz());zugN.c=contNetz(20,zugN.g);zugN.k=new THREE.InstancedMesh(new THREE.BoxGeometry(12,1.6,2.2),lastM,16);zugN.k.setColorAt(0,_c.set('#fff'));zugN.g.add(zugN.k);S.add(zugN.g);}
+function zug(dt){const z=H.bahn.zug;let ziel=z.da?0:500;if(z.da){zugN.l=z.ladung;}else if(zugN.x<=0||zugN.x>500){ziel=-600;if(zugN.x<-590){zugN.x=500;zugN.l=null;zugN.v=-1;}}if(!z.da&&zugN.x>400)ziel=500;
+ zugN.x+=klemm((ziel-zugN.x),-1,1)*Math.min(Math.abs(ziel-zugN.x),dt*(30+Math.min(120,Math.abs(ziel-zugN.x))));zugN.g.position.set(zugN.x,.1,-135);zugN.g.visible=Math.abs(zugN.x)<490;
+ const L=zugN.l||[];if(zugN.v!=H.ladeVersion){zugN.v=H.ladeVersion;let i=0;const c=[],k=new Map();for(const l of L)if(l.s.art=='container')c.push({s:l.s,x:-96+(i++)*14.2,y:1.45,z:0});else k.set(l.s.sorte,(k.get(l.s.sorte)||0)+l.menge);fuelle(zugN.c,c);let n=0;for(const[so,t]of k)for(let r=t;r>0&&i<14;r-=62){_c.set(so=='Kies'?'#8b877e':'#b99a5e');zugN.k.setMatrixAt(n,_m.makeTranslation(-96+(i++)*14.2,2.1,0));zugN.k.setColorAt(n++,_c);}zugN.k.count=n;zugN.k.instanceMatrix.needsUpdate=zugN.k.instanceColor.needsUpdate=true;}}
+/* ---------- Fahrzeuge ---------- */
+const fz=new Map();
+function ortVon(v,s,ab){const p=v.pfad,f=klemm(s/ZELLE,0,p.length-1),i=Math.min(p.length-1,Math.floor(f)),a=p[i],b=p[Math.min(p.length-1,i+1)],t=f-i,x=mix(wx(a),wx(b),t),z=mix(wz(a),wz(b),t);let dx=wx(b)-wx(a),dz=wz(b)-wz(a);if(!dx&&!dz){const c=p[i-1];if(c!==undefined){dx=wx(a)-wx(c);dz=wz(a)-wz(c);}else dx=1;}const l=Math.hypot(dx,dz)||1;return[x-dz/l*ab,z+dx/l*ab];}
+function fahrzeuge(dt){const n={z:0,l:0,c:0,m:0,k:0},cont=[],ein=(m,i,x,y,z,ry)=>m.setMatrixAt(i,_m.compose(_v.set(x,y,z),_q.setFromEuler(_e.set(0,ry,0)),_s));let pk=0;
+ for(const v of H.fahrzeuge){let o=fz.get(v);const frei=v.zustand=='frei',[tx,tz]=ortVon(v,v.sicht??v.s,frei?6.2:2.4);if(!o){o={x:tx,z:tz,hx:tx+11,hz:tz};fz.set(v,o);}
+  const zx=frei?tx-(pk++)*3:tx,d=Math.hypot(zx-o.x,tz-o.z),k=d>60?1:1-Math.exp(-dt*7);o.x=mix(o.x,zx,k);o.z=mix(o.z,tz,k);let dx=o.x-o.hx,dz=o.z-o.hz,l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;o.hx=o.x-dx*11;o.hz=o.z-dz*11;const ry=-Math.atan2(dz,dx);o.ry=ry;o.dx=dx;o.dz=dz;
+  v.typ=='intern'?ein(iZug,n.z++,o.x,0,o.z,ry):ein(iLkw,n.l++,o.x,0,o.z,ry);const cx=o.x-dx*7.4,cz=o.z-dz*7.4,art=v.ladung?.s.art||v.plan[0]?.s.art||v.auflieger||'container';o.cx=cx;o.cz=cz;
+  if(art=='container'){ein(iCh,n.c++,cx,0,cz,ry);if(v.ladung)cont.push({s:v.ladung.s,x:cx,y:1.42,z:cz,ry});}else{ein(iMu,n.m++,cx,0,cz,ry);if(v.ladung){ein(iLast,n.k,cx,2.2,cz,ry);iLast.setColorAt(n.k++,_c.set(v.ladung.s.sorte=='Kies'?'#8b877e':'#b99a5e'));}}}
+ for(const v of fz.keys())if(!H.fahrzeuge.includes(v))fz.delete(v);
+ /* Krane */
+ for(const k of H.kraene){const o=kranN.get(k);if(!o)continue;const g=k.geraete[0],q=g.job,X=k.schiff&&schiffN.get(k.schiff);let ziel;const gx=o.g.position.x;const schiffP=X?[klemm(gx-X.x,-X.L/2+22,X.L/2-18)+X.x-gx,-1.2,X.z+5]:[0,4,12];let last=null;
+  if(q){const f=fz.get(q.v),p=1-g.rest/g.dauer,F=f?[f.cx-gx,2,f.cz+5]:[0,2,-10],A=q.art=='auf'?schiffP:F,B=q.art=='auf'?F:schiffP,t=p<.25?0:p>.8?1:(p-.25)/.55,e=t*t*(3-2*t),heb=Math.sin(Math.min(1,Math.max(0,p<.25?p/.25*.5:p>.8?.5+(p-.8)/.2*.5:.5))*Math.PI);ziel=[mix(A[0],B[0],e),mix(A[1],B[1],e)+heb*8+(q.s.art=='container'?2.4:1),mix(A[2],B[2],e)];if(p>.05&&p<.97)last=q.s;}
+  else ziel=[schiffP[0]*.6,8,X?schiffP[2]:9];
+  const kk=1-Math.exp(-dt*(q?10:2));o.p.x=mix(o.p.x,ziel[0],kk);o.p.y=mix(o.p.y,ziel[1],kk);o.p.z=mix(o.p.z,ziel[2],kk);let r=Math.hypot(o.p.x,o.p.z);if(r<6){const w=o.p.x>=0?1:-1;o.p.x+=w*(6-r)*.8;r=Math.max(6,Math.hypot(o.p.x,o.p.z));}
+  const wi=Math.atan2(o.p.x,o.p.z);o.ob.rotation.y=wi-Math.PI/2;const hy=27,L=Math.hypot(r,hy-14);o.a.position.set(0,14.5,0);o.a.rotation.set(-Math.atan2(hy-14,r),wi,0,'YXZ');o.a.scale.set(1,1,L);const c=k.schiff?.art!='schuett';o.gr.visible=!c;o.sp.visible=c;o.gr.position.copy(o.p);o.sp.position.copy(o.p);o.seil.position.set(o.p.x,o.p.y+.5,o.p.z);o.seil.scale.y=Math.max(.1,hy-o.p.y);
+  if(last?.art=='container')cont.push({s:last,x:gx+o.p.x,y:o.p.y-2.5,z:-5+o.p.z,ry:0});}
+ fuelle(cFahrt,cont);iZug.count=n.z;iLkw.count=n.l;iCh.count=n.c;iMu.count=n.m;iLast.count=n.k;
+ /* Geräte in den Lagern */
+ let a=0,b=0;for(const z of H.zonen)z.geraete.forEach((g,i)=>{let zx,zz,ry=-Math.PI/2;if(z.art=='container'){if(g.job&&g.stapel!==undefined){const[x,y]=stapelOrt(z,g.stapel);zx=x;zz=y+(z.quer?0:7);if(z.quer){zx=x-7;zz=y;ry=0;}ry=z.quer?0:Math.PI/2;}else{zx=z.mx-(z.c1-z.c0+1)*5+5+i*6;zz=-z.r0*10-2;ry=Math.PI/2;}}else{const w=(z.c1-z.c0+1)*5;const s=g.job?Math.sin(H.zeit*2.2)*3:0;zx=z.mx-w+7+i*7;zz=-z.r0*10-1+s;ry=Math.PI/2;}
+  g.x=mix(g.x??zx,zx,1-Math.exp(-dt*4));g.z=mix(g.z??zz,zz,1-Math.exp(-dt*4));z.art=='container'?ein(iSt,a++,g.x,0,g.z,ry):ein(iLa,b++,g.x,0,g.z,ry);});
+ iSt.count=a;iLa.count=b;for(const m of[iZug,iLkw,iCh,iMu,iLast,iSt,iLa])m.instanceMatrix.needsUpdate=true;iLast.instanceColor.needsUpdate=true;
+ for(const[z,m]of haldeN){const f=H.inhalt(z)/z.kap;m.visible=f>.002;const g=.4+.6*Math.min(1,Math.sqrt(f*1.6));m.scale.set(g,.4+7*Math.pow(f,.6),g);}}
+/* ---------- Deko ---------- */
+const DEKO={Baum:()=>new Bau().z(.3,.2,3,0,0,0,'#4a3c30',7).geo(new THREE.IcosahedronGeometry(2.2,1),new THREE.Matrix4().makeTranslation(0,4.2,0),'#55692f').geo(new THREE.IcosahedronGeometry(1.5,1),new THREE.Matrix4().makeTranslation(1.2,3.4,.8),'#4b5e2b'),
+ Lichtmast:()=>new Bau().z(.3,.16,18,0,0,0,'#8b9089',8).q(2.6,.3,.8,0,18,0,'#d9d6cc'),Paletten:()=>{const b=new Bau();for(let k=0;k<3;k++)for(let i=0;i<5+k*2;i++)b.q(1.2,.1,.9,k*1.5,i*.15,k%2*.4,i%2?'#8a7355':'#6d5a42');return b;},
+ Schuppen:()=>new Bau().q(12,4.5,8,0,0,0,'#7d8078').q(12.6,.3,4.6,0,4.9,2,'#6b4438',0,.16).q(12.6,.3,4.6,0,4.9,-2,'#6b4438',0,-.16).q(3,3.2,.1,-2,0,4.02,'#4a4e4c').q(1.6,1,.1,3,2,4.02,'#1e2629')};
+const dekoM=stahl.clone(),deko=new THREE.Group();S.add(deko);let dekoArt='Baum',dekoGeist=null;
+const setzDeko=(a,x,z,ry)=>{const m=DEKO[a]().netz(dekoM);m.position.set(x,0,z);m.rotation.y=ry;m.userData.deko=a;deko.add(m);};for(const[a,x,z,r]of[['Schuppen',95,-105,0],['Lichtmast',8,-24,0],['Lichtmast',-100,-24,0],['Paletten',84,-96,.3],['Baum',-108,-122,0],['Baum',-96,-125,1],['Baum',-101,-116,2]])setzDeko(a,x,z,r);
+/* ---------- Kamera ---------- */
+const ka={x:0,z:-45,b:150,az:.5,ne:34},cam=new THREE.PerspectiveCamera(50,1,1,3000);let mit=null,flug=null;
+const links=()=>innerWidth>760?165:0;
+function kamera(){const w=innerWidth,h=innerHeight;cam.aspect=w/h;cam.setViewOffset(w,h,-links(),innerWidth>760?0:h*.16,w,h);
+ if(mit){const o=fz.get(mit);if(!o){mit=null;}else{cam.position.set(o.x-o.dx*2+o.dx*4.8,3.1,o.z-o.dz*2+o.dz*4.8);cam.lookAt(o.x+o.dx*40,.5,o.z+o.dz*40);cam.near=.3;cam.updateProjectionMatrix();cam.updateMatrixWorld();return;}}
+ const n=ka.ne*Math.PI/180,d=ka.b/2/Math.tan(25*Math.PI/180);cam.near=Math.max(.5,d*.03);cam.position.set(ka.x+Math.sin(ka.az)*Math.cos(n)*d,Math.max(.8,Math.sin(n)*d),ka.z+Math.cos(ka.az)*Math.cos(n)*d);cam.up.set(0,1,0);cam.lookAt(ka.x,0,ka.z);cam.updateProjectionMatrix();cam.updateMatrixWorld();}
+const strahl=new THREE.Raycaster(),ebene=new THREE.Plane(new THREE.Vector3(0,1,0),0),_p=new THREE.Vector2();
+const ziele=(x,y)=>strahl.setFromCamera(_p.set(x/innerWidth*2-1,1-y/innerHeight*2),cam);
+const punkt=(x,y)=>{ziele(x,y);return strahl.ray.intersectPlane(ebene,new THREE.Vector3());};
+const zelle=p=>{if(!p)return -1;const c=Math.floor((p.x+120)/10),r=Math.floor(-p.z/10);return c>=0&&c<BREIT&&r>=0&&r<TIEF?idx(c,r):-1;};
+const grenze=()=>{ka.x=klemm(ka.x,-220,220);ka.z=klemm(ka.z,-190,110);ka.b=klemm(ka.b,8,420);ka.ne=klemm(ka.ne,3,89);};
+const hin=(x,z,b)=>{mit=null;flug={t:0,a:{...ka},b:{x,z,b:b||ka.b}};};
+/* ---------- Bauen ---------- */
+const WZ={strasse:['Straße',euro(PREIS.strasse)+' je Feld','Ziehen, um eine Straße zu verlegen. Straßen verbinden alles mit der Einfahrt rechts.'],container:['Containerlager','ab '+euro(PREIS.geraet+2*PREIS.zelle),'Fläche aufziehen. Ein Stapler ist dabei. Das Lager muss an eine Straße grenzen.'],schuett:['Halde','ab '+euro(PREIS.geraet+2*PREIS.zelle),'Fläche für Kies oder Sand aufziehen. Ein Radlader ist dabei. Die Halde muss an eine Straße grenzen.'],kran:['Kran',euro(PREIS.kran),'An die Kaikante setzen. Linke Hälfte: Liegeplatz 1, rechte Hälfte: Liegeplatz 2. Dahinter muss eine Straße liegen.'],zugm:['Zugmaschine',euro(PREIS.zugmaschine),''],deko:['Deko',euro(PREIS.deko),'Frei setzen, auch hinter Gebäuden. Taste R dreht.'],weg:['Abriss','','Anklicken, was weg soll. Lager müssen leer sein.']};
+let wz_=null,start=-1,maus=null,dreh=0,hinweis='',hinweisBis=0;const geist=new THREE.InstancedMesh(new THREE.PlaneGeometry(9.7,9.7).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({transparent:true,opacity:.55,depthTest:false}),400);geist.setColorAt(0,_c.set('#fff'));geist.count=0;geist.renderOrder=5;geist.frustumCulled=false;S.add(geist);
+const sag=t=>{hinweis=t;hinweisBis=performance.now()+1800;};
+function linie(a,b){const l=[],c0=sp(a),r0=ze(a),c1=sp(b),r1=ze(b),w=Math.abs(c1-c0)>=Math.abs(r1-r0);const h=r=>{for(let c=Math.min(c0,c1);c<=Math.max(c0,c1);c++)l.push(idx(c,r));},v=c=>{for(let r=Math.min(r0,r1);r<=Math.max(r0,r1);r++)l.push(idx(c,r));};w?(h(r0),v(c1)):(v(c0),h(r1));return[...new Set(l)];}
+function plan(){const i=zelle(maus);if(!wz_||!maus||wz_=='deko'||wz_=='zugm')return null;const a=start>=0?start:i;if(i<0)return null;
+ if(wz_=='strasse'){const l=linie(a,i),neu=l.filter(k=>!H.feld[k]),im=l.filter(k=>H.feld[k]&&H.feld[k].typ!='strasse');const p=neu.length*PREIS.strasse;return{l,schlecht:im,preis:p,ok:neu.length>0&&H.kann(p),text:`${neu.length} Felder, ${euro(p)}`,tu:()=>neu.forEach(k=>H.setzeStrasse(k))};}
+ if(wz_=='kran'){const c=sp(i),k=idx(c,0),p=!H.feld[k],s=H.nachbarn(k).some(n=>H.feld[n]?.typ=='strasse');return{l:[k],schlecht:p?[]:[k],preis:PREIS.kran,ok:p&&H.kann(PREIS.kran),text:`Liegeplatz ${c<12?1:2}, ${euro(PREIS.kran)}${s?'':'. Hier fehlt noch eine Straße.'}`,tu:()=>H.baueKran(c)};}
+ if(wz_=='weg')return{l:[i],schlecht:H.feld[i]?[i]:[],preis:0,ok:true,text:H.feld[i]?.o?.name||(H.feld[i]?.typ=='strasse'?'Straße':''),tu:()=>{ziele(...mausP);const d=strahl.intersectObjects(deko.children)[0];if(d){deko.remove(d.object);return;}const t=H.abriss(i);if(t)sag(t);}};
+ const c0=Math.min(sp(a),sp(i)),c1=Math.max(sp(a),sp(i)),r0=Math.min(ze(a),ze(i)),r1=Math.max(ze(a),ze(i)),l=[];for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)l.push(idx(c,r));const sch=l.filter(k=>H.feld[k]||ze(k)<1||ze(k)>=GLEIS),p=H.zonePreis(c0,r0,c1,r1),ok=H.zonePasst(c0,r0,c1,r1);
+ const L=Math.max(c1-c0,r1-r0)*10+10,B=Math.min(c1-c0,r1-r0)*10+10,kap=wz_=='container'?Math.floor((L-1)/12.8)*Math.floor((B-1)/2.75)*3+' Container':l.length*250+' t',s=l.some(k=>H.nachbarn(k).some(n=>H.feld[n]?.typ=='strasse'));
+ return{l,schlecht:sch,preis:p,ok:ok&&H.kann(p),text:l.length<2?'Mindestens zwei Felder aufziehen':`${kap}, ${euro(p)}${s?'':'. Hier fehlt noch eine Straße.'}`,tu:()=>{const z=H.baueZone(wz_,c0,r0,c1,r1);if(z){waehle(z);}}};}
+function geistNeu(){const p=plan();geist.count=0;if(p){geist.count=p.l.length;p.l.forEach((k,i)=>{geist.setMatrixAt(i,_m.makeTranslation(wx(k),.12,wz(k)));geist.setColorAt(i,_c.set(p.schlecht.includes(k)||!p.ok&&wz_!='weg'?'#d2543c':wz_=='weg'?'#d2943c':'#7fc48a'));});geist.instanceMatrix.needsUpdate=geist.instanceColor.needsUpdate=true;}
+ if(wz_=='deko'&&maus){if(!dekoGeist||dekoGeist.userData.a!=dekoArt){if(dekoGeist)S.remove(dekoGeist);dekoGeist=DEKO[dekoArt]().netz(new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,opacity:.65}));dekoGeist.userData.a=dekoArt;S.add(dekoGeist);}dekoGeist.visible=true;dekoGeist.position.set(maus.x,0,maus.z);dekoGeist.rotation.y=dreh;}else if(dekoGeist)dekoGeist.visible=false;
+ const t=performance.now()<hinweisBis?hinweis:!wz_?'':p&&p.text&&!(p.preis&&!H.kann(p.preis))?p.text:p&&p.preis?`Zu wenig Geld: ${p.text}`:WZ[wz_][2];if($('hinweis').textContent!=t)$('hinweis').textContent=t;}
+function werkzeug(w){if(w=='zugm'){if(H.kaufeZugmaschine())sag('Zugmaschine gekauft');else sag('Zu wenig Geld für eine Zugmaschine');return;}wz_=wz_==w?null:w;start=-1;mit=null;canvas.style.cursor=wz_?'crosshair':'grab';dekoM.transparent=!!wz_;dekoM.opacity=wz_&&wz_!='deko'&&wz_!='weg'?.35:1;dekoM.needsUpdate=true;knoepfe();}
+function knoepfe(){$('werkzeug').innerHTML=Object.entries(WZ).map(([k,[n,p]])=>`<button data-w="${k}" aria-pressed="${wz_==k}">${n}<small>${p||'&nbsp;'}</small></button>`).join('')+(wz_=='deko'?Object.keys(DEKO).map(d=>`<button data-d="${d}" aria-pressed="${d==dekoArt}">${d}<small>&nbsp;</small></button>`).join(''):'');}
+$('werkzeug').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d){dekoArt=b.dataset.d;knoepfe();}else werkzeug(b.dataset.w);b.blur();};
+/* ---------- Auswahl ---------- */
+let auswahl=null,reiter='ziele';
+function waehle(o){auswahl=o;if(o){reiter='wahl';$('tafel').classList.remove('zu');$('bau').classList.remove('zu');}lv=-1;tafel(true);}
+function klick(x,y){ziele(x,y);const h=strahl.intersectObjects(pick,false)[0],pt=punkt(x,y);let best=h?h.distance:1e9,o=h?h.object.userData.l[h.instanceId]:null;
+ for(const[v,f]of fz){const d=strahl.ray.distanceToPoint(_v.set(f.x-f.dx*4,1.6,f.z-f.dz*4));const e=cam.position.distanceTo(_v);if(d<3&&e<best+4&&!(o&&v.ladung?.s!=o)){o=v;best=e;}}
+ if(!o)for(const[k,n]of kranN){_v.set(n.g.position.x,9,-5);if(strahl.ray.distanceToPoint(_v)<5){o=k;}}
+ if(!o)for(const[X,n]of schiffN){const p=pt&&strahl.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),2),new THREE.Vector3());if(p&&Math.abs(p.x-n.x)<n.L/2&&Math.abs(p.z-n.z)<n.B/2+1)o=X;}
+ if(!o){const i=zelle(pt);if(i>=0){const f=H.feld[i];if(f?.typ=='gleis')o=H.bahn;else if(f?.o)o=f.o;}}waehle(o);}
+/* ---------- Eingabe ---------- */
+const fi=new Map();let weit=0,mausP=[0,0];
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);fi.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button});weit=0;flug=null;if(fi.size>1)start=-1;mausP=[e.clientX,e.clientY];maus=punkt(...mausP);if(wz_&&e.button==0&&fi.size==1&&!e.altKey)start=zelle(maus);});
+canvas.addEventListener('pointermove',e=>{const x=e.clientX,y=e.clientY,f=fi.get(e.pointerId);mausP=[x,y];maus=punkt(x,y);if(!f)return;const dx=x-f.x,dy=y-f.y;weit+=Math.abs(dx)+Math.abs(dy);const m=ka.b/innerHeight,sch=(a,b)=>{const c=Math.cos(ka.az),n=Math.sin(ka.az),q=b/Math.max(.35,Math.sin(ka.ne*Math.PI/180));ka.x-=(a*c+q*n)*m;ka.z-=(-a*n+q*c)*m;};
+ if(fi.size==2){const g=[...fi].find(([i])=>i!=e.pointerId)[1],d0=Math.hypot(f.x-g.x,f.y-g.y),d1=Math.hypot(x-g.x,y-g.y),w=Math.atan2(y-g.y,x-g.x)-Math.atan2(f.y-g.y,f.x-g.x);ka.az+=Math.atan2(Math.sin(w),Math.cos(w));ka.b*=d0/Math.max(1,d1);sch(dx/2,dy/2);}
+ else if(f.b==2||e.shiftKey){ka.az-=dx*.006;ka.ne+=dy*.25;}else if(f.b==1||!wz_||e.altKey)sch(dx,dy);f.x=x;f.y=y;grenze();});
+const los=e=>{const f=fi.get(e.pointerId);fi.delete(e.pointerId);if(!f||e.type=='pointercancel')return;if(f.b==0&&fi.size==0){if(wz_=='deko'&&weit<8&&maus){if(H.kann(PREIS.deko)){H.buche('Bau',-PREIS.deko);setzDeko(dekoArt,maus.x,maus.z,dreh);}}else if(wz_&&start>=0){const p=plan();if(p){if(p.ok)p.tu();else sag(p.preis&&!H.kann(p.preis)?'Zu wenig Geld: '+euro(p.preis):p.schlecht.length?'Hier ist kein Platz':p.text);}}else if(!wz_&&weit<6)klick(e.clientX,e.clientY);}start=-1;};
+canvas.addEventListener('pointerup',los);canvas.addEventListener('pointercancel',los);canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('wheel',e=>{e.preventDefault();flug=null;const f=Math.exp(klemm(e.deltaY*(e.deltaMode?20:1),-60,60)*.0028),a=punkt(e.clientX,e.clientY);ka.b*=f;grenze();if(a&&a.distanceTo(cam.position)<ka.b*4){ka.x+=(a.x-ka.x)*(1-f);ka.z+=(a.z-ka.z)*(1-f);grenze();}},{passive:false});
+const ta=new Set();let vorDrauf=null;addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();ta.add(k);if(k=='escape'){if(mit)mit=null;else if(wz_)werkzeug(wz_);else waehle(null);}
+ if(k=='t'){if(vorDrauf===null){vorDrauf=ka.ne;ka.ne=89;}else{ka.ne=vorDrauf;vorDrauf=null;}}if(k=='r')dreh+=Math.PI/8;if(k==' '){e.preventDefault();tempo=tempo?0:letztes;tempoZ();}const n=+k;if(n>=1&&n<=7)werkzeug(Object.keys(WZ)[n-1]);});addEventListener('keyup',e=>ta.delete(e.key.toLowerCase()));addEventListener('blur',()=>ta.clear());
+let tempo=1,letztes=1;const tempoZ=()=>document.querySelectorAll('#tempo button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t==tempo));
+$('tempo').onclick=e=>{const b=e.target.closest('button');if(!b)return;tempo=+b.dataset.t;if(tempo)letztes=tempo;tempoZ();b.blur();};
+/* ---------- Tafel ---------- */
+const REITER={ziele:'Ziele',schiffe:'Schiffe',vertrag:'Verträge',eng:'Engpässe',geld:'Geld',wahl:'Auswahl'};
+const farbe=w=>`<span class="punkt" style="background:var(--${w})"></span>`,zeile=(a,b,c='')=>`<div class="zeile"><span>${a}</span><span class="${c}">${b}</span></div>`,balken=f=>`<div class="balken"><i style="width:${Math.round(klemm(f,0,1)*100)}%"></i></div>`;
+const aktive=()=>H.vertraege.filter(v=>v.aktiv).length;
+const ZIELE=[['Vertrag mit der Rheinlinie annehmen','Reiter Verträge. Das erste Containerschiff kommt 14 Stunden später, vorher bringen Lkw schon Container für den Rhein.',()=>H.vertraege[1].aktiv],
+ ['25 Sendungen liefern','Klick zwischendurch auf einen Container, um seinen Plan zu sehen.',()=>H.zahl.fertig>=25],
+ ['Zweiten Liegeplatz in Betrieb nehmen','Ein Kran in der rechten Hälfte der Kaikante, mit Straße dahinter.',()=>H.kraene.some(k=>k.platz==1&&H.zugaenge(k).length)],
+ ['Sandkontor Main annehmen','Sand und Kies dürfen sich nicht mischen, du brauchst eine zweite Halde.',()=>H.vertraege[2].aktiv],
+ ['Alle vier Verträge bedienen, 90 % pünktlich','Achte auf Engpässe: Fahrzeuge, Lagerplatz, Geräte, Straßen.',()=>aktive()==4&&H.quote()>=.9&&H.zahl.fertig>150]];const geschafft=new Set();
+const zust={kommt:'kommt',wartet:'wartet auf dem Fluss',einfahrt:'legt an',liegt:'liegt am Kai',ausfahrt:'legt ab'};
+const T={
+ ziele:()=>`<h2>Ziele</h2>${ZIELE.map(([n,t],i)=>`<div class="block"><b class="${geschafft.has(i)?'gruen':''}">${geschafft.has(i)?'Geschafft: ':''}${n}</b>${geschafft.has(i)?'':`<span class="leise">${t}</span>`}</div>`).join('')}<h3>So läuft es</h3><p class="leise">Ein Schiff legt an, der Kran lädt auf Zugmaschinen, die bringen alles ins Lager. Von dort geht es mit Lkw, Bahn oder Schiff weiter. Jede Sendung hat eine Frist.</p><h3>Bedienung</h3><p class="leise">Ziehen verschiebt, rechte Maustaste, Q und E drehen, Mausrad zoomt. T wechselt in die Draufsicht, Leertaste hält die Zeit an, Esc legt das Werkzeug weg.</p><div class="wahl"><button data-tu="farbe">${farbArt=='weiter'?'Container in echten Farben':'Container nach Weiterreise färben'}</button><button data-tu="verkehr" aria-pressed="${verkehrAn}">Verkehr anzeigen</button></div>${farbArt=='weiter'?`<p>${farbe('lkw')}Lkw &nbsp; ${farbe('bahn')}Bahn &nbsp; ${farbe('schiff')}Schiff</p>`:''}<div class="wahl"><button data-tu="neu">Neu beginnen</button><button data-tu="leer">Leeres Gelände</button></div>`,
+ schiffe:()=>{const z=H.bahn.zug;return`<h2>Schiffe und Züge</h2>${[...H.schiffe].sort((a,b)=>a.ankunft-b.ankunft).map(X=>{const n=X.loeschen.length,fe=X.exp.filter(s=>s.ort!='schiff').length;return`<div class="block"><b>${X.name}</b>${zust[X.zustand]}${X.zustand=='kommt'?' am '+wann(X.ankunft):''}<br><span class="leise">${X.art=='container'?`${X.zustand=='kommt'?X.anBord.length:n} zu löschen, ${fe} zu laden`:`${(X.zustand=='kommt'?X.anBord.reduce((a,l)=>a+l.menge,0):n*25)} t ${X.vertrag.sorte} zu löschen`}</span>${X.zustand!='kommt'?`<br><span class="${H.zeit>X.frist?'rot':'leise'}">Fertig bis ${wann(X.frist)}</span>`:''}</div>`;}).join('')||'<p class="leise">Kein Schiff angemeldet. Nimm einen Vertrag an.</p>'}<div class="block"><b>Güterzug</b>${z.da?'steht bereit':'kommt '+wann(z.an)}, Abfahrt ${uhr(z.ab)}<br><span class="leise">${Math.ceil(z.ladung.reduce((a,l)=>a+(l.s.art=='container'?1:.4),0))} von ${z.plaetze} Wagen beladen</span></div>`;},
+ vertrag:()=>`<h2>Verträge</h2>${H.vertraege.map(v=>{const a=H.angebot(v);return`<div class="block"><b>${v.name}</b>${v.art=='container'?`${v.imp} Container bringen, ${v.exp} abholen`:`${v.tonnen} t ${v.sorte}`}<br><span class="leise">alle ${v.alle} Stunden, höchstens ${v.liegezeit} Stunden Liegezeit${v.bahn?`, etwa ${Math.round(v.bahn*100)} % mit der Bahn weiter`:''}</span><div class="wahl" style="margin:8px 0 0">${v.aktiv?`<button data-tu="kuendige" data-i="${v.id}">Kündigen</button>`:`<button data-tu="nimm" data-i="${v.id}" ${a?'':'disabled'}>${a?'Annehmen':`Ab ${v.ab.n} Lieferungen und ${v.ab.p*100} % pünktlich`}</button>`}</div></div>`;}).join('')}`,
+ eng:()=>{const l=H.engpaesse(),i=H.imHafen(),b=H.bilanz;return`<h2>Engpässe</h2>${l.map((e,k)=>`<div class="block"><b>${e.name}</b><span class="leise">${e.text}</span>${balken(e.wert/400)}${e.o&&e.o!='tor'&&e.o!='kai'?`<button data-tu="zeig" data-i="${k}">Hinsehen</button>`:''}</div>`).join('')||'<p class="leise">Gerade läuft alles ohne größere Wartezeiten.</p>'}${H.vorTor.length?`<h3>Vor der Einfahrt warten ${H.vorTor.length} Lkw</h3><p class="leise">${[...new Set(H.vorTor.map(e=>e.grund).filter(Boolean))].slice(0,3).join('. ')}</p>`:''}
+  <h3>Ladungsbilanz</h3>${zeile('','Container / Tonnen','leise')}${zeile('Angekommen',b.container.an+' / '+b.tonnen.an)}${zeile('Weitergefahren',b.container.ab+' / '+b.tonnen.ab)}${zeile('Gerade im Hafen',i.container+' / '+i.tonnen)}${zeile('Umgestapelt',H.umstapler+' mal')}${H.lkwZeit?zeile('Lkw auf dem Gelände',Math.round(H.lkwZeit)+' min'):''}<h3>Meldungen</h3>${H.meldungen.slice(0,8).map(m=>`<div class="block"><span class="leise">${wann(m.zeit)}</span><br><span class="${m.schlimm?'rot':''}">${m.text}</span></div>`).join('')}`;},
+ geld:()=>`<h2>Geld</h2>${H.konto.slice(0,4).map(k=>{const s=o=>Object.values(o).reduce((a,b)=>a+b,0);return`<h3>Tag ${k.tag+1}</h3>${Object.entries(k.ein).map(([n,b])=>zeile(n,'+'+euro(b))).join('')}${Object.entries(k.aus).map(([n,b])=>zeile(n,'−'+euro(b))).join('')}${zeile('<b>Ergebnis</b>',euro(s(k.ein)-s(k.aus)),s(k.ein)>=s(k.aus)?'gruen':'rot')}`;}).join('')}<p class="leise" style="margin-top:12px">Preise und Erlöse sind Platzhalter.</p>`,
+ wahl:()=>{const o=auswahl;if(!o)return'<h2>Auswahl</h2><p class="leise">Klick auf einen Container, ein Fahrzeug, einen Kran, ein Lager, ein Schiff oder das Gleis.</p>';
+  if(o.verlauf)return sendung(o);if(o.typ=='intern'||o.typ=='lkw'){if(!H.fahrzeuge.includes(o))return'<h2>Lkw</h2><p class="leise">Hat das Gelände verlassen.</p>';const p=o.plan[0];return`<h2>${o.name}</h2><p>${o.zustand=='frei'?'Wartet auf Arbeit':o.zustand=='verirrt'?`<span class="rot">${o.grund}</span>`:o.zustand=='wartet'?'Wartet an '+p.st.name:o.zustand=='dran'?'Wird bedient an '+p.st.name:o.ziel=='tor'?'Fährt hinaus':'Fährt zu '+p?.st.name}</p>${o.ladung?`<h3>Ladung</h3>${o.ladung.s.art=='container'?sendung(o.ladung.s):`<p>${o.ladung.menge} t ${o.ladung.s.name}</p>`}`:''}<div class="wahl"><button data-tu="mit">Mitfahren</button></div>`;}
+  if(o.vertrag)return`<h2>${o.name}</h2><p>${H.schiffe.includes(o)?zust[o.zustand]:'ist abgefahren'}</p>${zeile('Angekommen',wann(o.ankunft))}${zeile('Fertig bis',wann(o.frist),H.zeit>o.frist?'rot':'')}${zeile('Noch zu löschen',o.art=='container'?o.loeschen.length:o.loeschen.length*25+' t')}${zeile('Noch zu laden',o.exp.filter(s=>s.ort!='schiff').length)}${zeile('Vertragsstrafe',euro(o.strafe*350))}`;
+  const w=o.warte.length,ge=o.art=='container'?'Stapler':o.art=='schuett'?'Radlader':o.art=='bahn'?'Verladegerät':'';const kauf=ge?`<div class="wahl"><button data-tu="geraet" ${o.geraete.length>=4||!H.kann(PREIS.geraet)?'disabled':''}>${ge} kaufen, ${euro(PREIS.geraet)}</button></div>`:'';
+  if(o.art=='kran')return`<h2>${o.name}</h2>${zeile('Liegeplatz',o.platz+1)}${zeile('Schiff',o.schiff?.name||'keins')}${zeile('Fahrzeuge am Kran',w+(o.geraete[0].job?1:0))}${o.grund?`<p class="rot" style="margin-top:10px">${o.grund}</p>`:''}`;
+  if(o.art=='bahn')return`<h2>${o.name}</h2>${zeile('Zug',o.zug.da?'steht bereit':'kommt '+uhr(o.zug.an))}${zeile('Abfahrt',uhr(o.zug.ab))}${zeile('Geräte',o.geraete.length)}${zeile('Fahrzeuge warten',w)}${o.grund?`<p class="rot">${o.grund}</p>`:''}${kauf}`;
+  if(!H.zonen.includes(o))return'<h2>Auswahl</h2>';const i=H.inhalt(o),k=H.kapazitaet(o),str=H.zugaenge(o).length?'':'<p class="rot">Keine Straße zur Einfahrt</p>',wa=(n,f,l)=>`<h3>${n}</h3><div class="wahl">${l.map(([a,b])=>`<button data-tu="setz" data-f="${f}" data-v="${a}" aria-pressed="${o[f]==a}">${b}</button>`).join('')}</div>`;
+  if(o.art=='container')return`<h2>${o.name}</h2>${str}${i} von ${k} Containern${balken(i/k)}${zeile('Stapler',o.geraete.length)}${zeile('Fahrzeuge warten',w)}${zeile('Umgestapelt',o.umstapler+' mal')}${wa('Für Container mit','fuer',[['alle','Alles'],['lkw','Lkw'],['bahn','Bahn'],['schiff','Schiff']])}${wa('So wird gestapelt','regel',[['flach','Möglichst flach'],['zeit','Nach Abholzeit'],['voll','Reihe voll machen']])}${wa('Höchstens übereinander','hoehe',[1,2,3,4].map(n=>[n,n]))}${kauf}`;
+  return`<h2>${o.name}</h2>${str}${i} von ${k} t${balken(i/k)}${zeile('Radlader',o.geraete.length)}${zeile('Fahrzeuge warten',w)}${wa('Sorte'+(i||o.geplant?' (änderbar, wenn leer)':''),'sorte',[['Kies','Kies'],['Sand','Sand']])}<h3>Partien</h3>${[...o.partien].map(([s,t])=>`<div class="block"><b>${farbe(s.weiter)}${s.nach}</b>${t} t hier, ${s.menge} t insgesamt<br><span class="${H.zeit>s.frist?'rot':'leise'}">mit ${WEITER[s.weiter]} bis ${wann(s.frist)}</span></div>`).join('')||'<p class="leise">Leer</p>'}${kauf}`;}};
+function sendung(s){const t=H.tiefe(s);return`<h2>${s.name}</h2>${zeile('Von',s.von)}${zeile('Nach',s.nach)}${zeile('Weiter mit',farbe(s.weiter)+WEITER[s.weiter])}${zeile(s.weiter=='lkw'?'Abholung':'Abfahrt',wann(s.abgang))}${zeile('Frist',wann(s.frist),H.zeit>s.frist?'rot':'')}${s.ort=='zone'?zeile('Darüber liegen',t?t+' Container':'keine',t?'rot':''):''}${s.umgestapelt?zeile('Umgestapelt',s.umgestapelt+' mal'):''}<h3>Weg</h3>${s.verlauf.map(([z,x])=>`<div class="block"><span class="leise">${wann(z)}</span><br>${x}</div>`).join('')||'<p class="leise">Noch nicht da</p>'}`;}
+let letzte='',gedrueckt=false,letzterR='';function tafel(neu){if(gedrueckt&&!neu)return;const h=T[reiter]();if(h!=letzte){letzte=h;const y=$('inhalt').scrollTop;$('inhalt').innerHTML=h;$('inhalt').scrollTop=letzterR==reiter?y:0;letzterR=reiter;}
+ const r=Object.entries(REITER).map(([k,n])=>`<button role="tab" data-r="${k}" aria-selected="${k==reiter}">${n}</button>`).join('')+'<button id="klapp" aria-label="Tafel ein- oder ausklappen">▾</button>';if($('reiter').dataset.h!=r){$('reiter').innerHTML=r;$('reiter').dataset.h=r;}}
+$('reiter').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='klapp'){$('tafel').classList.toggle('zu');$('bau').classList.toggle('zu');return;}reiter=b.dataset.r;$('tafel').classList.remove('zu');$('bau').classList.remove('zu');tafel(true);};
+$('inhalt').addEventListener('pointerdown',()=>gedrueckt=true);addEventListener('pointerup',()=>setTimeout(()=>gedrueckt=false,0));
+function anfang(leer){H=new Hafen(1+Math.floor(Math.random()*1e6),leer);window.TEST.H=H;for(const[,o]of schiffN){S.remove(o.g);if(o.c)pick.splice(pick.indexOf(o.c),1);}schiffN.clear();for(const[,o]of kranN)S.remove(o.g);kranN.clear();fz.clear();auswahl=mit=null;geschafft.clear();bv=lv=-1;zugN.x=500;zugN.l=null;zugN.v=-1;sagt=null;}
+$('inhalt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;switch(d.tu){case'farbe':farbArt=farbArt=='weiter'?'echt':'weiter';lv=-1;break;case'verkehr':verkehrAn=!verkehrAn;strassenFarbe();break;case'neu':anfang(false);break;case'leer':anfang(true);break;case'nimm':H.nimmVertrag(+d.i);break;case'kuendige':H.kuendige(+d.i);break;case'mit':mit=auswahl;if(wz_)werkzeug(wz_);sag('Esc: aussteigen');break;case'geraet':H.kaufeGeraet(auswahl);break;
+  case'setz':{const o=auswahl;if(d.f=='sorte'){if(H.inhalt(o)||o.geplant){sag('Erst muss die Halde leer sein');break;}o.sorte=d.v;bv=-1;}else o[d.f]=d.f=='hoehe'?+d.v:d.v;break;}
+  case'zeig':{const o=H.engpaesse()[+d.i]?.o;if(!o)break;const f=fz.get(o);if(o.zelle!==undefined&&!f)hin(wx(o.zelle),wz(o.zelle),70);else if(f)hin(f.x,f.z,50);else if(o.art=='kran'){hin(wx(idx(o.c,0)),-8,80);waehle(o);}else if(o.art=='bahn'){hin(0,-130,130);waehle(o);}else if(o.mx!==undefined){hin(o.mx,o.mz,80);waehle(o);}break;}}tafel(true);};
+/* Schilder */
+const schilder=[];function beschriften(){let n=0;const zeig=(x,y,z,t,not)=>{_v.set(x,y,z).project(cam);if(Math.abs(_v.z)>1)return;const X=(_v.x+1)/2*innerWidth,Y=(1-_v.y)/2*innerHeight;if(X<(innerWidth>760?350:20)||X>innerWidth-30||Y<60||Y>innerHeight-90)return;let e=schilder[n];if(!e){e=document.createElement('div');document.body.append(e);schilder.push(e);}n++;e.className='schild'+(not?' not':'');if(e.textContent!=t)e.textContent=t;e.style.display='';e.style.transform=`translate(${Math.round(X)}px,${Math.round(Y)}px) translate(-50%,-100%)`;};
+ if(!mit&&ka.b<330){for(const z of H.zonen){const s=H.zugaenge(z).length,w=z.warte.length;zeig(z.mx,z.art=='container'?z.hoehe*2.6+3:9,z.mz,`${z.art=='container'?z.name.replace('Container',''):z.sorte} ${H.inhalt(z)}/${H.kapazitaet(z)}${s?w>2?`, ${w} warten`:'':', keine Straße'}`.replace(/^l/,'L'),!s||w>2);}
+  for(const k of H.kraene)if(k.grund&&(k.gz=(k.gz||0)+1)>40||k.warte.length>2)zeig(wx(idx(k.c,0)),30,-5,k.warte.length>2?k.warte.length+' warten am '+k.name:k.grund,true);else if(!k.grund)k.gz=0;if(H.vorTor.length)zeig(125,5,-75,H.vorTor.length+' Lkw warten draußen',H.vorTor.length>6);}
+ for(let i=n;i<schilder.length;i++)schilder[i].style.display='none';}
+/* ---------- Ablauf ---------- */
+const groesse=()=>R.setSize(innerWidth,innerHeight,false);addEventListener('resize',groesse);groesse();
+let alt=performance.now(),rest=0,takt=0,sagt=null,sagBis=0;
+function bild(dt){rest=Math.min(rest+dt*tempo,24);while(rest>=.25){H.schritt(.25);rest-=.25;}
+ if(bv!=H.version)neuBauen();if(lv!=H.ladeVersion)lagerNeu();schiffe(dt);zug(dt);fahrzeuge(dt);
+ if(flug){flug.t=Math.min(1,flug.t+dt/.8);const e=flug.t*flug.t*(3-2*flug.t);for(const k of['x','z','b'])ka[k]=mix(flug.a[k],flug.b[k],e);if(flug.t>=1)flug=null;}
+ const vx=(ta.has('d')||ta.has('arrowright'))-(ta.has('a')||ta.has('arrowleft')),vz=(ta.has('s')||ta.has('arrowdown'))-(ta.has('w')||ta.has('arrowup'));if(vx||vz){const s=ka.b*.8*dt,c=Math.cos(ka.az),n=Math.sin(ka.az);ka.x+=(vx*c+vz*n)*s;ka.z+=(-vx*n+vz*c)*s;grenze();}ka.az+=((ta.has('q')?1:0)-(ta.has('e')?1:0))*dt*1.3;
+ kamera();geistNeu();beschriften();takt-=dt;if(takt<0){takt=.35;strassenFarbe();ZIELE.forEach(([n,,f],i)=>{if(!geschafft.has(i)&&f()){geschafft.add(i);H.melde('Ziel geschafft: '+n);}});tafel();$('w-zeit').textContent=wann(H.zeit);$('w-geld').textContent=euro(H.geld);$('w-geld').className=H.geld<0?'rot':'';$('w-quote').textContent=H.zahl.fertig?Math.round(H.quote()*100)+' %':'–';
+  const m=H.meldungen[0];if(m&&m!=sagt){sagt=m;sagBis=performance.now()+5000;$('meldung').textContent=m.text;$('meldung').className=m.schlimm?'rot':'';}if(performance.now()>sagBis)$('meldung').textContent='';}
+ R.render(S,cam);}
+window.TEST={H,ka,cam,V:THREE.Vector3,bild,waehle,werkzeug,get mit(){return mit},set mit(v){mit=v},set reiter(r){reiter=r;tafel(true);},R,fz};
+knoepfe();tempoZ();tafel(true);canvas.style.cursor='grab';
+if(location.hash!='#standbild')R.setAnimationLoop(()=>{const n=performance.now(),dt=Math.min(.1,(n-alt)/1000);alt=n;bild(dt);});else bild(.016);
+</script>
+</body>
+</html>

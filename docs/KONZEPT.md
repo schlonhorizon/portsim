@@ -270,7 +270,7 @@ Jeder Schritt beantwortet eine Frage. Erst bei „ja“ geht es weiter.
 | 3. Leistungstest | Schafft Godot die Größe? | Tiefseeterminal mit rund 20.000 Containern und fahrendem Verkehr, auch aus der freien Kamera in Bodennähe |
 | 4. Erste echte Version | Trägt es mehrere Stunden? | Binnenhafen mit Verträgen, Geld, Bahn und den ersten Schiffen aus dem Skill |
 
-Stand: Schritt 1 liegt in [prototypen/01-ansichtstest](../prototypen/01-ansichtstest/) und wartet auf Leons Rückmeldung.
+Stand 2026-12-25: Schritt 1 ist abgenommen ([prototypen/01-ansichtstest](../prototypen/01-ansichtstest/)). Schritt 2 liegt in [prototypen/02-spieltest](../prototypen/02-spieltest/) und wartet auf Leons Rückmeldung.
 
 Bewusst später: weitere Hafenarten, Personal im Detail, Wetter, Mehrspieler, Steuern einzelner Kräne von Hand.
 
