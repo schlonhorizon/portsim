@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 5 · 2026-12-25 · Arbeitstitel
+Entwurf 6 · 2026-12-25 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -29,6 +29,10 @@ Entwurf 5 · 2026-12-25 · Arbeitstitel
 - Ladung ist echt (2026-12-25): Ein Schiff wie die Evergreen-A-Klasse kann im Spiel wirklich knapp 24.000 TEU laden, je nach Füllstand. Jeder Container existiert physisch.
 - Jede Fracht hat einen festen Plan (2026-12-25). Jeder Container, der ankommt, muss auch wieder weg. Deshalb muss klug be- und entladen und gelagert werden.
 - Im Hintergrund läuft eine recht anspruchsvolle Simulation wie in einem echten Hafen (2026-12-25).
+- Spieltest (2026-12-25): nach 40 Minuten macht er Leon schon richtig viel Spaß.
+- Größere Vision (2026-12-25): PORTSIM soll größer aufgezogen werden als bisher gedacht, eventuell als Veröffentlichung auf Steam. Tiefe Analysen, wie Häfen, Hafenarten und Frachtarten funktionieren. Echte Orte in verschiedenen Ländern, reale Logistiknetze, viele recherchierte Daten im Spiel.
+- Spielgefühl (2026-12-25): extrem hoher Individualisierungsgrad, sich in Details verlieren, viel zu sehen haben, staunen, bauen, managen und sich freuen, weil alles klappt.
+- Vorgehen (2026-12-25): lieber eine starke, auf viel Research gestützte Basis als eine frühe Version, die immer nur verändert und erweitert wird. Vorschlag dazu: [VORGEHEN.md](VORGEHEN.md).
 - Kein Vorbild: Port Control mit reiner Draufsicht und technischem Aussehen.
 
 ## 2. Worum es im Spiel geht
@@ -270,7 +274,7 @@ Jeder Schritt beantwortet eine Frage. Erst bei „ja“ geht es weiter.
 | 3. Leistungstest | Schafft Godot die Größe? | Tiefseeterminal mit rund 20.000 Containern und fahrendem Verkehr, auch aus der freien Kamera in Bodennähe |
 | 4. Erste echte Version | Trägt es mehrere Stunden? | Binnenhafen mit Verträgen, Geld, Bahn und den ersten Schiffen aus dem Skill |
 
-Stand 2026-12-25: Schritt 1 ist abgenommen ([prototypen/01-ansichtstest](../prototypen/01-ansichtstest/)). Schritt 2 liegt in [prototypen/02-spieltest](../prototypen/02-spieltest/) und wartet auf Leons Rückmeldung.
+Stand 2026-12-25: Schritt 1 ist abgenommen ([prototypen/01-ansichtstest](../prototypen/01-ansichtstest/)). Schritt 2 liegt in [prototypen/02-spieltest](../prototypen/02-spieltest/) und ist ebenfalls abgenommen. Wie es weitergeht, steht als Vorschlag in [VORGEHEN.md](VORGEHEN.md).
 
 Bewusst später: weitere Hafenarten, Personal im Detail, Wetter, Mehrspieler, Steuern einzelner Kräne von Hand.
 
