@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 3 · 2026-12-25 · Arbeitstitel
+Entwurf 4 · 2026-12-25 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -22,6 +22,11 @@ Entwurf 3 · 2026-12-25 · Arbeitstitel
 - Schwerpunkt (2026-12-25): eine Mischung. Der Hafen muss wirtschaftlich sein, damit man expandieren kann. Wirtschaftlich wird er durch gute Abläufe und gutes Design. Dazu soll man schön und detailliert bauen können.
 - Aufstieg (2026-12-25): eine wachsende Karte an der Flussmündung und mehrere Standorte, beides darf hinein. Generell gibt es unterschiedliche Maps mit eigenen Schwerpunkten und Szenarien. Beispiele: Region mit Bergbau, Binnenhafen in einem Elektronikzentrum, „Welttor“ wie Hamburg oder Rotterdam, auf dem sich alle Hafenarten sinnvoll kombinieren lassen.
 - Abnutzung der Böden durch den Betrieb: gefällt Leon sehr (2026-12-25).
+- Ansichtstest (2026-12-25): gefällt Leon sehr gut, besonders Abnutzung und Rost. Die Modelle stellt er sich am Ende deutlich detaillierter vor, dazu richtige Fahrzeuge.
+- Kamera (2026-12-25, noch offen): Isometrisch mit 38° findet er simpel und gut. Zugleich reizt ihn eine völlig freie 3D-Ansicht: nah heran, weit heraus, jeder Winkel und jede Seite sichtbar. Idee: Kameras in allem, was sich bewegt, um mitzufahren.
+- Ladung ist echt (2026-12-25): Ein Schiff wie die Evergreen-A-Klasse kann im Spiel wirklich knapp 24.000 TEU laden, je nach Füllstand. Jeder Container existiert physisch.
+- Jede Fracht hat einen festen Plan (2026-12-25). Jeder Container, der ankommt, muss auch wieder weg. Deshalb muss klug be- und entladen und gelagert werden.
+- Im Hintergrund läuft eine recht anspruchsvolle Simulation wie in einem echten Hafen (2026-12-25).
 - Kein Vorbild: Port Control mit reiner Draufsicht und technischem Aussehen.
 
 ## 2. Worum es im Spiel geht
@@ -68,6 +73,32 @@ Der Spieler gibt Regeln vor, keine Einzelbefehle:
 - Wie viele Schichten, wie viele Kräne pro Schiff?
 
 Dazu Ansichten, die Probleme erklären: Auslastung der Kaie, Verkehrsdichte, Füllstand der Lager und ein Liegeplan der nächsten Tage. Zu jedem verspäteten Schiff muss man die Ursache finden können.
+
+### Die Ladung: jeder Container ist echt
+
+Grundsatz: Container entstehen und verschwinden nur am Rand der Karte, auf Schiff, Bahn oder Lkw. Dazwischen ist jeder an genau einem Ort.
+
+Jeder Container trägt:
+
+| Angabe | Beispiel |
+|---|---|
+| Nummer, Größe, Gewicht | 40 Fuß, 22 t |
+| Art | Standard, Kühl, Gefahrgut, leer |
+| Woher, wohin | Schiff A nach Duisburg |
+| Weiterreise | Bahn, Lkw, Binnenschiff, anderes Schiff |
+| Zeitfenster | Zug am Dienstag, Schiff schließt Freitag 18 Uhr |
+
+**Das zentrale Rätsel ist das Umstapeln.** An den untersten Container kommt man nur, wenn alles darüber weggeräumt wird, und jede solche Bewegung kostet Zeit und Geld. Wer nach Ziel und Abholzeit lagert, spart sie. Wer hoch stapelt, spart Fläche und zahlt mit Umstapeln.
+
+**Der Spieler setzt keine einzelnen Container.** Er gibt Regeln und Zonen vor (nach Weiterreise, Reederei, Abholtag, Kühlplätze mit Strom, Gefahrgut mit Abstand). Die Simulation stapelt danach. Einen einzelnen Container kann man anklicken und seinen Weg verfolgen.
+
+**Beladen** folgt einem Stauplan: schwer nach unten, nach Zielhäfen sortiert, Gewicht verteilt. Der Plan kommt von der Reederei. Der Hafen muss die Container rechtzeitig und in passender Reihenfolge liefern.
+
+**Rechenbeispiel (Annahmen):** Ein großes Schiff tauscht selten die ganze Ladung. Bei 8.000 Kranbewegungen, acht Kränen und 28 Bewegungen pro Stunde dauert das rund 36 Stunden. Bleiben 4.000 gelöschte Container im Schnitt fünf Tage und kommt alle zwei Tage so ein Schiff, stehen dauerhaft etwa 10.000 im Lager.
+
+**Technisch:** 24.000 TEU sind etwa 12.000 bis 15.000 einzelne Container, weil die meisten 40 Fuß lang sind und als zwei TEU zählen. Als Daten sind auch 200.000 Container unkritisch. Gerechnet wird nur, wenn sich einer bewegt, und gezeichnet wird nur, was man sehen kann. Aufwendig ist die Planung: welcher Container wann mit welchem Gerät wohin. Dafür reichen gute Faustregeln statt perfekter Optimierung. So bleibt auch Platz für den Spieler, es besser zu machen.
+
+**Einstieg:** Im Binnenhafen sind es etwa 100 bis 200 TEU pro Schiff. Dort lernt man dieselben Regeln in klein.
 
 ## 5. Aufstieg
 
@@ -123,7 +154,10 @@ Das größte Risiko ist die Leistung bei sehr vielen Containern. Deshalb wird ge
 
 ### Zwei Fragen, die man erst sieht
 
-- **Kamera:** streng isometrisch (nichts wird mit der Entfernung kleiner) oder ganz leichte Perspektive? In 3D ist das nur eine Einstellung.
+- **Kamera:** Vorschlag: nicht entweder oder. Isometrisch (38°) ist die Bauansicht, daneben gibt es die freie Kamera zum Anschauen und das Mitfahren. Alle drei zeigen dieselbe Welt, ein Tastendruck wechselt.
+  - Bauen geht in jeder Ansicht, optimiert wird die Oberfläche für die Bauansicht.
+  - Folgen der freien Kamera: Modelle brauchen alle Seiten und Details aus der Nähe, es braucht Himmel, Horizont und Umland, und Detailstufen werden Pflicht.
+  - Vorschlag zur Begrenzung: Jedes Modell bekommt drei Detailstufen (weit, mittel, nah). Die nahe Stufe muss aus etwa 5 m gut aussehen, Innenräume bleiben weg. Zuerst bekommen Schiffe, Kräne und Lkw die nahe Stufe.
 - **Look:** unabhängig vom Blickwinkel, Vorschlag dazu im nächsten Abschnitt.
 
 ### Look: „benutzter Industriehafen“
@@ -207,8 +241,8 @@ Jeder Schritt beantwortet eine Frage. Erst bei „ja“ geht es weiter.
 | Schritt | Frage | Inhalt |
 |---|---|---|
 | 1. Ansichtstest | Welche Kamera, welcher Look? | Kleine Hafenszene im echten Maßstab mit umschaltbarer Kamera, 110-m- und 400-m-Schiff nebeneinander |
-| 2. Spieltest | Macht Engpass finden und wegbauen Spaß? | Ein Kai, ein Kran, Lagerzone, Straße, Lkw. Einfache Klötze reichen |
-| 3. Leistungstest | Schafft Godot die Größe? | Tiefseeterminal mit rund 20.000 Containern und fahrendem Verkehr |
+| 2. Spieltest | Macht Engpass finden und wegbauen Spaß? | Ein Kai, ein Kran, Lagerzone, Straße, Lkw. Jeder Container hat von Anfang an Ziel und Abholzeit, Umstapeln kostet Zeit. Einfache Klötze reichen |
+| 3. Leistungstest | Schafft Godot die Größe? | Tiefseeterminal mit rund 20.000 Containern und fahrendem Verkehr, auch aus der freien Kamera in Bodennähe |
 | 4. Erste echte Version | Trägt es mehrere Stunden? | Binnenhafen mit Verträgen, Geld, Bahn und den ersten Schiffen aus dem Skill |
 
 Stand: Schritt 1 liegt in [prototypen/01-ansichtstest](../prototypen/01-ansichtstest/) und wartet auf Leons Rückmeldung.
@@ -217,11 +251,12 @@ Bewusst später: weitere Hafenarten, Personal im Detail, Wetter, Mehrspieler, St
 
 ## 12. Offene Entscheidungen
 
-1. **Look:** Richtung ist vorgegeben (Abschnitt 1). Offen ist, wie weit Schmutz und Realismus gehen, das klärt der Ansichtstest.
-2. **Maps:** Mit welcher Map beginnt die erste echte Version?
-3. **Schiffe:** Sie müssen echt genug aussehen. Offen: Reicht dafür ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
-4. **Ort:** erfundene Landschaft oder echte Orte?
-5. **Name.**
+1. **Kamera:** Isometrische Bauansicht plus freie Kamera und Mitfahren, wie in Abschnitt 7 vorgeschlagen?
+2. **Look:** Richtung ist vorgegeben (Abschnitt 1). Offen ist, wie weit Schmutz und Realismus gehen, das klärt der Ansichtstest.
+3. **Maps:** Mit welcher Map beginnt die erste echte Version?
+4. **Schiffe:** Sie müssen echt genug aussehen. Offen: Reicht dafür ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
+5. **Ort:** erfundene Landschaft oder echte Orte?
+6. **Name.**
 
 ## 13. Ähnliche Spiele
 

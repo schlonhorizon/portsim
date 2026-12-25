@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PORTSIM Ansichtstest</title>
-<meta name="claude:search" content="Begehbarer 3D-Ansichtstest für ein Hafen-Aufbauspiel im echten Maßstab. Man sieht einen Industriehafen schräg von oben mit 400-Meter-Containerschiff, Rheinschiff, Kränen, Containerlager, Bahn und Schüttgut. Regler verändern Kamera, Abnutzung, Farbkraft, Rost und Licht.">
+<meta name="claude:search" content="Begehbarer 3D-Ansichtstest für ein Hafen-Aufbauspiel im echten Maßstab. Man sieht einen Industriehafen schräg von oben mit 400-Meter-Containerschiff, Rheinschiff, Kränen, Containerlager, Bahn und Schüttgut. Man kann isometrisch schauen, sich frei in 3D bewegen oder in Lkw, Schiff, Kran und als Möwe mitfahren. Regler verändern Abnutzung, Farbkraft, Rost und Licht.">
 <style>
 :root{color-scheme:dark;--bg:#1c1e1d;--flaeche:#262928;--linie:#3b3f3d;--ink:#eceae4;--leise:#a9aca6;--akzent:#e2a32b}
 *{box-sizing:border-box;min-width:0}
@@ -48,8 +48,12 @@ legend+*{clear:both}
  <p>Alles im echten Maßstab, 1 Einheit = 1 Meter.</p>
  <fieldset><legend>Kamera</legend>
   <div class="reihe" id="kamera">
-   <button data-w="0">Isometrisch</button><button data-w="18">Leicht</button><button data-w="42">Stark</button></div>
+   <button data-w="0">Isometrisch</button><button data-w="18">Leicht</button><button data-w="50">Frei</button></div>
   <label class="regler">Neigung<output id="neigung-o"></output><input type="range" id="neigung" min="20" max="80" step="1"></label>
+ </fieldset>
+ <fieldset><legend>Mitfahren</legend>
+  <div class="reihe" id="mit"><button data-w="lkw">Lkw</button><button data-w="schiff">Schiff</button><button data-w="kran">Kran</button><button data-w="moewe">Möwe</button></div>
+  <p style="margin-top:8px">Ziehen: umschauen. Mausrad: Kamera nach hinten. Esc oder noch einmal drücken: aussteigen.</p>
  </fieldset>
  <fieldset><legend>Abnutzung</legend>
   <label class="regler">Betriebsjahre<output id="jahre-o"></output><input type="range" id="jahre" min="0" max="30" step="0.5"></label>
@@ -123,7 +127,7 @@ function patch(m,key,o){
 /* Boden: Material, Struktur, Gebrauch */
 const BODEN={asphalt:0,beton:1,pflaster:2,schotter:3,gras:4,erde:5,kopfstein:6};
 const bodenMat={};
-for(const [n,t] of Object.entries(BODEN)) bodenMat[n]=patch(new THREE.MeshStandardMaterial({roughness:.93}),'boden'+t,{beule:t==3||t==5||t==4,farbe:`
+for(const [n,t] of Object.entries(BODEN)) bodenMat[n]=patch(new THREE.MeshStandardMaterial({roughness:.93,polygonOffset:true,polygonOffsetFactor:[0,2,2,1,4,3,1][t],polygonOffsetUnits:[0,8,8,4,16,12,4][t]}),'boden'+t,{beule:t==3||t==5||t==4,farbe:`
  vec2 p=vW.xz; const int T=${t};
  vec4 k=texture2D(tKarte,vec2((p.x+${KX}.)/${2*KX}.,(p.y-(${KZ0}.))/${KZ1-KZ0}.));
  if(abs(p.x)>${KX}.||p.y<${KZ0}.)k=vec4(0.);
@@ -283,18 +287,18 @@ for(let i=0;i<70;i++){const x=zw(135,420),z=zw(-195,-30),a=zw(0,6),r=zw(8,26),pk
 /* ---------- Bodenflächen ---------- */
 function flaeche(typ,x0,x1,z0,z1,y=0){const g=new THREE.PlaneGeometry(x1-x0,z1-z0);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,bodenMat[typ]);
  m.position.set((x0+x1)/2,y,(z0+z1)/2);m.receiveShadow=true;S.add(m);}
-flaeche('gras',-1600,1600,-1300,0,-.06);
+flaeche('gras',-7000,7000,-6000,0,-.06);flaeche('gras',-7000,7000,900,6000,-.06);
 flaeche('beton',-440,112,-50,0); flaeche('kopfstein',112,440,-50,0);
 flaeche('asphalt',-440,112,-64,-50,.02); flaeche('pflaster',-440,112,-199,-64,.01);
 flaeche('asphalt',-440,112,-213,-199,.02); flaeche('asphalt',88,112,-326,-50,.03);
 flaeche('schotter',-440,88,-245,-213,.015); flaeche('asphalt',-440,88,-256,-245,.02);
 flaeche('pflaster',-440,88,-324,-256,.01);
 flaeche('erde',112,440,-213,-50,.01); flaeche('kopfstein',112,232,-262,-213,.012);
-flaeche('asphalt',-1600,1600,-343,-329,.03); flaeche('asphalt',92,108,-330,-324,.035);
-{const w=new THREE.Mesh(new THREE.PlaneGeometry(3200,1500).rotateX(-Math.PI/2),wasserMat);w.position.set(0,WASSER,750);w.receiveShadow=true;S.add(w);}
+flaeche('asphalt',-7000,7000,-343,-329,.03); flaeche('asphalt',92,108,-330,-324,.035);
+{const w=new THREE.Mesh(new THREE.PlaneGeometry(14000,920).rotateX(-Math.PI/2),wasserMat);w.position.set(0,WASSER,455);w.receiveShadow=true;S.add(w);}
 
 /* ---------- Kaikante ---------- */
-{const b=new Bau();b.q(3200,8,1.2,0,-8.02,.6,'#6b675f').q(3200,.35,1.6,0,0,.4,'#8f897c');
+{const b=new Bau();b.q(14000,8,1.2,0,-8.02,.6,'#6b675f').q(14000,.35,1.6,0,0,.4,'#8f897c').q(14000,8,1.2,0,-8.02,899,'#6b675f');
  for(let x=-438;x<440;x+=x<112?13:11){b.q(1.6,2.6,.9,x,-3.1,1.55,'#17181a').q(2,.3,.35,x,-.6,1.3,'#4b4a47');}
  for(let x=-432;x<440;x+=26)b.z(.38,.3,.55,x,.3,-.9,'#b98a22',10).z(.52,.52,.18,x,.8,-.9,'#b98a22',10);
  for(let x=-400;x<440;x+=70)for(let i=0;i<9;i++)b.q(.6,.06,.1,x+4,-3.6+i*.42,1.26,'#a2822e');
@@ -447,7 +451,7 @@ function containerbruecke(x,f,ph){const b=new Bau(),h=51,d='#3a4143';
  const k=new Bau().q(6.4,1.4,5,0,h-.9,0,d).q(2.4,2.6,2.6,4.4,h-3.4,0,'#c9c6bc').q(2.45,1.2,2.65,4.4,h-3,0,'#1b2022').netz();G.add(k);
  const sp=new Bau().q(12.4,.5,2.3,0,2.7,0,'#b98a22').q(4,.9,1.8,0,3.1,0,d).netz();G.add(sp);const c=container([[0,0,0]],G);
  const se=new Bau();for(const s of[1,-1])for(const v of[1,-1])se.q(.1,1,.1,s*2,0,v*.9,'#1a1a1a');const seil=se.netz();G.add(seil);
- G.position.x=x;S.add(G);katzen.push({k,sp,c,seil,h,ph,z0:-18,z1:zw(20,48)});
+ G.position.x=x;S.add(G);katzen.push({x,k,sp,c,seil,h,ph,z0:-18,z1:zw(20,48)});
  for(const z of[-4,-34])weich(x,z,28,2.4,70,90,3);}
 containerbruecke(-287,'#7e3a2b',0);containerbruecke(-201,'#3f5f70',.37);containerbruecke(-128,'#3f5f70',.7);containerbruecke(62,'#7e3a2b',.2);
 
@@ -524,7 +528,7 @@ WEGE.forEach(flotte);
 const setz=(m,i,x,y,z,ry)=>{_e.set(0,ry,0);_q.setFromEuler(_e);m.setMatrixAt(i,_m.compose(_v.set(x,y,z),_q,_s.set(1,1,1)));};
 function verkehrSchritt(dt){for(const f of verkehr){f.s.forEach((s,i)=>{s=f.s[i]=s+f.v*dt;const a=f.w.bei(s),b=f.w.bei(s-3.4),h=f.w.bei(s-13.4);
   if(Math.hypot(a[0]-h[0],a[1]-h[1])>40){for(const m of[f.Z,f.A,f.C])m&&setz(m,i,0,-50,0,0);return;}
-  setz(f.Z,i,(a[0]+b[0])/2,.03,(a[1]+b[1])/2,-Math.atan2(a[1]-b[1],a[0]-b[0]));const r=-Math.atan2(b[1]-h[1],b[0]-h[0]),mx=mix(b[0],h[0],.46),mz=mix(b[1],h[1],.46);
+  setz(f.Z,i,(a[0]+b[0])/2,.03,(a[1]+b[1])/2,-Math.atan2(a[1]-b[1],a[0]-b[0]));if(!i)f.pose=[(a[0]+b[0])/2,(a[1]+b[1])/2,-Math.atan2(a[1]-b[1],a[0]-b[0])];const r=-Math.atan2(b[1]-h[1],b[0]-h[0]),mx=mix(b[0],h[0],.46),mz=mix(b[1],h[1],.46);
   setz(f.A,i,mx,.03,mz,r);if(f.C)setz(f.C,i,mx,f.leer[i]?-50:2.68,mz,r);});for(const m of[f.Z,f.A,f.C])if(m)m.instanceMatrix.needsUpdate=true;}}
 
 /* Abgestellte Fahrzeuge und Spezialgeräte */
@@ -569,7 +573,7 @@ const deko=new THREE.Group();S.add(deko);
  // Bäume und Büsche
  const kug=new THREE.IcosahedronGeometry(1,1),P=kug.attributes.position;for(let i=0;i<P.count;i++){const k=1+.22*Math.sin(P.getX(i)*7)*Math.cos(P.getZ(i)*6+P.getY(i)*5);P.setXYZ(i,P.getX(i)*k,P.getY(i)*k*.85,P.getZ(i)*k);}kug.computeVertexNormals();
  const bl=[],sts=[];const baum=(x,z,g)=>{sts.push([x,0,z,0,g]);bl.push([x,g*4.6,z,zw(0,6),g*2.5],[x+g*1.4,g*3.9,z+g*.7,zw(0,6),g*1.8],[x-g*1.2,g*4,z-g*.9,zw(0,6),g*1.9]);};
- for(let i=0;i<230;i++)baum(zw(-800,800),zw(-470,-352),zw(.8,1.7));for(let i=0;i<34;i++)baum(zw(240,385),zw(-318,-222),zw(.6,1.3));for(let i=0;i<90;i++)bl.push([zw(236,436),.4,zw(-322,-216),zw(0,6),zw(.5,1.3)]);for(let i=0;i<60;i++)bl.push([i%2?zw(-440,86):zw(114,438),.3,-325+zw(-1,.6),zw(0,6),zw(.4,1)]);
+ for(let i=0;i<230;i++)baum(zw(-800,800),zw(-470,-352),zw(.8,1.7));for(let i=0;i<420;i++)baum(zw(-2600,2600),i%2?zw(930,1150):zw(-1100,-480),zw(1,2.1));for(let i=0;i<34;i++)baum(zw(240,385),zw(-318,-222),zw(.6,1.3));for(let i=0;i<90;i++)bl.push([zw(236,436),.4,zw(-322,-216),zw(0,6),zw(.5,1.3)]);for(let i=0;i<60;i++)bl.push([i%2?zw(-440,86):zw(114,438),.3,-325+zw(-1,.6),zw(0,6),zw(.4,1)]);
  viele(b().z(.32,.2,4,0,0,0,'#4a3c30',7).g(),stahlMat,sts,deko);const lm=viele(kug,laubMat,bl,deko);bl.forEach((_,i)=>lm.setColorAt(i,_c.setHSL(zw(.17,.25),zw(.22,.36),zw(.2,.29),THREE.SRGBColorSpace)));
  // Möwen
  const mv=new THREE.BufferGeometry();mv.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,.3,.15,-.7,-.25,0,0,0,0,0,-.25,0,0,.3,.15,.7],3));mv.computeVertexNormals();
@@ -584,63 +588,85 @@ const sonne=new THREE.DirectionalLight('#fff',3),himmel=new THREE.HemisphereLigh
 sonne.shadow.mapSize.set(Math.min(4096,R.capabilities.maxTextureSize),Math.min(4096,R.capabilities.maxTextureSize));sonne.shadow.normalBias=.25;sonne.shadow.bias=-.0004;sonne.shadow.radius=2;
 const LICHT={sonne:{r:[-.55,.78,.42],f:'#fff0d8',i:3.9,h:'#c3d0da',b:'#84796a',hi:2.1,e:1.12,n:'#a9b6bd'},bedeckt:{r:[-.4,.95,.3],f:'#dfe6ea',i:1.35,h:'#cbd4d9',b:'#77736a',hi:3.3,e:1.12,n:'#9aa3a6'},abend:{r:[-.86,.36,.36],f:'#ffc48e',i:4.6,h:'#9fb0cc',b:'#75655c',hi:2.8,e:1.45,n:'#b9a08a'}};
 
+S.fog=new THREE.FogExp2('#aab',0);
+const kuppel=new THREE.Mesh(new THREE.SphereGeometry(6000,24,16),new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false}));kuppel.renderOrder=-1;kuppel.frustumCulled=false;S.add(kuppel);
+const HIMMEL={sonne:['#b9c6cc','#5f86a8'],bedeckt:['#a9b1b4','#84909a'],abend:['#d8a37a','#4f6688']};
+function himmelFarbe(){const[a,b]=HIMMEL[Z.licht].map(c=>new THREE.Color(c)),P=kuppel.geometry.attributes.position,c=new Float32Array(P.count*3),m=new THREE.Color();for(let i=0;i<P.count;i++){m.copy(a).lerp(b,glatt(0,.55,P.getY(i)/6000));m.toArray(c,i*3);}kuppel.geometry.setAttribute('color',new THREE.BufferAttribute(c,3));S.fog.color.copy(a);}
+let mit=null;
 /* ---------- Zustand und Kamera ---------- */
 const VOR={fov:0,neigung:38,jahre:14,rost:55,farbe:100,licht:'sonne',deko:true,verkehr:true,mass:true};
 let Z={...VOR};try{Z={...Z,...JSON.parse(localStorage.getItem('portsim-ansicht-1')||'{}')};}catch{}
 const ka={x:-60,z:-60,b:560,az:.62};const orto=new THREE.OrthographicCamera(),pers=new THREE.PerspectiveCamera();let cam=orto;
 const ORTE={'Ganzer Hafen':[-45,-75,640,.62],'400-Meter-Schiff':[-150,20,250,.7],'Rheinschiff':[255,-16,100,.5],'Containerlager':[-120,-120,130,.8],'Schüttgut':[250,-95,190,-.45],'Bahn':[-60,-240,110,.5],'Nah dran':[60,-30,42,.75]};
-let flug=null;const hin=o=>{flug={t:0,a:{...ka},b:{x:o[0],z:o[1],b:o[2]*(innerWidth<innerHeight?1.35:1),az:o[3]}};};
-function kameraSetzen(){const w=innerWidth>760?innerWidth-300:innerWidth,h=innerHeight,as=innerWidth/h,ne=Z.neigung*Math.PI/180;
+let flug=null;const hin=o=>{aussteigen();flug={t:0,a:{...ka},b:{x:o[0],z:o[1],b:o[2]*(innerWidth<innerHeight?1.35:1),az:o[3]}};};
+function kameraSetzen(){if(mit)return;const as=innerWidth/innerHeight,ne=Z.neigung*Math.PI/180;pers.clearViewOffset();
  const d=Z.fov?ka.b/2/Math.tan(Z.fov*Math.PI/360):1500,r=new THREE.Vector3(Math.sin(ka.az)*Math.cos(ne),Math.sin(ne),Math.cos(ka.az)*Math.cos(ne));
  cam=Z.fov?pers:orto;const v=innerWidth>760?150/innerHeight*ka.b:0; // Bildmitte neben der Tafel
  const tx=ka.x+Math.cos(ka.az)*v,tz=ka.z-Math.sin(ka.az)*v;
  cam.position.set(tx+r.x*d,r.y*d,tz+r.z*d);cam.lookAt(tx,0,tz);
- if(Z.fov){pers.fov=Z.fov;pers.aspect=as;pers.near=Math.max(1,d*.08);pers.far=d*3+3000;}else{orto.left=-ka.b*as/2;orto.right=ka.b*as/2;orto.top=ka.b/2;orto.bottom=-ka.b/2;orto.near=-500;orto.far=4500;}
- cam.updateProjectionMatrix();cam.updateMatrixWorld();
- const l=LICHT[Z.licht],q=Math.min(620,Math.max(45,ka.b*(.62+.42*as)*(Z.fov>30?1.3:1))),sr=new THREE.Vector3(...l.r).normalize(),c=sonne.shadow.camera;
+ if(Z.fov){pers.fov=Z.fov;pers.aspect=as;pers.near=Math.max(.5,Math.min(d*.08,20));pers.far=9000;}else{orto.left=-ka.b*as/2;orto.right=ka.b*as/2;orto.top=ka.b/2;orto.bottom=-ka.b/2;orto.near=-500;orto.far=4500;}
+ cam.updateProjectionMatrix();cam.updateMatrixWorld();S.fog.density=Z.fov>30?.00042:0;kuppel.visible=Z.fov>30;kuppel.position.copy(cam.position);
+ schattenRaum(tx,tz,Math.min(620,Math.max(45,ka.b*(.62+.42*as)*(Z.fov>30?mix(2.4,1.1,glatt(8,45,Z.neigung)):1))));}
+function schattenRaum(tx,tz,q){const l=LICHT[Z.licht],sr=new THREE.Vector3(...l.r).normalize(),c=sonne.shadow.camera;
  const ra=2*q/sonne.shadow.mapSize.x*8,sx=Math.round(tx/ra)*ra,sz=Math.round(tz/ra)*ra;
  sonne.target.position.set(sx,0,sz);sonne.position.set(sx,0,sz).addScaledVector(sr,900);c.left=c.bottom=-q;c.right=c.top=q;c.near=100;c.far=1900;c.updateProjectionMatrix();sonne.shadow.normalBias=Math.min(.6,.04+q*.0011);}
-function licht(){const l=LICHT[Z.licht];sonne.color.set(l.f);sonne.intensity=l.i;himmel.color.set(l.h);himmel.groundColor.set(l.b);himmel.intensity=l.hi;R.toneMappingExposure=l.e;S.background=new THREE.Color(l.n);}
+function licht(){const l=LICHT[Z.licht];sonne.color.set(l.f);sonne.intensity=l.i;himmel.color.set(l.h);himmel.groundColor.set(l.b);himmel.intensity=l.hi;R.toneMappingExposure=l.e;S.background=new THREE.Color(l.n);himmelFarbe();}
 const groesse=()=>{R.setSize(innerWidth,innerHeight,false);};addEventListener('resize',groesse);groesse();
 
 /* Bodenpunkt unter dem Zeiger */
 const strahl=new THREE.Raycaster(),ebene=new THREE.Plane(new THREE.Vector3(0,1,0),0),_p2=new THREE.Vector2();
 function boden(x,y){strahl.setFromCamera(_p2.set(x/innerWidth*2-1,1-y/innerHeight*2),cam);const p=strahl.ray.intersectPlane(ebene,new THREE.Vector3());return p&&p.distanceTo(cam.position)<9000?p:null;}
-const grenzen=()=>{ka.x=Math.min(480,Math.max(-480,ka.x));ka.z=Math.min(160,Math.max(-380,ka.z));ka.b=Math.min(780,Math.max(14,ka.b));};
-const schieben=(x0,y0,x1,y1)=>{const a=boden(x0,y0),b=boden(x1,y1);if(a&&b){ka.x+=a.x-b.x;ka.z+=a.z-b.z;grenzen();kameraSetzen();}};
-const zoomen=(f,x,y)=>{const a=boden(x,y);ka.b*=f;grenzen();kameraSetzen();const b=boden(x,y);if(a&&b){ka.x+=a.x-b.x;ka.z+=a.z-b.z;grenzen();kameraSetzen();}};
+const grenzen=()=>{ka.x=Math.min(480,Math.max(-480,ka.x));ka.z=Math.min(160,Math.max(-380,ka.z));ka.b=Math.min(780,Math.max(Z.fov>30?5:14,ka.b));};
+const schieben=(x0,y0,x1,y1)=>{if(Z.fov>30){const m=ka.b/innerHeight,dx=(x0-x1)*m,dz=(y0-y1)*m/Math.max(.3,Math.sin(Z.neigung*Math.PI/180)),c=Math.cos(ka.az),n=Math.sin(ka.az);ka.x+=dx*c+dz*n;ka.z+=-dx*n+dz*c;grenzen();kameraSetzen();return;}const a=boden(x0,y0),b=boden(x1,y1);if(a&&b){ka.x+=a.x-b.x;ka.z+=a.z-b.z;grenzen();kameraSetzen();}};
+const zoomen=(f,x,y)=>{if(mit){mit.ab=Math.min(70,Math.max(0,f>1?Math.max(3,mit.ab*f):mit.ab*f<3?0:mit.ab*f));return;}let a=boden(x,y);if(Z.fov>30&&a&&a.distanceTo(cam.position)>ka.b*3)a=null;ka.b*=f;grenzen();kameraSetzen();const b=boden(x,y);if(a&&b){ka.x+=a.x-b.x;ka.z+=a.z-b.z;grenzen();kameraSetzen();}};
 const fi=new Map();
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);fi.set(e.pointerId,{x:e.clientX,y:e.clientY,r:e.button==2||e.shiftKey});flug=null;});
 canvas.addEventListener('pointermove',e=>{const f=fi.get(e.pointerId);if(!f)return;const x=e.clientX,y=e.clientY;
+ if(mit&&fi.size<2){mit.gx+=(x-f.x)*.004;mit.gy=Math.min(1.3,Math.max(-1.4,mit.gy+(y-f.y)*.004));f.x=x;f.y=y;return;}
  if(fi.size==2){const g=[...fi].find(([i])=>i!=e.pointerId)[1],d0=Math.hypot(f.x-g.x,f.y-g.y),d1=Math.hypot(x-g.x,y-g.y);let w=Math.atan2(y-g.y,x-g.x)-Math.atan2(f.y-g.y,f.x-g.x);w=Math.atan2(Math.sin(w),Math.cos(w));
   schieben((f.x+g.x)/2,(f.y+g.y)/2,(x+g.x)/2,(y+g.y)/2);ka.az+=w;zoomen(d0/Math.max(1,d1),(x+g.x)/2,(y+g.y)/2);
- }else if(f.r){ka.az-=(x-f.x)*.006;Z.neigung=Math.min(80,Math.max(20,Z.neigung+(y-f.y)*.2));zeigen();}
+ }else if(f.r){ka.az-=(x-f.x)*.006;Z.neigung=Math.min(80,Math.max(Z.fov>30?3:20,Z.neigung+(y-f.y)*.2));zeigen();}
  else schieben(f.x,f.y,x,y);f.x=x;f.y=y;});
 for(const t of['pointerup','pointercancel'])canvas.addEventListener(t,e=>fi.delete(e.pointerId));
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('wheel',e=>{e.preventDefault();flug=null;zoomen(Math.exp(Math.max(-60,Math.min(60,e.deltaY*(e.deltaMode?20:1)))*.0028),e.clientX,e.clientY);},{passive:false});
-const ta=new Set();addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.target.tagName=='INPUT')return;ta.add(e.key.toLowerCase());});addEventListener('keyup',e=>ta.delete(e.key.toLowerCase()));addEventListener('blur',()=>ta.clear());
+const ta=new Set();addEventListener('keydown',e=>{if(e.key=='Escape')aussteigen();if(e.metaKey||e.ctrlKey||e.target.tagName=='INPUT')return;ta.add(e.key.toLowerCase());});addEventListener('keyup',e=>ta.delete(e.key.toLowerCase()));addEventListener('blur',()=>ta.clear());
 
 /* ---------- Oberfläche ---------- */
 const merken=()=>{try{localStorage.setItem('portsim-ansicht-1',JSON.stringify(Z));}catch{}};
-function zeigen(){for(const i of['neigung','jahre','rost','farbe'])$(i).value=Z[i];$('neigung-o').textContent=Math.round(Z.neigung)+'°';$('jahre-o').textContent=Math.round(Z.jahre)+(Math.round(Z.jahre)==1?' Jahr':' Jahre');$('rost-o').textContent=Math.round(Z.rost)+' %';$('farbe-o').textContent=Math.round(Z.farbe)+' %';
- document.querySelectorAll('#kamera button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w==Z.fov));document.querySelectorAll('#licht button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==Z.licht));
+function aussteigen(){if(!mit)return;mit=null;kameraSetzen();knoepfe();}
+function einsteigen(w){if(mit&&mit.w==w)return aussteigen();flug=null;mit={w,gx:0,gy:0,ab:0};Z.verkehr=true;$('tafel').classList.remove('offen');$('auf').textContent='Regler';$('auf').setAttribute('aria-expanded',false);zeigen();}
+const _o=new THREE.Vector3(),_d=new THREE.Vector3();
+function mitfahren(){let gier=0,nick=0,hoch=.34;
+ if(mit.w=='lkw'){const p=verkehr[0].pose;_o.set(p[0]+Math.cos(p[2])*2.75,2.5,p[1]-Math.sin(p[2])*2.75);gier=p[2];nick=-.05;}
+ else if(mit.w=='schiff'){_o.set(fahrend.position.x+42.2,WASSER-2.7+9.1,fahrend.position.z);gier=Math.PI;nick=-.07;hoch=.4;}
+ else if(mit.w=='kran'){const k=katzen[1];_o.set(k.x+4.4,k.h-3.8,k.k.position.z+1.8);gier=-Math.PI/2;nick=-1.05;}
+ else{const R0=[-90,-85],g=U.uZeit.value*.05+.9,X=R0[0]+Math.cos(g)*300,Zz=R0[1]+Math.sin(g*2)*110;const X2=R0[0]+Math.cos(g+.01)*300,Z2=R0[1]+Math.sin((g+.01)*2)*110;_o.set(X,78+10*Math.sin(g*3),Zz);gier=-Math.atan2(Z2-Zz,X2-X);nick=-.42;}
+ if(mit.alt!==undefined){const d=Math.atan2(Math.sin(gier-mit.alt),Math.cos(gier-mit.alt));gier=mit.alt+d*.12;}mit.alt=gier;
+ const G=gier+mit.gx,N=Math.min(1.5,Math.max(-1.5,nick*(mit.ab?.6:1)-(mit.ab?.2:0)+mit.gy));_d.set(Math.cos(N)*Math.cos(G),Math.sin(N),-Math.cos(N)*Math.sin(G));
+ cam=pers;pers.fov=62;pers.aspect=innerWidth/innerHeight;pers.near=.4;pers.far=9000;const v=innerWidth>760?150:0;pers.setViewOffset(innerWidth,innerHeight,v,0,innerWidth,innerHeight);
+ pers.position.copy(_o).addScaledVector(_d,-mit.ab);pers.position.y=Math.max(pers.position.y+mit.ab*.12,_o.y>0?.8:WASSER+1);pers.lookAt(_v.copy(pers.position).add(_d));pers.updateProjectionMatrix();pers.updateMatrixWorld();
+ S.fog.density=.00042;kuppel.visible=true;kuppel.position.copy(pers.position);const q=mit.w=='moewe'?330:190;schattenRaum(_o.x+_d.x*q*.6,_o.z+_d.z*q*.6,q);}
+function knoepfe(){document.querySelectorAll('#mit button').forEach(b=>b.setAttribute('aria-pressed',!!mit&&mit.w==b.dataset.w));document.querySelectorAll('#kamera button').forEach(b=>b.setAttribute('aria-pressed',!mit&&+b.dataset.w==Z.fov));}
+function zeigen(){if(Z.fov>18)Z.fov=50;$('neigung').min=Z.fov>30?3:20;for(const i of['neigung','jahre','rost','farbe'])$(i).value=Z[i];$('neigung-o').textContent=Math.round(Z.neigung)+'°';$('jahre-o').textContent=Math.round(Z.jahre)+(Math.round(Z.jahre)==1?' Jahr':' Jahre');$('rost-o').textContent=Math.round(Z.rost)+' %';$('farbe-o').textContent=Math.round(Z.farbe)+' %';
+ knoepfe();document.querySelectorAll('#licht button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==Z.licht));
  for(const i of['deko','verkehr','mass'])$(i).setAttribute('aria-pressed',Z[i]);
  U.uAlt.value=Z.jahre/30;U.uRost.value=Z.rost/100;canvas.style.filter=Math.round(Z.farbe)==100?'':`saturate(${Z.farbe/100})`;deko.visible=Z.deko;licht();kameraSetzen();merken();}
 for(const i of['neigung','jahre','rost','farbe'])$(i).addEventListener('input',e=>{Z[i]=+e.target.value;if(i=='jahre')raffer=null;zeigen();});
-document.querySelectorAll('#kamera button').forEach(b=>b.onclick=()=>{Z.fov=+b.dataset.w;zeigen();});document.querySelectorAll('#licht button').forEach(b=>b.onclick=()=>{Z.licht=b.dataset.w;zeigen();});
+document.querySelectorAll('#kamera button').forEach(b=>b.onclick=()=>{aussteigen();Z.fov=+b.dataset.w;if(Z.fov>30){if(Z.neigung>30)Z.neigung=24;}else if(Z.neigung<25)Z.neigung=38;zeigen();});document.querySelectorAll('#licht button').forEach(b=>b.onclick=()=>{Z.licht=b.dataset.w;zeigen();});
 for(const i of['deko','verkehr','mass'])$(i).onclick=()=>{Z[i]=!Z[i];zeigen();};
 let raffer=null;$('raffer').onclick=()=>{raffer=0;};
+document.querySelectorAll('#mit button').forEach(b=>b.onclick=()=>einsteigen(b.dataset.w));
 $('auf').onclick=()=>{const o=$('tafel').classList.toggle('offen');$('auf').setAttribute('aria-expanded',o);$('auf').textContent=o?'Schließen':'Regler';};
 for(const[n,o]of Object.entries(ORTE)){const b=document.createElement('button');b.textContent=n;b.onclick=()=>hin(o);$('orte').append(b);}
-$('kopie').onclick=async()=>{const t=`Kamera: ${Z.fov?Z.fov+'° Öffnung':'isometrisch'}, Neigung ${Math.round(Z.neigung)}°, Drehung ${Math.round(ka.az*57.3)}°, Bildhöhe ${Math.round(ka.b)} m. Abnutzung ${Math.round(Z.jahre)} Jahre, Rost ${Math.round(Z.rost)} %, Farbkraft ${Math.round(Z.farbe)} %, Licht ${Z.licht}.`;
+$('kopie').onclick=async()=>{const t=`Kamera: ${mit?'Mitfahrt '+mit.w:Z.fov>30?'frei':Z.fov?'leicht perspektivisch':'isometrisch'}, Neigung ${Math.round(Z.neigung)}°, Drehung ${Math.round(ka.az*57.3)}°, Bildhöhe ${Math.round(ka.b)} m. Abnutzung ${Math.round(Z.jahre)} Jahre, Rost ${Math.round(Z.rost)} %, Farbkraft ${Math.round(Z.farbe)} %, Licht ${Z.licht}.`;
  try{await navigator.clipboard.writeText(t);$('kopie').textContent='Kopiert';}catch{$('kopie').textContent=t;}setTimeout(()=>$('kopie').textContent='Einstellungen kopieren',4000);};
 
 /* Maßlinien */
 const masse=[{a:[-365,-3,76],b:[35,-3,76],t:'Containerschiff 400 m'},{a:[207,-3,25],b:[317,-3,25],t:'Rheinschiff 110 m'},{a:[-355,1,-217.5],b:[35,1,-217.5],t:'Güterzug, hier 390 m'}];
 const ml=new Bau();for(const m of masse){ml.b(m.a,m.b,.7,'#eceae4',.3);for(const p of[m.a,m.b])ml.q(.7,.3,6,p[0],p[1],p[2],'#eceae4');m.el=document.createElement('div');m.el.className='mass';m.el.textContent=m.t;document.body.append(m.el);}
 const mlN=new THREE.Mesh(ml.g(),new THREE.MeshBasicMaterial({vertexColors:true}));S.add(mlN);
-function beschriften(){for(const m of masse){_v.set((m.a[0]+m.b[0])/2,m.a[1],m.a[2]).project(cam);const x=(_v.x+1)/2*innerWidth,y=(1-_v.y)/2*innerHeight,da=Z.mass&&Math.abs(_v.z)<1&&x>90&&x<innerWidth-(innerWidth>760?390:90)&&y>0&&y<innerHeight;m.el.style.display=da?'':'none';if(da)m.el.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-50%)`;}mlN.visible=Z.mass;}
+function beschriften(){for(const m of masse){_v.set((m.a[0]+m.b[0])/2,m.a[1],m.a[2]).project(cam);const x=(_v.x+1)/2*innerWidth,y=(1-_v.y)/2*innerHeight,da=!mit&&Z.mass&&Math.abs(_v.z)<1&&x>90&&x<innerWidth-(innerWidth>760?390:90)&&y>0&&y<innerHeight;m.el.style.display=da?'':'none';if(da)m.el.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-50%)`;}mlN.visible=Z.mass&&!mit;}
 
 /* ---------- Ablauf ---------- */
 let alt=performance.now(),bt=0;
@@ -654,10 +680,10 @@ function bildSchritt(dt){U.uZeit.value+=dt;if(Z.verkehr){bt+=dt;verkehrSchritt(d
  if(vx||vz){const s=ka.b*.8*dt,c=Math.cos(ka.az),n=Math.sin(ka.az);ka.x+=(vx*c+vz*n)*s;ka.z+=(-vx*n+vz*c)*s;grenzen();kameraSetzen();}
  if(ta.has('q')||ta.has('e')){ka.az+=(ta.has('q')?1:-1)*dt*1.2;kameraSetzen();}
  if(raffer!==null){raffer=Math.min(1,raffer+dt/9);Z.jahre=raffer*30;zeigen();if(raffer>=1)raffer=null;}
- beschriften();R.render(S,cam);}
+ if(mit)mitfahren();beschriften();R.render(S,cam);}
 hin(ORTE['Ganzer Hafen']);flug.t=1;
 verkehrSchritt(0);kraene(4);fahrend.position.x=120;fahrend.rotation.y=Math.PI;zeigen();
-window.TEST={Z,ka,zeigen,kameraSetzen,bildSchritt,ORTE,R};
+window.TEST={einsteigen,aussteigen,get mit(){return mit},Z,ka,zeigen,kameraSetzen,bildSchritt,ORTE,R};
 if(location.hash!='#standbild'){R.setAnimationLoop(t=>{const n=performance.now(),dt=Math.min(.1,(n-alt)/1000);alt=n;bildSchritt(dt);});}else bildSchritt(.016);
 $('laden').remove();
 }
