@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 4 · 2026-12-25 · Arbeitstitel
+Entwurf 5 · 2026-12-25 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -13,7 +13,7 @@ Entwurf 4 · 2026-12-25 · Arbeitstitel
 - Alles ist maßstabsgetreu wie in echt. Große Tiefseeschiffe sind auch im Spiel riesig.
 - Finanzen und Reedereien werden gemanagt.
 - Reale Schiffe als Modelle im Spiel. Ein standardisierter Skill, am besten für ChatGPT, macht aus ein paar Bildern routiniert ein fertiges Modell. Ziel: über 100 Modelle.
-- Blickwinkel: schräg von oben wie im Reel „From Dusk till Dawn Winsward Harbor“ (@ergetown). Am Grafikstil dort stören Körnung, Pixel und blasse Farben.
+- Blickwinkel (erster Stand, inzwischen Tendenz zur freien Kamera, siehe unten): schräg von oben wie im Reel „From Dusk till Dawn Winsward Harbor“ (@ergetown). Am Grafikstil dort stören Körnung, Pixel und blasse Farben.
 - Look (2026-12-25): Portscape geht schon sehr in die gewünschte Richtung, ist aber zu bunt-fröhlich und zu unrealistisch. PORTSIM darf bunt sein, soll aber industrieller und „dreckiger“ wirken. Hyperrealistisch muss es nicht sein.
 - Schiffe müssen echt genug aussehen. Das Containerschiff in Portscape tut das nicht.
 - Straßen und Böden sind keine einfachen Farbflächen.
@@ -24,6 +24,8 @@ Entwurf 4 · 2026-12-25 · Arbeitstitel
 - Abnutzung der Böden durch den Betrieb: gefällt Leon sehr (2026-12-25).
 - Ansichtstest (2026-12-25): gefällt Leon sehr gut, besonders Abnutzung und Rost. Die Modelle stellt er sich am Ende deutlich detaillierter vor, dazu richtige Fahrzeuge.
 - Kamera (2026-12-25, noch offen): Isometrisch mit 38° findet er simpel und gut. Zugleich reizt ihn eine völlig freie 3D-Ansicht: nah heran, weit heraus, jeder Winkel und jede Seite sichtbar. Idee: Kameras in allem, was sich bewegt, um mitzufahren.
+- Kamera, Tendenz (2026-12-25): Gerade beim Bauen will man möglichst frei sein, z. B. um Deko hinter Gebäuden zu platzieren. Die isometrische Standardansicht wird deshalb eventuell verworfen.
+- Der feste Plan gilt für alle Arten von Fracht und auch für Passagiere (2026-12-25). Die Mechanik dahinter muss mit allem funktionieren. Das ist Leon wichtig.
 - Ladung ist echt (2026-12-25): Ein Schiff wie die Evergreen-A-Klasse kann im Spiel wirklich knapp 24.000 TEU laden, je nach Füllstand. Jeder Container existiert physisch.
 - Jede Fracht hat einen festen Plan (2026-12-25). Jeder Container, der ankommt, muss auch wieder weg. Deshalb muss klug be- und entladen und gelagert werden.
 - Im Hintergrund läuft eine recht anspruchsvolle Simulation wie in einem echten Hafen (2026-12-25).
@@ -74,7 +76,29 @@ Der Spieler gibt Regeln vor, keine Einzelbefehle:
 
 Dazu Ansichten, die Probleme erklären: Auslastung der Kaie, Verkehrsdichte, Füllstand der Lager und ein Liegeplan der nächsten Tage. Zu jedem verspäteten Schiff muss man die Ursache finden können.
 
-### Die Ladung: jeder Container ist echt
+### Eine Mechanik für alles, was durch den Hafen geht
+
+Ob Container, Kohle, Autos oder Menschen: Alles ist eine **Sendung** mit Herkunft, Ziel, Weiterreise und Zeitfenster. Sie kommt am Kartenrand an, ist immer an genau einem Ort und muss wieder hinaus. Es gibt nur zwei Grundformen:
+
+- **Stück:** einzeln vorhanden und zählbar. Container, Autos, Maschinen, Kisten, Passagiere.
+- **Menge:** eine Partie mit Gewicht oder Volumen, z. B. 2.400 t Erz für ein bestimmtes Stahlwerk. Einzelne Brocken werden nicht verfolgt, die Partie schon. Beim Umladen teilt sie sich auf, die Summe stimmt immer.
+
+Was die Hafenarten unterscheidet, ist vor allem, **wie man an die Sendung herankommt**:
+
+| Art | Form | Lager | Regel beim Herausholen | Typisches Problem |
+|---|---|---|---|---|
+| Container | Stück | Stapel | nur der oberste | Umstapeln |
+| Autos, RoRo | Stück | Reihen | nur der vorderste | zugeparkte Reihen, Rampe |
+| Stückgut, Projektladung | Stück | Halle, Freifläche | frei, aber passendes Gerät nötig | Schwerlast, Wetter |
+| Schüttgut | Menge | Halde, Silo | beliebige Teilmenge | Sorten dürfen sich nicht mischen |
+| Flüssigkeiten | Menge | Tank | beliebige Teilmenge | ein Tank, ein Produkt, sonst reinigen |
+| Passagiere | Stück | Wartebereich | Reihenfolge der Schlange | Ungeduld, Gepäck, Busse zur Spitzenzeit |
+
+Neue Hafenarten brauchen damit nur ein neues Lager, eine Zugriffsregel und passende Geräte. Planung, Verträge, Geld und Verspätung bleiben gleich.
+
+**Passagiere** gehen den Weg Anreise, Check-in, Sicherheit, Warten, Schiff und zurück. Jeder hat sein Schiff und seine Weiterreise. Sie stapelt man nicht, dafür werden sie unzufrieden, und das Gepäck ist eine eigene Sendung mit eigenem Weg.
+
+### Beispiel Container
 
 Grundsatz: Container entstehen und verschwinden nur am Rand der Karte, auf Schiff, Bahn oder Lkw. Dazwischen ist jeder an genau einem Ort.
 
@@ -154,8 +178,9 @@ Das größte Risiko ist die Leistung bei sehr vielen Containern. Deshalb wird ge
 
 ### Zwei Fragen, die man erst sieht
 
-- **Kamera:** Vorschlag: nicht entweder oder. Isometrisch (38°) ist die Bauansicht, daneben gibt es die freie Kamera zum Anschauen und das Mitfahren. Alle drei zeigen dieselbe Welt, ein Tastendruck wechselt.
-  - Bauen geht in jeder Ansicht, optimiert wird die Oberfläche für die Bauansicht.
+- **Kamera:** Vorschlag nach Leons Einwand: Die freie Kamera ist Standard, auch beim Bauen. Start in schräger Übersicht, dann frei drehen, neigen und zoomen.
+  - Bauhilfen: Gebäude vor dem Zeiger werden durchsichtig, Taste für die Draufsicht zum genauen Ausrichten, Einrasten bleibt.
+  - Mitfahren in allem, was sich bewegt, kommt dazu. Die isometrische Ansicht ist kein eigener Modus mehr, höchstens ein gespeicherter Blickwinkel.
   - Folgen der freien Kamera: Modelle brauchen alle Seiten und Details aus der Nähe, es braucht Himmel, Horizont und Umland, und Detailstufen werden Pflicht.
   - Vorschlag zur Begrenzung: Jedes Modell bekommt drei Detailstufen (weit, mittel, nah). Die nahe Stufe muss aus etwa 5 m gut aussehen, Innenräume bleiben weg. Zuerst bekommen Schiffe, Kräne und Lkw die nahe Stufe.
 - **Look:** unabhängig vom Blickwinkel, Vorschlag dazu im nächsten Abschnitt.
@@ -241,7 +266,7 @@ Jeder Schritt beantwortet eine Frage. Erst bei „ja“ geht es weiter.
 | Schritt | Frage | Inhalt |
 |---|---|---|
 | 1. Ansichtstest | Welche Kamera, welcher Look? | Kleine Hafenszene im echten Maßstab mit umschaltbarer Kamera, 110-m- und 400-m-Schiff nebeneinander |
-| 2. Spieltest | Macht Engpass finden und wegbauen Spaß? | Ein Kai, ein Kran, Lagerzone, Straße, Lkw. Jeder Container hat von Anfang an Ziel und Abholzeit, Umstapeln kostet Zeit. Einfache Klötze reichen |
+| 2. Spieltest | Macht Engpass finden und wegbauen Spaß? | Ein Kai, ein Kran, Lagerzone, Straße, Lkw. Jede Sendung hat von Anfang an Ziel und Abholzeit, Umstapeln kostet Zeit. Zwei Arten zum Beweis der gemeinsamen Mechanik: Container (Stück) und Kies (Menge). Einfache Klötze reichen |
 | 3. Leistungstest | Schafft Godot die Größe? | Tiefseeterminal mit rund 20.000 Containern und fahrendem Verkehr, auch aus der freien Kamera in Bodennähe |
 | 4. Erste echte Version | Trägt es mehrere Stunden? | Binnenhafen mit Verträgen, Geld, Bahn und den ersten Schiffen aus dem Skill |
 
@@ -251,7 +276,7 @@ Bewusst später: weitere Hafenarten, Personal im Detail, Wetter, Mehrspieler, St
 
 ## 12. Offene Entscheidungen
 
-1. **Kamera:** Isometrische Bauansicht plus freie Kamera und Mitfahren, wie in Abschnitt 7 vorgeschlagen?
+1. **Kamera:** Freie Kamera als Standard endgültig festlegen (Abschnitt 7)?
 2. **Look:** Richtung ist vorgegeben (Abschnitt 1). Offen ist, wie weit Schmutz und Realismus gehen, das klärt der Ansichtstest.
 3. **Maps:** Mit welcher Map beginnt die erste echte Version?
 4. **Schiffe:** Sie müssen echt genug aussehen. Offen: Reicht dafür ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
