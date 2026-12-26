@@ -6,7 +6,7 @@ Stand 2026-12-27. Ziel ist eine Unterlage, auf der sich das Spiel ohne Nachraten
 
 Neuer Chat mit Zugriff auf `schlonhorizon/portsim`, dann diesen Text einfügen und die Nummer anpassen:
 
-> Im Repo schlonhorizon/portsim liegt ein Research-Auftrag für dich. Lies zuerst AGENTS.md, docs/KONZEPT.md und docs/research/README.md. Führe dann den Auftrag **R01** aus docs/research/AUFTRAEGE.md vollständig aus und halte dich an die Regeln und die Gliederung aus der README. Leg das Ergebnis direkt auf main ab. Kein Code. Wenn du an das Repo nicht herankommst, sag es sofort.
+> Im Repo schlonhorizon/portsim liegt ein Research-Auftrag für dich. Lies zuerst AGENTS.md, docs/KONZEPT.md und docs/research/README.md. Führe dann den Auftrag **R01** aus docs/research/AUFTRAEGE.md vollständig aus und halte dich an die Regeln und die Gliederung aus der README. Leg das Ergebnis direkt auf main ab. Kein Code. Reicht dein Webkontingent nicht, leg den Stand ab und nenne mir, was für einen zweiten Durchgang fehlt. Wenn du an das Repo nicht herankommst, sag es sofort.
 
 ## Stand
 
@@ -32,8 +32,13 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R16 | Schiffsklassen, Reedereien, Containeranbieter | 3 | offen | |
 | R17 | Zukunftstechnik, Energie, Umwelt | 3 | offen | |
 | R18 | Gesamtkatalog: Fahrzeuge, Geräte, Geräusche | 4 | offen | |
+| R19 | Fuhrpark: Fahrzeuge und Lagergeräte | 1 | offen | |
 
-**Reihenfolge (Vorschlag):** Zuerst R01, R02 und R03 als Probelauf. Danach prüfen, ob Tiefe und Gliederung stimmen, und die Regeln wenn nötig anpassen. Erst dann der Rest. R04 und R05 sind unabhängig und können jederzeit laufen. R18 fasst zusammen und kommt zuletzt.
+**Ergebnis des Probelaufs (2026-12-27):** R01 bis R03 sind brauchbar und tief genug, eine Nachrecherche ist nicht nötig. Gegenproben sind teils unvollständig, das steht jeweils im Dokument. Die offenen Punkte sind auf andere Aufträge verteilt oder bewusst weggelassen, siehe AUFTRAEGE.md, „Aus dem Probelauf“. Neu sind Regel 12 und Auftrag R19.
+
+**Als Nächstes (Vorschlag):** R04, R05 und R19. Danach das Fundament auf Papier, parallel Welle 2.
+
+**Ursprüngliche Reihenfolge:** Zuerst R01, R02 und R03 als Probelauf. Danach prüfen, ob Tiefe und Gliederung stimmen, und die Regeln wenn nötig anpassen. Erst dann der Rest. R04 und R05 sind unabhängig und können jederzeit laufen. R18 fasst zusammen und kommt zuletzt.
 
 **Wann genug ist:** Das Fundament wartet nicht auf alle 18. Es braucht Welle 1 und aus den anderen Aufträgen vor allem den Abschnitt „Härtefälle“.
 
@@ -50,6 +55,8 @@ Jeder Chat ändert nur seine eigene Zeile.
 9. **Gegenprobe am Ende:** Die zehn wichtigsten Zahlen noch einmal in der Quelle öffnen und vergleichen. Das Ergebnis der Gegenprobe steht im Dokument.
 10. **Vollständig auflisten, dann gewichten.** Seltenes darf kurz bleiben, muss aber auftauchen. Was ins Spiel kommt, entscheidet Leon.
 11. **Grenzen einhalten.** Jeder Auftrag nennt, was in einen anderen gehört. Dort nur verweisen.
+
+12. **So tief wie das Spiel es braucht (Leon, 2026-12-27).** Ein Detail lohnt sich, wenn der Spieler es sieht, hört oder deswegen anders baut. Alles andere bekommt einen Satz. Für jede Leistung gibt es am Ende einen konstanten Durchschnittswert fürs Spiel, keine Kurven. Fahrzeuge und große Bauwerke sind Leon besonders wichtig, dort lohnen sich Maße und Aussehen.
 
 Das Research-Archiv in engram wurde am 2026-12-27 anhand seiner Schlagworte geprüft. Es enthält fast nur Oberflächen- und Programmierthemen, nichts Passendes zu Häfen.
 

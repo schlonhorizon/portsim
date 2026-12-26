@@ -41,6 +41,8 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 - **Zeit:** Verhältnis von Uhr und Kalender zu sichtbarer Bewegung, Tempostufen, Beschwerden der Spieler darüber. Bei Cities: Skylines 1 und 2 genau: Wie viel schneller fahren Autos auf Stufe 3 wirklich, und wie viel schneller läuft die Uhr? PORTSIM soll auf jeder Stufe einzelne Fahrzeuge zeigen, die Verkehrsregeln einhalten.
   Ein erster Stand steht in [KONZEPT.md](../KONZEPT.md), Abschnitt 9. Bitte mit besseren Quellen prüfen.
 - **Pleite:** Was passiert wirklich, gibt es ein Spielende, was sagen Spieler dazu? Erste Hinweise stehen in [KONZEPT.md](../KONZEPT.md), Abschnitt 6.
+- **Fuhrpark:** Wie machen Spiele viele Fahrzeuge übersichtlich steuerbar? Zuteilung, Depots, Wartung, Anzeige von Mangel. Was wird schnell lästig?
+- **Fremde Betriebe:** Wie lassen Spiele Firmen selbst wachsen, während der Spieler die Gestaltung behält?
 - **Langzeitmotivation:** Was tun Spieler nach 20 und nach 100 Stunden?
 - **Mehrspieler:** Wer darf was, wessen Geld, gemeinsame Zeitstufe, Bauvorschau der anderen, bekannte Probleme.
 - **Verkehr:** Warum ist er in Cities: Skylines so beliebt, und was nervt daran?
@@ -53,16 +55,45 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 - Godot 4, Unity und Unreal für genau diese Lasten: Welt von mehreren Kilometern, 20.000 und mehr Container, hunderte Fahrzeuge, freie Kamera vom Boden bis zur Übersicht, formbares Gelände und Ufer, frei gezogene Straßen, Gleise und Bänder.
 - Simulation getrennt vom Bild, mit gleichen Ergebnissen auf jeder Tempostufe. Alle Fahrzeuge bleiben auf jeder Stufe sichtbar und halten Verkehrsregeln ein. Bis zu welchem Zeitfaktor ist das mit hunderten Fahrzeugen machbar (Richtwert 30, Obergrenze suchen)? Welche Programmiersprache dafür?
 - Koop für wenige Spieler (offiziell 4, die Technik soll 8 tragen; wo liegt je Verfahren die echte Grenze?) am selben Hafen, eine Kasse, eine Zeitstufe, alle mit gleichen Rechten, jeder mit eigener Kamera: Lockstep oder Host mit Abgleich, Nachteile, was von Anfang an stimmen muss.
+- **Obergrenze:** Leon will einen Superhafen bauen können, der deutlich größer ist als jeder heutige. Shanghai schlägt laut R01 rund 55 Mio. TEU im Jahr um. Wie viele Fahrzeuge, Schiffe und Container wären das gleichzeitig, und was ist je Engine realistisch?
+- **Zwei Uhren:** Der Kalender muss sich über eine einzige Zahl vom Betrieb lösen lassen, Startwert 1. Jede Dauer kennt ihre Uhr.
 - Speicherstände, Versionswechsel, Mods, Maps im Steam-Workshop.
 - Belegte Beispiele: veröffentlichte Spiele mit ähnlicher Last je Engine, bekannte Leistungsprobleme.
 - Eignung für die Arbeit mit KI-Agenten, Lizenzen, Kosten, Windows und Mac.
 - **Ergebnis:** begründete Empfehlung mit Risiken und eine Liste der Tests, die sie widerlegen könnten.
+
+### R19 Fuhrpark: Fahrzeuge und Lagergeräte
+**Frage:** Welche Fahrzeuge arbeiten in Container-, Schüttgut- und Stückguthäfen, was können sie, und wie sehen sie aus? Vorgezogen, weil der Fuhrpark für Leon essenziell ist und in R02 und R03 hier Lücken blieben.
+- **Container:** Reach Stacker, Portalhubwagen, Portalkran auf Reifen und auf Schienen, automatischer Lagerkran, Leercontainerstapler, Zugmaschine mit Anhänger, autonomes Fahrzeug.
+- **Schüttgut und Stückgut:** Radlader, Bagger, Umschlagbagger, Muldenkipper, Gabelstapler, Schwerlaststapler, selbstfahrende Schwerlastmodule, Kehrmaschine.
+- **Rundherum:** Rangierlok, Zweiwegefahrzeug, Werkstattwagen, Tankwagen, Dienstfahrzeuge, Feuerwehr.
+- Je Fahrzeug: Aufgabe, Maße, Tempo leer und beladen, Tragkraft, Fahrspur und Wendekreis, Antrieb, Personal, Größenklassen, typische Farben, bewegliche Teile, Warntöne.
+- **Zusammenspiel:** Welches Gerät braucht welches andere? Wie viele je Kran? Was passiert bei zu wenigen?
+- **Betriebshof:** Parken, Tanken, Laden, Werkstatt, Waschplatz. Wie viel Platz, wie oft Wartung, wie viele Fahrzeuge fallen gleichzeitig aus?
+- **Weg der Zukunft:** Diesel, elektrisch, ferngesteuert, autonom, als Grundlage für den Skilltree.
+- **Nicht hier:** Kaikrane (R02, R03), Fahrzeuge für RoRo, Flüssiggut und Straße (R06, R07, R13). R18 führt später alles zusammen.
+- **Ergebnis:** ein Steckbrief je Fahrzeug und ein Vorschlag, welche 15 zuerst als Modell gebaut werden.
+
+## Aus dem Probelauf: was wir nicht weiter verfolgen
+
+Stand 2026-12-27, Vorschlag von Claude nach Leons Hinweis, dass R03 schon zu tief geht.
+
+| Offener Punkt | Entscheidung |
+|---|---|
+| Liste verbotener Vorladungen (R03) | weglassen. Im Spiel reicht die Sauberkeitsstufe: egal, normal, Lebensmittel |
+| Dauer von Laschen und Lukendeckeln, Mehrleistung durch Doppelhübe (R02) | feste Annahme, kein Nachtrag |
+| Bodenlasten, Schüttwinkel seltener Güter, Verflüssigung feuchter Erze (R03) | weglassen |
+| Löschen, das zum Boden hin langsamer wird (R03) | weglassen, konstanter Durchschnitt (Leon) |
+| Lebende Tiere (R01) | weglassen |
+| Maße und Tempo der Fahrzeuge (R02) | R19 |
+| Preise, Personal (R02, R03) | R14 |
 
 ## Welle 2: die übrigen Bereiche
 
 ### R06 Flüssiggut und Gas
 **Frage:** Wie arbeiten Terminals für Rohöl, Kraftstoffe, Chemie, Speiseöl, LNG, LPG, Ammoniak und Wasserstoffträger?
 - Ladearme, Schläuche, Pumpen im Schiff, Rohrleitungen, Anleger mit Dalben, schwimmende LNG-Terminals.
+- Flüssiges CO₂ (aus R01, Abschnitt 9).
 - Tanktypen, Auffangwannen, Sicherheitsabstände, Produktwechsel und Reinigung, Molch, Erwärmung, Kühlung.
 - Tankschiff, Tankbinnenschiff, Kesselwagen, Tank-Lkw, Pipeline.
 - **Zu prüfen:** Es gibt ähnlich viele Unterarten wie beim Schüttgut.
@@ -94,6 +125,7 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 ### R10 Schiff als Kunde: Werft, Yachthafen, Marine, Behörden
 **Frage:** Was passiert dort, wo es um das Schiff selbst geht und nicht um seine Ladung?
 - Werft: Trockendock, Schwimmdock, Schiffslift, Helling. Reparatur, Neubau, Umbau, Anstrich mit typischer Dauer und Ablauf.
+- **Docks genau (Leon wichtig):** Maße, Aussehen und Ablauf beim Ein- und Ausdocken, vor allem die Anlagen von Blohm+Voss gegenüber den Landungsbrücken in Hamburg. Was gehört zwingend neben ein Dock, was lässt sich frei anordnen? Es geht darum, dass der Spieler das Dock setzt und die Werft den Rest ergänzt.
 - Yachthafen: Stege, Liegeplätze, Kran, Winterlager, Einnahmen.
 - Fischereihafen (aus R01, Abschnitt 9): Liegeplätze, Auktionshalle, Eis, Verarbeitung. Passt er zum kleinen alten Tutorial-Hafen?
 - Marine: Aufbau eines Stützpunkts nur aus öffentlichen, allgemeinen Quellen. Nutzt oder kostet sie einen Hafen? Marine als Kunde ziviler Werften.
@@ -116,7 +148,7 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 - Tiefgang, Gezeitenfenster, Baggern, Strömung, Wind, Nebel, Eis.
 - Formen: Hafenbecken, Kaizunge, Anleger, Dalben, Einschnitt mit Kranen auf beiden Seiten. Richtige Begriffe klären.
 - Kaimauern und ihre Tiefe, Fender, Poller, Kranschienen. Landgewinnung und Abgrabung: Ablauf, Dauer, Kosten, Setzung des Bodens.
-- Umschlag auf dem Wasser zwischen Schiffen (aus R01, Abschnitt 9).
+- Umschlag auf dem Wasser zwischen Schiffen, wartende Schiffe an Dalben und auf Reede (aus R01, Abschnitt 9).
 - Liegeplatzplanung: feste Plätze oder freie Kaikante, Abstände zwischen Schiffen, Planungsregeln.
 - **Zu prüfen:** Hamburg wird für die größten Containerschiffe wegen der Elbtiefe schwieriger. In China entstehen ganze Häfen auf aufgeschüttetem Land. Größte Containerschiffe können in Deutschland nur Hamburg und Bremerhaven anlaufen (laut [IHK Oldenburg](https://www.ihk.de/oldenburg/geschaeftsfelder/unsereregion/infrastruktur/haefen/seehafen-wilhelmshaven-jadeweserport-3184130) auch Wilhelmshaven).
 
@@ -136,6 +168,8 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 - Zoll, Wasserschutzpolizei, Feuerwehr, Hafenkapitän: Aufgaben, typische Einsätze, Wege.
 - **Wie verdient ein Hafen genau Geld, je Hafenart?** Die Einzelheiten je Fracht stehen in R02 bis R11, hier der Vergleich und das Gesamtbild: wann wird abgerechnet, welche Mindestmengen, Rabatte und Strafen gibt es? Im Spiel soll nicht jeder Container sofort Geld bringen.
 - Pacht und Ansiedlung: Was zahlen Betriebe im Hafen, was bringen sie sonst (Fracht, Schiffe)?
+- Zählweisen: Warum lassen sich Duisburg und Hamburg nicht direkt vergleichen (aus R01)?
+- Offen aus R02 und R03: Kaufpreise für Krane, Entlader und Bänder, Umschlagpreise je Tonne, Personal je Schicht.
 - Einnahmen und Kosten: Hafengeld, Umschlagpreise, Lagergeld, Vertragsstrafen, Preise für Krane, Kaimauern, Fahrzeuge.
 - Verträge zwischen Reederei und Terminal: Laufzeit, Zeitfenster, was bei Verspätung passiert, warum Reedereien wechseln.
 - **Zu prüfen:** Hafenbetreiber betreiben die Terminals meist nicht selbst. Häfen haben teils eine Monopolstellung.

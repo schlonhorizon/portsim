@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 9 · 2026-12-27 · Arbeitstitel
+Entwurf 10 · 2026-12-27 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -119,6 +119,24 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 - **Zeit:** Leon möchte erst wissen, wie Cities: Skylines es löst, und dann entscheiden. Ergebnis und Vorschlag in Abschnitt 9.
 - **Meilensteine im Einzelnen:** Bedingungen, was sie freischalten, und ob es zusätzlich einen Skilltree gibt. Vorschlag in Abschnitt 5.
 
+### Planungssession 2026-12-27, viertes Diktat (Leon)
+
+**Entschieden**
+
+- **Vereinfachen:** Der Research darf tief gehen, das Spiel nicht jedes Detail übernehmen. Beispiel: Löschen läuft mit konstanter Geschwindigkeit, auch wenn es in echt am Boden des Laderaums langsamer wird.
+- **Alles freischaltbar** in einem Spielstand. Am Ende soll ein Superhafen möglich sein, auch deutlich größer als jeder heutige Hafen.
+- **Größere Versionen** dürfen echte Unterschiede machen. Typischer Verlauf: Mit neuer Technik baut man zuerst ein neues Terminal und renoviert später die alten.
+- **Keine Bauzeiten** für das, was der Spieler setzt. Kräne und Ähnliches stehen sofort.
+- **Unternehmen am Hafen** entwickeln sich selbst weiter, z. B. will eine Werft umbauen, um größere Schiffe anzunehmen.
+- **Trockendocks und große Schwimmdocks** gehören ins Spiel.
+- **Der Fuhrpark ist essenziell.** Die verschiedenen Fahrzeuge und Lagergeräte sollen gut eingebaut sein, mit Zuteilung, Übersicht und Wartung.
+
+**Offen**
+
+- **Zeit:** Leon ist unsicher. Dass Tage und sichtbare Bewegung auseinanderlaufen, stört ihn schon in der Vorstellung. Er will es ausprobieren, wenn es sich später ohne großen Schaden ändern lässt (Abschnitt 9).
+- **Docks platzieren:** Wie bestimmt der Spieler Lage und Aussehen, wenn das Dock der Werft gehört? Vorschlag in Abschnitt 6.
+- **Fuhrpark:** Wie wird er übersichtlich gesteuert? Vorschlag in Abschnitt 4.
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.
@@ -164,6 +182,29 @@ Der Spieler gibt Regeln vor, keine Einzelbefehle:
 - Wie viele Schichten, wie viele Kräne pro Schiff?
 
 Dazu Ansichten, die Probleme erklären: Auslastung der Kaie, Verkehrsdichte, Füllstand der Lager und ein Liegeplan der nächsten Tage. Zu jedem verspäteten Schiff muss man die Ursache finden können.
+
+### Fuhrpark (Vorschlag 2026-12-27)
+
+**Die wichtigsten Geräte im Containerlager** (Zahlen aus [R02](research/R02-container.md), Startwerte je Containerbrücke):
+
+| Gerät | Woran man es erkennt | Stärke | Schwäche | Je Brücke |
+|---|---|---|---|---|
+| Reach Stacker | wie ein Teleskoplader mit Greifer | billig, flexibel, auch für die Bahn | breite Fahrwege | nicht gefunden |
+| Portalhubwagen | hoch und schmal, fährt über den Container | fährt und stapelt allein | viel Fläche | 3 bis 4 |
+| Portalkran auf Reifen oder Schienen | kleine Containerbrücke im Lager | knapp doppelt so dicht | braucht Zugmaschinen dazu | etwa 3, dazu 6 Zugmaschinen |
+| Automatischer Lagerkran | Portalkran ohne Fahrer | am dichtesten, wenig Personal | kaum umzubauen | dazu 6 bis 7 autonome Fahrzeuge |
+
+Der Unterschied liegt also vor allem in der Fläche, weniger im Tempo.
+
+**So könnte man es steuern, ohne dass es zur Tabelle wird:**
+
+1. **Das Lagersystem wählt man an der Zone.** Damit steht fest, welche Fahrzeuge dort arbeiten. Gassen und Markierungen passen sich an.
+2. **Fahrzeuge gehören zu einem Terminal,** nicht zu einer einzelnen Aufgabe. Wer was fährt, regelt das Spiel. Ein Schalter erlaubt, dass sie nebenan aushelfen.
+3. **Ein Betriebshof ist ihr Zuhause.** Dort parken, tanken und laden sie und werden gewartet. Er ist ein platzierbarer Ort, an dem man seinen Fuhrpark stehen sieht.
+4. **Eine Zahl je Terminal zeigt, ob es reicht:** „Brücken warten 18 % der Zeit auf Fahrzeuge.“ Daneben steht ein Vorschlag, was fehlt.
+5. **Wartung läuft von selbst,** solange Werkstatt und Techniker reichen. Sonst fallen Fahrzeuge häufiger aus, und man sieht sie stehen.
+
+Dasselbe Muster gilt für Radlader, Stapler, Rangierloks und Schlepper.
 
 ### Eine Mechanik für alles, was durch den Hafen geht
 
@@ -268,6 +309,10 @@ Zwei getrennte Wege, damit jeder etwas anderes leistet:
 **Entschieden 2026-12-27**
 
 - **Fremde Betriebe ansiedeln statt verpachten.** Terminals baut und betreibt der Spieler. Für Werft, Kieswerk oder Raffinerie weist er ein Grundstück aus, der Betrieb zieht ein, zahlt und bringt eigene Fracht mit. Das entspricht den Industriezonen in Cities: Skylines, und niemand muss eine KI bauen lassen, die ein Terminal plant.
+- **Große Bauteile setzt der Spieler, den Rest der Betrieb (Vorschlag, offen).** Für eine Werft weist man das Grundstück aus und platziert darauf selbst, was den Hafen prägt: Trockendock, Schwimmdock, Kai. Hallen, Krane und Kleinkram ergänzt die Werft. Die Größe des Docks bestimmt, welche Schiffe kommen und wie viel Pacht fließt.
+  - Will der Betrieb wachsen, stellt er eine Anfrage: „Wir möchten Schiffe bis 300 m annehmen und brauchen ein größeres Dock.“ Der Spieler sagt ja, nein oder schiebt es an eine andere Stelle.
+  - Betriebe bauen sichtbar mit Baustelle, der Spieler selbst baut sofort.
+  - Dasselbe gilt für Anleger und Tanks einer Raffinerie oder das Förderband eines Kieswerks.
 - **Pleite in Stufen statt Game Over.** Kredit, dann Rettungskredit mit Auflagen, dann verkleinerter Neustart auf derselben Map. Eine echte Insolvenz mit Spielende gibt es nur als Schwierigkeitsgrad.
   - Erste Recherche dazu (2026-12-27, meist Spielerberichte, Vertiefung in Auftrag R04): In Cities: Skylines 1 kommt bei tiefem Minus ein [Rettungskredit](https://steamcommunity.com/app/255710/discussions/0/611701360842006270), danach läuft die Stadt auch im Minus weiter. In Teil 2 ist eine Pleite erst [seit dem Wirtschafts-Update](https://www.destructoid.com/?p=546474) eine echte Gefahr. [Anno 1800](https://devtrackers.gg/anno-1800/p/8b9ee5cf-defeat-without-reason) kennt eine Niederlage durch Bankrott, [Tropico 6](https://steamcommunity.com/app/492720/discussions/0/2999926461246403866) beendet manche Missionen bei 50.000 Schulden. In [Transport Fever 2](https://www.gog.com/en/game/transport_fever_2?page=3) bleibt ständiges Leihen laut Spielern fast folgenlos.
 - **Konkurrenz ohne zweiten Hafen (entschieden).** Rotterdam bekommt keine Entwicklungsstufen, es ist nur ein Name in einer Meldung. Jede Reederei hat stattdessen eine eigene Geduld. Kleine Schiffe für die Region haben kaum Ausweichmöglichkeiten und verzeihen viel. Große Liniendienste laufen ohnehin mehrere Häfen an und streichen den schlechtesten. Der Druck wächst also mit dem eigenen Hafen, ohne dass im Hintergrund etwas simuliert wird.
@@ -399,7 +444,16 @@ Recherche vom 2026-12-27, überwiegend Wiki und Spielerberichte, zu Teil 2 auch 
 
 Es sind also getrennte Uhren. Steht ein Auto in Teil 2 von morgens bis abends im Stau, zeigt die Uhr zwölf Stunden, wirklich vergangen sind auf Stufe 1 etwa 36 Minuten. Laut Spielern verschwinden Fahrzeuge, die zu lange feststecken, einfach. Das geht in PORTSIM nicht, weil jede Ladung existiert und ankommen muss.
 
-**Vorschlag: zwei Uhren mit kleinem Abstand**
+**Stand nach dem vierten Diktat (Vorschlag 2026-12-27): synchron anfangen, Abstand als Schalter**
+
+- **Lässt es sich später ändern?** Ja, wenn das Fundament zwei Dinge von Anfang an kann: Der Abstand der Uhren ist eine einzige Zahl, und jede Dauer weiß, zu welcher Uhr sie gehört. Danach muss man Preise, Fristen und Lagergrößen neu abstimmen, aber nichts neu bauen. Ohne diese Vorbereitung wäre es teuer.
+- **Anfangen mit 1, also synchron.** Das entspricht Leons Gefühl. Ein Tag dauert dann auf der höchsten Stufe 48 Minuten, und laut [R01](research/R01-ueberblick.md) käme in einem Hafen wie Hamburg trotzdem etwa alle zwei Minuten ein Schiff.
+- **Was sonst zu lange dauert, wird einzeln verkürzt:** Aufenthalte in der Werft, Jahreszeiten, Abnutzung, Vertragslaufzeiten. Das fällt weniger auf als eine Uhr, die nicht zur Bewegung passt.
+- **Ausprobieren** an der ersten spielbaren Fassung, umschaltbar zwischen 1, 2 und 3.
+
+Der folgende Vorschlag mit Wert 3 bleibt als Alternative stehen.
+
+**Alternative: zwei Uhren mit kleinem Abstand**
 
 - **Betriebsuhr:** Alles, was sich bewegt, und alle Leistungswerte. Eine Brücke schafft ihre 28 Container pro Stunde.
 - **Kalenderuhr:** Sonne, Datum, Wetter, Fristen, Pacht, Jahreszeiten, Abnutzung. Sie läuft um einen festen Wert schneller.
@@ -410,7 +464,7 @@ Beispiel auf der höchsten Stufe (Faktor 30). Das große Schiff liegt für den S
 |---|---|---|---|
 | 1 (gleich) | 48 min | 1,5 Tage | 2 min |
 | 2 | 24 min | 3 Tage | 4 min |
-| **3 (Vorschlag)** | **16 min** | **4,5 Tage** | **6 min** |
+| 3 | 16 min | 4,5 Tage | 6 min |
 | 5 | 9,6 min | 7,5 Tage | 10 min |
 | 20 (wie Cities: Skylines 2) | 2,4 min | 30 Tage | 40 min |
 
@@ -453,17 +507,18 @@ Bewusst später: weitere Hafenarten in voller Tiefe, Personal im Detail, Steuern
 
 Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung beim Look, Mehrspieler, Pleite, erste Maps und die Rolle fremder Betriebe.
 
-1. **Zwei Uhren:** Läuft der Kalender etwa dreimal so schnell wie der Betrieb (Abschnitt 9)?
+1. **Zeit:** Synchron anfangen und den Abstand der Uhren später ausprobieren (Abschnitt 9)?
 2. **Fortschritt:** Meilensteine und Skilltree getrennt, wie in Abschnitt 5?
-3. **Spezialisierung:** Kann man in einem Spielstand alles freischalten, oder muss man wählen?
-4. **Abrechnung:** pro Schiff bei der Abfahrt (Abschnitt 6)? Nach dem Research.
-5. **Tempostufen:** Startwerte 1, 5, 15, 30, wird laufend getestet.
-6. **Koop:** offiziell 4, das Limit ist nur eine Einstellung, Technik von Anfang an mit 8 testen?
-7. **Gezeiten:** Echte Seehäfen wie Hamburg sind davon geprägt. Bleibt es bei „vielleicht“?
-8. **Schiffe:** Reicht ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
-9. **Umwelt:** In welcher Form?
-10. **Engine:** nach R05 und Leistungstest.
-11. **Name.**
+3. **Große Bauteile fremder Betriebe:** Setzt der Spieler Docks und Anleger selbst (Abschnitt 6)?
+4. **Fuhrpark:** Fahrzeuge je Terminal mit Betriebshof (Abschnitt 4)?
+5. **Abrechnung:** pro Schiff bei der Abfahrt (Abschnitt 6)? Nach dem Research.
+6. **Tempostufen:** Startwerte 1, 5, 15, 30, wird laufend getestet.
+7. **Koop:** offiziell 4, das Limit ist nur eine Einstellung, Technik von Anfang an mit 8 testen?
+8. **Gezeiten:** Echte Seehäfen wie Hamburg sind davon geprägt. Bleibt es bei „vielleicht“?
+9. **Schiffe:** Reicht ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
+10. **Umwelt:** In welcher Form?
+11. **Engine:** nach R05 und Leistungstest.
+12. **Name.**
 
 ## 13. Ähnliche Spiele
 
