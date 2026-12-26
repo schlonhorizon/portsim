@@ -1,0 +1,166 @@
+# Research-Aufträge
+
+Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](README.md). „Zu prüfen“ sind Aussagen oder Vermutungen von Leon oder Claude, die noch niemand belegt hat.
+
+## Welle 1: entscheidet über das Fundament
+
+### R01 Überblick: Frachtarten und Terminals
+**Frage:** Was wird in Häfen der Welt alles umgeschlagen, und welche Arten von Terminals gibt es dafür?
+- Vollständiger Baum: Hauptarten, Unterarten, wichtige Güter. Beim Schüttgut, bei Flüssigkeiten und Schrott in sinnvolle Gruppen fassen, die sich im Umgang unterscheiden, statt hunderte Güter aufzuzählen.
+- Je Art: Schiffstypen, Umschlagverfahren in einem Satz, Lagerform, Weitertransport, grobe Bedeutung nach Menge.
+- Welche Güter vertragen sich nicht, nacheinander im selben Schiff oder nebeneinander im Lager?
+- Alles, was sonst zum Hafen gehört und keine Fracht ist: Passagiere, Werften, Yachten, Marine, Fischerei, Offshore-Basis, Behörden, Versorger, Entsorgung.
+- Wie sind Hamburg, Rotterdam, Antwerpen, Shanghai und Duisburg zusammengesetzt? Was hat Rotterdam, was Hamburg nicht hat, und umgekehrt? Wie unterscheiden sich gewachsene von geplanten Häfen?
+- **Zu prüfen:** In Hamburg gibt es praktisch alles. Häfen in China sind neuer, stärker auf Container ausgerichtet und anders organisiert.
+- **Ergebnis:** eigene Gliederung, dazu eine Tabelle „Tiefe im Spiel“ mit Empfehlung (voll, einfach, nur Kulisse, weglassen). Fehlt ein Bereich in der Auftragsliste, hier melden.
+
+### R02 Container
+**Frage:** Wie arbeitet ein Containerhafen vom Binnenterminal bis zum Tiefseehafen?
+- Containerarten und Maße: 20, 40, 45 Fuß, High Cube, Kühl, Tank, Open Top, Flat Rack, Gefahrgut, leer.
+- Verfahren an der Kaikante: Containerbrücke (Einzel, Twin, Tandem, zwei Katzen), Mobilkran, Bordkran, Binnenschiff-Verladung.
+- Lagersysteme im Vergleich: Portalhubwagen, Reifenportalkran, Schienenportalkran, automatischer Blocklagerkran, Reach Stacker, Chassis. Mit Dichte, Stapelhöhe und nötigen Fahrzeugen.
+- Übergabe zwischen Brücke und Lager: Abstellen am Boden, direkt auf Fahrzeug, autonome Fahrzeuge.
+- Stauplan, Umstapeln, Kühlstellplätze, Leerdepot, Packhalle, Zoll und Röntgen, Lkw-Tor, Bahnverladung, Feeder, Umladung von Schiff zu Schiff.
+- Wie viele Container tauscht ein 24.000-TEU-Schiff wirklich pro Anlauf, mit wie vielen Brücken, wie lange?
+- **Zu prüfen:** Die Zeit pro Container ist eine zentrale Kennzahl, in Hamburg etwa 40 Sekunden, in manchen chinesischen Häfen über eine Minute. Erster Gegenhinweis: Der [JadeWeserPort](https://www.jadeweserport.de/wp-content/uploads/2024/11/JWP-Tiefgang-DE-Ausgabe20-255x370-07.pdf) nennt 22 bis 32 Bewegungen pro Stunde als Durchschnitt üblicher Brücken, also rund zwei bis knapp drei Minuten, und über 45 unter Idealbedingungen. Klären, was genau gemessen wird und wie Europa und China abschneiden. Außerdem: Bei Containern gibt es nur Krane.
+- **Nicht hier:** Bahn und Lkw im Detail (R13), Schiffsklassen (R16).
+
+### R03 Trockenes Schüttgut
+**Frage:** Wie werden Erz, Kohle, Getreide, Soja, Dünger, Zement, Kies und Sand geladen, gelöscht und gelagert?
+- Löschen: Greiferkran, Greiferbrücke, Becherwerk, Schnecken- und Bandentlader, pneumatischer Sauger, Selbstentlader. Laden: Schiffsbelader, Schüttrohr, Band, Kran. Mit Leistung in t/h und welches Gut wozu passt.
+- Förderbänder: Länge, Breite, Steigung, Tempo, Kurven, Übergabetürme, Brücken über Straßen, abgedeckt oder offen. Wie frei lassen sie sich verlegen, wo braucht es Zwischenstationen?
+- Lager: offene Halde, Halle, Rundlager, Silo. Absetzer und Schaufelradbagger, Radlader. Schüttwinkel und Platzbedarf je Tonne.
+- Trennung der Sorten, Reinigung der Laderäume, Verbot bestimmter Vorladungen bei Lebens- und Futtermitteln.
+- Staub, Selbstentzündung, Staubexplosion, Regen.
+- **Zu prüfen:** Förderbandarme mit Saugrohr zum Entladen. Ein Schiff mit Kohle kann nicht direkt danach Soja laden. Feines Schüttgut wie Soja wird bei Regen nicht umgeschlagen.
+- **Nicht hier:** Schrott (R08), Mahlen und Sieben (R11).
+
+### R04 Vergleichsspiele: Zeit, Geld, Pleite, Mehrspieler
+**Frage:** Wie lösen gute Aufbau- und Transportspiele die Probleme, die PORTSIM auch hat?
+- Spiele: Cities: Skylines 1 und 2 (Schwerpunkt), Transport Fever 2, OpenTTD, Anno 1800, Factorio, Satisfactory, Workers & Resources, Planet Zoo oder Planet Coaster, Tropico 6. Dazu Hafenspiele wie Portscape und Port Control, soweit verfügbar.
+- **Zeit:** Verhältnis von Kalender zu sichtbarer Bewegung, Tempostufen, Beschwerden der Spieler darüber.
+- **Pleite:** Was passiert wirklich, gibt es ein Spielende, was sagen Spieler dazu? Erste Hinweise stehen in [KONZEPT.md](../KONZEPT.md), Abschnitt 6.
+- **Langzeitmotivation:** Was tun Spieler nach 20 und nach 100 Stunden?
+- **Mehrspieler:** Wer darf was, wessen Geld, gemeinsame Zeitstufe, Bauvorschau der anderen, bekannte Probleme.
+- **Verkehr:** Warum ist er in Cities: Skylines so beliebt, und was nervt daran?
+- **Bauen und Deko:** Werkzeuge, die Schönbauer lieben, Baupläne, Mods, Workshop, Straßen- und Geländewerkzeuge.
+- **Einstieg:** gute und schlechte Tutorials. **Wetter und Katastrophen:** wann sie bereichern, wann sie nerven.
+- **Ergebnis:** je Thema ein Vergleich und eine klare Empfehlung.
+
+### R05 Technik: Engine, Simulation, Mehrspieler, Workshop
+**Frage:** Womit lässt sich das bauen, ohne später neu anfangen zu müssen? Nur Papier, kein Prototyp.
+- Godot 4, Unity und Unreal für genau diese Lasten: Welt von mehreren Kilometern, 20.000 und mehr Container, hunderte Fahrzeuge, freie Kamera vom Boden bis zur Übersicht, formbares Gelände und Ufer, frei gezogene Straßen, Gleise und Bänder.
+- Simulation getrennt vom Bild, ereignisbasiert, Zeitfaktor 1 bis etwa 3.000 mit gleichen Ergebnissen. Welche Programmiersprache dafür?
+- Koop für wenige Spieler: Lockstep oder Host mit Abgleich, Nachteile, was von Anfang an stimmen muss.
+- Speicherstände, Versionswechsel, Mods, Maps im Steam-Workshop.
+- Belegte Beispiele: veröffentlichte Spiele mit ähnlicher Last je Engine, bekannte Leistungsprobleme.
+- Eignung für die Arbeit mit KI-Agenten, Lizenzen, Kosten, Windows und Mac.
+- **Ergebnis:** begründete Empfehlung mit Risiken und eine Liste der Tests, die sie widerlegen könnten.
+
+## Welle 2: die übrigen Bereiche
+
+### R06 Flüssiggut und Gas
+**Frage:** Wie arbeiten Terminals für Rohöl, Kraftstoffe, Chemie, Speiseöl, LNG, LPG, Ammoniak und Wasserstoffträger?
+- Ladearme, Schläuche, Pumpen im Schiff, Rohrleitungen, Anleger mit Dalben, schwimmende LNG-Terminals.
+- Tanktypen, Auffangwannen, Sicherheitsabstände, Produktwechsel und Reinigung, Molch, Erwärmung, Kühlung.
+- Tankschiff, Tankbinnenschiff, Kesselwagen, Tank-Lkw, Pipeline.
+- **Zu prüfen:** Es gibt ähnlich viele Unterarten wie beim Schüttgut.
+- **Nicht hier:** Raffinerie und Chemiewerk (R11), Betanken von Schiffen (R10).
+
+### R07 RoRo, Autos, Fähren
+**Frage:** Wie läuft Umschlag, bei dem die Ladung rollt?
+- Autotransporter, Fähren, Frachtfähren mit Aufliegern, Rolltrailer für nicht fahrbare Güter, Eisenbahnfähren.
+- Fahrerkolonnen und ihr Rücktransport, Autos pro Stunde, Aufstellung im Lager, mehrstöckige Parkhäuser, Aufbereitung vor der Auslieferung.
+- Rampen am Schiff und am Kai, Tidehub, Laden von Elektroautos, Brandgefahr.
+- **Zu prüfen:** Autotransport ist sehr personalintensiv. Auf solche Schiffe passen auch Traktoren, Lkw und oft Züge. Schiff und Verfahren sind fast immer gleich.
+- **Nicht hier:** Passagiere der Fähren (R09).
+
+### R08 Stückgut, Stahl, Holz, Schwerlast, Schrott
+**Frage:** Wie wird umgeschlagen, was in keinen Container und auf keine Halde passt?
+- Sackware, Paletten, Fässer, Papier, Stahlrollen, Bleche, Rohre, Stammholz, Schnittholz, Windkraftteile, Transformatoren, Maschinen.
+- Krane, Anschlagmittel, Stapler, Hallenlager, selbstfahrende Schwerlastmodule, Schwimmkran.
+- Schrott: Sorten, getrennte Haufen, Greifer und Magnet, Schere und Schredder, Prüfung auf Strahlung, Brandgefahr.
+- **Zu prüfen:** Schrotthäfen lagern getrennt nach Stahl, Edelstahl, Aluminium, Kupfer.
+
+### R09 Passagiere: Kreuzfahrt, Fähre, Tourismus
+**Frage:** Wie kommen tausende Menschen an einem Tag durch einen Hafen?
+- Wechseltag eines großen Kreuzfahrtschiffs mit Zeitplan: Ankunft, Ausschiffung, Gepäck, Proviant, Abfall, Treibstoff, Einschiffung.
+- Aufbau eines Terminals, Kontrolle, Gangways, Busse, Taxis, Parkplätze, Bahn. Unterschied zwischen Start- und Zwischenhafen.
+- Fährpassagiere mit und ohne Auto, Landstrom.
+- Hafenrundfahrten, Museumsschiffe, Aussichtspunkte, Hotels, Gastronomie.
+
+### R10 Schiff als Kunde: Werft, Yachthafen, Marine, Behörden
+**Frage:** Was passiert dort, wo es um das Schiff selbst geht und nicht um seine Ladung?
+- Werft: Trockendock, Schwimmdock, Schiffslift, Helling. Reparatur, Neubau, Umbau, Anstrich mit typischer Dauer und Ablauf.
+- Yachthafen: Stege, Liegeplätze, Kran, Winterlager, Einnahmen.
+- Marine: Aufbau eines Stützpunkts nur aus öffentlichen, allgemeinen Quellen. Nutzt oder kostet sie einen Hafen? Marine als Kunde ziviler Werften.
+- Liegeplätze für Polizei, Zoll, Feuerlöschboote, Schlepper, Lotsen.
+- Versorgung der Schiffe: Treibstoff, Wasser, Proviant, Abfall, Landstrom.
+- **Zu prüfen:** Kraftstoff ist die Ausnahme von der Regel, dass alles wieder hinaus muss.
+
+### R11 Industrie im Hafen
+**Frage:** Welche Betriebe sitzen am Wasser, was geht hinein, was kommt heraus?
+- Raffinerie, Chemie, Stahlwerk, Kupferhütte, Aluminium, Erzaufbereitung, Kies- und Splittwerk, Zement, Ölmühle, Getreidemühle, Dünger, Papier, Kraftwerk, Recycling, Lagerlogistik.
+- Je Betrieb: Eingang, Ausgang, Nebenprodukte mit Mengenverhältnis, Fläche, Anschlüsse, Schiffe pro Woche.
+- Mögliche Ketten im Hafen, bei denen der Ausgang des einen der Eingang des anderen ist.
+- **Zu prüfen:** Raffinerien in Rotterdam direkt im Hafen, Erzbrecher und Kieswerke am Kai.
+
+## Welle 3: was alles verbindet
+
+### R12 Wasser und Hafenbau
+**Frage:** Wie kommt ein Schiff sicher an den Kai, und wie entsteht ein Hafen baulich?
+- Ansteuerung, Fahrrinne, Tonnen und Bojen, Leuchtfeuer, Verkehrszentrale, Lotsen, Schlepper (wann wie viele), Festmacher, Wendebecken, Schleusen, Brückenhöhen.
+- Tiefgang, Gezeitenfenster, Baggern, Strömung, Wind, Nebel, Eis.
+- Formen: Hafenbecken, Kaizunge, Anleger, Dalben, Einschnitt mit Kranen auf beiden Seiten. Richtige Begriffe klären.
+- Kaimauern und ihre Tiefe, Fender, Poller, Kranschienen. Landgewinnung und Abgrabung: Ablauf, Dauer, Kosten, Setzung des Bodens.
+- Liegeplatzplanung: feste Plätze oder freie Kaikante, Abstände zwischen Schiffen, Planungsregeln.
+- **Zu prüfen:** Hamburg wird für die größten Containerschiffe wegen der Elbtiefe schwieriger. In China entstehen ganze Häfen auf aufgeschüttetem Land. Größte Containerschiffe können in Deutschland nur Hamburg und Bremerhaven anlaufen (laut [IHK Oldenburg](https://www.ihk.de/oldenburg/geschaeftsfelder/unsereregion/infrastruktur/haefen/seehafen-wilhelmshaven-jadeweserport-3184130) auch Wilhelmshaven).
+
+### R13 Bahn und Straße
+**Frage:** Wie kommt die Fracht aus dem Hafen, und warum staut es sich?
+- Hafenbahn: Vorstellgruppe, Ladegleis, Rangieren, Zuglänge, Weichen, Radien, Steigungen, Oberleitung, Strecken- und Rangierlok, Wagentypen, Dauer der Zugbehandlung.
+- Lkw: Voranmeldung, Tor, Wartezeit, Spitzenzeiten, Vorstauflächen, Fahrzeugtypen, Gefahrgut- und Schwerlastrouten.
+- Straßennetz im Hafen: Breiten, Kurvenradien, Kreuzungen, Verkehrsregeln, Bahnübergänge, bewegliche Brücken.
+- Tankstellen, Raststätten, Lenk- und Ruhezeiten.
+- Binnenschiff als Zubringer. Anteile der Verkehrsträger in echten Häfen.
+
+### R14 Betrieb, Personal, Behörden, Geld
+**Frage:** Wer arbeitet im Hafen, wer betreibt was, und womit wird Geld verdient?
+- Rollen: Hafenbehörde, Terminalbetreiber, Reederei, Spedition, Makler. Betreibermodelle.
+- Berufe, Schichten, Ausbildung, Einfluss guter Leute auf die Leistung.
+- Wartung und Lebensdauer von Kranen, Fahrzeugen, Belägen, Schiffsanstrichen in echten Zeiträumen, für die Abnutzung im Spiel.
+- Zoll, Wasserschutzpolizei, Feuerwehr, Hafenkapitän: Aufgaben, typische Einsätze, Wege.
+- Einnahmen und Kosten: Hafengeld, Umschlagpreise, Lagergeld, Vertragsstrafen, Preise für Krane, Kaimauern, Fahrzeuge.
+- Verträge zwischen Reederei und Terminal: Laufzeit, Zeitfenster, was bei Verspätung passiert, warum Reedereien wechseln.
+- **Zu prüfen:** Hafenbetreiber betreiben die Terminals meist nicht selbst. Häfen haben teils eine Monopolstellung.
+
+### R15 Echte Häfen und Kartendaten, zuerst Hamburg
+**Frage:** Welche Häfen eignen sich als Map, und woher kommen legal die Umrisse?
+- Hamburg im Detail: Fläche, Becken, Tiefen, Tidehub, Brücken, Terminals, Bahn, Autobahn. Welcher Ausschnitt eignet sich als Startareal, welcher als erste Ausbaustufe? Wie groß ist die ganze Map in Kilometern?
+- Steckbriefe: Rotterdam, Antwerpen, Bremerhaven, Duisburg, New York, Shanghai. Dazu ein kleiner alter Seehafen als Vorbild für den Tutorial-Hafen.
+- Datenquellen für Ufer, Tiefen, Höhen, Gleise: offene Daten der Stadt Hamburg, Copernicus, OpenStreetMap, amtliche Seekarten. Je Quelle Lizenz, Pflichten bei einem verkauften Spiel, erlaubte Ableitung.
+- **Zu prüfen:** Umrisse von einem Satellitenbild abzeichnen. Je nach Anbieter ist das vermutlich nicht erlaubt.
+- Welche Häfen braucht man mindestens als Ziele, damit das Netz glaubwürdig wirkt?
+
+### R16 Schiffsklassen, Reedereien, Containeranbieter
+**Frage:** Welche Schiffe und Firmen prägen das Bild, und wie verfremdet man sie sauber?
+- Schiffsklassen je Frachtart mit Länge, Breite, Tiefgang, Höhe, Kapazität, Tempo, Besonderheiten. Auswahl von 100 Schiffen, die zusammen ein glaubwürdiges Bild ergeben, von der Barkasse bis zur Evergreen-A-Klasse.
+- Reedereien, Leasingfirmen für Container, Bahnbetreiber, Kranhersteller: Farben, Bedeutung, Fahrtgebiete.
+- Verfremdung: worauf es bei Namen, Farben, Logos und Schiffsformen ankommt, Beispiele aus anderen Spielen. Allgemeine Einordnung, keine Rechtsberatung.
+- Häufigkeit der Containerfarben auf echten Fotos, als Anteil.
+
+### R17 Zukunftstechnik, Energie, Umwelt
+**Frage:** Welche Technik gehört in den Skilltree, und wie wird Umwelt zum guten Spielthema?
+- Autonome Terminals und Fahrzeuge, ferngesteuerte Krane, Drohnen, digitale Planung, automatisches Festmachen, autonome Schiffe. Je Technik: Stand heute, Nutzen, Voraussetzung, Nachteil.
+- Landstrom, elektrische Geräte, Wind, Solar, alternative Schiffskraftstoffe.
+- Umwelt: Auflagen, Lärm, Staub, Baggergut, Ausgleichsflächen, Unfälle. Was davon ergibt Entscheidungen, was wäre nur lästig?
+- **Ergebnis:** Entwurf eines Technikbaums als Vorschlag.
+
+## Welle 4: zusammenführen
+
+### R18 Gesamtkatalog: Fahrzeuge, Geräte, Geräusche
+**Frage:** Was bewegt sich alles im Hafen, und wie klingt es?
+- Alle Geräte und Fahrzeuge aus R02 bis R17 in einer Liste ohne Doppelte, mit einheitlichen Maßen und Leistungen. Lücken schließen, Widersprüche klären.
+- Reihenfolge für den Modellbau nach Häufigkeit und Sichtbarkeit.
+- Je Gerät Geräusche: Motor, Warnton, Hydraulik, Aufsetzen, Hupe, Funk. Dazu Klangbild je Bereich, bei Tag und Nacht.
+- Freie Klangquellen mit Lizenz und was man selbst aufnehmen müsste.

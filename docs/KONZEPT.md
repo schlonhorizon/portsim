@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 6 · 2026-12-25 · Arbeitstitel
+Entwurf 7 · 2026-12-27 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -40,6 +40,52 @@ Entwurf 6 · 2026-12-25 · Arbeitstitel
 - Zugesagte Ideen (2026-12-25): mehrere eigene Häfen als verbundenes Netz, einer Sendung mit der Kamera folgen, Kettenreaktionen aus dem Betrieb, Baupläne speichern und tauschen.
 - Kein Vorbild: Port Control mit reiner Draufsicht und technischem Aussehen.
 
+### Planungssession 2026-12-27: Kern, Zeit, Welt (Leon)
+
+Bei Widersprüchen zur Liste oben gilt dieser Teil.
+
+**Entschieden**
+
+- **Vorbild fürs Spielprinzip:** Cities: Skylines 1 und 2. Was dort eine ganze Stadt ist, ist hier der Hafen als Großes und Ganzes mit all seinen Bereichen. Verkehr und die Frage „alles, was hereinkommt, braucht Platz und muss wieder hinaus“ tragen das Spiel.
+- **Rolle:** Man spielt von oben, als „Hand Gottes“, nicht als eine bestimmte Firma. Man baut alles. Werft, Kieswerk oder Reederei sind trotzdem eigene Unternehmen.
+- **Was am Anfang da ist,** hängt von Map und Szenario ab. Hauptfall: leere Map, kleines Startareal, weitere Flächen werden nacheinander freigeschaltet. Eine echte Map wie Hamburg liefert nur die Umrisse von Land und Wasser, der Hafen steht dort noch nicht.
+- **Tutorial** wird von Anfang an mitgedacht.
+- **Spielarten wie in Cities: Skylines:** normales Spiel mit Zielen und Schwierigkeitsgraden, freies Spiel, unendlich Geld, alles freigeschaltet.
+- **Echter Maßstab heißt echte Geschwindigkeit,** bei Lkw, Zügen, Schiffen und Kranen. Dazu Vorspulen in Stufen, die im Spiel schlicht 1, 2, 3 (oder 4) heißen. Die höchste Stufe muss deutlich schneller sein, weil große Schiffe tagelang liegen.
+- **Druck:** Reedereien und Verträge kann man verlieren, zum Beispiel durch dauernde Verspätung. Ein schlechter Hafen verdient weniger und wächst langsamer. Leicht soll es nicht sein, ein plötzliches „alles verloren“ nach vielen Stunden widerspricht aber dem Sinn.
+- **Gelände formen:** Land aufschütten, Land wegschneiden, Kanäle und Hafenbecken anlegen. Es kostet Geld, geht aber jederzeit.
+- **Kaimauern** zieht man selbst, an vorhandenen und an neu geschaffenen Ufern.
+- **Mehrere echte Umschlagverfahren:** Gibt es für eine Fracht mehrere Wege zu laden und zu löschen, soll es sie auch im Spiel geben. Anlagen bestehen aus einzeln platzierbaren Teilen, die sich an die Umgebung anpassen, statt aus einem fertigen Gebäude. Beispiel: Der Entlader steht am Kai, das Förderband läuft frei gezogen bis zur weit entfernten Halle.
+- **Passagiere** laufen im Hintergrund nach demselben Prinzip wie Fracht, dürfen im Spiel aber eigene Regeln haben.
+- **Einsätze** von Feuerwehr, Polizei und Zoll laufen von selbst, wie in Cities: Skylines. Ohne eigene Feuerwehr kommt sie anfangs von außen.
+- **Strom** ist ein Unterthema: Anschluss von außen, eigene Quellen wie Windrad oder Solaranlage, Leitungen unter oder über der Erde. Vorerst keine Simulation von Leistung und Trafos.
+- **Tag, Nacht und Wetter** laufen realistisch durch. Wetter darf nicht nerven, der Sturm in der Demo tat es.
+- **Abnutzung** ist echt und sichtbar, in realistischen Zeiträumen. Dinge werden erneuert, Schiffe kommen verrostet und später frisch gestrichen wieder. Kein extremer Rost.
+- **Schönes Bauen** dient vor allem dem Spaß und braucht keinen Spielvorteil. Der Detailgrad soll beeindrucken.
+- **Kamera:** völlig frei. Damit ist die Frage aus Abschnitt 12 erledigt.
+- **Detailgrad der Modelle:** Reling, Rettungsboote, Rettungsringe, einzelne Scheiben ja. Innenräume wie eine Brücke mit lesbaren Anzeigen nein.
+- **Umfang:** Das Fundament muss von sich aus alles tragen können. Die Hafenarten müssen am Anfang nicht alle in voller Tiefe da sein.
+- **Research:** intensiv, korrekt, als vollwertige Unterlage im Repo, gern auf mehrere Chats verteilt. Aufträge: [research/](research/README.md).
+- **Keine Anwohner** als Thema.
+
+**Tendenz oder Idee, noch nicht entschieden**
+
+- **Tutorial-Hafen:** klein, älter, etwas heruntergekommen, voll funktionsfähig und liebevoll gestaltet. Er zeigt, was möglich ist, und eignet sich auch zum Testen.
+- **Mehrspieler:** großer Wunsch. Gemeinsam an einem Hafen bauen, die anderen sehen die Bauvorschau („Hologramm“) schon vor dem Platzieren.
+- **Echte Orte:** gern. Spielbar sind ausgewählte Häfen, etwa Hamburg, Rotterdam, New York, Shanghai, eventuell zuerst nur Europa. Andere Häfen kommen als Ziele vor, ohne spielbar zu sein.
+- **Erste Map:** vielleicht Hamburg. Leon fragt, ob das zu groß ist.
+- **Maps im Steam-Workshop:** Spieler laden fertige Häfen hoch. Von Anfang an mitdenken.
+- **Binnenschiffe** interessieren Leon weniger als große Schiffe, gehören aber dazu.
+- **Kai-Belegung:** Ein Kai für ein 400-m-Schiff soll auch mehrere kleine aufnehmen und immer möglichst gut genutzt werden. Feste Plätze oder nicht, ist offen.
+- **Verpachten:** eher nein. Terminals sollen in der eigenen Hand bleiben. Ein Pächter, der selbst sinnvoll baut, erscheint schwer machbar.
+- **Konkurrenz zwischen Häfen:** schwierig, weil unklar ist, ob Rotterdam von Anfang an groß ist oder mitwächst.
+- **Umwelt:** darf ein Thema sein, wie genau ist offen.
+- **Marine:** offen, ob sie etwas einbringt oder nur gut aussieht.
+- **Kranzeit pro Container** als Kennzahl für die Qualität des Hafens.
+- **Verarbeitung im Hafen:** Raffinerie, Erzaufbereitung, Kieswerk, Steinbrecher.
+- **Engine:** wahrscheinlich Godot, Leon möchte eine Empfehlung.
+- **Name:** vorerst PORTSIM, wird sich wohl ändern.
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.
@@ -73,6 +119,7 @@ Diese Knappheit muss von Anfang an spürbar sein. Ohne sie wäre es nur ein Bauk
 - **Frei platzieren mit Einrasten.** Gebäude und Kräne rasten an Kaikanten, Straßen und Nachbarn ein, das lässt sich abschalten. Straßen und Gleise werden als Kurven gezogen.
 - **Zonen** bekommen Ladungsart und Regeln (Containerstapel, Schüttgut, Autos, Tanks). Stapel, Fahrgassen und Markierungen entstehen automatisch.
 - **Zwei Ebenen von Detail.** Funktional zählt, was den Ablauf verändert: Kaie, Kräne, Zonen, Wege, Weichen, Tore. Zäune, Licht, Bäume, Schilder und Parkplätze sind Gestaltung ohne Pflicht.
+- **Kai ohne feste Plätze (Vorschlag 2026-12-27).** Man zieht eine Kaimauer und gibt ihr Eigenschaften: Tiefe, Ausrüstung, erlaubte Ladung, Vorrang für bestimmte Reedereien. Jedes Schiff belegt darauf seine Länge plus Abstand, die Planung schiebt die Schiffe selbst zusammen. Der Spieler sieht das als Liegeplan und kann Abschnitte reservieren. Wegen der Abstände passen auf 400 m eher vier als fünf 80-m-Schiffe.
 - **Umbauen muss leicht gehen:** verschieben, Bereiche kopieren, erst planen und dann bauen lassen.
 
 ## 4. Betrieb
@@ -104,6 +151,10 @@ Was die Hafenarten unterscheidet, ist vor allem, **wie man an die Sendung herank
 | Passagiere | Stück | Wartebereich | Reihenfolge der Schlange | Ungeduld, Gepäck, Busse zur Spitzenzeit |
 
 Neue Hafenarten brauchen damit nur ein neues Lager, eine Zugriffsregel und passende Geräte. Planung, Verträge, Geld und Verspätung bleiben gleich.
+
+**Wenn das Schiff selbst der Kunde ist (Vorschlag 2026-12-27).** Bei Werft, Yachthafen und Marine kommt keine Ladung, um die es geht. Das Schiff ist die Sendung: Es kommt an, belegt Dock oder Steg, wird repariert oder liegt, und fährt wieder. Dafür braucht das Fundament nur zu erlauben, dass auch ein Schiff einen Plan mit Bearbeitungsschritten hat.
+
+**Verarbeitung (Vorschlag 2026-12-27).** Eine Fabrik im Hafen beendet eine Sendung und erzeugt eine neue, z. B. Rohöl zu Diesel oder Gestein zu drei Körnungen. Die Summe muss stimmen, Abfall eingeschlossen. Dasselbe Prinzip gilt für Kraftstoff, den der Hafen selbst verbraucht oder an Schiffe abgibt.
 
 **Passagiere** gehen den Weg Anreise, Check-in, Sicherheit, Warten, Schiff und zurück. Jeder hat sein Schiff und seine Weiterreise. Sie stapelt man nicht, dafür werden sie unzufrieden, und das Gepäck ist eine eigene Sendung mit eigenem Weg.
 
@@ -139,9 +190,11 @@ Jeder Container trägt:
 |---|---|---|---|
 | 1 | Kleiner Binnenhafen | Schüttgut und Stückgut, ein Kran, Lkw | 110 m |
 | 2 | Trimodaler Binnenhafen | Container, Gleisanschluss | 135 m, Schubverbände |
-| 3 | Seehafen, klein | Tiefgang, Schlepper, evtl. Gezeiten, erste Tanks | 150 bis 200 m |
+| 3 | Seehafen, klein | Tiefgang, Schlepper, erste Tanks (Gezeiten: von Leon nur „vielleicht“) | 150 bis 200 m |
 | 4 | Spezialisierung | RoRo, Flüssigkeiten, Massengut, Kreuzfahrt | 200 bis 350 m |
 | 5 | Tiefseeterminal | Containerbrücken, Automatisierung, Großflächen | 400 m |
+
+**Anmerkung 2026-12-27:** Die Stufen beschreiben, was nach und nach dazukommt. Als Pflichtweg passen sie nicht mehr: Leon findet Binnenschiffe weniger spannend als große Schiffe, und auf einer Map wie Hamburg beginnt man mit einem kleinen Seehafen (Stufe 3). Stufen 1 und 2 gehören zu Binnenhafen-Maps.
 
 **Maps geben den Schwerpunkt vor.** Ein Binnenhafen am Fluss kann im echten Maßstab nicht zum Tiefseehafen werden, der Fluss ist zu klein. Deshalb entscheidet die Map, wie weit der Aufstieg geht und welche Ladung die Region braucht.
 
@@ -156,10 +209,17 @@ So entsteht derselbe Baukasten mit jeweils anderen Rätseln. Mehrere eigene Stan
 
 ## 6. Geld und Reedereien
 
-- Einnahmen: Hafengeld, Umschlag pro Einheit, Lagergeld, Verpachtung von Flächen.
+- Einnahmen: Hafengeld, Umschlag pro Einheit, Lagergeld. Verpachtung ist nicht vorgesehen, Leon tendiert zu nein (2026-12-27).
 - Ausgaben: Bau, Unterhalt, Personal, Energie, Ausbaggern, Kredite.
 - Reedereien haben Ansprüche und ein Gedächtnis: Pünktlichkeit bringt bessere Verträge, Verspätung kostet Ladung.
-- Einfach halten: eine verständliche Monatsübersicht je Bereich, keine Buchhaltung.
+- Einfach halten: eine verständliche Übersicht je Bereich, keine Buchhaltung.
+
+**Vorschläge 2026-12-27**
+
+- **Fremde Betriebe ansiedeln statt verpachten.** Terminals baut und betreibt der Spieler. Für Werft, Kieswerk oder Raffinerie weist er ein Grundstück aus, der Betrieb zieht ein, zahlt und bringt eigene Fracht mit. Das entspricht den Industriezonen in Cities: Skylines, und niemand muss eine KI bauen lassen, die ein Terminal plant.
+- **Pleite in Stufen statt Game Over.** Kredit, dann Rettungskredit mit Auflagen, dann verkleinerter Neustart auf derselben Map. Eine echte Insolvenz mit Spielende gibt es nur als Schwierigkeitsgrad.
+  - Erste Recherche dazu (2026-12-27, meist Spielerberichte, Vertiefung in Auftrag R04): In Cities: Skylines 1 kommt bei tiefem Minus ein [Rettungskredit](https://steamcommunity.com/app/255710/discussions/0/611701360842006270), danach läuft die Stadt auch im Minus weiter. In Teil 2 ist eine Pleite erst [seit dem Wirtschafts-Update](https://www.destructoid.com/?p=546474) eine echte Gefahr. [Anno 1800](https://devtrackers.gg/anno-1800/p/8b9ee5cf-defeat-without-reason) kennt eine Niederlage durch Bankrott, [Tropico 6](https://steamcommunity.com/app/492720/discussions/0/2999926461246403866) beendet manche Missionen bei 50.000 Schulden. In [Transport Fever 2](https://www.gog.com/en/game/transport_fever_2?page=3) bleibt ständiges Leihen laut Spielern fast folgenlos.
+- **Konkurrenz ohne zweiten Hafen.** Andere Häfen wachsen nicht mit und werden nicht simuliert. Jede Reederei hat aber eine Alternative: Je größer die Entfernung und je besser der eigene Hafen, desto mehr verzeiht sie. Das bildet auch die teilweise Monopolstellung ab.
 
 ## 7. Ansicht: 3D oder 2D?
 
@@ -238,6 +298,8 @@ Empfehlung: **Godot 4**, dieselbe Engine wie bei GRIDMASTER.
 
 Unity und Unreal haben mehr fertige Technik für sehr große Szenen. Ein Wechsel lohnt sich nur, wenn der Leistungstest in Godot scheitert. Dieser Test kommt deshalb vor dem eigentlichen Spiel.
 
+**Ergänzung 2026-12-27:** Mit Mehrspieler, großen echten Maps und frei formbarem Gelände ist die Frage schwerer geworden. Godot bleibt der Favorit, entschieden wird aber erst nach dem Technik-Research (Auftrag R05) und dem Leistungstest.
+
 Grundsatz für den Aufbau: Die Simulation (Schiffe, Ladung, Wege, Geld) rechnet getrennt von der Grafik. Dann lässt sie sich allein testen und im Zeitraffer betreiben.
 
 ## 9. Maßstab und Zeit
@@ -255,7 +317,30 @@ Grundsatz für den Aufbau: Die Simulation (Schiffe, Ladung, Wege, Geld) rechnet 
 
 Der Güterzug ist die Überraschung: Er ist fast doppelt so lang wie das größte Schiff. Kleine Häfen müssen Züge teilen, das ist ein schönes Rätsel beim Gleisbau.
 
-**Zeit** ist dagegen nicht echt. Fahrzeuge bewegen sich in glaubwürdigem Tempo, aber der Kalender läuft schneller. Wie stark, zeigt der Prototyp.
+### Zeit
+
+Leon, 2026-12-27: echte Geschwindigkeiten, dazu Vorspulen. Damit gilt ein einziger Zeitfaktor für alles, Bewegung und Kalender laufen immer gleich schnell. Das löst den Widerspruch zwischen Maßstab und Zeit und passt als einzige Lösung zu Ladung, die wirklich existiert. Die frühere Annahme (Vorschlag von Claude, 2026-12-25: Kalender läuft schneller als die sichtbare Bewegung) ist damit überholt.
+
+Was das bedeutet, mit einem 30 km/h schnellen Lkw und einem großen Schiff, das 36 Stunden liegt:
+
+| Faktor gegenüber der Wirklichkeit | Lkw auf dem Bildschirm | Schiff liegt | Ein Spieltag dauert |
+|---|---|---|---|
+| 1 | 30 km/h | 36 Stunden | 24 Stunden |
+| 10 | 300 km/h | 3,6 Stunden | 2,4 Stunden |
+| 60 (Spieltest „1×“) | 1.800 km/h | 36 Minuten | 24 Minuten |
+| 720 (Spieltest „12×“, dort die höchste Stufe) | nicht darstellbar | 3 Minuten | 2 Minuten |
+| 1.440 (zweite Demo „24×“) | nicht darstellbar | 1,5 Minuten | 1 Minute |
+| 2.880 (doppelt so schnell) | nicht darstellbar | 45 Sekunden | 30 Sekunden |
+
+In den Demos fuhren die Lkw nur deshalb normal, weil sie im Kalender mit etwa 1 km/h unterwegs waren.
+
+**Vorschlag:**
+
+1. **Zusehen (Faktor 1 bis etwa 10):** Alles fährt sichtbar und stimmt.
+2. **Zeitraffer (Faktor etwa 60 bis 3.000):** Einzelne Fahrzeuge werden nicht mehr gezeigt, sondern als Verkehrsfluss. Schiffe, Züge, Stapel, Licht und Wetter laufen sichtbar im Raffer.
+3. **Bis zum nächsten Ereignis springen:** Ankunft, Abfahrt, Störung, Bau fertig.
+
+**Folge für das Fundament:** Der Hafen muss im Zeitraffer zu denselben Ergebnissen kommen wie in Stufe 1, samt Staus. Die Simulation darf deshalb nicht vom Bild abhängen und muss von Ereignis zu Ereignis rechnen, statt jedes Fahrzeug ständig zu bewegen. Das ist später kaum nachzurüsten.
 
 ## 10. Schiffs-Skill
 
@@ -281,19 +366,26 @@ Jeder Schritt beantwortet eine Frage. Erst bei „ja“ geht es weiter.
 
 Stand 2026-12-25: Schritt 1 ist abgenommen ([prototypen/01-ansichtstest](../prototypen/01-ansichtstest/)). Schritt 2 liegt in [prototypen/02-spieltest](../prototypen/02-spieltest/) und ist ebenfalls abgenommen. Wie es weitergeht, steht als Vorschlag in [VORGEHEN.md](VORGEHEN.md).
 
-Bewusst später: weitere Hafenarten, Personal im Detail, Wetter, Mehrspieler, Steuern einzelner Kräne von Hand.
+Bewusst später: weitere Hafenarten in voller Tiefe, Personal im Detail, Steuern einzelner Kräne von Hand. Mehrspieler kommt später ins Spiel, muss aber schon im Fundament vorgesehen sein (Vorschlag 2026-12-27, Abschnitt 12).
 
 ## 12. Offene Entscheidungen
 
-1. **Kamera:** Freie Kamera als Standard endgültig festlegen (Abschnitt 7)?
-2. **Look:** Richtung ist vorgegeben (Abschnitt 1). Offen ist, wie weit Schmutz und Realismus gehen, das klärt der Ansichtstest.
-3. **Maps:** Mit welcher Map beginnt die erste echte Version?
-4. **Schiffe:** Sie müssen echt genug aussehen. Offen: Reicht dafür ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
-5. **Ort:** erfundene Landschaft oder echte Orte?
-6. **Name.**
+Stand 2026-12-27. Erledigt sind Kamera (frei) und die Grundrichtung beim Look (Ansichtstest gefällt, kein extremer Rost).
+
+1. **Zeit:** Einverstanden mit Zusehen, Zeitraffer und Springen (Abschnitt 9)?
+2. **Mehrspieler:** Vorschlag: Koop für wenige Spieler an einem Hafen, einer hostet. Nicht in der ersten Version, aber im Fundament: Jede Bauaktion ist ein Befehl, die Simulation läuft getrennt vom Bild und liefert überall dasselbe Ergebnis. Der Faktor Zeit gilt dann für alle gemeinsam.
+3. **Erste Map:** Vorschlag: Hamburg als Ziel, zuerst nur ein Ausschnitt. Das Hafengebiet hat gut 7.000 ha. Der kleine Tutorial-Hafen kommt davor, weil sich an ihm alles testen lässt.
+4. **Geld und Rolle:** Man baut alles, aber wem gehört das Geld? Vorschlag: eine gemeinsame Hafenkasse, fremde Betriebe zahlen ein (Abschnitt 6).
+5. **Pleite:** Stufen statt Game Over (Abschnitt 6)?
+6. **Gezeiten:** Echte Seehäfen wie Hamburg sind davon geprägt. Bleibt es bei „vielleicht“?
+7. **Schiffe:** Reicht ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
+8. **Umwelt:** In welcher Form?
+9. **Engine:** siehe Abschnitt 8.
+10. **Name.**
 
 ## 13. Ähnliche Spiele
 
+- **Cities: Skylines 1 und 2:** Hauptvorbild fürs Spielprinzip (Leon, 2026-12-27), nicht für den Look.
 - [Portscape](https://store.steampowered.com/app/5334580/): Hafenaufbau mit Schiff, Lkw und Bahn, Miniaturlook, Kräne auch selbst steuerbar.
 - [Port Control](https://store.steampowered.com/app/2051160/): Seehafen mit Schwerpunkt Verkehr und Automatisierung, vom Entwickler von Rail Route, für 2027 geplant.
 - [Container Terminal Simulator](https://store.steampowered.com/app/3806270/): Bahnterminal, viel Fahrzeugsteuerung.

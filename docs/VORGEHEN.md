@@ -4,6 +4,8 @@ Vorschlag (Claude), 2026-12-25. Gilt erst, wenn Leon zustimmt.
 
 **Stand 2026-12-25:** zurückgestellt. Leon brainstormt zuerst selbst weiter und gibt dann Ideen und Wünsche zum Research vor. Bis dahin keine Research starten.
 
+**Stand 2026-12-27:** Leon will den Research jetzt angehen, verteilt auf mehrere Chats und als vollwertige Unterlage im Repo. Aufträge, Regeln und Stand liegen in [research/](research/README.md) und ersetzen Phase 1 unten. Der Grundsatz „Fundament kann alles, Hafenarten nach und nach“ ist von Leon bestätigt. Die übrigen Phasen bleiben Vorschlag.
+
 **Ausgangspunkt (Leon, 2026-12-25):** Lieber mit einer starken, gut recherchierten Basis beginnen, als eine frühe Version immer weiter zu verändern.
 
 ## Grundsätze
@@ -21,6 +23,10 @@ Vorschlag (Claude), 2026-12-25. Gilt erst, wenn Leon zustimmt.
 | Trennung von Simulation und Grafik | Verträge, Ziele, Szenarien |
 | Spielstände, Kennungen, Erweiterbarkeit | Reihenfolge der Hafenarten |
 | Anschluss an die Welt außerhalb der Karte | einzelne Maps |
+| Mehrspieler: Befehle statt direkter Änderungen, überall gleiches Ergebnis (neu 2026-12-27) | |
+| Zeitraffer: Simulation unabhängig vom Bild (neu 2026-12-27) | |
+| Formbares Gelände und Ufer (neu 2026-12-27) | |
+| Maps als eigene Dateien, für den Workshop (neu 2026-12-27) | |
 
 ## Phasen
 
@@ -49,6 +55,8 @@ Datenmodell, Raum, Zeit und Schnittstellen beschreiben und mit Härtefällen pr�
 Kleine Wegwerftests: 20.000 Container, große Karte, frei verlegte Straßen und Gleise mit Weichen, Speichern und Laden, tausende Fahrzeuge und Personen.
 
 ### 5. Ein Stück in Endqualität
+**Zu prüfen (2026-12-27):** Leon interessieren große Schiffe mehr als Binnenschiffe. Ein kleiner älterer Seehafen, zugleich der Tutorial-Hafen, passt vermutlich besser als der Binnenhafen.
+
 Ein kleiner Binnenhafen, etwa eine Stunde Spiel, mit fertigem Look, Ton, Oberfläche und Speichern. Erst hier beginnt das echte Spiel. Danach wird erweitert, ohne das Fundament anzufassen.
 
 ### 6. Richtung Steam
