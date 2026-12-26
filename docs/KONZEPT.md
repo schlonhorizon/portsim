@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 8 · 2026-12-27 · Arbeitstitel
+Entwurf 9 · 2026-12-27 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -103,10 +103,21 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 - **Engine:** Godot als Favorit, endgültig erst nach Research R05 und Leistungstest.
 - **Umrisse der Maps:** Gebraucht wird nur die Wasserkante, die Quelle ist Leon egal.
 
+### Planungssession 2026-12-27, drittes Diktat (Leon)
+
+**Entschieden**
+
+- **Konkurrenz:** Reedereien haben eine eigene Geduld und wandern notfalls ab. Andere Häfen werden nicht simuliert (Abschnitt 6).
+- **Koop wird gedeckelt,** soll sich aber später leicht erhöhen lassen, z. B. von 4 auf 8, wenn doch noch ein Freund mitspielen will.
+- **Umrisse** kommen aus fertigen Geodaten, wo es sie gibt, am liebsten auch für andere Häfen als Hamburg.
+- **Abrechnung** wird erst nach dem Research entschieden.
+- **Fortschritt:** eine Mischung aus mehreren Größen. Es gibt extrem viel freizuschalten, ganz Neues und größere Versionen von Vorhandenem. Man arbeitet sich über Zwischenschritte bis zum Superhafen hoch.
+- **Meilensteine** mit eigenen Namen, wie Großstadt oder Metropole in Cities: Skylines.
+
 **Offen**
 
-- **Konkurrenz:** Ausweichhäfen gibt es, aber ein parallel mitwachsendes Rotterdam wäre unrealistisch. Wie Reedereien abwandern, ist nicht geklärt.
-- **Höchstzahl im Koop:** Leon möchte eine Empfehlung. Vorschlag: 4.
+- **Zeit:** Leon möchte erst wissen, wie Cities: Skylines es löst, und dann entscheiden. Ergebnis und Vorschlag in Abschnitt 9.
+- **Meilensteine im Einzelnen:** Bedingungen, was sie freischalten, und ob es zusätzlich einen Skilltree gibt. Vorschlag in Abschnitt 5.
 
 ## 2. Worum es im Spiel geht
 
@@ -229,6 +240,23 @@ Jeder Container trägt:
 
 So entsteht derselbe Baukasten mit jeweils anderen Rätseln. Mehrere eigene Standorte, die sich beliefern, sind eine spätere Ausbaustufe.
 
+### Fortschritt (Vorschlag 2026-12-27)
+
+Zwei getrennte Wege, damit jeder etwas anderes leistet:
+
+| | Meilensteine | Skilltree |
+|---|---|---|
+| Frage | Wie groß darf ich werden? | Worin will ich gut werden? |
+| Man bekommt es durch | Leistung des Hafens | Punkte, die man selbst verteilt |
+| Es schaltet frei | neue Flächen, größere Schiffsklassen, neue Hafenarten | bessere und größere Geräte, Automatisierung, Drohnen, autonome Fahrzeuge |
+| Reihenfolge | fest | frei wählbar |
+
+- **Namen der Stufen, z. B.:** Anleger, Kleiner Hafen, Regionalhafen, Seehafen, Großhafen, Welthafen, Welttor.
+- **Bedingung ist eine Mischung:** Umschlag plus Ruf plus eine Bewährungsprobe, etwa zehn Schiffe hintereinander pünktlich abfertigen. Geld zählt nicht mit, sonst belohnt man Sparen statt Bauen.
+- **Umschlag in Punkten statt Tonnen.** Sonst gewinnt immer, wer Erz umschlägt, und ein Kreuzfahrthafen käme nie voran.
+- **Deko ist von Anfang an frei.** Wer schön bauen will, soll nicht erst Container stapeln müssen.
+- **Größere Versionen** ersetzen ein Gerät an Ort und Stelle, wo es passt. Wo nicht, muss umgebaut werden, z. B. weil die Kaimauer zu schwach für die neue Brücke ist.
+
 ## 6. Geld und Reedereien
 
 - Einnahmen: Hafengeld, Umschlag, Lagergeld, Pacht fremder Betriebe. Terminals werden nicht verpachtet.
@@ -237,12 +265,12 @@ So entsteht derselbe Baukasten mit jeweils anderen Rätseln. Mehrere eigene Stan
 - Reedereien haben Ansprüche und ein Gedächtnis: Pünktlichkeit bringt bessere Verträge, Verspätung kostet Ladung.
 - Einfach halten: eine verständliche Übersicht je Bereich, keine Buchhaltung.
 
-**Entschieden 2026-12-27, außer der Konkurrenz**
+**Entschieden 2026-12-27**
 
 - **Fremde Betriebe ansiedeln statt verpachten.** Terminals baut und betreibt der Spieler. Für Werft, Kieswerk oder Raffinerie weist er ein Grundstück aus, der Betrieb zieht ein, zahlt und bringt eigene Fracht mit. Das entspricht den Industriezonen in Cities: Skylines, und niemand muss eine KI bauen lassen, die ein Terminal plant.
 - **Pleite in Stufen statt Game Over.** Kredit, dann Rettungskredit mit Auflagen, dann verkleinerter Neustart auf derselben Map. Eine echte Insolvenz mit Spielende gibt es nur als Schwierigkeitsgrad.
   - Erste Recherche dazu (2026-12-27, meist Spielerberichte, Vertiefung in Auftrag R04): In Cities: Skylines 1 kommt bei tiefem Minus ein [Rettungskredit](https://steamcommunity.com/app/255710/discussions/0/611701360842006270), danach läuft die Stadt auch im Minus weiter. In Teil 2 ist eine Pleite erst [seit dem Wirtschafts-Update](https://www.destructoid.com/?p=546474) eine echte Gefahr. [Anno 1800](https://devtrackers.gg/anno-1800/p/8b9ee5cf-defeat-without-reason) kennt eine Niederlage durch Bankrott, [Tropico 6](https://steamcommunity.com/app/492720/discussions/0/2999926461246403866) beendet manche Missionen bei 50.000 Schulden. In [Transport Fever 2](https://www.gog.com/en/game/transport_fever_2?page=3) bleibt ständiges Leihen laut Spielern fast folgenlos.
-- **Konkurrenz ohne zweiten Hafen (Vorschlag, offen).** Rotterdam bekommt keine Entwicklungsstufen, es ist nur ein Name in einer Meldung. Jede Reederei hat stattdessen eine eigene Geduld. Kleine Schiffe für die Region haben kaum Ausweichmöglichkeiten und verzeihen viel. Große Liniendienste laufen ohnehin mehrere Häfen an und streichen den schlechtesten. Der Druck wächst also mit dem eigenen Hafen, ohne dass im Hintergrund etwas simuliert wird.
+- **Konkurrenz ohne zweiten Hafen (entschieden).** Rotterdam bekommt keine Entwicklungsstufen, es ist nur ein Name in einer Meldung. Jede Reederei hat stattdessen eine eigene Geduld. Kleine Schiffe für die Region haben kaum Ausweichmöglichkeiten und verzeihen viel. Große Liniendienste laufen ohnehin mehrere Häfen an und streichen den schlechtesten. Der Druck wächst also mit dem eigenen Hafen, ohne dass im Hintergrund etwas simuliert wird.
 
 ## 7. Ansicht: 3D oder 2D?
 
@@ -342,7 +370,7 @@ Der Güterzug ist die Überraschung: Er ist fast doppelt so lang wie das größt
 
 ### Zeit
 
-Leon, 2026-12-27: echte Geschwindigkeiten, dazu Vorspulen. Damit gilt ein einziger Zeitfaktor für alles, Bewegung und Kalender laufen immer gleich schnell. Das löst den Widerspruch zwischen Maßstab und Zeit und passt als einzige Lösung zu Ladung, die wirklich existiert. Die frühere Annahme (Vorschlag von Claude, 2026-12-25: Kalender läuft schneller als die sichtbare Bewegung) ist damit überholt.
+Leon, 2026-12-27: echte Geschwindigkeiten, dazu Vorspulen. Fahrzeuge, Krane und Schiffe laufen deshalb immer mit demselben Faktor. Ob auch Sonne und Kalender daran hängen müssen, ist offen, siehe unten. (Entwurf 7 und 8 behaupteten, das sei zwingend. Das war zu streng.)
 
 Was das bedeutet, mit einem Lkw, der 30 km/h fährt:
 
@@ -359,10 +387,38 @@ Was das bedeutet, mit einem Lkw, der 30 km/h fährt:
 
 **Vorschlag:** Stufe 1 bis 4 mit etwa Faktor 1, 5, 15 und 30 als Startwerte. Bei 30 lässt sich ein Lkw aus der Übersicht noch mit dem Auge verfolgen. Dauert ein großes Schiff dann gut eine Stunde, ist das kein Leerlauf, weil daneben viele kleinere laufen.
 
+### Zwei Uhren? Wie Cities: Skylines es macht
+
+Recherche vom 2026-12-27, überwiegend Wiki und Spielerberichte, zu Teil 2 auch das Entwicklertagebuch:
+
+| | Teil 1 | Teil 2 |
+|---|---|---|
+| Ein Tag mit Nacht dauert | [knapp 10 Minuten](https://skylines.fandom.com/wiki/Day-And-Night_Cycle) auf Stufe 3 | [gut eine Stunde](https://admin-forum.paradoxplaza.com/forum/developer-diary/development-diary-8-climate-seasons.1593180/post-29087405) auf Stufe 1, etwa 20 Minuten auf Stufe 3 |
+| Kalender | läuft getrennt, in dieser Zeit vergehen rund 113 Tage | ein Tag gilt als ein Monat |
+| Autos | eigenes Tempo, unabhängig von der Uhr | ebenso, ein Arbeitsweg dauert laut einem Modder [rund zwei Spielstunden](https://admin-forum.paradoxplaza.com/forum/threads/realistic-trips-mod.1655887) |
+
+Es sind also getrennte Uhren. Steht ein Auto in Teil 2 von morgens bis abends im Stau, zeigt die Uhr zwölf Stunden, wirklich vergangen sind auf Stufe 1 etwa 36 Minuten. Laut Spielern verschwinden Fahrzeuge, die zu lange feststecken, einfach. Das geht in PORTSIM nicht, weil jede Ladung existiert und ankommen muss.
+
+**Vorschlag: zwei Uhren mit kleinem Abstand**
+
+- **Betriebsuhr:** Alles, was sich bewegt, und alle Leistungswerte. Eine Brücke schafft ihre 28 Container pro Stunde.
+- **Kalenderuhr:** Sonne, Datum, Wetter, Fristen, Pacht, Jahreszeiten, Abnutzung. Sie läuft um einen festen Wert schneller.
+
+Beispiel auf der höchsten Stufe (Faktor 30). Das große Schiff liegt für den Spieler immer 72 Minuten, egal welcher Wert gilt:
+
+| Kalender schneller um | Ein Spieltag | Großes Schiff liegt laut Kalender | 1 km Lkw-Fahrt laut Kalender |
+|---|---|---|---|
+| 1 (gleich) | 48 min | 1,5 Tage | 2 min |
+| 2 | 24 min | 3 Tage | 4 min |
+| **3 (Vorschlag)** | **16 min** | **4,5 Tage** | **6 min** |
+| 5 | 9,6 min | 7,5 Tage | 10 min |
+| 20 (wie Cities: Skylines 2) | 2,4 min | 30 Tage | 40 min |
+
+**Nachteil:** Wer mitstoppt, merkt, dass Kran und Uhr nicht zusammenpassen. Außerdem muss die Lagerdauer zur Betriebsuhr passen, sonst sind die Lager zu klein. Der Wert ist eine einzige Zahl und lässt sich beim Testen ändern, wenn das Fundament beide Uhren kennt.
+
 **Folgen**
 
 - **Wirtschaft in Tagen statt Monaten.** Bei Faktor 30 dauert ein Spieljahr über 290 Stunden. Verträge, Pacht, Bauzeiten, Forschung und Wachstum müssen deshalb in Tagen gerechnet werden. Dasselbe gilt für Jahreszeiten und Abnutzung: In echten Zeiträumen würde man Rost nie entstehen sehen.
-- **Vergleich:** Cities: Skylines 2 zählt [einen Tag als einen Monat](https://colossalorder.fi/?p=1788). Uhr und Autos sind dort nicht streng gekoppelt.
 - **Simulation:** Jede Stufe muss zu denselben Ergebnissen führen, samt Staus. Sie darf deshalb nicht vom Bild abhängen.
 
 **Verworfen (Leon, 2026-12-27):** Zeitraffer mit Verkehrsfluss statt einzelner Fahrzeuge, und Springen zum nächsten Ereignis, weil es im Spiel um viel mehr geht als um Ereignisse. Beides waren Vorschläge von Claude.
@@ -397,12 +453,12 @@ Bewusst später: weitere Hafenarten in voller Tiefe, Personal im Detail, Steuern
 
 Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung beim Look, Mehrspieler, Pleite, erste Maps und die Rolle fremder Betriebe.
 
-1. **Kalender:** Rechnet das Spiel Wirtschaft, Bau, Jahreszeiten und Abnutzung in Tagen (Abschnitt 9)?
-2. **Fortschritt:** Was schaltet neue Flächen, Gebäude und Technik frei?
-3. **Konkurrenz:** Geduld der Reedereien statt simulierter Häfen (Abschnitt 6)?
+1. **Zwei Uhren:** Läuft der Kalender etwa dreimal so schnell wie der Betrieb (Abschnitt 9)?
+2. **Fortschritt:** Meilensteine und Skilltree getrennt, wie in Abschnitt 5?
+3. **Spezialisierung:** Kann man in einem Spielstand alles freischalten, oder muss man wählen?
 4. **Abrechnung:** pro Schiff bei der Abfahrt (Abschnitt 6)? Nach dem Research.
 5. **Tempostufen:** Startwerte 1, 5, 15, 30, wird laufend getestet.
-6. **Koop:** höchstens 4 Spieler?
+6. **Koop:** offiziell 4, das Limit ist nur eine Einstellung, Technik von Anfang an mit 8 testen?
 7. **Gezeiten:** Echte Seehäfen wie Hamburg sind davon geprägt. Bleibt es bei „vielleicht“?
 8. **Schiffe:** Reicht ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
 9. **Umwelt:** In welcher Form?

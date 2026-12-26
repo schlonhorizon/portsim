@@ -39,6 +39,7 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 **Frage:** Wie lösen gute Aufbau- und Transportspiele die Probleme, die PORTSIM auch hat?
 - Spiele: Cities: Skylines 1 und 2 (Schwerpunkt), Transport Fever 2, OpenTTD, Anno 1800, Factorio, Satisfactory, Workers & Resources, Planet Zoo oder Planet Coaster, Tropico 6. Dazu Hafenspiele wie Portscape und Port Control, soweit verfügbar.
 - **Zeit:** Verhältnis von Uhr und Kalender zu sichtbarer Bewegung, Tempostufen, Beschwerden der Spieler darüber. Bei Cities: Skylines 1 und 2 genau: Wie viel schneller fahren Autos auf Stufe 3 wirklich, und wie viel schneller läuft die Uhr? PORTSIM soll auf jeder Stufe einzelne Fahrzeuge zeigen, die Verkehrsregeln einhalten.
+  Ein erster Stand steht in [KONZEPT.md](../KONZEPT.md), Abschnitt 9. Bitte mit besseren Quellen prüfen.
 - **Pleite:** Was passiert wirklich, gibt es ein Spielende, was sagen Spieler dazu? Erste Hinweise stehen in [KONZEPT.md](../KONZEPT.md), Abschnitt 6.
 - **Langzeitmotivation:** Was tun Spieler nach 20 und nach 100 Stunden?
 - **Mehrspieler:** Wer darf was, wessen Geld, gemeinsame Zeitstufe, Bauvorschau der anderen, bekannte Probleme.
@@ -51,7 +52,7 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 **Frage:** Womit lässt sich das bauen, ohne später neu anfangen zu müssen? Nur Papier, kein Prototyp.
 - Godot 4, Unity und Unreal für genau diese Lasten: Welt von mehreren Kilometern, 20.000 und mehr Container, hunderte Fahrzeuge, freie Kamera vom Boden bis zur Übersicht, formbares Gelände und Ufer, frei gezogene Straßen, Gleise und Bänder.
 - Simulation getrennt vom Bild, mit gleichen Ergebnissen auf jeder Tempostufe. Alle Fahrzeuge bleiben auf jeder Stufe sichtbar und halten Verkehrsregeln ein. Bis zu welchem Zeitfaktor ist das mit hunderten Fahrzeugen machbar (Richtwert 30, Obergrenze suchen)? Welche Programmiersprache dafür?
-- Koop für wenige Spieler (Richtwert 4) am selben Hafen, eine Kasse, eine Zeitstufe, alle mit gleichen Rechten, jeder mit eigener Kamera: Lockstep oder Host mit Abgleich, Nachteile, was von Anfang an stimmen muss.
+- Koop für wenige Spieler (offiziell 4, die Technik soll 8 tragen; wo liegt je Verfahren die echte Grenze?) am selben Hafen, eine Kasse, eine Zeitstufe, alle mit gleichen Rechten, jeder mit eigener Kamera: Lockstep oder Host mit Abgleich, Nachteile, was von Anfang an stimmen muss.
 - Speicherstände, Versionswechsel, Mods, Maps im Steam-Workshop.
 - Belegte Beispiele: veröffentlichte Spiele mit ähnlicher Last je Engine, bekannte Leistungsprobleme.
 - Eignung für die Arbeit mit KI-Agenten, Lizenzen, Kosten, Windows und Mac.
@@ -78,6 +79,7 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 ### R08 Stückgut, Stahl, Holz, Schwerlast, Schrott
 **Frage:** Wie wird umgeschlagen, was in keinen Container und auf keine Halde passt?
 - Sackware, Paletten, Fässer, Papier, Stahlrollen, Bleche, Rohre, Stammholz, Schnittholz, Windkraftteile, Transformatoren, Maschinen.
+- Gekühltes Obst als Stückgut, Offshore-Basis für Windparks (aus R01, Abschnitt 9).
 - Krane, Anschlagmittel, Stapler, Hallenlager, selbstfahrende Schwerlastmodule, Schwimmkran.
 - Schrott: Sorten, getrennte Haufen, Greifer und Magnet, Schere und Schredder, Prüfung auf Strahlung, Brandgefahr.
 - **Zu prüfen:** Schrotthäfen lagern getrennt nach Stahl, Edelstahl, Aluminium, Kupfer.
@@ -93,6 +95,7 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 **Frage:** Was passiert dort, wo es um das Schiff selbst geht und nicht um seine Ladung?
 - Werft: Trockendock, Schwimmdock, Schiffslift, Helling. Reparatur, Neubau, Umbau, Anstrich mit typischer Dauer und Ablauf.
 - Yachthafen: Stege, Liegeplätze, Kran, Winterlager, Einnahmen.
+- Fischereihafen (aus R01, Abschnitt 9): Liegeplätze, Auktionshalle, Eis, Verarbeitung. Passt er zum kleinen alten Tutorial-Hafen?
 - Marine: Aufbau eines Stützpunkts nur aus öffentlichen, allgemeinen Quellen. Nutzt oder kostet sie einen Hafen? Marine als Kunde ziviler Werften.
 - Liegeplätze für Polizei, Zoll, Feuerlöschboote, Schlepper, Lotsen.
 - Versorgung der Schiffe: Treibstoff, Wasser, Proviant, Abfall, Landstrom.
@@ -113,6 +116,7 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 - Tiefgang, Gezeitenfenster, Baggern, Strömung, Wind, Nebel, Eis.
 - Formen: Hafenbecken, Kaizunge, Anleger, Dalben, Einschnitt mit Kranen auf beiden Seiten. Richtige Begriffe klären.
 - Kaimauern und ihre Tiefe, Fender, Poller, Kranschienen. Landgewinnung und Abgrabung: Ablauf, Dauer, Kosten, Setzung des Bodens.
+- Umschlag auf dem Wasser zwischen Schiffen (aus R01, Abschnitt 9).
 - Liegeplatzplanung: feste Plätze oder freie Kaikante, Abstände zwischen Schiffen, Planungsregeln.
 - **Zu prüfen:** Hamburg wird für die größten Containerschiffe wegen der Elbtiefe schwieriger. In China entstehen ganze Häfen auf aufgeschüttetem Land. Größte Containerschiffe können in Deutschland nur Hamburg und Bremerhaven anlaufen (laut [IHK Oldenburg](https://www.ihk.de/oldenburg/geschaeftsfelder/unsereregion/infrastruktur/haefen/seehafen-wilhelmshaven-jadeweserport-3184130) auch Wilhelmshaven).
 
@@ -141,7 +145,7 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 - Hamburg im Detail: Fläche, Becken, Tiefen, Tidehub, Brücken, Terminals, Bahn, Autobahn. Welcher Ausschnitt eignet sich als Startareal, welcher als erste Ausbaustufe? Wie groß ist die ganze Map in Kilometern?
 - Steckbriefe: Rotterdam, Antwerpen, Bremerhaven, Duisburg, New York, Shanghai. Dazu ein kleiner alter Seehafen als Vorbild für den Tutorial-Hafen.
 - Datenquellen für Ufer, Tiefen, Höhen, Gleise: offene Daten der Stadt Hamburg, Copernicus, OpenStreetMap, amtliche Seekarten. Je Quelle Lizenz, Pflichten bei einem verkauften Spiel, erlaubte Ableitung.
-- Gebraucht wird nur die Wasserkante: wo ist Land, wo ist Wasser. Gibt es sie fertig als amtliche Vektordaten im echten Maßstab, sodass niemand etwas abzeichnen muss? Startpunkt: [Gewässer Hamburg aus ATKIS](https://inspire-geoportal.ec.europa.eu/srv/api/records/A1AA2D5C-1729-417B-8F56-5848A7229C2B) unter Datenlizenz Deutschland Namensnennung 2.0. Zum Vergleich die [Bedingungen von Google Maps](https://google.com/intl/en/help/terms_maps.html).
+- Gebraucht wird nur die Wasserkante: wo ist Land, wo ist Wasser. Gibt es sie fertig als amtliche Vektordaten im echten Maßstab, sodass niemand etwas abzeichnen muss? Startpunkt: [Gewässer Hamburg aus ATKIS](https://inspire-geoportal.ec.europa.eu/srv/api/records/A1AA2D5C-1729-417B-8F56-5848A7229C2B) unter Datenlizenz Deutschland Namensnennung 2.0. Für die Niederlande gibt es [Wasserflächen](https://api.pdok.nl/lv/bgt/ogc/v1/collections/waterdeel?f=html) samt Hafenbecken und [Tiefen der Rotterdamer Zufahrt](https://data.overheid.nl/dataset/54524-bathymetrie-nederland---binnenwateren-1-mtr--rws-zee-en-delta-zeetoegangsgeul-rotterdam) als offene Daten. Wie sieht es in Belgien, den USA und China aus? Zum Vergleich die [Bedingungen von Google Maps](https://google.com/intl/en/help/terms_maps.html).
 - Welche Häfen braucht man mindestens als Ziele, damit das Netz glaubwürdig wirkt?
 
 ### R16 Schiffsklassen, Reedereien, Containeranbieter
