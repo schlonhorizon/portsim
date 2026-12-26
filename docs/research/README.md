@@ -15,7 +15,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 | Nr. | Thema | Welle | Stand | Ergebnis |
 |---|---|---|---|---|
 | R01 | Überblick: Frachtarten und Terminals | 1 | fertig, Lücken in Abschnitt 11 | [R01-ueberblick.md](R01-ueberblick.md) |
-| R02 | Container | 1 | offen | |
+| R02 | Container | 1 | fertig, Gegenprobe teilweise | [R02-container.md](R02-container.md) |
 | R03 | Trockenes Schüttgut | 1 | offen | |
 | R04 | Vergleichsspiele: Zeit, Geld, Pleite, Mehrspieler | 1 | offen | |
 | R05 | Technik: Engine, Simulation, Mehrspieler, Workshop | 1 | offen | |
