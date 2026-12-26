@@ -24,7 +24,7 @@ Vorschlag (Claude), 2026-12-25. Gilt erst, wenn Leon zustimmt.
 | Spielstände, Kennungen, Erweiterbarkeit | Reihenfolge der Hafenarten |
 | Anschluss an die Welt außerhalb der Karte | einzelne Maps |
 | Mehrspieler: Befehle statt direkter Änderungen, überall gleiches Ergebnis (neu 2026-12-27) | |
-| Zeitraffer: Simulation unabhängig vom Bild (neu 2026-12-27) | |
+| Tempostufen: Simulation unabhängig vom Bild, Fahrzeuge immer sichtbar (neu 2026-12-27) | |
 | Formbares Gelände und Ufer (neu 2026-12-27) | |
 | Maps als eigene Dateien, für den Workshop (neu 2026-12-27) | |
 
@@ -55,7 +55,7 @@ Datenmodell, Raum, Zeit und Schnittstellen beschreiben und mit Härtefällen pr�
 Kleine Wegwerftests: 20.000 Container, große Karte, frei verlegte Straßen und Gleise mit Weichen, Speichern und Laden, tausende Fahrzeuge und Personen.
 
 ### 5. Ein Stück in Endqualität
-**Zu prüfen (2026-12-27):** Leon interessieren große Schiffe mehr als Binnenschiffe. Ein kleiner älterer Seehafen, zugleich der Tutorial-Hafen, passt vermutlich besser als der Binnenhafen.
+**Entschieden (Leon, 2026-12-27):** Statt des Binnenhafens zuerst ein kleiner älterer Seehafen, zugleich Tutorial, danach ein Ausschnitt von Hamburg.
 
 Ein kleiner Binnenhafen, etwa eine Stunde Spiel, mit fertigem Look, Ton, Oberfläche und Speichern. Erst hier beginnt das echte Spiel. Danach wird erweitert, ohne das Fundament anzufassen.
 

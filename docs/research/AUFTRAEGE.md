@@ -141,7 +141,7 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 - Hamburg im Detail: Fläche, Becken, Tiefen, Tidehub, Brücken, Terminals, Bahn, Autobahn. Welcher Ausschnitt eignet sich als Startareal, welcher als erste Ausbaustufe? Wie groß ist die ganze Map in Kilometern?
 - Steckbriefe: Rotterdam, Antwerpen, Bremerhaven, Duisburg, New York, Shanghai. Dazu ein kleiner alter Seehafen als Vorbild für den Tutorial-Hafen.
 - Datenquellen für Ufer, Tiefen, Höhen, Gleise: offene Daten der Stadt Hamburg, Copernicus, OpenStreetMap, amtliche Seekarten. Je Quelle Lizenz, Pflichten bei einem verkauften Spiel, erlaubte Ableitung.
-- Gebraucht wird nur die Wasserkante: wo ist Land, wo ist Wasser. Gibt es sie fertig als amtliche Vektordaten im echten Maßstab, sodass niemand etwas abzeichnen muss?
+- Gebraucht wird nur die Wasserkante: wo ist Land, wo ist Wasser. Gibt es sie fertig als amtliche Vektordaten im echten Maßstab, sodass niemand etwas abzeichnen muss? Startpunkt: [Gewässer Hamburg aus ATKIS](https://inspire-geoportal.ec.europa.eu/srv/api/records/A1AA2D5C-1729-417B-8F56-5848A7229C2B) unter Datenlizenz Deutschland Namensnennung 2.0. Zum Vergleich die [Bedingungen von Google Maps](https://google.com/intl/en/help/terms_maps.html).
 - Welche Häfen braucht man mindestens als Ziele, damit das Netz glaubwürdig wirkt?
 
 ### R16 Schiffsklassen, Reedereien, Containeranbieter
