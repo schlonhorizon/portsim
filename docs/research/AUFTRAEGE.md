@@ -38,7 +38,7 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 ### R04 Vergleichsspiele: Zeit, Geld, Pleite, Mehrspieler
 **Frage:** Wie lösen gute Aufbau- und Transportspiele die Probleme, die PORTSIM auch hat?
 - Spiele: Cities: Skylines 1 und 2 (Schwerpunkt), Transport Fever 2, OpenTTD, Anno 1800, Factorio, Satisfactory, Workers & Resources, Planet Zoo oder Planet Coaster, Tropico 6. Dazu Hafenspiele wie Portscape und Port Control, soweit verfügbar.
-- **Zeit:** Verhältnis von Kalender zu sichtbarer Bewegung, Tempostufen, Beschwerden der Spieler darüber.
+- **Zeit:** Verhältnis von Uhr und Kalender zu sichtbarer Bewegung, Tempostufen, Beschwerden der Spieler darüber. Bei Cities: Skylines 1 und 2 genau: Wie viel schneller fahren Autos auf Stufe 3 wirklich, und wie viel schneller läuft die Uhr? PORTSIM soll auf jeder Stufe einzelne Fahrzeuge zeigen, die Verkehrsregeln einhalten.
 - **Pleite:** Was passiert wirklich, gibt es ein Spielende, was sagen Spieler dazu? Erste Hinweise stehen in [KONZEPT.md](../KONZEPT.md), Abschnitt 6.
 - **Langzeitmotivation:** Was tun Spieler nach 20 und nach 100 Stunden?
 - **Mehrspieler:** Wer darf was, wessen Geld, gemeinsame Zeitstufe, Bauvorschau der anderen, bekannte Probleme.
@@ -50,8 +50,8 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 ### R05 Technik: Engine, Simulation, Mehrspieler, Workshop
 **Frage:** Womit lässt sich das bauen, ohne später neu anfangen zu müssen? Nur Papier, kein Prototyp.
 - Godot 4, Unity und Unreal für genau diese Lasten: Welt von mehreren Kilometern, 20.000 und mehr Container, hunderte Fahrzeuge, freie Kamera vom Boden bis zur Übersicht, formbares Gelände und Ufer, frei gezogene Straßen, Gleise und Bänder.
-- Simulation getrennt vom Bild, ereignisbasiert, Zeitfaktor 1 bis etwa 3.000 mit gleichen Ergebnissen. Welche Programmiersprache dafür?
-- Koop für wenige Spieler: Lockstep oder Host mit Abgleich, Nachteile, was von Anfang an stimmen muss.
+- Simulation getrennt vom Bild, mit gleichen Ergebnissen auf jeder Tempostufe. Alle Fahrzeuge bleiben auf jeder Stufe sichtbar und halten Verkehrsregeln ein. Bis zu welchem Zeitfaktor ist das mit hunderten Fahrzeugen machbar (Richtwert 30, Obergrenze suchen)? Welche Programmiersprache dafür?
+- Koop für wenige Spieler (Richtwert 4) am selben Hafen, eine Kasse, eine Zeitstufe, alle mit gleichen Rechten, jeder mit eigener Kamera: Lockstep oder Host mit Abgleich, Nachteile, was von Anfang an stimmen muss.
 - Speicherstände, Versionswechsel, Mods, Maps im Steam-Workshop.
 - Belegte Beispiele: veröffentlichte Spiele mit ähnlicher Last je Engine, bekannte Leistungsprobleme.
 - Eignung für die Arbeit mit KI-Agenten, Lizenzen, Kosten, Windows und Mac.
@@ -130,6 +130,8 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 - Berufe, Schichten, Ausbildung, Einfluss guter Leute auf die Leistung.
 - Wartung und Lebensdauer von Kranen, Fahrzeugen, Belägen, Schiffsanstrichen in echten Zeiträumen, für die Abnutzung im Spiel.
 - Zoll, Wasserschutzpolizei, Feuerwehr, Hafenkapitän: Aufgaben, typische Einsätze, Wege.
+- **Wie verdient ein Hafen genau Geld, je Hafenart?** Die Einzelheiten je Fracht stehen in R02 bis R11, hier der Vergleich und das Gesamtbild: wann wird abgerechnet, welche Mindestmengen, Rabatte und Strafen gibt es? Im Spiel soll nicht jeder Container sofort Geld bringen.
+- Pacht und Ansiedlung: Was zahlen Betriebe im Hafen, was bringen sie sonst (Fracht, Schiffe)?
 - Einnahmen und Kosten: Hafengeld, Umschlagpreise, Lagergeld, Vertragsstrafen, Preise für Krane, Kaimauern, Fahrzeuge.
 - Verträge zwischen Reederei und Terminal: Laufzeit, Zeitfenster, was bei Verspätung passiert, warum Reedereien wechseln.
 - **Zu prüfen:** Hafenbetreiber betreiben die Terminals meist nicht selbst. Häfen haben teils eine Monopolstellung.
@@ -139,7 +141,7 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 - Hamburg im Detail: Fläche, Becken, Tiefen, Tidehub, Brücken, Terminals, Bahn, Autobahn. Welcher Ausschnitt eignet sich als Startareal, welcher als erste Ausbaustufe? Wie groß ist die ganze Map in Kilometern?
 - Steckbriefe: Rotterdam, Antwerpen, Bremerhaven, Duisburg, New York, Shanghai. Dazu ein kleiner alter Seehafen als Vorbild für den Tutorial-Hafen.
 - Datenquellen für Ufer, Tiefen, Höhen, Gleise: offene Daten der Stadt Hamburg, Copernicus, OpenStreetMap, amtliche Seekarten. Je Quelle Lizenz, Pflichten bei einem verkauften Spiel, erlaubte Ableitung.
-- **Zu prüfen:** Umrisse von einem Satellitenbild abzeichnen. Je nach Anbieter ist das vermutlich nicht erlaubt.
+- Gebraucht wird nur die Wasserkante: wo ist Land, wo ist Wasser. Gibt es sie fertig als amtliche Vektordaten im echten Maßstab, sodass niemand etwas abzeichnen muss?
 - Welche Häfen braucht man mindestens als Ziele, damit das Netz glaubwürdig wirkt?
 
 ### R16 Schiffsklassen, Reedereien, Containeranbieter

@@ -67,12 +67,13 @@ Datei: `docs/research/Rxx-<thema>.md`. Abschnitte, die nicht passen, mit einem S
 8. **Engpässe und Störungen:** auch Wetter
 9. **Personal**
 10. **Anschlüsse:** Wasser, Bahn, Straße, Rohr, Band
-11. **Zwei bis drei echte Anlagen als Beispiel:** wie sie aufgebaut sind und warum
-12. **Aussehen und Geräusche:** typische Farben, Verschleiß, Warntöne, was in Bewegung ist
-13. **Härtefälle:** Situationen, an denen ein zu einfaches Datenmodell scheitert
-14. **Fürs Spiel:** welche Entscheidungen des Spielers sich daraus ergeben, was man weglassen kann, was Spaß macht (`💬 Vorschlag:`)
-15. **Nicht gefunden, unsicher, Gegenprobe**
-16. **Quellen:** mit Link, Herausgeber, Jahr und Abrufdatum
+11. **Geld:** Womit verdient der Hafen bei dieser Art genau? Wer zahlt wem, wofür, nach welcher Einheit und wann (pro Bewegung, pro Tonne, pro Tag, pauschal je Anlauf, Pacht)? Was kostet am meisten?
+12. **Zwei bis drei echte Anlagen als Beispiel:** wie sie aufgebaut sind und warum
+13. **Aussehen und Geräusche:** typische Farben, Verschleiß, Warntöne, was in Bewegung ist
+14. **Härtefälle:** Situationen, an denen ein zu einfaches Datenmodell scheitert
+15. **Fürs Spiel:** welche Entscheidungen des Spielers sich daraus ergeben, was man weglassen kann, was Spaß macht (`💬 Vorschlag:`)
+16. **Nicht gefunden, unsicher, Gegenprobe**
+17. **Quellen:** mit Link, Herausgeber, Jahr und Abrufdatum
 
 R01, R04, R05 und R15 bis R18 haben eine eigene Gliederung im Auftrag. Kurzfassung, Fürs Spiel, Nicht gefunden mit Gegenprobe und Quellen gehören immer dazu.
 
