@@ -29,7 +29,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R13 | Bahn und Straße | 3 | erster Durchgang fertig, Gegenprobe und Lücken in Abschnitt 16 | [R13-bahn-und-strasse.md](R13-bahn-und-strasse.md) |
 | R14 | Betrieb, Personal, Behörden, Geld | 3 | offen | |
 | R15 | Echte Häfen und Kartendaten, zuerst Hamburg | 3 | erster Durchgang fertig, Gegenprobe und Lücken in Abschnitt 11 | [R15-haefen-und-kartendaten.md](R15-haefen-und-kartendaten.md) |
-| R16 | Schiffsklassen, Reedereien, Containeranbieter | 3 | offen | |
+| R16 | Schiffsklassen, Reedereien, Containeranbieter | 3 | erster Durchgang fertig, Lücken und Gegenprobe in Abschnitt 11 | [R16-schiffe-und-reedereien.md](R16-schiffe-und-reedereien.md) |
 | R17 | Zukunftstechnik, Energie, Umwelt | 3 | offen | |
 | R18 | Gesamtkatalog: Fahrzeuge, Geräte, Geräusche | 4 | offen | |
 | R19 | Fuhrpark: Fahrzeuge und Lagergeräte | 1 | fertig, kleine Lücken in Abschnitt 16 | [R19-fuhrpark.md](R19-fuhrpark.md) |
