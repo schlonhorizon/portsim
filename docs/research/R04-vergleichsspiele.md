@@ -1,6 +1,6 @@
 # R04 Vergleichsspiele: Zeit, Geld, Pleite, Mehrspieler
 
-Stand 2026-12-27 · Bearbeitet von Claude · Auftrag: [AUFTRAEGE.md](AUFTRAEGE.md), Regeln: [README](README.md)
+Stand 2026-12-27, zweiter Durchgang · Bearbeitet von Claude · Auftrag: [AUFTRAEGE.md](AUFTRAEGE.md), Regeln: [README](README.md)
 
 **Lesehilfe**
 
@@ -15,13 +15,16 @@ Stand 2026-12-27 · Bearbeitet von Claude · Auftrag: [AUFTRAEGE.md](AUFTRAEGE.m
 
 - **Zeit: Faktor 30 ist weniger extrem, als er klingt.** Ein Hafen-Lkw mit 30 km/h wäre dann am Bildschirm etwa so schnell wie ein Auto mit Tempo 100 in Cities: Skylines 1 auf Stufe 3 (Ableitung, Abschnitt 3).
 - **Uhr und Verkehr laufen in beiden Teilen immer im selben Verhältnis,** die Stufen beschleunigen beides zugleich. Was auseinanderläuft, ist der Abstand: In Teil 2 geht die Uhr rund 20-mal schneller als die Autos.
-- **Dieser Abstand stört.** Mindestens drei Mods verkleinern ihn, zwei davon mit genau der Begründung, dass Fahrten zu viele Spielstunden dauern [Q5, Q6, Q7]. Leons Gefühl trifft also einen bekannten Schwachpunkt. Synchron zu beginnen ist gut begründet.
-- **Pleite beendet selten ein Spiel.** Selbst OpenTTD, das Firmen auflöst, lässt den Einzelspieler ausdrücklich weitermachen [Q9]. In den gefundenen Stimmen ist die Klage häufiger, dass Geld nach kurzer Zeit egal ist.
+- **Dieser Abstand stört.** Mods für beide Teile und für Transport Fever 3 verkleinern ihn oder koppeln Datum und Tageslicht [Q5, Q6, Q7, Q47]. Leons Gefühl trifft also einen bekannten Schwachpunkt. Synchron zu beginnen ist gut begründet.
+- **Folge von „synchron“:** 20 Spielstunden auf Faktor 30 sind nur 25 Spieltage (Ableitung). Verträge, Ausbau und Freischaltungen müssen in Tagen funktionieren.
+- **Pleite beendet selten ein Spiel.** Von sieben geprüften Spielen ist nur bei Anno 1800 eine feste Grenze mit Niederlage beschrieben, Tropico 6 lässt nach der Meldung weiterspielen. In den gefundenen Stimmen ist die Klage häufiger, dass Geld nach kurzer Zeit egal ist.
+- **Schulden an der Dauer messen, nicht an einem Betrag.** In Tropico 6 löst schon das Warten auf das nächste Schiff eine Pleitemeldung aus [Q50]. PORTSIM hätte dasselbe Problem, wenn erst bei Abfahrt abgerechnet wird.
 - **Fuhrpark: Lästig wird das Ersetzen einzelner Fahrzeuge,** weniger das Kaufen. Es braucht von Anfang an eine Regel für Erneuerung und Sammelbefehle.
-- **Mehrspieler und Vorspulen vertragen sich schlecht.** Anno 1800 und OpenTTD schalten Vorspulen im Mehrspieler ab [Q10, Q15]. PORTSIM will beides. [R05](R05-technik.md) hält das rechnerisch für machbar, ein Spiel, das es vormacht, wurde nicht gefunden. Das ist das größte Risiko aus diesem Auftrag.
+- **Mehrspieler und Vorspulen gehen zusammen, aber nicht von selbst.** Anno 1800 und OpenTTD schalten Vorspulen im Mehrspieler ab [Q10, Q15]. Zwei Mods, eine für Cities: Skylines 1 und eine für Transport Fever 3, lassen es zu [Q52, Q53]. Belegt ist das nur bis zum vierfachen Tempo, nicht für 30.
 - **Stau darf nicht wegzaubern.** Cities: Skylines lässt festsitzende Autos verschwinden, damit Anfänger nicht scheitern [Q3]. PORTSIM kann das nicht, braucht also einen eigenen Schutz gegen den völligen Stillstand.
-- **Neu:** Transport Fever 3 ist am 29. September 2026 erschienen [Q18] und der wichtigste aktuelle Vergleich.
-- **Größte Lücken:** Tropico 6, Planet Zoo und Satisfactory, die Regeln des Anno-Koops, belastbare Zahlen zur Langzeitmotivation. Abschnitt 15.
+- **Die ersten 20 Stunden entscheiden.** Die Hälfte der Spieler kommt je nach Spiel und Quelle auf 12 bis 73 Stunden, die eifrigsten zehn Prozent auf mehrere hundert [Q55].
+- **Neu erschienen:** Transport Fever 3 (29. September 2026) ist der wichtigste aktuelle Vergleich, dazu Planet Zoo 2 (13. Oktober 2026).
+- **Größte Lücken:** Autotempo in Cities: Skylines 2, Koop bei Faktor 30, Spielerzahlen aus einer unverzerrten Quelle. Abschnitt 15.
 
 ## 2. Angaben im Konzept geprüft
 
@@ -35,9 +38,11 @@ Stand 2026-12-27 · Bearbeitet von Claude · Auftrag: [AUFTRAEGE.md](AUFTRAEGE.m
 | Teil 2: Zwölf Stunden Stau sind auf Stufe 1 etwa 36 Minuten | **Stimmt** rechnerisch |
 | Fahrzeuge, die zu lange feststecken, verschwinden | **Stimmt,** von den Entwicklern beider Teile bestätigt [Q3, Q12] |
 | Teil 1: Rettungskredit, danach läuft die Stadt im Minus weiter | **Bestätigt** durch Spielerberichte [Q8] |
-| Teil 2: Pleite erst seit dem Wirtschafts-Update eine Gefahr | **Halb bestätigt.** Die staatlichen Zuschüsse sind weg, das Spiel ist härter [Q11]. Ob es ein Spielende gibt, wurde nicht gefunden |
+| Teil 2: Pleite erst seit dem Wirtschafts-Update eine Gefahr | **Halb richtig.** Die Zuschüsse sind weg, das Spiel ist härter [Q11]. Ein Spielende gibt es laut einem aktuellen Ratgeber weiterhin nicht, man kann nur nichts Neues mehr bauen [Q48] |
 | Transport Fever 2: ständiges Leihen fast folgenlos | **Gestützt.** Spieler nennen sehr niedrige Zinsen und gleichbleibende Wartungskosten als Grund [Q16] |
-| Niederlagen in Anno 1800 und Tropico 6 | nicht erneut geprüft |
+| Anno 1800 kennt eine Niederlage durch Bankrott | **Bestätigt.** Grenze laut Wiki bei minus 5.000 Münzen, dort kann eine Spielfigur noch einmal mit 25.000 aushelfen [Q49]. Eine Quelle |
+| Tropico 6 beendet manche Missionen bei 50.000 Schulden | **Ungenau.** Das Spiel meldet bei minus 50.000 die Niederlage, man kann laut Spielern aber weiterspielen [Q50] |
+| Was zu lange dauert, wird einzeln verkürzt | **Möglich, aber mit Beigeschmack.** Planet Zoo macht das bei Tieren, Spieler finden es hilfreich und zugleich unstimmig, siehe Abschnitt 3 |
 
 ## 3. Zeit
 
@@ -92,7 +97,21 @@ Ein Sattelzug von 16,5 m rückt also je Bild um etwa ein Viertel seiner Länge v
 2. **Die höchste Stufe wird nicht gehalten.** In großen Städten sinkt das Tempo in beiden Teilen [Q2, Q13]. Ein Spieler maß in Teil 2 bei 600.000 Einwohnern 18 Minuten pro Spielstunde [Q13]. Rechnerisch wären es 3 auf Stufe 1 und 0,8 auf Stufe 3. Eine Quelle, die gewählte Stufe ist unklar.
 3. **Zu langsam im Mehrspieler,** siehe Abschnitt 7.
 
-### Das beste Vorbild für zwei Uhren: OpenTTD
+### Wie es die anderen machen
+
+| Spiel | Bewegung auf Stufe 1 | Kalender | Tag und Nacht | Reaktion |
+|---|---|---|---|---|
+| Transport Fever 3 | laut Handbuch in echter Geschwindigkeit [Q45] | 4 Sekunden pro Tag, ein Jahr gut 24 Minuten (Ableitung). Einstellbar von angehalten bis vierfach [Q45, Q46] | eigene, dritte Uhr: rund 23 Minuten, hängt nicht am Datum [Q46] | Klage über fehlenden Zusammenhang [Q47]. Mods lassen das Datum um Mitternacht wechseln, eine mit Tagen von 24 Minuten [Q47] |
+| Workers & Resources | Fahrzeuge fahren laut einem Spieler echt, wenn eine Spielstunde einer Sekunde entspricht [Q51] | die Uhr läuft dann 3.600-mal schneller (Ableitung) | nicht untersucht | Eine Fahrt über 16 km dauert drei Spielwochen, der Spieler nennt die Zeit deshalb kaputt [Q51] |
+| Factorio | keine echten Maße als Anspruch | keiner | 7 Minuten [Q54] | keine Klage gefunden |
+| Planet Zoo | nicht untersucht | sehr schnell, Tiere altern mit | nicht untersucht | eine der häufigsten Klagen seit Erscheinen [Q56] |
+
+**Zwei Lehren**
+
+1. **Auch der Neueste löst es über getrennte Uhren.** Transport Fever 3 hat drei. Bewegung in Echtzeit und ein schneller Kalender sind dort der Normalfall, und die Klage bleibt dieselbe.
+2. **Einzelne Dauern zu strecken ist ein Kompromiss.** Planet Zoo ließ die Uhr, wie sie war, und erlaubte, Tiere bis zu fünfmal langsamer altern zu lassen. Das half, aber Jahreszahl und Alter passen seitdem nicht mehr zusammen, und Spieler merken das [Q56]. Für PORTSIM heißt das: Bei Rost oder Werftzeiten fällt es kaum auf, bei allem mit sichtbarem Datum schon.
+
+### Das beste Vorbild für den Aufbau: OpenTTD
 
 OpenTTD kann inzwischen genau das trennen, was das Konzept vorhat. Es ist eine Einstellung beim Spielstart, ab Werk ist sie aus [Q9]:
 
@@ -105,29 +124,35 @@ Das belegt, dass „jede Dauer kennt ihre Uhr“ funktioniert. Es zeigt auch die
 
 ### 💬 Vorschlag: Zeit
 
-1. **Synchron beginnen** (Abstand 1), wie im Konzept. In den Vergleichsspielen fand sich kein Argument dagegen. Falls ein Tag zu lang wirkt, höchstens 2 bis 3. Selbst die Mod für Teil 2 bleibt mit ihrer empfohlenen Einstellung darüber.
+1. **Synchron beginnen** (Abstand 1), wie im Konzept. Zu Cities: Skylines, Transport Fever 3, Workers & Resources und Planet Zoo fand sich Kritik am großen Abstand. Falls ein Tag zu lang wirkt, höchstens 2 bis 3. Selbst die Mod für Teil 2 bleibt mit ihrer empfohlenen Einstellung darüber.
 2. **Startwerte 1, 5, 15, 30 behalten.** 15 als Stufe, auf der man meistens spielt, 30 zum Überbrücken.
-3. **Nie heimlich langsamer werden.** Schafft der Rechner die Stufe nicht, zeigt das Spiel „15 statt 30“. Ergebnisse bleiben gleich, nur die Wartezeit wächst.
-4. **Den Abstand im fertigen Spiel beim Start festlegen.** Technisch ginge es laut [R05](R05-technik.md) auch mittendrin, aber dann stimmen Preise und Verträge nicht mehr. Für Tests bleibt der Schalter offen.
+3. **Den Aufstieg in Tagen denken.** Wer 20 Stunden nur auf Faktor 30 spielt, erlebt 25 Spieltage, auf Faktor 15 gut 12 (Ableitung: Stunden × Faktor ÷ 24). Ein Vertrag über einen Monat wäre dann noch nicht zu Ende. Sinnvoll sind Laufzeiten von 3 bis 10 Tagen.
+4. **Nie heimlich langsamer werden.** Schafft der Rechner die Stufe nicht, zeigt das Spiel „15 statt 30“. Ergebnisse bleiben gleich, nur die Wartezeit wächst.
+5. **Verkürzte Dauern ohne Datum zeigen:** „Werft: noch 2 Tage“ statt eines echten Zeitraums, den jeder nachrechnen kann.
+6. **Den Abstand im fertigen Spiel beim Start festlegen.** Technisch ginge es laut [R05](R05-technik.md) auch mittendrin, aber dann stimmen Preise und Verträge nicht mehr. Für Tests bleibt der Schalter offen.
 
 ## 4. Pleite und Geld
 
 | Spiel | Was passiert im Minus? | Spielende? | Was Spieler sagen |
 |---|---|---|---|
 | Cities: Skylines 1 | Spiel hält an und bietet einen Rettungskredit an [Q8] | nein, laut Spieler auch bei minus 3 Mio. nicht [Q8] | verwundert, dass nichts folgt |
-| Cities: Skylines 2 | Vor dem Update lief alles im Minus weiter, Meilensteine brachten Geld [Q11]. Danach keine Zuschüsse mehr | nicht gefunden | vorher viel zu leicht. Danach unterschiedlich |
+| Cities: Skylines 2 | Bauen geht nicht mehr, Dienste leiden [Q48]. Zuschüsse gibt es seit dem Update nicht mehr [Q11] | laut Ratgeber nein [Q48] | vorher viel zu leicht. Danach am Anfang hart, ab etwa 20.000 Einwohnern wieder leicht [Q48] |
 | OpenTTD | Warnung nach 3 Monaten im Minus, Verkauf der Firma nach 6, Auflösung spätestens nach 9 [Q9] | im Einzelspieler ausdrücklich nein, im Mehrspieler verliert man die Firma | nicht untersucht |
 | Transport Fever 2 | Schulden wachsen, Kredit ist billig [Q16] | widersprüchlich. Einer berichtet von Pleite, andere sahen nie ein Ende [Q16] | nach dem Anfang wird Geld unwichtig |
-| Transport Fever 3 | Laut einer Kritik ist Pleite nach der ersten Stunde unmöglich [Q18] | nicht gefunden | gespalten: manchen zu leicht, anderen im Spätspiel zu teuer |
+| Transport Fever 3 | bis zu vier Kredite zugleich aus wechselnden Angeboten, Zinsen je nach Schwierigkeit [Q45] | im Handbuch nicht erwähnt. Eine Kritik nennt Pleite nach der ersten Stunde unmöglich [Q18] | gespalten: manchen zu leicht, anderen im Spätspiel zu teuer |
+| Anno 1800 | eine Spielfigur kann noch einmal aushelfen [Q49] | ja, bei minus 5.000 Münzen [Q49] | Neulinge gehen in der Kampagne leicht pleite [Q49] |
+| Tropico 6 | Meldung „verloren“ bei minus 50.000 [Q50] | nur auf Wunsch, man darf weiterspielen [Q50] | ärgerlich, weil große Inseln kurz vor dem nächsten Schiff oft ins Minus rutschen. Einer schlägt vor, erst nach sechs Monaten im Minus zu melden [Q50] |
 
-**Zwei Fehler, die sich wiederholen**
+**Drei Fehler, die sich wiederholen**
 
 - **Am Anfang schwer, danach egal.** In beiden Transport-Fever-Teilen und in Cities: Skylines berichten Spieler, dass Geld nach den ersten Stunden keine Rolle mehr spielt [Q16, Q18, Q23].
-- **Kosten, die Größe bestrafen.** In Transport Fever 3 steigen die Unterhaltskosten mit der Zeit so, dass ein ausführlicher Spielerbericht ein dichtes Netz für unvernünftig hält [Q19]. Das ist die falsche Antwort auf den ersten Fehler, denn sie bestraft genau das Schöne.
+- **Kosten, die Größe bestrafen.** In Transport Fever 3 brachte eine Linie laut einem Spieler rund 4 Mio. im Jahr, ihre Strecken und Stationen kosteten 8 Mio. Er riss am Ende ab, statt zu bauen [Q19]. Andere widersprechen und hatten Geld im Überfluss [Q19]. Das bestraft genau das Schöne.
+- **Fester Betrag als Grenze.** Wer in großen Portionen verdient, ist zwischendurch im Minus, ohne schlecht zu wirtschaften, siehe Tropico 6.
 
 ### 💬 Vorschlag: Geld
 
 - **Leons Stufenmodell passt.** Kredit, Rettungskredit mit Auflagen, verkleinerter Neustart. Kein geprüftes Spiel macht den dritten Schritt so, das ist eine eigene Idee und muss getestet werden.
+- **Pleite nach Dauer statt nach Betrag:** erst wenn die Kasse mehrere Tage im Minus ist **und** die erwarteten Einnahmen der liegenden Schiffe sie nicht decken. Offene Rechnungen stehen sichtbar neben dem Kontostand.
 - **Der Rettungskredit braucht spürbare Folgen,** sonst wirkt er wie in Teil 1 belanglos. Etwa: eine Reederei kündigt, ein Kran wird verkauft, neue Flächen sind gesperrt, bis er zurückgezahlt ist.
 - **Vorwarnen in Klartext:** „In 6 Tagen ist die Kasse leer, größter Posten: Kran 3 steht 70 % der Zeit.“
 - **Spannung über Ansprüche statt über Kosten.** Größere Schiffe wollen kürzere Liegezeiten und Pünktlichkeit. Der Unterhalt wächst mit der Anlage, aber nicht überproportional.
@@ -139,7 +164,7 @@ Das belegt, dass „jede Dauer kennt ihre Uhr“ funktioniert. Es zeigt auch die
 |---|---|---|---|
 | OpenTTD [Q9] | Gruppen mit Untergruppen, geteilte Fahrpläne | Fahrzeugtyp für eine Gruppe ersetzen, sofort oder erst bei Alter. Automatische Erneuerung mit Geldreserve. Meldungen bei „findet Weg nicht“ und „macht keinen Gewinn“ | viele Fenster, Einarbeitung |
 | Transport Fever 2 | Fahrzeuge gehören zu einer Linie | Linie auf einmal ersetzbar, Wartungsstufe einstellbar [Q17] | Umbauten an Linien sind fummelig [Q20]. Mit hoher Wartung muss man nie ersetzen, Alter ist dann egal [Q16, Q17] |
-| Transport Fever 3 | wie Teil 2, weniger Menüs [Q21] | Lkw holen bei manchen Betrieben direkt ab, ohne Station [Q21] | Wartungsdepots stehen irgendwo ohne Anschluss. Ein Spieler hätte lieber Fahrzeuge, die wirklich hinfahren [Q19] |
+| Transport Fever 3 | wie Teil 2, weniger Menüs [Q21]. Fahrzeuge in einer Liste markieren, dann gemeinsam umsetzen, ersetzen, verkaufen oder ins Depot schicken [Q45] | Warnsymbol mit Zähler an der Linie, das Problemstück wird auf der Karte markiert [Q45]. Lkw holen bei manchen Betrieben direkt ab [Q21] | Wartung geschieht im Umkreis von Werkstätten mit begrenzter Kapazität, das Fahrzeug fährt nur vorbei [Q57]. Spieler hätten lieber Fahrzeuge, die wirklich hinfahren [Q19], eine Mod baut genau das ein [Q57] |
 | Workers & Resources | Verteilbüros und Baubüros schicken eigene Fahrzeuge los [Q24] | Fahrzeuge arbeiten nach Bedarf statt nach fester Linie | Alte Fahrzeuge ersetzen, verschrotten und umsetzen von Hand. Mehrere Themen nur dazu [Q24] |
 | Cities: Skylines 1 | Jedes Fahrzeug gehört zu einem Gebäude und hat dadurch ein Zuhause [Q3] | Der Spieler steuert kein einzelnes Fahrzeug | wenig Einfluss, wer wohin fährt |
 
@@ -178,24 +203,35 @@ Leons entschiedene Mischform (Spieler setzt Grundstück und Dock, der Betrieb er
 
 | Spiel | Spieler | Wessen Hafen, wessen Geld? | Tempo und Pause | Bekannte Probleme |
 |---|---|---|---|---|
-| Anno 1800 | bis 4 [Q10] | Im Koop führen 2 bis 4 Spieler gemeinsam eine Zivilisation (Spieler [Q28]). Kam erst nach dem Start [Q10] | **kein Vorspulen**, weil es jeden Rechner stark belastet. Pause geht [Q10] | Auseinanderlaufen der Spielstände, auch Jahre nach Erscheinen [Q29] |
+| Anno 1800 | bis 4 je Team, bis zu 4 Teams [Q28] | im Team alles gemeinsam: Inseln, Geld, Waren [Q28] | **kein Vorspulen**, weil es jeden Rechner stark belastet. Pause geht [Q10] | Auseinanderlaufen der Spielstände, auch Jahre nach Erscheinen [Q29]. Man muss sich absprechen, wer wofür Geld ausgibt [Q28] |
 | OpenTTD | ab Werk 25 Verbindungen und 15 Firmen, höchstens 255 Verbindungen [Q9] | mehrere Spieler können eine Firma teilen | **kein Vorspulen im Netz** [Q15] | Abweichungen fallen erst spät auf, einmal nach 20 Spieljahren [Q9] |
-| Factorio | ab Werk unbegrenzt [Q30] | gemeinsame Fabrik | Pause ab Werk nur für Verwalter [Q30] | nicht untersucht |
+| Factorio | ab Werk unbegrenzt [Q30] | gemeinsame Fabrik | Pause ab Werk nur für Verwalter [Q30] | Früher bremste der langsamste Rechner alle, seit Version 0.14 wartet der Server nicht mehr auf ihn [Q54] |
+| Satisfactory | 4 offiziell, keine feste Grenze am PC [Q58] | Fortschritt gemeinsam [Q58] | nicht untersucht | ab 8 bis 16 Spielern laut einem Serveranbieter deutlich langsamer [Q58]. Interessengeleitete Quelle |
 | Planet Coaster 2 | bis 5 Mitglieder je Park [Q31] | ein Park | **nur einer zugleich im Park** [Q31] | deutliche Enttäuschung, Spieler sprechen von falschem Koop [Q31] |
-| Mod PC2Coop für Planet Coaster 2 | bis 8 zugleich [Q32] | alle bauen, alle dürfen abreißen | Pause und Tempo folgen dem Gastgeber | nach eigener Angabe noch nicht mit vielen echten Rechnern getestet |
-| Mehrspieler-Mods für Cities: Skylines und Transport Fever | nicht untersucht | | | |
+| Transport Fever 3, Planet Zoo 2 | nur Einzelspieler [Q53, Q59] | | | Die Entwickler von Transport Fever wollen sich auf den Einzelspieler konzentrieren [Q53] |
 
-**Warum Vorspulen und Mehrspieler sich beißen:** Bei Anno und OpenTTD rechnet jeder PC die ganze Welt selbst, übertragen werden nur Befehle [Q9, Q10]. Das spart Daten, aber dann bestimmt der langsamste Rechner das Tempo (Ableitung). PORTSIM will Faktor 30 und Koop zugleich. Kein geprüftes Spiel macht das vor.
+**Was Mods nachgerüstet haben**
 
-**Was die Koop-Mod gut löst [Q32]:** Man sieht, wo die anderen stehen, wohin sie schauen und was sie gerade platzieren wollen. Das ist Leons „Hologramm“. Was jemand bearbeitet, ist für andere gesperrt. Rückgängig macht nur den eigenen letzten Schritt. Eine Taste markiert eine Stelle für alle. Sie zeigt auch, dass Spieler sich genau das nachbauen, wenn das Spiel es nicht hat.
+| Mod | Spieler | Geld | Tempo | Bauvorschau der anderen |
+|---|---|---|---|---|
+| CSM für Cities: Skylines 1 [Q52] | einstellbar | gemeinsam | **alle Stufen.** Ein Wechsel wird angefragt, alle bestätigen, dann schalten alle zur selben Spielzeit um. Ist ein Rechner zu langsam, lassen die anderen verteilt über zehn Sekunden Schritte aus | ja, samt Mauszeiger mit Namen |
+| MPFever für Transport Fever 3 [Q53] | nicht gefunden | eine gemeinsame Firma oder eine je Spieler | **bis vierfach.** Niemand läuft dem langsamsten Rechner davon. Auf eigenen Servern lässt sich über das Tempo abstimmen | ja, in der Farbe des Spielers, abschaltbar |
+| PC2Coop für Planet Coaster 2 [Q32] | bis 8 | gemeinsam | folgt dem Gastgeber | ja, dazu Blickrichtung |
+
+Alle drei sind Eigenangaben der Projekte. MPFever schreibt offen, dass Spielstände noch auseinanderlaufen, vergleicht sie deshalb alle zehn Sekunden und lädt notfalls den Stand des Gastgebers neu [Q53].
+
+**Was das für PORTSIM heißt:** Bei Anno, OpenTTD, Factorio und MPFever rechnet jeder PC die ganze Welt selbst, übertragen werden nur Befehle [Q9, Q10, Q53, Q54]. Vorspulen ist damit möglich, solange alle Rechner mitkommen. Vierfach ist vorgemacht. Für Faktor 30 wurde kein Vorbild gefunden, dort hängt alles davon ab, wie sparsam die Simulation rechnet.
+
+**Was die Mods gut lösen:** Alle drei zeigen, was andere gerade platzieren wollen. Das ist Leons „Hologramm“. Bei PC2Coop ist außerdem gesperrt, was jemand gerade bearbeitet [Q32]. Rückgängig macht dort nur den eigenen letzten Schritt [Q32]. Eine Stelle lässt sich für alle markieren, bei MPFever mit „Hier“, „Vorsicht“ und „Hier bauen“ [Q53]. Ändern zwei Spieler dort innerhalb von etwa zwei Sekunden dieselbe Stelle, gilt nur der erste Bau [Q53].
 
 ### 💬 Vorschlag: Mehrspieler
 
 1. **Alle dürfen alles,** wie entschieden. Dazu Sicherungspunkte und ein Verlauf „wer hat was getan“, weil auch Abreißen erlaubt ist.
-2. **Eine Tempostufe für alle.** Jeder darf langsamer stellen oder pausieren. Schneller geht nur, wenn niemand widerspricht. Das Spiel nimmt höchstens die Stufe, die der langsamste Rechner schafft, und sagt es.
+2. **Eine Tempostufe für alle.** Jeder darf langsamer stellen oder pausieren. Schneller geht nur, wenn niemand widerspricht. Umgeschaltet wird bei allen zur selben Spielzeit, wie bei CSM. Das Spiel nimmt höchstens die Stufe, die der langsamste Rechner schafft, und sagt, wer es ist.
 3. **Bauvorschau, Sperre beim Bearbeiten, eigenes Rückgängig und Markieren** gehören zum Fundament, nicht zur Kür.
-4. **Abweichungen selbst heilen.** Anno bietet eine Reparatur auf Knopfdruck [Q10], die Mod lädt nur das abweichende Objekt nach [Q32].
-5. **Früh messen:** Schaffen vier bis acht normale Rechner Faktor 30 im Gleichschritt? [R05](R05-technik.md) empfiehlt dieses Verfahren und nennt passende Tests. Reicht es nicht, bekommt der Koop eine niedrigere Höchststufe.
+4. **Große Ausgaben ankündigen.** Bei gemeinsamer Kasse reicht eine kurze Meldung „Leon plant: Containerbrücke, 9 Mio.“, sobald die Vorschau steht.
+5. **Abweichungen selbst heilen.** Anno bietet eine Reparatur auf Knopfdruck [Q10], die Mod lädt nur das abweichende Objekt nach [Q32].
+6. **Früh messen:** Schaffen vier bis acht normale Rechner Faktor 30 im Gleichschritt? [R05](R05-technik.md) empfiehlt dieses Verfahren und nennt passende Tests. Reicht es nicht, bekommt der Koop eine niedrigere Höchststufe.
 
 ## 8. Verkehr
 
@@ -222,7 +258,19 @@ Ein Hafen kann sich verkeilen: Kreuzung voll, niemand kann vor. Ohne Verschwinde
 
 ## 9. Langzeitmotivation
 
-Belastbare Zahlen wurden nicht gefunden, nur Spielerstimmen. Die Einteilung nach Stunden ist deshalb eine grobe Einordnung.
+**Wie lange wird gespielt?** Alle Werte stammen von Statistikdiensten mit eigenen, nicht zufälligen Stichproben [Q55]. Dort sind vermutlich eher Vielspieler vertreten, die Zahlen liegen also wohl zu hoch.
+
+| Spiel | Die Hälfte spielt mindestens | Durchschnitt | Die oberen 10 % ab |
+|---|---|---|---|
+| Cities: Skylines 1 | 12, 16 oder 73 Stunden, je nach Dienst | 63 oder 208 Stunden | 488 Stunden |
+| Transport Fever 2 | 21 Stunden | 71 Stunden | nicht gefunden |
+| Satisfactory | 47 oder 52 Stunden | 138 oder 139 Stunden | 313 Stunden |
+| Factorio | 60 Stunden | 244 Stunden | 533 Stunden |
+
+- **Zwei sehr verschiedene Gruppen:** Viele hören nach einigen Abenden auf, wenige bleiben für hunderte Stunden. Der Durchschnitt beschreibt keine von beiden.
+- **Aufbauspiele mit klaren Zielen halten die Mitte länger** (Factorio, Satisfactory) als offene (Cities: Skylines bei zwei von drei Diensten, Transport Fever 2). Eigene Deutung, die Dienste sind nur bedingt vergleichbar.
+
+**Was Spieler dazu sagen.** Die Einteilung nach Stunden ist eine grobe Einordnung.
 
 | Zeit | Was Spieler berichten |
 |---|---|
@@ -235,6 +283,8 @@ Belastbare Zahlen wurden nicht gefunden, nur Spielerstimmen. Die Einteilung nach
 
 ### 💬 Vorschlag: Langzeit
 
+- **Die ersten 20 Stunden müssen für sich allein rund sein:** erster Hafen, erste neue Hafenart, ein großes Schiff. Wer dann aufhört, hat trotzdem etwas Ganzes erlebt.
+- **Klare nächste Ziele auch im freien Spiel,** abschaltbar. Meilensteine leisten das.
 - **Neue Hafenarten als neue Rätsel,** nicht nur größere Zahlen. Das ist der größte Vorteil gegenüber den Vergleichsspielen: Tanklager und Kreuzfahrt spielen sich verschieden.
 - **Erneuern statt nur erweitern.** Leons Verlauf „neues Terminal, dann die alten renovieren“ gibt der eigenen Vergangenheit einen Sinn.
 - **Alte Häfen nie wegwerfen müssen.** Umbauen muss so leicht sein, dass niemand deshalb neu beginnt.
@@ -254,6 +304,7 @@ Belastbare Zahlen wurden nicht gefunden, nur Spielerstimmen. Die Einteilung nach
 | Intersection Marking Tool | eigene Straßenmarkierungen |
 | Find It | Objekte suchen |
 
+- **Umständliche Menüs kosten Sympathie.** Planet Zoo 2 bekam von der Fachpresse 84 bis 85 Punkte, bei den Steam-Spielern waren nach zwei Wochen nur 62 % zufrieden. Genannt werden Fehler und zeitraubende Menüs [Q59]. Mehr dazu in R20.
 - **Umbauen fertiger Anlagen ist ein häufiger Ärger.** In Transport Fever 3 müssen Hafenanlagen für manche Änderung neu gebaut und Routen neu gesetzt werden [Q21].
 
 ### 💬 Vorschlag: Bauen
@@ -306,11 +357,12 @@ Laufende Aufträge müssen einen Umbau überstehen: Wird ein Kran verschoben, su
 | Spiel | Stand | Was man weiß |
 |---|---|---|
 | Transport Fever 3 | erschienen am 29.09.2026, Metascore 84 nach den ersten rund zehn Tests [Q18] | Lieferzeit zählt jetzt, Fahrzeuge altern. Spieler urteilen laut Bericht rund 14 Punkte schlechter als die Presse, häufigste Klage ist die Leistung [Q18] |
+| Planet Zoo 2 | erschienen am 13.10.2026 [Q59] | nur Einzelspieler. Starker Bau und schöne Tiere, Kritik an Fehlern und Menüs |
 | Portscape | nicht erschienen, „Coming soon“ [Q44] | Steam-Seite seit Oktober 2026. Hafen von oben planen oder Krane, Stapler und Zugmaschinen selbst fahren |
 | Port Control | nicht erschienen, geplant für 2027 [Q44] | Schwerpunkt Automatisierung, Schiffe können nicht anhalten |
 
 - Zu Zeit, Pleite oder Mehrspieler der beiden Hafenspiele wurde nichts gefunden. Portscape ist als Einzelspieler gekennzeichnet [Q44].
-- **💬 Vorschlag:** Transport Fever 3 selbst ein paar Stunden spielen, vor allem Häfen und das Spätspiel. Es ist der beste Test dafür, was PORTSIM besser machen muss.
+- **💬 Vorschlag:** Transport Fever 3 selbst ein paar Stunden spielen, vor allem Häfen und das Spätspiel, gern zu zweit mit der Mod MPFever. Es ist der beste Test dafür, was PORTSIM besser machen muss.
 
 ## 14. Fürs Spiel
 
@@ -320,11 +372,12 @@ Laufende Aufträge müssen einen Umbau überstehen: Wird ein Kran verschoben, su
 |---|---|---|
 | Uhr und Betrieb | synchron beginnen, später höchstens Abstand 2 bis 3 | hoch |
 | Tempostufen | 1, 5, 15, 30 als Startwerte, tatsächliches Tempo anzeigen | mittel, Test nötig |
-| Pleite | Stufenmodell mit spürbaren Auflagen | mittel, dritter Schritt ohne Vorbild |
+| Laufzeiten | Verträge und Aufstieg in Tagen, etwa 3 bis 10 je Vertrag | mittel, folgt aus „synchron“ |
+| Pleite | Stufenmodell mit spürbaren Auflagen, ausgelöst durch Dauer statt Betrag | hoch bei der Dauer, dritter Schritt ohne Vorbild |
 | Geld im Spätspiel | höhere Ansprüche statt steigender Kosten | mittel |
 | Fuhrpark | Regel je Fahrzeugart, echter Betriebshof, Meldungen mit Sprung | hoch |
 | Fremde Betriebe | wachsen durch gute Bedienung, fragen vor dem Umbau | mittel |
-| Mehrspieler | Vorschau, Sperre, eigenes Rückgängig von Anfang an. Vorspulen zuerst technisch klären | hoch, dass es ein Risiko ist |
+| Mehrspieler | Vorschau, Sperre, eigenes Rückgängig von Anfang an. Vorspulen gemeinsam, mit Rücksicht auf den langsamsten Rechner | hoch bis vierfach, offen bei 30 |
 | Verkehr | niemand verschwindet, dafür fünf Stufen gegen Stillstand | hoch |
 | Langzeit | neue Hafenarten als neue Rätsel, Erneuern alter Teile | mittel |
 | Bauen | sechs Werkzeuge ins Grundspiel | hoch |
@@ -336,6 +389,8 @@ Laufende Aufträge müssen einen Umbau überstehen: Wird ein Kran verschoben, su
 - Alle Fahrzeuge einer Kreuzung blockieren sich gegenseitig, und keines darf verschwinden.
 - Der Rechner schafft Faktor 30 nicht. Das Ergebnis muss trotzdem dasselbe sein.
 - Von vier Mitspielern ist ein Rechner zu langsam.
+- Die Kasse ist im Minus, aber drei fast fertige Schiffe bringen morgen das Geld.
+- Zwei Spieler geben im selben Moment das letzte Geld aus.
 - Zwei Spieler bearbeiten denselben Kran, einer reißt ihn ab.
 - Ein Spieler macht seinen Schritt rückgängig, auf den ein anderer schon aufgebaut hat.
 - Ein Kran wird verschoben, während er einen Container hält.
@@ -347,27 +402,28 @@ Laufende Aufträge müssen einen Umbau überstehen: Wird ein Kran verschoben, su
 1. Nimmt das Spiel im Koop die Stufe, die der langsamste Rechner schafft?
 2. Darf ein Räumfahrzeug als letzter Ausweg einen festen Stau auflösen?
 3. Soll Alter bei Fahrzeugen echte Ausfälle bringen oder nur Kosten?
+4. Sind kurze Vertragslaufzeiten von wenigen Tagen in Ordnung, wenn die Uhr synchron läuft?
 
 ## 15. Nicht gefunden, unsicher, Gegenprobe
 
-### Für einen zweiten Durchgang
+### Was offen bleibt
 
-Das Webkontingent (20 Aufrufe) ist verbraucht. Es fehlt, nach Wichtigkeit:
+Zwei Durchgänge mit je 20 Webaufrufen sind verbraucht. Ein dritter lohnt sich aus meiner Sicht nicht, das meiste klärt Ausprobieren schneller:
 
-1. **Anno 1800, Koop genau:** gemeinsames Geld, wer darf was, sieht man die Vorschau der anderen? Auch die Tempostufen im Einzelspieler.
-2. **Transport Fever 3:** Zeitmodell, Häfen, Fuhrpark und Unterhalt aus erster Hand statt aus Auszügen.
-3. **Tropico 6 und Anno 1800:** Regeln für Schulden und Niederlage.
-4. **Satisfactory, Factorio, Planet Zoo:** Mehrspieler, Baupläne, Zeit. Planet Zoo fehlt ganz.
-5. **Cities: Skylines 2:** Gibt es seit dem Update ein Spielende? Fahren Autos auf Stufe 1 wirklich in Echtzeit?
-6. **Mehrspieler-Mods für Cities: Skylines und Transport Fever:** Wie gehen sie mit der Tempostufe um?
-7. **Langzeit:** Spielzeiten oder Erfolgsquoten auf Steam als Zahlen statt Stimmen.
-
-Nichts davon hält das Fundament auf. Punkt 1 und 6 helfen beim Koop. Bauwerkzeuge und Oberfläche vertieft R20.
+1. **Autotempo in Cities: Skylines 2 auf Stufe 1:** nur eine Spieleraussage gefunden. Mit der Stoppuhr in fünf Minuten geklärt.
+2. **Koop bei Faktor 30:** kein Vorbild. Klärt nur der Leistungstest aus [R05](R05-technik.md).
+3. **Transport Fever 3, Häfen und Wartung:** Reichweite, Kapazität und Kosten stehen im Handbuch ohne Zahlen. Selbst spielen.
+4. **Anno 1800:** ob Koop-Partner die Bauvorschau sehen und welche Tempostufen es im Einzelspieler gibt.
+5. **Satisfactory:** Zeit, Tageslänge und gemeinsame Baupläne wurden gesucht, aber nicht belegt gefunden.
+6. **Spielzeiten ohne Schlagseite:** Steam veröffentlicht sie nicht selbst.
+7. **Tag-und-Nacht-Seite im Wiki zu Teil 1,** die Quelle der „knapp 10 Minuten“ im Konzept, war nicht erreichbar. Der Widerspruch zur Rechnung ist deshalb nicht am Original geprüft.
 
 ### Unsicher
 
 - **Autotempo in Teil 1 (108 km/h)** hängt an der Annahme, dass der interne Wert Meter meint. **Leicht nachzumessen:** Ein Auto auf einer Straße mit Tempo 50 müsste auf Stufe 1 für zehn Felder (80 m) rund 2,7 Sekunden brauchen. Wären es knapp 6, führe es in Echtzeit, und der Vergleich mit Faktor 30 wäre zu günstig.
 - **Schrittzahlen von Teil 1** stammen von Moddern. Der Entwickler einer zweiten Mod rechnet mit Zweierpotenzen, deren nächste Stufe genau 65.536 ist [Q6]. Das stützt die Zahl, beweist sie nicht.
+- **Koop-Mods:** Angaben stammen von den Entwicklern selbst. Bei CSM und MPFever habe ich Teile des Quelltexts oder der Entwicklerdoku gelesen, gespielt wurde nichts.
+- **Transport Fever 3:** Viele Ratgeberseiten sind kurz nach Erscheinen entstanden und schreiben voneinander ab. Verwendet wurde möglichst das Handbuch.
 - **Spielerstimmen** sind Einzelmeinungen und teils viele Jahre alt. Wer zufrieden ist, schreibt seltener.
 - **Auszug** heißt in der Quellenliste: nur der Textausschnitt der Suche wurde gelesen.
 
@@ -384,7 +440,13 @@ Nichts davon hält das Fundament auf. Punkt 1 und 6 helfen beim Koop. Bauwerkzeu
 | 7 | OpenTTD: Vorspulen 25-fach, nicht im Netz | Quelltext erneut geöffnet | stimmt |
 | 8 | OpenTTD: 3, 6 und 9 Monate, kein Spielende im Einzelspieler | Quelltext erneut geöffnet | stimmt |
 | 9 | Anno 1800: 4 Spieler, kein Vorspulen | Entwicklerblog gelesen, dazu Spielerthema | stimmt, Stand 2019 |
-| 10 | Transport Fever 3: 29.09.2026, Metascore 84 | nicht erneut geöffnet, Datum in zwei Quellen | Datum stimmt, Wertung eine Quelle |
+| 10 | Transport Fever 3: 29.09.2026, Metascore 84 | zweite Quelle gefunden | stimmt |
+| 11 | Transport Fever 3: 4 Sekunden pro Kalendertag, echte Geschwindigkeit auf Stufe 1 | Handbuch geöffnet, dazu ein Ratgeber | stimmt |
+| 12 | Anno 1800: 4 je Team, gemeinsames Geld | Entwicklerblog und Test, beide als Auszug | stimmt |
+| 13 | Anno 1800: Pleite bei minus 5.000 | nur ein Wiki | eine Quelle |
+| 14 | Tropico 6: minus 50.000 | zwei Spielerthemen | stimmt |
+| 15 | CSM und MPFever: Vorspulen im Koop | Quelltext und Entwicklerdoku geöffnet | stimmt nach Eigenangabe |
+| 16 | Spielzeiten Cities: Skylines 1 | drei Dienste verglichen | widersprechen sich stark, 12 bis 73 Stunden |
 
 ## 16. Quellen
 
@@ -410,7 +472,7 @@ Alle abgerufen am 2026-12-27. „Quelltext“ heißt: Datei direkt gelesen.
 | Q16 | [Too easy?](https://steamcommunity.com/app/1066780/discussions/0/2639606103284471050/), [Rising maintenance costs](https://steamcommunity.com/app/1066780/discussions/0/2639605437879810228/), [Unable to make a profit](https://steamcommunity.com/app/1066780/discussions/0/2639605659787566061/?ctp=2), [Missing an incentive](https://steamcommunity.com/app/1066780/discussions/0/2639605226296940208/) | Spieler, 2019 und 2020 | Auszug |
 | Q17 | [Auto replace vehicles](https://steamcommunity.com/app/1066780/discussions/0/3963662566183529904/) | Spieler, 2019 | Auszug |
 | Q18 | [Bericht zu den Tests](https://gamefo.cz/en/2026/10/04/transport-fever-3-reviews-are-in-critics-applaud-players-keep-an-eye-on-the-frame-counter/), [Metacritic](https://www.metacritic.com/game/transport-fever-3/), [Wikipedia](https://en.wikipedia.org/wiki/Transport_Fever_3) | Fachpresse, Sammelseite, 2026 | Auszug |
-| Q19 | [Late-Game Economy](https://steamcommunity.com/app/3493540/discussions/0/706660083369627841/), [Steam-Rezensionen](https://steamcommunity.com/app/3493540/reviews/?browsefilter=toprated) | Spieler, Oktober 2026 | Auszug |
+| Q19 | [Late-Game Economy](https://steamcommunity.com/app/3493540/discussions/0/706660083369627841/), [Steam-Rezensionen](https://steamcommunity.com/app/3493540/reviews/?browsefilter=toprated) | Spieler, Oktober 2026 | Thema mit den ersten 15 von 53 Antworten, Rezensionen als Auszug |
 | Q20 | [Transport Fever 2 review](https://www.pcgamer.com/transport-fever-2-review/) | PC Gamer, 2019 | Auszug |
 | Q21 | [Transport Fever 3 Review](https://gazettely.com/2026/09/games/transport-fever-3-review/) | Gazettely, 2026 | Auszug |
 | Q22 | [Traffic reduction](https://forum.paradoxplaza.com/forum/threads/traffic-reduction.1732785/), [Time2Work Mod](https://forum.paradoxplaza.com/forum/threads/time2work-mod.1655887/) | Spieler und Modder, Paradox-Forum | Auszug |
@@ -419,7 +481,7 @@ Alle abgerufen am 2026-12-27. „Quelltext“ heißt: Datei direkt gelesen.
 | Q25 | [Zoning](https://skylines.paradoxwikis.com/Zoning) | Offizielles Wiki, von Spielern gepflegt | Auszug |
 | Q26 | [Plop the Growables](https://mods.paradoxplaza.com/mods/75826/Windows), [RICO](https://steamcommunity.com/app/255710/discussions/0/2296220207942678852/?ctp=1) | Modder, Spieler | Auszug |
 | Q27 | [Industries](https://skylines.paradoxwikis.com/Industries) | Offizielles Wiki | Auszug |
-| Q28 | [Anno 1800, Koop](https://steamcommunity.com/app/916440/discussions/0/3712685279016542165) | Spieler | Auszug |
+| Q28 | Anno 1800, Koop: [Game Update 6](https://www.anno-union.com/updates/game-update-6-december-10-2019/), [Test des Koops](https://butwhytho.net/2020/01/co-op-review-co-op-mode-adds-a-new-challenge-to-anno-1800/), [Building the same Island](https://steamcommunity.com/app/916440/discussions/0/4849904176632159838/) | Ubisoft 2019, But Why Tho 2020, Spieler | Auszug |
 | Q29 | [Multiplayer not working](https://steamcommunity.com/app/916440/discussions/1/6039921111958081929), [Desync LR40](https://steamcommunity.com/app/916440/discussions/1/3712685279020824243/?ctp=2) | Spieler | Auszug |
 | Q30 | [Factorio, Beispiel der Servereinstellungen](https://github.com/wube/factorio-data/blob/master/server-settings.example.json) | Wube, laufend | Quelltext |
 | Q31 | [Is it multiplayer?](https://www.destructoid.com/is-planet-coaster-2-multiplayer/), [Collaborative build guide](https://www.thegamer.com/planet-coaster-2-collaborative-build-guide/), [Spieler zum Koop](https://steamcommunity.com/app/2688950/discussions/0/4408544110650781368) | Fachpresse 2024, Spieler | Auszug |
@@ -436,3 +498,18 @@ Alle abgerufen am 2026-12-27. „Quelltext“ heißt: Datei direkt gelesen.
 | Q42 | [Disable disasters?](https://steamcommunity.com/app/916440/discussions/0/1680315447968001029/) | Spieler, 2019 | Auszug |
 | Q43 | [Transport Fever 3 Review](https://player.gg/curators/gamingsanctum/posts/transport-fever-3-review-a-deeper-and-more-demanding-transport-network) | GamingSanctum, 2026 | Auszug |
 | Q44 | [Portscape](https://store.steampowered.com/app/5334580/Portscape/), [Entwicklerseite](https://innercorestudios.com/games/portscape/), [Port Control](https://store.steampowered.com/app/2051160/Port_Control/) | Hersteller, Steam, 2026 | Auszug |
+| Q45 | Handbuch Transport Fever 3: [Simulation](https://wiki.transportfever3.com/doku.php?id=gamemanual%3Asimulation%3Aoverview), [Firma und Finanzen](https://wiki.transportfever3.com/doku.php?id=gamemanual:management:companyandfinances), [Linien und Fahrzeuge](https://wiki.transportfever3.com/doku.php?id=gamemanual:management:linesvehicles) | Urban Games, 2026 | Seiten |
+| Q46 | [Weather and Time of Day](https://allthings.how/how-to-change-the-weather-and-time-of-day-in-transport-fever-3/) | allthings.how, 2026 | Artikel |
+| Q47 | [Still no relation of Time, Distance and Speed](https://steamcommunity.com/app/3493540/discussions/0/588438959484463386/), Mods [Realistic Environment Pro](https://mod.io/g/transportfever3/m/rep#description) und [CKC Realistic Time](https://mod.io/g/transportfever3/m/ckc-realistic-time#description) | Spieler und Modder, 2026 | Auszug |
+| Q48 | [Budgeting 101](https://chillplacegaming.com/cities-skylines-ii-budgeting-101/), [Game Economy Broken?](https://steamcommunity.com/app/949230/discussions/0/4406292251592746580/) | Ratgeber 2026, Spieler 2024 | Auszug |
+| Q49 | [Coins](https://anno1800.fandom.com/wiki/Coins), [Neuling zur Kampagne](https://steamcommunity.com/app/916440/discussions/0/3725070812877268260) | Fan-Wiki, Spieler | Auszug |
+| Q50 | [Too much debt](https://steamcommunity.com/app/492720/discussions/0/1815422173027571288), [Winning Missions Despite Debt](https://steamcommunity.com/app/492720/discussions/0/1631916887480793397/) | Spieler, 2019 | Auszug |
+| Q51 | [The concept of time](https://steamcommunity.com/app/784150/discussions/0/3839927185123798593/) | Spieler, um 2023 | Auszug |
+| Q52 | [CSM, Quelltext](https://github.com/CitiesSkylinesMultiplayer/CSM) | Mod-Team, Stand Dezember 2026 | Quelltext, Teile |
+| Q53 | [MPFever](https://github.com/dkdknight/MPFever), [Übersicht zum Mehrspieler](https://transportfever3.net/en/guide/multiplayer-mod) | Modder dkdknight, Stand Dezember 2026. Ratgeberseite | Projektseite und Doku, Ratgeber als Auszug |
+| Q54 | Factorio: [Mehrspieler](https://wiki.factorio.com/Multiplayer), [Zeit](https://wiki.factorio.com/Game-day), [Friday Facts 76](https://www.factorio.com/blog/post/fff-76) | Offizielles Wiki, Wube 2015 | Auszug |
+| Q55 | Cities: Skylines: [HowLongIs](https://howlongis.io/app/255710/Cities+Skylines), [PlayTracker](https://playtracker.net/insight/game/916), [Steam Playtime](https://steamplaytime.com/games). [Transport Fever 2](https://playtracker.net/insight/game/39137), Satisfactory: [MySteamStats](https://mysteamstats.com/games/526870), [Steam Playtime](https://steamplaytime.com/game/526870/satisfactory). [Factorio](https://mysteamstats.com/games/427520) | Statistikdienste, 2026. Keine zufällige Stichprobe | Auszug |
+| Q56 | Planet Zoo: [time goes WAY TO FAST](https://forums.frontier.co.uk/threads/time-goes-way-to-fast.538726/), [any way to slow time down?](https://steamcommunity.com/app/703080/discussions/0/2242174386387501100/) | Spieler, um 2020 | Auszug |
+| Q57 | [Vehicle Maintenance](https://transportfever3-wiki.wiki/guide/transport-fever-3-vehicle-maintenance), Mod [Reworked Vehicle Maintenance](https://mod.io/g/transportfever3/m/reworked-vehicle-maintenance#description) | Ratgeberseite, Modder, 2026 | Auszug |
+| Q58 | Satisfactory: [Multiplayer](https://satisfactory.wiki.gg/wiki/Multiplayer), [Fan-Wiki](https://satisfactory.fandom.com/wiki/Multiplayer), [Serveranbieter](https://winternode.com/blog/satisfactory/satisfactory-multiplayer-guide) | Offizielles Wiki, Fan-Wiki, Anbieter, 2026 | Auszug |
+| Q59 | Planet Zoo 2: [Wikipedia](https://en.wikipedia.org/wiki/Planet_Zoo_2), [GameDaily](https://gamedaily.com/games/planet-zoo-2-review-roundup), [iXBT](https://ixbt.games/en/news/2026/10/27/novinka-s-84-polozitelnyx-otzyvov-na-metacritic-razocarovala-igrokov-sereznye-problemy-i-volna-kritiki.html) | Sammelseite, Fachpresse, Oktober 2026 | Auszug |
