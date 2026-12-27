@@ -1,91 +1,203 @@
 # Leitfaden für Texte im Spiel
 
-**Entwurf 1 · 2026-12-27 · Vorschlag von Claude, von Leon noch nicht freigegeben.** Freigegebene Teile bekommen Datum und Haken. Erst danach gilt der Leitfaden für alle Agenten.
+**Entwurf 2 · 2026-12-27.** Gilt für alle Agenten, sobald Leon ihn freigibt. ✅ heißt: von Leon freigegeben, mit Datum. Alles andere ist Vorschlag von Claude.
 
-**Ziel (Leon, 2026-12-27):** Im Spiel soll man nicht herauslesen, dass Texte mit KI entstanden sind. Leon geht den Leitfaden durch und gibt ihn frei, danach ist er die Vorlage.
+**Ziel (Leon):** Im Spiel soll man nicht herauslesen, dass Texte mit KI entstanden sind.
 
-## 1. Woran es bei GRIDMASTER lag
+## 1. Das Wichtigste
 
-Die Regeln dort verbieten schon Fragen als Überschrift, Bedienhinweise und Plauderton. Trotzdem liest man es noch heraus. Meine Erklärung nach dem Lesen der Texte:
+Es gibt zwei Sorten Text, und sie folgen verschiedenen Regeln. Entwurf 1 hat sie vermischt und deshalb auch Briefe und Erklärungen zu Stichworten verkürzt. Leon: „zu abgehackt“, „klingt auch wieder sehr nach KI“.
 
-| Muster | Beispiel aus GRIDMASTER | Warum es auffällt |
+| | Anzeigetexte ✅ 2026-12-27 | Lesetexte ✅ 2026-12-27 (Grundsatz) |
 |---|---|---|
-| **Pointe am Schluss** | „Der Bürgermeister hat schon angerufen. Er klang gerührt.“ | einmal nett, auf jeder zweiten Seite ein Muster |
-| **Stakkato** | „Alt, laut, läuft mit Gas. Aber es läuft.“ | kurze Brocken mit Gegenschlag, immer derselbe Takt |
-| **Ständig Vergleiche** | „Ein Gaskraftwerk ist unser Feuerwehrmann.“ Autobahn kommt gleich mehrmals | jede Sache wird zu etwas anderem erklärt |
-| **Gleich lange Texte** | fast alles zwei bis drei kurze Sätze | Menschen schreiben mal drei Wörter, mal fünf Zeilen |
-| **Dinge haben Gefühle** | „Seebad will ans Netz“ | niedlich statt klar |
-| **Knöpfe, die reden** | „Passt, anschließen“ | ein Knopf sagt, was passiert |
-| **Zustand ohne Inhalt** | „Läuft, aber es kommt etwas auf dich zu.“ | klingt nach etwas, sagt nichts |
+| Was | Knöpfe, Meldungen, Tabellen, leere Listen | Beschreibungen, Tooltips, Post, Einführung, Hafenfunk |
+| Form | so kurz wie möglich, das Wichtigste zuerst | **vollständige Sätze, die man laut vorlesen kann** |
+| Maßstab | Versteht man es im Vorbeischauen? | Würde ein Mensch das genau so schreiben oder sagen? |
 
-Der Humor war dort sogar vorgeschrieben („etwas trocken im Humor“). Eine KI erfüllt so eine Regel in jedem einzelnen Text. **Deshalb steht hier kein Tonfall als Regel, sondern wer spricht und was er weiß.**
+## 2. So entstehen Lesetexte
 
-## 2. Regeln
+Nach Leons Hinweis: Stell dir vor, jemand bittet dich wirklich um diesen Text.
 
-1. **Erst fragen, ob es Text braucht.** Ein Symbol, eine Zahl oder das, was man in der Welt sieht, ist besser.
-2. **Beschriften statt erzählen.** Oberfläche: Hauptwort und Zahl, kein Satz.
-3. **Konkret:** Name, Zahl, Ort, Uhrzeit. Ein Satz, der auch in einem anderen Spiel stehen könnte, fliegt raus.
-4. **Aufhören, wenn alles gesagt ist.** Kein Schlusssatz, der zusammenfasst, tröstet oder witzig ist.
-5. **Kein Lob, keine Ermunterung, keine rhetorischen Fragen, keine Ausrufezeichen.**
-6. **Kein Vergleich,** außer er erklärt etwas, das man sonst nicht versteht. Höchstens einer pro Bereich.
-7. **Kein „nicht nur, sondern auch“, keine Dreierreihen, kein Gedankenstrich** als Pause.
-8. **Ein Wort je Sache,** überall dasselbe (Abschnitt 4).
-9. **Länge darf stark schwanken.** Eine Mail kann zwei Zeilen haben oder zehn.
-10. **Witz nur, wo eine Person spricht,** und selten. Faustregel: höchstens einer von zehn Texten.
-11. **Echte Hafensprache,** wo sie verständlich ist. Fachwörter bekommen einen Tooltip.
+1. **Lage klären.** Wer schreibt wem, was ist passiert, was will die Person, bis wann?
+2. **Den echten Text schreiben,** so wie die Mail wirklich hinausginge oder wie es in einem guten Sachbuch stünde.
+3. **Nur Floskeln streichen,** z. B. „Ich hoffe, es geht Ihnen gut“. Keine Sätze zusammenkürzen, keine Bindewörter weglassen. „Weil“, „deshalb“ und „dafür“ machen den Text erst verständlich.
+4. **Fakten prüfen:** Maße und Fachwörter gegen den Research.
+5. **Vorlesen,** auch mehrere Texte hintereinander. Einzeln fällt ein Muster nicht auf, in der Reihe sofort.
 
-**Wörter, die nicht vorkommen:** nahtlos, effizient, optimieren, Ressourcen, Herzstück, Kraftpaket, vielseitig, entdecken, meistern, Reise, Abenteuer, zum Leben erwecken, auf Vordermann, „Zeit, das zu ändern“, „Willkommen in“.
+## 3. Was in keinem Text vorkommt
 
-## 3. Wer spricht?
+- Pointe oder Lebensweisheit am Schluss
+- Stakkato wie „Alt, laut, läuft mit Gas. Aber es läuft.“
+- Vergleiche in Serie (Feuerwehrmann, Autobahn, Notnagel). Einer ist in Ordnung, wenn er etwas erklärt
+- Dinge mit Gefühlen: „Der Kran wartet sehnsüchtig“
+- Lob und Ermunterung: „Gut gemacht“, „Los geht’s“
+- „nicht nur, sondern auch“, Gedankenstriche als Pause, rhetorische Fragen
+- Werbewörter: nahtlos, effizient, optimieren, Herzstück, Kraftpaket, vielseitig, entdecken, meistern, zum Leben erwecken, auf Vordermann
 
-| Textsorte | Wer spricht | Anrede | Form |
-|---|---|---|---|
-| Knöpfe, Beschriftungen, Tabellen | niemand | keine | ein bis drei Wörter |
-| Meldungen | niemand | keine | was, wo, wie viel. Eine Zeile |
-| Tooltips | niemand | keine | Definition, dann die Schwelle, ab der es wichtig wird |
-| Beschreibung von Geräten und Gebäuden | niemand | keine | was es tut, was es braucht. Höchstens zwei Sätze |
-| Post von Reedereien, Werften, Behörden | eine Firma mit Namen und Anliegen | Sie | wie echte Geschäftspost, unterschiedlich lang |
-| Einführung | eine Person aus dem Hafen, oder niemand (offen) | du (offen) | was jetzt ansteht, dann der nächste Handgriff |
-| Hafenfunk | Lotse, Schlepper, Leitstand | wie im Funk | knapp, nur zum Hören oder als Untertitel |
+## 4. Textsorten
 
-**Post darf Charakter haben.** Jede Firma bekommt drei Angaben: was sie will, wie förmlich sie ist, was sie ärgert. Daraus ergeben sich Unterschiede, ohne dass jemand „lustig“ sein muss.
+### Meldungen ✅ 2026-12-27
+Worum es geht, steht zuerst. Ein Symbol zeigt, ob es ein Schiff, ein Terminal oder ein Vertrag ist, dazu bei Schiffen das Wort „Schiff“ oder der Schiffstyp. Jede Meldung lässt sich anklicken und führt zum Ort.
 
-## 4. Ein Wort je Sache
+### Beschreibungen
+Wie in einem gut geschriebenen Nachschlagewerk: Was ist es, was macht man damit, wo liegen Stärken, was ist der Nachteil. Drei bis sechs Sätze. Die reinen Werte stehen daneben als Tabelle.
+
+### Tooltips
+Überschrift sagt, was man gerade anfasst. Dann der aktuelle Stand, dann in einem Satz, warum das wichtig ist.
+
+### Post
+Eigene Darstellung mit Absender, Betreff und Bedingungen als Liste zum Abhaken. **Die Absender klingen verschieden** (Leon): Jeder bekommt Beruf, Anlass, Förmlichkeit und Eigenheiten. Ein Konzern schreibt anders als ein Kieswerk mit zwölf Leuten.
+
+### Einführung
+Leon: an die Hand nehmen. Jeder Schritt beantwortet der Reihe nach:
+
+1. Was passiert gerade?
+2. Warum passiert das?
+3. Was fehlt oder welches Problem entsteht daraus?
+4. Was ist die richtige Lösung und warum?
+5. Wie macht man das, Klick für Klick? Das Spiel hebt die Stelle hervor.
+
+Nebenbei lernt man echtes Hafenwissen. Der Schiffstyp und die Ladung werden getrennt benannt: ein **Schüttgutfrachter, der Kies geladen hat.**
+
+**Wer spricht (Tendenz von Leon):** eine Hauptperson als Assistent, dazu ab und zu Fachleute für besondere Themen, etwa jemand von der Werft. 💬 Vorschlag: Die Fachleute sind dieselben Personen, die später Post schicken. Dann lohnt sich jedes Gesicht doppelt, und es entstehen keine zusätzlichen Figuren.
+
+### Hafenfunk
+Idee von Leon: Stimmen von Kranführern, Fahrern und Kapitänen, ähnlich dem Kurznachrichtendienst in Cities: Skylines. Nur Dinge, die dem Spieler etwas nützen: wo es klemmt und was gut läuft.
+
+💬 Vorschlag für die Umsetzung:
+- Jeder Funkspruch hängt an einem echten Messwert. Wer sich über fehlende Fahrzeuge beschwert, steht wirklich ohne da. In der Übersicht findet man dieselbe Ursache.
+- Mit Funkrauschen und Name samt Arbeitsplatz. Ein Klick springt dorthin.
+- Selten genug, dass man hinhört. Zur selben Ursache meldet sich dieselbe Person frühestens nach einer Weile wieder, dann deutlicher.
+- Je Ursache viele Fassungen, sonst wiederholt es sich nach einer Stunde.
+- Lautstärke und Häufigkeit einstellbar.
+
+### Meilensteine
+Kein Text, sondern ein eigener Bildschirm mit Symbol, Name der Stufe und allem, was neu ist, in Gruppen: Schiffe, Gebäude, Geräte, Zahl der freien Flächen. Einzelheiten im Konzept, Abschnitt 5.
+
+## 5. Ein Wort je Sache
 
 | Begriff | Regel |
 |---|---|
-| **Containerbrücke** | immer ausgeschrieben. „Brücke“ allein kann im Hafen auch die Straßenbrücke oder die Kommandobrücke sein |
-| **Entladen** | statt „Löschen“. „Löschen“ heißt in Menüs auch entfernen und bei der Feuerwehr etwas Drittes. In Funk und Post ist das Fachwort erlaubt |
+| **Entladen** ✅ 2026-12-27 | statt „Löschen“, obwohl das der Fachbegriff ist. Beim ersten Mal darf die Einführung „Löschen“ erklären |
+| **Containerbrücke** ✅ 2026-12-27 | immer ausgeschrieben |
+| **Schüttgutfrachter** ✅ 2026-12-27 | Schiffstyp und Ladung trennen, kein „Kiesfrachter“ |
 | **Abreißen** | für das Entfernen von Gebautem |
-| **Zone, Terminal** | Terminal ist der benannte Betrieb, Zone die Fläche darin (Konzept, Abschnitt 3, noch offen) |
-| **Portalhubwagen, Portalkran, Reach Stacker, Zugmaschine** | deutsche Namen, wo es übliche gibt |
+| **Zone, Terminal, Teilfläche** | Terminal ist eine Zonenart, Teilflächen liegen darin |
+| **einen Hafen anlaufen** | statt „den Heimathafen wechseln“. Heimathafen heißt der Ort, an dem ein Schiff registriert ist |
 | **Vertrag, Anfrage** | Vertrag läuft, Anfrage wartet auf Antwort |
 
-Die Liste wächst mit jedem Bereich.
+## 6. Beispiele
 
-## 5. Beispiele zum Freigeben
+Alle Namen sind Platzhalter.
 
-Leon kann einfach Nummern nennen: gut, schlecht, anders.
+### Freigegeben ✅ 2026-12-27
 
-| Nr. | Wo | So nicht | Vorschlag |
-|---|---|---|---|
-| 1 | Meldung | „Achtung! Deine Containerbrücken warten sehnsüchtig auf Fahrzeuge.“ | „Terminal 1: 2 Zugmaschinen fehlen“ |
-| 2 | Meldung | „Die Nordlicht lässt auf sich warten. Plane entsprechend um!“ | „Nordlicht 6 h verspätet, Ankunft 14:30“ |
-| 3 | leere Liste | „Hier ist es noch ziemlich leer. Zeit, das zu ändern!“ | „Keine Verträge“ |
-| 4 | Meilenstein | „Glückwunsch! Dein Hafen wächst über sich hinaus.“ | „Regionalhafen. Neu: Schiffe bis 200 m, Fläche Ostufer“ |
-| 5 | Gerät | „Dieses vielseitige Kraftpaket hebt Container nicht nur, sondern stapelt sie auch effizient.“ | „Stapelt Container bis vier hoch und belädt Lkw und Züge. Braucht breite Fahrwege.“ |
-| 6 | Tooltip | „Die Auslastung verrät dir, wie gut dein Lager genutzt wird.“ | „Belegte Stellplätze. Ab 80 % dauert das Umstapeln deutlich länger.“ |
-| 7 | Post der Werft | „Hallo! Wir sind bereit für den nächsten großen Schritt. Bist du dabei?“ | „Guten Tag, wir können drei Fähren zur Überholung bekommen, jede 210 m lang. Unser Dock misst 160 m. Gibt es am Südufer Platz für ein größeres? Die Reederei möchte bis Tag 60 Bescheid. K. Behrens, Werft Behrens“ |
-| 8 | Post einer Reederei | „Leider haben die wiederholten Verspätungen unser Vertrauen erschüttert.“ | „Von den letzten zehn Abfahrten waren sieben zu spät. Wir kündigen zum Tag 84 und laufen danach Rotterdam an.“ |
-| 9 | Einführung | „Alt? Ja. Verrostet? Auch. Aber dieser Hafen hat Charakter!“ | „Um sechs kommt ein Kiesfrachter, 80 m lang. Am Nordkai ist Platz, aber dort steht kein Kran. Stell einen auf.“ |
-| 10 | Hafenfunk | „Schlepper Anton meldet sich zum Dienst!“ | „Anton, die Nordlicht ist an der Einfahrt.“ „Verstanden, zehn Minuten.“ |
+- Meldung: **Terminal 1: 2 Zugmaschinen fehlen**
+- Leere Liste: **Keine Verträge**
 
-## 6. Ablauf
+### Neu zur Freigabe
 
-1. Leon bewertet die Beispiele und die Regeln. Freigegebenes bekommt Datum und Haken.
-2. Alle Texte liegen in Dateien, nie im Code. Jeder Text hat eine Textsorte aus Abschnitt 3.
-3. Neue Texte werden zuerst gegen die Regeln geprüft, dann **am Stück hintereinander** gelesen. Einzeln fällt ein Muster nicht auf, in der Reihe sofort.
-4. Leon liest vor jeder größeren Fassung einen Querschnitt. Was er ändert, kommt als neues Beispiel in Abschnitt 5.
-5. Für Steam braucht es später Englisch. Das wird eine eigene Fassung mit eigenen Beispielen, keine Wort-für-Wort-Übersetzung.
+**A · Meldung mit Schiffssymbol**
 
-Dass KI beteiligt war, wird auf Steam angegeben. Hier geht es nur darum, dass die Texte gut sind.
+> Frachter Nordlicht 6 Stunden verspätet
+> Neue Ankunft: 14:30 Uhr
+
+**B · Beschreibung Reach Stacker**
+
+> Der Reach Stacker ist ein Stapelfahrzeug für Container. An seinem ausfahrbaren Arm sitzt ein Greifrahmen, der den Container von oben an den Ecken fasst und anhebt. Damit lassen sich Container bis zu vier Lagen hoch stapeln und auf Lkw oder Züge verladen. Weil das Fahrzeug weder Schienen noch einen festen Standort braucht, eignet es sich besonders für kleinere Häfen und für wechselnde Aufgaben. Der Nachteil ist der Platzbedarf: Zum Rangieren braucht ein Reach Stacker Fahrwege von etwa 14 Metern Breite. Auf derselben Fläche lassen sich deshalb weniger Container lagern als mit einem Portalkran.
+
+**C · Tooltip über einem Stellplatz**
+
+> **Belegter Stellplatz**
+> In diesem Lager sind 340 von 420 Stellplätzen belegt, das entspricht 81 %. Sobald mehr als 80 % belegt sind, dauert das Umstapeln deutlich länger, weil kaum noch freie Plätze zum Ausweichen da sind.
+
+**D · Post einer Werft, höflich und sachlich**
+
+> **Betreff: Größeres Dock für drei Fähren**
+>
+> Guten Tag,
+>
+> eine Reederei hat bei uns angefragt, ob wir drei ihrer Fähren überholen können. Den Auftrag würden wir sehr gern annehmen, allerdings sind die Schiffe jeweils 210 Meter lang und unser Dock misst nur 160 Meter.
+>
+> Wir bräuchten deshalb ein Dock mit mindestens 220 Metern Länge und zusätzlich etwa zwei Hektar Fläche für Werkstatt und Material. Ob es ein Trockendock oder ein Schwimmdock wird, ist für uns zweitrangig. Sehen Sie eine Möglichkeit, unser Gelände entsprechend zu erweitern? Dass die Pacht dadurch steigt, ist uns bewusst.
+>
+> Da die Reederei selbst planen muss, bräuchten wir bis Tag 60 eine Antwort von Ihnen.
+>
+> Mit freundlichen Grüßen
+> Karin Behrens
+> Werft Behrens
+
+Darunter als Liste: ☐ Dock ab 220 m · ☐ 2 ha zusätzliche Fläche · Frist Tag 60 · Pacht +18 Tsd. € pro Tag
+
+**E · Post einer großen Reederei, förmlich**
+
+> **Betreff: Wiederholte Verspätungen am Containerterminal 1**
+>
+> Sehr geehrte Damen und Herren,
+>
+> in den vergangenen Wochen konnten unsere Schiffe Ihren Hafen mehrfach nicht pünktlich verlassen. Von den letzten zehn Abfahrten waren sieben verspätet, im Durchschnitt um fünf Stunden. Für uns ist das ein ernstes Problem, weil die Schiffe dadurch auch ihre Liegeplätze in den folgenden Häfen verpassen.
+>
+> Wir arbeiten gern mit Ihnen zusammen und würden das auch in Zukunft gern tun. Sollte sich die Situation bis Tag 84 allerdings nicht deutlich verbessern, werden wir den Vertrag kündigen und mit unseren Schiffen stattdessen Rotterdam anlaufen.
+>
+> Mit freundlichen Grüßen
+> Henrik Maas
+> Leiter Flottenplanung
+
+**F · Post eines kleinen Kieswerks, direkt und persönlich**
+
+> **Betreff: Wartezeiten am Tor**
+>
+> Moin,
+>
+> unser Lager ist seit gestern randvoll, und morgen kommt schon das nächste Schiff. Meine Fahrer haben heute Vormittag teilweise zwei Stunden am Tor gestanden, so bekommen wir den Kies nicht schnell genug weg. Könnt ihr euch das bitte mal ansehen? Vielleicht würde eine zweite Spur schon reichen.
+>
+> Gruß
+> Jens Petersen
+
+**G · Einführung, ein Schritt über mehrere Seiten**
+
+> *(Kamera zeigt das Schiff draußen auf dem Wasser)*
+> Dort draußen siehst du unser nächstes Schiff. Es ist ein Schüttgutfrachter. So nennt man Schiffe, die lose Ladung transportieren, also zum Beispiel Kohle, Getreide oder Sand. Dieser hier hat 2.000 Tonnen Kies für ein Betonwerk in der Nähe geladen.
+>
+> *(Vertrag wird eingeblendet)*
+> Mit der Reederei haben wir einen Vertrag: Sie bringt uns regelmäßig Kies, und wir sorgen dafür, dass ihr Schiff innerhalb von zwölf Stunden entladen ist und wieder ablegen kann. Wenn wir das schaffen, bekommen wir den vollen Preis. Dauert es länger, wird uns etwas abgezogen.
+>
+> *(Kai leuchtet auf, die Länge wird angezeigt)*
+> Das Schiff ist 80 Meter lang. An diesem Kai sind noch 120 Meter frei, es kann hier also ohne Probleme anlegen. Entladen können wir es dort aber noch nicht, weil an diesem Kai kein Kran steht.
+>
+> *(Baumenü wird hervorgehoben)*
+> Deshalb bauen wir jetzt einen. Für Kies eignet sich ein Mobilkran mit Greifer am besten, weil er lose Ladung direkt aus dem Laderaum holen und an Land ablegen kann. Öffne unten das Baumenü und wähle unter „Kräne“ den Mobilkran aus.
+>
+> *(Kreis zeigt die Reichweite)*
+> Stell den Kran nah an die Kaikante, ungefähr in die Mitte des Liegeplatzes. Der Kreis zeigt dir, wie weit er reicht. Achte darauf, dass der Laderaum des Schiffs vollständig darin liegt.
+>
+> *(nach dem Platzieren)*
+> Sobald das Schiff festgemacht hat, beginnt der Kran von selbst mit dem Entladen. Was jetzt noch fehlt, ist ein Platz für den Kies. Darum kümmern wir uns als Nächstes.
+
+**H · Hafenfunk**
+
+> **Thomas, Containerbrücke 2:** „Ich habe hier schon wieder einen Container am Haken, und unten steht seit zehn Minuten kein einziges Fahrzeug.“
+>
+> **Aylin, Lkw-Fahrerin:** „Die Schlange vor dem Tor geht inzwischen bis zur Kreuzung zurück. Ich glaube, da bräuchte es langsam mal eine zweite Spur.“
+>
+> **Kapitän der Nordlicht:** „Wir sind zwei Stunden früher fertig geworden als geplant. So schnell ging das hier noch nie.“
+
+## 7. Ablauf
+
+1. Leon bewertet die Beispiele. Freigegebenes bekommt Datum und Haken und dient als Vorlage.
+2. Alle Texte liegen in Dateien, nie im Code, und jeder ist einer Textsorte zugeordnet.
+3. Neue Texte werden nach Abschnitt 2 geschrieben und gegen Abschnitt 3 geprüft.
+4. Vor jeder größeren Fassung liest Leon einen Querschnitt. Was er ändert, kommt als Beispiel hierher.
+5. Für Steam braucht es später Englisch. Das wird eine eigene Fassung mit eigenen Beispielen.
+
+Dass KI beteiligt war, wird auf Steam angegeben.
+
+## 8. Verworfen (Leon, 2026-12-27)
+
+| Was | Warum |
+|---|---|
+| Entwurf 1: „Beschreibungen höchstens zwei Sätze“ | zu kurz, soll sich lesen wie in einem Buch |
+| Post in Stichsätzen: „Die Reederei möchte bis Tag 60 Bescheid.“ | „Das würde kein Mensch so schreiben.“ |
+| Einführung: „Um sechs kommt ein Kiesfrachter, 80 m lang … Stell einen auf.“ | erklärt nicht, was passiert und warum |
+| Hafenfunk als reiner Betriebsfunk: „Verstanden, zehn Minuten.“ | bringt dem Spieler nichts |
+| Meilenstein als eine Zeile | braucht eine eigene, gestaltete Übersicht |

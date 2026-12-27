@@ -39,7 +39,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 
 **Ergebnis des Probelaufs (2026-12-27):** R01 bis R03 sind brauchbar und tief genug, eine Nachrecherche ist nicht nötig. Gegenproben sind teils unvollständig, das steht jeweils im Dokument. Die offenen Punkte sind auf andere Aufträge verteilt oder bewusst weggelassen, siehe AUFTRAEGE.md, „Aus dem Probelauf“. Neu sind Regel 12 und Auftrag R19.
 
-**Als Nächstes (Vorschlag):** R04, R05 und R19 zu Ende bringen, dann R20 und R10. Danach das Fundament auf Papier, parallel Welle 2.
+**Als Nächstes (Vorschlag, 2026-12-27):** Welle 1 ist bis auf R20 fertig. Jetzt R20, R10 (Docks und Werft) und R15 (Hamburg und Kartendaten). Danach das Fundament auf Papier, parallel Welle 2.
 
 **Ursprüngliche Reihenfolge:** Zuerst R01, R02 und R03 als Probelauf. Danach prüfen, ob Tiefe und Gliederung stimmen, und die Regeln wenn nötig anpassen. Erst dann der Rest. R04 und R05 sind unabhängig und können jederzeit laufen. R18 fasst zusammen und kommt zuletzt.
 

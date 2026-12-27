@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 11 · 2026-12-27 · Arbeitstitel
+Entwurf 12 · 2026-12-27 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -161,6 +161,22 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 - **Plattform:** vorerst nur Windows. Mac wird nicht gebraucht.
 - **Mindestrechner:** ungefähr 8 GB Arbeitsspeicher und eine RTX 2060 sollen noch reichen. Leons eigener Rechner ist nicht die Mindestanforderung. Was das für die Hafengröße heißt, steht als Vorschlag in [R05](research/R05-technik.md), Abschnitt 2.
 
+### Planungssession 2026-12-27, sechstes Diktat (Leon)
+
+**Entschieden**
+
+- **Zonen auf zwei Ebenen:** Das Terminal ist eine Zonenart, genau wie Werft, Industrie oder Marine. In einem Terminal liegen Teilflächen, z. B. für volle Container, leere Container, Kühlplätze oder die Lkw-Übergabe. Dort spezialisiert man.
+- **Frei bauen, Raster als Hilfe:** Alles darf schräg stehen, auch Kaimauern und Hallen. Nichts muss in ein Kästchen passen. Raster, Winkelanzeige und gleiche Abstände gibt es als zuschaltbare Werkzeuge, weil viele gern symmetrisch bauen.
+- **Zonen bearbeiten** mit Pinsel oder Pfadwerkzeug, auch Ausschnitte: Steht ein Tank eines anderen Terminals auf dem Gelände, schneidet man die Zone darum herum aus.
+- **Flächen freischalten wie in Cities: Skylines:** Man bekommt eine Zahl neuer Felder und sucht sie sich frei aus. Sie haben keine Namen.
+- **Meilensteine** bekommen einen eigenen, schön gestalteten Bildschirm mit Symbol und allem, was neu ist.
+- **Texte:** Anzeigetexte kurz, alles andere in vollständigen Sätzen. Absender von Post klingen unterschiedlich. Die Einführung nimmt an die Hand und vermittelt echtes Hafenwissen ([TEXTE.md](TEXTE.md)).
+
+**Tendenz oder Idee**
+
+- **Einführung:** eine Hauptperson als Assistent, dazu ab und zu Fachleute für besondere Themen, z. B. von der Werft.
+- **Hafenfunk:** Man hört Kranführer, Fahrer und Kapitäne. Sie sagen, wo es klemmt und was gut läuft, und jede Aussage stimmt mit der Übersicht überein.
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.
@@ -197,7 +213,7 @@ Diese Knappheit muss von Anfang an spürbar sein. Ohne sie wäre es nur ein Bauk
 - **Kai ohne feste Plätze (entschieden 2026-12-27).** Man zieht eine Kaimauer und gibt ihr Eigenschaften: Tiefe, Ausrüstung, erlaubte Ladung, Vorrang für bestimmte Reedereien. Jedes Schiff belegt darauf seine Länge plus Abstand, die Planung schiebt die Schiffe selbst zusammen. Der Spieler sieht das als Liegeplan und kann Abschnitte reservieren. Wegen der Abstände passen auf 400 m eher vier als fünf 80-m-Schiffe.
 - **Umbauen muss leicht gehen:** verschieben, Bereiche kopieren, erst planen und dann bauen lassen.
 
-### Zonen und Terminals (Vorschlag 2026-12-27)
+### Zonen und Terminals (Grundsatz entschieden 2026-12-27)
 
 **Zwei Ebenen.** Ein Containerterminal ist mehr als eine Lagerfläche: Kai, Stapel, Leercontainer, Kühlplätze, Lkw-Tor, Bahn. Deshalb:
 
@@ -213,7 +229,9 @@ Diese Knappheit muss von Anfang an spürbar sein. Ohne sie wäre es nur ein Bauk
 
 **Autonomes Terminal:** ein Schalter am Terminal mit Folgen. Autonome Fahrzeuge brauchen laut [R19](research/R19-fuhrpark.md) eine abgesperrte Fläche. Lkw und Menschen dürfen dort nicht quer durchfahren, das Tor muss an den Rand.
 
-**Zeichnen: Ecken statt Kästchen.** Ein festes Raster passt schlecht zu schrägen Kaimauern, wie sie in Hamburg überall vorkommen: Container stünden schief zur Kante. Besser zieht man die Fläche mit Eckpunkten auf, sie rastet an Kai, Straße und Nachbarzone ein, und die Stellplätze richten sich an der Kante aus. Danach lassen sich Stücke anfügen oder herausschneiden, bis hinunter zum einzelnen Stellplatz. Eine Pinselfunktion ist möglich.
+**Zeichnen: Ecken statt Kästchen.** Ein festes Raster passt schlecht zu schrägen Kaimauern, wie sie in Hamburg überall vorkommen: Container stünden schief zur Kante. Besser zieht man die Fläche mit Eckpunkten auf, sie rastet an Kai, Straße und Nachbarzone ein, und die Stellplätze richten sich an der Kante aus. Danach lassen sich Stücke anfügen oder herausschneiden, mit Pinsel oder Pfad, bis hinunter zum einzelnen Stellplatz.
+
+**Bauhilfen, einzeln zuschaltbar:** Raster, das sich an Kai, Straße oder einem Gebäude ausrichtet statt an der Himmelsrichtung. Winkel und Länge beim Ziehen. Einrasten auf parallele Linien und rechte Winkel. Gleiche Abstände in einer Reihe, z. B. für Lichtmasten oder Tanks.
 
 **Wünsche von Betrieben** nennen Bedingungen in Hektar, Metern Kai oder Dockmaßen. Sie stehen als Liste zum Abhaken an der Anfrage und zählen beim Ziehen live mit: „1,4 von 2 ha“.
 
@@ -334,7 +352,7 @@ Zwei getrennte Wege, damit jeder etwas anderes leistet:
 |---|---|---|
 | Frage | Wie groß darf ich werden? | Worin will ich gut werden? |
 | Man bekommt es durch | Leistung des Hafens | Punkte, die man selbst verteilt |
-| Es schaltet frei | neue Flächen, größere Schiffsklassen, neue Hafenarten | bessere und größere Geräte, Automatisierung, Drohnen, autonome Fahrzeuge |
+| Es schaltet frei | ein bis drei neue Felder nach Wahl, größere Schiffsklassen, neue Hafenarten | bessere und größere Geräte, Automatisierung, Drohnen, autonome Fahrzeuge |
 | Reihenfolge | fest | frei wählbar |
 
 - **Namen der Stufen, z. B.:** Anleger, Kleiner Hafen, Regionalhafen, Seehafen, Großhafen, Welthafen, Welttor.
@@ -483,7 +501,7 @@ Recherche vom 2026-12-27, überwiegend Wiki und Spielerberichte, zu Teil 2 auch 
 
 | | Teil 1 | Teil 2 |
 |---|---|---|
-| Ein Tag mit Nacht dauert | [knapp 10 Minuten](https://skylines.fandom.com/wiki/Day-And-Night_Cycle) auf Stufe 3 | [gut eine Stunde](https://admin-forum.paradoxplaza.com/forum/developer-diary/development-diary-8-climate-seasons.1593180/post-29087405) auf Stufe 1, etwa 20 Minuten auf Stufe 3 |
+| Ein Tag mit Nacht dauert | laut [Wiki](https://skylines.fandom.com/wiki/Day-And-Night_Cycle) knapp 10 Minuten auf Stufe 3, nachgerechnet in [R04](research/R04-vergleichsspiele.md) eher knapp 5 | [gut eine Stunde](https://admin-forum.paradoxplaza.com/forum/developer-diary/development-diary-8-climate-seasons.1593180/post-29087405) auf Stufe 1, etwa 20 Minuten auf Stufe 3 |
 | Kalender | läuft getrennt, in dieser Zeit vergehen rund 113 Tage | ein Tag gilt als ein Monat |
 | Autos | eigenes Tempo, unabhängig von der Uhr | ebenso, ein Arbeitsweg dauert laut einem Modder [rund zwei Spielstunden](https://admin-forum.paradoxplaza.com/forum/threads/realistic-trips-mod.1655887) |
 
@@ -553,9 +571,10 @@ Bewusst später: weitere Hafenarten in voller Tiefe, Personal im Detail, Steuern
 Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung beim Look, Mehrspieler, Pleite, erste Maps und die Rolle fremder Betriebe.
 
 1. **Zeit:** Synchron anfangen und den Abstand der Uhren später ausprobieren (Abschnitt 9)?
-2. **Zonen:** Terminal mit Teilflächen, Zeichnen mit Ecken statt Kästchen (Abschnitt 3)?
-3. **Texte:** Freigabe des Leitfadens, Anrede und Sprecher in der Einführung ([TEXTE.md](TEXTE.md))?
+2. **Einführung:** Assistent als Hauptperson, wer ist er oder sie ([TEXTE.md](TEXTE.md))?
+3. **Texte:** Freigabe der neuen Beispiele A bis H ([TEXTE.md](TEXTE.md))?
 4. **Fortschritt:** Bedingungen der Meilensteine im Einzelnen (Abschnitt 5)?
+   - Aus dem Research R04 und R05 dazugekommen: Verträge von etwa 3 bis 10 Tagen? Darf ein Räumfahrzeug einen festgefahrenen Stau auflösen? Fallen alte Fahrzeuge aus? Richtet sich das Tempo im Koop nach dem langsamsten Rechner? Darf die höchste Stufe im Superhafen langsamer werden?
 5. **Abrechnung:** pro Schiff bei der Abfahrt (Abschnitt 6)? Nach dem Research.
 6. **Tempostufen:** Startwerte 1, 5, 15, 30, wird laufend getestet.
 7. **Koop:** offiziell 4, das Limit ist nur eine Einstellung, Technik von Anfang an mit 8 testen?

@@ -83,6 +83,9 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 - **Zonen und Flächen:** Raster, Pinsel, Ecken, Einrasten, schräge Kanten, nachträgliches Ändern. Was loben und was kritisieren Spieler?
 - **Fehlersuche:** Wie erfährt man die Ursache eines Problems, nicht nur, dass es eins gibt?
 - **Texte:** typische Länge und Bauart von Knöpfen, Meldungen, Tooltips, Beschreibungen, Post und Einführung in deutschen Fassungen. Kurze Beispiele nur als Zitat unter 15 Wörtern, sonst Muster beschreiben. Woran erkennen Spieler KI-Texte, was wird daran kritisiert?
+- **Stimmen aus der Spielwelt:** Kurznachrichten in Cities: Skylines (Chirper) und Ähnliches. Was nervt daran, was finden Spieler gut? Vorlage für den Hafenfunk.
+- **Meilensteine:** Wie sind die Bildschirme aufgebaut, was wird freigeschaltet, wie wählt man neue Kartenfelder?
+- **Bauhilfen:** Raster, Winkel, parallele Linien, gleiche Abstände, Pinsel und Pfad für Flächen.
 - **Nicht hier:** Zeit, Geld, Pleite, Mehrspieler (R04).
 - **Ergebnis:** je Thema ein Vergleich, eine Empfehlung und konkrete Änderungsvorschläge für die beiden Dokumente. Keine fremden Bilder ins Repo, nur Links.
 
