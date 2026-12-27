@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 15 · 2026-12-27 · Arbeitstitel
+Entwurf 16 · 2026-12-27 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -218,6 +218,23 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 - Welche Kennzahl hinter den Hafenpunkten steht (Vorschlag in Abschnitt 5).
 - **Bewährungsproben** findet Leon gut, will sie aber noch nicht festlegen.
 
+### Planungssession 2026-12-27, zehntes Diktat (Leon)
+
+**Angenommen für die erste Version, endgültig erst nach dem Ausprobieren**
+
+- **Hafenpunkte** als gewichteter Umschlag, mit Pünktlichkeit und ersten Malen (Abschnitt 5).
+- **15 Stufen** wie in Abschnitt 5 beschrieben.
+
+**Gefällt Leon**
+
+- **Wahrzeichen und Großprojekte ab Stufe 7.** Sie sollen zum Hafen passen, also keine Hochhäuser oder Veranstaltungsgelände. Beispiele von Leon: historisches Schiff, besonderes Kreuzfahrtterminal, besondere Brücke, Denkmäler.
+
+**Idee**
+
+- **Eigene Kategorie für Sonderbauwerke,** vielleicht angelehnt an echte Bauwerke in Häfen der Welt.
+
+**Eher nicht:** Hafenparade, „ein bisschen too much“.
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.
@@ -409,7 +426,7 @@ Zwei getrennte Wege, damit jeder etwas anderes leistet:
 
 **Schiffe (💬 Ausgestaltung):** Ein Schiff kann kommen, wenn vier Dinge passen: Wassertiefe, Kailänge, Platz zum Drehen und Krane, die weit genug reichen. Am wichtigsten ist die Tiefe, und die lässt sich ausbaggern. Eine Reederei fragt an, sobald der Hafen zu ihrem Schiff passt. Vorbild Hamburg: Schiffe mit 400 m kommen dort [bis 13,10 m Tiefgang unabhängig von der Tide](https://www.hafen-hamburg.de/en/portofhamburg/fairway-adjustment/) hinein.
 
-### Meilensteine (💬 zweiter Vorschlag 2026-12-27)
+### Meilensteine (zweiter Vorschlag, von Leon für die erste Version angenommen 2026-12-27)
 
 Vorgabe von Leon: etwa 15 Stufen, flexibel. Fünf oder sechs davon in den ersten fünf Spielstunden. Namen sind Platzhalter, Stunden sind Zielwerte.
 
@@ -433,11 +450,11 @@ Vorgabe von Leon: etwa 15 Stufen, flexibel. Fünf oder sechs davon in den ersten
 | 15 | Superhafen | 70 h | |
 
 - **Felder:** erst eines, später zwei oder drei je Stufe. Frei wählbar, ohne Namen.
-- **Warum Wahrzeichen und Großprojekte:** In Cities: Skylines 2 bringen die Stufen 11 bis 20 laut [R20](research/R20-oberflaeche-zonen-texte.md) nur noch Mengen, nichts Neues. Damit die zweite Hälfte nicht leer wirkt, gibt es je Stufe etwas Einmaliges zur Auswahl, z. B. Museumsschiff, alter Leuchtturm, große Klappbrücke, Hafengeburtstag mit Schiffsparade, künstliche Insel vor der Küste. Keine Technik, die gehört in den Skilltree.
+- **Warum Wahrzeichen und Großprojekte:** In Cities: Skylines 2 bringen die Stufen 11 bis 20 laut [R20](research/R20-oberflaeche-zonen-texte.md) nur noch Mengen, nichts Neues. Damit die zweite Hälfte nicht leer wirkt, gibt es je Stufe etwas Einmaliges zur Auswahl, z. B. Museumsschiff, alter Leuchtturm, große Klappbrücke, besonderes Kreuzfahrtterminal, künstliche Insel vor der Küste. Keine Technik, die gehört in den Skilltree. Sie stehen im Baumenü in einer eigenen Kategorie (Idee von Leon). An echte Bauwerke angelehnt heißt: eigener Entwurf, kein genauer Nachbau, solange die Rechte nicht geklärt sind.
 - **Erreichtes bleibt.** Man steigt nie ab.
 - **Im freien Modus** ist alles offen.
 
-### Hafenpunkte: Was sie messen (💬 Vorschlag 2026-12-27)
+### Hafenpunkte: Was sie messen (von Leon für die erste Version angenommen 2026-12-27)
 
 **Wie echte Häfen verglichen werden.** Üblich sind Tonnen im Jahr, bei Containern TEU. Tonnen allein sind zwischen verschiedenen Häfen aber unfair, weil Öl viel wiegt und wenig Arbeit macht. Dafür gibt es seit den 1970er Jahren [Gewichtungsregeln](https://porteconomicsmanagement.org/intrinsic-cargo-handling-values/): Hamburg 1976, Bremen 1982, später Rotterdam und Antwerpen. Die Bremer Regel richtet sich nach den Arbeitskosten: **1 t Stückgut zählt so viel wie 3 t trockenes Schüttgut oder 12 t Flüssiggut.**
 
@@ -725,7 +742,7 @@ Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung b
 1. **Zeit:** Ein Tag zählt als ein Monat, wird in der ersten spielbaren Fassung beurteilt (Abschnitt 9).
 2. **Skilltree:** Zweige und Inhalt (Abschnitt 5)?
 3. **Texte:** Stil ist freigegeben, offen sind nur Beispiel E und der Schluss von G ([TEXTE.md](TEXTE.md)).
-4. **Fortschritt:** Gewichteter Umschlag als Hafenpunkte? Bewährungsproben freiwillig (Abschnitt 5)?
+4. **Fortschritt:** Hafenpunkte und 15 Stufen im Spiel beurteilen. Offen: Bewährungsproben freiwillig, Liste der Sonderbauwerke (Abschnitt 5)?
    - Aus dem Research R04 und R05 dazugekommen: Darf ein Räumfahrzeug einen festgefahrenen Stau auflösen? Fallen alte Fahrzeuge aus? Richtet sich das Tempo im Koop nach dem langsamsten Rechner?
 5. **Abrechnung:** pro Schiff bei der Abfahrt (Abschnitt 6)? Nach dem Research.
 6. **Tempostufen:** Startwerte 1, 5, 15, 30, wird laufend getestet.
