@@ -1,6 +1,6 @@
 # Oberfläche: Grundsätze
 
-**Entwurf 1 · 2026-12-27.** Kein Gestaltungsentwurf, nur Überlegungen zu Aufbau und Informationen. Wie es aussieht, kommt später.
+**Entwurf 2 · 2026-12-27.** Kein Gestaltungsentwurf, nur Überlegungen zu Aufbau und Informationen. Wie es aussieht, kommt später.
 
 ## Von Leon
 
@@ -9,6 +9,10 @@
 - Die Informationsmenge wird groß und muss gut geplant sein.
 - Größen im Blick behalten: GRIDMASTER ist manchmal etwas zu groß, es kommt auch auf den Monitor an.
 - Orientierung: Cities: Skylines, Anno und ähnliche Aufbauspiele.
+- **Meldungen (Diktat 6):** Das Wichtigste zuerst. An der Gestaltung erkennt man, worum es geht, z. B. dass „Nordlicht“ ein Schiff ist. Ein Klick führt zum Schiff.
+- **Meilensteine (Diktat 6):** eigener, schön gestalteter Bildschirm mit Symbol und allem, was neu ist, wie in Cities: Skylines.
+- **Post (Diktat 6):** eigene Darstellung mit mehr Inhalt, keine Meldungszeile.
+- **Bauhilfen (Diktat 6):** Raster, Winkelanzeige und gleiche Abstände, zuschaltbar.
 
 ## Vorschlag: vier Ebenen, jede mit einer Aufgabe
 
@@ -33,6 +37,17 @@ Regel dazu: Jede Zahl steht auf genau einer Ebene. Braucht man sie dauernd, stei
 | am Objekt | das eine offene Fenster |
 
 **Meine Meinung zu Übersichten und Verträgen:** nach unten, weil man dort etwas tut (annehmen, kündigen, vergleichen). Oben steht nur, was man im Vorbeischauen liest.
+
+## Vorschlag: Meilenstein-Bildschirm
+
+| Bereich | Inhalt |
+|---|---|
+| oben | Symbol und Name der Stufe, z. B. „Regionalhafen“ |
+| Mitte | was neu ist, als Karten mit Bild: Schiffsklassen, Gebäude, Geräte |
+| Seite | „2 neue Felder“ mit Knopf zur Karte, dazu die neuen Skillpunkte |
+| unten | die Stufen als Leiste, die nächste mit ihren Bedingungen und dem Stand |
+
+Der Bildschirm lässt sich jederzeit öffnen, nicht nur beim Aufstieg.
 
 ## Vorschlag: Terminalübersicht
 
