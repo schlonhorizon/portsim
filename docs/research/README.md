@@ -33,7 +33,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R17 | Zukunftstechnik, Energie, Umwelt | 3 | offen | |
 | R18 | Gesamtkatalog: Fahrzeuge, Geräte, Geräusche | 4 | offen | |
 | R19 | Fuhrpark: Fahrzeuge und Lagergeräte | 1 | fertig, kleine Lücken in Abschnitt 16 | [R19-fuhrpark.md](R19-fuhrpark.md) |
-| R20 | Oberfläche, Zonenwerkzeuge und Texte in anderen Spielen | 1 | offen | |
+| R20 | Oberfläche, Zonenwerkzeuge und Texte in anderen Spielen | 1 | erster Durchgang fertig, zweiter offen (Abschnitt 16) | [R20-oberflaeche-zonen-texte.md](R20-oberflaeche-zonen-texte.md) |
 
 **Webkontingent:** Jede Antwort darf nur eine begrenzte Zahl von Seiten abrufen. Ist es aufgebraucht, reicht eine neue Nachricht im selben Chat („Mach mit dem zweiten Durchgang weiter“), dann gibt es ein frisches.
 
