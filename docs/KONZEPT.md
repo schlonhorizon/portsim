@@ -447,7 +447,7 @@ Probe mit den Zahlen aus [R01](research/R01-ueberblick.md) für 2025, Container 
 |---|---|---|
 | Rotterdam | 428 Mio. | rund 115 Mio. |
 | Antwerpen-Brügge | 266 Mio. | rund 91 Mio. |
-| Abstand | Rotterdam 61 % größer | Rotterdam 25 % größer |
+| Abstand | Rotterdam 61 % größer | Rotterdam rund 26 % größer |
 
 **Im Spiel: Hafenpunkte sind gewichteter Umschlag.** Sie sammeln sich über die ganze Spielzeit und sinken nie. Drei Quellen:
 
