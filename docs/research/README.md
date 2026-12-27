@@ -23,7 +23,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R07 | RoRo, Autos, Fähren | 2 | offen | |
 | R08 | Stückgut, Stahl, Holz, Schwerlast, Schrott | 2 | offen | |
 | R09 | Passagiere: Kreuzfahrt, Fähre, Tourismus | 2 | offen | |
-| R10 | Schiff als Kunde: Werft, Yachthafen, Marine, Behörden | 2 | offen | |
+| R10 | Schiff als Kunde: Werft, Yachthafen, Marine, Behörden | 2 | erster Durchgang fertig, zweiter offen (Abschnitt 16) | [R10-schiff-als-kunde.md](R10-schiff-als-kunde.md) |
 | R11 | Industrie im Hafen | 2 | offen | |
 | R12 | Wasser und Hafenbau | 3 | offen | |
 | R13 | Bahn und Straße | 3 | offen | |
