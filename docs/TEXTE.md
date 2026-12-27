@@ -1,6 +1,6 @@
 # Leitfaden für Texte im Spiel
 
-**Entwurf 2 · 2026-12-27.** Gilt für alle Agenten, sobald Leon ihn freigibt. ✅ heißt: von Leon freigegeben, mit Datum. Alles andere ist Vorschlag von Claude.
+**Entwurf 3 · 2026-12-27.** Stil von Leon freigegeben am 2026-12-27 („deutlich besser“, „sonst finde ich es sehr gut“), gilt damit für alle Agenten. ✅ heißt: von Leon freigegeben, mit Datum. Alles andere ist Vorschlag von Claude.
 
 **Ziel (Leon):** Im Spiel soll man nicht herauslesen, dass Texte mit KI entstanden sind.
 
@@ -57,9 +57,11 @@ Leon: an die Hand nehmen. Jeder Schritt beantwortet der Reihe nach:
 4. Was ist die richtige Lösung und warum?
 5. Wie macht man das, Klick für Klick? Das Spiel hebt die Stelle hervor.
 
+**Empfehlen statt anordnen (Leon, 2026-12-27):** Die Oberfläche führt den Spieler ohnehin zum nächsten Schritt. Der Text lässt ihm trotzdem das Gefühl, selbst zu entscheiden: „Es wäre sinnvoll …“, „Du solltest hier …“, nicht „Deshalb bauen wir jetzt …“. Die Begründung steht immer dabei, dann klingt es nach Rat und nicht nach Befehl.
+
 Nebenbei lernt man echtes Hafenwissen. Der Schiffstyp und die Ladung werden getrennt benannt: ein **Schüttgutfrachter, der Kies geladen hat.**
 
-**Wer spricht (Tendenz von Leon):** eine Hauptperson als Assistent, dazu ab und zu Fachleute für besondere Themen, etwa jemand von der Werft. 💬 Vorschlag: Die Fachleute sind dieselben Personen, die später Post schicken. Dann lohnt sich jedes Gesicht doppelt, und es entstehen keine zusätzlichen Figuren.
+**Wer spricht ✅ 2026-12-27:** Hauptperson ist eine erfahrene Hafenmeisterin, die den alten Hafen seit Jahren kennt. Für besondere Themen kommen Fachleute dazu, etwa jemand von der Werft. Es sind dieselben Personen, die später Post schicken. Name und Aussehen sind offen.
 
 ### Hafenfunk
 Idee von Leon: Stimmen von Kranführern, Fahrern und Kapitänen, ähnlich dem Kurznachrichtendienst in Cities: Skylines. Nur Dinge, die dem Spieler etwas nützen: wo es klemmt und was gut läuft.
@@ -95,7 +97,9 @@ Alle Namen sind Platzhalter.
 - Meldung: **Terminal 1: 2 Zugmaschinen fehlen**
 - Leere Liste: **Keine Verträge**
 
-### Neu zur Freigabe
+### Freigegeben ✅ 2026-12-27: A bis D, F, G (mit Änderung) und H
+
+E und die letzten beiden Seiten von G hat Leon im Chat noch nicht gesehen.
 
 **A · Meldung mit Schiffssymbol**
 
@@ -166,13 +170,13 @@ Darunter als Liste: ☐ Dock ab 220 m · ☐ 2 ha zusätzliche Fläche · Frist 
 > Das Schiff ist 80 Meter lang. An diesem Kai sind noch 120 Meter frei, es kann hier also ohne Probleme anlegen. Entladen können wir es dort aber noch nicht, weil an diesem Kai kein Kran steht.
 >
 > *(Baumenü wird hervorgehoben)*
-> Deshalb bauen wir jetzt einen. Für Kies eignet sich ein Mobilkran mit Greifer am besten, weil er lose Ladung direkt aus dem Laderaum holen und an Land ablegen kann. Öffne unten das Baumenü und wähle unter „Kräne“ den Mobilkran aus.
+> Es wäre deshalb sinnvoll, hier einen Kran aufzustellen, bevor das Schiff anlegt. Für Kies eignet sich ein Mobilkran mit Greifer am besten, weil er lose Ladung direkt aus dem Laderaum holen und an Land ablegen kann. Du findest ihn unten im Baumenü unter „Kräne“.
 >
 > *(Kreis zeigt die Reichweite)*
-> Stell den Kran nah an die Kaikante, ungefähr in die Mitte des Liegeplatzes. Der Kreis zeigt dir, wie weit er reicht. Achte darauf, dass der Laderaum des Schiffs vollständig darin liegt.
+> Am besten steht der Kran nah an der Kaikante, ungefähr in der Mitte des Liegeplatzes. Der Kreis zeigt dir, wie weit er reicht. Der Laderaum des Schiffs sollte vollständig darin liegen, sonst kommt der Greifer nicht an die gesamte Ladung heran.
 >
 > *(nach dem Platzieren)*
-> Sobald das Schiff festgemacht hat, beginnt der Kran von selbst mit dem Entladen. Was jetzt noch fehlt, ist ein Platz für den Kies. Darum kümmern wir uns als Nächstes.
+> Sobald das Schiff festgemacht hat, beginnt der Kran von selbst mit dem Entladen. Was jetzt noch fehlt, ist ein Platz für den Kies. Dafür würde sich die freie Fläche direkt hinter dem Kran anbieten.
 
 **H · Hafenfunk**
 
@@ -200,4 +204,5 @@ Dass KI beteiligt war, wird auf Steam angegeben.
 | Post in Stichsätzen: „Die Reederei möchte bis Tag 60 Bescheid.“ | „Das würde kein Mensch so schreiben.“ |
 | Einführung: „Um sechs kommt ein Kiesfrachter, 80 m lang … Stell einen auf.“ | erklärt nicht, was passiert und warum |
 | Hafenfunk als reiner Betriebsfunk: „Verstanden, zehn Minuten.“ | bringt dem Spieler nichts |
+| Einführung: „Deshalb bauen wir jetzt einen.“ | soll empfehlen, der Spieler soll sich selbst entscheiden |
 | Meilenstein als eine Zeile | braucht eine eigene, gestaltete Übersicht |

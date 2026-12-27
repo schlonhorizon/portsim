@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 12 · 2026-12-27 · Arbeitstitel
+Entwurf 13 · 2026-12-27 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -176,6 +176,21 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 
 - **Einführung:** eine Hauptperson als Assistent, dazu ab und zu Fachleute für besondere Themen, z. B. von der Werft.
 - **Hafenfunk:** Man hört Kranführer, Fahrer und Kapitäne. Sie sagen, wo es klemmt und was gut läuft, und jede Aussage stimmt mit der Übersicht überein.
+
+### Planungssession 2026-12-27, siebtes Diktat (Leon)
+
+**Entschieden**
+
+- **Verträge sollen keine Daueraufgabe sein.** Man wird nicht ständig gezwungen, ausgelaufene Verträge zu ersetzen. Laufzeiten von 3 bis 10 Tagen (Vorschlag aus R04) sind vom Tisch.
+- **Verliert man einen Vertrag, wird das deutlich und früh angekündigt.** Man soll merken, dass bald weniger Kundschaft kommt.
+- **Superhafen:** Die höchste Tempostufe soll dort nicht langsamer werden, und die Hafengröße soll nicht begrenzt werden. Stattdessen wird an der Rechenweise gedreht (Abschnitt 8).
+- **Engine:** Godot 4 mit C# ist in Ordnung, solange Oberfläche, Grafik und Modelle gut damit funktionieren. Der Leistungstest kommt trotzdem zuerst.
+- **Einführung:** ein Assistent als Hauptperson, eine erfahrene Hafenmeisterin, dazu Fachleute, die auch die Post schreiben. Sie empfiehlt und befiehlt nicht: Der Spieler soll das Gefühl haben, selbst zu entscheiden ([TEXTE.md](TEXTE.md)).
+
+**Tendenz**
+
+- **Monate statt Tage.** 25 Tage in 20 Spielstunden klingt nach sehr wenig, 25 Monate wären etwas anderes. Verträge dann über ein oder zwei Jahre, vielleicht auch unbefristet.
+- **Jeder Container mit Start und Ziel** wäre weiterhin schön.
 
 ## 2. Worum es im Spiel geht
 
@@ -369,6 +384,16 @@ Zwei getrennte Wege, damit jeder etwas anderes leistet:
 - Reedereien haben Ansprüche und ein Gedächtnis: Pünktlichkeit bringt bessere Verträge, Verspätung kostet Ladung.
 - Einfach halten: eine verständliche Übersicht je Bereich, keine Buchhaltung.
 
+### 💬 Vorschlag 2026-12-27: Verträge ohne Papierkram
+
+Grundsatz: **Ein Vertrag endet, weil etwas passiert ist, nicht weil eine Frist abläuft.**
+
+- **Unbefristet ist der Normalfall.** Der Vertrag läuft, bis eine Seite kündigt. Kündigungsfrist etwa drei Monate, für beide Seiten.
+- **Befristet nur, wo es zur Sache passt:** eine Ladung Windräder für einen Windpark, eine Kreuzfahrtsaison, ein Überbrückungsvertrag. Dafür besser bezahlt. Läuft es gut, wird daraus auf Wunsch ein fester Vertrag.
+- **Entwicklung kommt durch Anfragen** statt durch Ablauf: Eine zufriedene Reederei möchte größere Schiffe schicken oder öfter kommen. Eine unzufriedene kommt seltener.
+- **Verlust in vier Stufen:** Zufriedenheit sinkt sichtbar, dann eine Mail mit dem genauen Grund und einem Ziel, dann die Kündigung mit Frist, dann der letzte Anlauf. In jeder Stufe außer der letzten kann man noch etwas retten.
+- **Vorschau:** Die Übersicht zeigt, was der Verlust bedeutet, z. B. „ab Juni 12 % weniger Umschlag am Terminal 1“.
+
 **Entschieden 2026-12-27**
 
 - **Fremde Betriebe ansiedeln statt verpachten.** Terminals baut und betreibt der Spieler. Für Werft, Kieswerk oder Raffinerie weist er ein Grundstück aus, der Betrieb zieht ein, zahlt und bringt eigene Fracht mit. Das entspricht den Industriezonen in Cities: Skylines, und niemand muss eine KI bauen lassen, die ein Terminal plant.
@@ -457,6 +482,23 @@ Empfehlung: **Godot 4**, dieselbe Engine wie bei GRIDMASTER.
 
 Unity und Unreal haben mehr fertige Technik für sehr große Szenen. Ein Wechsel lohnt sich nur, wenn der Leistungstest in Godot scheitert. Dieser Test kommt deshalb vor dem eigentlichen Spiel.
 
+**Stand nach R05 und Diktat 7 (2026-12-27):** Godot 4 mit C#, derzeit Version 4.8 wie bei GRIDMASTER. Dort wird GDScript benutzt. Beide Sprachen lassen sich in einem Projekt mischen. 💬 Vorschlag: Simulation in C#, Oberfläche darf GDScript bleiben, wo sich Bausteine aus GRIDMASTER übernehmen lassen.
+
+### Superhafen ohne Begrenzung (Ziel von Leon, Wege als 💬 Vorschlag)
+
+**Wo die Last entsteht.** Nicht bei der Kartengröße und nicht bei den Containern, die sind als Daten harmlos. Teuer sind Fahrzeuge, die gleichzeitig unterwegs sind, mal Tempostufe. [R05](research/R05-technik.md) rechnet für dreimal Shanghai mit 9.100 bis 22.900 Geräten und Lkw. Bei Faktor 30 sind das bis zu rund 700.000 Fahrzeugschritte pro Sekunde. Eine genaue Verkehrssimulation aus der Forschung schafft im dichten Netz rund 80.000. Es fehlt also etwa Faktor 9, bei feineren Takten 17. Die sparsame Rechenart desselben Programms ist bis zu 100-mal schneller. **Das Ziel ist deshalb plausibel, bewiesen ist es erst mit Test 2 aus R05.**
+
+**Stellschrauben, in dieser Reihenfolge:**
+
+1. **Nur rechnen, wenn etwas passiert.** Ein Lkw auf freier Strecke braucht keine Rechnung, erst an Kreuzung, Stau oder Ziel. Sichtbar fährt er trotzdem durchgehend.
+2. **Terminals gleichzeitig rechnen,** jedes auf einem eigenen Prozessorkern. Sie berühren sich nur an wenigen Straßen und Gleisen. Muss im Koop trotzdem überall dasselbe ergeben.
+3. **Entferntes einfacher zeichnen,** nicht einfacher rechnen.
+4. **Das Spiel hilft mit:** Rund die Hälfte der Fahrzeuge im oberen Wert sind Lkw von außen. Ein so großer Hafen braucht sowieso Bahn und Binnenschiffe, sonst erstickt er im eigenen Verkehr. Ein Zug ersetzt Dutzende Lkw.
+
+**Nicht angetastet wird:** Jeder Container behält Start und Ziel, Fahrzeuge verschwinden nicht, Ergebnisse sind auf jeder Stufe gleich.
+
+**Letzter Ausweg:** Ist ein Rechner zu schwach, zeigt das Spiel das tatsächliche Tempo an. Das ist ein Notfall auf schwachen Rechnern, keine Eigenschaft des Superhafens. Der Mindestrechner mit 8 GB trägt laut R05 einen mittleren Hafen.
+
 **Ergänzung 2026-12-27:** Mit Mehrspieler, großen echten Maps und frei formbarem Gelände ist die Frage schwerer geworden. Godot bleibt der Favorit, entschieden wird aber erst nach dem Technik-Research (Auftrag R05) und dem Leistungstest.
 
 Grundsatz für den Aufbau: Die Simulation (Schiffe, Ladung, Wege, Geld) rechnet getrennt von der Grafik. Dann lässt sie sich allein testen und im Zeitraffer betreiben.
@@ -538,6 +580,23 @@ Beispiel auf der höchsten Stufe (Faktor 30). Das große Schiff liegt für den S
 - **Wirtschaft in Tagen statt Monaten.** Bei Faktor 30 dauert ein Spieljahr über 290 Stunden. Verträge, Pacht, Bauzeiten, Forschung und Wachstum müssen deshalb in Tagen gerechnet werden. Dasselbe gilt für Jahreszeiten und Abnutzung: In echten Zeiträumen würde man Rost nie entstehen sehen.
 - **Simulation:** Jede Stufe muss zu denselben Ergebnissen führen, samt Staus. Sie darf deshalb nicht vom Bild abhängen.
 
+### 💬 Vorschlag 2026-12-27: Ein Tag zählt als ein Monat
+
+Uhr, Sonne, Krane und Fahrzeuge bleiben synchron, wie bisher geplant. Nur der Kalender zählt anders: **Nach jeder Nacht beginnt der nächste Monat.** Cities: Skylines 2 macht das genauso ([R04](research/R04-vergleichsspiele.md)). Anzeige: „März, Jahr 2 · 14:30 Uhr“.
+
+| Zeitraum im Spiel | Tage mit Nacht | Echte Zeit bei Faktor 15 | bei Faktor 30 |
+|---|---|---|---|
+| 1 Monat | 1 | 96 min | 48 min |
+| 3 Monate | 3 | 4,8 h | 2,4 h |
+| 1 Jahr | 12 | 19,2 h | 9,6 h |
+| 2 Jahre | 24 | 38,4 h | 19,2 h |
+
+- **Löst nebenbei:** Jahreszeiten sind erlebbar, eine dauert drei Tage. Löhne, Pacht und Abnutzung lassen sich in Monaten und Jahren rechnen.
+- **Zwei Sprachen für Zeit, nie gemischt:** Betrieb in Stunden („Liegezeit 36 Stunden“, „Ankunft 14:30 Uhr“), Geschäft in Monaten und Jahren („Vertrag seit März, Jahr 1“).
+- **Der Preis:** Ein großes Schiff, das 36 Stunden liegt, legt im März an und im April wieder ab. Das Wort „Woche“ kommt im Spiel nicht vor. Fahrpläne heißen „alle zwei Tage“ oder „15 Schiffe im Jahr“, nicht „jeden Dienstag“.
+- **Technisch** ändert sich nichts am Abstand der Uhren, er bleibt 1. Es ist nur eine andere Beschriftung des Kalenders. Sie sollte vor der Abstimmung der Preise feststehen.
+- Bei Zustimmung entfällt weiter unten „Wirtschaft in Tagen statt Monaten“.
+
 **Verworfen (Leon, 2026-12-27):** Zeitraffer mit Verkehrsfluss statt einzelner Fahrzeuge, und Springen zum nächsten Ereignis, weil es im Spiel um viel mehr geht als um Ereignisse. Beides waren Vorschläge von Claude.
 
 ## 10. Schiffs-Skill
@@ -570,18 +629,18 @@ Bewusst später: weitere Hafenarten in voller Tiefe, Personal im Detail, Steuern
 
 Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung beim Look, Mehrspieler, Pleite, erste Maps und die Rolle fremder Betriebe.
 
-1. **Zeit:** Synchron anfangen und den Abstand der Uhren später ausprobieren (Abschnitt 9)?
-2. **Einführung:** Assistent als Hauptperson, wer ist er oder sie ([TEXTE.md](TEXTE.md))?
-3. **Texte:** Freigabe der neuen Beispiele A bis H ([TEXTE.md](TEXTE.md))?
+1. **Zeit:** Zählt ein Tag als ein Monat (Abschnitt 9)?
+2. **Verträge:** unbefristet als Normalfall, Verlust in vier Stufen (Abschnitt 6)?
+3. **Texte:** Stil ist freigegeben, offen sind nur Beispiel E und der Schluss von G ([TEXTE.md](TEXTE.md)).
 4. **Fortschritt:** Bedingungen der Meilensteine im Einzelnen (Abschnitt 5)?
-   - Aus dem Research R04 und R05 dazugekommen: Verträge von etwa 3 bis 10 Tagen? Darf ein Räumfahrzeug einen festgefahrenen Stau auflösen? Fallen alte Fahrzeuge aus? Richtet sich das Tempo im Koop nach dem langsamsten Rechner? Darf die höchste Stufe im Superhafen langsamer werden?
+   - Aus dem Research R04 und R05 dazugekommen: Darf ein Räumfahrzeug einen festgefahrenen Stau auflösen? Fallen alte Fahrzeuge aus? Richtet sich das Tempo im Koop nach dem langsamsten Rechner?
 5. **Abrechnung:** pro Schiff bei der Abfahrt (Abschnitt 6)? Nach dem Research.
 6. **Tempostufen:** Startwerte 1, 5, 15, 30, wird laufend getestet.
 7. **Koop:** offiziell 4, das Limit ist nur eine Einstellung, Technik von Anfang an mit 8 testen?
 8. **Gezeiten:** Echte Seehäfen wie Hamburg sind davon geprägt. Bleibt es bei „vielleicht“?
 9. **Schiffe:** Reicht ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
 10. **Umwelt:** In welcher Form?
-11. **Engine:** nach R05 und Leistungstest.
+11. **Engine:** Godot 4 mit C#, endgültig nach dem Leistungstest.
 12. **Name.**
 
 ## 13. Ähnliche Spiele
