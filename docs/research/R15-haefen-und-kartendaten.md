@@ -22,7 +22,7 @@ Erster Durchgang, das Webkontingent ist aufgebraucht. Fast alle Quellen sind nur
 - **Niemand muss Hamburg abzeichnen.** Es gibt die Gewässer als amtliche Vektordaten im echten Maßstab. Die Lizenz erlaubt Verkauf und Veränderung, verlangt wird ein Quellenvermerk samt Hinweis auf die Änderung [Q12, Q14].
 - **Auch die Tiefen der Unterelbe gibt es** als Geländemodell des Bundes, als offene Daten gekennzeichnet [Q17]. Ob die Hafenbecken vollständig enthalten sind, ist ungeprüft.
 - **Andere Länder:** Niederlande und USA sehr gut, Flandern gut, China schlecht. Shanghai würde ich nicht als echte Karte einplanen.
-- **OpenStreetMap nur als Notlösung.** Kommerziell erlaubt, aber eine daraus abgeleitete Kartendatei muss man auf Anfrage unter derselben Lizenz herausgeben [Q20]. **Google Maps und Google Earth scheiden aus** [Q22].
+- **OpenStreetMap nur als Notlösung.** Kommerziell erlaubt, aber eine daraus abgeleitete Kartendatei muss man auf Anfrage unter derselben Lizenz herausgeben [Q20c]. **Google Maps und Google Earth scheiden aus** [Q22].
 - **Tutorial-Hafen:** Husum passt erstaunlich genau auf Leons Beschreibung: alt, klein, mit Klappbrücke der Bahn, verschlickt, sanierungsbedürftig. Nur für größere Schiffe ist er zu flach (Abschnitt 7).
 
 ## 2. Hamburg in Zahlen
