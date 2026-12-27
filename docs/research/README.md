@@ -30,7 +30,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R14 | Betrieb, Personal, Behörden, Geld | 3 | offen | |
 | R15 | Echte Häfen und Kartendaten, zuerst Hamburg | 3 | fertig nach zwei Durchgängen mit Sonderbauwerken, kleine Lücken in Abschnitt 13 | [R15-haefen-und-kartendaten.md](R15-haefen-und-kartendaten.md) |
 | R16 | Schiffsklassen, Reedereien, Containeranbieter | 3 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 11 | [R16-schiffe-und-reedereien.md](R16-schiffe-und-reedereien.md) |
-| R17 | Zukunftstechnik, Energie, Umwelt | 3 | offen | |
+| R17 | Zukunftstechnik, Energie, Umwelt | 3 | erster Durchgang fertig mit Entwurf des Technikbaums, zweiter offen (Abschnitt 10) | [R17-zukunftstechnik-energie-umwelt.md](R17-zukunftstechnik-energie-umwelt.md) |
 | R18 | Gesamtkatalog: Fahrzeuge, Geräte, Geräusche | 4 | offen | |
 | R19 | Fuhrpark: Fahrzeuge und Lagergeräte | 1 | fertig, kleine Lücken in Abschnitt 16 | [R19-fuhrpark.md](R19-fuhrpark.md) |
 | R20 | Oberfläche, Zonenwerkzeuge und Texte in anderen Spielen | 1 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R20-oberflaeche-zonen-texte.md](R20-oberflaeche-zonen-texte.md) |
