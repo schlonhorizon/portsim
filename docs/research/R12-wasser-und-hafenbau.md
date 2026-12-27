@@ -2,7 +2,7 @@
 
 Stand 2026-12-27 · Bearbeitet von Claude · Auftrag: [AUFTRAEGE.md](AUFTRAEGE.md), Regeln: [README](README.md)
 
-Erster Durchgang, das Webkontingent (20 Abrufe) ist aufgebraucht. Acht Quellen wurden geöffnet, der Rest ist als Textauszug aus der Suche gelesen. Was offen ist, steht in Abschnitt 16.
+Zwei Durchgänge. Im zweiten wurden die vier wichtigsten Quellen ein zweites Mal geöffnet und fünf Lücken geschlossen. Dabei fielen Fehler aus dem ersten Durchgang auf, sie sind berichtigt und in Abschnitt 16 aufgelistet. Quellen, die nicht geöffnet wurden, sind als Textauszug aus der Suche gelesen.
 
 **Lesehilfe**
 
@@ -19,8 +19,9 @@ Erster Durchgang, das Webkontingent (20 Abrufe) ist aufgebraucht. Acht Quellen w
 - **Hamburg bestätigt die Regeln.** Der Drehkreis vor Waltershof misst heute 480 m, das ist genau 1,2 × 400 m. Geplant sind 600 m, also 1,5 × [Q3, Q4]. Die Fahrrinne ist rund 15,20 m tief bei höchstens 13,80 m Tiefgang [R15], das ist Faktor 1,10.
 - **Ein 400-m-Schiff braucht zwei bis vier Schlepper, normal sind drei.** Ab Windstärke 6 darf ein Schiff dieser Größe in Hamburg nicht mehr fahren [Q3].
 - **Eine Kaimauer ist für eine bestimmte Tiefe gebaut.** Davor lässt sich nicht beliebig tiefer baggern. Deshalb baut man in Bremerhaven die neue Mauer 8 bis 20 m vor die alte [Q6, Q12]. Für das Spiel ist das der wichtigste Fund: So altert ein Terminal, ohne dass man es abreißen muss.
-- **Baggern hört nie auf.** Hamburg gab 2021 rund 95 Mio. € für die Wassertiefen aus [Q5]. Vor einer Kaje in Bremerhaven fallen im Schnitt 134.000 m³ im Jahr an [Q6].
-- **Neues Land braucht rund 200.000 m³ Sand je Hektar,** wenn man wie in Rotterdam oder Yangshan im Meer aufschüttet (Ableitung).
+- **Baggern hört nie auf.** Hamburg gab 2021 rund 95 Mio. € für die Wassertiefen aus [Q5]. Am schlimmsten sind die Einfahrten der Becken: Dort wächst der Schlick oft zwei bis drei Meter hoch und macht rund die Hälfte des Baggerguts aus [Q16d].
+- **Eine Kaimauer kostet grob 10.000 bis 40.000 € je Meter,** je nach Tiefe. Von 17 auf 24 m Wandhöhe verdoppelt sich der Preis [Q29].
+- **Neues Land braucht 120.000 bis 220.000 m³ Sand je Hektar,** wenn man wie in Wilhelmshaven, Yangshan oder Rotterdam im Meer aufschüttet (Ableitung).
 - **Leons Aussagen:** „Hamburg wird schwieriger“ und „in China entstehen Häfen auf aufgeschüttetem Land“ stimmen. „Nur Hamburg und Bremerhaven“ stimmt nicht, Wilhelmshaven gehört dazu und ist der einzige der drei, der die größten Schiffe unabhängig von der Tide annimmt.
 
 ## 2. Ablauf Schritt für Schritt
@@ -37,11 +38,11 @@ Beispiel: ein 400-m-Containerschiff nach Hamburg. Aus [Q3], wenn nichts anderes 
 | 6. Schlepper machen fest | sie warten meist auf Höhe Finkenwerder | im Einsatz enthalten |
 | 7. Drehen | im Drehkreis vor dem Becken | im Einsatz enthalten |
 | 8. Einfahrt, oft rückwärts | Das Schiff wird in den Waltershofer Hafen gezogen und zeigt danach mit dem Bug zur Ausfahrt | im Einsatz enthalten |
-| 9. Festmachen | Leinen kommen an Land auf die Poller | nicht gefunden |
+| 9. Festmachen | Festmacher bringen die Leinen mit dem Boot an Land und legen sie auf die Poller | An- und Ablegen zusammen 2 h je Besuch, Rechenbeispiel im Lehrbuch [Q1] |
 | 10. Umschlag | siehe [R02], [R03] | |
 | 11. Ablegen | dasselbe umgekehrt. Tiefe Schiffe müssen auf ihre Tide warten | |
 
-- **Schritt 6 bis 8 zusammen:** Ein Schleppereinsatz dauert rund eine Stunde [Q3, R10].
+- **Schritt 6 bis 8 zusammen:** Ein Schleppereinsatz dauert rund eine Stunde [Q3, R10]. Das passt zu den zwei Stunden für An- und Ablegen aus dem Lehrbuch.
 - **Fahrt (Ableitung):** 100 km in 6 bis 6,5 h sind 15 bis 17 km/h, also 8 bis 9 Knoten.
 - **Im Spiel (Ableitung):** Der Fluss liegt außerhalb der Karte [R15]. Sichtbar ist nur Schritt 6 bis 9. Eine Stunde dauert bei Faktor 30 zwei Minuten.
 
@@ -57,13 +58,13 @@ Beispiel: ein 400-m-Containerschiff nach Hamburg. Aus [Q3], wenn nichts anderes 
 
 | Lage | Tiefe geteilt durch Tiefgang | Quelle |
 |---|---|---|
-| geschütztes Hafenwasser, Liegeplatz | **1,10** | Hongkong [Q2], Korea und internationaler Richtwert [Q7] |
-| Zufahrt ohne Dünung | 1,15 | Korea [Q7] |
+| geschütztes Hafenwasser, Drehbecken, Weg zum Liegeplatz | **1,10** | Hongkong, gültige Regel [Q2c], Korea und internationaler Richtwert [Q7] |
+| offene Zufahrt | **1,15** | Hongkong, gültige Regel [Q2c], Korea [Q7] |
 | lange Zufahrt, Dünung | 1,20 | Korea [Q7] |
 | Wellen bis 1 m | 1,3 | international und USA [Q7] |
 | höhere Wellen | 1,5 | international und USA [Q7] |
 
-**Probe an echten Häfen (Ableitung aus [R15]):** Elbe 15,20 ÷ 13,80 = 1,10. Der frühere Wert 13,10 ergibt 1,16. Die Tide ist dabei nicht berücksichtigt, die Probe zeigt also nur die Größenordnung.
+**Probe an echten Häfen (Ableitung aus [R15]):** Elbe 15,20 ÷ 13,80 = 1,10. Der frühere Wert 13,10 ergibt 1,16. Die Tide ist dabei nicht berücksichtigt, die Probe zeigt also nur die Größenordnung. Wilhelmshaven ist 18 m tief für 16,5 m Tiefgang [Q30, Q30b], das sind 1,09.
 
 Damit gerechnet (Ableitung, Tiefgänge aus [R03, Q3, Q6, Q12]):
 
@@ -97,7 +98,7 @@ Gegencheck: Die Becken der Maasvlakte 2 sind 20 m tief [Q13e], das passt zu voll
 | 300 m | 360 m | 450 m | 600 m | 900 m |
 | 400 m | **480 m** | **600 m** | 800 m | 1.200 m |
 
-Die beiden fetten Werte sind genau Hamburg heute und nach dem Umbau, der bis Mitte der 2030er Jahre fertig sein soll [Q3, Q4].
+Die beiden fetten Werte sind genau Hamburg heute und nach dem Umbau, der bis Mitte der 2030er Jahre fertig sein soll [Q3, Q4]. Wilhelmshaven wurde neu geplant und hat 700 m [Q30], also 1,75 × 400 m.
 
 **Platz zum Bremsen:** voll beladen 7 bis 8 × L, leer 3 bis 5 × L [Q1, eine Quelle]. Für 400 m sind das rund 3 km, für 100 m rund 750 m (Ableitung).
 
@@ -110,8 +111,8 @@ Die beiden fetten Werte sind genau Hamburg heute und nach dem Umbau, der bis Mit
 | Korea [Q7] | 0,5 bis 1 × L | 1,5 bis 2 × L |
 
 - **Echte Werte:** Eine Grafik von 2015 zeigt für die Elbe Abschnitte zwischen 250 und 400 m, darunter die Begegnungsstrecke mit 385 m [Q17, Lesart unsicher]. Das sind 6,3 × 61,5 m (Ableitung) und passt zur US-Regel für zwei Spuren.
-- **Begegnung wird über die Summe der Breiten geregelt:** In der Begegnungsbox vor Wedel wurden probeweise 110 m erlaubt [Q3]. Zwei Schiffe mit 61,5 m wären zusammen 123 m, sie passen dort also noch nicht aneinander vorbei (Ableitung).
-- **Abstand beim Vorbeifahren:** bis 4 Knoten mindestens 2 × B zwischen den Rümpfen, ab 6 Knoten 4 × B [Q1, eine Quelle].
+- **Begegnung wird über die Summe der Breiten geregelt:** In der Begegnungsbox vor Wedel wurden probeweise 110 m erlaubt [Q3]. Bei der Freigabe waren es noch 92 m [Q31]. Zwei Schiffe mit 61,5 m wären zusammen 123 m, sie passen dort also noch nicht aneinander vorbei (Ableitung).
+- **Abstand zu einem Schiff, das am Kai liegt:** bis 4 Knoten mindestens 2 × B von Rumpf zu Rumpf, ab 6 Knoten 4 × B [Q1, eine Quelle]. Wer schneller vorbeifährt, reißt am liegenden Schiff.
 
 #### Breite eines Hafenbeckens
 
@@ -124,7 +125,7 @@ Das ist großzügig, mit Schleppern und sehr langsamer Fahrt geht es enger°.
 
 #### Kailänge und Abstand zwischen Schiffen
 
-| Schiffslänge | Abstand an jedem Ende, Hongkong [Q2, Q2b] | Kai für ein einzelnes Schiff (Ableitung) |
+| Schiffslänge | Abstand an jedem Ende, Hongkong [Q2c] | Kai für ein einzelnes Schiff (Ableitung) |
 |---|---|---|
 | bis 200 m | 15 m | L + 30 m |
 | 200 bis 300 m | 20 m | L + 40 m |
@@ -134,7 +135,7 @@ Das ist großzügig, mit Schleppern und sehr langsamer Fahrt geht es enger°.
 - **Lehrbuch:** ein Schiff L + 30 m, mehrere Schiffe 1,1 × Anzahl × (mittlere Länge + 15 m) + 15 m [Q1]. Für 400 m wären das 430 m.
 - [R02] nennt rund 450 m für ein 400-m-Schiff. Die drei Werte liegen zwischen 430 und 470 m, das passt zusammen.
 - **Konzept geprüft:** Vier 80-m-Schiffe brauchen 4 × 95 + 15 = 395 m, fünf 490 m (Ableitung). „Auf 400 m eher vier als fünf“ stimmt.
-- Bei schlechter Sicht oder Taifun werden die Abstände größer [Q2].
+- Bei schlechter Sicht oder Taifun werden die Abstände größer [Q2c].
 
 #### Zahl der Schlepper
 
@@ -145,16 +146,17 @@ Das ist großzügig, mit Schleppern und sehr langsamer Fahrt geht es enger°.
 | bis 230 m | 2 | [Q2] |
 | bis 270 m | 2, mit Querstrahlern vorn und hinten 1 | [Q2] |
 | bis 340 m | 3 | [Q2] |
-| 360 bis 400 m | 3 bis 4, je nach Tiefgang | [Q2] |
+| 360 bis 400 m | 3 bis 4. Vier an mehreren Plätzen ab 14 m Tiefgang | [Q2, Q2c] |
 | 400 m in Hamburg | 2 als Standard, bei Wind mehr, in zwei Berichten 3 | [Q3, Q3b] |
 
 - **Faustformel für die nötige Zugkraft:** 0,0006 × Verdrängung in t + 40 t [Q1]. Für 400 × 61 m bei 14,1 m Tiefgang und einem angenommenen Völligkeitswert von 0,6 bis 0,7 sind das rund 210.000 bis 250.000 t Verdrängung und **170 bis 190 t Zug** (Ableitung). Mit den 80-t-Schleppern aus Hamburg ergibt das zwei bis drei. Formel und Praxis passen also zusammen.
-- **Querstrahler ersetzen einen Schlepper,** wenn sie stark genug sind [Q2].
+- **Querstrahler ersetzen einen Schlepper,** wenn sie stark genug sind: 600 PS bei 130 m Länge, 4.000 PS bei 400 m. An vielen Plätzen zählen sie trotzdem nicht [Q2c].
 
 #### Höhe
 
 - Die „ONE Inspiration“ (400 × 61 m) ragte bei 14,1 m Tiefgang 67,7 m aus dem Wasser [Q3d]. Damit ist die Lücke aus [R15] und [R16] geschlossen. Es passt zur Obergrenze von 68 m durch den Suezkanal, die R16 nennt.
 - **Folge für die Köhlbrandbrücke (Ableitung aus [R15]):** Unter die heutigen 53 m passt sie nicht, unter die geplanten 73,5 m schon, mit knapp 6 m Luft. Je leerer ein Schiff, desto höher ragt es heraus.
+- **Sicherheitsabstand:** 5 % der Höhe über Wasser, mindestens 2 m. Das ist der internationale Richtwert für die erste Planung [Q28]. Bei 67,7 m sind das 3,4 m. Unter 53 m Durchfahrt passen damit Schiffe bis rund 50 m Höhe (Ableitung).
 
 #### Kranreichweite
 
@@ -162,15 +164,16 @@ Die Ausleger in Wilhelmshaven sind über 85 m lang, unter dem Greifrahmen sind g
 
 #### Abgleich mit R16
 
-[R16] entstand parallel und hat drei Faustregeln als Annahme verwendet, die hier geprüft werden sollten:
+[R16] entstand parallel und hat mehrere Faustregeln als Annahme verwendet, die hier geprüft werden sollten:
 
 | Annahme in R16 | Ergebnis |
 |---|---|
 | 10 % Luft unter dem Kiel | **bestätigt** für Hafenbecken und Liegeplatz. In der Zufahrt sind 15 % besser |
 | Kai = Länge + 8 % | **brauchbar.** Für 400 m ergibt das 432 m, das Lehrbuch 430 m. Bei Schiffen unter 200 m ist es zu knapp: 8 % von 110 m sind 9 m, nötig sind 15 m Abstand. Fürs Spiel ist die Tabelle oben genauer |
-| Sicherheitsabstand unter Brücken | **nicht gefunden.** 💬 Startwert 2 m, geschätzt |
+| Sicherheitsabstand unter Brücken | **gefunden:** 5 % der Höhe über Wasser, mindestens 2 m [Q28]. Die Tabelle in R16 ändert sich dadurch kaum: Ein voller Post-Panamax mit 50 m geht unter 53 m gerade noch durch |
+| 6 m Zuschlag bei der Auslage | **brauchbar.** Zwischen Kranschiene und Fender liegen je nach Kran 3 bis 8 m [Q32] |
 
-Die Tabelle in R16, Abschnitt 3 bleibt damit gültig. Dort stehen auch die Tiefen für halb beladene Schiffe.
+Die Tabelle in R16, Abschnitt 3 bleibt damit gültig. Eine zweite Rechnung über die Zahl der Reihen (8,05 Fuß je Reihe, minus eine halbe, plus Abstand [Q32b]) ergibt für 24 Reihen rund 65 m, R16 hat 68 m. Dort stehen auch die Tiefen für halb beladene Schiffe.
 
 ### 3.2 Formen von Ufern und Anlegern
 
@@ -197,7 +200,8 @@ Die Tabelle in R16, Abschnitt 3 bleibt damit gültig. Dort stehen auch die Tiefe
 |---|---|
 | Bauart | Stahlspundwand mit schweren Tragbohlen, oben ein Betonbalken |
 | Oberkante | 4,93 m über Normalhöhennull (NHN) |
-| Boden davor, für den die Wand gerechnet ist | 13,50 m darunter, im Norden 15 m |
+| Wassertiefe, die gehalten wird | 12 m unter NHN |
+| Boden, für den die Wand gerechnet ist | 13,50 m unter NHN, im Norden 15 m. **Es gibt also 1,5 m Reserve** |
 | Höhe der Wand vom Boden bis oben | **18,4 m** (Ableitung) |
 | Tragbohlen reichen bis | 37 m unter NHN, also mehr als doppelt so tief wie das Wasser |
 | Schrägpfähle nach hinten | bis 54 m lang, rund 56° geneigt. Sie reichen damit etwa **30 m unter das Gelände** (Ableitung) |
@@ -209,6 +213,17 @@ Die Tabelle in R16, Abschnitt 3 bleibt damit gültig. Dort stehen auch die Tiefe
 | Traglast der Fläche | 20 kN/m², also rund 2 t je m². Ein Kreuzfahrtkai, ein Containerterminal braucht mehr° |
 | gerechnete Lebensdauer | 80 Jahre |
 
+**Die Krane auf dem Kai**
+
+| Maß | Wert | Quelle |
+|---|---|---|
+| Spurweite großer Containerbrücken | meist 30,5 m, ältere 15 bis 17 m, höchstens rund 35 m | [Q32, Q32c, Q32d] |
+| vordere Schiene bis Kaikante | mindestens 2,5 m. Dort stehen Poller, Gangway und Leitungen | [Q32d] |
+| vordere Schiene bis Vorderkante Fender | 3 bis 8 m | [Q32] |
+| Kante bis hintere Schiene | rund 33 bis 38 m (Ableitung) | |
+
+Dieser Streifen passt zu den etwa 50 m Kaistreifen aus [R02], wenn man die Fahrspuren hinter dem Kran dazurechnet.
+
 **Was man daraus lernt**
 
 1. **Die Tiefe gehört zur Wand.** Wer davor tiefer baggert als geplant, nimmt ihr den Halt.
@@ -219,13 +234,13 @@ Die Tabelle in R16, Abschnitt 3 bleibt damit gültig. Dort stehen auch die Tiefe
 
 ### 3.4 Land gewinnen und abgraben
 
-| | Maasvlakte 2, Rotterdam | Yangshan, erster Abschnitt, Shanghai |
-|---|---|---|
-| Fläche | 2.000 ha insgesamt, davon 1.000 ha nutzbar. Erster Abschnitt 700 ha Gewerbefläche [Q13, Q13b] | 130 ha hinter 1.600 m Kai mit fünf Liegeplätzen [Q14] |
-| Sand | 240 Mio. m³ im ersten Abschnitt [Q13] | 25 Mio. m³ [Q14, Q14b] |
-| Wassertiefe vorher | rund 17 m, neu 5 m über dem Meer [Q13] | nicht gefunden |
-| Zeit | 2008 bis 2013 [Q13b, Q13e] | Damm fertig Februar 2003, danach Sand [Q14b] |
-| Geld | 1,9 Mrd. € Budget für Land, Straßen, Gleise und Kai [Q13b] | nicht gefunden |
+| | Maasvlakte 2, Rotterdam | Yangshan, erster Abschnitt, Shanghai | JadeWeserPort, Wilhelmshaven |
+|---|---|---|---|
+| Fläche | 2.000 ha insgesamt, davon 1.000 ha nutzbar. Erster Abschnitt 700 ha Gewerbefläche [Q13, Q13b] | 130 ha hinter 1.600 m Kai mit fünf Liegeplätzen [Q14] | 360 ha, davon 130 ha Terminal hinter 1.725 m Kai [Q30b, Q30c] |
+| Sand | 240 Mio. m³ im ersten Abschnitt [Q13] | 25 Mio. m³ [Q14, Q14b] | 43 Mio. m³ geplant, fast 46 Mio. laut Wikipedia [Q30d, Q30e] |
+| Wassertiefe vorher | rund 17 m, neu 5 m über dem Meer [Q13] | nicht gefunden | nicht gefunden |
+| Zeit | 2008 bis 2013 [Q13b, Q13e] | Damm fertig Februar 2003, danach Sand [Q14b] | Bau ab März 2008, Eröffnung September 2012 [Q30e, Q30f] |
+| Geld | 1,9 Mrd. € Budget für Land, Straßen, Gleise und Kai [Q13b] | nicht gefunden | rund 950 Mio. €, davon 600 für Land und Kai, 350 für Krane und Gebäude [Q30c] |
 
 **So läuft es ab** [Q13b, Q13e, Q14b, teils °]:
 
@@ -243,8 +258,10 @@ Die Tabelle in R16, Abschnitt 3 bleibt damit gültig. Dort stehen auch die Tiefe
 |---|---|---|
 | Sand je Hektar, tiefes Wasser | 17 m + 5 m = 22 m × 10.000 m² | 220.000 m³ |
 | dasselbe in Yangshan | 25 Mio. ÷ 130 ha | 190.000 m³ |
+| dasselbe in Wilhelmshaven | 43 Mio. ÷ 360 ha | 120.000 m³ |
 | Sand je Hektar, flaches Ufer mit 4 m Wasser | 4 m + 5 m = 9 m × 10.000 m² | 90.000 m³ |
-| Kosten je Hektar mit Straßen und Kai | 1,9 Mrd. € ÷ 700 ha | 2,7 Mio. € |
+| Kosten je Hektar mit Straßen und Kai, Rotterdam | 1,9 Mrd. € ÷ 700 ha | 2,7 Mio. € |
+| dasselbe in Wilhelmshaven | 600 Mio. € ÷ 360 ha | 1,7 Mio. € |
 | Leistung je Saugbagger | Rekordwoche 3,8 Mio. m³ mit elf Schiffen [Q13c], geteilt durch 7 Tage | knapp 50.000 m³ am Tag |
 
 **Der Boden setzt sich.** Das ist der Teil, den man beim Zuschauen nicht sieht:
@@ -252,7 +269,7 @@ Die Tabelle in R16, Abschnitt 3 bleibt damit gültig. Dort stehen auch die Tiefe
 - Für einen Lagerplatz in Tianjin auf weichem Boden wurden 1,90 m Endsetzung berechnet [Q15].
 - Auf jungem Spülland vor Shanghai waren es 27 bis 39 mm, davon nach der Messzeit erst rund 59 % erreicht [Q15b].
 - Beschleunigen lässt es sich mit senkrechten Entwässerungsstreifen und einer Auflast aus Sand, die später wieder wegkommt [Q15c].
-- Wie viele Monate man wartet: nicht gefunden.
+- **Wie lange man wartet:** Die Auflast blieb in Cai Mep in Vietnam 6 bis 18 Monate liegen, der Boden sackte dabei um rund 3,5 m [Q33]. Eine frühere Planung für denselben Ort rechnet mit einem Jahr Auflast und zwei Jahren insgesamt [Q33b]. Ein Beispiel der Behörden in Hongkong kommt ebenfalls auf ein Jahr [Q33c].
 
 **Abgraben** geht genauso, nur umgekehrt. In Hamburg wird für den größeren Drehkreis eine Landspitze am Petroleumhafen weggenommen [Q4b].
 
@@ -260,15 +277,26 @@ Die Tabelle in R16, Abschnitt 3 bleibt damit gültig. Dort stehen auch die Tiefe
 
 **Warum es sich zusetzt:** Hafenbecken sind Stellen, an denen das Wasser zur Ruhe kommt. Dort sinkt ab, was der Fluss mitbringt [Q16d].
 
-| Ort | Menge | Schicht im Jahr (Ableitung) |
-|---|---|---|
-| Hamburg, gewöhnlich | rund 5 Mio. m³ im Jahr [Q16b] | auf alle 2.919 ha Wasser verteilt [R15] nur 0,2 m |
-| Hamburg 2019 | 8,0 Mio. m³ (Summe aus [Q8]) | 0,3 m |
-| Hamburg 2021, nach der Elbvertiefung | 6,1 Mio. t Trockenmasse [Q5], grob 15 Mio. m³ (Ableitung, 0,41 t je m³ aus [Q8]) | ungewöhnlich hoch |
-| Columbuskaje, 2001 bis 2019 | 134.000 m³ im Jahr, Spitze 524.000 im Jahr 2012 [Q6] | **1,3 bis 2,2 m,** wenn ein 1.000 m langer und 60 bis 100 m breiter Streifen gemeint ist (Annahme) |
+**Wo es sich zusetzt** [Q16d, Q16e]
 
-- **Der Unterschied ist die Botschaft:** Im Durchschnitt wächst der Boden um wenige Dezimeter im Jahr, direkt am Kai an einer ungünstigen Stelle um mehr als einen Meter.
-- **Wie oft baggern? (Ableitung)** Ein Hamburger Vertrag duldet bis zu 0,5 m weniger Tiefe [Q5]. An der Columbuskaje wäre dieser Puffer nach drei bis viereinhalb Monaten verbraucht, in einem durchschnittlichen Becken nach zwei bis drei Jahren.
+| Lage | Was passiert |
+|---|---|
+| **Einfahrt eines Beckens** | Schlickhügel, nicht selten zwei bis drei Meter hoch. **Rund die Hälfte des gesamten Baggerguts stammt von dort** |
+| Mitte eines Beckens, Seitenarme | wenig Strömung, viel Schlick |
+| Köhlbrand, eine Engstelle | je nach Wetter reichen drei Sommermonate bis zum Handlungsbedarf |
+| Extremfall in Hamburg | mehrere Meter innerhalb weniger Monate |
+
+**Wie viel zusammenkommt**
+
+| Ort | Menge | Schicht im Jahr, gleichmäßig verteilt (Ableitung) |
+|---|---|---|
+| Hamburg, gewöhnlich | rund 5 Mio. m³ im Jahr [Q16b, Q16c] | auf alle 2.919 ha Wasser verteilt [R15] nur 0,2 m |
+| Hamburg 2019 | 8,0 Mio. m³ (Summe aus [Q8]) | 0,3 m |
+| Hamburg 2021, während der Freigabe der Elbvertiefung | 6,1 Mio. t Trockenmasse [Q5], grob 15 Mio. m³ (Ableitung, 0,41 t je m³ aus [Q8]) | ungewöhnlich hoch |
+| Bremerhaven, Columbuskaje und Stromkaje zusammen, 2001 bis 2019 | 134.000 m³ im Jahr, Spitze 524.000 im Jahr 2012 [Q6] | 0,2 bis 0,4 m, wenn rund 6 km Kai und ein 60 bis 100 m breiter Streifen gemeint sind (Annahme) |
+
+- **Der Unterschied ist die Botschaft:** Im Durchschnitt wächst der Boden um wenige Dezimeter im Jahr, in der Einfahrt eines Beckens um Meter. Kaie direkt am Fluss halten sich besser frei als Becken, weil die Strömung mitarbeitet°.
+- **Wie oft baggern?** In Bremerhaven wird die Tiefe einmal im Monat gemessen, das Wasserinjektionsgerät fährt regelmäßig und der große Saugbagger kommt etwa einmal im Jahr [Q6]. Ein Hamburger Vertrag duldet bis zu 0,5 m weniger Tiefe [Q5]. Wächst der Boden 0,2 m im Jahr, reicht das zweieinhalb Jahre, bei 2 m im Jahr drei Monate (Ableitung).
 - **Es schwankt stark.** In Hamburg stieg die Menge 2004/2005 von zwei bis drei auf über acht Millionen m³ [Q16]. Führt die Elbe wenig Wasser, bleibt mehr liegen°.
 - **Nicht jederzeit erlaubt:** Umlagern auf Hamburger Gebiet geht nur im Winter [Q5].
 
@@ -280,11 +308,14 @@ Die Tabelle in R16, Abschnitt 3 bleibt damit gültig. Dort stehen auch die Tiefe
 | in die Nordsee | 1,5 Mio. t | 18,8 Mio. € | rund 12,50 € |
 | belastet: an Land behandeln und lagern | 0,19 Mio. t | 32,5 Mio. € | **rund 170 €** |
 
-Nur 3 % der Menge verursachten also ein Drittel der Gesamtkosten von 94,9 Mio. €. Die Zuordnung der Kosten ist aus einer Tabelle gelesen und sollte beim zweiten Durchgang geprüft werden.
+Nur 3 % der Menge verursachten also ein Drittel der Gesamtkosten von 94,9 Mio. €. Die Tabelle wurde im zweiten Durchgang noch einmal gelesen, die drei Kostenwerte stimmen. 2019 und 2020 lag die Entsorgung mit 30,6 und 33,9 Mio. € ähnlich hoch.
 
 ### 3.6 Umschlag auf dem Wasser, wartende Schiffe
 
-- **Umschlag an Dalben:** 17 von 280 Liegeplätzen für Seeschiffe in Hamburg liegen an Dalben [Q21, R01]. Dort arbeitet ein Schwimmkran oder das Schiff lädt mit eigenem Gerät in Binnenschiffe um°. Mengen und Dauer: nicht gefunden.
+- **Umschlag an Dalben:** 17 von 280 Liegeplätzen für Seeschiffe in Hamburg liegen an Dalben [Q21, R01]. Dort arbeitet ein Schwimmkran oder das Schiff lädt mit eigenem Gerät in Binnenschiffe um°.
+- **Rotterdam** bietet dafür eigene Plätze an Bojen und Dalben an, die größten für Schiffe bis 360 m. Umgeladen werden Ölprodukte, Chemikalien, Gas, Kohle, Getreide und Mineralien. Dieselben Plätze dienen auch zum Warten, Tanken und für Reparaturen [Q34].
+- **Hongkong macht es sogar mit Containern:** Kähne mit eigenem Kran legen sich auf beiden Seiten neben das ankernde Schiff [Q35]. Um 2017 lief so rund ein Viertel des dortigen Containerumschlags [Q35b], 2025 waren es an Bojen und Ankerplätzen insgesamt 26,8 Mio. t [Q35c].
+- **Leistung bei Schüttgut:** Ein Anbieter schwimmender Umschlaganlagen nennt 40.000 bis 60.000 t am Tag [Q36, Werbetext]. Das ist so viel wie an einem guten Kai aus [R03].
 - **Reede:** Ankerplatz draußen, ohne Bauwerk. Für Hamburg ist es ein dreieckiges Feld in der Deutschen Bucht [Q19].
 - **Warteplätze im Hafen:** Die Finkenwerder Pfähle dienen auch als Notliegeplatz [Q3]. Sie wurden 2019 für große Schiffe ausgebaut [Q20].
 
@@ -296,9 +327,12 @@ Nur 3 % der Menge verursachten also ein Drittel der Gesamtkosten von 94,9 Mio. �
 | Kiel-Holtenau | nicht gefunden | im Schnitt 25 min [Q18] |
 | Neuer Hafen Bremerhaven, für Yachten und kleine Schiffe° | nicht gefunden | 10 bis 45 min, je nach Belegung und Höhenunterschied [Q18b] |
 | Kieldrecht, Antwerpen | 500 × 68 m [R15] | nicht gefunden |
+| Zeesluis IJmuiden, Amsterdam | 500 × 70 m, 18 m tief, seit 2022 die größte der Welt [Q37] | nicht gefunden |
 
 - **Vorrang:** In Amsterdam bekommt ein Schiff, das an die Tide gebunden ist, die Schleuse vor allen anderen [Q18d].
-- Die neue Schleuse in IJmuiden ist größer als Kieldrecht [Q18c]. Die Vermutung aus [R15] stimmt also.
+- **Was hineinpasst:** Durch IJmuiden dürfen Schiffe bis 398 × 57 m mit 13,75 m Tiefgang [Q37b]. Das sind rund 80 % der Länge und der Breite (Ableitung). Eine gute Faustregel: **Die Kammer braucht ein Viertel mehr Länge und Breite als das Schiff.**
+- Mit jeder Schleusung läuft dort Salzwasser ins Land, 10.000 t Salz je Schiff [Q37c]. Für das Spiel unwichtig, als Hafenwissen aber hübsch.
+- IJmuiden ist größer als Kieldrecht. Die Vermutung aus [R15] stimmt also.
 
 ### 3.8 Liegeplätze: feste Plätze oder freie Kante?
 
@@ -319,7 +353,7 @@ Nur 3 % der Menge verursachten also ein Drittel der Gesamtkosten von 94,9 Mio. �
 |---|---|---|---|
 | **Hafenschlepper** | drehen, bremsen, an den Kai drücken | Fairplay-95: 25 m, 6.700 PS, 80 t Pfahlzug. Fairplay XI: 8.100 PS, 90 t, hybrid [Q3] | 3: Kapitän, Maschinist, Matrose [Q3] |
 | **Lotsenversetzschiff** | bringt Lotsen an Bord | Maße nicht gefunden, ein altes Boot in [R10] | |
-| **Festmacherboot** | bringt Leinen vom Schiff an Land° | nicht gefunden | |
+| **Festmacherboot** | bringt Leinen vom Schiff an Land | Maße nicht gefunden | vier Leute zum Losmachen am Burchardkai [Q38] |
 | **Laderaumsaugbagger (Hopperbagger)** | saugt den Boden ab und fährt ihn selbst weg. Ein oder zwei Saugrohre an der Seite, offener Laderaum in der Mitte [Q16c] | Laderaum 7.500 bis 16.500 m³ in Hamburg [Q5] | |
 | **Schneidkopfbagger** | fräst festen Boden und pumpt ihn durch ein Rohr weg. Liegt dabei fast still° | in Rotterdam vier Stück zum Durchstich zum alten Hafen [Q13g] | |
 | **Eimerkettenbagger** | schöpft harten Boden mit einer Kette voller Eimer, lädt meist in Schuten [Q16c, teils °] | nicht gefunden | |
@@ -334,7 +368,7 @@ Nur 3 % der Menge verursachten also ein Drittel der Gesamtkosten von 94,9 Mio. �
 - Mehrere Bagger zusammen schaffen in Hamburg bis zu 50.000 m³ am Tag [Q16]. In Rotterdam schaffte das ein einziges Schiff, weil dort Sand im Dauerbetrieb verspült wurde (Abschnitt 3.4).
 - Einen Liegeplatz von 450 × 65 m um 2 m zu vertiefen sind 58.500 m³, also **gut ein Tag.** Ein Becken von 1.000 × 400 m um 3 m zu vertiefen sind 1,2 Mio. m³, also **24 Tage** (Ableitung mit 50.000 m³ am Tag).
 
-**Schlepper stoßen an Grenzen:** bei etwa 5 bis 6 Knoten und bei Wellen über 1,5 bis 2 m [Q1]. Ob mit den Knoten Strömung oder Fahrt gemeint ist, geht aus dem Auszug nicht sicher hervor.
+**Schlepper stoßen an Grenzen:** bei etwa 5 bis 6 Knoten Strömung und bei Wellen über 1,5 bis 2 m [Q1].
 
 ## 5. Gebäude und Flächen
 
@@ -342,7 +376,7 @@ Nur 3 % der Menge verursachten also ein Drittel der Gesamtkosten von 94,9 Mio. �
 |---|---|---|
 | Kaimauer, Poller, Fender, Leitern | an der Wasserkante | folgt der gezogenen Linie |
 | Streifen mit Ankern hinter der Mauer, rund 30 m (Ableitung, 3.3) | direkt dahinter | bebaubar, aber nicht ausbaggerbar |
-| Kranschienen | parallel zum Kai | an den Kai gebunden. Abstand zur Kante und Spurweite: nicht gefunden |
+| Kranschienen | parallel zum Kai, vordere Schiene ab 2,5 m hinter der Kante, Spurweite meist 30,5 m | an den Kai gebunden, Maße in 3.3 |
 | Wendekreis | vor oder in der Einfahrt | muss freies, tiefes Wasser bleiben |
 | Schlepperanleger | nah an den großen Liegeplätzen | frei, kurze Wege helfen |
 | Lotsenhaus, Verkehrszentrale mit Radarturm | mit Blick aufs Wasser° | frei. In Hamburg am Seemannshöft [R10] |
@@ -351,7 +385,7 @@ Nur 3 % der Menge verursachten also ein Drittel der Gesamtkosten von 94,9 Mio. �
 | Wellenbrecher, Mole | vor einem Hafen am offenen Meer | nur dort nötig. Hamburg und Bremerhaven brauchen keine° |
 | Fläche für Baggergut | an Land | frei, unbeliebt, viel Platz |
 
-**Seezeichen°:** In Europa liegen von See kommend links rote und rechts grüne Tonnen. Nachts blinken sie. Zwei hintereinander stehende Feuer, eines höher als das andere, zeigen die Mitte der Rinne. Der Abstand der Tonnen ist nicht gefunden.
+**Seezeichen°:** In Europa liegen von See kommend links rote und rechts grüne Tonnen. Nachts blinken sie. Zwei hintereinander stehende Feuer, das vordere niedriger (Unterfeuer), das hintere höher (Oberfeuer), zeigen die Mitte der Rinne: Stehen sie übereinander, ist man richtig. **Mitten im Hamburger Hafen stehen solche Paare,** z. B. südlich von Altenwerder mit 165 m Abstand. Das Oberfeuer Ellerholz leuchtet 30 m über dem Wasser rot, zwei Sekunden an, zwei aus, im Takt mit dem vorderen [Q39]. Ein schönes, kleines Detail für die Nacht. Der Abstand der Tonnen ist nicht gefunden.
 
 ## 6. Güter und Unterarten
 
@@ -386,9 +420,11 @@ Entfällt, hier geht es nicht um Fracht. Nur eine Unterscheidung zählt, beim Bo
 
 | Störung | Wirkung | Beleg |
 |---|---|---|
-| **Wind** | ab Stärke 6 fahren Schiffe um 400 m in Hamburg nicht [Q3]. In Hongkong können ab 21 Knoten (39 km/h) zusätzliche Schlepper verlangt werden [Q2] | zwei Häfen, dieselbe Schwelle: Stärke 6 beginnt bei 22 Knoten° |
+| **Wind** | ab Stärke 6 fahren Schiffe um 400 m in Hamburg nicht [Q3]. In Hongkong können ab 21 Knoten (39 km/h) zusätzliche Schlepper verlangt werden [Q2c] | zwei Häfen, dieselbe Schwelle: Stärke 6 beginnt bei 22 Knoten° |
+| **Wind je nach Länge und Richtung** | In Rijeka gelten für Schiffe über 270 m strengere Grenzen als für kürzere: 13 statt 15 m/s bei Nordnordost, bei Westwind 8 m/s [Q40] | 13 m/s ist Stärke 6° |
+| **Sturm** | Ab 33 Knoten (61 km/h) stellen die Lotsen in Hongkong den Dienst ein [Q2c] | dann steht alles |
 | **Kran und Wind** | Brücken arbeiten bis 72 km/h [R02]. **Das große Schiff bleibt also lange vor dem Kran stehen** | Ableitung |
-| **Nebel** | Anfahrt dauert länger, Lotsen fahren trotzdem [Q3]. Unter rund 560 m Sicht größere Abstände am Kai [Q2] | |
+| **Nebel** | Anfahrt dauert länger, Lotsen fahren trotzdem [Q3]. Unter rund 560 m Sicht größere Abstände am Kai [Q2c] | |
 | **Tide** | tiefe Schiffe kommen nur in bestimmten Stunden. In Hongkong etwa von einer Stunde vor bis zwei Stunden nach Hochwasser [Q2] | drei Stunden Fenster |
 | **Begegnung** | zwei breite Schiffe passen nicht aneinander vorbei | 3.1 |
 | **Verschlickung** | Tiefgang sinkt schleichend | 3.5 |
@@ -403,7 +439,7 @@ Entfällt, hier geht es nicht um Fracht. Nur eine Unterscheidung zählt, beim Bo
 - 309 Elblotsen, 69 Hafenlotsen in Hamburg. Hafenlotsen haben 8 Tage Dienst und 6 Tage frei [Q3].
 - Schlepper: drei Leute, zwei Wochen an Bord, zwei Wochen frei [Q3].
 - Eine Meldung von 2015 nennt Regeln für Schiffe ab 90 m Länge, vermutlich die Lotsenpflicht. Der Auszug bricht ab [Q19].
-- Festmacher: Zahl nicht gefunden.
+- Festmacher: für Losmachen am Burchardkai ein Trupp von vier Leuten. In ganz Deutschland gibt es für große Schiffe rund 200 [Q38, Stand 2018].
 - 💬 Im Spiel reicht: Zu jedem Schlepper gehört eine Mannschaft, Lotsen sind immer da.
 
 ## 10. Anschlüsse
@@ -417,17 +453,20 @@ Entfällt, hier geht es nicht um Fracht. Nur eine Unterscheidung zählt, beim Bo
 | Was | Betrag | Quelle, Einordnung |
 |---|---|---|
 | Kaimauer, 230 m, bis 10,5 m Tiefgang, ein Jahr Bauzeit | 6,65 Mio. €, also **rund 29.000 € je Meter** (Ableitung) | [Q11], Bremen, Ankündigung 2024 |
+| Kaimauer, Rotterdam, 17 m Wandhöhe | rund **17.600 € je Meter** | [Q29], Fachaufsatz 2019, nur direkte Baukosten |
+| Kaimauer, Rotterdam, 24 m Wandhöhe | rund **36.000 € je Meter** | [Q29], ebenso |
 | Kaimauer, allgemein | rund 40 Mio. € je km, also **40.000 € je Meter** | [Q10], Fernsehbericht 2025 |
+| Erweiterung Wilhelmshaven, 900 m Kai samt Land und Terminalfläche | 700 Mio. bis 1 Mrd. €, also 0,8 bis 1,1 Mio. € je Meter | [Q41], Schätzung. **Die Mauer selbst ist davon nur ein kleiner Teil** |
 | Erneuerung Containerterminal Bremerhaven | rund 950 Mio. € für alles, die Kaje „im höheren dreistelligen Millionenbereich“ | [Q22, schwache Quelle]. Auf 2,8 km gerechnet deutlich mehr als 40.000 € je Meter |
 | Wassertiefen Hamburg, nur Hafenbehörde | 94,8 bis 99,3 Mio. € im Jahr, 2019 bis 2021 | [Q5] |
 | Fahrrinne zum Hamburger Hafen | 330 Mio. € im Jahr | [Q10], vermutlich mit den Kosten des Bundes. Umfang unklar |
-| Neues Land mit Kai und Straßen | rund 2,7 Mio. € je Hektar | Ableitung aus [Q13b] |
+| Neues Land mit Kai und Straßen | rund 1,7 bis 2,7 Mio. € je Hektar | Ableitung aus [Q13b, Q30c] |
 
 **Wer zahlt?** In Hamburg baut und bezahlt die Hafenbehörde Wasser, Ufer und Kaimauer, der Betreiber mietet die Fläche und zahlt, was darauf steht. Eurogate will dort mindestens 700 Mio. € investieren [Q4, Q4c]. **Der Spieler ist beides zugleich.** Einnahmen aus Hafengeld, Lotsen und Schleppern gehören in R14.
 
-**Was am meisten kostet:** beim Bau die Kaimauer, im Betrieb das Baggern (Ableitung).
+**Was am meisten kostet:** beim Bau das neue Land, falls man es aufschütten muss, sonst die Kaimauer. Im Betrieb das Baggern (Ableitung, Krane und Gebäude nicht mitgerechnet).
 
-**Vorsicht bei Preisen:** Der Preis je Meter steigt mit der Tiefe stark. 29.000 € gelten für einen kleinen Kai, für 18 m Wassertiefe habe ich keinen Wert gefunden.
+**Der Preis steigt schneller als die Tiefe:** 40 % mehr Wandhöhe verdoppeln ihn. Wandhöhe heißt von der Sohle bis zur Oberkante, also Wassertiefe plus etwa 5 m. Planung, Abriss und Bauen bei laufendem Betrieb kommen dazu. Deshalb liegt der kleine Bremer Kai mit 29.000 € über dem Rotterdamer Wert.
 
 ## 12. Echte Anlagen als Beispiel
 
@@ -439,6 +478,9 @@ Eine gerade Kante direkt am Fluss, in Abschnitten gebaut [R15]. Vor der alten Ma
 
 ### Maasvlakte 2, Rotterdam: Land aus dem Meer
 Im tiefen Wasser aufgeschüttet, Becken 20 m tief, Zufahrt über den alten Hafen [Q13, Q13e]. In der Spitze arbeiteten zwölf bis dreizehn Saugbagger gleichzeitig [Q13b, Q13d]. **Lehre:** Wer sein Land selbst baut, legt Becken und Kai gerade und breit an. Deshalb wirken neue Häfen so aufgeräumt.
+
+### JadeWeserPort, Wilhelmshaven: alles neu, alles tief
+Ein gerader Kai von 1.725 m auf aufgespültem Land, 18 m Wasser, 700 m Wendebecken, nur 23 Seemeilen (43 km) Fahrt vom Meer [Q30]. Das Terminal ist 650 m tief, dahinter liegen Bahn, Straßen und Gewerbe [Q30f]. Für die nächste Erweiterung soll der eigene Schlepperhafen weichen [Q41]. **Lehre:** So sieht ein Hafen ohne Altlasten aus. Er war trotzdem lange schlecht ausgelastet [R16].
 
 ### Kwai Chung, Hongkong: viele Schiffe, enge Regeln
 Ausgewiesene Tiefen von 14,0 bis 16,5 m je Liegeplatz, teils erst geplant. Für jeden Platz gibt es Regeln zu Tiefgang, Uhrzeit und Schlepperzahl [Q2]. **Lehre:** Tiefe ist eine Eigenschaft des Kaiabschnitts und nicht des Hafens.
@@ -511,6 +553,8 @@ Ein Klick auf das ✗ zeigt die Stelle auf der Karte. „Nötig“ gilt hier fü
 |---|---|---|
 | Tiefe am Kai und im Becken | Tiefgang × 1,1 | 3.1 |
 | Tiefe in der Zufahrt | Tiefgang × 1,15 | 3.1 |
+| Luft unter Brücken | 5 % der Schiffshöhe, mindestens 2 m | 3.1 |
+| Schleuse passt | Kammer 1,25 × Länge und 1,25 × Breite | 3.7 |
 | Wendekreis, Mindestmaß | 1,2 × L mit Schleppern, 3 × L ohne | 3.1 |
 | Wendekreis, zügig | ab 1,5 × L | 3.1 |
 | Fahrrinne, eine Spur | 3 × B | US-Regel, unterer Wert |
@@ -520,22 +564,25 @@ Ein Klick auf das ✗ zeigt die Stelle auf der Karte. „Nötig“ gilt hier fü
 | Schlepper bei starkem Wind | einer mehr | Hamburg |
 | Querstrahler | einer weniger | Hongkong |
 | Drehen und Anlegen | 1 h für große Schiffe, 20 min für kleine | große belegt, kleine geschätzt |
-| Schleuse | 45 min für Seeschiffe, 25 min für kleine | 3.7, vereinfacht |
-| Wind, ab dem Schiffe über 300 m warten | Stärke 6 | Hamburg. Die Grenze von 300 m ist geschätzt |
+| Dauer der Schleusung | 45 min für Seeschiffe, 25 min für kleine | 3.7, vereinfacht |
+| Wind, ab dem Schiffe über 270 m warten | Stärke 6 | Hamburg, Länge aus Rijeka |
+| Wind, ab dem alle Schiffe warten | Stärke 8 | Hongkong ab 33 Knoten |
 | Baggerleistung | 50.000 m³ am Tag je Schiff | 3.4 |
 
 Die Rechnung für die Zugkraft fällt weg, die Tabelle reicht.
 
 ### 💬 Vorschlag: Kaimauer nach Tiefenklassen
 
-Beim Ziehen wählt man eine Klasse. Sie begrenzt, wie tief man davor baggern darf, und legt Preis und Aussehen fest. Die Grenzen sind aus der Tabelle in 3.1 abgeleitet, die Preise sind außer bei Klasse 2 offen.
+Beim Ziehen wählt man eine Klasse. Sie begrenzt, wie tief man davor baggern darf, und legt Preis und Aussehen fest. Die Grenzen sind aus der Tabelle in 3.1 abgeleitet. Die Preise sind gerundete Startwerte: Klasse 2 bis 4 liegen nah an den Rotterdamer Zahlen, Klasse 1 ist geschätzt.
 
 | Klasse | Tiefe | Für | Preis |
 |---|---|---|---|
-| 1 | bis 6 m | Binnenschiff, Küstenschiff, Kutter | offen |
-| 2 | bis 11,5 m | Handysize, Kreuzfahrt | rund 30.000 € je Meter |
-| 3 | bis 15,5 m | Panamax, 400 m teilbeladen | offen, teurer |
-| 4 | bis 20 m | die größten Containerschiffe voll, Capesize | offen, am teuersten |
+| 1 | bis 6 m | Binnenschiff, Küstenschiff, Kutter | 10.000 € je Meter |
+| 2 | bis 11,5 m | Handysize, Kreuzfahrt | 20.000 € |
+| 3 | bis 15,5 m | Panamax, 400 m teilbeladen | 30.000 € |
+| 4 | bis 20 m | die größten Containerschiffe voll, Capesize | 40.000 € |
+
+Ein Kai für ein 400-m-Schiff (470 m, Klasse 4) kostet damit knapp 19 Mio. €. Muss das Land dahinter erst aufgeschüttet werden, kommen bei 650 m Tiefe rund 30 ha und damit etwa 50 Mio. € dazu (Ableitung mit dem Wert aus Wilhelmshaven). **Die Mauer ist also nicht die große Geldhürde, sie ist die Entscheidung, die man lange nicht ändern will.**
 
 Noch tiefer gehen nur die größten Erzfrachter und Supertanker mit 24 bis 26 m [R16]. Tanker liegen an Anlegern mit Dalben und brauchen keine Kaimauer.
 
@@ -547,17 +594,18 @@ Noch tiefer gehen nur die größten Erzfrachter und Supertanker mit 24 bis 26 m 
 
 1. **Jedes Becken hat eine Solltiefe,** die der Spieler einmal festlegt. Vertiefen kostet einmalig nach Kubikmetern.
 2. **Halten läuft von selbst** und kostet laufend. Der Betrag steht beim Becken: „Erhalt der Tiefe: … € im Monat“. Ein Bagger kommt regelmäßig vorbei, zur Freude des Zuschauers.
-3. **Drei Stufen für Verschlickung,** abhängig von der Lage: ruhig 0,2 m im Jahr, normal 0,5 m, stark 1,5 m. Belegt sind der untere und der obere Bereich, die Mitte ist geschätzt. Stark gilt für tiefe Stellen am Fluss und für Sackgassen. Eine Kartenansicht zeigt es **vor** dem Bauen.
+3. **Drei Stufen für Verschlickung,** abhängig von der Lage: ruhig 0,2 m im Jahr (Kai direkt am Fluss), normal 0,5 m (Becken), stark 2 m (Einfahrt eines Beckens, enge Seitenarme). Die Größenordnung unten und oben ist belegt, die genauen Werte sind geschätzt. Eine Kartenansicht zeigt es **vor** dem Bauen.
+   - Das ergibt eine echte Abwägung: Becken bringen mehr Kai je Meter Ufer, kosten aber mehr Baggern. Ein breites Becken mit einer Einfahrt ist günstiger als drei schmale mit je einer eigenen.
 4. **Schaltet man das Halten ab,** wird es langsam flacher. Nach 0,5 m gibt es eine Meldung, danach müssen die tiefsten Schiffe mit weniger Ladung kommen. Nichts bricht plötzlich zusammen.
 5. **Alte Becken können belasteten Schlick haben.** Der erste Aushub ist dann viel teurer. Einmalig, gut für den heruntergekommenen Tutorial-Hafen.
 
-Zählt ein Tag als ein Monat, verbraucht ein stark verschlickender Platz den Puffer in vier Spieltagen, ein ruhiger in dreißig (Ableitung).
+Zählt ein Tag als ein Monat, verbraucht ein stark verschlickender Platz den Puffer in drei Spieltagen, ein ruhiger in dreißig (Ableitung).
 
 ### 💬 Vorschlag: Land formen
 
 - Bezahlt wird nach Kubikmetern. Wer Aushub aus dem eigenen Becken zum Aufschütten nimmt, spart. Das Werkzeug zeigt beide Mengen: „Aushub 1,2 Mio. m³, Bedarf 0,9 Mio. m³“.
 - Aufschütten im tiefen Wasser kostet automatisch viel mehr als am flachen Ufer. Eine eigene Regel braucht es dafür nicht.
-- **Setzung weglassen.** Dass man Monate wartet, bis der Boden trägt, wäre nur lästig und widerspricht „keine Bauzeiten“. Frisches Land darf eine Weile sandig aussehen.
+- **Setzung weglassen.** Dass man ein bis zwei Jahre wartet, bis der Boden trägt, wäre nur lästig und widerspricht „keine Bauzeiten“. Frisches Land darf eine Weile sandig aussehen.
 - Neue Ufer sind zuerst Böschung. Kaimauer zieht man dort, wo Schiffe anlegen sollen.
 
 ### 💬 Vorschlag: Schlepper als kleiner Fuhrpark
@@ -600,57 +648,58 @@ Leinenpläne, Bodenarten, Setzung, Bauarten der Kaimauer im Einzelnen, Absinken 
 | Nur Hamburg und Bremerhaven können die größten Containerschiffe annehmen | **Stimmt nicht.** Wilhelmshaven nimmt sie an, laut Betreiber sogar unabhängig von der Tide [Q9], mit bis zu 16,5 m Tiefgang [R16]. Bremerhaven bietet ohne Tide 12,5 m [R15], Hamburg 13,80 m |
 | Auf 400 m passen eher vier als fünf 80-m-Schiffe (Konzept) | **Stimmt,** 395 gegen 490 m |
 
-### Nicht gefunden oder nicht gesucht
+### Berichtigt gegenüber dem ersten Durchgang
 
-- **Preis einer Kaimauer nach Wassertiefe.** Eine Rotterdamer Doktorarbeit dazu war nicht abrufbar [Q27].
-- **Kranschienen:** Spurweite und Abstand zur Kaikante.
-- **Festmachen:** Dauer, Zahl der Leute, Zahl der Leinen.
-- **Umschlag von Schiff zu Schiff:** Mengen, Leistung, Geräte.
-- **Schleusendauer für große Seeschiffe,** z. B. Kieldrecht.
-- **Wartezeit, bis aufgeschüttetes Land bebaubar ist.**
-- **Sicherheitsabstand unter Brücken.**
-- **Einschnitt mit Kranen auf beiden Seiten:** echtes Beispiel mit Maßen.
-- **Tonnen und Leuchtfeuer:** Abstände. **Eis:** nicht gesucht.
-- **Wie oft ein bestimmtes Becken gebaggert wird.** Abschnitt 3.5 rechnet es nur aus.
+| Stelle | Vorher | Jetzt |
+|---|---|---|
+| Verschlickung an der Columbuskaje | 1,3 bis 2,2 m im Jahr | **Falsch.** Die 134.000 m³ gelten für Columbus- und Stromkaje zusammen, das ergibt 0,2 bis 0,4 m. Starke Verschlickung ist dafür an den Einfahrten in Hamburg belegt |
+| Grenze für Schlepper, 5 bis 6 Knoten | unklar, ob Fahrt oder Strömung | Strömung |
+| Abstand beim Vorbeifahren | zwischen zwei fahrenden Schiffen | zu einem Schiff, das am Kai liegt. Die Rechnung zur Beckenbreite bleibt damit richtig |
+| Boden vor der Columbuskaje | drei widersprüchliche Werte | 12 m werden gehalten, für 13,5 und 15 m ist die Wand gerechnet |
+| Sicherheitsabstand unter Brücken | 2 m geschätzt | 5 %, mindestens 2 m |
+| Preise der Kaimauer | nur Klasse 2 | alle vier Klassen, Klasse 1 geschätzt |
+
+### Nicht gefunden
+
+- **Dauer einer Schleusung für große Seeschiffe.** Zu IJmuiden gibt es einen niederländischen Bericht von 2003, der nicht gelesen wurde [Q42].
+- **Zahl der Leinen** und Dauer des Festmachens allein.
+- **Abstand der Tonnen** in einer Fahrrinne.
+- **Einschnitt mit Kranen auf beiden Seiten:** echtes Beispiel mit Maßen. Nicht gesucht.
+- **Eis:** nicht gesucht.
+- **Breite eines Hafenbeckens als fertige Regel.** Das Lehrbuch nennt nur die Abhängigkeit von der Schiffsbreite.
+- **Der Hauptteil der internationalen Regeln [Q28].** Die erreichbare Datei enthält nur den Anhang mit Schiffsmaßen und Brückenhöhe. Breite der Rinne und Wendekreis stammen deshalb weiter aus zweiter Hand [Q7].
 
 ### Unsicher
 
-- **Hongkong [Q2]** ist ein Entwurf von Mai 2022. Die Abstände stehen genauso in der gültigen Fassung [Q2b], die Schlepperzahlen sind nur im Entwurf gelesen und dort nur für zwei Liegeplätze.
-- **Der koreanische Aufsatz [Q7]** widerspricht sich beim Wendekreis (1,5 oder 2 × L mit Schleppern, 3 oder 4 × L ohne). Er gibt die internationalen Regeln aus zweiter Hand wieder. Das Original [Q28] ist im Netz vorhanden, aber nicht gelesen.
-- **Sohltiefe der Columbuskaje:** Der Bericht nennt je nach Kapitel 12,0, 13,5 und 15 m. Bei der Verdrängung des Kreuzfahrtschiffs steht 1 Mio. t, das ist offensichtlich ein Fehler und wurde nicht verwendet.
+- **Schlepperzahlen aus Hongkong** nach Länge sind nur für zwei Liegeplätze gelesen und stammen aus dem Entwurf von 2022 [Q2]. Für die größten Schiffe bestätigt die gültige Fassung vom November 2026 bis zu vier [Q2c].
+- **Der koreanische Aufsatz [Q7]** widerspricht sich beim Wendekreis (1,5 oder 2 × L mit Schleppern, 3 oder 4 × L ohne).
+- **Preise der Kaimauer [Q29]:** ohne Preisjahr, nur direkte Baukosten.
+- **Verdrängung des Kreuzfahrtschiffs in [Q6]:** 1 Mio. t, das ist offensichtlich ein Fehler und wurde nicht verwendet.
 - **Baggermengen** werden mal in Kubikmetern, mal in Tonnen Trockenmasse angegeben. Die Umrechnung mit 0,41 t je m³ stammt aus den Hamburger Werten für 2019 und schwankt.
-- **Mehrere Quellen in dieser Liste wurden von einem Hilfsprogramm ausgelesen,** nicht Zeile für Zeile von mir. Das gilt für alle mit „geöffnet“.
+- **„Geöffnet“** heißt: Die Seite wurde von einem Hilfsprogramm gezielt ausgelesen, nicht Zeile für Zeile von mir gelesen.
 
 ### Gegenprobe
 
-**Nicht wie vorgeschrieben erledigt:** Kein Dokument wurde ein zweites Mal geöffnet, das Kontingent war verbraucht. Verglichen wurden die zehn wichtigsten Zahlen mit einer zweiten Fundstelle:
+Vier Quellen wurden ein zweites Mal geöffnet und mit anderen Fragen gelesen: [Q1], [Q3], [Q5], [Q6]. Für Hongkong wurde statt des Entwurfs die gültige Fassung geöffnet [Q2c].
 
-| Nr. | Zahl | Zweite Fundstelle | Ergebnis |
+| Nr. | Zahl | Geprüft an | Ergebnis |
 |---|---|---|---|
-| 1 | Tiefe 1,1 × Tiefgang | Hongkong, Korea, Elbe nachgerechnet | passt |
-| 2 | Wendekreis 1,2 bis 1,5 × L mit Schleppern | Lehrbuch, US-Regel, Hamburg 480 und 600 m | passt |
-| 3 | Wendekreis 3 × L ohne Schlepper | Lehrbuch, Korea | passt |
-| 4 | Drehkreis 480 m, geplant 600 m | Hafenbehörde, Hafenmagazin, Fachpresse | passt |
-| 5 | Abstände 15 bis 35 m | Entwurf und gültige Fassung aus Hongkong, Lehrbuch 15 m | passt |
-| 6 | zwei bis vier Schlepper bei 400 m | Hamburg, Hongkong, Formel | passt |
-| 7 | Fahrverbot ab Windstärke 6 | Hongkong ab 21 Knoten mehr Schlepper | gleiche Schwelle, andere Folge |
-| 8 | Maasvlakte 240 Mio. m³ | Hafenbetrieb, Fachpresse. Andere nennen 210 bis 220 Mio., vermutlich ohne den Sand aus den Becken | passt |
-| 9 | Yangshan 25 Mio. m³ | zwei Fachquellen | passt |
-| 10 | Kaimauer 29.000 bis 40.000 € je Meter | zwei verschiedene Projekte und Quellen | Größenordnung, nicht mehr |
+| 1 | Tiefe 1,1 × Tiefgang im Hafen, 1,15 in der Zufahrt | [Q2c], gültige Regel | bestätigt |
+| 2 | Wendekreis 1,2 / 1,5 / 2 / 3 × L | [Q1] erneut | bestätigt |
+| 3 | Drehkreis 480 m, geplant 600 m | [Q3] erneut | bestätigt |
+| 4 | Abstände 15 / 20 / 25 / 35 m | [Q2c] | bestätigt |
+| 5 | zwei bis vier Schlepper, Standard zwei | [Q3] erneut | bestätigt |
+| 6 | Fahrverbot ab Windstärke 6 | [Q3] erneut | bestätigt |
+| 7 | Wartezeiten je Schiffsart | [Q1] erneut | bestätigt |
+| 8 | Aufbau der Columbuskaje | [Q6] erneut | bestätigt, Tiefen geklärt |
+| 9 | Baggerkosten 2021 | [Q5] erneut | bestätigt |
+| 10 | Baggermenge je Kai | [Q6] erneut | **falsch zugeordnet, berichtigt** |
 
-Nur aus einer Quelle stammen: Bremsweg, Abstand beim Vorbeifahren, Wartezeiten je Schiffsart (alle [Q1]), Aufbau der Columbuskaje [Q6], Kosten des Baggerns [Q5].
+Nicht ein zweites Mal geöffnet: Maasvlakte, Yangshan und Wilhelmshaven. Die Sandmengen dort stehen in je zwei Quellen.
 
-### Für einen zweiten Durchgang
+### Was noch fehlt
 
-1. **Gegenprobe:** [Q1], [Q3], [Q5] und [Q6] noch einmal öffnen und die Zahlen oben vergleichen, besonders die Kostentabelle in [Q5].
-2. **Kaimauer:** Preis nach Tiefe, Spurweite und Lage der Kranschienen, Bauarten mit Bild zum Nachschauen.
-3. **Das Original der internationalen Regeln** [Q28]: Rinnenbreite, Kurven, Ankerplätze, Sicherheitsabstand unter Brücken.
-4. **Festmachen und Schleusen** in Minuten.
-5. **Umschlag auf dem Wasser** mit einem echten Beispiel.
-6. **Wilhelmshaven:** aufgespülte Fläche, Sandmenge, Baukosten. Ein guter zweiter Vergleich zu Rotterdam.
-7. **Seezeichen:** Tonnenabstand, Leuchtfeuer, Radarkette.
-
-**Für das Fundament ist nichts davon nötig.** Die Regeln in Abschnitt 15 und die Härtefälle reichen. Punkt 2 wird vor der Abstimmung der Preise gebraucht, zusammen mit R14.
+Ein dritter Durchgang lohnt sich nicht. Die Regeln in Abschnitt 15 sind belegt, die Lücken oben ändern am Fundament nichts. Preise gehören zusammen mit R14 abgestimmt.
 
 ## 17. Quellen
 
@@ -658,17 +707,17 @@ Alle abgerufen am 2026-12-27. **Geöffnet:** Seite abgerufen und gezielt ausgele
 
 | Nr. | Quelle | Herausgeber, Jahr | Gelesen |
 |---|---|---|---|
-| Q1 | [Ports and Waterways, Teil II, Kapitel 3: Port layout](https://repository.tudelft.nl/file/File_c8a80acb-1045-4ee6-b714-73d37930d0a3) | Lansen, Quist, van Koningsveld, de Vriend, TU Delft, 2021 | geöffnet |
+| Q1 | [Ports and Waterways, Teil II, Kapitel 3: Port layout](https://repository.tudelft.nl/file/File_c8a80acb-1045-4ee6-b714-73d37930d0a3) | Lansen, Quist, van Koningsveld, de Vriend, TU Delft, 2021 | zweimal geöffnet |
 | Q2 | [Änderungsentwurf der Anlegeregeln, PACWG 1/2022](https://www.mardep.gov.hk/filemanager/en/share/aboutus/pdf/pac/pacwgp1_22.pdf) | Marine Department Hongkong, 2022 | geöffnet |
-| Q2b | [Berthing Guidelines, Kapitel 3](https://www.mardep.gov.hk/filemanager/en/share/pub-services/pdf/berthguide_c3.pdf) | Marine Department Hongkong, gültig ab 2022-06-10 | Auszug |
-| Q3 | [Port of Hamburg Magazine 3/2025](https://www.hafen-hamburg.de/site/assets/files/685380/hhm_pohh-magazin_03-2025.pdf) | Hafen Hamburg Marketing (HHM), 2025 | geöffnet |
+| Q2c | [Berthing Guidelines, Gesamtausgabe](https://www.mardep.gov.hk/en/pub_services/pdf/berthguide.pdf) | Marine Department Hongkong, gültig ab 2026-11-27 | geöffnet, erste Kapitel |
+| Q3 | [Port of Hamburg Magazine 3/2025](https://www.hafen-hamburg.de/site/assets/files/685380/hhm_pohh-magazin_03-2025.pdf) | Hafen Hamburg Marketing (HHM), 2025 | zweimal geöffnet |
 | Q3b | [Titans of the river](https://www.hafen-hamburg.de/en/port-of-hamburg-magazine/river-passage/titans-of-the-river/) | HHM, 2025 | Auszug |
 | Q3d | [Port of Hamburg Magazine 3/2025, englisch](https://www.hafen-hamburg.de/site/assets/files/685380/hhm_pohh-magazin_03-2025_eng_final.pdf) | HHM, 2025 | Auszug |
 | Q4 | [Faktenblatt Waltershofer Hafen](https://www.hamburg-port-authority.de/fileadmin/user_upload/bauprojekte/Transformation-Waltershofer-Hafen/Faktenblatt_Transformation_Waltershofer_Hafen.pdf) | Hamburg Port Authority (HPA) | Auszug |
 | Q4b | [Hafen Hamburg in Zahlen](https://www.schifffahrtundtechnik.de/downloadfile/3746227/44225_2026_45_01_I_032-033_Hafen_Hamburg_125929_print.pdf) | Schifffahrt und Technik 1/2026 | Auszug |
 | Q4c | [Drehkreis-Erweiterung](https://www.hamburg.de/politik-und-verwaltung/behoerden/bwai/aktuelles/pressemeldungen/04-07-25-bwi-drehkreis-erweiterung-im-waltershofer-hafen-1076920) | Stadt Hamburg, 2025-07-04 | Auszug |
-| Q5 | [Jahresbericht Wassertiefen 2021](https://www.hamburg-port-authority.de/fileadmin/user_upload/WTI-Jahresbericht_2021.pdf) | HPA, 2022 | geöffnet |
-| Q6 | [Neubau der Columbuskaje, Erläuterungsbericht](https://www.uvp-verbund.de/documents-ige-ng/igc_hb/22F4535F-6A67-4AA0-B66A-132FC2C2B05B/1.0%20Erl%C3%A4uterungsbericht.pdf) | im Auftrag der Senatorin für Wissenschaft und Häfen, Bremen, 2020-08-25 | geöffnet, letzte Seiten fehlen |
+| Q5 | [Jahresbericht Wassertiefen 2021](https://www.hamburg-port-authority.de/fileadmin/user_upload/WTI-Jahresbericht_2021.pdf) | HPA, 2022 | zweimal geöffnet |
+| Q6 | [Neubau der Columbuskaje, Erläuterungsbericht](https://www.uvp-verbund.de/documents-ige-ng/igc_hb/22F4535F-6A67-4AA0-B66A-132FC2C2B05B/1.0%20Erl%C3%A4uterungsbericht.pdf) | im Auftrag der Senatorin für Wissenschaft und Häfen, Bremen, 2020-08-25 | zweimal geöffnet, letzte Seiten fehlen |
 | Q7 | [Vergleich der Bemessungsregeln für Fahrwasser, Beispiel Ulsan](https://koreascience.kr/article/JAKO201634347630352.pdf) | Fachaufsatz, Korea Science, 2016 | geöffnet |
 | Q8 | [Drucksache 22/2064, Baggergut](https://media.frag-den-staat.de/files/docs/f2/b3/ba/f2b3baa41b274e319cac4974bee4563d/ef85409b33ad4621da285c2668ad27a94d56c68d.pdf) | Bürgerschaft Hamburg, 2020-11-17 | geöffnet |
 | Q9 | [Tiefgang, Ausgabe 20](https://www.jadeweserport.de/wp-content/uploads/2024/11/JWP-Tiefgang-DE-Ausgabe20-255x370-07.pdf) | JadeWeserPort, 2024, Eigenwerbung | geöffnet |
@@ -690,12 +739,11 @@ Alle abgerufen am 2026-12-27. **Geöffnet:** Seite abgerufen und gezielt ausgele
 | Q16 | [Umlagern](https://www.hamburg-port-authority.de/fileadmin/user_upload/Baggern_und_Umlagern_FI_Umlagern_WEB.pdf) | HPA, Faltblatt | Auszug |
 | Q16b | [Landbehandlung und Verwertung](https://www.hamburg-port-authority.de/fileadmin/user_upload/Landbehandlung_und_Schadstoffsanierung_FI_Verwertung_WEB.pdf) | HPA, Faltblatt | Auszug |
 | Q16c | [Unterhaltungsbaggerei](https://www.hamburg-port-authority.de/fileadmin/user_upload/Baggern_und_Umlagern_FI_Unterhaltungsbaggerei_WEB.pdf) | HPA, Faltblatt | Auszug |
-| Q16d | [Sedimente in der Elbe](https://www.hamburg-port-authority.de/fileadmin/user_upload/Wassertiefen_und_Sedimente_FI_Sedimente-in-der-Elbe_WEB.pdf) | HPA, Faltblatt | Auszug |
+| Q16d | [Sedimente in der Elbe](https://www.hamburg-port-authority.de/fileadmin/user_upload/Wassertiefen_und_Sedimente_FI_Sedimente-in-der-Elbe_WEB.pdf) | HPA, Faltblatt | geöffnet |
 | Q16e | [Gesamtstrategie Wassertiefen](https://www.hamburg-port-authority.de/fileadmin/user_upload/202203204_Gesamtstrategie_Wassertiefen.pdf) | HPA, 2022 | Auszug |
 | Q17 | [Intelligente Lösungen](https://epub.sub.uni-hamburg.de/epub/volltexte/2015/40567/pdf/hhla_intelligente_loesungen.pdf) | HHLA, im Archiv seit 2015 | Auszug, nur Beschriftung einer Grafik |
 | Q18 | [Schleusenzeiten am Nord-Ostsee-Kanal](https://d-nb.info/1351579177/34) | Titel im Auszug nicht enthalten, Deutsche Nationalbibliothek | Auszug |
 | Q18b | [Schleuse Neuer Hafen](https://www.bremerhaven.de/en/tourism/ships-harbors/lock-new-harbor.21976.html) | Stadt Bremerhaven | Auszug |
-| Q18c | [Schleuse IJmuiden](https://www.kfw.de/stories/wirtschaft/infrastruktur/schleuse-ijmuiden/) | KfW | Auszug |
 | Q18d | [Lock planning schedule](https://www.portofamsterdam.com/en/shipping/way-working-lock-planning-schedule) | Hafen Amsterdam | Auszug |
 | Q19 | [Port of Hamburg Magazine 1/2015](https://epub.sub.uni-hamburg.de/epub/volltexte/2015/39977/pdf/rz_hhm_pohh_magazin_1_15_hl_de.pdf) | HHM, 2015 | Auszug |
 | Q20 | [Floating cranes working on ship berths](https://hhla.de/en/media/news/detail-view/floating-cranes-working-on-ship-berths) | HHLA, 2019 | Auszug |
@@ -705,5 +753,32 @@ Alle abgerufen am 2026-12-27. **Geöffnet:** Seite abgerufen und gezielt ausgele
 | Q24 | [Container Terminal Burchardkai](https://www.hafen-hamburg.de/en/address/hhla-container-terminal-burchardkai-gmbh-7813/) | HHM | Auszug |
 | Q25 | [Ports and Waterways, Kapitel zu Flüssiggut](https://repository.tudelft.nl/file/File_0854266b-c089-4776-acf2-ce4b615f858d?preview=1) | TU Delft, 2021 | Auszug |
 | Q26 | [Design of Quay Walls using the Finite Element Method](https://repository.tudelft.nl/file/File_cb7c30a4-ca17-4cc7-97cd-a6c02f6b38a6) | Masterarbeit, TU Delft | Auszug |
-| Q27 | [A History of Quay Walls](https://repository.tudelft.nl/file/File_baba03e9-bcd1-41a2-93a6-17a59096b996) | de Gijt, Dissertation, TU Delft, 2010 | nicht abrufbar |
-| Q28 | [Harbour Approach Channels, Design Guidelines, Bericht 121](https://files.pca-cpa.org/pcadocs/ua-ru/04.%20UA%20Rejoinder%20Memorial/01.%20Exhibits/UA-88.pdf) | PIANC, 2014 | Fundstelle, nicht gelesen |
+| Q28 | [Harbour Approach Channels, Design Guidelines, Bericht 121](https://files.pca-cpa.org/pcadocs/ua-ru/04.%20UA%20Rejoinder%20Memorial/01.%20Exhibits/UA-88.pdf) | PIANC, 2014 | geöffnet, die Datei enthält nur den Anhang |
+| Q29 | [Construction costs and reliability index of quay walls](https://repository.tudelft.nl/file/File_63b2e257-b555-494f-b4b5-961416449774?preview=1) | Wesstein, de Gijt, Heeres, Roubos, IOP Conference Series, 2019 | geöffnet |
+| Q30 | [Broschüre GVZ JadeWeserPort](https://www.mw.niedersachsen.de/download/154753/Broschuere_GVZ_Jade_Weser_Port.pdf) | Land Niedersachsen, Eigenwerbung | Auszug |
+| Q30b | [Seehafen Wilhelmshaven](https://www.ihk.de/oldenburg/geschaeftsfelder/unsereregion/infrastruktur/haefen/seehafen-wilhelmshaven-jadeweserport-3184130) und [Machbarkeitsstudie Erweiterung](https://www.mw.niedersachsen.de/download/104570/Anlage_Machbarkeitsstudie.pdf) | IHK Oldenburg, Land Niedersachsen | Auszug |
+| Q30c | [JadeWeserPort](https://structurae.net/de/bauwerke/jadeweserport) | Structurae | Auszug |
+| Q30d | [Bau des JadeWeserPort](https://www.porttechnology.org/wp-content/uploads/2019/05/PT42-152.pdf) | Port Technology, Ausgabe 42 | Auszug |
+| Q30e | [JadeWeserPort](https://www.wikipedia.org/wiki/JadeWeserPort) | Wikipedia, schwache Quelle | Auszug |
+| Q30f | [Konzept, Planfeststellung und Bau des JadeWeserPort](https://jmv.journals.qucosa.de/jmv/article/download/11/9/12) | Fachaufsatz, Journal bei Qucosa | Auszug |
+| Q31 | [Fahrrinnenanpassung an Elbe fertiggestellt](https://www.verkehrsrundschau.de/nachrichten/transport-logistik/fahrrinnenanpassung-an-elbe-fertiggestellt-2974484) | VerkehrsRundschau | Auszug |
+| Q32 | [Container Crane Data](https://www.scribd.com/document/375885097/Container-Crane-Data) | Tabelle mit acht Kranen, auf Scribd, Herkunft unklar | Auszug |
+| Q32b | [Future Proof Your Crane](https://www.scribd.com/document/496323222/Future-Proof-Your-Crane) | auf Scribd, Herkunft unklar | Auszug |
+| Q32c | [Terminal Equipment](https://dpworld.com/romania/services/terminal-equipment) | DP World Constanța | Auszug |
+| Q32d | [Terminal areas](https://isurv.com/info/1558/container_terminals/11944/terminal_areas/2) | isurv, Fachportal | Auszug |
+| Q33 | [Cai Mep container port](https://link.springer.com/article/10.1007/s41062-018-0173-0) | Springer, 2018 | Auszug |
+| Q33b | [Land Reclamation and Soil Improvement, Cai Mep](https://openjicareport.jica.go.jp/pdf/11818879_03.pdf) | JICA | Auszug |
+| Q33c | [Port Works Design Manual, Teil 3, Anhang D](https://www.cedd.gov.hk/filemanager/eng/content_100/p3a_d.pdf) | Civil Engineering and Development Department, Hongkong | Auszug |
+| Q34 | [Ship-to-ship transfers](https://www.portofrotterdam.com/sites/default/files/2021-05/ship-to-ship_transfers.pdf) | Hafen Rotterdam, 2015 | Auszug |
+| Q35 | [Mid-stream operation](https://www.mardep.gov.hk/theme/port_hk/en/p1ch7_2.html) | Marine Department Hongkong | Auszug |
+| Q35b | [Mid-stream operation in Hong Kong](https://www.emerald.com/insight/content/doi/10.1108/MABR-07-2017-0017/full/html) | Maritime Business Review, 2017 | Auszug |
+| Q35c | [Port of Hong Kong](https://www.hkmpdb.gov.hk/en/port.html) | Hong Kong Maritime and Port Development Board | Auszug |
+| Q36 | [Schwimmende Umschlaganlagen](https://www.drycargomag.com/grab-the-magic-and-float-on-floating-cranes) | Dry Cargo Magazine über Rocktree, Werbetext | Auszug |
+| Q37 | [Sluizencomplex IJmuiden](https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen/dammen-sluizen-en-stuwen/sluizencomplex-ijmuiden) | Rijkswaterstaat | Auszug |
+| Q37b | [Coast Pilot, IJmuiden Locks](https://www.defensie.nl/binaries/defensie/verzamelingen/berichten-aan-zeevarenden/2022/6/blck_hp1_y2022_baz037b.pdf) | Niederländische Marine, Hydrographischer Dienst, 2022 | Auszug |
+| Q37c | [Spui- en Gemaalcomplex IJmuiden](https://www.rijkswaterstaat.nl/water/projectenoverzicht/noordzeekanaal-vernieuwing-en-onderhoud-spui-en-gemaalcomplex-ijmuiden) | Rijkswaterstaat | Auszug |
+| Q38 | [Port of Hamburg Magazine 4/2018](https://epub.sub.uni-hamburg.de/epub/volltexte/2020/101383/pdf/97764_HHM_POHH_Magazin_4_18_DE_k11.pdf) | HHM, 2018 | geöffnet |
+| Q39 | [Lighthouses of Germany: Hamburg](https://ibiblio.org/lighthouse/deham.htm) | The Lighthouse Directory, University of North Carolina | Auszug |
+| Q40 | [Terminal details Rijeka](https://www.apmterminals.com/en/rijeka/practical-information/terminal-details) | APM Terminals | Auszug |
+| Q41 | [JadeWeserPort plant Mehrzweck-Terminal](https://www.verkehrsrundschau.de/nachrichten/transport-logistik/jadeweserport-plant-neues-mehrzweck-terminal-3784707) | VerkehrsRundschau | Auszug |
+| Q42 | [Schutcyclus nieuwe grote zeesluis](https://open.rijkswaterstaat.nl/@240067/schutcyclus-nieuwe-grote-zeesluis/) | Rijkswaterstaat, 2003 | Fundstelle, nicht gelesen |
