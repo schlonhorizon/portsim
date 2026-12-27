@@ -154,6 +154,13 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 
 - **Meilensteine für Größe, Skilltree für Können:** Die Idee gefällt Leon sehr, die Ausgestaltung zeigt sich im Spiel (Abschnitt 5).
 
+### Nachträge zu Research R05 2026-12-27 (Leon)
+
+**Entschieden**
+
+- **Plattform:** vorerst nur Windows. Mac wird nicht gebraucht.
+- **Mindestrechner:** ungefähr 8 GB Arbeitsspeicher und eine RTX 2060 sollen noch reichen. Leons eigener Rechner ist nicht die Mindestanforderung. Was das für die Hafengröße heißt, steht als Vorschlag in [R05](research/R05-technik.md), Abschnitt 2.
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.

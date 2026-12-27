@@ -17,8 +17,13 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R01 | Überblick: Frachtarten und Terminals | 1 | fertig, Lücken in Abschnitt 11 | [R01-ueberblick.md](R01-ueberblick.md) |
 | R02 | Container | 1 | fertig, Gegenprobe teilweise | [R02-container.md](R02-container.md) |
 | R03 | Trockenes Schüttgut | 1 | fertig, Lücken in Abschnitt 16 | [R03-trockenes-schuettgut.md](R03-trockenes-schuettgut.md) |
+<<<<<<< Updated upstream
 | R04 | Vergleichsspiele: Zeit, Geld, Pleite, Mehrspieler | 1 | fertig, Lücken in Abschnitt 15 | [R04-vergleichsspiele.md](R04-vergleichsspiele.md) |
 | R05 | Technik: Engine, Simulation, Mehrspieler, Workshop | 1 | fertig, Lücken in Abschnitt 14 | [R05-technik.md](R05-technik.md) |
+=======
+| R04 | Vergleichsspiele: Zeit, Geld, Pleite, Mehrspieler | 1 | fertig bis auf Lücken, zweiter Durchgang sinnvoll (Abschnitt 15) | [R04-vergleichsspiele.md](R04-vergleichsspiele.md) |
+| R05 | Technik: Engine, Simulation, Mehrspieler, Workshop | 1 | fertig nach zwei Durchgängen, der Rest braucht Messungen (Abschnitt 11) | [R05-technik.md](R05-technik.md) |
+>>>>>>> Stashed changes
 | R06 | Flüssiggut und Gas | 2 | offen | |
 | R07 | RoRo, Autos, Fähren | 2 | offen | |
 | R08 | Stückgut, Stahl, Holz, Schwerlast, Schrott | 2 | offen | |

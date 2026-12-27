@@ -1,6 +1,6 @@
 # R05 Technik: Engine, Simulation, Mehrspieler, Workshop
 
-Stand 2026-12-27 · Bearbeitet von Claude · Auftrag: [AUFTRAEGE.md](AUFTRAEGE.md), Regeln: [README](README.md)
+Stand 2026-12-27, zweiter Durchgang · Bearbeitet von Claude · Auftrag: [AUFTRAEGE.md](AUFTRAEGE.md), Regeln: [README](README.md)
 
 **Lesehilfe**
 
@@ -11,15 +11,18 @@ Stand 2026-12-27 · Bearbeitet von Claude · Auftrag: [AUFTRAEGE.md](AUFTRAEGE.m
 - **Takt:** ein Rechenschritt der Simulation. **Faktor 30:** Der Betrieb läuft 30-mal so schnell wie in echt.
 - Aussagen ohne Quellennummer und ohne diese Kennzeichnung sind allgemeine Einordnung.
 
+**Vorgaben von Leon (2026-12-27, nach dem ersten Durchgang):** vorerst nur Windows, kein Mac. Das Spiel soll auch noch mit etwa 8 GB Arbeitsspeicher und einer RTX 2060 laufen. Leons eigener Rechner ist nicht die Mindestanforderung.
+
 ## 1. Kurzfassung
 
 - **Empfehlung: Godot 4 mit C#.** Die Simulation wird ein eigenes C#-Programmteil ohne jede Verbindung zu Godot. Muss die Engine später doch gewechselt werden, bleibt das Herz des Spiels erhalten. Das ist die wichtigste Versicherung gegen einen Neuanfang.
 - **Godot ist nicht bewiesen, nur am besten begründet.** Ein veröffentlichtes Godot-Spiel mit vergleichbarer Last wurde nicht gefunden. Es gibt aber einen aktuellen Test mit 8.000 bewegten Figuren bei 81 Bildern pro Sekunde, allerdings auf einem Spitzenrechner [Q1]. Unity ist die Rückfallebene, Unreal scheidet eher aus.
 - **Faktor 30 ist mit hunderten Fahrzeugen gut machbar.** Nach den Werten einer wissenschaftlichen Verkehrssimulation reicht ein einziger Prozessorkern bei 500 Fahrzeugen rechnerisch bis Faktor 160 [Q2]. Vorher macht das Auge nicht mehr mit: Ab etwa Faktor 60 bis 120 springt ein Lkw von Bild zu Bild um seine eigene Länge.
+- **8 GB und RTX 2060 sind ein realistisches Ziel, aber nicht für den Superhafen.** Cities: Skylines 2 und Transport Fever 3 verlangen mindestens ebenfalls 8 GB und sogar schwächere Grafikkarten [Q68, Q69]. Knapp werden der Arbeitsspeicher und der Prozessor, nicht die Grafikkarte. Einzelheiten in Abschnitt 2.
 - **Der Superhafen ist die eigentliche Grenze.** Shanghai entspricht grob 3.000 bis 7.600 Geräten und Lkw gleichzeitig, das Dreifache davon 9.100 bis 22.900 (Ableitung). Das geht nur mit sparsamer Rechenweise, und die höchste Tempostufe wird dort vermutlich sinken.
 - **Koop: Jeder rechnet alles selbst, übertragen werden nur Befehle.** So machen es Factorio und OpenTTD [Q3, Q4]. Vier oder acht Spieler sind für das Netz kein Unterschied. Die Grenze setzt der langsamste Rechner. Dafür muss die Simulation auf jedem Rechner exakt dasselbe ergeben, und das lässt sich nicht nachrüsten.
 - **Zwei Uhren gehen über eine einzige Zahl,** mit einer Falle: Ankünfte, Fahrpläne und Lagerdauer müssen an der Betriebsuhr hängen. Sonst verdreifacht der Wert 3 die Last im Hafen.
-- **Größte Lücken:** kein vergleichbares Godot-Spiel, keine eigene Messung, keine Werte für normale Spielerrechner. Das können nur die Tests in Abschnitt 11 klären.
+- **Größte Lücken:** kein vergleichbares Godot-Spiel, auch nach einer zweiten Suche nicht, und keine Messung auf einem Rechner der Mindestklasse. Das können nur die Tests in Abschnitt 11 klären.
 
 ## 2. Welche Last muss die Technik tragen?
 
@@ -62,6 +65,45 @@ Alles in diesem Abschnitt ist Ableitung aus R01 und R02, ergänzt um Zahlen aus 
 - **Teuer sind Verkehr und Bild.** Darum geht es in den nächsten Abschnitten.
 - **Kartengröße:** 16 × 16 km sind 256 km². Das reicht für den Superhafen samt Wasser, Gleisen und Umland.
 
+### Zielrechner: 8 GB und RTX 2060
+
+**So sieht es bei den Vorbildern und den Spielern aus**
+
+| | Arbeitsspeicher | Grafikkarte | Prozessor |
+|---|---|---|---|
+| Cities: Skylines 2, Minimum [Q68] | 8 GB | GTX 970, 4 GB | i7-6700K, Ryzen 5 2600X |
+| Cities: Skylines 2, empfohlen [Q68] | 16 GB | RTX 3080, 10 GB | i5-12600K, Ryzen 7 5800X |
+| Transport Fever 3, Minimum [Q69] | 8 GB | GTX 1060, 4 GB | i5-8400, Ryzen 5 2600X |
+| Transport Fever 3, empfohlen [Q69] | 16 GB | RTX 3070, 8 GB | i7-13700K, Ryzen 7 7800X3D |
+| Steam-Nutzer, November 2026 [Q70] | 16 GB: 41 %, 32 GB: 37 %, **8 GB: 7 %** | am häufigsten 8 GB Grafikspeicher (35 %) | 8 Kerne: 29 %, 4 Kerne: 12 % |
+
+Die Hälfte der Steam-Nutzer spielt in 1920 × 1080 [Q70].
+
+**Arbeitsspeicher ist die härteste Grenze.** Windows 11 belegt nach dem Start auf einem 8-GB-Laptop in der aktuellen Fassung (26H2) rund 4,1 GB, in der Vorgängerfassung 5,3 GB. Frei blieben 3,5 und 2,3 GB [Q71]. Ein zweiter Test kommt auf 4,2 und 2,9 GB [Q72]. `💬 Vorschlag:` **PORTSIM bleibt auf dem Mindestrechner unter 3 GB,** beim Grafikspeicher unter 4,5 der 6 GB einer RTX 2060.
+
+| Posten (Ableitung, grob) | Tutorial und Hamburg | Superhafen |
+|---|---|---|
+| Container, 64 Byte je Stück | unter 20 MB | rund 270 MB |
+| Gelände 16 × 16 km, alle 4 m ein Punkt | 0,2 GB, meist weniger | 0,2 GB |
+| Gelände, alle 2 m ein Punkt | 0,8 GB | 0,8 GB |
+| Modelle, Texturen, Töne, Engine | der ganze Rest | der ganze Rest |
+
+Gefährlich sind also nicht die Container, sondern **viele verschiedene Modelle und Texturen**. 100 Schiffe dürfen nicht alle gleichzeitig geladen sein, nur die im Hafen und die nächsten ankommenden.
+
+**Grafikkarte (Ableitung, grob).** Der Schlachttest aus Abschnitt 3 braucht auf der RTX 5090 bei niedrigen Einstellungen in 1080p 2,9 ms pro Bild und 1 GB Grafikspeicher [Q1]. Die RTX 5090 ist je nach Test 4- bis gut 6-mal so schnell wie eine RTX 2060 Super [Q73], und die einfache 2060 liegt noch etwas darunter. Mit Faktor 4 bis 7 wären es 12 bis 20 ms, also etwa 50 bis 85 Bilder pro Sekunde für 8.000 Figuren. **Das ist machbar, wenn das Spiel für niedrige Einstellungen gebaut wird.**
+
+**Der Prozessor fehlt in Leons Vorgabe und ist wichtiger als die Grafikkarte.** Transport Fever 3 empfiehlt eine ältere RTX 3070, aber einen der schnellsten Spieleprozessoren [Q69].
+
+`💬 Vorschlag:` **Drei Klassen**
+
+| Klasse | Rechner | Soll laufen |
+|---|---|---|
+| Minimum | 8 GB, RTX 2060, Sechskerner wie Ryzen 5 2600X, SSD, Windows 10 oder 11 | Tutorial-Hafen und ein mittlerer Hafen mit rund 500 bis 1.000 Fahrzeugen, 1080p, niedrig, mindestens 30 Bilder pro Sekunde |
+| Empfohlen | 16 GB, Karte mit 8 GB, aktueller Achtkerner | Hamburg voll ausgebaut, 60 Bilder pro Sekunde |
+| Stark | 32 GB, schneller aktueller Prozessor | Superhafen, Tempo darf sinken |
+
+Ein Hinweis im Spiel gehört dazu: „Dein Hafen ist für diesen Rechner groß“, bevor es ruckelt.
+
 ## 3. Engines im Vergleich
 
 Stand Dezember 2026: Godot 4.8 (erschienen am 2026-12-10) [Q8], Unity 6.7 [Q9], Unreal 5.8 [Q10].
@@ -70,7 +112,7 @@ Stand Dezember 2026: Godot 4.8 (erschienen am 2026-12-10) [Q8], Unity 6.7 [Q9], 
 |---|---|---|---|
 | **20.000 und mehr Container zeichnen** | Sammelobjekte (MultiMesh) zeichnen laut Doku bis zu Millionen gleicher Teile auf einmal. Ausblenden und Detailstufe gelten aber nur fürs ganze Paket [Q11, Q12]. Pakete muss man selbst klug zuschneiden | automatische Sammelzeichnung für normale Objekte [Q13], dazu die Datentechnik DOTS | Nanite: feine Geometrie und viele Objekte ohne handgemachte Detailstufen [Q14] |
 | **Tausende Fahrzeuge** | direkt über die Zeichenschnittstelle, vorbei am Objektbaum. Dafür ausdrücklich vorgesehen [Q15] | DOTS, dafür gebaut | Mass. Das Verkehrssystem aus der Stadt-Demo ist kein offizieller Teil der Engine und wird voraussichtlich nicht weiterentwickelt [Q16] |
-| **Formbares Gelände im Spiel** | nicht eingebaut. Zusatz Terrain3D: zur Laufzeit änderbar, bis 65,5 km Seitenlänge [Q17] | eingebautes Gelände, hier nicht geprüft | **eingebautes Gelände ist für Änderungen im fertigen Spiel nicht gedacht** [Q18, nur Forenbeiträge] |
+| **Formbares Gelände im Spiel** | nicht eingebaut. Zusatz Terrain3D: zur Laufzeit änderbar, bis 65,5 km Seitenlänge [Q17] | eingebautes Gelände, im fertigen Spiel änderbar. Eigene Befehle dafür sind dokumentiert, bis 4.097 × 4.097 Punkte je Kachel [Q74] | **eingebautes Gelände ist für Änderungen im fertigen Spiel nicht gedacht** [Q18, nur Forenbeiträge] |
 | **Große Karte** | einfache Genauigkeit reicht für 16 × 16 km, siehe Abschnitt 7 | nicht geprüft | nicht geprüft |
 | **Gleiche Ergebnisse auf allen Rechnern** | nicht zugesagt, mit eigener Simulation ohne Belang | mit DOTS auch zwischen verschiedenen Systemen möglich, offizielles Beispiel vorhanden [Q19] | Mass: laut Epic nur die Reihenfolge fest, mehr nicht geplant [Q16] |
 | **Sprache** | GDScript, C#, C++ | C# | Blueprints, C++ |
@@ -88,7 +130,8 @@ Stand Dezember 2026: Godot 4.8 (erschienen am 2026-12-10) [Q8], Unity 6.7 [Q9], 
 
 - **Dafür:** am meisten Vorbilder im Genre, z. B. Cities: Skylines 2 [Q22], Shapez 2 und Dyson Sphere Program [Q23].
 - **Dagegen:** Cities: Skylines 2 zeigt, dass die fertige Technik nicht reicht, wenn sie nicht zusammenpasst. Das Studio baute Ausblenden, Skelettanimation und Texturnachladen selbst [Q22].
-- **Schlechter Zeitpunkt:** Unity tauscht gerade seinen technischen Unterbau. 6.7 ist die letzte Version mit dem alten, 6.8 soll .NET 10 bringen [Q24, Q25]. Unity 7 liegt als Betaversion vor [Q9].
+- **Schlechter Zeitpunkt, der sich bald bessert:** Unity tauscht gerade seinen technischen Unterbau. 6.7 ist die letzte Version mit dem alten [Q24, Q25]. Die nächste heißt nicht mehr 6.8, sondern **Unity 7**. Sie bringt .NET 10 und C# 14, ist seit Mitte Dezember 2026 als Beta zu haben und soll im ersten Quartal 2027 fertig sein [Q75, Q76].
+- **Beim Gelände ist Unity klar besser als Unreal** und hat mehr fertig als Godot. Das macht es zum brauchbaren Plan B.
 
 **Unreal**
 
@@ -167,6 +210,24 @@ Ein Sattelzug ist 16,5 m lang. Springt er pro Bild um mehr als seine Länge, sie
 2. **Fahrspuren statt freier Fahrt.** Fahrzeuge folgen Linien und halten Reihenfolge. Freies Rangieren gibt es nur auf kleinen, festen Mustern, etwa am Lagerblock. Eine Physik-Engine ist dafür nicht nötig.
 3. **Dieselbe Rechenart überall.** Verlockend wäre, nur in Kameranähe genau zu rechnen. Dann hinge das Ergebnis aber von der Kamera ab, und im Koop hat jeder eine andere.
 4. **Wege einmal berechnen und merken.** Hafenverkehr fährt immer wieder zwischen denselben Punkten. In Cities: Skylines 2 nennt das heutige Studio die Wegsuche als Hauptlast großer Städte [Q29].
+
+### Was Factorio und Transport Fever 3 lehren
+
+**Factorio 2.0** hat genau diese Sparsamkeit nachgerüstet und gemessen [Q77]:
+
+| Änderung | Wirkung |
+|---|---|
+| Roboter schlafen unterwegs bis zu 20 Takte, das Bild zeigt den Weg dazwischen trotzdem flüssig | 10 bis 25 % schneller bei Spielständen mit vielen Robotern |
+| Untätige Ladestationen werden ganz abgeschaltet | von 1 ms auf 0,025 ms je Takt |
+| Teile, die nur lesen, laufen auf vielen Kernen zugleich | im Extremtest knapp 15-mal schneller |
+| Stromnetz auf viele Kerne verteilt | **verworfen:** kaum schneller, aber viel mehr Last. Der Speicher war der Engpass |
+
+Die letzte Zeile ist die wichtigste: **Mehr Kerne helfen nur, wenn die Daten klein und dicht beieinander liegen.** Und verteilen darf man nur, was niemand gleichzeitig ändert, sonst sind die Ergebnisse nicht mehr überall gleich.
+
+**Transport Fever 3** ist seit dem 29. September 2026 das nächste Vergleichsspiel. Häufigste Klage der Spieler ist die Leistung: Mit wachsender Karte und mehr Fahrzeugen kommen Ruckler, die Last liegt vor allem beim Prozessor [Q78]. Im Forum des Entwicklers wird das schon bei wenig bebauter Karte beschrieben [Q79]. Mehrere Updates halfen offenbar: Von allen englischen Wertungen sind 74 % positiv, von denen der letzten 30 Tage 91 % [Q69].
+
+- **Auch ein erfahrenes Studio unterschätzt das Spätspiel.** Leistung wird deshalb von Anfang an am größten Hafen gemessen, nicht am leeren.
+- **Der Durchschnitt täuscht.** Ein Spieler maß trotz gleichmäßiger Bildrate Bildzeiten zwischen 10 und 50 ms und sah Ruckeln [Q80]. Gemessen wird also das langsamste Prozent der Bilder.
 
 ### Verklemmter Verkehr
 
@@ -249,7 +310,7 @@ Bei Wert 3 vergehen in einem Kalendertag nur acht Betriebsstunden. Kommt ein Sch
 **Was von Anfang an stimmen muss**
 
 1. **Jede Änderung ist ein Befehl.** Bauen, Vertrag annehmen, Regel ändern, Tempo wechseln. Auch im Einzelspieler. Oberfläche und Mods dürfen nie direkt in den Hafen greifen.
-2. **Ganze Zahlen statt Kommazahlen in der Simulation.** Positionen in Millimetern, Geld in Cent. Microsoft weist darauf hin, dass manche Rechenfunktionen in .NET je nach System leicht abweichen [Q40]. Windows-PC und Mac mit Apple-Chip sind genau dieser Fall.
+2. **Ganze Zahlen statt Kommazahlen in der Simulation.** Positionen in Millimetern, Geld in Cent. Microsoft weist darauf hin, dass manche Rechenfunktionen in .NET je nach System leicht abweichen [Q40]. Nur mit Windows ist das Risiko kleiner. Ganze Zahlen kosten aber wenig und halten den Weg zum Mac offen.
 3. **Eigener Zufallsgenerator,** dessen Stand im Spielstand steht.
 4. **Feste Reihenfolge bei allem.** Gleichstände werden immer nach Nummer entschieden. Unklare Sortierung nennt OpenTTD ausdrücklich als typische Ursache für Abweichungen [Q4].
 5. **Prüfsumme** alle paar Sekunden. OpenTTD vergleicht nur einen Teil des Zustands, und es gab einen Fehler, der erst nach 20 Spieljahren auffiel [Q4]. Besser je Bereich eine Summe: Verkehr, Lager, Geld.
@@ -292,7 +353,7 @@ Grafikkarten rechnen mit begrenzter Genauigkeit. Je weiter vom Nullpunkt, desto 
 
 - **Kaimauern gehören nicht ins Gelände.** Sie sind eigene Bauteile entlang einer Linie, das Gelände dahinter und davor schließt daran an. Das passt zu Leons Vorgabe, Kaimauern selbst zu ziehen.
 - **Speicher (Ableitung):** Terrain3D braucht 12 Byte je Punkt für Höhe, Material und Farbe [Q45]. 16 × 16 km mit 1 m Abstand wären 3,2 GB, zu viel. Mit 2 m sind es 0,8 GB, mit 4 m 0,2 GB. Leere Bereiche kosten nichts [Q17]. Nachladen je nach Kamera ist für Terrain3D 1.2 angekündigt [Q46].
-- `💬 Vorschlag:` Ein Höhenwert alle 2 bis 4 m, dazu scharfe Kanten durch eigene Bauteile. Die Höhen gehören der Simulation, denn Wassertiefe entscheidet über Schiffe. Terrain3D ist ein guter Kandidat fürs Bild und wird im Test geprüft.
+- `💬 Vorschlag:` Ein Höhenwert alle 4 m, wegen der 8-GB-Rechner. Nur rund um Ufer und Baustellen feiner, falls der Test es verlangt. Scharfe Kanten kommen durch eigene Bauteile. Die Höhen gehören der Simulation, denn Wassertiefe entscheidet über Schiffe. Terrain3D ist ein guter Kandidat fürs Bild und wird im Test geprüft.
 - **Abnutzung der Böden** ist eine zweite Karte dieser Art: je Feld eine Zahl, wie viel dort gefahren wurde. Sie entsteht aus dem Verkehr und kostet kaum etwas.
 
 ### Straßen, Gleise, Bänder
@@ -351,14 +412,15 @@ Ein Beitrag ist ein Ordner mit Vorschaubild. Spieler abonnieren ihn, Steam lädt
 |---|---|---|---|
 | Cities: Skylines 1 | hier nicht geprüft | fest 16.384 fahrende Fahrzeuge [Q54], rund 65.000 Bewegliche insgesamt [Q55] | Feste Grenzen rächen sich. An dieser stießen Spieler ständig an, dann fehlten Müllwagen |
 | Cities: Skylines 2 | Unity mit DOTS | keine feste Grenze [Q55]. Spieler berichten ab 100.000 bis 200.000 Einwohnern von Zeitlupe [Q28] | Ohne Grenze bremst das Spiel. Modelle und Wegsuche sind die Fresser |
-| Factorio | eigene Technik | Lockstep, viele Mitspieler | Gleiche Ergebnisse überall sind machbar und tragen große Fabriken |
+| Transport Fever 3 | nicht geprüft | große Karten, Bewohner und Fahrzeuge einzeln, kein Mehrspieler [Q81] | Prozessor im Spätspiel ist die Schwachstelle des ganzen Genres [Q78] |
+| Factorio | eigene Technik | Lockstep, viele Mitspieler | Gleiche Ergebnisse überall sind machbar. Schlafen lassen, was nichts tut [Q77] |
 | OpenTTD | eigene Technik | je Firma höchstens 10.000 Züge und 10.000 Straßenfahrzeuge, voreingestellt 500 [Q56] | Lockstep mit sehr geringer Datenmenge |
 | Satisfactory | Unreal | Voreinstellung 2,16 Mio. interne Objekte [Q26] | Teile dürfen keine Engine-Objekte sein. Offiziell 4 Spieler |
 | Godot-Schlachttest | Godot mit C# | 8.000 Figuren [Q1] | Pakete und Detailstufen reichen weit |
 
-**Nicht gefunden:** ein veröffentlichtes Godot-Spiel mit tausenden Fahrzeugen auf großer 3D-Karte.
+**Nicht gefunden, auch im zweiten Durchgang:** ein veröffentlichtes Godot-Spiel mit tausenden Fahrzeugen auf großer 3D-Karte. Große Erfolge mit Godot gibt es inzwischen, sie belasten die Technik aber anders: Slay the Spire 2 ist ein Kartenspiel auf einer abgewandelten Godot-Fassung [Q82, schwache Quelle], Road to Vostok ein 3D-Shooter in Ich-Perspektive [Q83]. PORTSIM wäre in dieser Größe Neuland.
 
-## 10. KI-Agenten, Kosten, Windows und Mac
+## 10. KI-Agenten, Kosten, Windows
 
 ### Arbeit mit KI-Agenten
 
@@ -377,12 +439,12 @@ Ein Beitrag ist ein Ordner mit Vorschaubild. Spieler abonnieren ihn, Steam lädt
 
 Kosten entscheiden hier nichts. Unity hat seine Bedingungen in den letzten Jahren mehrfach geändert, das ist eher ein Punkt für Verlässlichkeit als für Geld.
 
-### Windows und Mac
+### Nur Windows (Leon, 2026-12-27)
 
-- Godot exportiert für Windows und Mac, auf dem Mac eine Datei für Intel und Apple-Chips. Ohne Signatur und Prüfung durch Apple blockiert der Mac heruntergeladene Spiele. Dafür braucht es ein Entwicklerkonto [Q65].
-- C# läuft auf beiden, nur nicht im Browser [Q66].
-- Terrain3D läuft auf beiden. Für den Mac muss man es vor einer Veröffentlichung selbst übersetzen und signieren [Q67].
-- **Gemeinsam spielen zwischen Windows und Mac** ist der härteste Prüffall für gleiche Ergebnisse und gehört früh getestet.
+- **Was wegfällt:** Signieren und Prüfen durch Apple, eigene Mac-Fassungen der Zusätze, Tests auf einem zweiten System.
+- **Was bleibt:** Windows 10 und 11. Rund 20 % der Steam-Nutzer hatten im November 2026 noch Windows 10, 73 % Windows 11 [Q70].
+- **Was der Weg später kostet:** Godot und C# können Mac-Fassungen erzeugen [Q65, Q66], Terrain3D muss man dafür selbst übersetzen und signieren [Q67]. Solange die Simulation mit ganzen Zahlen rechnet, wird nichts verbaut.
+- **Zusammenspiel zwischen AMD und Intel** bleibt ein Prüffall. Die Entwickler der Physikbibliothek Jolt geben an, dass dasselbe Programm auf beiden gleich rechnet [Q84]. C# wird allerdings erst auf dem Rechner des Spielers fertig übersetzt, deshalb gehört das in Test 3.
 
 ## 11. Empfehlung, Risiken, Tests
 
@@ -394,15 +456,18 @@ Kosten entscheiden hier nichts. Unity hat seine Bedingungen in den letzten Jahre
 2. **Drei getrennte Teile:** Simulation (reines C#, ohne Godot), Bild (Godot), Oberfläche (Godot). Die Simulation läuft auch als Programm ohne Fenster.
 3. **Lockstep-tauglich ab der ersten Zeile,** Koop selbst erst später.
 4. **Kein festes Limit für Fahrzeuge oder Container.** Stattdessen sinkt ehrlich angezeigt das Tempo.
-5. **Unity als Plan B.** Die Simulation zieht mit, Bild und Oberfläche müssten neu gebaut werden. Laut Plan bekommt Unity mit 6.8 dieselbe C#-Generation, die Godot 4.8 schon hat [Q24, Q66].
+5. **Unity als Plan B.** Die Simulation zieht mit, Bild und Oberfläche müssten neu gebaut werden. Unity 7 bringt dieselbe C#-Generation, die Godot 4.8 schon hat [Q66, Q75].
 
-**Sicherheit der Empfehlung:** Tutorial-Hafen und Hamburg hoch, Shanghai mittel, Superhafen offen.
+6. **Von Anfang an für den Mindestrechner bauen:** niedrige Einstellungen zuerst, hohe obendrauf. Umgekehrt gelingt es selten.
+
+**Sicherheit der Empfehlung:** Tutorial-Hafen und Hamburg hoch, Shanghai mittel, Superhafen offen. Auf dem Mindestrechner: Tutorial-Hafen hoch, mittlerer Hafen mittel.
 
 ### Risiken
 
 | Risiko | Wie schlimm | Gegenmittel |
 |---|---|---|
 | Godot zeichnet den großen Hafen zu langsam | hoch | Test 1 vor allem anderen, sonst Plan B |
+| 8 GB reichen nicht | mittel | feste Obergrenze von 3 GB, bei jeder Fassung automatisch gemessen. Modelle nur laden, wenn sie gebraucht werden |
 | Verkehr im Superhafen zu teuer | mittel | Rechnen nach Ereignissen, Tempo sinkt sichtbar |
 | Ergebnisse weichen zwischen Rechnern ab | hoch, wenn spät bemerkt | ganze Zahlen, Prüfsummen, täglicher Vergleichslauf |
 | Verkehr verklemmt sich | hoch, weil nichts verschwinden darf | drei Stufen aus Abschnitt 4 |
@@ -412,18 +477,21 @@ Kosten entscheiden hier nichts. Unity hat seine Bedingungen in den letzten Jahre
 
 ### Tests, die die Empfehlung widerlegen könnten
 
-Die Grenzwerte sind Vorschläge. Gemessen wird auf einem mittleren Rechner, den Leon festlegt, dazu auf einem Mac mit Apple-Chip.
+Die Grenzwerte sind Vorschläge. **M** ist der Mindestrechner aus Abschnitt 2, **E** der empfohlene.
+
+**Ohne Mindestrechner messen:** Man kann auf einem schnelleren testen und umrechnen. Eine RTX 4070 kam in einem Vergleich in 4K auf 85 Bilder pro Sekunde, eine RTX 2070 auf 36 [Q85], also gut das Doppelte. Die 2060 ist noch etwas langsamer. Faustregel (Ableitung): Was auf der 4070 höchstens 6 ms pro Bild braucht, schafft die 2060 mit 60 Bildern pro Sekunde. Den Speicher begrenzt man künstlich auf 8 GB. Vor einer Veröffentlichung braucht es trotzdem einen echten Rechner dieser Klasse.
 
 | Nr. | Test | Bestanden, wenn | Sonst |
 |---|---|---|---|
-| 1 | **Bild:** 20.000, dann 200.000 Container, 100 Brücken, 2.000 Lkw, 5 große Schiffe, freie Kamera vom Boden bis zur Übersicht, mit Schatten | 60 Bilder pro Sekunde bei 20.000, 30 bei 200.000, kein Ruckler über 50 ms | Unity mit derselben Szene messen |
-| 2 | **Verkehr ohne Bild:** 500, 2.000, 5.000, 20.000 Fahrzeuge auf einem Hafennetz mit Ampeln | 2.000 bei Faktor 30 auf höchstens der Hälfte eines Kerns | gröber rechnen, dann C++ |
-| 3 | **Gleiche Ergebnisse:** 30 Spieltage auf Windows und Mac, dazu auf jeder Tempostufe | Prüfsummen in jedem Takt gleich | Ursache suchen, vorher nichts weiter bauen |
+| 1 | **Bild:** 20.000, dann 200.000 Container, 100 Brücken, 2.000 Lkw, 5 große Schiffe, freie Kamera vom Boden bis zur Übersicht, mit Schatten | M: 30 Bilder pro Sekunde bei 20.000, unter 4,5 GB Grafikspeicher. E: 60 bei 20.000, 30 bei 200.000. Langsamstes Prozent der Bilder höchstens doppelt so lang wie der Durchschnitt | Unity mit derselben Szene messen |
+| 2 | **Verkehr ohne Bild:** 500, 2.000, 5.000, 20.000 Fahrzeuge auf einem Hafennetz mit Ampeln | M: 1.000 bei Faktor 30, E: 2.000, jeweils höchstens die halbe Rechenzeit eines Kerns | gröber rechnen, dann C++ |
+| 3 | **Gleiche Ergebnisse:** 30 Spieltage auf einem AMD- und einem Intel-Rechner, dazu auf jeder Tempostufe | Prüfsummen in jedem Takt gleich | Ursache suchen, vorher nichts weiter bauen |
 | 4 | **Verklemmung:** absichtlich schlechtes Straßennetz, 30 Spieltage | nichts verschwindet, jeder Ring löst sich oder wird gemeldet | Regeln an Kreuzungen ändern |
 | 5 | **Gelände:** Becken ausheben, Kai ziehen, aufschütten, während Verkehr läuft | unter 100 ms je Eingriff, keine Löcher an der Kaikante | eigenes Gelände statt Terrain3D |
 | 6 | **Koop:** 8 Spieler, einer mit schwachem Rechner, 5 % Paketverlust, einer tritt später bei | läuft eine Stunde ohne Abweichung, Beitritt unter einer Minute | Host-Verfahren neu bewerten |
 | 7 | **Speichern:** 1 Mio. Container | unter 5 Sekunden, ohne das Spiel anzuhalten | Speichern im Hintergrund |
 | 8 | **Kartenrand:** Kamera in Augenhöhe 8 km vom Nullpunkt | nichts zittert | Bild relativ zur Kamera zeichnen |
+| 9 | **Speicher:** mittlerer Hafen, 20 verschiedene Schiffe, drei Stunden Spiel auf M | nie über 3 GB, kein stetiges Wachsen | weniger und kleinere Texturen, früher entladen |
 
 **Reihenfolge:** 1 entscheidet über die Engine, 2 und 3 über das Fundament. Alle drei sind Wegwerftests und starten erst, wenn Leon es sagt.
 
@@ -461,29 +529,31 @@ Die Grenzwerte sind Vorschläge. Gemessen wird auf einem mittleren Rechner, den 
 - `💬 Vorschlag:` **Superhafen als Langzeitziel, nicht als Versprechen.** Erst Test 1 und 2, dann Werbung damit.
 - **Weglassen:** Physik-Engine für Verkehr, doppelte Genauigkeit, Voxel-Gelände, Mods mit Programmcode zum Start.
 
-**Fragen an Leon**
+**Beantwortet von Leon (2026-12-27):** Mindestrechner etwa 8 GB und RTX 2060, vorerst nur Windows.
 
-1. Welcher Rechner soll mindestens reichen? Davon hängen alle Grenzwerte ab.
-2. Ist es in Ordnung, wenn die höchste Tempostufe im Superhafen langsamer wird?
-3. Soll der Mac von Anfang an gleichwertig sein oder später folgen?
+**Noch offen**
+
+1. Ist es in Ordnung, wenn die höchste Tempostufe im Superhafen langsamer wird?
+2. Passen die drei Rechnerklassen aus Abschnitt 2? Der Mindestrechner trägt danach einen mittleren Hafen, nicht den Superhafen.
 
 ## 14. Nicht gefunden, unsicher, Gegenprobe
 
 ### Nicht gefunden
 
-- Ein veröffentlichtes Godot-Spiel mit ähnlicher Last. Das ist die größte Lücke dieser Empfehlung.
-- Messwerte auf mittleren Rechnern, für Godot wie für Unreal.
+- Ein veröffentlichtes Godot-Spiel mit ähnlicher Last, trotz zweier gezielter Suchen. Das ist die größte Lücke dieser Empfehlung.
+- Messwerte für Godot auf einer RTX 2060 oder mit 8 GB. Die Werte in Abschnitt 2 sind umgerechnet.
+- Eine technische Erklärung von Urban Games zu den Leistungsproblemen in Transport Fever 3. Gefunden wurden nur Ankündigungen und Spielerberichte.
+- Anteil der RTX 2060 unter Steam-Nutzern.
 - Zahl der Fahrzeuge in Unreals Stadt-Demo.
 - Feste Größenlimits im Steam-Workshop.
 - Anteil der Umladung und der Lkw in Shanghai. Deshalb sind die Lkw-Zahlen breite Spannen.
-- Kosten für Apples Entwicklerkonto und Steams Einreichung (nicht gesucht).
+- Kosten für Steams Einreichung (nicht gesucht).
 
 ### Nicht untersucht
 
-- Unitys eingebautes Gelände und seine Änderbarkeit im Spiel
 - Gleis- und Weichenzusätze für Godot
 - Wasserdarstellung großer Flächen, Ton mit hunderten Quellen
-- Transport Fever 2 und 3, Anno 1800, Workers & Resources als technische Vorbilder
+- Anno 1800 und Workers & Resources als technische Vorbilder
 - Steams eigener Weiterleitungsdienst im Detail
 
 ### Unsicher
@@ -491,7 +561,8 @@ Die Grenzwerte sind Vorschläge. Gemessen wird auf einem mittleren Rechner, den 
 - **SUMO-Werte** sind Richtwerte der Entwickler ohne Angabe von Prozessor und Jahr. PORTSIM hat andere Fahrzeuge und zusätzlich Lagerlogik.
 - **Der Godot-Schlachttest** stammt von einer Person und einem sehr schnellen Rechner.
 - **Unreal-Gelände:** Belegt sind nur Beiträge in Epics Forum, keine offizielle Doku-Seite. Einzelne Entwickler haben es mit großem Umbau geschafft.
-- **Unity im Wandel:** Ob 6.8 schon erschienen ist, wurde nicht geprüft. Unter den veröffentlichten Versionsmarken war 6.7 die jüngste fertige.
+- **Umrechnung zwischen Grafikkarten:** Vergleichsseiten widersprechen sich stark. Eine nennt für die RTX 5090 gegenüber der 2060 nur den doppelten bis dreifachen Wert, vermutlich weil dort der Prozessor bremst. Verwendet wurde die vorsichtigere Spanne.
+- **Freier Arbeitsspeicher:** zwei Tests an einzelnen Laptops. Hintergrundprogramme kommen beim Spieler dazu.
 - **Cities: Skylines 2:** Die Analyse beschreibt den Stand vom November 2023. Seither wurde viel verbessert.
 
 ### Gegenprobe
@@ -508,21 +579,19 @@ Die Grenzwerte sind Vorschläge. Gemessen wird auf einem mittleren Rechner, den 
 | 6 | Cities: Skylines 1: 16.384 Fahrzeuge | drei unabhängige Quellen aus der Mod-Szene | stimmt |
 | 7 | Yangshan 4: 29 Brücken, 121 Lagerkrane, 155 Fahrzeuge | Stadtverwaltung und staatliches Medium | stimmt überein, vermutlich gleiche Ursprungsquelle |
 | 8 | Cities: Skylines 2: 6.705 Aufträge, 36 Mio. Dreiecke | Originalartikel und zwei Berichte darüber | stimmt überein, eine Ursprungsquelle |
-| 9 | Unity: 200.000 und 2.310 US-Dollar | Unity und Fachpresse, nicht erneut geöffnet | passt zusammen (210 US-Dollar im Monat bei Monatszahlung) |
+| 9 | Unity: 200.000 und 2.310 US-Dollar | erneut geöffnet, dazu Fachpresse | stimmt. Bei Monatszahlung 210 US-Dollar im Monat |
 | 10 | Unreal: 5 % über 1 Mio. US-Dollar | drei Seiten von Epic und eine von Meta, nicht erneut geöffnet | stimmt überein |
 
-**Fünf von zehn erneut geöffnet, fünf über weitere Quellen geprüft.** Der Godot-Schlachttest (Q1) ließ sich nicht unabhängig prüfen.
+| 11 | Lockstep: Der langsamste Rechner bremst alle | Friday Facts 76 im zweiten Durchgang ganz geöffnet | stimmt |
+| 12 | Transport Fever 3: Minimum 8 GB, GTX 1060 | Steam-Seite geöffnet, dazu eine Datenbank | stimmt überein |
+| 13 | Cities: Skylines 2: Minimum 8 GB, GTX 970 | Steam-Auszug und mehrere Berichte | stimmt überein, nicht geöffnet |
+| 14 | Steam: 16 GB bei 41 % | mehrere Berichte und eine Auswertung | stimmt überein. 8 GB bei 7 %: eine Quelle |
 
-### Für einen zweiten Durchgang
+**Acht von vierzehn geöffnet und bestätigt, sechs über weitere Quellen geprüft.** Der Godot-Schlachttest (Q1) ließ sich nicht unabhängig prüfen.
 
-Das Webkontingent dieses Durchgangs ist aufgebraucht. Lohnend wären, in dieser Reihenfolge:
+### Weitere Durchgänge
 
-1. Gezielt nach großen Godot-Spielen von 2026 suchen, auch über Entwicklerberichte.
-2. Unity: Gelände zur Laufzeit und Stand von Version 6.8.
-3. Transport Fever 3 und Factorio als technische Vorbilder für Züge und Tempo.
-4. Mittlere Spielerrechner laut Steam-Hardwareumfrage als Maßstab für die Tests.
-
-Für die Entscheidung bringen Test 1 bis 3 mehr als weitere Recherche.
+Nicht nötig. Die offenen Fragen beantworten nur noch Messungen, zuerst die Tests 1 bis 3.
 
 ## 15. Quellen
 
@@ -532,7 +601,7 @@ Alle abgerufen am 2026-12-27. **Gelesen** = Seite oder Datei geöffnet, bei Webs
 |---|---|---|---|
 | Q1 | [Medieval England RTS in Godot 4 (C#)](https://forum.godotengine.org/t/2-5d-europe-working-title-medieval-england-rts-from-2-5d-sprites-to-full-3d-in-godot-4-c/145737) | Entwickler im Godot-Forum, Oktober 2026 | gelesen |
 | Q2 | [SUMO FAQ](https://github.com/eclipse-sumo/sumo/blob/main/docs/web/docs/FAQ.md) | Eclipse SUMO, 2026 | gelesen |
-| Q3 | [Friday Facts 76](https://factorio.com/blog/post/fff-76), [Friday Facts 302](https://cf-www.factorio.com/blog/post/fff-302) | Wube Software, 2015 und 2019 | Auszug |
+| Q3 | [Friday Facts 76](https://factorio.com/blog/post/fff-76), [Friday Facts 302](https://cf-www.factorio.com/blog/post/fff-302) | Wube Software, 2015 und 2019 | 76 gelesen, 302 Auszug |
 | Q4 | [Erklärung zu Desyncs](https://github.com/OpenTTD/OpenTTD/blob/master/docs/desync.md) | OpenTTD, Stand 2014, weiter in der aktuellen Fassung | gelesen |
 | Q5 | [Yangshan erweitert Kranflotte](https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250723/ce1b504f08fe4648a872ae1d0f8bb204.html) | Stadt Shanghai, Juli 2025 | Auszug |
 | Q6 | [Yangshan Phase IV](https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260814/f4427a05be154fc4957a5f62d67d6f2e.html) | Stadt Shanghai, August 2026 | Auszug |
@@ -590,10 +659,28 @@ Alle abgerufen am 2026-12-27. **Gelesen** = Seite oder Datei geöffnet, bei Webs
 | Q58 | [Engines für KI-Agenten](https://andrew.ooo/answers/unity-vs-unreal-vs-godot-ai-coding-agents-2026/) | Fachblog, Dezember 2026. Schwache Quelle | Auszug |
 | Q59 | [MCP servers in game development](https://unity.com/blog/mcp-servers-game-development) | Unity, Juni 2026 | Auszug |
 | Q60 | [Complying with licenses](https://docs.godotengine.org/en/latest/about/complying_with_licenses.html) | Godot-Dokumentation | gelesen |
-| Q61 | [Unity-Preise 2026](https://unity.com/products/pricing-updates) | Unity, 2025 und 2026 | Auszug |
+| Q61 | [Unity-Preise 2026](https://unity.com/products/pricing-updates) | Unity, 2025 und 2026 | gelesen |
 | Q62 | [Preiserhöhung Januar 2026](https://www.cgchannel.com/2025/11/price-of-paid-unity-subscriptions-to-rise-but-free-subs-extended/) | CG Channel, November 2025. Fachpresse | Auszug |
 | Q63 | [Unity is canceling the Runtime Fee](https://unity.com/blog/unity-is-canceling-the-runtime-fee) | Unity, September 2024 | Auszug |
 | Q64 | [Unreal-Lizenz](https://www.unrealengine.com/license), [Erläuterung 2024](https://www.unrealengine.com/blog/we-are-updating-unreal-engine-twinmotion-and-realitycapture-pricing-in-late-april?lang=en-US) | Epic Games | Auszug |
 | Q65 | [Exporting for macOS](https://docs.godotengine.org/en/latest/tutorials/export/exporting_for_macos.html) | Godot-Dokumentation | gelesen |
 | Q66 | [Funktionsliste](https://docs.godotengine.org/en/latest/about/list_of_features.html) | Godot-Dokumentation | gelesen, Ausschnitte |
 | Q67 | [Terrain3D, Plattformen](https://github.com/TokisanGames/Terrain3D/blob/main/doc/docs/platforms.md) | Tokisan Games | gelesen |
+| Q68 | [Cities: Skylines 2 bei Steam](https://store.steampowered.com/app/949230), [Bericht zu den endgültigen Anforderungen](https://www.dsogaming.com/?p=174760) | Paradox Interactive, DSOGaming 2023 | Auszug |
+| Q69 | [Transport Fever 3 bei Steam](https://store.steampowered.com/app/3493540/Transport_Fever_3/) | Urban Games, Stand 2026-12-21 | gelesen |
+| Q70 | [Auswertung der Steam-Umfrage, November 2026](https://gaugedb.com/insights/steam-hardware-survey), bestätigend [Neowin](https://www.neowin.net/news/rtx-5070-becomes-steams-most-popular-gpu-as-linux-surpasses-4-market-share/) | GaugeDB und Neowin nach Valve, Dezember 2026 | gelesen, Auszug |
+| Q71 | [Windows 11 auf einem 8-GB-PC](https://windowscentral.com/microsoft/windows-11/windows-11-25h2-26h2-tested-8gb-pc) | Windows Central, 2026 | Auszug |
+| Q72 | [26H2 auf einem 8-GB-Laptop](https://www.windowslatest.com/2026/10/21/microsoft-says-its-optimizing-windows-11-for-8gb-pcs-so-i-tested-26h2-on-an-8gb-laptop/) | Windows Latest, Oktober 2026 | Auszug |
+| Q73 | [RTX 5090 gegen RTX 2060 Super](https://nanoreview.net/en/gpu-compare/geforce-rtx-5090-vs-geforce-rtx-2060-super) | NanoReview. Vergleichsseite, schwache Quelle | Auszug |
+| Q74 | [SetHeightsDelayLOD](https://docs.unity3d.com/ScriptReference/TerrainData.SetHeightsDelayLOD.html), [TerrainData](https://docs.unity.com/ko-kr/engine/7000.0/script-reference/unityengine/terraindata), [Hinweis zur Geschwindigkeit](https://support.unity.com/hc/en-us/articles/205486596-Why-is-the-TerrainData-SetHeight-so-slow) | Unity | Auszug |
+| Q75 | [Unity 7 Beta](https://gamefromscratch.com/unity-7-beta-preview-is-here/) | GameFromScratch, 2026-12-14. Fachpresse | Auszug |
+| Q76 | [Unity 7 im ersten Quartal 2027](https://daily.dev/posts/unity-7-arrives-q1-2027-as-a-direct-continuation-of-unity-6-ndwg3udmw), [CoreCLR im Vergleich](https://www.guardingpearsoftware.com/blog/unity-is-replacing-mono-with-coreclr-what-changes-16411) | Fachblogs, 2026 | Auszug |
+| Q77 | [Friday Facts 421, Optimizations 2.0](https://factorio.com/blog/post/fff-421) | Wube Software, Juli 2024 | gelesen |
+| Q78 | [Kritiken zu Transport Fever 3](https://gamefo.cz/en/2026/10/04/transport-fever-3-reviews-are-in-critics-applaud-players-keep-an-eye-on-the-frame-counter/), [Nutzerwertungen](https://www.metacritic.com/game/transport-fever-3/) | GameFo, Metacritic, Herbst 2026 | Auszug |
+| Q79 | [TPF3 Performance](https://forum.urbangames.com/forum/index.php?thread%2F3998-tpf3-performance-there-we-go-again%2F=) | Spieler im Forum von Urban Games, Herbst 2026 | Auszug, beim Öffnen kam nur die Übersicht |
+| Q80 | [Transport Fever 3, Spielerthema](https://extreme.pcgameshardware.de/threads/transport-fever-3.678111/) | Forum PC Games Hardware, September 2026 | Auszug |
+| Q81 | [Transport Fever 3 für PC](https://www.windowsmode.com/transport-fever-3-for-windows/) | Windows Mode, 2026. Schwache Quelle | Auszug |
+| Q82 | [Can AI build serious 3D games](https://www.summerengine.com/blog/can-ai-build-serious-3d-games) | Anbieterblog, 2026. Schwache Quelle | Auszug |
+| Q83 | [Road to Vostok](https://en.wikipedia.org/wiki/Road_to_Vostok) | Wikipedia | Auszug |
+| Q84 | [Jolt Physics, Deterministic Simulation](https://github.com/jrouwe/JoltPhysics/blob/master/Docs/Architecture.md) | Jolt Physics | gelesen, Ausschnitt |
+| Q85 | [RTX 2070 bis 5070 im Vergleich](https://www.tomshardware.com/pc-components/gpus/nvidias-midrange-gpus-through-the-years-revisited-pitting-the-rtx-5070-versus-the-4070-3070-and-2070-in-an-all-encompassing-gaming-showdown) | Tom’s Hardware nach ComputerBase | Auszug |
