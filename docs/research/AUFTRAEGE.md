@@ -165,6 +165,8 @@ Stand 2026-12-27, Vorschlag von Claude nach Leons Hinweis, dass R03 schon zu tie
 - Kaimauern und ihre Tiefe, Fender, Poller, Kranschienen. Landgewinnung und Abgrabung: Ablauf, Dauer, Kosten, Setzung des Bodens.
 - Umschlag auf dem Wasser zwischen Schiffen, wartende Schiffe an Dalben und auf Reede (aus R01, Abschnitt 9).
 - Liegeplatzplanung: feste Plätze oder freie Kaikante, Abstände zwischen Schiffen, Planungsregeln.
+- **Wann passt ein Schiff in den Hafen? (Ergänzung 2026-12-27)** Im Spiel begrenzt keine Stufe die Schiffsgröße, sondern nur der Hafen selbst: Wassertiefe, Kailänge, Wendeplatz, Reichweite der Krane. Gebraucht werden einfache Faustregeln je Schiffslänge und Tiefgang: Reserve unter dem Kiel, Breite der Fahrrinne, Durchmesser des Wendekreises, Zahl der Schlepper.
+- **Baggern als Spielmechanik:** Wie schnell verschlickt ein Becken, wie oft wird nachgebaggert, welche Baggerschiffe sieht man dabei?
 - **Zu prüfen:** Hamburg wird für die größten Containerschiffe wegen der Elbtiefe schwieriger. In China entstehen ganze Häfen auf aufgeschüttetem Land. Größte Containerschiffe können in Deutschland nur Hamburg und Bremerhaven anlaufen (laut [IHK Oldenburg](https://www.ihk.de/oldenburg/geschaeftsfelder/unsereregion/infrastruktur/haefen/seehafen-wilhelmshaven-jadeweserport-3184130) auch Wilhelmshaven).
 
 ### R13 Bahn und Straße
@@ -174,6 +176,7 @@ Stand 2026-12-27, Vorschlag von Claude nach Leons Hinweis, dass R03 schon zu tie
 - Straßennetz im Hafen: Breiten, Kurvenradien, Kreuzungen, Verkehrsregeln, Bahnübergänge, bewegliche Brücken.
 - Tankstellen, Raststätten, Lenk- und Ruhezeiten.
 - Binnenschiff als Zubringer. Anteile der Verkehrsträger in echten Häfen.
+- **Entlastung in Zahlen (Ergänzung 2026-12-27):** Wie viele Lkw ersetzt ein Güterzug oder ein Binnenschiff, je Frachtart? Wichtig für den Superhafen, in dem Lkw den Verkehr und die Rechenzeit bestimmen.
 
 ### R14 Betrieb, Personal, Behörden, Geld
 **Frage:** Wer arbeitet im Hafen, wer betreibt was, und womit wird Geld verdient?
@@ -201,6 +204,7 @@ Stand 2026-12-27, Vorschlag von Claude nach Leons Hinweis, dass R03 schon zu tie
 ### R16 Schiffsklassen, Reedereien, Containeranbieter
 **Frage:** Welche Schiffe und Firmen prägen das Bild, und wie verfremdet man sie sauber?
 - Schiffsklassen je Frachtart mit Länge, Breite, Tiefgang, Höhe, Kapazität, Tempo, Besonderheiten. Auswahl von 100 Schiffen, die zusammen ein glaubwürdiges Bild ergeben, von der Barkasse bis zur Evergreen-A-Klasse.
+- **Je Klasse, was der Hafen dafür braucht (Ergänzung 2026-12-27):** nötige Wassertiefe voll und teilbeladen, Kailänge, Reichweite der Krane. Dazu, ab welcher Hafengröße so ein Schiff in echt kommt. Leon möchte 400-m-Schiffe nicht erst am Ende des Spiels sehen. Wie Schiffe manövrieren und wie viele Schlepper sie brauchen, gehört zu R12.
 - Reedereien, Leasingfirmen für Container, Bahnbetreiber, Kranhersteller: Farben, Bedeutung, Fahrtgebiete.
 - Verfremdung: worauf es bei Namen, Farben, Logos und Schiffsformen ankommt, Beispiele aus anderen Spielen. Allgemeine Einordnung, keine Rechtsberatung.
 - Häufigkeit der Containerfarben auf echten Fotos, als Anteil.
