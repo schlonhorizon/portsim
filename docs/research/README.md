@@ -33,10 +33,13 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R17 | Zukunftstechnik, Energie, Umwelt | 3 | offen | |
 | R18 | Gesamtkatalog: Fahrzeuge, Geräte, Geräusche | 4 | offen | |
 | R19 | Fuhrpark: Fahrzeuge und Lagergeräte | 1 | erster Durchgang abgelegt, zweiter nötig (Abschnitt 16) | [R19-fuhrpark.md](R19-fuhrpark.md) |
+| R20 | Oberfläche, Zonenwerkzeuge und Texte in anderen Spielen | 1 | offen | |
+
+**Webkontingent:** Jede Antwort darf nur eine begrenzte Zahl von Seiten abrufen. Ist es aufgebraucht, reicht eine neue Nachricht im selben Chat („Mach mit dem zweiten Durchgang weiter“), dann gibt es ein frisches.
 
 **Ergebnis des Probelaufs (2026-12-27):** R01 bis R03 sind brauchbar und tief genug, eine Nachrecherche ist nicht nötig. Gegenproben sind teils unvollständig, das steht jeweils im Dokument. Die offenen Punkte sind auf andere Aufträge verteilt oder bewusst weggelassen, siehe AUFTRAEGE.md, „Aus dem Probelauf“. Neu sind Regel 12 und Auftrag R19.
 
-**Als Nächstes (Vorschlag):** R04, R05 und R19. Danach das Fundament auf Papier, parallel Welle 2.
+**Als Nächstes (Vorschlag):** R04, R05 und R19 zu Ende bringen, dann R20 und R10. Danach das Fundament auf Papier, parallel Welle 2.
 
 **Ursprüngliche Reihenfolge:** Zuerst R01, R02 und R03 als Probelauf. Danach prüfen, ob Tiefe und Gliederung stimmen, und die Regeln wenn nötig anpassen. Erst dann der Rest. R04 und R05 sind unabhängig und können jederzeit laufen. R18 fasst zusammen und kommt zuletzt.
 

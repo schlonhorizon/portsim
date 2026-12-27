@@ -74,6 +74,18 @@ Stand 2026-12-27. Regeln, Gliederung und Startbefehl stehen in der [README](READ
 - **Nicht hier:** Kaikrane (R02, R03), Fahrzeuge für RoRo, Flüssiggut und Straße (R06, R07, R13). R18 führt später alles zusammen.
 - **Ergebnis:** ein Steckbrief je Fahrzeug und ein Vorschlag, welche 15 zuerst als Modell gebaut werden.
 
+### R20 Oberfläche, Zonenwerkzeuge und Texte in anderen Spielen
+**Frage:** Wie zeigen gute Aufbauspiele viele Informationen, wie zieht man dort Flächen auf, und wie schreiben sie? Zuerst [OBERFLAECHE.md](../OBERFLAECHE.md) und [TEXTE.md](../TEXTE.md) lesen.
+- **Spiele:** Cities: Skylines 2, Anno 1800 und Anno 117, Transport Fever 2, Workers & Resources, Planet Zoo, Factorio, Crusader Kings 3 für Tooltips. Dazu ein bis zwei Spiele, deren Oberfläche oft kritisiert wird, mit den Gründen.
+- **Aufbau:** Was steht oben, unten, am Rand, am Objekt? Wo liegen Übersichten und Verträge? Wie viele Werte sind dauernd sichtbar?
+- **Größe und Dichte:** Schriftgrößen im Verhältnis zur Bildschirmhöhe, Skalierung in den Optionen, Beschwerden bei 1440p und 4K.
+- **Kartenansichten:** Welche gibt es, wie sind Farben und Legende gelöst?
+- **Zonen und Flächen:** Raster, Pinsel, Ecken, Einrasten, schräge Kanten, nachträgliches Ändern. Was loben und was kritisieren Spieler?
+- **Fehlersuche:** Wie erfährt man die Ursache eines Problems, nicht nur, dass es eins gibt?
+- **Texte:** typische Länge und Bauart von Knöpfen, Meldungen, Tooltips, Beschreibungen, Post und Einführung in deutschen Fassungen. Kurze Beispiele nur als Zitat unter 15 Wörtern, sonst Muster beschreiben. Woran erkennen Spieler KI-Texte, was wird daran kritisiert?
+- **Nicht hier:** Zeit, Geld, Pleite, Mehrspieler (R04).
+- **Ergebnis:** je Thema ein Vergleich, eine Empfehlung und konkrete Änderungsvorschläge für die beiden Dokumente. Keine fremden Bilder ins Repo, nur Links.
+
 ## Aus dem Probelauf: was wir nicht weiter verfolgen
 
 Stand 2026-12-27, Vorschlag von Claude nach Leons Hinweis, dass R03 schon zu tief geht.

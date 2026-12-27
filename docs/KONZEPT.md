@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 10 · 2026-12-27 · Arbeitstitel
+Entwurf 11 · 2026-12-27 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -137,6 +137,23 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 - **Docks platzieren:** Wie bestimmt der Spieler Lage und Aussehen, wenn das Dock der Werft gehört? Vorschlag in Abschnitt 6.
 - **Fuhrpark:** Wie wird er übersichtlich gesteuert? Vorschlag in Abschnitt 4.
 
+### Planungssession 2026-12-27, fünftes Diktat (Leon)
+
+**Entschieden**
+
+- **Große Bauteile setzt der Spieler, den Rest der Betrieb** (Abschnitt 6). Betriebe melden sich mit Wünschen und Bedingungen, z. B. „mindestens so viel Fläche mehr“ oder „ein Dock ab dieser Größe“. Der Spieler vergrößert ihre Zone oder setzt das Dock, sie bauen sich darin aus. Gilt auch für Kieswerke und andere.
+- **Zonen** zieht man auf und bestimmt, wofür sie da sind. Der Rand lässt sich genau nachbearbeiten.
+- **Terminals** bekommen Namen, z. B. Containerterminal 1. Sie lassen sich innen spezialisieren, und ein Terminal kann komplett autonom sein, während andere klassisch laufen. Das gilt für alle Frachtarten.
+- **Fahrzeuge** weist man dem Terminal zu. Wer was fährt, läuft automatisch.
+- **Übersichten** zeigen Auslastung, Effizienz, Wartezeiten und Engpässe je Terminal.
+- **Weitere Zonenarten:** Industrie, Werft, Marine, Infrastruktur und Ähnliches.
+- **Oberfläche:** oben Informationen, unten Handeln. Grundsätze in [OBERFLAECHE.md](OBERFLAECHE.md). Noch kein Gestaltungsentwurf.
+- **Texte** dürfen nicht nach KI klingen. Dafür gibt es von Anfang an einen Leitfaden, den Leon durchgeht und freigibt: [TEXTE.md](TEXTE.md).
+
+**Tendenz**
+
+- **Meilensteine für Größe, Skilltree für Können:** Die Idee gefällt Leon sehr, die Ausgestaltung zeigt sich im Spiel (Abschnitt 5).
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.
@@ -168,10 +185,30 @@ Diese Knappheit muss von Anfang an spürbar sein. Ohne sie wäre es nur ein Bauk
 ## 3. Bauen
 
 - **Frei platzieren mit Einrasten.** Gebäude und Kräne rasten an Kaikanten, Straßen und Nachbarn ein, das lässt sich abschalten. Straßen und Gleise werden als Kurven gezogen.
-- **Zonen** bekommen Ladungsart und Regeln (Containerstapel, Schüttgut, Autos, Tanks). Stapel, Fahrgassen und Markierungen entstehen automatisch.
+- **Zonen** bekommen Ladungsart und Regeln (Containerstapel, Schüttgut, Autos, Tanks). Stapel, Fahrgassen und Markierungen entstehen automatisch. Einzelheiten unter „Zonen und Terminals“.
 - **Zwei Ebenen von Detail.** Funktional zählt, was den Ablauf verändert: Kaie, Kräne, Zonen, Wege, Weichen, Tore. Zäune, Licht, Bäume, Schilder und Parkplätze sind Gestaltung ohne Pflicht.
 - **Kai ohne feste Plätze (entschieden 2026-12-27).** Man zieht eine Kaimauer und gibt ihr Eigenschaften: Tiefe, Ausrüstung, erlaubte Ladung, Vorrang für bestimmte Reedereien. Jedes Schiff belegt darauf seine Länge plus Abstand, die Planung schiebt die Schiffe selbst zusammen. Der Spieler sieht das als Liegeplan und kann Abschnitte reservieren. Wegen der Abstände passen auf 400 m eher vier als fünf 80-m-Schiffe.
 - **Umbauen muss leicht gehen:** verschieben, Bereiche kopieren, erst planen und dann bauen lassen.
+
+### Zonen und Terminals (Vorschlag 2026-12-27)
+
+**Zwei Ebenen.** Ein Containerterminal ist mehr als eine Lagerfläche: Kai, Stapel, Leercontainer, Kühlplätze, Lkw-Tor, Bahn. Deshalb:
+
+- **Terminal:** der benannte Betrieb. Er hat eine Außengrenze, ein Kaistück, Fahrzeuge, einen Betriebshof, Verträge und ein Ergebnis.
+- **Teilflächen** darin: Lager voll, Lager leer, Kühlplätze, Übergabe an Lkw und so weiter. Hier findet die Spezialisierung statt, auch das Lagersystem wird hier gewählt.
+
+| Art der Zone | Wer betreibt sie | Was der Spieler festlegt |
+|---|---|---|
+| Terminal | der Spieler | alles |
+| Betriebsgrundstück (Werft, Industrie, Yachthafen) | ein fremder Betrieb | Fläche, große Bauteile |
+| Öffentlich (Marine, Behörden) | Staat | Fläche und Liegeplatz |
+| Infrastruktur (Lkw-Parkplatz, Vorstellgleise, Betriebshof) | der Spieler | alles |
+
+**Autonomes Terminal:** ein Schalter am Terminal mit Folgen. Autonome Fahrzeuge brauchen laut [R19](research/R19-fuhrpark.md) eine abgesperrte Fläche. Lkw und Menschen dürfen dort nicht quer durchfahren, das Tor muss an den Rand.
+
+**Zeichnen: Ecken statt Kästchen.** Ein festes Raster passt schlecht zu schrägen Kaimauern, wie sie in Hamburg überall vorkommen: Container stünden schief zur Kante. Besser zieht man die Fläche mit Eckpunkten auf, sie rastet an Kai, Straße und Nachbarzone ein, und die Stellplätze richten sich an der Kante aus. Danach lassen sich Stücke anfügen oder herausschneiden, bis hinunter zum einzelnen Stellplatz. Eine Pinselfunktion ist möglich.
+
+**Wünsche von Betrieben** nennen Bedingungen in Hektar, Metern Kai oder Dockmaßen. Sie stehen als Liste zum Abhaken an der Anfrage und zählen beim Ziehen live mit: „1,4 von 2 ha“.
 
 ## 4. Betrieb
 
@@ -190,19 +227,20 @@ Dazu Ansichten, die Probleme erklären: Auslastung der Kaie, Verkehrsdichte, Fü
 | Gerät | Woran man es erkennt | Stärke | Schwäche | Je Brücke |
 |---|---|---|---|---|
 | Reach Stacker | wie ein Teleskoplader mit Greifer | billig, flexibel, auch für die Bahn | breite Fahrwege | nicht gefunden |
-| Portalhubwagen | hoch und schmal, fährt über den Container | fährt und stapelt allein | viel Fläche | 3 bis 4 |
+| Portalhubwagen | hoch und schmal, fährt über den Container | fährt und stapelt allein | viel Fläche | 3 bis 3,5 |
 | Portalkran auf Reifen oder Schienen | kleine Containerbrücke im Lager | knapp doppelt so dicht | braucht Zugmaschinen dazu | etwa 3, dazu 6 Zugmaschinen |
 | Automatischer Lagerkran | Portalkran ohne Fahrer | am dichtesten, wenig Personal | kaum umzubauen | dazu 6 bis 7 autonome Fahrzeuge |
 
 Der Unterschied liegt also vor allem in der Fläche, weniger im Tempo.
 
-**So könnte man es steuern, ohne dass es zur Tabelle wird:**
+**So wird es gesteuert** (Punkt 1 bis 3 von Leon am 2026-12-27 angenommen, der Rest Vorschlag)**:**
 
 1. **Das Lagersystem wählt man an der Zone.** Damit steht fest, welche Fahrzeuge dort arbeiten. Gassen und Markierungen passen sich an.
 2. **Fahrzeuge gehören zu einem Terminal,** nicht zu einer einzelnen Aufgabe. Wer was fährt, regelt das Spiel. Ein Schalter erlaubt, dass sie nebenan aushelfen.
 3. **Ein Betriebshof ist ihr Zuhause.** Dort parken, tanken und laden sie und werden gewartet. Er ist ein platzierbarer Ort, an dem man seinen Fuhrpark stehen sieht.
-4. **Eine Zahl je Terminal zeigt, ob es reicht:** „Brücken warten 18 % der Zeit auf Fahrzeuge.“ Daneben steht ein Vorschlag, was fehlt.
-5. **Wartung läuft von selbst,** solange Werkstatt und Techniker reichen. Sonst fallen Fahrzeuge häufiger aus, und man sieht sie stehen.
+4. **Eine Zahl je Terminal zeigt, ob es reicht:** „Containerbrücken warten 18 % der Zeit.“ Daneben steht, was fehlt.
+   - Entscheidend ist laut [R19](research/R19-fuhrpark.md) die Rundfahrt: Doppelt so langer Weg heißt doppelt so viele Fahrzeuge. Gutes Layout spart also direkt Fahrzeuge.
+5. **Wartung läuft von selbst,** solange Werkstatt und Techniker reichen. Startwerte aus R19: 10 bis 15 % der Fahrzeuge sind immer in Wartung, ein Werkstattplatz je 10 Fahrzeuge. Sonst fallen Fahrzeuge häufiger aus, und man sieht sie stehen.
 
 Dasselbe Muster gilt für Radlader, Stapler, Rangierloks und Schlepper.
 
@@ -309,7 +347,7 @@ Zwei getrennte Wege, damit jeder etwas anderes leistet:
 **Entschieden 2026-12-27**
 
 - **Fremde Betriebe ansiedeln statt verpachten.** Terminals baut und betreibt der Spieler. Für Werft, Kieswerk oder Raffinerie weist er ein Grundstück aus, der Betrieb zieht ein, zahlt und bringt eigene Fracht mit. Das entspricht den Industriezonen in Cities: Skylines, und niemand muss eine KI bauen lassen, die ein Terminal plant.
-- **Große Bauteile setzt der Spieler, den Rest der Betrieb (Vorschlag, offen).** Für eine Werft weist man das Grundstück aus und platziert darauf selbst, was den Hafen prägt: Trockendock, Schwimmdock, Kai. Hallen, Krane und Kleinkram ergänzt die Werft. Die Größe des Docks bestimmt, welche Schiffe kommen und wie viel Pacht fließt.
+- **Große Bauteile setzt der Spieler, den Rest der Betrieb (entschieden).** Für eine Werft weist man das Grundstück aus und platziert darauf selbst, was den Hafen prägt: Trockendock, Schwimmdock, Kai. Hallen, Krane und Kleinkram ergänzt die Werft. Die Größe des Docks bestimmt, welche Schiffe kommen und wie viel Pacht fließt.
   - Will der Betrieb wachsen, stellt er eine Anfrage: „Wir möchten Schiffe bis 300 m annehmen und brauchen ein größeres Dock.“ Der Spieler sagt ja, nein oder schiebt es an eine andere Stelle.
   - Betriebe bauen sichtbar mit Baustelle, der Spieler selbst baut sofort.
   - Dasselbe gilt für Anleger und Tanks einer Raffinerie oder das Förderband eines Kieswerks.
@@ -508,9 +546,9 @@ Bewusst später: weitere Hafenarten in voller Tiefe, Personal im Detail, Steuern
 Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung beim Look, Mehrspieler, Pleite, erste Maps und die Rolle fremder Betriebe.
 
 1. **Zeit:** Synchron anfangen und den Abstand der Uhren später ausprobieren (Abschnitt 9)?
-2. **Fortschritt:** Meilensteine und Skilltree getrennt, wie in Abschnitt 5?
-3. **Große Bauteile fremder Betriebe:** Setzt der Spieler Docks und Anleger selbst (Abschnitt 6)?
-4. **Fuhrpark:** Fahrzeuge je Terminal mit Betriebshof (Abschnitt 4)?
+2. **Zonen:** Terminal mit Teilflächen, Zeichnen mit Ecken statt Kästchen (Abschnitt 3)?
+3. **Texte:** Freigabe des Leitfadens, Anrede und Sprecher in der Einführung ([TEXTE.md](TEXTE.md))?
+4. **Fortschritt:** Bedingungen der Meilensteine im Einzelnen (Abschnitt 5)?
 5. **Abrechnung:** pro Schiff bei der Abfahrt (Abschnitt 6)? Nach dem Research.
 6. **Tempostufen:** Startwerte 1, 5, 15, 30, wird laufend getestet.
 7. **Koop:** offiziell 4, das Limit ist nur eine Einstellung, Technik von Anfang an mit 8 testen?
