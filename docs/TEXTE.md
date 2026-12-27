@@ -125,13 +125,13 @@ E und die letzten beiden Seiten von G hat Leon im Chat noch nicht gesehen.
 >
 > Wir bräuchten deshalb ein Dock mit mindestens 220 Metern Länge und zusätzlich etwa zwei Hektar Fläche für Werkstatt und Material. Ob es ein Trockendock oder ein Schwimmdock wird, ist für uns zweitrangig. Sehen Sie eine Möglichkeit, unser Gelände entsprechend zu erweitern? Dass die Pacht dadurch steigt, ist uns bewusst.
 >
-> Da die Reederei selbst planen muss, bräuchten wir bis Tag 60 eine Antwort von Ihnen.
+> Da die Reederei selbst planen muss, bräuchten wir bis Ende Juni eine Antwort von Ihnen.
 >
 > Mit freundlichen Grüßen
 > Karin Behrens
 > Werft Behrens
 
-Darunter als Liste: ☐ Dock ab 220 m · ☐ 2 ha zusätzliche Fläche · Frist Tag 60 · Pacht +18 Tsd. € pro Tag
+Darunter als Liste: ☐ Dock ab 220 m · ☐ 2 ha zusätzliche Fläche · Frist Ende Juni · höhere Pacht pro Monat
 
 **E · Post einer großen Reederei, förmlich**
 
@@ -141,7 +141,7 @@ Darunter als Liste: ☐ Dock ab 220 m · ☐ 2 ha zusätzliche Fläche · Frist 
 >
 > in den vergangenen Wochen konnten unsere Schiffe Ihren Hafen mehrfach nicht pünktlich verlassen. Von den letzten zehn Abfahrten waren sieben verspätet, im Durchschnitt um fünf Stunden. Für uns ist das ein ernstes Problem, weil die Schiffe dadurch auch ihre Liegeplätze in den folgenden Häfen verpassen.
 >
-> Wir arbeiten gern mit Ihnen zusammen und würden das auch in Zukunft gern tun. Sollte sich die Situation bis Tag 84 allerdings nicht deutlich verbessern, werden wir den Vertrag kündigen und mit unseren Schiffen stattdessen Rotterdam anlaufen.
+> Wir arbeiten gern mit Ihnen zusammen und würden das auch in Zukunft gern tun. Sollte sich die Situation bis Ende August allerdings nicht deutlich verbessern, werden wir den Vertrag kündigen und mit unseren Schiffen stattdessen Rotterdam anlaufen.
 >
 > Mit freundlichen Grüßen
 > Henrik Maas

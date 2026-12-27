@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 13 · 2026-12-27 · Arbeitstitel
+Entwurf 14 · 2026-12-27 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -192,6 +192,17 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 - **Monate statt Tage.** 25 Tage in 20 Spielstunden klingt nach sehr wenig, 25 Monate wären etwas anderes. Verträge dann über ein oder zwei Jahre, vielleicht auch unbefristet.
 - **Jeder Container mit Start und Ziel** wäre weiterhin schön.
 
+### Planungssession 2026-12-27, achtes Diktat (Leon)
+
+**Entschieden**
+
+- **Verträge** genau wie vorgeschlagen: unbefristet als Normalfall, Sonderaufträge, Entwicklung durch Anfragen, Verlust in Stufen (Abschnitt 6).
+- **Mindestrechner:** Der größte Superhafen muss auf 8 GB nicht laufen. Man soll dort aber ohne Probleme weit spielen können.
+
+**Zum Ausprobieren, nicht endgültig**
+
+- **Ein Tag zählt als ein Monat** (Abschnitt 9). Leon ist damit nicht ganz zufrieden. Es wird so gebaut, dass man es ändern kann, und in der ersten spielbaren Fassung beurteilt.
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.
@@ -370,11 +381,44 @@ Zwei getrennte Wege, damit jeder etwas anderes leistet:
 | Es schaltet frei | ein bis drei neue Felder nach Wahl, größere Schiffsklassen, neue Hafenarten | bessere und größere Geräte, Automatisierung, Drohnen, autonome Fahrzeuge |
 | Reihenfolge | fest | frei wählbar |
 
-- **Namen der Stufen, z. B.:** Anleger, Kleiner Hafen, Regionalhafen, Seehafen, Großhafen, Welthafen, Welttor.
-- **Bedingung ist eine Mischung:** Umschlag plus Ruf plus eine Bewährungsprobe, etwa zehn Schiffe hintereinander pünktlich abfertigen. Geld zählt nicht mit, sonst belohnt man Sparen statt Bauen.
-- **Umschlag in Punkten statt Tonnen.** Sonst gewinnt immer, wer Erz umschlägt, und ein Kreuzfahrthafen käme nie voran.
 - **Deko ist von Anfang an frei.** Wer schön bauen will, soll nicht erst Container stapeln müssen.
 - **Größere Versionen** ersetzen ein Gerät an Ort und Stelle, wo es passt. Wo nicht, muss umgebaut werden, z. B. weil die Kaimauer zu schwach für die neue Brücke ist.
+
+### Meilensteine im Einzelnen (💬 Vorschlag 2026-12-27)
+
+Leitgedanke: **Jede Stufe bringt ein neues Rätsel, nicht nur größere Zahlen.** Die Stunden sind Zielwerte zum Abstimmen, keine Messung.
+
+| Stufe | etwa nach | Schiffe bis | Neu dazu | Das neue Rätsel |
+|---|---|---|---|---|
+| 1 Anleger | Start | 90 m | Fischkutter, Kies, Stückgut, Mobilkran, Radlader, Lkw | Schiff, Kran, Lager und Straße hängen zusammen |
+| 2 Kleiner Hafen | 1 bis 2 h | 130 m | Holz, Stahl, erste Container mit Reach Stacker, kleine Fähre, Gleisanschluss | mehrere Ladungen auf wenig Platz, die erste Bahn |
+| 3 Regionalhafen | 5 h | 200 m | Schlepper und Lotsen, Containerdienste in der Region, Neuwagen, Getreide mit Silo, kleine Werft | Terminals trennen, Verkehr entflechten |
+| 4 Seehafen | 10 h | 300 m | Containerbrücken, Portalhubwagen, Tanklager, Kreuzfahrt, großes Dock | Wassertiefe, Sicherheitsabstände, Wellen von Passagieren |
+| 5 Großhafen | 20 h | 370 m | Lagerkrane auf Schienen, Erz und Kohle im großen Stil, Raffinerie, Marine | Bahn und Binnenschiff müssen die Straße entlasten |
+| 6 Welthafen | 40 h | 400 m | größte Containerbrücken, automatische Terminals, Flüssiggas | alte Terminals erneuern, während der Betrieb läuft |
+| 7 Superhafen | 80 h | 400 m, mehrere gleichzeitig | Dock für 400-m-Schiffe, letzte Ausbaustufen | alles zusammen im Fluss halten |
+
+**So steigt man auf: eine Zahl und eine Probe**
+
+- **Hafenpunkte** sammeln sich aus allem, was der Hafen gut macht: abgefertigte Schiffe, Fahrgäste, Pünktlichkeit, angesiedelte Betriebe. Das ist die Mischung, die Leon wollte, in einer einzigen Anzeige. Gezählt wird Leistung, nicht Gewicht, sonst gewinnt immer das Erz. Geld zählt nicht mit, sonst belohnt man Sparen statt Bauen.
+- **Bewährungsprobe,** eine je Stufe, passend zum gelernten Rätsel. Ohne Zeitdruck, beliebig oft wiederholbar, bei Misserfolg verliert man nichts:
+
+| Aufstieg zu | Probe |
+|---|---|
+| Kleiner Hafen | drei Schiffe hintereinander pünktlich |
+| Regionalhafen | zwei Schiffe gleichzeitig abfertigen, eine Ladung davon mit der Bahn abfahren |
+| Seehafen | zehn Schiffe hintereinander pünktlich, aus mindestens drei Frachtarten |
+| Großhafen | ein Schiff über 280 m pünktlich abfertigen, ohne dass ein anderes warten muss |
+| Welthafen | ein Jahr lang mindestens die Hälfte der Ladung mit Bahn oder Binnenschiff bewegen |
+| Superhafen | ein 400-m-Schiff in höchstens 36 Stunden, während der übrige Hafen pünktlich bleibt |
+
+- **Erreichtes bleibt.** Man steigt nie wieder ab.
+- **Dazwischen passiert auch etwas:** Skillpunkte gibt es alle paar Hafenpunkte, nicht nur beim Aufstieg. Sonst wäre zwischen 20 und 40 Stunden lange Ruhe.
+- **Im freien Modus** sind alle Stufen offen.
+
+**Mindestrechner:** 💬 Ziel ist, dass 8 GB und RTX 2060 bis einschließlich **Großhafen** reichen, also etwa bis zur heutigen Größe von Hamburg bei niedrigen Einstellungen und 30 Bildern pro Sekunde. [R05](research/R05-technik.md) schätzt dort 470 bis 1.150 Fahrzeuge und Geräte gleichzeitig, der Mindestrechner soll 500 bis 1.000 tragen. Das ist knapp und noch nicht gemessen.
+
+**Neu gegenüber dem ersten Vorschlag:** Umschlag und Ruf waren zwei getrennte Bedingungen, jetzt stecken beide in den Hafenpunkten. „Welttor“ heißt „Superhafen“, weil Leon das Wort selbst benutzt.
 
 ## 6. Geld und Reedereien
 
@@ -384,7 +428,7 @@ Zwei getrennte Wege, damit jeder etwas anderes leistet:
 - Reedereien haben Ansprüche und ein Gedächtnis: Pünktlichkeit bringt bessere Verträge, Verspätung kostet Ladung.
 - Einfach halten: eine verständliche Übersicht je Bereich, keine Buchhaltung.
 
-### 💬 Vorschlag 2026-12-27: Verträge ohne Papierkram
+### Verträge ohne Papierkram (entschieden 2026-12-27)
 
 Grundsatz: **Ein Vertrag endet, weil etwas passiert ist, nicht weil eine Frist abläuft.**
 
@@ -580,7 +624,9 @@ Beispiel auf der höchsten Stufe (Faktor 30). Das große Schiff liegt für den S
 - **Wirtschaft in Tagen statt Monaten.** Bei Faktor 30 dauert ein Spieljahr über 290 Stunden. Verträge, Pacht, Bauzeiten, Forschung und Wachstum müssen deshalb in Tagen gerechnet werden. Dasselbe gilt für Jahreszeiten und Abnutzung: In echten Zeiträumen würde man Rost nie entstehen sehen.
 - **Simulation:** Jede Stufe muss zu denselben Ergebnissen führen, samt Staus. Sie darf deshalb nicht vom Bild abhängen.
 
-### 💬 Vorschlag 2026-12-27: Ein Tag zählt als ein Monat
+### Ein Tag zählt als ein Monat (wird ausprobiert, Leon 2026-12-27)
+
+Leon ist damit nicht ganz zufrieden und will es im Spiel beurteilen. Die Länge des Monats bleibt deshalb eine einzelne Einstellung.
 
 Uhr, Sonne, Krane und Fahrzeuge bleiben synchron, wie bisher geplant. Nur der Kalender zählt anders: **Nach jeder Nacht beginnt der nächste Monat.** Cities: Skylines 2 macht das genauso ([R04](research/R04-vergleichsspiele.md)). Anzeige: „März, Jahr 2 · 14:30 Uhr“.
 
@@ -629,10 +675,10 @@ Bewusst später: weitere Hafenarten in voller Tiefe, Personal im Detail, Steuern
 
 Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung beim Look, Mehrspieler, Pleite, erste Maps und die Rolle fremder Betriebe.
 
-1. **Zeit:** Zählt ein Tag als ein Monat (Abschnitt 9)?
-2. **Verträge:** unbefristet als Normalfall, Verlust in vier Stufen (Abschnitt 6)?
+1. **Zeit:** Ein Tag zählt als ein Monat, wird in der ersten spielbaren Fassung beurteilt (Abschnitt 9).
+2. **Skilltree:** Zweige und Inhalt (Abschnitt 5)?
 3. **Texte:** Stil ist freigegeben, offen sind nur Beispiel E und der Schluss von G ([TEXTE.md](TEXTE.md)).
-4. **Fortschritt:** Bedingungen der Meilensteine im Einzelnen (Abschnitt 5)?
+4. **Fortschritt:** Passen die sieben Stufen und die Bewährungsproben (Abschnitt 5)?
    - Aus dem Research R04 und R05 dazugekommen: Darf ein Räumfahrzeug einen festgefahrenen Stau auflösen? Fallen alte Fahrzeuge aus? Richtet sich das Tempo im Koop nach dem langsamsten Rechner?
 5. **Abrechnung:** pro Schiff bei der Abfahrt (Abschnitt 6)? Nach dem Research.
 6. **Tempostufen:** Startwerte 1, 5, 15, 30, wird laufend getestet.
