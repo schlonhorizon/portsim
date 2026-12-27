@@ -154,7 +154,7 @@ Quelle [Q13], Summe gerundet. Duisburg addiert Schiff, Bahn und Lkw, Seehäfen z
 | Hamburg, Seeschiffe, ältere Angabe | rund 9.000 [Q15] | 25 | Jahre passen nicht zusammen |
 | Duisburg, Schiffe | über 20.000 [Q13f] | 55 | Binnenschiffe |
 
-Für jede Zeile gibt es nur eine Quelle. Dazu fahren in Duisburg etwa 25.000 Züge im Jahr [Q13f], also fast 70 am Tag. Hamburg nennt über 2.300 Güterzüge pro Woche [Q15b, ältere Angabe], also rund 330 am Tag.
+Für jede Zeile gibt es nur eine Quelle. Dazu fahren in Duisburg etwa 25.000 Züge im Jahr [Q13f], also fast 70 am Tag. In Hamburg sind es laut Hafenbahn rund 210 am Tag, siehe [R13](R13-bahn-und-strasse.md). Eine ältere Quelle nennt über 2.300 pro Woche, also rund 330 am Tag [Q15b]. Es gilt die Hafenbahn (korrigiert 2026-12-27).
 
 **Die Überraschung:** Im Schnitt bewegt ein Seeschiff nur 13.000 bis 16.000 t je Anlauf. Die Riesen prägen das Bild, aber die Masse der Anläufe sind kleinere Schiffe.
 

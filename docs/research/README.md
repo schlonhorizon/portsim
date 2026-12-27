@@ -39,7 +39,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 
 **Ergebnis des Probelaufs (2026-12-27):** R01 bis R03 sind brauchbar und tief genug, eine Nachrecherche ist nicht nötig. Gegenproben sind teils unvollständig, das steht jeweils im Dokument. Die offenen Punkte sind auf andere Aufträge verteilt oder bewusst weggelassen, siehe AUFTRAEGE.md, „Aus dem Probelauf“. Neu sind Regel 12 und Auftrag R19.
 
-**Als Nächstes (Vorschlag, 2026-12-27 abends):** R12, R13 und R16, weil das Fundament davon am meisten abhängt. Dazu der zweite Durchgang von R15 mit den Sonderbauwerken. Danach das Fundament auf Papier und die übrigen Aufträge aus Welle 2.
+**Als Nächstes (Vorschlag, 2026-12-27 spätabends):** R12, R13, R15 und R16 liegen vor. Zweiter Durchgang für R12 und R16, danach die übrigen Aufträge aus Welle 2. Offene Fragen an Leon stehen gesammelt in [FRAGEN.md](FRAGEN.md).
 
 **Ursprüngliche Reihenfolge:** Zuerst R01, R02 und R03 als Probelauf. Danach prüfen, ob Tiefe und Gliederung stimmen, und die Regeln wenn nötig anpassen. Erst dann der Rest. R04 und R05 sind unabhängig und können jederzeit laufen. R18 fasst zusammen und kommt zuletzt.
 

@@ -737,6 +737,8 @@ Bewusst später: weitere Hafenarten in voller Tiefe, Personal im Detail, Steuern
 
 ## 12. Offene Entscheidungen
 
+Fragen, die aus dem Research kommen, stehen sortiert in [research/FRAGEN.md](research/FRAGEN.md).
+
 Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung beim Look, Mehrspieler, Pleite, erste Maps und die Rolle fremder Betriebe.
 
 1. **Zeit:** Ein Tag zählt als ein Monat, wird in der ersten spielbaren Fassung beurteilt (Abschnitt 9).
