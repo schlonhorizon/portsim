@@ -2,7 +2,7 @@
 
 Stand 2026-12-27 · Bearbeitet von Claude · Auftrag: [AUFTRAEGE.md](AUFTRAEGE.md), Regeln: [README](README.md)
 
-Erster Durchgang, das Webkontingent ist aufgebraucht. Die großen Frachtschiffe sind gut belegt. Bei Küstenschiffen, Fähren und Arbeitsschiffen fehlen noch Maße, und die Gegenprobe ist nur teilweise erledigt. Was offen ist, steht in Abschnitt 11.
+Fertig nach zwei Durchgängen. Von 100 Schiffen fehlen nur noch 2 ganz ohne Maße. Was offen ist, steht in Abschnitt 11.
 
 **Lesehilfe**
 
@@ -16,14 +16,15 @@ Erster Durchgang, das Webkontingent ist aufgebraucht. Die großen Frachtschiffe 
 
 ## 1. Kurzfassung
 
-- **400-m-Schiffe früh zu zeigen ist realistisch.** Wilhelmshaven wurde 2017 von einem 400 m langen Schiff mit 19.100 TEU angelaufen [Q31]. Selbst 2024 schlug der Hafen erst rund 0,84 Mio. TEU um [Q30], etwa ein Zehntel von Hamburg. Entscheidend sind Tiefe und Kai, nicht die Größe des Hafens.
+- **400-m-Schiffe früh zu zeigen ist realistisch.** Wilhelmshaven wurde 2017 von einem 400 m langen Schiff mit 19.100 TEU angelaufen [Q31]. Im selben Jahr schlug der Hafen nur rund 0,55 Mio. TEU um [Q86], etwa ein Fünfzehntel des heutigen Hamburg (Ableitung). Entscheidend sind Tiefe und Kai, nicht die Größe des Hafens.
 - **Was der Spieler dafür braucht:** rund 430 m Kai, 17 m Wasser bei halber Ladung oder 18 bis 19 m bei voller, und Krane mit fast 70 m Auslage (Ableitung, Abschnitt 3).
 - **Die meisten Containerschiffe sind viel kleiner.** Im Schnitt fasst ein Schiff rund 4.500 TEU (Ableitung aus 35,2 Mio. TEU auf 7.751 Schiffen [Q39]). Kommen nur Riesen, wirkt der Hafen falsch.
 - **Teilbeladen heißt nicht überall dasselbe.** Ein leeres Containerschiff liegt noch auf 80 % seines vollen Tiefgangs, ein leerer Tanker oder Erzfrachter nur auf 50 % [Q1]. Bei Massengut bringt Leichtern also viel, bei Containern wenig.
-- **Die 53 m der Köhlbrandbrücke entsprechen einem Schiff von etwa 360 m Länge und 43 m Breite.** Es ragt voll beladen rund 50 m und leer rund 54 m aus dem Wasser (Ableitung). Damit ist die offene Frage aus [R15] beantwortet.
-- **100 Schiffe brauchen nur 88 Rümpfe,** der Rest sind Varianten mit anderer Farbe, Kranen oder Ladung (Abschnitt 4).
-- **Fünf Reedereien halten rund zwei Drittel der Containerflotte** [Q36]. Fast die Hälfte aller Container gehört aber Vermietern [Q41]. Deshalb ist ein Stapel nie einfarbig.
-- **Containerfarben:** Rotbraun dominiert, danach kommen helle Töne, Orange und Blau. Gezählt an drei Fotos, also ein Anhaltspunkt (Abschnitt 8).
+- **Die 53 m der Köhlbrandbrücke entsprechen einem Schiff von etwa 360 m Länge und 43 m Breite.** Es ragt voll beladen rund 50 m und leer rund 54 m aus dem Wasser (Ableitung). Mit Sicherheitsabstand passt es nur voll beladen und nur ganz knapp. Die 400-m-Klasse ragt 65 bis 68 m heraus und kommt nicht durch.
+- **100 Schiffe brauchen nur 87 Rümpfe,** der Rest sind Varianten mit anderer Farbe, Kranen oder Ladung (Abschnitt 4).
+- **Schiffe fahren langsamer, als sie könnten.** Große Massengutfrachter sind für 14 bis 16 kn gebaut und fuhren 2018 im Schnitt rund 10 kn, also knapp 20 km/h [Q82, Q83].
+- **Fünf Reedereien halten rund zwei Drittel der Containerflotte** [Q36]. Fast die Hälfte aller Container gehört aber Vermietern [Q41]. Deshalb ist ein Stapel selten einfarbig.
+- **Containerfarben:** Rotbraun dominiert, danach kommen Blau, helle Töne, Gelb und Orange. Gezählt an sechs Fotos, also ein Anhaltspunkt (Abschnitt 8). MSC bringt viel Gelbbeige ins Bild.
 - **Verfremden ist der sichere Weg.** Leon hat das am 2026-12-25 schon so festgelegt ([VORGEHEN.md](../VORGEHEN.md)). Der erste Euro Truck Simulator machte es genauso [Q55].
 
 ## 2. Schiffsklassen
@@ -33,17 +34,19 @@ Erster Durchgang, das Webkontingent ist aufgebraucht. Die großen Frachtschiffe 
 - **[Q1]** nennt Werte, die 95 % der Schiffe dieser Größe nicht überschreiten. Das sind also eher große Exemplare, **keine Durchschnitte.** Gut für die Frage „Passt es?“, etwas zu groß für ein typisches Modell.
 - **[Q2]** nennt je Klasse das größte Maß jeder Spalte. Länge und Tiefgang müssen nicht vom selben Schiff stammen.
 
-Das Alter ist ein Nachteil: Schiffe ab etwa 2015 stehen dort nicht drin. Dafür gibt es unten Einzelbeispiele.
+Das Alter ist ein Nachteil: Die Tabellen in [Q1] beruhen auf Schiffsdaten von 2004 und 2006. Neuere Schiffe stehen dort nicht drin. Dafür gibt es unten Einzelbeispiele.
 
 ### Container
 
 | Klasse | Größe | Länge × Breite × Tiefgang in m | Tempo | Besonderheit | Quelle |
 |---|---|---|---|---|---|
 | Kleiner Feeder | 10.000 dwt, etwa 800 TEU | 147 × 23,3 × 8,3 | n. g. | oft mit eigenen Kranen | [Q1, Q42b] |
-| Feeder | 20.000 dwt, etwa 1.600 TEU | 187 × 28,7 × 10,4 | n. g. | verteilt vom großen in kleine Häfen | [Q1] |
+| Feeder | 20.000 dwt, etwa 1.600 TEU | 187 × 28,7 × 10,4 | 19 kn (35 km/h) | verteilt vom großen in kleine Häfen | [Q1, Q82] |
+| Moderner Feeder, Eco Maestro | 1.170 TEU | 148 × rund 25 × n. g. | 14 bis 14,5 kn (26 bis 27 km/h) | Brücke ganz vorn, fährt mit Methanol | [Q79] |
 | Großer Feeder | 30.000 dwt, etwa 2.400 TEU | 216 × 32,4 × 11,9 | n. g. | passt gerade noch durch die alten Panamaschleusen° | [Q1] |
-| Panamax | bis 5.000 TEU | 290 × 32,2 × 13,2 | n. g. | lang und schmal, wirkt dadurch altmodisch | [Q2] |
+| Panamax | bis 5.000 TEU | 290 × 32,2 × 13,2 | 25 kn (46 km/h) bei 5.000 bis 8.000 TEU | lang und schmal, wirkt dadurch altmodisch | [Q2, Q82] |
 | Post-Panamax | 100.000 dwt | 361 × 43,2 × 14,9 | n. g. | | [Q1] |
+| Kühlcontainerschiff, Cap San Nicolas | 9.814 TEU | 333,2 × 48,2 × 14,4 | n. g. | 2.100 Anschlüsse für Kühlcontainer. Andere Seiten nennen 8.750 oder 9.669 TEU | [Q78] |
 | New Panamax | 13.000 TEU | 366 × 49 × 15,2 | n. g. | größtes Maß der neuen Panamaschleusen | [Q2] |
 | E-Klasse, 2006 | 14.770 TEU | 397,7 × 56,4 × 15,5 | 25,5 kn (47 km/h) | schon 2006 fast 400 m lang | [Q7] |
 | Triple-E | 18.270 TEU | 399,2 × 59 × 16 | n. g. | zweite Serie 20.568 TEU und 17 m Tiefgang | [Q8] |
@@ -62,10 +65,12 @@ Das Alter ist ein Nachteil: Schiffe ab etwa 2015 stehen dort nicht drin. Dafür 
 |---|---|---|---|---|
 | Handysize | 30.000 t | 173 × 23 × 9,9 | Getreide, Dünger, Holz, Stahl. Hat eigene Krane | [R03] |
 | Große Seen | 25.000 t | 226 × 24 × 8 | Erz und Getreide in Nordamerika | [Q2] |
+| Supramax | 63.500 t | 200 × 32,2 × bis 13,3 | wie Handysize. Fünf Luken, vier Krane mit je 30 t, vier Greifer mit je 12 m³ | [Q71] |
 | Panamax | 70.000 t | 236 × 32,2 × 12 | Kohle, Getreide | [Q2] |
+| Selbstentlader, CSL Tecumseh | 71.319 t | 228,6 × 32,3 × 13,5 | löscht über einen eigenen 80 m langen Ausleger [Q72b] | [Q72] |
 | Capesize | 150.000 t | 294 × 45,9 × 17,5 | Erz, Kohle | [Q2] |
 | New Panamax | 180.000 t | 366 × 49 × 15,2 | selten | [Q2] |
-| Chinamax | 400.000 t | 365 × 65 × 22 | Erz | [Q2] |
+| Chinamax | 400.000 t | 365 × 65 × 22, gebaute Valemax 362 × 65 × 23 | Erz | [Q2, Q81] |
 
 Die Näherungsformel in [R03], Abschnitt 5, passt dazu: Für 75.000 t ergibt sie 233 × 35 × 13,7 m, für 175.000 t 288 × 46 × 17,2 m.
 
@@ -95,7 +100,14 @@ Die Näherungsformel in [R03], Abschnitt 5, passt dazu: Für 75.000 t ergibt sie
 | Höegh Aurora | 9.100 Autos | 199,9 × 37,6 × 10,8 | 14 Decks [Q10b], Rampe trägt bis 375 t [Q10c] | [Q10] |
 | BYD Shenzhen | 9.200 Autos | 219,9 × 37,7 × 9 | 16 Decks, 18,5 kn (34 km/h) | [Q11] |
 | Grimaldi, bestellt | 11.500 Autos | 230 × 40 × n. g. | wäre das größte | [Q62] |
+| Con-Ro, Atlantic Star | rund 3.800 TEU, 28.900 m² Fahrzeugdeck, 1.307 Autos | 296 × 37,6 × 11,5 | vorn und oben Container, innen Fahrzeuge°, 18 kn (33 km/h) | [Q73] |
+| Nachtfähre, Stena Britannica | 1.200 Gäste, 5.500 m Ladespur | 240 × 32 × 6,65 | 22 kn (41 km/h) | [Q65] |
+| Inselfähre, Reederei Norden-Frisia 2015 | 1.340 Gäste, 60 Autos | 74,3 × 13,4 × 1,75 | 12 kn (22 km/h), in flachem Wasser 8 kn (15 km/h) | [Q66] |
+| Elektrischer Katamaran, Frisia E-Kat | 150 Gäste | 32,3 × 9,6 × n. g. | 16 kn (30 km/h). 30 Minuten Fahrt, dann rund 28 Minuten laden, etwa acht Fahrten am Tag | [Q67] |
 | Europa 2 | 516 Gäste | 225,6 × 26,7 × 6,3 | klein und flach | [Q16] |
+| Viking Longship | 190 Gäste | 135 × 11,45 × 1,6 | Flusskreuzfahrt, 20 bis 21 km/h | [Q77] |
+| Hanseatic nature | 230 Gäste | 138,2 × 22 × 5,6 | Expedition | [Q76] |
+| Mein Schiff 4 | 2.506 Gäste | 293 × 35,8 × 8,05 | 21,7 kn (40 km/h) | [Q75] |
 | AIDAnova | 5.252 bis 6.654 Gäste | 337 × 42 × 8,8 | | [Q14] |
 | Queen Mary 2 | 2.695 Gäste | 345 × 41 × 10,3 | 26 kn (48 km/h), schneller als fast alles andere | [Q15] |
 | Oasis-Klasse | rund 5.400 bis 6.700 Gäste | 361,8 × 47 × 9,3 | 72 m über Wasser. An der breitesten Stelle 64,9 m | [Q13] |
@@ -107,12 +119,17 @@ Die Näherungsformel in [R03], Abschnitt 5, passt dazu: Für 75.000 t ergibt sie
 
 | Schiff | Größe | Länge × Breite × Tiefgang in m | Besonderheit | Quelle |
 |---|---|---|---|---|
+| Küstenfrachter, Damen 3850 | 3.800 dwt | 89,7 × 12,5 × 5,48 | ein Laderaum von 62,5 × 10,1 × 8,4 m für fast alles, neun Mann Besatzung, 11,8 kn (22 km/h) | [Q63] |
 | Stückgut, klein | 5.000 dwt | 118 × 18,5 × 7,4 | | [Q1] |
 | Stückgut, mittel | 10.000 dwt | 145 × 22,6 × 9,3 | | [Q1] |
 | Mehrzweckschiff | 12.400 dwt | 147 × 22,8 × 8,2 | zwei Krane mit je 250 t, 842 TEU | [Q17] |
 | Schwergutschiff | 14.350 dwt | 153,4 × 23,2 × 9,1 | zwei Krane mit je 400 t, einer mit 80 t | [Q18] |
+| Kühlschiff, Baltic Winter | n. g. | 156,5 × 23 × 9,5 | vier Krane mit je 18 t, 21,4 kn (40 km/h). Ein neueres mit 165 m trägt zusätzlich 249 große Kühlcontainer [Q80b] | [Q80] |
 | BOKA Vanguard | 116.173 dwt | 275 × 79 × 11 | senkt sich auf 31 m ab und nimmt ganze Plattformen huckepack | [Q19] |
 | Thialf | | 201,6 × 88,4 × rund 12 | schwimmender Kran, 14.200 t, 144 m hoch | [Q20] |
+| Errichterschiff Voltaire | Kran 3.200 t | 169,3 × 60 × 7,5 | hebt sich auf rund 130 m langen Beinen aus dem Wasser, Deck 7.000 m², 11,5 kn (21 km/h) | [Q69] |
+| Errichterschiff Sea Installer | Kran 900 t | 132 × 39 × 5,8 | die kleinere Klasse | [Q69b] |
+| Eisenbahnfähre Transcontainer I | | 104,2 × 18,7 × 5,2 | alt und klein, eine moderne wurde nicht gefunden | [Q74] |
 
 ### Binnenschiffe
 
@@ -130,23 +147,47 @@ Ein Verband mit sechs Leichtern ist mit 280 m länger als ein Panamax-Frachter. 
 
 ### Schiffe, die im Hafen arbeiten
 
-Hafenfähre Typ 2000: 29,95 × 8,15 × 1,7 m, 250 Fahrgäste, 12 kn (22 km/h), ein Mann Besatzung [Q28]. Wegen der Form heißt sie auch „Bügeleisen“ [Q28b]. Schlepper, Löschboote, Polizei, Zoll, Lotsen und Bunkerschiffe stehen mit Maßen in [R10], Abschnitt 4.
+| Schiff | Länge × Breite × Tiefgang in m | Besonderheit | Quelle |
+|---|---|---|---|
+| Barkasse | 18 × 4,15 × 1,44 | 70 Fahrgäste. Eine zweite misst 17,65 × 3,72 × 1,36 m, eine alte von 1930 nur 14,7 × 2,6 × 1,2 m | [Q64] |
+| Hafenfähre Typ 2000 | 29,95 × 8,15 × 1,7 | 250 Fahrgäste, 12 kn (22 km/h), ein Mann Besatzung. Heißt wegen der Form auch „Bügeleisen“ [Q28b] | [Q28] |
+| Saugbagger, mittel (Shoalway) | 90 × 19 × 5,9 | 4.500 m³ Laderaum, 11 kn (20 km/h) | [Q68] |
+| Saugbagger, größter (Cristóbal Colón) | 223 × 41 × 15,15 | 46.000 m³, 18 kn (33 km/h) | [Q68b] |
+| Krabbenkutter | 15,5 × 4,7 × 1,6 | meist bis 20 m lang, neuere auch über 6 m breit | [Q70] |
+
+Ein Saugbagger ist also entweder so groß wie ein Küstenfrachter oder so groß wie ein Panamax-Frachter. Schlepper, Löschboote, Polizei, Zoll, Lotsen und Bunkerschiffe stehen mit Maßen in [R10], Abschnitt 4.
+
+### Tempo
+
+Zwei Werte sind zu unterscheiden: wofür ein Schiff gebaut ist und wie schnell es wirklich fährt.
+
+| Klasse | gebaut für | gefahren, Schnitt 2018 | 💬 Vorschlag: ein Wert fürs Spiel |
+|---|---|---|---|
+| Containerschiff, klein bis groß | 19 bis 25 kn [Q82], neue 14 bis 22 kn [Q9, Q29, Q79] | n. g. | 30 km/h |
+| Massengut, Öl | 14 bis 16 kn [Q82] | 9,2 bis 10,9 kn [Q83], nur Massengut | 20 km/h |
+| Kleiner Tanker, Küstenfrachter | 11,5 bis 11,8 kn [Q82, Q63] | n. g. | 20 km/h |
+| Autotransporter, Con-Ro | 18 bis 18,5 kn [Q11, Q73] | n. g. | 30 km/h |
+| Nachtfähre, Kreuzfahrt, Kühlschiff | 21 bis 22 kn [Q65, Q75, Q80] | n. g. | 35 km/h |
+| Saugbagger, Errichterschiff | 11 bis 11,5 kn [Q68, Q69] | n. g. | 20 km/h |
+
+Die Spielwerte liegen bewusst unter dem Bauwert. Sie gelten auf See. In Zufahrt und Hafen bestimmt das Fahrwasser das Tempo, siehe [R12](R12-wasser-und-hafenbau.md).
 
 ## 3. Was der Hafen dafür braucht
 
-**Alle Werte in dieser Tabelle sind abgeleitet.** Rechenweg und Annahmen stehen darunter. [R12](AUFTRAEGE.md) soll die Faustregeln prüfen.
+**Alle Werte in dieser Tabelle sind abgeleitet.** Rechenweg und Annahmen stehen darunter. [R12](R12-wasser-und-hafenbau.md) hat die Faustregeln geprüft und hält die Tabelle für gültig.
 
 | Schiff | Tiefe, voll | Tiefe, halb voll | Kai | Containerreihen | Auslage des Krans | Höhe über Wasser, voll bis leer |
 |---|---|---|---|---|---|---|
-| Kleiner Feeder | 9,1 m | 8,2 m | 159 m | 9 | 29 m | 37 bis 39 m |
-| Feeder | 11,4 m | 10,3 m | 202 m | 11 | 35 m | 41 bis 43 m |
+| Kleiner Feeder | 9,1 m | 8,2 m | 177 m | 9 | 29 m | 37 bis 39 m |
+| Feeder | 11,4 m | 10,3 m | 217 m | 11 | 35 m | 41 bis 43 m |
 | Großer Feeder | 13,1 m | 11,8 m | 233 m | 13 | 38 m | 43 bis 46 m |
 | Panamax, Container | 14,5 m | 13,1 m | 313 m | 13 | 38 m | n. g. |
 | Post-Panamax | 16,4 m | 14,8 m | 390 m | 17 | 49 m | 50 bis 54 m |
 | New Panamax | 16,7 m | 15,0 m | 395 m | 19 | 55 m | n. g. |
 | Triple-E | 17,6 m | 15,8 m | 431 m | 23 | 65 m | höchstens 68 m |
-| Evergreen A | 18,7 m | 16,8 m | 432 m | 24 | 68 m | höchstens 68 m |
-| Handysize | 10,9 m | 8,2 m | 187 m | | 29 m | n. g. |
+| Evergreen A | 18,7 m | 16,8 m | 432 m | 24 | 68 m | rund 65 bis 68 m |
+| Küstenfrachter | 6,0 m | 4,5 m | 120 m | | 19 m | n. g. |
+| Handysize | 10,9 m | 8,2 m | 203 m | | 29 m | n. g. |
 | Panamax, Massengut | 13,2 m | 9,9 m | 255 m | | 38 m | n. g. |
 | Capesize | 19,3 m | 14,4 m | 318 m | | 52 m | n. g. |
 | Chinamax | 24,2 m | 18,2 m | 394 m | | 71 m | n. g. |
@@ -158,12 +199,12 @@ Hafenfähre Typ 2000: 29,95 × 8,15 × 1,7 m, 250 Fahrgäste, 12 kn (22 km/h), e
 
 **Rechenweg**
 
-- **Tiefe:** Tiefgang plus 10 % Luft unter dem Kiel. Die 10 % sind eine **Annahme.**
-- **Halb voll:** Mitte zwischen vollem und leerem Tiefgang. Leer sind es laut Regelwerk 80 % bei Schiffen, die vor allem Raum brauchen (Container, RoRo, Autos, Gas, Passagiere), und 50 % bei Schiffen, die vor allem Gewicht tragen (Massengut, Öl, Stückgut) [Q1]. „Halb voll“ meint das Gewicht.
-- **Kai:** Länge plus 8 %. Das stammt aus Wilhelmshaven: vier Liegeplätze für Schiffe bis 430 m auf 1.725 m Kai [Q30], also 431 m je Platz.
+- **Tiefe:** Tiefgang plus 10 % Luft unter dem Kiel. [R12] bestätigt die 10 % für Becken und Liegeplatz. In der Zufahrt sind 15 % besser, bei 17 m Tiefgang also 19,6 m.
+- **Halb voll:** Mitte zwischen vollem und leerem Tiefgang. Leer sind es laut Regelwerk 80 % bei Schiffen, die vor allem Raum brauchen (Container, RoRo, Autos, Gas, Passagiere), und 50 % bei Schiffen, die vor allem Gewicht tragen (Massengut, Öl, Stückgut) [Q1]. Eine ältere Bauart des Küstenfrachters 3850 liegt leer bei 59 % (3,20 von 5,425 m) [Q63b], also etwas tiefer. „Halb voll“ meint das Gewicht.
+- **Kai:** Länge plus 8 %. Das stammt aus Wilhelmshaven: vier Liegeplätze für Schiffe bis 430 m auf 1.725 m Kai [Q30], also 431 m je Platz. Unter 200 m Länge wäre das zu knapp, dort gilt Länge plus 30 m [R12]. Für 400 m reichen die Regeln in [R12] von 430 bis 470 m.
 - **Reihen:** (Breite − 0,5) ÷ 2,5, gerundet. Geeicht an der MSC Irina mit 24 Reihen [Q29], sonst nicht geprüft.
 - **Auslage:** Breite plus 6 m für Fender und Abstand der Kranschiene. Die 6 m sind eine **Annahme.** Das Ergebnis passt zu den Kranklassen in [R02]: 30 bis 40 m für Feeder und Panamax, 40 bis 45 m für mittlere, 46 bis über 70 m für die größten.
-- **Höhe:** Höhe vom Kiel bis zur Mastspitze minus Tiefgang [Q1]. Für die 400-m-Klasse gibt es dort keinen Wert. Durch den Suezkanal darf nichts, was mehr als 68 m aus dem Wasser ragt [Q33]. Wer nach Europa fährt, bleibt also darunter.
+- **Höhe:** Höhe vom Kiel bis zur Mastspitze minus Tiefgang [Q1]. Für die 400-m-Klasse kommt der Wert aus [R12]: Die ONE Inspiration, 400 × 61 m, ragte bei 14,1 m Tiefgang 67,7 m heraus. Das sind 81,8 m ab Kiel, also rund 65 m bei vollem Tiefgang von 16,5 m. Leer wären es rechnerisch 68,6 m, knapp über der Grenze von 68 m im Suezkanal [Q33]. Ganz leer fährt dort aber kaum ein Schiff°.
 
 ### Leons Wunsch: 400-m-Schiffe nicht erst am Ende
 
@@ -171,9 +212,15 @@ Hafenfähre Typ 2000: 29,95 × 8,15 × 1,7 m, 250 Fahrgäste, 12 kn (22 km/h), e
 
 | Hafen | Was kam | Wie groß war der Hafen? |
 |---|---|---|
-| **Wilhelmshaven** | 2017 ein 400-m-Schiff mit 19.100 TEU [Q31], im selben Jahr die OOCL Hong Kong mit 21.413 TEU [Q26] | 2013 rund 76.000 TEU, 2024 rund 843.000 [Q30] |
+| **Wilhelmshaven** | 2017 ein 400-m-Schiff mit 19.100 TEU [Q31], im selben Jahr die OOCL Hong Kong mit 21.413 TEU [Q26] | **2017 rund 554.000 TEU** [Q86] |
 | **Danzig** | schon im Mai 2011 ein 397,7-m-Schiff der E-Klasse [Q7] | 2013 erstmals rund 1,15 Mio. TEU [Q32], davor also weniger |
 | zum Vergleich: Hamburg | 24.136 TEU auf der Elbe, 2025 [R15] | 8,3 Mio. TEU [R05] |
+
+**So wuchs Wilhelmshaven** [Q30, Q86]:
+
+| Jahr | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2024 | 2025 |
+|---|---|---|---|---|---|---|---|---|
+| Mio. TEU | 0,08 | 0,07 | 0,43 | 0,48 | 0,55 | 0,66 | 0,84 | 1,47 |
 
 - **Der Hafen muss nicht groß sein, sondern tief.** Wilhelmshaven bietet 16,5 m Tiefgang unabhängig von der Tide [Q30b], Danzig knapp 16 m Wassertiefe [Q32].
 - **Es ist aber kein Selbstläufer.** Wilhelmshaven erreichte im ersten Jahr nur einen Bruchteil der erhofften 700.000 Container [Q30c]. Tiefes Wasser allein bringt noch keine Kundschaft. Das ist eine gute Spielidee: Der teure Kai ist da, und man muss die Reederei erst gewinnen.
@@ -196,13 +243,15 @@ Aus [R15] war offen, welche Schiffe darunter passen. Mit den Werten aus [Q1]:
 | Schiff | Höhe über Wasser | unter 53 m? | unter 73,5 m (Neubau)? |
 |---|---|---|---|
 | Großer Feeder, 216 m | 43 bis 46 m | ja | ja |
-| Post-Panamax, 361 × 43 m | 50 bis 54 m | voll knapp ja, leer nein | ja |
-| 400-m-Klasse | höchstens 68 m | nein° | ja |
+| Post-Panamax, 361 × 43 m | 50 bis 54 m | voll gerade noch, leer nein | ja |
+| 400-m-Klasse | 65 bis 68 m | nein | ja |
 | Autotransporter, 214 m | 45 bis 47 m | ja | ja |
 | LNG, 309 m | 59 bis 61 m | nein | ja |
 | Queen Mary 2 | 62 bis 64 m (72 m vom Kiel bis zum Schornstein [Q15]) | nein | ja |
 
-Sicherheitsabstand ist dabei nicht eingerechnet, den klärt [R12](AUFTRAEGE.md).
+Als Sicherheitsabstand nennt [R12](R12-wasser-und-hafenbau.md) 5 % der Höhe über Wasser, mindestens 2 m. Unter 53 m passt damit höchstens ein Schiff mit rund 50 m, unter 73,5 m eines mit 70 m (Ableitung).
+
+**Errichterschiffe passen unter keine der beiden.** Ihre Beine sind rund 130 m lang [Q69] und stehen beim Fahren nach oben° heraus. Eine Offshore-Basis gehört also vor die Brücke (Ableitung).
 
 **Schönes Detail:** Ein Schiff kann beladen unter der Brücke durchkommen und leer hängen bleiben. Für das Datenmodell heißt das: Die Höhe hängt an der Ladung.
 
@@ -210,8 +259,8 @@ Sicherheitsabstand ist dabei nicht eingerechnet, den klärt [R12](AUFTRAEGE.md).
 
 💬 **Vorschlag.** Die Auswahl ist Ermessenssache. Sie soll jede Hafenart bedienen, jede Größe zeigen und mit wenigen Rümpfen auskommen.
 
-- **88 eigene Rümpfe, 12 Varianten.** Eine Variante ist derselbe Rumpf mit anderen Aufbauten, Kranen, Farben oder Rost.
-- **Beleglage der Maße:** 60 belegt, 7 teilweise, 21 offen, 12 Varianten ohne eigene Maße.
+- **87 eigene Rümpfe, 13 Varianten.** Eine Variante ist derselbe Rumpf mit anderen Aufbauten, Kranen, Farben oder Rost.
+- **Beleglage der Maße:** 75 belegt, 10 teilweise, 2 offen, 13 Varianten ohne eigene Maße.
 - Echte Schiffe sind Vorbilder für Form und Maß. Namen und Farben werden verfremdet (Abschnitt 9).
 - Marineschiffe und Segelyachten fehlen in der Liste. Wenn Leon sie will, kommen sie aus [R10] dazu.
 
@@ -225,11 +274,11 @@ Sicherheitsabstand ist dabei nicht eingerechnet, den klärt [R12](AUFTRAEGE.md).
 | 4 | Feeder mit Bordkranen | wie 3 |  | Variante |
 | 5 | Großer Feeder | 216 × 32,4 × 11,9 | 30.000 dwt | [Q1] |
 | 6 | Alter Kleinfeeder, Vorbild Maria Reina | Länge offen, 16,2 breit | 384 TEU | [Q25], teilweise |
-| 7 | Moderner Feeder mit Brücke ganz vorn | offen |  | offen |
+| 7 | Moderner Feeder mit Brücke ganz vorn | 148 × rund 25, Tiefgang offen | 1.170 TEU | [Q79], teilweise |
 | 8 | Panamax | 290 × 32,2 × 13,2 | 5.000 TEU | [Q2] |
 | 9 | Panamax, alt und rostig | wie 8 |  | Variante |
 | 10 | Post-Panamax | 361 × 43,2 × 14,9 | 100.000 dwt | [Q1] |
-| 11 | Schiff mit sehr vielen Kühlcontainern | offen |  | offen |
+| 11 | Schiff mit sehr vielen Kühlcontainern | 333,2 × 48,2 × 14,4 | 9.814 TEU, 2.100 Kühlanschlüsse | [Q78] |
 | 12 | New Panamax | 366 × 49 × 15,2 | 13.000 TEU | [Q2] |
 | 13 | New Panamax mit Gasantrieb | wie 12 |  | Variante |
 | 14 | E-Klasse von 2006 | 397,7 × 56,4 × 15,5 | 14.770 TEU | [Q7] |
@@ -246,18 +295,18 @@ Sicherheitsabstand ist dabei nicht eingerechnet, den klärt [R12](AUFTRAEGE.md).
 
 | Nr. | Schiff | Länge × Breite × Tiefgang in m | Größe | Beleg |
 |---|---|---|---|---|
-| 23 | Küstenfrachter für Schüttgut | offen |  | offen |
+| 23 | Küstenfrachter für Schüttgut | wie 74 |  | Variante |
 | 24 | Handysize mit Bordkranen | 173 × 23 × 9,9 | 30.000 dwt | [R03], Abschnitt 5 |
 | 25 | Handysize mit Stammholz an Deck | wie 24 |  | Variante |
-| 26 | Supramax mit eigenen Greifern | offen |  | offen |
+| 26 | Supramax mit eigenen Greifern | 200 × 32,2 × 13,3 | 63.500 dwt, vier Krane mit je 30 t | [Q71] |
 | 27 | Schiff der Großen Seen, lang und schmal | 226 × 24 × 8 | 25.000 dwt | [Q2] |
 | 28 | Panamax | 236 × 32,2 × 12 | 70.000 dwt | [Q2] |
 | 29 | Panamax, alter Kohlefrachter | wie 28 |  | Variante |
 | 30 | New Panamax | 366 × 49 × 15,2 | 180.000 dwt | [Q2] |
 | 31 | Capesize | 294 × 45,9 × 17,5 | 150.000 dwt | [Q2] |
 | 32 | Capesize mit Windsegeln | wie 31 |  | Variante |
-| 33 | Chinamax, Vorbild Valemax | 365 × 65 × 22 | 400.000 dwt | [Q2, Q27] |
-| 34 | Selbstentlader mit langem Ausleger | offen |  | siehe [R03] |
+| 33 | Chinamax, Vorbild Valemax | 362 × 65 × 23 | 400.000 dwt | [Q81, Q27] |
+| 34 | Selbstentlader mit langem Ausleger | 228,6 × 32,3 × 13,5 | 71.319 dwt, Ausleger 80 m | [Q72] |
 | 35 | Zementschiff mit geschlossenen Decks | offen |  | siehe [R03] |
 
 **Tanker und Gas** (16)
@@ -294,8 +343,8 @@ Sicherheitsabstand ist dabei nicht eingerechnet, den klärt [R12](AUFTRAEGE.md).
 | 58 | RoRo-Frachter, klein | 137 × 24 × 7 | 5.000 BRZ | [Q1] |
 | 59 | RoRo-Frachter, mittel | 174 × 28,2 × 8,8 | 10.000 BRZ | [Q1] |
 | 60 | RoRo-Frachter, groß | 222 × 33 × 11 | 20.000 BRZ | [Q1] |
-| 61 | Con-Ro, Container und Rampe | offen |  | offen |
-| 62 | Eisenbahnfähre | offen |  | offen |
+| 61 | Con-Ro, Container und Rampe | 296 × 37,6 × 11,5 | rund 3.800 TEU und 1.307 Autos | [Q73] |
+| 62 | Eisenbahnfähre | 104,2 × 18,7 × 5,2 | kleines älteres Schiff | [Q74], teilweise |
 
 **Passagiere** (11)
 
@@ -306,25 +355,25 @@ Sicherheitsabstand ist dabei nicht eingerechnet, den klärt [R12](AUFTRAEGE.md).
 | 65 | AIDAnova | 337 × 42 × 8,8 | 5.252 bis 6.654 Gäste | [Q14] |
 | 66 | Queen Mary 2 | 345 × 41 × 10,3 | 2.695 Gäste | [Q15] |
 | 67 | Europa 2 | 225,6 × 26,7 × 6,3 | 516 Gäste | [Q16] |
-| 68 | Kreuzfahrtschiff der Mittelklasse | offen |  | offen |
-| 69 | Expeditionsschiff | offen |  | offen |
-| 70 | Nachtfähre mit Autodecks | offen |  | offen |
-| 71 | Schnellfähre als Katamaran | offen |  | offen |
-| 72 | Inselfähre | offen |  | offen |
-| 73 | Flusskreuzfahrtschiff | offen |  | offen |
+| 68 | Kreuzfahrtschiff der Mittelklasse | 293 × 35,8 × 8,05 | 2.506 Gäste | [Q75] |
+| 69 | Expeditionsschiff | 138,2 × 22 × 5,6 | 230 Gäste | [Q76] |
+| 70 | Nachtfähre mit Autodecks | 240 × 32 × 6,65 | 1.200 Gäste, 5.500 m Ladespur | [Q65] |
+| 71 | Schnellfähre als Katamaran | 32,3 × 9,6, Tiefgang offen | 150 Gäste | [Q67], teilweise |
+| 72 | Inselfähre | 74,3 × 13,4 × 1,75 | 1.340 Gäste, 60 Autos | [Q66] |
+| 73 | Flusskreuzfahrtschiff | 135 × 11,45 × 1,6 | 190 Gäste | [Q77] |
 
 **Stückgut und Schwergut** (9)
 
 | Nr. | Schiff | Länge × Breite × Tiefgang in m | Größe | Beleg |
 |---|---|---|---|---|
-| 74 | Küstenfrachter, das kleine Arbeitstier | offen |  | offen |
+| 74 | Küstenfrachter, das kleine Arbeitstier | 89,7 × 12,5 × 5,48 | 3.800 dwt, 108 TEU im Laderaum | [Q63] |
 | 75 | Stückgutschiff, klein | 118 × 18,5 × 7,4 | 5.000 dwt | [Q1] |
 | 76 | Stückgutschiff, mittel | 145 × 22,6 × 9,3 | 10.000 dwt | [Q1] |
 | 77 | Mehrzweckschiff mit zwei Kranen | 147 × 22,8 × 8,2 | 12.400 dwt, Krane 2 × 250 t | [Q17] |
 | 78 | Schwergutschiff | 153,4 × 23,2 × 9,1 | 14.350 dwt, Krane 2 × 400 t und 1 × 80 t | [Q18] |
-| 79 | Kühlschiff für Obst | offen |  | offen |
+| 79 | Kühlschiff für Obst | 156,5 × 23 × 9,5 | vier Krane mit je 18 t | [Q80] |
 | 80 | Halbtaucher, Vorbild BOKA Vanguard | 275 × 79 × 11 | 116.173 dwt, abgesenkt 31 m tief | [Q19] |
-| 81 | Errichterschiff für Windräder | offen |  | offen |
+| 81 | Errichterschiff für Windräder | 169,3 × 60 × 7,5 | Kran 3.200 t | [Q69] |
 | 82 | Schwimmkran, Vorbild Thialf | 201,6 × 88,4 × rund 12 | zwei Krane, zusammen 14.200 t | [Q20] |
 
 **Binnenschiffe** (8)
@@ -344,16 +393,16 @@ Sicherheitsabstand ist dabei nicht eingerechnet, den klärt [R12](AUFTRAEGE.md).
 
 | Nr. | Schiff | Länge × Breite × Tiefgang in m | Größe | Beleg |
 |---|---|---|---|---|
-| 91 | Barkasse | offen |  | offen |
+| 91 | Barkasse | 18 × 4,15 × 1,44 | 70 Fahrgäste | [Q64] |
 | 92 | Hafenfähre, Vorbild Typ 2000 | 29,95 × 8,15 × 1,7 | 250 Fahrgäste | [Q28] |
 | 93 | Hafenschlepper | 24 bis 29 lang |  | [R10], teilweise |
 | 94 | Lotsenversetzboot | 21,5 × 5,4 × 2,6 |  | [R10] |
 | 95 | Feuerlöschboot | 43,9 × 9,8 × 2,8 |  | [R10] |
 | 96 | Polizeiboot | 29,4 × 7,1 × 2,1 |  | [R10] |
 | 97 | Zollschiff | 49 lang |  | [R10], teilweise |
-| 98 | Saugbagger | offen |  | offen |
+| 98 | Saugbagger | 90 × 19 × 5,9 | Laderaum 4.500 m³ | [Q68] |
 | 99 | Schute mit Bagger | offen |  | offen |
-| 100 | Fischkutter | offen |  | offen |
+| 100 | Fischkutter | 15,5 × 4,7 × 1,6 |  | [Q70] |
 
 ### Was zuerst bauen?
 
@@ -374,7 +423,7 @@ Sicherheitsabstand ist dabei nicht eingerechnet, den klärt [R12](AUFTRAEGE.md).
 | 11 | Capesize (31) | Erz und Kohle |
 | 12 | AIDAnova (65) | der große weiße Klotz als Gegenstück |
 
-Für 2 und 3 fehlen noch belegte Maße.
+Für alle zwölf gibt es Maße, beim Schlepper nur die Länge.
 
 ## 5. Reedereien
 
@@ -387,14 +436,24 @@ Für 2 und 3 fehlen noch belegte Maße.
 | 3 | CMA CGM | Frankreich | 4,50 bis 4,53 | 12,9 % | 730 | 6.200 TEU |
 | 4 | COSCO samt OOCL | China | 3,70 bis 3,73 | 10,7 % | 568 | 6.500 TEU |
 | 5 | Hapag-Lloyd | Deutschland | 2,41 | 6,9 % | 291 | 8.300 TEU |
-| 6 | ONE | Japan° | 2,21 | 6,3 % | 272 | 8.100 TEU |
+| 6 | ONE | Singapur | 2,21 | 6,3 % | 272 | 8.100 TEU |
 | 7 | Evergreen | Taiwan | 2,08 | 5,9 % | 245 | 8.500 TEU |
+| 8 | HMM | Südkorea° | 1,03 | 3,0 % | 97 | 10.600 TEU |
+| 9 | Yang Ming | Taiwan° | 0,77 bis 0,79 | 2,2 % | 99 | 7.900 TEU |
+| 10 | ZIM | Israel° | 0,70 | 2,0 % | 114 bis 115 | 6.100 TEU |
+| 11 | Wan Hai | Taiwan° | 0,62 bis 0,63 | 1,8 % | 123 bis 125 | 5.000 TEU |
+| 12 | PIL | Singapur° | 0,47 | 1,4 % | 101 bis 102 | 4.600 TEU |
+| danach | X-Press Feeders | Singapur° | rund 0,19 | 0,5 % | 104 | 1.800 TEU |
+| danach | SITC | China° | rund 0,19 | 0,5 % | 121 | 1.600 TEU |
 
-Quellen: [Q36, Q37, Q38, Q39], alle berufen sich auf Alphaliner. Es ist also **eine Ursprungsquelle.** Dahinter folgen unter anderem HMM, Yang Ming und ZIM°, Zahlen dazu fehlen hier.
+Quellen: [Q36, Q36b, Q37, Q38, Q39, Q84], alle berufen sich auf Alphaliner. Es ist also **eine Ursprungsquelle.**
 
-- **Die ersten fünf haben zusammen 65,6 %** [Q36].
+- **Die ersten fünf haben zusammen 65,6 %** [Q36], die ersten zehn rund 85 % [Q36b].
+- **Nicht jedes Schiff gehört der Reederei.** Die ersten zehn besitzen 62,6 % ihrer Flotte, den Rest mieten sie [Q84].
+- **Es wird weiter gekauft:** Hapag-Lloyd hat im Februar 2026 vereinbart, ZIM für rund 4,2 Mrd. US-Dollar zu übernehmen [Q84].
+- **Kleine Reedereien haben ein Revier:** Wan Hai und SITC° fahren vor allem innerhalb Asiens, PIL zwischen Asien, Afrika und dem Nahen Osten, X-Press Feeders verteilt mit kleinen Schiffen für andere [Q84]. Vorbild für „Der Regionale“ in Abschnitt 9.
 - **Es wird weiter gebaut:** Bestellt sind Schiffe mit 14,7 Mio. TEU, das sind 42,7 % der heutigen Flotte [Q36b].
-- **Drei Bündnisse** teilen sich Schiffe: Ocean (CMA CGM, COSCO, Evergreen), Gemini (Maersk, Hapag-Lloyd) und Premier (ONE und andere) [Q37]. MSC fährt überwiegend allein°.
+- **Drei Bündnisse** teilen sich Schiffe: Ocean (CMA CGM, COSCO, Evergreen), Gemini (Maersk, Hapag-Lloyd) und Premier (ONE, HMM, Yang Ming) [Q37]. MSC fährt überwiegend allein°.
 - **Man sieht die Bündnisse an Deck.** Auf dem Foto der HMM Algeciras stehen Container von HMM, ONE und Yang Ming nebeneinander, dazu alte von MOL und NYK, aus denen ONE entstanden ist° [Q58].
 
 ### Farben, soweit auf Fotos gesehen
@@ -404,15 +463,15 @@ Quellen: [Q36, Q37, Q38, Q39], alle berufen sich auf Alphaliner. Es ist also **e
 | ONE | kräftiges Pink mit weißer Schrift, Kühlcontainer weiß mit pinker Schrift | n. g. | [Q58] |
 | HMM | rotbraun mit weißer Schrift, ältere hellrot | dunkelblauer Rumpf, hellgelbe Aufbauten, grüne Laschbrücken | [Q58] |
 | Yang Ming | weiß mit roter Schrift | n. g. | [Q58] |
-| Maersk | hellgrau, weißer Stern auf hellblauem Feld | hellblau° | [Q60] |
-| CMA CGM | dunkelblau mit weißer Schrift | dunkelblau° | [Q60] |
+| Maersk | hellgrau, weißer Stern auf hellblauem Feld | hellblau mit dunkler Schrift, unten rot, Aufbauten cremeweiß | [Q60, Q90] |
+| CMA CGM | dunkelblau mit weißer Schrift | dunkelblau mit großer weißer Schrift, unten rot, Aufbauten weiß | [Q60, Q88] |
 | Hamburg Süd | rot mit weißer Schrift | rot° | [Q57] |
-| Hapag-Lloyd | orange° | schwarz mit orangefarbenem Schornstein° | |
+| Hapag-Lloyd | orange mit schwarzer Schrift und blauem Zeichen | schwarz mit orangefarbenem Schornstein° | [Q89] |
 | K Line | rot mit weißer Schrift | n. g. | [Q61] |
 | APL | blau mit weißer Schrift | n. g. | [Q57] |
-| Evergreen | grün° | grün, große weiße Schrift° | |
-| MSC | gelbbeige und braun° | schwarz mit beigen Aufbauten° | |
-| COSCO | blau und grau° | blau° | |
+| Evergreen | grün mit weißer Schrift | grün, große weiße Schrift° | [Q88] |
+| MSC | gelbbeige mit schwarzem Zeichen, seltener dunkelbraun | fast schwarz, unten rotbraun, Aufbauten beige mit orangem Streifen | [Q87] |
+| COSCO | hellgrau mit dunkler Schrift, dazu alte türkise von China Shipping | blau° | [Q88] |
 
 Hamburg Süd, K Line und APL sieht man noch auf alten Containern. **Alte Namen bleiben lange unterwegs.** Das gibt dem Stapel Geschichte und ist im Spiel leicht nachzuahmen.
 
@@ -456,50 +515,69 @@ Quelle der Anteile: Verband der Wettbewerbsbahnen [Q45]. Sie sind zehn Jahre alt
 
 ## 8. Containerfarben: gezählt auf Fotos
 
-Eine fertige Statistik habe ich nicht gefunden. Deshalb selbst gezählt, an drei frei zugänglichen Fotos:
+Eine fertige Statistik habe ich nicht gefunden. Deshalb selbst gezählt, an sechs frei zugänglichen Fotos.
 
-| Farbe | Altenwerder von oben, 2013 [Q57] | Leerstapel Rotterdam, Jahr unklar [Q59] | Deck der HMM Algeciras, ab 2020 [Q58] |
+**Im Hafen**
+
+| Farbe | Altenwerder von oben, 2013 [Q57] | Halifax, Jahr nicht gelesen [Q89] | Leerstapel Rotterdam, Jahr unklar [Q59] |
 |---|---|---|---|
-| Rotbraun bis Weinrot | 42 % | 25 % | 56 % |
-| Weiß, Beige, Hellgrau | 23 % | 19 % | 6 % |
-| Orange | 12 % | 10 % | 0 % |
-| Blau, auch sehr dunkel | 12 % | 9 % | 7 % |
-| Hellrot | 8 % | 1 % | 5 % |
-| Grün und Türkis | 4 % | 36 % | 1 % |
-| Pink | 0 % | 0 % | 24 % |
-| gezählt | 203 Stichproben | 108 Container | 82 Container |
+| Rotbraun bis Weinrot | 42 % | 28 % | 25 % |
+| Blau, auch sehr dunkel | 12 % | 22 % | 9 % |
+| Gelb und Ocker | nicht getrennt gezählt | 19 % | nicht getrennt gezählt |
+| Orange | 12 % | 14 % | 10 % |
+| Weiß, Beige, Hellgrau | 23 % | 11 % | 19 % |
+| Hellrot | 8 % | 4 % | 1 % |
+| Grün und Türkis | 4 % | unter 1 % | 36 % |
+| gezählt | 203 Stichproben | 236 Stichproben | 108 Container |
+
+**An Deck**
+
+| Farbe | HMM Algeciras, ab 2020 [Q58] | CMA CGM Lisa Marie [Q88] | MSC Crapolla, 2026 [Q87] |
+|---|---|---|---|
+| Rotbraun bis Weinrot | 56 % | 40 % | 30 % |
+| Blau, auch sehr dunkel | 7 % | 34 % | 0 % |
+| Gelb und Ocker | nicht getrennt gezählt | 0 % | 70 % |
+| Pink | 24 % | 0 % | 0 % |
+| Grün und Türkis | 1 % | 12 % | 0 % |
+| Weiß, Beige, Hellgrau | 6 % | 8 % | 0 % |
+| Orange | 0 % | 4 % | 0 % |
+| Hellrot | 5 % | 1 % | 0 % |
+| gezählt | 82 Container | 147 Container | 44 Container |
 
 Summen über oder unter 100 % kommen vom Runden.
 
 **So wurde gezählt**
 
-- **Altenwerder:** 240 zufällige Punkte auf den Containerflächen, jeder einzeln angesehen und eingeordnet. 37 lagen auf Schatten oder Boden und fielen weg. Das misst die sichtbare Fläche, nicht die Stückzahl.
+- **Altenwerder und Halifax:** je 240 zufällige Punkte auf den Containerflächen, jeder einzeln angesehen und eingeordnet. Punkte auf Schatten oder Boden fielen weg. Das misst die sichtbare Fläche, nicht die Stückzahl. In Halifax zählen Container im Vordergrund dadurch viel stärker.
 - **Rotterdam:** alle 108 Stirnseiten einer Wand, Farbe je Container gemessen, vier strittige von Hand korrigiert.
-- **HMM Algeciras:** alle Längsseiten der vordersten Lage, soweit gut sichtbar.
+- **Schiffe:** alle gut sichtbaren Längsseiten der vordersten Lage, von Hand.
 
 **Was man daraus lernt**
 
 - **Rotbraun ist die Grundfarbe,** im Hafen wie auf dem Schiff.
-- **Ein gemischter Hafenstapel hat fünf bis sechs Farben,** keine sticht heraus.
-- **Auf einem Schiff dominieren die Farben des Bündnisses.** 24 % Pink auf der HMM Algeciras gäbe es im Hafen so nicht.
+- **Ein gemischter Hafenstapel hat fünf bis sieben Farben.** Neben Rotbraun sticht keine heraus.
+- **Jedes Schiff hat seine eigene Mischung:** die Farbe der eigenen Reederei, die der Partner und viel Rotbraun. Man erkennt die Reederei schon an der Ladung.
+- **MSC fällt am stärksten auf,** denn auf dem Foto sind alle Längsseiten gelbbeige oder rotbraun. Andere Farben sieht man nur vereinzelt an den Stirnseiten.
 - **Leerstapel sind nach Eigentümer sortiert.** In Rotterdam ist die rechte Hälfte fast ganz türkis. Das ist auch fürs Spiel richtig, weil Leercontainer nach Besitzer gelagert werden°.
 
-**Schwächen:** drei Fotos, zwei davon wohl älter als zehn Jahre°. MSC, die größte Reederei, kommt praktisch nicht vor. Gelb und Beige sind deshalb vermutlich zu selten.
+**Schwächen:** sechs Fotos, bei dreien ist das Jahr unklar. Asiatische Häfen fehlen.
 
 💬 **Vorschlag: Startmischung für einen gemischten Stapel**
 
 | Farbe | Anteil |
 |---|---|
-| Rotbraun bis Weinrot | 35 % |
-| Weiß, Beige, Hellgrau | 20 % |
-| Blau | 14 % |
-| Orange | 10 % |
-| Grün und Türkis | 7 % |
-| Hellrot | 6 % |
-| Pink | 4 % |
-| Gelb und Ocker | 4 % |
+| Rotbraun bis Weinrot | 34 % |
+| Blau | 17 % |
+| Weiß, Beige, Hellgrau | 16 % |
+| Gelb und Ocker | 11 % |
+| Orange | 9 % |
+| Grün und Türkis | 6 % |
+| Hellrot | 4 % |
+| Pink | 3 % |
 
-Das ist kein Messwert, sondern die Altenwerder Zählung, angepasst an die heutigen Reedereien. Dazu je Container leichte Abweichungen in Helligkeit und Sättigung sowie Rost an Kanten und Ecken. Die Fotos zeigen deutlich, dass kaum zwei gleich aussehen. Rund die Hälfte bekommt nur ein kleines Kürzel statt eines großen Namens.
+Das ist kein Messwert, sondern das Mittel aus Altenwerder und Halifax. Grün und Pink sind angehoben, weil Evergreen und ONE zusammen gut 12 % der Weltflotte haben und auf beiden Fotos kaum vorkommen. Dazu je Container leichte Abweichungen in Helligkeit und Sättigung sowie Rost an Kanten und Ecken. Die Fotos zeigen deutlich, dass kaum zwei gleich aussehen. Rund die Hälfte bekommt nur ein kleines Kürzel statt eines großen Namens.
+
+💬 **Vorschlag für Schiffe:** ein Drittel bis die Hälfte Rotbraun, ein gutes Drittel in der Farbe der eigenen Reederei, der Rest bunt. Der Riese darf fast einfarbig fahren.
 
 ## 9. Verfremden: worauf es ankommt
 
@@ -512,6 +590,12 @@ Das ist kein Messwert, sondern die Altenwerder Zählung, angepasst an die heutig
 | **Opel-Blitz auf Modellautos,** Bundesgerichtshof 2010 [Q50, Q51] | keine Markenverletzung. Käufer sehen das Zeichen als Teil der Nachbildung und nicht als Hinweis auf den Hersteller des Spielzeugs | macht Hoffnung für originalgetreue Modelle, betraf aber Spielzeug und kein Computerspiel |
 | **Spätere Entscheidung,** OLG Hamburg [Q52] | der Grundsatz galt nicht, weil die Ware nicht originalgetreu war | **Halb nachgemacht ist schlechter als ganz echt oder ganz erfunden** |
 | **Humvee in Call of Duty,** US-Bundesgericht 2020 [Q53, Q54] | erlaubt, weil Realismus ein künstlerischer Grund ist und niemand getäuscht wurde | gilt nur für die USA. Klage 2017 [Q54b], Urteil 2020: auch wer gewinnt, streitet jahrelang |
+
+**Deutschland und EU:** Ein Urteil zu echten Fahrzeug- oder Schiffsmarken in Computerspielen habe ich nicht gefunden.
+
+- Eine Kanzlei schrieb um 2022, eine fremde Marke im Spiel könne eine Verletzung sein, eine klare Linie der Gerichte fehle aber noch [Q85].
+- Das Gericht der EU befand im Fall „Glashütte Original“, dass virtuelle Waren in der Regel so wahrgenommen werden wie ihre echten Gegenstücke [Q85c]. Das spricht eher für Vorsicht.
+- Eine Abschlussarbeit aus Linz diskutiert den Modellauto-Fall für virtuelle Waren [Q85b].
 
 **Einordnung:** Echte Namen sind nicht automatisch verboten, aber ein Risiko, das ein kleines Projekt nicht tragen muss. Neben Marken gibt es Designschutz für Formen und Urheberrecht an Logos°. Ob sich die Rechtslage in den USA seit 2020 geändert hat, wurde nicht geprüft.
 
@@ -561,7 +645,7 @@ Bewusst ohne Namen, die sollen zu Leons Textregeln passen und einzeln geprüft w
 ### Entscheidungen, die sich daraus ergeben
 
 - **Tief baggern oder teilbeladen annehmen?** Wer 2 m spart, bekommt dasselbe Schiff mit weniger Ladung.
-- **Ein Kai für einen Riesen oder für mehrere Kleine?** 432 m reichen für ein 400-m-Schiff oder für zwei Feeder mit 187 m.
+- **Ein Kai für einen Riesen oder für mehrere Kleine?** 432 m reichen für ein 400-m-Schiff oder für zwei Feeder mit 187 m, die zusammen 419 m brauchen (Ableitung mit 15 m Abstand nach [R12]).
 - **Krane für heute oder für morgen?** Ein Kran für Feeder reicht mit 38 m Auslage nie über ein großes Schiff.
 - **Vor oder hinter die Brücke?** Hinter der Brücke ist Platz, aber die höchsten Schiffe kommen nicht hin.
 - **Kreuzfahrt als früher Höhepunkt:** wenig Tiefe nötig, dafür viel Betrieb an Land.
@@ -595,68 +679,63 @@ Jedes Schiff bekommt acht Zahlen, mehr braucht die Simulation nicht: Länge, Bre
 5. **Der Halbtaucher ändert seinen Tiefgang um 20 m,** ohne dass Ladung an Bord kommt.
 6. **Mehrzweckschiffe haben mehrere Ladungsarten zugleich:** Container, Rotorblätter und Stahl auf einer Reise.
 7. **Schiffe mit eigenen Kranen** können an einem Kai ohne Kran löschen. Umschlaggerät hängt dann am Schiff, siehe auch [R03].
-8. **Das größte Schiff wechselt.** Größen und Klassen gehören in eine Datei, nicht in den Programmcode.
+8. **Manche Schiffe laden am Kai Strom.** Der E-Kat fährt 30 Minuten und hängt dann fast genauso lange am Ladegerät [Q67]. Der Liegeplatz ist belegt, obwohl niemand ein- oder aussteigt.
+9. **Das größte Schiff wechselt.** Größen und Klassen gehören in eine Datei, nicht in den Programmcode.
 
 ### Fragen an Leon
 
 1. Dürfen die Modelle echten Schiffen in Form und Maß folgen, solange Name und Farben erfunden sind?
-2. Reichen 88 Rümpfe mit Varianten, oder sollen es 100 ganz verschiedene Schiffe sein?
+2. Reichen 87 Rümpfe mit Varianten, oder sollen es 100 ganz verschiedene Schiffe sein?
 3. Soll das erste 400-m-Schiff von selbst anfragen, sobald Tiefe, Kai und Krane passen, oder muss man die Reederei erst gewinnen?
 
 ## 11. Nicht gefunden, unsicher, Gegenprobe
 
 ### Nicht gefunden
 
-- **Maße für 21 der 100 Schiffe,** vor allem Küstenfrachter, Nachtfähre, Inselfähre, Flusskreuzfahrtschiff, Saugbagger, Errichterschiff, Barkasse, Fischkutter, Supramax und Con-Ro.
-- **Tempo** der meisten Klassen.
-- **Höhe über Wasser für die 400-m-Klasse.** Eine koreanische Studie hat den Wert [Q35], die Seite ließ sich nicht öffnen. Belegt ist nur die Obergrenze durch den Suezkanal.
+- **Maße für 2 der 100 Schiffe:** Zementschiff und Schute mit Bagger. 10 weitere sind unvollständig, meist fehlt der Tiefgang.
+- **Eine moderne Eisenbahnfähre.** Belegt ist nur ein kleines, altes Schiff.
+- **Gefahrenes Tempo** außer bei Massengut.
 - **Statistik zu Containerfarben.** Vermutlich gibt es keine.
-- **Rumpffarben** der großen Reedereien, Lokfarben, Ränge 8 bis 15 der Reedereien.
-- **Fahrtgebiete** je Reederei, nur allgemein eingeordnet.
-- **Urteile zu Computerspielen in Deutschland oder der EU.**
+- **Rumpffarben** von Hapag-Lloyd, Evergreen, COSCO und ONE sowie Lokfarben.
+- **Fahrtgebiete** der großen Reedereien. Sie fahren fast überall°.
+- **Urteile zu echten Marken in Computerspielen in Deutschland oder der EU.**
 
 ### Unsicher
 
 - **Tiefgang der MSC Irina:** Eine Seite nennt höchstens 18,85 m [Q4c], vergleichbare Schiffe liegen bei 16,5 bis 17 m. Vermutlich ist die Zahl falsch.
-- **Großer Flüssiggastanker mit 16,2 m Tiefgang** [Q1] wirkt zu hoch, weil Gas leicht ist und LNG-Tanker bei 12 m liegen. Nicht verwenden, bis geprüft.
+- **Großer Flüssiggastanker mit 16,2 m Tiefgang:** Der Wert steht wirklich so in [Q1], das wurde nachgesehen. Er bleibt unwahrscheinlich, weil Gas leicht ist und LNG-Tanker bei 12 m liegen. Nicht verwenden.
 - **Unstimmigkeiten in [Q1]:** Ein RoRo-Schiff mit 20.000 BRZ ist dort länger als eines mit 40.000, ein Stückgutschiff mit 30.000 dwt flacher als eines mit 20.000. Die Reihen stammen offenbar aus verschiedenen Schiffsgruppen.
-- **Umschlag Wilhelmshaven 2013:** 76.117 oder 85.000 TEU, beides auf derselben Seite [Q30]. Für 2017 fehlt der Wert.
-- **Viele Einzelschiffe stehen nur in Wikipedia.** Für Maße großer Schiffe ist das meist brauchbar, geprüft ist es nicht.
+- **Wilhelmshaven 2017:** 554.449 TEU laut Betreiber und Fachpresse, 526.433 nach europäischer Statistik [Q86]. Am Ergebnis ändert das nichts.
+- **Länge der Voltaire:** 169,3 m laut Betreiber, mit Hubschrauberdeck 181,8 m. Eine Fachzeitschrift nennt 179,5 m.
+- **Viele Einzelschiffe stehen nur in Wikipedia oder auf Seiten von Reisebüros und Schiffsfreunden.** Für Maße ist das meist brauchbar, geprüft ist es nicht.
 - **Farben auf Fotos** hängen von Licht und Alter ab. Die Grenze zwischen Rotbraun und Orange ist Ansichtssache.
 
 ### Gegenprobe
 
-**Nur teilweise erledigt.** Das Kontingent reichte nicht, um Seiten ein zweites Mal zu öffnen. Verglichen wurden die zehn wichtigsten Zahlen zwischen getrennten Fundstellen:
+Die Tabellen C-2 und F-1 in [Q1] wurden ein zweites Mal geöffnet, weil die meisten Ableitungen darauf beruhen. Das Werkzeug lieferte dabei eine gespeicherte Kopie. Die übrigen Zahlen wurden zwischen getrennten Fundstellen verglichen.
 
-| Nr. | Zahl | Zweite Fundstelle | Ergebnis |
+| Nr. | Zahl | Womit verglichen | Ergebnis |
 |---|---|---|---|
 | 1 | 24.346 TEU, 400 × 61,3 m, MSC Irina | fünf weitere Seiten | passt |
 | 2 | Evergreen A: 61,5 m breit, 24.004 TEU | Wikipedia und Fachseite | passt |
-| 3 | 16,5 m Tiefgang der 24.000er-Klasse | Studie aus Korea, THB und Wikidata | passt |
+| 3 | 16,5 m Tiefgang der 24.000er-Klasse | Studie aus Korea [Q35], THB und Wikidata | passt |
 | 4 | 24 Reihen | ingenieur.de und Primo Nautic | passt |
-| 5 | New Panamax 366 × 49 × 15,2 m | Regelwerk, Wikipedia, Fenderhersteller | passt |
-| 6 | Leerer Tiefgang 80 und 50 % | keine, nur [Q1] | **eine Quelle** |
-| 7 | 53-m-Grenze trifft Schiffe mit rund 43 m Breite | keine | **Ableitung aus einer Quelle** |
-| 8 | Umschlag Wilhelmshaven 2013 | zwei Werte | Größenordnung passt |
-| 9 | 48,3 % gemietete Container | keine | **eine Quelle** |
-| 10 | ZPMC rund 70 % | drei weitere Seiten, ein Ausreißer mit 14,55 % | passt überwiegend |
+| 5 | Maße in [Q1]: Container mit 30.000 und 100.000 dwt, zwei RoRo-Schiffe, Autotransporter, Gastanker, Supertanker | erneut geöffnet | alle sieben passen |
+| 6 | Leerer Tiefgang 80 und 50 % | erneut geöffnet | passt, bleibt aber **eine Quelle** |
+| 7 | Höhe ab Kiel für die Brückentabelle (65,4 m bei 43,2 m Breite) | erneut geöffnet | passt. Neu ist, dass die Daten von 2004 und 2006 stammen |
+| 8 | Höhe der 400-m-Klasse | [R12] und Grenze im Suezkanal | passt |
+| 9 | Umschlag Wilhelmshaven 2017 | Betreiber, Fachpresse, Statistik | passt auf 5 % |
+| 10 | 48,3 % gemietete Container | keine | **eine Quelle** |
 
-Alle Ableitungen wurden mit einem kleinen Skript nachgerechnet, das nicht im Repo liegt.
+ZPMC mit rund 70 % passt zu drei weiteren Seiten, bei einem Ausreißer mit 14,55 %. Alle Ableitungen wurden mit einem kleinen Skript nachgerechnet, das nicht im Repo liegt.
 
-### Für einen zweiten Durchgang
+### Lohnt ein dritter Durchgang?
 
-1. **Maße der 21 offenen Schiffe.** Am wichtigsten: Küstenfrachter, Barkasse, Nachtfähre, Saugbagger, Errichterschiff.
-2. **Gegenprobe durch Öffnen:** Zeilen 6 bis 9 der Tabelle, dazu die Tabelle in [Q1] im Original ansehen.
-3. **Höhe der 400-m-Klasse** aus einer Hafen- oder Lotsenvorschrift, zum Beispiel für die Bayonne Bridge oder den Suezkanal.
-4. **Tempo je Klasse.**
-5. **Farben:** fünf bis zehn weitere Fotos ab 2022, vor allem mit MSC und Maersk. Dazu Rümpfe und Loks.
-6. **Recht:** Markennutzung in Computerspielen in der EU, Stand 2026.
-
-Für das Fundament reicht der jetzige Stand. Punkt 1 wird wichtig, sobald Modelle gebaut werden.
+Nein. Was fehlt, ist klein und fällt an, wenn das jeweilige Modell gebaut wird. Eisenbahnfähre und Fähren gehören ohnehin auch zu R07, das Recht vor eine Veröffentlichung zum Anwalt.
 
 ## 12. Quellen
 
-Alle abgerufen am 2026-12-27. **Auszug:** nur der Textausschnitt aus der Suche. **Seite:** gezielt geöffnet, gelesen wurde eine Zusammenfassung mit den abgefragten Angaben. **Foto:** selbst angesehen und ausgewertet, liegt nicht im Repo.
+Alle abgerufen am 2026-12-27. **Auszug:** nur der Textausschnitt aus der Suche. **Seite:** gezielt geöffnet, gelesen wurde eine Zusammenfassung mit den abgefragten Angaben. **Foto:** selbst angesehen und ausgewertet, liegt nicht im Repo. **Ohne Link:** Der Fundort ist bekannt, die genaue Adresse wurde nicht festgehalten.
 
 | Nr. | Quelle | Herausgeber, Jahr | Gelesen |
 |---|---|---|---|
@@ -735,5 +814,40 @@ Alle abgerufen am 2026-12-27. **Auszug:** nur der Textausschnitt aus der Suche. 
 | Q60 | [Containerstapel Rotterdam, 2017](https://commons.wikimedia.org/wiki/File:Shipping_container_stacks_-_Port_of_Rotterdam_-_2017_-_4.jpg) | Wikimedia Commons | Foto |
 | Q61 | [Waalhaven Terminal](https://commons.wikimedia.org/wiki/File:GraphyArchy_-_Wikipedia_00716.jpg) | Wikimedia Commons | Foto |
 | Q62 | [Automotive and RoRo markets](https://porteconomicsmanagement.org/pemp/contents/part5/automotive-roro-markets/) | Port Economics, Management and Policy, Lehrbuch | Auszug |
+| Q63 | [Combi Freighter 3850](https://www.damen.com/vessels/cargo/multi-purpose-cargo-vessels/combi-freighter-3850) | Damen, Werft | Auszug |
+| Q63b | Combi Freighter 3850, ältere Bauart | motorship.com, Fachpresse. Ohne Link | Auszug |
+| Q64 | [Barkasse Tanja](https://barkassetanja.de/about), Barkasse Hansa (barkassenvermietung-hamburg.com), Barkasse von 1930 (historische-hafenbarkasse.de) | Betreiber | Auszug |
+| Q65 | [Stena Britannica](https://en.wikipedia.org/wiki/MV_Stena_Britannica) | Wikipedia | Auszug |
+| Q66 | Neue Inselfähre für Juist und Norderney | juistnews.de, 2015. Ohne Link | Auszug |
+| Q67 | Frisia E-Kat | juistnews.de 2024, fair-news.de, ferriesworldwide.de. Ohne Link | Auszug |
+| Q68 | [Shoalway](https://en.wikipedia.org/wiki/Shoalway) | Wikipedia | Auszug |
+| Q68b | Cristóbal Colón | dredgepoint.org, Fachdatenbank, und Guinness World Records. Ohne Link | Auszug |
+| Q69 | Voltaire, Technical Specifications | Jan De Nul, Betreiber, 2022. Ohne Link | Auszug |
+| Q69b | Sea Installer | Wikipedia. Ohne Link | Auszug |
+| Q70 | [Krabbenkutter](https://de.wikipedia.org/wiki/Krabbenkutter), Kutter „Claudia“ (direktvomkutter.de), Anne-Gret (schlei-ostsee-urlaub.de) | Wikipedia, Fischer, Tourismusseite | Auszug |
+| Q71 | Supramax, Vergleichsschiff der Baltischen Börse | neptuneatlas.com, tidesignalnews.com, Tiefgang maritimepage.com. Ohne Link | Auszug |
+| Q72 | [CSL Tecumseh](https://en.wikipedia.org/wiki/CSL_Tecumseh) | Wikipedia | Auszug |
+| Q72b | Länge des Auslegers | shipfax.blogspot.com, Blog. Ohne Link | Auszug |
+| Q73 | Atlantic Star, Klasse G4 | Knud E. Hansen, Entwurfsbüro, und shippingtandy.com. Ohne Link | Auszug |
+| Q74 | [Transcontainer I](https://en.wikipedia.org/wiki/MV_Transcontainer_I) | Wikipedia | Auszug |
+| Q75 | Mein Schiff 4 | euresa-reisen.de, seereisedienst.de, Reisebüros. Eine nennt 295 m. Ohne Link | Auszug |
+| Q76 | Hanseatic nature | hamburg-travel.com, cruisemapper.com. ship-technology.com nennt 5,4 m Tiefgang. Ohne Link | Auszug |
+| Q77 | Viking Longship | Meyer Werft und Neptun Werft. Ohne Link | Auszug |
+| Q78 | Cap San Nicolas, heute San Nicolas Maersk | shipspotting.com, vesseltracker.com, portsandroutes.com. Ohne Link | Auszug |
+| Q79 | Eco Maestro | maritime-executive.com, 2023 und 2024. Fachpresse. Ohne Link | Auszug |
+| Q80 | Baltic Winter | doverferryphotosforums.co.uk, Forum. Schwache Quelle, ohne Link | Auszug |
+| Q80b | Baltic Klipper | seatrade.com, Reederei. Ohne Link | Auszug |
+| Q81 | Vale Rio de Janeiro | Wikipedia. Ohne Link | Auszug |
+| Q82 | Studien zum Tempo von Schiffen | CE Delft und ICCT 2012, CE Delft 2017, nach Daten von 2009 und 2015. Ohne Link | Auszug |
+| Q83 | Blue Speeds | CE Delft, 2022. Ohne Link | Auszug |
+| Q84 | [Top 30 Ocean Carriers 2026](https://www.supplychain247.com/article/top-30-ocean-carriers-2026), [Navieras más grandes](https://www.diarioelcanal.com/navieras-mas-grandes-mundo/) | Supply Chain 247 und El Canal, nach Alphaliner, 2026 | Auszug |
+| Q85 | Marken in Computerspielen | FPS, Kanzlei, um 2022. Ohne Link | Auszug |
+| Q85b | [Abschlussarbeit zu Marken und virtuellen Waren](https://epub.jku.at/download/pdf/10146817.pdf) | Universität Linz | Auszug |
+| Q85c | Glashütte Original, Gericht der EU | Taylor Wessing, Kanzlei, 2025. Ohne Link | Auszug |
+| Q86 | Umschlagzahlen Wilhelmshaven | JadeWeserPort, Presseseite des Betreibers, und Verkehr Wochenzeitung. Ohne Link | Auszug |
+| Q87 | [MSC Crapolla, April 2026](https://commons.wikimedia.org/wiki/File:MSC_Crapolla_entering_San_Francisco_Bay_April_2026_bow.jpg) | Wikimedia Commons | Foto |
+| Q88 | [CMA CGM Lisa Marie in Halifax](https://commons.wikimedia.org/wiki/File:CMA_CGM_LISA_MARIE_in_Halifax,_Canada.jpg) | Wikimedia Commons, Jahr nicht gelesen | Foto |
+| Q89 | [Containerterminal in Halifax](https://commons.wikimedia.org/wiki/File:Port_of_Halifax_PSA_Atlantic_Hub.jpg) | Wikimedia Commons, Jahr nicht gelesen | Foto |
+| Q90 | [Maersk Hanoi in Koper, 2023](https://commons.wikimedia.org/wiki/File:MAERSK_HANOI_Container_Ship_(Port_Koper_SIKOP,_2023).jpg) | Wikimedia Commons | Foto |
 
-Aus dem Repo: [KONZEPT.md](../KONZEPT.md), [VORGEHEN.md](../VORGEHEN.md), [R02](R02-container.md), [R03](R03-trockenes-schuettgut.md), [R05](R05-technik.md), [R10](R10-schiff-als-kunde.md), [R15](R15-haefen-und-kartendaten.md), [R19](R19-fuhrpark.md).
+Aus dem Repo: [KONZEPT.md](../KONZEPT.md), [VORGEHEN.md](../VORGEHEN.md), [R02](R02-container.md), [R03](R03-trockenes-schuettgut.md), [R05](R05-technik.md), [R10](R10-schiff-als-kunde.md), [R12](R12-wasser-und-hafenbau.md), [R15](R15-haefen-und-kartendaten.md), [R19](R19-fuhrpark.md).

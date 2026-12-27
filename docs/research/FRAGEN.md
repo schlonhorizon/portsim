@@ -34,7 +34,7 @@ Das Fundament sieht beide Möglichkeiten vor. Entschieden wird beim Ausprobieren
 | Verkehr | Machen Pkw der Beschäftigten echten Verkehr? | R13 | wenige, nur zum Schichtwechsel |
 | Fuhrpark | Fallen alte Fahrzeuge aus oder kosten sie nur mehr? | R04 | erst teurer, sehr alte fallen selten aus |
 | Modelle | Echte Schiffe als Vorbild für Form und Maße, Namen und Farben erfunden? | R16 | ja |
-| Modelle | 88 Rümpfe mit Varianten oder 100 verschiedene Schiffe? | R16 | 88 reichen, für die erste Fassung deutlich weniger |
+| Modelle | 87 Rümpfe mit Varianten oder 100 verschiedene Schiffe? | R16 | 87 reichen, für die erste Fassung deutlich weniger |
 | Sonderbauwerke | Was fehlt in der Liste, was kann weg? | R15, Abschnitt 10 | gemeinsam durchgehen |
 | Oberfläche | Schrift 20 statt 16 Pixel, getrennte Regler für Text und Leisten? | R20 | ja |
 | Oberfläche | Zone zuerst als Rechteck an der Kaikante aufziehen, Pinsel für Teilflächen? | R20 | ja, dazu Pfad und Ausschneiden wie von Leon entschieden |
