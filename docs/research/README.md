@@ -32,7 +32,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R16 | Schiffsklassen, Reedereien, Containeranbieter | 3 | offen | |
 | R17 | Zukunftstechnik, Energie, Umwelt | 3 | offen | |
 | R18 | Gesamtkatalog: Fahrzeuge, Geräte, Geräusche | 4 | offen | |
-| R19 | Fuhrpark: Fahrzeuge und Lagergeräte | 1 | erster Durchgang abgelegt, zweiter nötig (Abschnitt 16) | [R19-fuhrpark.md](R19-fuhrpark.md) |
+| R19 | Fuhrpark: Fahrzeuge und Lagergeräte | 1 | fertig, kleine Lücken in Abschnitt 16 | [R19-fuhrpark.md](R19-fuhrpark.md) |
 | R20 | Oberfläche, Zonenwerkzeuge und Texte in anderen Spielen | 1 | offen | |
 
 **Webkontingent:** Jede Antwort darf nur eine begrenzte Zahl von Seiten abrufen. Ist es aufgebraucht, reicht eine neue Nachricht im selben Chat („Mach mit dem zweiten Durchgang weiter“), dann gibt es ein frisches.
