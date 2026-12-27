@@ -6,11 +6,7 @@
 
 ## Jetzt klären
 
-| Nr. | Frage | Aus | Vorschlag | Warum jetzt |
-|---|---|---|---|---|
-| 1 | Hat jede Kaimauer eine feste Höchsttiefe? Für tiefere Schiffe setzt man eine neue Mauer davor. | R12 | ja, drei bis vier Klassen beim Ziehen | prägt Bauen, Kosten und das Altern von Terminals |
-| 2 | Läuft das Baggern von selbst und kostet laufend Geld? | R12 | ja, der Spieler legt nur die gewünschte Tiefe fest | gehört zu Nr. 1 |
-| 3 | Fragt das erste 400-m-Schiff von selbst an, sobald der Hafen passt? | R16 | ja, zuerst ein einzelner Besuch. Läuft er gut, folgt ein fester Dienst | verbindet Schiffe, Verträge und Hafenpunkte |
+Zurzeit nichts. Die drei Fragen aus R12 und R16 hat Leon am 2026-12-27 beantwortet, siehe unten.
 
 ## Vorbereiten, später entscheiden
 
@@ -47,3 +43,6 @@ Das Fundament sieht beide Möglichkeiten vor. Entschieden wird beim Ausprobieren
 | Kurze Verträge von wenigen Tagen? (R04) | nein, unbefristet als Normalfall (Leon, 2026-12-27) |
 | Wird die höchste Tempostufe im Superhafen langsamer? (R05) | soll sie nicht (Leon, 2026-12-27) |
 | Läuft der größte Hafen auf dem Mindestrechner? (R05) | muss er nicht, man soll dort aber weit spielen können (Leon, 2026-12-27) |
+| Feste Höchsttiefe je Kaimauer? (R12) | ja, für tiefere Schiffe setzt man eine neue Mauer davor (Leon, 2026-12-27) |
+| Baggern von selbst gegen laufende Kosten? (R12) | ja. Tiefgang wird insgesamt eine Kernmechanik (Leon, 2026-12-27) |
+| Fragt das erste 400-m-Schiff von selbst an? (R16) | ja, zuerst ein einzelner Besuch, danach ein fester Dienst (Leon, 2026-12-27) |

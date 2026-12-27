@@ -69,6 +69,7 @@ Die letzte Spalte ist die wichtigste. Sie nennt die Ursache, nicht nur eine rote
 - Gleiche Probleme werden zusammengefasst
 - Erklärungen beim Überfahren, kurz verzögert und festhaltbar
 - Kartenansichten mit Legende, in der man einzelne Einträge ausblendet
+- **Wassertiefenansicht (Leon, Diktat 11):** auf einen Blick sehen, wo es wie tief ist. Ausgestaltung im Konzept, Abschnitt 3, „Wasser und Tiefe“
 - Größe: Fließtext rund 16 Pixel bei 2560 × 1440, automatisch an den Monitor angepasst, in den Optionen etwa 70 bis 150 %
 
 ## Reihenfolge

@@ -189,6 +189,9 @@ Stand 2026-12-27, Vorschlag von Claude nach Leons Hinweis, dass R03 schon zu tie
 - Zählweisen: Warum lassen sich Duisburg und Hamburg nicht direkt vergleichen (aus R01)?
 - Offen aus R02 und R03: Kaufpreise für Krane, Entlader und Bänder, Umschlagpreise je Tonne, Personal je Schicht.
 - Einnahmen und Kosten: Hafengeld, Umschlagpreise, Lagergeld, Vertragsstrafen, Preise für Krane, Kaimauern, Fahrzeuge.
+- **Kosten rund ums Wasser (Ergänzung 2026-12-27):** Tiefe ist eine Kernmechanik (Konzept, Abschnitt 3). Wie verhalten sich die Kosten für Vertiefen, Halten der Tiefe und Kaimauer zu den Einnahmen eines Terminals? R12 hat dazu schon Zahlen.
+- **Größenordnungen für das Spiel:** Was bringt ein Schiff ungefähr ein, was kostet der Betrieb in derselben Zeit, wie lange dauert es, bis sich eine Containerbrücke bezahlt macht? Verhältnisse sind wichtiger als genaue Preise.
+- Verträge laufen im Spiel unbefristet (Leon). Interessant ist deshalb, warum Reedereien kündigen und wie sie sich vorher bemerkbar machen.
 - Verträge zwischen Reederei und Terminal: Laufzeit, Zeitfenster, was bei Verspätung passiert, warum Reedereien wechseln.
 - **Zu prüfen:** Hafenbetreiber betreiben die Terminals meist nicht selbst. Häfen haben teils eine Monopolstellung.
 
@@ -214,6 +217,9 @@ Stand 2026-12-27, Vorschlag von Claude nach Leons Hinweis, dass R03 schon zu tie
 - Autonome Terminals und Fahrzeuge, ferngesteuerte Krane, Drohnen, digitale Planung, automatisches Festmachen, autonome Schiffe. Je Technik: Stand heute, Nutzen, Voraussetzung, Nachteil.
 - Landstrom, elektrische Geräte, Wind, Solar, alternative Schiffskraftstoffe.
 - Umwelt: Auflagen, Lärm, Staub, Baggergut, Ausgleichsflächen, Unfälle. Was davon ergibt Entscheidungen, was wäre nur lästig?
+- **Rahmen (Ergänzung 2026-12-27):** Technik steckt im Skilltree, z. B. Containerbrücken, Schlepper, größere Geräte und Automatisierung. Meilensteine bringen Felder und Geld. Schiffsgrößen werden nirgends freigeschaltet, sie hängen an Tiefe, Kai, Wendeplatz und Kranen. In einem Spielstand lässt sich am Ende alles freischalten.
+- Je Technik auch: Welches Problem des Spielers löst sie, und welches neue bringt sie mit? Eine Stufe, die nur Prozente erhöht, ist langweilig.
+- Ergebnisse aus R10, R12, R13, R19 und R20 nutzen, nicht neu recherchieren.
 - **Ergebnis:** Entwurf eines Technikbaums als Vorschlag.
 
 ## Welle 4: zusammenführen

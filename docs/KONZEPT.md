@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 16 · 2026-12-27 · Arbeitstitel
+Entwurf 17 · 2026-12-27 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -235,6 +235,17 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 
 **Eher nicht:** Hafenparade, „ein bisschen too much“.
 
+### Planungssession 2026-12-27, elftes Diktat (Leon)
+
+**Entschieden**
+
+- **Tiefgang ist eine Kernmechanik** und gehört von Anfang an ins Fundament. Schiffe, Kaimauern, Baggern und Kartenansicht greifen ineinander (Abschnitt 3, „Wasser und Tiefe“).
+- **Einfach halten:** An den wichtigen Stellen gibt es eine durchgehende Tiefe, keine zwanzig verschiedenen Tiefen und keine schmalen Rinnen.
+- **Wassertiefenansicht** wie die Ansichten in Cities: Skylines: auf einen Blick sehen, wo es wie tief ist.
+- **Kaimauern haben eine Höchsttiefe.** Für tiefere Schiffe setzt man eine neue Mauer vor die alte.
+- **Das Halten der Tiefe läuft von selbst** und kostet laufend Geld. Der Spieler legt nur die gewünschte Tiefe fest.
+- **Das erste 400-m-Schiff** fragt von selbst an, sobald der Hafen passt, zuerst für einen einzelnen Besuch. Läuft er gut, folgt ein fester Dienst.
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.
@@ -292,6 +303,62 @@ Diese Knappheit muss von Anfang an spürbar sein. Ohne sie wäre es nur ein Bauk
 **Bauhilfen, einzeln zuschaltbar:** Raster, das sich an Kai, Straße oder einem Gebäude ausrichtet statt an der Himmelsrichtung. Winkel und Länge beim Ziehen. Einrasten auf parallele Linien und rechte Winkel. Gleiche Abstände in einer Reihe, z. B. für Lichtmasten oder Tanks.
 
 **Wünsche von Betrieben** nennen Bedingungen in Hektar, Metern Kai oder Dockmaßen. Sie stehen als Liste zum Abhaken an der Anfrage und zählen beim Ziehen live mit: „1,4 von 2 ha“.
+
+### Wasser und Tiefe (Grundsatz entschieden 2026-12-27, Ausgestaltung 💬 Vorschlag)
+
+**Grundidee:** Wasser funktioniert wie Land. An Land gibt es Zonen, im Wasser **Wasserflächen**. Jede Wasserfläche hat genau eine Tiefe, von Rand zu Rand.
+
+| Wasserfläche | Wofür | Entsteht |
+|---|---|---|
+| Zufahrt | Weg vom Kartenrand zum Hafen | liegt auf der Map schon vor |
+| Wendeplatz | Drehen mit Schleppern | zieht der Spieler auf, das Spiel zeigt, bis zu welcher Schiffslänge er reicht |
+| Hafenbecken | Weg vom Wendeplatz zum Kai | zieht der Spieler auf oder entsteht beim Abgraben |
+| Liegeplatz | Streifen vor der Kaimauer | von selbst, sobald man eine Kaimauer zieht |
+
+Außerhalb der Wasserflächen gilt die natürliche Tiefe der Map.
+
+**Fünf Tiefenstufen, gleich für Wasser und Kaimauer.** Die Anzeige nennt immer auch die Meter.
+
+| Stufe | Tiefe | Passt für |
+|---|---|---|
+| 1 | 6 m | Kutter, Binnenschiff, Küstenfrachter |
+| 2 | 11,5 m | kleine Containerschiffe, mittlere Frachter, große Kreuzfahrtschiffe |
+| 3 | 14,5 m | Panamax, Autotransporter, Flüssiggas |
+| 4 | 17 m | Containerschiffe bis 366 m voll, 400-m-Schiffe etwa halb beladen |
+| 5 | 20 m | 400-m-Schiffe voll, große Erzfrachter |
+
+Die Grenzen sind aus der Tabelle in [R16](research/R16-schiffe-und-reedereien.md) abgeleitet: Tiefgang plus 10 %. [R12](research/R12-wasser-und-hafenbau.md) schlägt vier Stufen vor. Die fünfte Stufe trennt Schiffe, die sonst in einen Topf fielen. Supertanker brauchen über 26 m und liegen an Anlegern ohne Kaimauer, sie bleiben ein Sonderfall. R12 rechnet in der Zufahrt mit 15 % statt 10 % Luft. Das entfällt zugunsten einer einzigen Regel.
+
+**Die flachste Stelle entscheidet.** Jedes Schiff braucht einen durchgehenden Weg vom Kartenrand bis zum Kai. Eine einzige zu flache Stelle hält es auf. Das Spiel nennt immer genau diese Stelle: „Dieses Schiff braucht Stufe 5. Das Hafenbecken hat Stufe 4.“
+
+**Zu flach heißt nicht immer Nein.** Ein Schiff kann mit weniger Ladung kommen, dann bringt es weniger Umschlag und weniger Geld. So lohnt sich Vertiefen auch dann, wenn das Schiff schon kommt.
+
+**Baggern**
+
+- **Vertiefen:** Fläche anklicken, Stufe wählen. Das Spiel zeigt vorher die einmaligen Kosten, die laufenden Kosten und welche Schiffe dadurch neu kommen können. Kann eine Kaimauer die Tiefe nicht tragen, wird sie markiert.
+- **Halten:** läuft von selbst. Ab und zu kommt ein Bagger und arbeitet sichtbar. Der Betrag steht an der Fläche.
+- **Lage zählt:** Kai direkt am Fluss ist günstig zu halten, ein Becken teurer, die enge Einfahrt am teuersten (R12). Ein breites Becken ist günstiger als drei schmale.
+- **Halten abschalten** geht. Die Fläche fällt nach einer Vorwarnung um eine Stufe, nicht Zentimeter für Zentimeter.
+- **Aushub nutzen:** Was man ausbaggert, kann neues Land werden. Das spart Geld.
+- **Offen, Frage an Leon:** Wirkt das Vertiefen sofort oder arbeitet das Baggerschiff sichtbar einige Spielstunden? „Keine Bauzeiten“ ist entschieden. Vorschlag: eine Ausnahme für das Baggern, höchstens etwa sechs Spielstunden, das sind zwölf Minuten auf der höchsten Stufe. Die alte Tiefe bleibt solange nutzbar.
+
+**Kaimauer:** Beim Ziehen wählt man die Stufe. Sie bestimmt Preis, Aussehen und die größte Tiefe davor. Man darf vorausschauend eine stärkere Mauer bauen und das Wasser erst später vertiefen. Eine neue Mauer vor der alten bringt einen Streifen Land, die Krane rücken mit.
+
+**Wassertiefenansicht**
+
+- Fünf Blautöne, dazu die Zahl in jeder Fläche. Kaimauern sind nach ihrer Höchststufe eingefärbt.
+- Schiff auswählen, z. B. „400 m, voll“: Der Weg wird grün, die flachste Stelle rot.
+- Zweite Darstellung: Kosten für das Halten der Tiefe, schon vor dem Bauen sichtbar.
+
+**Was dafür ins Fundament muss**
+
+1. Jede Wasserfläche kennt Solltiefe, vorhandene Tiefe und natürliche Tiefe.
+2. Jede Kaimauer kennt ihre Höchsttiefe.
+3. Der Tiefgang eines Schiffs hängt von seiner Ladung ab und ändert sich beim Be- und Entladen. Ein Schiff, das hier lädt, muss auch wieder hinauskommen.
+4. Die Wegsuche der Schiffe prüft Tiefe, Breite und Höhe unter Brücken.
+5. Ein Wasserstand je Fläche, zunächst fest. Damit sind Gezeiten später möglich.
+6. Aushub und Aufschüttung werden als Menge gezählt.
+7. Bagger sind selbst Schiffe und belegen Platz.
 
 ## 4. Betrieb
 
@@ -424,7 +491,7 @@ Zwei getrennte Wege, damit jeder etwas anderes leistet:
 | **Skilltree** | Technik: Containerbrücken, Schlepper, größere Geräte, Automatisierung |
 | **Die Welt selbst** | welche Schiffe kommen können. Keine Stufe begrenzt die Schiffsgröße |
 
-**Schiffe (💬 Ausgestaltung):** Ein Schiff kann kommen, wenn vier Dinge passen: Wassertiefe, Kailänge, Platz zum Drehen und Krane, die weit genug reichen. Am wichtigsten ist die Tiefe, und die lässt sich ausbaggern. Eine Reederei fragt an, sobald der Hafen zu ihrem Schiff passt. Vorbild Hamburg: Schiffe mit 400 m kommen dort [bis 13,10 m Tiefgang unabhängig von der Tide](https://www.hafen-hamburg.de/en/portofhamburg/fairway-adjustment/) hinein.
+**Schiffe (💬 Ausgestaltung):** Ein Schiff kann kommen, wenn vier Dinge passen: Wassertiefe, Kailänge, Platz zum Drehen und Krane, die weit genug reichen. Am wichtigsten ist die Tiefe, und die lässt sich ausbaggern (Abschnitt 3, „Wasser und Tiefe“). Eine Reederei fragt an, sobald der Hafen zu ihrem Schiff passt. Vorbild Hamburg: Schiffe mit 400 m kommen dort [bis 13,10 m Tiefgang unabhängig von der Tide](https://www.hafen-hamburg.de/en/portofhamburg/fairway-adjustment/) hinein.
 
 ### Meilensteine (zweiter Vorschlag, von Leon für die erste Version angenommen 2026-12-27)
 
@@ -743,6 +810,7 @@ Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung b
 
 1. **Zeit:** Ein Tag zählt als ein Monat, wird in der ersten spielbaren Fassung beurteilt (Abschnitt 9).
 2. **Skilltree:** Zweige und Inhalt (Abschnitt 5)?
+   - **Baggern:** sofort oder sichtbar einige Spielstunden? Fünf Tiefenstufen (Abschnitt 3)?
 3. **Texte:** Stil ist freigegeben, offen sind nur Beispiel E und der Schluss von G ([TEXTE.md](TEXTE.md)).
 4. **Fortschritt:** Hafenpunkte und 15 Stufen im Spiel beurteilen. Offen: Bewährungsproben freiwillig, Liste der Sonderbauwerke (Abschnitt 5)?
    - Aus dem Research R04 und R05 dazugekommen: Darf ein Räumfahrzeug einen festgefahrenen Stau auflösen? Fallen alte Fahrzeuge aus? Richtet sich das Tempo im Koop nach dem langsamsten Rechner?
