@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 17 · 2026-12-27 · Arbeitstitel
+Entwurf 18 · 2026-12-27 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -246,6 +246,18 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 - **Das Halten der Tiefe läuft von selbst** und kostet laufend Geld. Der Spieler legt nur die gewünschte Tiefe fest.
 - **Das erste 400-m-Schiff** fragt von selbst an, sobald der Hafen passt, zuerst für einen einzelnen Besuch. Läuft er gut, folgt ein fester Dienst.
 
+### Planungssession 2026-12-27, zwölftes Diktat (Leon)
+
+**Entschieden**
+
+- **Fünf feste Tiefenstufen** für Wasser und Kaimauer.
+- **Vertiefen mit einem sichtbaren Baggerschiff.**
+- **Keine echten Wartezeiten beim Bauen,** das bleibt.
+
+**Idee, abhängig vom Aufwand**
+
+- **Bauanimation wie bei Siedler:** kurz ein Gerüst, ein oder zwei Baumaschinen, ein Kran wird angeliefert. Nur zum Zuschauen. Ist das zu aufwendig, steht alles sofort da wie in Cities: Skylines, das wäre für Leon auch in Ordnung. Vorschlag zur Umsetzung in Abschnitt 3, „Bauen zum Zuschauen“.
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.
@@ -304,6 +316,25 @@ Diese Knappheit muss von Anfang an spürbar sein. Ohne sie wäre es nur ein Bauk
 
 **Wünsche von Betrieben** nennen Bedingungen in Hektar, Metern Kai oder Dockmaßen. Sie stehen als Liste zum Abhaken an der Anfrage und zählen beim Ziehen live mit: „1,4 von 2 ha“.
 
+### Bauen zum Zuschauen (Idee von Leon, Umsetzung 💬 Vorschlag 2026-12-27)
+
+**Grundsatz:** Für die Simulation ist alles sofort fertig. Die Animation ist nur Bild. Damit braucht sie keinen Platz im Fundament, lässt sich später ergänzen, bereitet im Koop keine Probleme und kann abgeschaltet werden.
+
+**Der Aufwand bleibt klein, wenn es wenige allgemeine Bausteine gibt** statt einer eigenen Animation je Modell:
+
+| Was gebaut wird | Baustein |
+|---|---|
+| Gebäude und Hallen | ein Gerüst, das sich an jede Größe anpasst. Das Gebäude wächst darin von unten nach oben, daneben ein kleiner Baukran |
+| Straßen, Lagerflächen, Gleise | der Belag breitet sich aus, eine Walze oder ein Bagger fährt mit |
+| Kaimauern | eine Ramme fährt die Linie entlang, dahinter steht die Mauer |
+| Fahrzeuge | kommen über Straße, Schiene oder Wasser in den Hafen gefahren |
+| Große Krane | Gerüst passt nicht. Sie werden komplett fertig per Schiff geliefert, wie in echt |
+
+- **Dauer:** etwa fünf bis zehn Sekunden echte Zeit, unabhängig von der Tempostufe. Setzt man viel auf einmal, läuft alles gleichzeitig.
+- **Kranlieferung per Schiff** ist der schönste Fall und der aufwendigste. Vorschlag: als besondere Szene für die erste Containerbrücke, später nach Bedarf.
+- **Reihenfolge:** In der ersten Fassung steht alles sofort da. Danach zuerst das Gerüst, weil es die meisten Gebäude abdeckt.
+- **Einzige Ausnahme mit Wirkung ist das Baggern,** siehe „Wasser und Tiefe“.
+
 ### Wasser und Tiefe (Grundsatz entschieden 2026-12-27, Ausgestaltung 💬 Vorschlag)
 
 **Grundidee:** Wasser funktioniert wie Land. An Land gibt es Zonen, im Wasser **Wasserflächen**. Jede Wasserfläche hat genau eine Tiefe, von Rand zu Rand.
@@ -317,7 +348,7 @@ Diese Knappheit muss von Anfang an spürbar sein. Ohne sie wäre es nur ein Bauk
 
 Außerhalb der Wasserflächen gilt die natürliche Tiefe der Map.
 
-**Fünf Tiefenstufen, gleich für Wasser und Kaimauer.** Die Anzeige nennt immer auch die Meter.
+**Fünf Tiefenstufen, gleich für Wasser und Kaimauer (Leon einverstanden, 2026-12-27).** Die Anzeige nennt immer auch die Meter.
 
 | Stufe | Tiefe | Passt für |
 |---|---|---|
@@ -340,14 +371,14 @@ Die Grenzen sind aus der Tabelle in [R16](research/R16-schiffe-und-reedereien.md
 - **Lage zählt:** Kai direkt am Fluss ist günstig zu halten, ein Becken teurer, die enge Einfahrt am teuersten (R12). Ein breites Becken ist günstiger als drei schmale.
 - **Halten abschalten** geht. Die Fläche fällt nach einer Vorwarnung um eine Stufe, nicht Zentimeter für Zentimeter.
 - **Aushub nutzen:** Was man ausbaggert, kann neues Land werden. Das spart Geld.
-- **Offen, Frage an Leon:** Wirkt das Vertiefen sofort oder arbeitet das Baggerschiff sichtbar einige Spielstunden? „Keine Bauzeiten“ ist entschieden. Vorschlag: eine Ausnahme für das Baggern, höchstens etwa sechs Spielstunden, das sind zwölf Minuten auf der höchsten Stufe. Die alte Tiefe bleibt solange nutzbar.
+- **Vertiefen ist sichtbar (Leon, 2026-12-27):** Ein Baggerschiff kommt und arbeitet. 💬 Startwert: höchstens etwa sechs Spielstunden, das sind zwölf Minuten auf der höchsten Stufe. Die alte Tiefe bleibt solange nutzbar.
 
 **Kaimauer:** Beim Ziehen wählt man die Stufe. Sie bestimmt Preis, Aussehen und die größte Tiefe davor. Man darf vorausschauend eine stärkere Mauer bauen und das Wasser erst später vertiefen. Eine neue Mauer vor der alten bringt einen Streifen Land, die Krane rücken mit.
 
 **Wassertiefenansicht**
 
 - Fünf Blautöne, dazu die Zahl in jeder Fläche. Kaimauern sind nach ihrer Höchststufe eingefärbt.
-- Schiff auswählen, z. B. „400 m, voll“: Der Weg wird grün, die flachste Stelle rot.
+- Schiff auswählen, z. B. „400 m, voll“: Der Weg wird weiß, die flachste Stelle rot mit Warnzeichen und Tiefe. (Vorher war der Weg grün geplant. Grün und Rot können viele Menschen schlecht unterscheiden, siehe [R20](research/R20-oberflaeche-zonen-texte.md).)
 - Zweite Darstellung: Kosten für das Halten der Tiefe, schon vor dem Bauen sichtbar.
 
 **Was dafür ins Fundament muss**
@@ -544,6 +575,35 @@ Probe mit den Zahlen aus [R01](research/R01-ueberblick.md) für 2025, Container 
 - **Warum nicht Geld:** Geld gibt man aus. Wer viel baut, stünde schlecht da, und wer nur spart, käme voran. Außerdem gibt der Meilenstein selbst Geld, das würde sich gegenseitig hochschaukeln.
 - **Immer nachvollziehbar:** Nach jeder Abfahrt steht am Schiff, wie viele Punkte es gebracht hat und warum. Ein Klick auf die Punkte zeigt die Quellen.
 - **Nebenbei als Statistik:** Aus dem gewichteten Umschlag eines Jahres lässt sich zeigen, welchem echten Hafen man gerade entspricht. Reine Spielerei ohne Folgen.
+
+### Skilltree (💬 Vorschlag aus R17, geprüft 2026-12-27)
+
+Der vollständige Entwurf mit 38 Techniken steht in [R17, Abschnitt 6](research/R17-zukunftstechnik-energie-umwelt.md). Kern:
+
+- **Jede Technik löst einen Ärger, den man vorher selbst hatte, und bringt einen neuen mit.** Beispiel: Die Containerbrücke ist schnell, aber ohne genug Fahrzeuge steht sie still.
+- **Nichts, was nur Prozente erhöht.** Man muss den Unterschied auf der Karte sehen oder hören.
+- **Freischalten baut nichts um.** Alte Terminals bleiben, bis man sie umbaut.
+- **Punkte** kommen aus den Meilensteinen und reichen am Ende für alles.
+- **Schiffsgrößen hängen nicht am Baum:** Die Containerbrücke kostet einen Punkt und schaltet alle Größen frei. Schlepper kann man von Anfang an mieten, eigene sind eine Technik.
+
+| Zweig | Beispiele, früh bis spät |
+|---|---|
+| Kai und Krane | Containerbrücke, zwei Container je Hub, Kranleitstand |
+| Containerlager | Portalkran auf Reifen, auf Schienen, automatisches Lager, Hochregallager |
+| Fuhrpark | Portalhubwagen, Batterie, autonom auf eigener Fläche, autonom im gemischten Verkehr |
+| Bahn und Straße | Zeitfenster für Lkw, schnellere Zugabfertigung, Lager im Hinterland |
+| Wasser | eigene Schlepper, Hafenleitstelle, autonome Hafenfähre |
+| Schüttgut | geschlossener Entlader, Kombigerät für die Halde, Zugbelader |
+| Energie und Umwelt | Solardach, Windrad, Landstrom, neue Kraftstoffe |
+| Überblick | Drohnen, Vorausschau auf die nächsten Tage |
+| Werft | Schiffslift |
+
+**Einschätzung von Claude:**
+
+- **Stark:** das Prinzip mit dem neuen Ärger und das Hochregallager als Krönung.
+- **Noch unausgewogen:** Der Baum ist auf Container ausgerichtet. Flüssiggut, Autos, Stückgut, Passagiere und Industrie fehlen, bis R06 bis R09 und R11 fertig sind. Vorher wird nichts festgelegt.
+- **Zu fein:** Die drei Zwischenschritte der Containerbrücke (zwei Container, zweite Katze, vier Standardcontainer je Hub) lassen sich auf zwei kürzen.
+- **Zu früh erreichbar:** Das Hochregallager wäre nach etwa fünf Stunden möglich. Vorschlag aus R17 übernehmen: Die teuersten Techniken öffnen erst ab Stufe 10.
 
 **Bewährungsproben (Idee gefällt Leon, noch nicht festgelegt).** 💬 Vorschlag: freiwillig statt Pflicht. Zu jeder Stufe gibt es eine Aufgabe, etwa zehn pünktliche Schiffe hintereinander. Wer sie schafft, bekommt ein zusätzliches Feld oder einen Skillpunkt. Der Aufstieg selbst hängt nur an den Hafenpunkten, damit niemand an einer Aufgabe hängen bleibt, die ihm nicht liegt.
 
@@ -810,11 +870,12 @@ Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung b
 
 1. **Zeit:** Ein Tag zählt als ein Monat, wird in der ersten spielbaren Fassung beurteilt (Abschnitt 9).
 2. **Skilltree:** Zweige und Inhalt (Abschnitt 5)?
-   - **Baggern:** sofort oder sichtbar einige Spielstunden? Fünf Tiefenstufen (Abschnitt 3)?
+   - **Bauanimation:** wenige allgemeine Bausteine, nur Bild ohne Wirkung (Abschnitt 3)?
 3. **Texte:** Stil ist freigegeben, offen sind nur Beispiel E und der Schluss von G ([TEXTE.md](TEXTE.md)).
 4. **Fortschritt:** Hafenpunkte und 15 Stufen im Spiel beurteilen. Offen: Bewährungsproben freiwillig, Liste der Sonderbauwerke (Abschnitt 5)?
    - Aus dem Research R04 und R05 dazugekommen: Darf ein Räumfahrzeug einen festgefahrenen Stau auflösen? Fallen alte Fahrzeuge aus? Richtet sich das Tempo im Koop nach dem langsamsten Rechner?
-5. **Abrechnung:** pro Schiff bei der Abfahrt (Abschnitt 6)? Nach dem Research.
+5. **Abrechnung:** pro Schiff bei der Abfahrt (Abschnitt 6)? [R14](research/R14-betrieb-und-geld.md) stützt das.
+   - **Preise:** Mit echten Preisen wäre eine Containerbrücke erst nach rund 800 Stunden bezahlt. 💬 Vorschlag: Einnahmen und laufende Kosten mal 30, Baupreise durch 3. Mal 30 passt zum Kalender: Ein Spieltag zählt als Monat, also bringt er auch so viel wie ein Monat, und die Jahresbilanz sieht echt aus. Die Brücke ist dann nach etwa elf Spieltagen bezahlt, rund neun Stunden auf höchster Stufe. Beide Zahlen bleiben Einstellungen.
 6. **Tempostufen:** Startwerte 1, 5, 15, 30, wird laufend getestet.
 7. **Koop:** offiziell 4, das Limit ist nur eine Einstellung, Technik von Anfang an mit 8 testen?
 8. **Gezeiten:** Echte Seehäfen wie Hamburg sind davon geprägt. Bleibt es bei „vielleicht“?

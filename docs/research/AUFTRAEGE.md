@@ -107,6 +107,7 @@ Stand 2026-12-27, Vorschlag von Claude nach Leons Hinweis, dass R03 schon zu tie
 
 ### R06 Flüssiggut und Gas
 **Frage:** Wie arbeiten Terminals für Rohöl, Kraftstoffe, Chemie, Speiseöl, LNG, LPG, Ammoniak und Wasserstoffträger?
+- **Rahmen (Ergänzung 2026-12-27):** Tiefe hat fünf Stufen (6, 11,5, 14,5, 17 und 20 m, Konzept Abschnitt 3), bitte die nötige Stufe je Schiff nennen. Dazu zwei bis fünf Techniken für den Skilltree nach den vier Prüffragen in [R17](R17-zukunftstechnik-energie-umwelt.md), Abschnitt 5: Welchen Ärger löst sie, welchen neuen bringt sie mit?
 - Ladearme, Schläuche, Pumpen im Schiff, Rohrleitungen, Anleger mit Dalben, schwimmende LNG-Terminals.
 - Flüssiges CO₂ (aus R01, Abschnitt 9).
 - Tanktypen, Auffangwannen, Sicherheitsabstände, Produktwechsel und Reinigung, Molch, Erwärmung, Kühlung.
@@ -116,6 +117,7 @@ Stand 2026-12-27, Vorschlag von Claude nach Leons Hinweis, dass R03 schon zu tie
 
 ### R07 RoRo, Autos, Fähren
 **Frage:** Wie läuft Umschlag, bei dem die Ladung rollt?
+- **Rahmen (Ergänzung 2026-12-27):** Tiefe hat fünf Stufen (6, 11,5, 14,5, 17 und 20 m, Konzept Abschnitt 3), bitte die nötige Stufe je Schiff nennen. Dazu zwei bis fünf Techniken für den Skilltree nach den vier Prüffragen in [R17](R17-zukunftstechnik-energie-umwelt.md), Abschnitt 5: Welchen Ärger löst sie, welchen neuen bringt sie mit?
 - Autotransporter, Fähren, Frachtfähren mit Aufliegern, Rolltrailer für nicht fahrbare Güter, Eisenbahnfähren.
 - Fahrerkolonnen und ihr Rücktransport, Autos pro Stunde, Aufstellung im Lager, mehrstöckige Parkhäuser, Aufbereitung vor der Auslieferung.
 - Rampen am Schiff und am Kai, Tidehub, Laden von Elektroautos, Brandgefahr.
@@ -124,6 +126,7 @@ Stand 2026-12-27, Vorschlag von Claude nach Leons Hinweis, dass R03 schon zu tie
 
 ### R08 Stückgut, Stahl, Holz, Schwerlast, Schrott
 **Frage:** Wie wird umgeschlagen, was in keinen Container und auf keine Halde passt?
+- **Rahmen (Ergänzung 2026-12-27):** Tiefe hat fünf Stufen (6, 11,5, 14,5, 17 und 20 m, Konzept Abschnitt 3), bitte die nötige Stufe je Schiff nennen. Dazu zwei bis fünf Techniken für den Skilltree nach den vier Prüffragen in [R17](R17-zukunftstechnik-energie-umwelt.md), Abschnitt 5: Welchen Ärger löst sie, welchen neuen bringt sie mit?
 - Sackware, Paletten, Fässer, Papier, Stahlrollen, Bleche, Rohre, Stammholz, Schnittholz, Windkraftteile, Transformatoren, Maschinen.
 - Gekühltes Obst als Stückgut, Offshore-Basis für Windparks (aus R01, Abschnitt 9).
 - Krane, Anschlagmittel, Stapler, Hallenlager, selbstfahrende Schwerlastmodule, Schwimmkran.
@@ -132,6 +135,7 @@ Stand 2026-12-27, Vorschlag von Claude nach Leons Hinweis, dass R03 schon zu tie
 
 ### R09 Passagiere: Kreuzfahrt, Fähre, Tourismus
 **Frage:** Wie kommen tausende Menschen an einem Tag durch einen Hafen?
+- **Rahmen (Ergänzung 2026-12-27):** Tiefe hat fünf Stufen (6, 11,5, 14,5, 17 und 20 m, Konzept Abschnitt 3), bitte die nötige Stufe je Schiff nennen. Dazu zwei bis fünf Techniken für den Skilltree nach den vier Prüffragen in [R17](R17-zukunftstechnik-energie-umwelt.md), Abschnitt 5: Welchen Ärger löst sie, welchen neuen bringt sie mit?
 - Wechseltag eines großen Kreuzfahrtschiffs mit Zeitplan: Ankunft, Ausschiffung, Gepäck, Proviant, Abfall, Treibstoff, Einschiffung.
 - Aufbau eines Terminals, Kontrolle, Gangways, Busse, Taxis, Parkplätze, Bahn. Unterschied zwischen Start- und Zwischenhafen.
 - Fährpassagiere mit und ohne Auto, Landstrom.
@@ -150,6 +154,7 @@ Stand 2026-12-27, Vorschlag von Claude nach Leons Hinweis, dass R03 schon zu tie
 
 ### R11 Industrie im Hafen
 **Frage:** Welche Betriebe sitzen am Wasser, was geht hinein, was kommt heraus?
+- **Rahmen (Ergänzung 2026-12-27):** Tiefe hat fünf Stufen (6, 11,5, 14,5, 17 und 20 m, Konzept Abschnitt 3), bitte die nötige Stufe je Schiff nennen. Dazu zwei bis fünf Techniken für den Skilltree nach den vier Prüffragen in [R17](R17-zukunftstechnik-energie-umwelt.md), Abschnitt 5: Welchen Ärger löst sie, welchen neuen bringt sie mit?
 - Raffinerie, Chemie, Stahlwerk, Kupferhütte, Aluminium, Erzaufbereitung, Kies- und Splittwerk, Zement, Ölmühle, Getreidemühle, Dünger, Papier, Kraftwerk, Recycling, Lagerlogistik.
 - Je Betrieb: Eingang, Ausgang, Nebenprodukte mit Mengenverhältnis, Fläche, Anschlüsse, Schiffe pro Woche.
 - Mögliche Ketten im Hafen, bei denen der Ausgang des einen der Eingang des anderen ist.
@@ -226,6 +231,7 @@ Stand 2026-12-27, Vorschlag von Claude nach Leons Hinweis, dass R03 schon zu tie
 
 ### R18 Gesamtkatalog: Fahrzeuge, Geräte, Geräusche
 **Frage:** Was bewegt sich alles im Hafen, und wie klingt es?
+- **Ergänzung 2026-12-27:** Wie kommen große Geräte in den Hafen, z. B. fertige Containerbrücken per Schiff? Welche wenigen Baumaschinen reichen für eine Bauanimation (Konzept, Abschnitt 3)?
 - Alle Geräte und Fahrzeuge aus R02 bis R17 in einer Liste ohne Doppelte, mit einheitlichen Maßen und Leistungen. Lücken schließen, Widersprüche klären.
 - Reihenfolge für den Modellbau nach Häufigkeit und Sichtbarkeit.
 - Je Gerät Geräusche: Motor, Warnton, Hydraulik, Aufsetzen, Hupe, Funk. Dazu Klangbild je Bereich, bei Tag und Nacht.
