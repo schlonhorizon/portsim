@@ -23,7 +23,7 @@ Zwei Durchgänge. Im zweiten kamen Pacht, Löhne, Preise für Mobilkran, Gleis u
 - **Abgerechnet wird je Schiff, je Tag oder je Monat,** nie im Moment der Kranbewegung. Rechnungen sind je nach Haus nach 6 bis 30 Tagen fällig [R02, Q8, Q9]. „Pro Schiff bei der Abfahrt“ aus dem Konzept ist damit eine gute Vereinfachung.
 - **Unbefristete Verträge gibt es wirklich.** Der Standardvertrag eines Terminals in Tanger läuft ohne Ende und ist mit drei Monaten Frist kündbar [Q8]. Das ist genau die Regel, die Leon für das Spiel angenommen hat.
 - **Reedereien gehen selten auf einen Schlag.** Beobachtet wurden: einzelne Schiffe werden umgeleitet, ein Teil der Ladung wechselt zum Nachbarterminal, ein ganzer Dienst verlässt den Hafen [Q11 bis Q15]. Daraus ergibt sich eine natürliche Vorwarnung.
-- **Eine Kaimauer im laufenden Betrieb zu ersetzen, ist die teuerste Baustelle überhaupt.** In Bremerhaven sind es rund 257.000 € je Meter [Q34], gut das Sechsfache eines Neubaus auf freier Fläche nach [R12].
+- **Eine Kaimauer im laufenden Betrieb zu ersetzen, ist der größte Einzelposten.** In Bremerhaven sind es rund 257.000 € je Meter [Q34], gut das Sechsfache eines Neubaus auf freier Fläche nach [R12].
 - **Pacht mit Mindestbetrag ist üblich.** Containerterminals in den USA zahlen 23 bis 59 € je m² im Jahr, ein Stück Wiese im Hafen Norderney mindestens 6 € (Abschnitt 5).
 - **Tiefe halten kostet in Hamburg so viel wie der ganze Betriebsgewinn des Umschlags.** Rund 11 € je TEU gegen 12 € je TEU (Ableitung). In echt zahlt das die Stadt, im Spiel der Spieler.
 - **Wichtigster Befund fürs Spiel:** Eine Containerbrücke bezahlt sich in echt nach rund drei bis neun Jahren zurück. Weil im Spiel jeder Tag ein echter Betriebstag ist, wären das selbst auf der höchsten Tempostufe mindestens 800 Stunden. **Baupreise und Einnahmen dürfen deshalb nicht beide echt sein.** Es braucht einen festen Teiler, siehe Abschnitt 15.
@@ -726,7 +726,7 @@ Zeile 1 bis 10 stammen aus dem ersten, 11 bis 15 aus dem zweiten Durchgang. Gepr
 | 10 | Kohle 21,64 Dirham je Tonne | im Tarif gelesen | eine Quelle |
 | 11 | Hafengeld nach Schiffsart | Hamburg 2024 gegen Bremen 2026 | 3 bis 12 % Abstand, Schüttgut −27 % |
 | 12 | Evergreen, sechs Schiffe | Artikel geöffnet | Zahl stimmt, Zeitraum berichtigt |
-| 13 | Preis der Kaimauer | [R12] gegen Bremerhaven | **weit auseinander,** Grund ist der Umbau im Betrieb |
+| 13 | Preis der Kaimauer | [R12] gegen Bremerhaven | **weit auseinander,** Grund ist vermutlich der Umbau im laufenden Betrieb |
 | 14 | Gewinn eines Containerterminals | HHLA gegen Eurogate | 9 gegen 20 %, beide genannt |
 | 15 | Geröntgte Container | Antwort der Bundesregierung gegen [R02] | neue Zahl deutlich niedriger |
 
