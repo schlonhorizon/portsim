@@ -2,7 +2,7 @@
 
 Stand 2026-12-27 · Bearbeitet von Claude · Auftrag: [AUFTRAEGE.md](AUFTRAEGE.md), Regeln: [README](README.md)
 
-Erster Durchgang, das Webkontingent ist aufgebraucht. Fünf Dokumente wurden gezielt ausgewertet, alle anderen Quellen sind nur als Textauszug aus der Suche gelesen. Die Gegenprobe durch erneutes Öffnen fehlt noch. Was offen ist, steht in Abschnitt 16.
+Zwei Durchgänge am selben Tag. Der zweite hat die Zugaufenthalte bestätigt, Werte für Bahnkran und Bremsprobe geliefert, fehlende Wagen ergänzt und drei Angaben korrigiert (Abschnitt 16). Neun Dokumente wurden gezielt ausgewertet, die übrigen Quellen sind nur als Textauszug aus der Suche gelesen.
 
 **Lesehilfe**
 
@@ -15,16 +15,18 @@ Erster Durchgang, das Webkontingent ist aufgebraucht. Fünf Dokumente wurden gez
 
 ## 1. Kurzfassung
 
-- **Ein Zug braucht im Hafen einen halben Tag, nicht eine Stunde.** Die Hamburger Hafenbahn plant für einen Zug zu einem einzigen Terminal 9 bis 15 Stunden ein, bei drei Zielen 13 bis 21 [Q1]. Der Kran ist dabei nur ein Teil. Der Rest ist Warten, Prüfen und Rangieren.
-- **Deshalb braucht Bahn vor allem Gleise zum Warten.** Das Ladegleis allein nützt nichts. Davor gehört eine Gruppe von Abstellgleisen, die Vorstellgruppe.
-- **Weichen fressen Länge.** Zehn Gleise nebeneinander brauchen an jedem Ende rund 365 m nur für die Weichen (Ableitung, Abschnitt 5). Ein Bahnhof für 740-m-Züge wird so schnell 1,5 km lang. Das ist fast viermal so lang wie das größte Containerschiff.
-- **Ein Containerzug ersetzt 42 bis 54 Lkw je Richtung,** ein großes Binnenschiff rund 105. Bei Erz und Kohle ist es mehr. Tabelle in Abschnitt 6.
+- **Ein Zug braucht im Hafen einen halben Tag, nicht eine Stunde.** Die Hamburger Hafenbahn plant für einen Zug zu einem einzigen Terminal 9 bis 15 Stunden ein, bei drei Zielen 13 bis 21 [Q1]. Nur 5 davon steht er am Kran. Davor und danach liegen je 2 bis 5 Stunden zum Warten, Prüfen und Rangieren.
+- **Deshalb braucht Bahn vor allem Gleise zum Warten.** Das Ladegleis allein nützt nichts. Davor gehört eine Gruppe von Abstellgleisen, die Vorstellgruppe. Aus den Hamburger Zeiten ergeben sich **ein bis zwei Wartegleise je Ladegleis** (Ableitung).
+- **Der Kran ist der Engpass, nicht das Gleis.** Ein Bahnkran schafft rund 20 Container pro Stunde [Q55]. Für einen vollen Zug braucht er allein sieben Stunden (Ableitung).
+- **Weichen fressen Länge.** Zehn Gleise nebeneinander brauchen an jedem Ende rund 365 m nur für die Weichen (Ableitung, Abschnitt 5). Ein Bahnhof für 740-m-Züge wird mit Weichen an beiden Enden rund 1,5 km lang, geschickt geteilt etwa 1,1 km. Das ist fast viermal so lang wie das größte Containerschiff.
+- **Ein Containerzug ersetzt 42 bis 54 Lkw je Richtung,** ein großes Binnenschiff rund 105. Ein voller Erzzug kommt auf rund 150, ein Autozug auf 37. Tabelle in Abschnitt 6.
 - **Ein Lkw ist im Terminal 30 bis 60 Minuten beschäftigt,** wenn alles normal läuft. Am Tor selbst vergehen nur wenige Minuten [Q2]. Der Stau entsteht durch Stoßzeiten und durch das Lager dahinter.
-- **Hamburg vergibt Zeitfenster von einer Stunde.** Ohne Buchung wird seit Ende 2017 kein Lkw abgefertigt [Q3, Q4].
+- **Hamburg vergibt Zeitfenster von einer Stunde.** Ohne Buchung wird seit Ende 2017 kein Lkw abgefertigt [Q3, Q4]. In einer Simulation halbierte so ein System die Zeit im Terminal, von 28 auf 13 Minuten [Q55].
 - **Eine Klappbrücke sperrt die Straße für gut 20 Minuten,** nicht für zwei. Neun beobachtete Öffnungen ergaben Staus von 250 bis 1.270 m [Q5].
 - **Langsame Züge sperren Bahnübergänge lange.** Ein 740-m-Zug braucht bei 25 km/h knapp 2 Minuten, bei 5 km/h fast 9 (Ableitung). In Duisburg gelten rund 7 Minuten als Grenze, und ein Übergang ist im Berufsverkehr für Züge ganz tabu [Q6].
 - **Für den Superhafen reicht die Bahn allein nicht.** Selbst bei halbem Bahnanteil wären es rund 625 Züge am Tag, dreimal so viele wie heute in ganz Hamburg (Ableitung). Er braucht Bahn und Binnenschiff.
-- **Größte Lücken:** Leistung eines Bahnkrans, Dauer der einzelnen Schritte an einem Zug, Schwerlast- und Gefahrgutwege, Preise für Gleise und Straßen.
+- **Lkw-Parkplätze sind knapp.** In Hamburg sind sie im Schnitt zu 95 % belegt und nachts überfüllt [Q49].
+- **Größte Lücken:** Wendekreis und Eckradien für den Sattelzug, Dauer eines Lokwechsels, Preise für Gleise und Straßen (R14).
 
 ## 2. Ablauf Schritt für Schritt
 
@@ -43,30 +45,33 @@ Die Reihenfolge stammt aus einem Vortrag der Hamburger Hafenbahn [Q7]. Dauern je
 | 7. Warten und Zugbehandlung | Wagen prüfen, Bremsprobe, Streckenlok | Vorstellgruppe |
 | 8. Ausfahren | freie Strecke nötig | Hafengrenze |
 
-**Geplante Zeit im Hafen** (Hafenbahn Hamburg, Regeln ab 2025 [Q1], eine Quelle, die Tabelle war im Abruf schlecht lesbar):
+**Geplante Zeit im Hafen** von der Einfahrt bis zur Ausfahrt (Hafenbahn Hamburg, Regeln ab 2025 [Q1], zweimal geöffnet):
 
-| Zug | mindestens | höchstens |
+| Zug | vor dem Umschlag | am Kran | je weiteres Terminal | danach | zusammen |
+|---|---|---|---|---|---|
+| ein Ziel | 2 bis 5 h | 5 h | – | 2 bis 5 h | **9 bis 15 h** |
+| zwei Ziele | 2 bis 5 h | 5 h | 2 bis 3 h | 2 bis 5 h | 11 bis 18 h |
+| drei Ziele | 2 bis 5 h | 5 h | zweimal 2 bis 3 h | 2 bis 5 h | 13 bis 21 h |
+
+Die Spalten lassen sich addieren, das Ergebnis stimmt in allen sechs Fällen. Wird an einem Terminal entladen und an einem anderen beladen, sind es mindestens 16 und bis zu 29 Stunden [Q1]. In Hamburg fährt nur etwa die Hälfte der Züge als Ganzzug zu einem Ziel, der Rest muss rangiert werden [Q7].
+
+**Wie lange dauert der Umschlag?** Die Hamburger Regeln rechnen mit höchstens 70 Ladeeinheiten zum Entladen und 70 zum Beladen und mit Zügen bis 720 m [Q8]. Das sind 140 Kranbewegungen.
+
+| Leistung des Krans | 1 Kran | 2 Krane |
 |---|---|---|
-| ein Ziel | 9 h | 15 h |
-| zwei Ziele | 11 h | 18 h |
-| drei Ziele | 13 h | 21 h |
+| 20 pro Stunde, realistischer Wert [Q55] | 7,0 h | 3,5 h |
+| 25 pro Stunde, höchstens möglich [Q55] | 5,6 h | 2,8 h |
 
-Jedes weitere Terminal kostet also mindestens zwei Stunden. In Hamburg fährt nur etwa die Hälfte der Züge als Ganzzug zu einem Ziel, der Rest muss rangiert werden [Q7].
+- **Drei Angaben passen zusammen.** Eine Hamburger Studie rechnet mit 20 Aufträgen pro Stunde im Betrieb und 25 als Obergrenze, je Auftrag rund 2 Minuten [Q55]. Ein Kranführer in Hamburg-Billwerder kommt auf bis zu 180 Container je Schicht [Q56], bei acht Stunden (Annahme) also 22. Und am Burchardkai ergibt sich aus 850.000 TEU im Jahr, vier Kranen und 137 Betriebsstunden pro Woche ein Schnitt von knapp 19 [Q9, Q35] (Ableitung mit 1,6 TEU je Container).
+- **Das Zeitfenster von 5 Stunden** verlangt 28 Bewegungen pro Stunde, also anderthalb Krane je Zug (Ableitung).
 
-**Wie lange dauert der Umschlag? (Ableitung)** Die Regeln der Hamburger Bahnabfertigung rechnen mit 70 Ladeeinheiten je Zug zum Entladen und 70 zum Beladen [Q8, Auszug]. Das sind 140 Kranbewegungen.
-
-| | 1 Kran | 2 Krane |
-|---|---|---|
-| bei 15 Bewegungen pro Stunde | 9,3 h | 4,7 h |
-| bei 20 Bewegungen pro Stunde | 7,0 h | 3,5 h |
-
-Die Leistung je Kran ist eine Annahme. Als Untergrenze passt sie: Am Burchardkai schaffen vier Bahnkrane 850.000 TEU im Jahr [Q9], das sind bei 1,6 TEU je Container rund 15 Bewegungen pro Stunde und Kran, rund um die Uhr. In den Stunden, in denen wirklich gearbeitet wird, muss es mehr sein.
+**Bremsprobe:** Vor der Abfahrt geht jemand am ganzen Zug entlang und prüft jede Bremse. Die Angaben liegen meist bei 40 bis 60 Minuten [Q57]. Eine Quelle nennt für 500 m Zuglänge 45 Minuten mit zwei Leuten, ein anderer Artikel desselben Herstellers 90. Mit automatischer Bremsprobe sind es rund 10 Minuten [Q57]. `💬` Das ist ein fertiger Punkt für den Skilltree.
 
 **Laden und Löschen nacheinander oder gemischt:** Viele Terminals entladen erst den ganzen Zug und beladen ihn danach. Der Kran fährt dann jedes Mal leer zurück. Beim Doppelspiel nimmt er auf dem Rückweg einen neuen Container mit [Q10].
 
 ### 2.2 Ein Schüttgutzug
 
-Beladung aus dem Silo oder mit Lader und Band, Entladung über Bodenklappen, Greifer oder Kipper°. Verfahren und Leistungen stehen in [R03]. Dauer der Zugbeladung: nicht gefunden. Vom Hansaport fuhren 2015 täglich fünf Erzzüge nach Salzgitter, damals die schwersten Züge Deutschlands [Q11].
+Beladung aus dem Silo oder mit Lader und Band, Entladung über Bodenklappen, Greifer oder Kipper°. Verfahren und Leistungen stehen in [R03]. Dauer der Zugbeladung: nicht gefunden. Vom Hansaport fuhren 2015 täglich fünf Erzzüge nach Salzgitter, damals die schwersten Züge Deutschlands [Q11]. Heute nennt der Hafen über ein Dutzend am Tag nach Salzgitter und Eisenhüttenstadt [Q68].
 
 ### 2.3 Ein Lkw am Containerterminal
 
@@ -87,8 +92,11 @@ Beladung aus dem Silo oder mit Lader und Band, Entladung über Bodenklappen, Gre
 | Antwerpen, zwei Terminals, September 2025 | rund 45 und 45 bis 55 [Q14] |
 | Los Angeles und Long Beach, 2. Quartal 2016 | 40,8 in der Hauptschicht, 43,0 in der Nebenschicht [Q15] |
 | dort, 4. Quartal 2014 | 55,3 und 58,4 [Q15] |
+| US-Hafenfuhrverband HTA, vermutlich ebenfalls dort°, seit Juli 2020 | 80, vor der Pandemie (2013) 68 [Q70] |
 
-Der Durchschnitt liegt überall zwischen 30 und 60 Minuten. Für Hamburg wurde kein eigener Wert gefunden.
+Im Normalbetrieb liegt der Durchschnitt zwischen 30 und 60 Minuten, bei Überlastung darüber. Für Hamburg wurde kein eigener Wert gefunden.
+
+**Was Zeitfenster bringen:** In einer Simulation für ein Bahnterminal sank die Zeit je Fahrzeug mit Buchung von 28 auf 13 Minuten, bei gleicher halber Auslastung des Krans [Q55]. **Was Papierkram kostet:** In den USA haben etwa 5 % der Vorgänge ein Problem mit den Daten, das kostet jeweils rund eine Stunde [Q71].
 
 **Wer zu spät kommt,** wird in Hamburg nachrangig bedient. Wer deutlich zu spät kommt, muss neu buchen [Q3]. Auf dem Terminalparkplatz darf niemand auf sein Fenster warten [Q16]. Die Wartenden stehen also draußen im Hafen.
 
@@ -111,9 +119,9 @@ Es klappert mehrere Terminals ab. Eine ältere Studie zu Rotterdam nennt im Schn
 
 | Verfahren | Beschreibung |
 |---|---|
-| **Ganzzug** | bleibt zusammen, eine Lok schiebt ihn ins Ladegleis. Am schnellsten |
+| **Ganzzug** | bleibt zusammen, eine Lok schiebt ihn ins Ladegleis. So läuft es am Burchardkai und in Teilen von Logport I und II in Duisburg [Q35, Q6]. Am schnellsten |
 | **Umsetzen** | Wagengruppen werden abgehängt und einzeln zugestellt. Braucht freie Gleise zum Ausweichen |
-| **Ablaufberg** | Wagen rollen einzeln von einem Hügel in ihre Gleise und werden gebremst. In Hamburg werden solche Gleisbremsen im Bahnhof Alte Süderelbe gerade zurückgebaut [Q19, Auszug] |
+| **Ablaufberg** | Der Bahnhof Hamburg Süd hatte schon 1920 zwei davon [Q69]. Wagen rollen einzeln von einem Hügel in ihre Gleise und werden gebremst. In Hamburg werden solche Gleisbremsen im Bahnhof Alte Süderelbe gerade zurückgebaut [Q19, Auszug] |
 | **Schwungeinfahrt** | Ein Zug mit elektrischer Lok rollt mit Schwung in den Kranbereich ohne Oberleitung [Q20]. Spart den Lokwechsel° |
 
 ### 3.3 Bahnübergang, Brücke oder Unterführung?
@@ -146,28 +154,32 @@ Rangierloks, Zweiwegefahrzeuge, Reach Stacker und Zugmaschinen stehen mit Maßen
 | **Sggrss 80 Fuß** | Seecontainer, 4 TEU | 26,4 bis 26,7 m | 107 bis 109 t | sechs Achsen, in der Mitte gelenkig. Ladefläche 1,16 m über der Schiene, bis 120 km/h | [Q26] |
 | **Sggns 80 Fuß** | leichte Container, 4 TEU | 25,9 m | nicht gefunden | aus einem Stück | [Q26] |
 | **Sggmrs 90 Fuß** | Container und Wechselbehälter bis 13,6 m | nicht gefunden | 106 t | Gelenkwagen | [Q26] |
-| **Sdggmrss** | Sattelauflieger ohne Zugmaschine° | 33,9 m | bis 102 t | Taschenwagen° | [Q27] |
-| **Falns** | Schüttgut, Boden- oder Seitenentladung° | nicht gefunden | rund 65 t (Ableitung: 90 t bei vier Achsen zu 22,5 t, minus 24,7 t Eigengewicht) | | [Q28, Q6] |
-| **Eanos** | offener Wagen für Schrott und Stückgut° | nicht gefunden | nicht gefunden | von oben be- und entladen° | |
-| **Zacns** | Kesselwagen° | nicht gefunden | nicht gefunden | Einzelheiten in R06 | |
-| **Autotransportwagen** | Neuwagen auf zwei Ebenen° | nicht gefunden | nicht gefunden | Einzelheiten in R07 | |
+| **Sdggmrss** | Sattelauflieger ohne Zugmaschine° | 33,9 bis 34,0 m | rund 100 t | Taschenwagen, der Auflieger steht nur 27 cm über der Schiene | [Q27] |
+| **Falns** | Erz, Kohle, Kalk, Entladung über seitliche Klappen | **12,5 bis 12,7 m** | 65 t, 75 bis 87 m³ | leer rund 25 t, mit offenen Klappen 4,3 m breit | [Q61, Q28] |
+| **Eanos** | offener Wagen für Schrott und Stückgut° | **15,7 m** | 65 t, 83 m³ | Wände 2,1 m hoch, oben 3,3 m über der Schiene | [Q61] |
+| **Talns** | Schüttgut mit Schwenkdach | 14,0 m | nicht gefunden | für Ware, die trocken bleiben muss° | [Q61] |
+| **Zacns, Zans** | Kesselwagen für Benzin, Diesel | **15,0 bis 16,9 m** | 66 bis 69 t, 88 bis 98 m³ | schwere Öle brauchen kleinere, leichte Öle größere Tanks° | [Q62] |
+| **Laaers** | Neuwagen auf zwei Ebenen | nicht gefunden | rund 15 Autos (Ableitung: 256 je Zug, 17 Wagen je Zug) | offen oder geschlossen | [Q63] |
 
 **Wie viele Wagen passen in einen Zug? (Ableitung)** 740 m minus 20 m für die Lok (Annahme) geteilt durch 26,7 m macht 26 Wagen zu 4 TEU, also 104 TEU. Das passt gut zu den Angaben aus Hamburg: Die HHLA rechnete 2015 mit 108 TEU je Zug [Q29], das Ziel der Hafenbahn sind über 85 TEU je Zug [Q7].
 
 ### 4.2 Loks
 
-Auf der Strecke ziehen meist elektrische Loks, im Hafen übernimmt eine Rangierlok°. In Hamburg gehört der Lokwechsel zur Zugbehandlung [Q7]. In Duisburg hat keines der geprüften Gleise in Ruhrort und im Duisburger Hafen eine Oberleitung [Q6]. Unter einem Kran kann sie nicht hängen, weil der Container von oben kommt (Ableitung).
+Auf der Strecke ziehen meist elektrische Loks, im Hafen übernimmt eine Rangierlok°. In Hamburg gehört der Lokwechsel zur Zugbehandlung [Q7]. Oberleitung gibt es nur in Teilen der Vorstellbahnhöfe, zum Beispiel an der Lokservicestelle Alte Süderelbe [Q69]. An den Ladegleisen fehlt sie: am Burchardkai [Q35], an der öffentlichen Ladestelle Rossweg [Q69], in Duisburg in Ruhrort und im Duisburger Hafen [Q6]. Der Grund ist einfach, der Container kommt von oben (Ableitung).
+
+`💬` Gut sichtbar im Spiel: Die elektrische Lok bleibt in der Vorstellgruppe stehen, eine Rangierlok übernimmt.
 
 ### 4.3 Lkw
 
 | Fahrzeug | Maße | Quelle |
 |---|---|---|
-| Sattelzug | 16,5 × 2,5 m, rund 24 t Ladung | Konzept, [Q24] |
+| Sattelzug | 16,50 × 2,55 m ohne Spiegel, rund 24 t Ladung | [Q60, Q24] |
 | Verlängerter Sattelzug (Lang-Lkw Typ 1) | bis 17,8 m | [Q30] |
 | Lang-Lkw | bis 25,25 m | [Q30] |
 | Containerfahrgestell | 1 × 40 Fuß oder 2 × 20 Fuß° | |
-| Kipper, Silozug, Tankzug, Kühlzug, Autotransporter | nicht gefunden | |
-| Schwertransport | nach Ladung, siehe Schwerlastmodule in [R19] | |
+| Autotransporter | rund 7 Autos (Ableitung: 256 Autos ersetzen bis zu 37 Fahrten) | [Q63] |
+| Kipper, Silozug, Tankzug, Kühlzug | eigene Maße nicht gefunden, als Sattelzug gleich lang° | |
+| Schwertransport | Beispiel Hamburg: über 32 m lang, 5,60 m breit, 5,70 m hoch. Schwerlastmodule in [R19] | [Q65] |
 
 ## 5. Gebäude und Flächen
 
@@ -182,10 +194,13 @@ Auf der Strecke ziehen meist elektrische Loks, im Hafen übernimmt eine Rangierl
 | Gleisabstand | mindestens 4,00 m, in Bahnhöfen bei Neubau **4,50 m** | | [Q31, Q32] |
 | Neigung, wo Wagen stehen | höchstens **2,5 ‰,** also 2,5 m auf 1 km | | [Q31] |
 | Neigung der Strecke | 12,5 ‰ Hauptbahn, 40 ‰ Nebenbahn | Neubau | [Q32] |
-| Steilste Hafengleise in Duisburg | rund 18 und 20 ‰ | Einzelfälle | [Q6] |
+| Steilste Hafengleise in Duisburg | 22 und 29 ‰ | Einzelfälle in Südhafen und Kaßlerfeld | [Q6] |
 | Achslast | 22,5 t, 8 t je Meter | Duisburg. Hamburg hat dieselbe Streckenklasse D4 | [Q6, Q1] |
-| Tempo | **25 km/h,** an Prellböcken und in Terminals 5, an einzelnen Stellen 10 oder 15 | Duisburg | [Q6] |
+| Tempo | **25 km/h,** auf den letzten 50 bis 100 m vor dem Prellbock und an vielen Kais 5, an einzelnen Stellen 10 oder 15 | Duisburg, am Burchardkai genauso | [Q6, Q35] |
 | Leitungsbrücken | mindestens 4,65 m Höhe | Duisburg | [Q6] |
+| Last am Kran über der Schiene | mindestens 5,30 m Höhe | Burchardkai | [Q35] |
+| Längste Rangierfahrt | 700 m und 2.500 t | Burchardkai | [Q35] |
+| Kleine öffentliche Ladestelle | ein Gleis, 270 m Nutzlänge, daneben 270 × 12 m Schotter | Rossweg, Hamburg | [Q69] |
 
 **Weichen**
 
@@ -210,7 +225,7 @@ Auf der Strecke ziehen meist elektrische Loks, im Hafen übernimmt eine Rangierl
 
 Teilt man die zehn Gleise in zwei Fünfergruppen, halbiert sich die Länge ungefähr. So ist der Bahnhof am Burchardkai aufgeteilt [Q9, Q35].
 
-**Beispiel:** Zehn Gleise mit 740 m Nutzlänge in einem einzigen Fächer sind rund 740 + 2 × 365 = 1.470 m lang. In zwei Gruppen sind es grob 1.100 m.
+**Beispiel:** Zehn Gleise mit 740 m Nutzlänge in einem einzigen Fächer sind rund 740 + 2 × 365 = 1.470 m lang. In zwei Gruppen sind es grob 1.100 m. Am Burchardkai enden die Gleise an Prellböcken [Q35]. Dort gibt es Weichen nur auf einer Seite, das spart noch einmal rund 160 m. Dafür kommt die Lok vorn nicht heraus und muss schieben.
 
 ```
 Einfahrt ──┬─ Vorstellgruppe (warten, prüfen) ─┬── Ladegleise unter dem Kran ──┤ Prellbock
@@ -222,15 +237,21 @@ Einfahrt ──┬─ Vorstellgruppe (warten, prüfen) ─┬── Ladegleise u
 
 ### 5.2 Wie viele Gleise braucht ein Terminal? (Ableitung)
 
-Am Burchardkai schaffen zehn Gleise 850.000 TEU im Jahr. Mit 140 Containern je Zug und 1,6 TEU je Container sind das rund zehn Züge am Tag, also **ein Zug je Ladegleis und Tag.** Dazu kommt der Platz in der Vorstellgruppe: Steht ein Zug insgesamt 12 Stunden im Hafen und davon 5 am Kran, belegt er 7 Stunden lang ein Wartegleis.
+**Vorstellgleise:** Ein Zug steht 5 Stunden am Kran und wartet davor und danach zusammen 4 bis 10 Stunden [Q1]. Damit kein Ladegleis leer steht, braucht es **0,8 bis 2 Wartegleise je Ladegleis.** Eine Planungsregel dafür wurde nicht gefunden, die Rechnung folgt aber direkt aus den Hamburger Zeiten.
 
-`💬 Faustregel:` je Ladegleis ein Vorstellgleis. Eine belegte Regel dafür wurde nicht gefunden.
+**Ladegleise:** Am Burchardkai kommen auf zehn Gleise nur vier Krane und rund zehn Züge am Tag, also ein Zug je Gleis und Tag. Die Gleise sind dort zugleich Parkplatz.
+
+**Was begrenzt?** Zwei Krane mit je 20 Bewegungen schaffen in 20 Betriebsstunden 800 Container, das sind knapp sechs volle Züge. Dafür würden bei 5 Stunden je Zug zwei Gleise reichen, wenn alles perfekt ineinandergreift. `💬 Folge:` Mehr Gleise geben Luft, mehr Leistung bringt nur der nächste Kran. Diese Unterscheidung kann das Spiel gut zeigen.
 
 ### 5.3 Straßen
 
 | Größe | Wert | Quelle |
 |---|---|---|
+| **Fahrbahn, auf der sich zwei Lkw begegnen** | **6,50 m,** Regelmaß für Hauptstraßen in der Stadt | [Q58] |
+| Lkw und Pkw begegnen sich | 5,50 m | [Q58] |
 | Fahrstreifen auf Landstraßen | 3,50 m | [Q36] |
+| Zufahrt zu einer Wendeanlage | mindestens 5,50 m, außen 1 m frei für den Überhang | [Q59] |
+| Durchfahrtshöhe | Fahrzeughöhe plus 0,3 m | [Q59] |
 | Übliche Hafenstraße, Beispiel Rethe | ein Fahrstreifen je Richtung | [Q37] |
 | Kreisverkehr, einspurig | 26 bis 40 m Außendurchmesser. Je kleiner, desto breiter der Ring: 9,0 m bei 26 m, 6,5 m ab 40 m | [Q38] |
 | Kreisverkehr, zweispurig | ab 40 m | [Q38] |
@@ -239,7 +260,11 @@ Am Burchardkai schaffen zehn Gleise 850.000 TEU im Jahr. Mit 140 Containern je Z
 | Schräge Lkw-Parkplätze | 21,96 m lang, zu kurz für den 25-m-Lkw | [Q30] |
 | Straßenbrücke, Beispiel Rethe | 14 m breit, die Bahnbrücke daneben 10 m | [Q21] |
 
-Breite von Industriestraßen, Kurvenradien an Kreuzungen und der Wendekreis eines Sattelzugs: nicht gefunden.
+Eckradien an normalen Kreuzungen und der Wendekreis eines Sattelzugs: nicht gefunden. `💬` Als Ersatz taugt der kleinste Kreisverkehr mit 26 m Außendurchmesser. Dieselbe Fläche reicht im Spiel als Wendeplatz (Annahme).
+
+**Hamburgs Hafenstraßen:** 142 km Netz [Q76]. Auf den Hauptstrecken fuhr man 2023 im Schnitt 48,7 km/h [Q49]. Jeder einfahrende Lkw legt im Hafen rund 10 km zurück (Ableitung: 39,5 Mio. Lkw-km im Jahr durch 16.100 Lkw an 250 Tagen).
+
+**Lkw-Parkplätze in Hamburg,** Stand 2016 [Q64]: Georgswerder 150, Altenwerder Ost 75, Aluminiumstraße 64, Autohof Altenwerder 50, Dessauer Straße 40, zusammen 379, dazu Plätze am Straßenrand. Bis 2023 fielen 66 weg [Q49]. Auf 40 bis 50 einfahrende Lkw kommt also ein Platz (Ableitung).
 
 ### 5.4 Was muss wo stehen?
 
@@ -258,11 +283,14 @@ Breite von Industriestraßen, Kurvenradien an Kreuzungen und der Wendekreis eine
 |---|---|---|---|---|---|
 | **Container** | 2 TEU | 85 bis 108 TEU [Q7, Q29] | **42 bis 54** | 210 TEU [Q17] | **105** |
 | **Durchschnitt aller Güter** | 24 t [Q24] | 1.070 t [Q24] | **45** | 2.200 t [Q24] | **92** |
-| **Schüttgut** | 24 t | 40 Wagen zu 65 t = 2.600 t (Annahme zur Wagenzahl) | **rund 110** | 3.000 t | **125** |
-| **Flüssiggut** | 24 t (Annahme) | nicht gefunden | | 3.000 t (Annahme) | 125 |
-| **Neuwagen** | nicht gefunden | nicht gefunden | | nicht gefunden | |
+| **Erz, Kohle, voller Zug** | 24 t | 55 Wagen zu 65 t = 3.600 t | **150** | 3.000 t | **125** |
+| **Schüttgut, kurzer Zug** | 24 t | 20 Wagen = 1.300 t | **54** | 1.500 t (Annahme) | 63 |
+| **Mineralöl** | 24 t (Annahme) | 43 Wagen zu 66 t = 2.800 t | **118** | 3.000 t (Annahme) | 125 |
+| **Neuwagen** | rund 7 Autos | bis 256 [Q63], in Bremerhaven auch 250 bis 300 [Q74] | **37** | nicht gefunden | |
 
-Alles Ableitung aus den genannten Werten, voll beladen, eine Richtung.
+Ableitung aus den genannten Werten, voll beladen, eine Richtung. Nur die 37 beim Autozug nennt die Quelle selbst.
+
+**Vorsicht bei Rekorden:** Der Hafen Hamburg wirbt mit Erzzügen bis 6.600 t [Q68], die HHLA mit 6.000 [Q68]. Als reine Ladung passt das nicht: Bei 65 t je Wagen wäre der Zug fast 1.300 m lang. Gemeint ist vermutlich das Gewicht des ganzen Zuges, und auch das liegt über den 8 t je Meter der üblichen Strecken (720 m ergeben höchstens 5.760 t). Einen voll beladenen Zug aus dem Hafen beziffert ein Zeitungsporträt über einen Rangierlokführer auf 1.800 t [Q75].
 
 **Passt das zu den üblichen Angaben?** Ja. Die Allianz pro Schiene nennt bis zu 52 Lkw für einen 740-m-Zug [Q39]. Das Bundesverkehrsministerium nennt bis zu 150 Lkw für ein Schiff mit 3.000 t [Q40], das wären aber nur 20 t je Lkw. Mit 24 t sind es 125.
 
@@ -271,7 +299,7 @@ Alles Ableitung aus den genannten Werten, voll beladen, eine Richtung.
 - **140 Lkw-Besuche,** wenn jeder Lkw nur bringt oder nur holt
 - **70 Lkw-Besuche,** wenn jeder Lkw beides verbindet
 
-Dass Lkw leer kommen oder leer gehen, verdoppelt also den Verkehr. Das ist die billigste Stellschraube überhaupt, weil man dafür nichts bauen muss.
+Dass Lkw leer kommen oder leer gehen, verdoppelt also den Verkehr. Das ist die billigste Stellschraube überhaupt, weil man dafür nichts bauen muss. Ein US-Hafenfuhrverband nennt für seine Mitglieder über 80 % verbundene Fahrten im Jahr 2013 und unter 20 % im Jahr 2020 [Q70]. Der Wert kann also stark schwanken.
 
 ### Was eine Million TEU im Jahr bedeutet (Ableitung)
 
@@ -279,7 +307,7 @@ Gerechnet mit 1,6 TEU je Container (Annahme) und 365 Tagen:
 
 | Verkehrsmittel | Fahrten am Tag | gleichzeitig auf der Karte |
 |---|---|---|
-| Lkw, nur eine Richtung beladen | 1.710 | 71 bei einer Stunde Aufenthalt wie in [R05], in Spitzen gut das Doppelte |
+| Lkw, nur eine Richtung beladen | 1.710 | 71 bei einer Stunde Aufenthalt wie in [R05], in Spitzen rund das Doppelte |
 | Bahn, 140 Container je Zug | 12 | 6 bei 12 Stunden im Hafen |
 | Binnenschiff, 210 TEU hin und zurück | 6 bis 7 | 7 bis 10 bei 24 bis 36 Stunden |
 
@@ -297,8 +325,9 @@ Dreimal Shanghai sind rund 165 Mio. TEU. Gehen 62 % davon ins Hinterland wie in 
 
 | Hafen, Container ins Hinterland | Lkw | Bahn | Binnenschiff | Quelle |
 |---|---|---|---|---|
-| Hamburg 2024 | knapp die Hälfte (Rest) | **50,2 %** von 5,17 Mio. TEU | klein | [Q41] |
+| Hamburg 2024 | knapp die Hälfte (Rest) | **50,2 %** von 5,17 Mio. TEU | klein, 2015 waren es 117.000 TEU gegen 2,3 Mio. auf der Bahn | [Q41, Q72] |
 | Rotterdam 2022 | 59 % | 11 % | **30 %** | [Q42] |
+| Antwerpen 2021 | unter 50 % | Rest | **44 %,** der größte Anteil | [Q67] |
 | Koper 2025 | Rest | 51 % | – | [Q43] |
 | Duisburg 2024, nach Tonnen, anders gezählt | 50 % | 29 % | 22 % | [R01] |
 
@@ -308,7 +337,10 @@ Dreimal Shanghai sind rund 165 Mio. TEU. Gehen 62 % davon ins Hinterland wie in 
 
 - **Gefahrgut:** Die Hamburger Hafenbahn will es vor der Einfahrt gemeldet haben [Q1]. In Duisburg darf es im Gleis nicht gelagert werden, eine Unterbrechung ist höchstens 24 Stunden erlaubt [Q6].
 - **Überbreite Ladung auf der Bahn:** 14 Tage vorher anmelden [Q1].
-- **Schwerlast und Gefahrgut auf der Straße:** nicht gefunden.
+- **Schwerlast in Hamburg:** Seit Mai 2026 dürfen genehmigungspflichtige Transporte über 44 t nicht mehr über die Köhlbrandbrücke, um die alte Brücke zu schonen. Sie fahren Umwege oder weichen aufs Wasser aus, wo Höhe und Gewicht kaum begrenzt sind [Q65].
+- **Schwerlast in Bremerhaven:** Bis 22 m Länge, 3 m Breite und 4 m Höhe ist der Weg frei. Darüber wird jeder Einzelfall festgelegt, ab 3,50 m Breite fährt ein Begleitfahrzeug mit [Q66].
+- **Gefahrgut auf der Straße:** nicht gefunden.
+- `💬` Schwerlast als Eigenschaft der Straße: Brücken haben eine Traglast, die mit dem Alter sinkt. Das passt zu Leons Wunsch nach sichtbarer Abnutzung und gibt alten Brücken eine Folge.
 
 ## 7. Kennzahlen
 
@@ -319,13 +351,14 @@ Dreimal Shanghai sind rund 165 Mio. TEU. Gehen 62 % davon ins Hinterland wie in 
 | Container je Zug | über 85 TEU | [Q7] |
 | Zeit eines Zuges im Hafen | 9 bis 15 Stunden | [Q1] |
 | Auslastung eines Terminals | ab 70 % wächst die Staugefahr | [Q44] |
-| Anteil der Lkw, die bringen und holen | nicht gefunden | |
+| Anteil der Lkw, die bringen und holen | Wunschwert der US-Fuhrleute: über 80 % | [Q70] |
+| Container je Kranstunde an der Bahn | 20 | [Q55] |
 
 ## 8. Engpässe und Störungen
 
 ### Warum es sich staut
 
-1. **Alle kommen zur selben Zeit.** Terminals haben rund um die Uhr offen, die meisten Lkw kommen trotzdem in den Stoßzeiten [Q45]. An der Rethebrücke lag die Morgenspitze von 7:15 bis 8:15 Uhr beim Lkw gut beim Doppelten des Tagesschnitts (Ableitung: 110 Lkw gegen 51 pro Stunde) [Q5].
+1. **Alle kommen zur selben Zeit.** Terminals haben rund um die Uhr offen, die meisten Lkw kommen trotzdem in den Stoßzeiten [Q45]. In Hamburg fallen 8,1 % der Lkw eines Tages in die stärkste Stunde [Q49], also rund 1.300 statt 670 im Schnitt. **Die Spitze ist damit knapp doppelt so hoch wie der Durchschnitt** (Ableitung). Am meisten los ist insgesamt von 6 bis 7 Uhr, bei Pkw von 14 bis 15 Uhr, zum Schichtwechsel°.
 2. **Das Lager ist voll.** Dann dauert jede Übergabe länger, und die Schlange wächst nach draußen. In Rotterdam und Antwerpen war das 2025 mehrfach Thema [Q13, Q14].
 3. **Große Schiffe erzeugen Wellen.** Für ein einziges großes Schiff wurden 2.000 Lkw und 10 Züge genannt [R02].
 4. **Zu wenige Zeitfenster.** Im September 2025 fehlten in Hamburg buchbare Fenster, und Züge ohne feste Bindung mussten auf Einlass warten [Q14].
@@ -343,7 +376,7 @@ Eine Verkehrsuntersuchung von 2018 [Q5] wertete die Rethebrücke in Hamburg aus:
 | in 15 % der Fälle länger als | 37 min | 30 min |
 
 - Die reine Bewegung dauert nur rund 4 Minuten zum Öffnen und etwa doppelt so lang zum Schließen [Q21, aus Wikipedia]. Der Rest ist Räumen der Straße, Durchfahrt und Warten auf das Schiff (Ableitung).
-- **Stau:** neun beobachtete Öffnungen, 250 bis 1.270 m. Nach etwa 15 Minuten reicht die Schlange bis zur nächsten Kreuzung und blockiert auch den Verkehr, der gar nicht über die Brücke will [Q5].
+- **Stau:** neun beobachtete Öffnungen, 250 bis 1.270 m. Für 2030 rechnet die Untersuchung damit, dass die Schlange in der Morgenspitze schon nach 15 Minuten bis in den nächsten Kreisel reicht, wenn nur ein Viertel der Fahrer Umleitungen folgt [Q5]. Dann blockiert sie auch Verkehr, der gar nicht über die Brücke will.
 - **Feste Öffnungszeiten gibt es nicht,** sie öffnet bei Bedarf [Q5].
 
 ### Bahnübergänge (Ableitung)
@@ -357,6 +390,8 @@ In Duisburg soll ein Übergang nach etwa 7 Minuten wieder frei sein, an einer St
 ### Weitere Störungen
 
 - **Brücke defekt:** 2019 fiel die Rethebrücke nach einem Hydraulikschaden für die Straße aus [Q46]. Für 2027 sind zwei Bahnsperrungen von je acht Tagen geplant [Q47].
+- **Alte Brücke:** Die Köhlbrandbrücke wird 2026 und 2027 an vielen Wochenenden voll gesperrt, einmal waren es 55 Stunden am Stück [Q65].
+- **Zugunglück:** Zwei Züge der Hafenbahn stießen bei Altenwerder frontal zusammen. Hansaport und das Containerterminal waren zeitweise nicht erreichbar [Q73].
 - **Schadwagen:** kommen auf ein eigenes Reparaturgleis, höchstens 48 Stunden, und dürfen in Hamburg nur zwischen 18 und 8 Uhr bewegt werden [Q1].
 - **Baustellen:** 2025 war die Bahn zu zwei Hamburger Terminals wegen Brückenbaus unterbrochen [Q48].
 - **Unfälle:** 1.022 im Jahr 2023 auf den Straßen im Hamburger Hafen [Q49]. Das sind fast drei am Tag.
@@ -366,6 +401,7 @@ In Duisburg soll ein Übergang nach etwa 7 Minuten wieder frei sein, an einer St
 
 - **Bahn°:** Lokführer der Strecke, Rangierlokführer (oft per Funkfernsteuerung), Rangierer am Boden, Wagenmeister für die Prüfung, Fahrdienstleiter im Stellwerk, Kranführer.
 - **Straße°:** ein Fahrer je Lkw, dazu Torpersonal. Viele Tore sind automatisiert.
+- **Arbeitszeiten am Terminal:** Der Bahnhof am Burchardkai läuft montags bis freitags von 6:50 bis 3:30 Uhr, samstags bis 18 Uhr, sonntags durch bis Montag früh [Q35]. Rund um die Uhr ist also nicht selbstverständlich.
 - **Bahnübergang ohne Technik:** In Duisburg sichert ein Posten den Übergang [Q6]. Das ist ein schönes Detail für kleine Häfen.
 
 **Lenk- und Ruhezeiten in der EU** [Q50]
@@ -377,14 +413,14 @@ In Duisburg soll ein Übergang nach etwa 7 Minuten wieder frei sein, an einer St
 | Ruhezeit am Tag | 11 Stunden, dreimal zwischen zwei Wochenruhen 9 |
 | Wochenruhe | 45 Stunden, nicht in der Kabine |
 
-Wer nach einer langen Anfahrt am Hafen ankommt, darf also womöglich nicht weiterfahren. Fehlen Parkplätze, steht er am Straßenrand (Ableitung). Zahl und Größe der Lkw-Parkplätze im Hafen: nicht gefunden.
+Wer nach einer langen Anfahrt am Hafen ankommt, darf also womöglich nicht weiterfahren und braucht einen Stellplatz. Der fehlt oft: Die Plätze in Hamburg waren 2023 im Schnitt zu 95 % belegt, nachts zu über 100 %, weil Fahrer auch daneben parken [Q49]. Deutschlandweit fehlen laut ADAC über 20.000 Stellplätze [Q77].
 
 ## 10. Anschlüsse
 
 - **Kartenrand:** Jede Strecke hat dort eine begrenzte Aufnahme. Hamburg bewältigt rund 210 Züge und 5.600 Wagen am Tag [Q7], also im Schnitt 27 Wagen je Zug (Ableitung).
-- **Länge der Zufahrt:** Von einer Seite dürfen in den Bahnhof Hamburg Süd nur Züge bis 690 m [Q1], in den Duisburger Hafen bis 560 m [Q6]. In Hohe Schaar gehen nach Anmeldung bis 835 m [Q1].
-- **Straße:** An einem Werktag fuhren rund 16.100 Lkw und 59.000 Pkw in den Hamburger Hafen ein [Q49, Bericht zu 2023]. **Pkw sind also fast viermal so viele wie Lkw.** Darunter ist auch Durchgangsverkehr, der mit dem Hafen nichts zu tun hat°.
-- **Gleisnetz Hamburg:** rund 300 km öffentliche Hafenbahn [Q51], 2015 mit 850 Weichen. Dazu 130 Gleisanschlüsse mit 160 km in Firmenbesitz [Q11]. Bahnhöfe der Hafenbahn: Hohe Schaar, Hamburg Süd, Alte Süderelbe und Dradenau [Q1].
+- **Länge der Zufahrt:** Von einer Seite dürfen in den Bahnhof Hamburg Süd nur Züge bis 690 m [Q1], in den Duisburger Hafen bis 560 m, zum Logport II bis 638 m [Q6]. In Hohe Schaar gehen nach Anmeldung bis 835 m [Q1].
+- **Straße:** 2023 fuhren je Werktag rund 16.100 Lkw und 59.000 Pkw in den Hamburger Hafen ein [Q49]. **Pkw sind also fast viermal so viele wie Lkw.** Darunter ist auch Durchgangsverkehr, der mit dem Hafen nichts zu tun hat°.
+- **Gleisnetz Hamburg:** rund 300 km öffentliche Hafenbahn [Q51], 2015 mit 850 Weichen. Dazu 130 Gleisanschlüsse mit 160 km in Firmenbesitz [Q11]. Bahnhöfe der Hafenbahn: Hohe Schaar, Hamburg Süd, Alte Süderelbe (seit 1995, mit auffälligem Stellwerksturm) und Dradenau [Q1, Q69].
 
 ## 11. Geld
 
@@ -405,6 +441,7 @@ Wer nach einer langen Anfahrt am Hafen ankommt, darf also womöglich nicht weite
 **Burchardkai, Hamburg: Bahnhof direkt am Terminal**
 - Zehn Gleise in zwei Gruppen zu fünf, je Gruppe zwei Krane. Jedes Gleis nimmt einen 740-m-Zug auf. 850.000 TEU im Jahr [Q9, Q35].
 - **Warum so:** Zwei Krane je Gruppe können zwei Züge gleichzeitig bearbeiten oder sich bei einem ablösen. Fällt eine Gruppe aus, läuft die andere weiter (Ableitung).
+- **Ein Bahnübergang mit Ampel** liegt direkt an der Einfahrt. Züge werden hineingeschoben, die Krane dürfen währenddessen weiterarbeiten, nur nicht an den fahrenden Wagen [Q35].
 
 **Altenwerder, Hamburg: Bahnhof als letzte Schicht**
 - Neun Gleise zu 720 m und vier Krane [R02]. 785.000 TEU im Jahr 2014 [Q53].
@@ -442,7 +479,8 @@ Farben der Rangierloks und Warntöne der Hafenfahrzeuge stehen in [R19].
 13. **Der Spieler baut ein Gleis um, auf dem ein Zug steht.**
 14. **Lokwechsel:** Derselbe Zug hat nacheinander zwei Loks, und die Streckenlok muss irgendwo warten.
 15. **Bewegliche Brücke mit Vorrang:** Schiff, Zug und Lkw wollen gleichzeitig. Bahn und Straße können auf derselben Brücke liegen oder auf getrennten.
-16. **Das Binnenschiff besucht sechs Terminals** und lädt überall nur wenig. Seine Ladung ist nie auf einmal vollständig.
+16. **Eine Brücke verliert Traglast,** und ein Teil der Lkw braucht ab sofort einen anderen Weg.
+17. **Das Binnenschiff besucht sechs Terminals** und lädt überall nur wenig. Seine Ladung ist nie auf einmal vollständig.
 
 ## 15. Fürs Spiel
 
@@ -466,13 +504,18 @@ Angenommen und abgerundet, damit man damit rechnen kann. „Beleg“ zeigt, wie 
 | Containerwagen | 27 m, 4 TEU | gut |
 | Voller Zug | 26 Wagen, 104 TEU, 715 m mit Lok | abgeleitet, passt zu Hamburg |
 | Kurzer Zug für den Anfang | 10 Wagen, 40 TEU, 290 m | gesetzt |
-| Tempo auf Hafengleisen | 25 km/h, im Terminal 5 | gut, Duisburg |
+| Tempo auf Hafengleisen | 25 km/h, im Terminal 5 | gut, Duisburg und Burchardkai |
 | Kleinster Bogen | 150 m, mit kleiner Rangierlok und kurzen Wagen 100 m | gut |
 | Weiche | 27 m, Winkel 6,3° | gut |
 | Gleisabstand | 4,5 m | gut |
 | Steigung | Ladegleis eben, sonst höchstens 2 % | gut |
-| Zugbehandlung vor und nach dem Umschlag | je 1 Stunde | **Annahme** |
-| Bahnkran | 20 Bewegungen pro Stunde | **Annahme**, Untergrenze 15 |
+| Zug vor und nach dem Umschlag | je 2 Stunden, später mit Technik 1 | gut, unterer Wert aus Hamburg |
+| Weiteres Terminal | 2 Stunden mehr | gut |
+| Vorstellgleise | 1 je Ladegleis, 2 ohne jede Wartezeit | abgeleitet |
+| Bahnkran | 20 Bewegungen pro Stunde | gut, drei Angaben |
+| Fahrbahn für zwei Lkw | 6,5 m, für den Hafen 7 m | 6,5 m gut, 7 m gesetzt |
+| Wendeplatz | 26 m Durchmesser | **Annahme** |
+| Lkw in der Spitzenstunde | doppelt so viele wie im Schnitt | gut |
 | Lkw am Tor | 2 Minuten | eine Quelle |
 | Lkw im Terminal, wenn alles läuft | 45 Minuten, soll sich aus Weg und Kran ergeben | gut |
 | Zeitfenster | 1 Stunde | gut |
@@ -526,69 +569,62 @@ Angenommen und abgerundet, damit man damit rechnen kann. „Beleg“ zeigt, wie 
 
 ## 16. Nicht gefunden, unsicher, Gegenprobe
 
+### Korrigiert gegenüber dem ersten Durchgang
+
+- **Stau vor der Rethebrücke nach 15 Minuten** ist eine Prognose für 2030 und keine Beobachtung. Außerdem reicht er bis in einen Kreisel, nicht bis zu einer Kreuzung.
+- **Morgenspitze der Lkw:** vorher aus einer einzelnen Zählung an der Rethe abgeleitet, jetzt aus dem Verkehrsbericht für den ganzen Hafen. Das Ergebnis ist fast gleich, knapp das Doppelte.
+- **Steilste Gleise in Duisburg:** 29 statt 20 ‰. Die zweite Hälfte des Dokuments fehlte.
+- **Zugbehandlung:** Die Annahme von 1 Stunde davor und danach war zu kurz. Hamburg plant mindestens 2.
+- **Bahnkran mit 20 Bewegungen pro Stunde** war eine Annahme und ist jetzt belegt.
+
 ### Nicht gefunden
 
-**Wichtig für das Fundament**
-- **Leistung eines Bahnkrans** pro Stunde und Dauer von Wagenprüfung, Bremsprobe, Lokwechsel und Rangieren
-- **Verhältnis von Vorstell- zu Ladegleisen** aus einer Planungsrichtlinie
-- **Straßen:** Breite von Industriestraßen, Eckradien, Wendekreis des Sattelzugs, Abstände zwischen Kreuzungen, Leistung einer Ampelkreuzung
-
-**Wichtig für einzelne Bereiche**
-- Länge und Zuladung von Falns, Eanos, Kesselwagen und Autotransportwagen
-- Maße von Kipper, Silozug, Tankzug, Autotransporter
-- Entlastung bei Flüssiggut und Neuwagen
-- Schwerlast- und Gefahrgutrouten auf der Straße
-- Zahl und Größe der Lkw-Parkplätze im Hafen, Tankstellen, Raststätten
-- Zahl der Spuren je Tor und Lkw pro Stunde und Spur
-- Lkw-Durchlaufzeit in Hamburg, Anteil der Leerfahrten
-- Beladedauer eines Schüttgutzugs, Gewicht eines Erzzugs
-- Anteile der Verkehrsträger in Antwerpen und Shanghai, genauer Lkw- und Binnenschiffanteil in Hamburg
+- **Wendekreis** des Sattelzugs und Eckradien an normalen Kreuzungen. Die Richtlinie selbst ist kostenpflichtig, das ausgewertete Merkblatt nennt keine Werte
+- Dauer von Lokwechsel und Wagenprüfung einzeln. Im Spiel stecken sie in den 2 Stunden davor und danach
+- Planungsregel für das Verhältnis von Vorstell- zu Ladegleisen. Ersatz: Ableitung in Abschnitt 5.2
+- Länge des Autotransportwagens, Zuladung von Talns, eigene Maße von Kipper, Silozug und Tankzug (R06, R07, R18)
+- Beladedauer eines Schüttgutzugs
+- Lkw je Stunde und Torspur, Durchlaufzeit in Hamburg
+- Gefahrgutwege auf der Straße, Tankstellen und Raststätten im Hafen
+- Anteile der Verkehrsträger in Shanghai
 - Kosten je Meter Gleis, Weiche, Straße, Brücke (R14)
-- Oberleitung: welche Bahnhöfe der Hafenbahn sie haben
 
 ### Unsicher
 
-- **Aufenthalt der Züge, 9 bis 21 Stunden:** Die Tabelle war im Abruf durcheinander. Zahlen und Zuordnung gehören noch einmal geprüft.
-- **1,6 TEU je Container** ist eine Annahme. Mit 1,5 oder 1,7 verschieben sich die Ergebnisse um rund 6 %.
+- **1,6 TEU je Container** ist eine Annahme. Eine US-Studie rechnet mit 1,75 [Q71]. Damit sinken Containerzahl und Fahrten um rund 9 %.
 - **Rotterdams Aufenthalt der Binnenschiffe** stammt aus einer Abschlussarbeit, deren Jahr nicht erkannt wurde.
-- **Bericht zum Straßenverkehr:** Der Auszug vergleicht 2023 mit 2023, eine der Jahreszahlen ist also falsch. Ob 16.100 Lkw für 2023 oder 2024 gelten, ist offen.
-- **Verkehr an der Rethe:** Die Untersuchung nennt 3.300 Fahrzeuge am Tag, die Hafenbehörde 7.000 [Q23], ältere Berichte 11.000 [Q54]. Zeitpunkt und Baustelle erklären das vermutlich, geprüft ist es nicht. Für die Sperrdauer spielt es keine Rolle.
-- **Ladungsgewicht:** Die Mittelwerte für Lkw, Zug und Schiff gelten für den deutschen Fernverkehr, nicht für Häfen.
+- **Verkehr an der Rethe:** 3.300 Fahrzeuge am Tag nach der Untersuchung, 7.000 nach der Hafenbehörde [Q23], 11.000 in älteren Berichten [Q54]. Die einzige datierte Zählung betrifft nur eine Fahrtrichtung [Q5], das könnte einen Teil erklären. Für die Sperrdauer spielt es keine Rolle.
+- **Bremsprobe:** 45 und 90 Minuten aus zwei Artikeln desselben Herstellers. Er verkauft die automatische Lösung.
+- **Zahlen des US-Fuhrverbands** [Q70] stammen von einer Interessengruppe.
+- **Lkw-Parkplätze:** Einzelzahlen von 2016, eine heutige Gesamtzahl fehlt.
+- **Mittelwerte für Lkw, Zug und Schiff** gelten für den deutschen Fernverkehr, nicht für Häfen.
 
 ### Widerspruch zu früheren Dokumenten
 
-- **R01 nennt für Hamburg über 2.300 Güterzüge pro Woche,** also rund 330 am Tag, aus einer älteren Quelle. Die Hafenbahn selbst nennt rund 210 am Tag [Q7, Q51]. Hier gilt die Hafenbahn. R01 sollte angepasst werden.
-- **R15** fragt in Abschnitt 11 nach den Bahnhöfen der Hafenbahn. Die Namen stehen jetzt in Abschnitt 10, ihre Lage und Größe fehlen weiter.
+- **R01 nennt für Hamburg über 2.300 Güterzüge pro Woche,** also rund 330 am Tag, aus einer älteren Quelle. Die Hafenbahn nennt rund 210 am Tag [Q7, Q51]. 2015 waren es 58.300 im Jahr [Q72], also rund 230 je Werktag. Hier gilt die Hafenbahn. R01 sollte angepasst werden.
+- **R15** fragt in Abschnitt 11 nach den Bahnhöfen der Hafenbahn. Die Namen stehen jetzt in Abschnitt 10. Eine Übersichtskarte der Hafenbahn mit allen Gleisgruppen gibt es in [Q69], ihre Größe wurde nicht ausgewertet.
+- **R15 und die Köhlbrandbrücke:** Neu ist die Sperrung für Schwertransporte über 44 t seit Mai 2026.
 - **Konzept, Abschnitt 8:** „Ein Zug ersetzt Dutzende Lkw“ stimmt. In Besuchen gerechnet sind es bis zu 140.
-- **Konzept, Abschnitt 9:** Güterzug bis 740 m stimmt als Regelfall. In Hamburg fahren nach Anmeldung auch 835 m.
+- **Konzept, Abschnitt 9:** Güterzug bis 740 m stimmt als Regelfall. In Hamburg fahren nach Anmeldung auch 835 m, am Terminal wird mit 720 m geplant.
 
 ### Gegenprobe der zehn wichtigsten Zahlen
 
-Nicht erneut geöffnet, weil das Kontingent aufgebraucht war. Verglichen wurde nur zwischen den Quellen, die ohnehin vorlagen.
-
-| Nr. | Zahl | Zweite Quelle | Ergebnis |
+| Nr. | Zahl | Wie geprüft | Ergebnis |
 |---|---|---|---|
-| 1 | Zug 9 bis 15 Stunden im Hafen | keine | **offen,** zuerst prüfen |
-| 2 | 210 Züge, 5.600 Wagen am Tag | Hafen Hamburg Marketing und Hafenbahn | stimmt überein |
+| 1 | Zug 9 bis 15 Stunden im Hafen | Quelle erneut geöffnet, Summen nachgerechnet | bestätigt |
+| 2 | 210 Züge, 5.600 Wagen am Tag | Hafenbahn und Hafen Hamburg Marketing | stimmt überein |
 | 3 | Bahnanteil Hamburg rund 50 % | Hafenbahn (2022) und Verbandspapier (2024) | stimmt überein |
-| 4 | 85 bis 108 TEU je Zug | Hafenbahn, HHLA, eigene Rechnung 104 | passt zusammen |
-| 5 | Kleinster Bogen 140 m | Verordnungen aus drei Bundesländern | stimmt überein |
-| 6 | Weiche 27,1 m, 1:9, 40 km/h | Uni Wuppertal und Fachbuch | Teilmaße gleich |
-| 7 | Tempo 25 km/h im Hafen | keine | eine Quelle, Duisburg |
-| 8 | Klappbrücke sperrt 23 Minuten | keine | eine Quelle, dafür 614 gemessene Öffnungen |
-| 9 | Lkw 30 bis 60 Minuten im Terminal | USA, Rotterdam, Antwerpen | passt zusammen |
-| 10 | Zug ersetzt 45 bis 52 Lkw, Schiff 92 bis 150 | Bundestag, Allianz pro Schiene, Ministerium | gleiche Größenordnung |
+| 4 | 70 Einheiten hin, 70 zurück je Zug | Dokument im zweiten Durchgang geöffnet | bestätigt, es sind Höchstwerte |
+| 5 | Kleinster Bogen 140 m | Verordnungen aus drei Bundesländern, nur Auszüge | stimmt überein |
+| 6 | Weiche 27,1 m, 1:9, 40 km/h | Uni Wuppertal und Fachbuch, nur Auszüge | Teilmaße gleich |
+| 7 | Tempo 25 km/h, am Ende 5 | Duisburg erneut geöffnet, dazu Burchardkai | bestätigt, zwei Quellen |
+| 8 | Klappbrücke sperrt 23 Minuten, Mittelwert 21 | Quelle erneut geöffnet | bestätigt, 614 Öffnungen, eine Quelle |
+| 9 | Bahnkran 20 pro Stunde | Studie, Kranführer, eigene Rechnung | passt zusammen |
+| 10 | Zug ersetzt 45 bis 52 Lkw, Schiff 92 bis 150 | Bundestag, Allianz pro Schiene, Ministerium, Hafen Hamburg (rund 50) | gleiche Größenordnung |
 
-### Für den zweiten Durchgang
+Fünf der zehn wurden in der Quelle selbst nachgesehen (1, 4, 7, 8 und bei 9 die Studie), die anderen nur zwischen mehreren Quellen verglichen.
 
-1. Tabelle der Zugaufenthalte in [Q1] im Original ansehen, dazu die örtlichen Zusätze der Hafenbahn mit Gleislängen und Oberleitung.
-2. Bahnkran, Wagenprüfung, Bremsprobe: Planungshilfen für Umschlagbahnhöfe und Regeln der Terminals.
-3. Straßenmaße: Richtlinie für Stadtstraßen und Schleppkurven, Berichte der Bundesanstalt für Straßenwesen.
-4. Fehlende Wagen und Lkw-Typen mit Maßen, danach die Entlastungstabelle ergänzen.
-5. Lkw-Parken, Schwerlast und Gefahrgut in Hamburg und Rotterdam.
-6. Gegenprobe der Zeilen 1, 7 und 8.
-
-Fürs Fundament reicht der Stand: Geometrie, Ablauf und Härtefälle sind da. Nur die Annahmen zu Bahnkran und Zugbehandlung sollten vor dem Abstimmen belegt werden.
+**Ein dritter Durchgang ist aus meiner Sicht nicht nötig.** Der Wendekreis lässt sich im Spiel durch Ausprobieren festlegen, die übrigen Lücken gehören zu R06, R07, R14 und R18.
 
 ## 17. Quellen
 
@@ -601,9 +637,9 @@ Alle abgerufen am 2026-12-27. **Ausgewertet** = Dokument aufgerufen und gezielt 
 | Q3 | [Keine Lkw-Abfertigung mehr ohne Slot](https://logistik-heute.de/news/hafen-hamburg-keine-lkw-abfertigung-mehr-ohne-slot-14360.html) | Logistik heute, 2017 | Auszug |
 | Q4 | [Keine Lkw-Abfertigung mehr ohne Slot](https://transport-online.de/news/hafen-hamburg-keine-lkw-abfertigung-mehr-ohne-slot-11651.html) | Transport online, 2017 | Auszug |
 | Q5 | [Verkehrsuntersuchung Anschlussstelle Hohe Schaar und Rethebrücke](https://www.uvp-verbund.de/documents-ige-ng/igc_hh/B4945C0F-7400-4E13-9013-67D3C02E0277/UL-22.2_VU_%20AS_HH-Hohe-Schaar_Rethebr%C3%BCcke_2018-10-19.pdf) | Planungsunterlage zur A 26, 2018 | ausgewertet |
-| Q6 | [Sammlung betrieblicher Vorschriften](https://duisport.de/wp-content/uploads/2025/11/SbV-duisport-2025.pdf) | duisport, 2025 | erste Hälfte ausgewertet |
+| Q6 | [Sammlung betrieblicher Vorschriften](https://duisport.de/wp-content/uploads/2025/11/SbV-duisport-2025.pdf) | duisport, 2025 | ausgewertet |
 | Q7 | [Die Hamburger Hafenbahn](https://tu-dresden.de/bu/verkehr/ibv/ressourcen/dateien/bsk/2023_Hamburger-Hafenbahn.pdf) | Vortrag der Hafenbahn an der TU Dresden, 2023, Werte 2022 | ausgewertet |
-| Q8 | [Übergreifende Regelungen Bahnabfertigung](https://www.hamburg-port-authority.de/fileadmin/system/download/hafenbahn/de/Nutzungsbedingungen_Hafenbahn/UEbergreifende_Regelungen_Bahnabfertigung_Stand_01.01.2026.pdf) | HPA, 2026 | Auszug |
+| Q8 | [Übergreifende Regelungen Bahnabfertigung](https://www.hamburg-port-authority.de/fileadmin/system/download/hafenbahn/de/Nutzungsbedingungen_Hafenbahn/UEbergreifende_Regelungen_Bahnabfertigung_Stand_01.01.2026.pdf) | HPA, 2026 | ausgewertet |
 | Q9 | [Ausbau des Containerbahnhofs Burchardkai](https://www.verkehrsrundschau.de/nachrichten/transport-logistik/hafen-hamburg-ausbau-des-containerbahnhofs-am-burchardkai-abgeschlossen-2978668), [zweiter Bericht](https://transport-online.de/news/ausbau-am-burchardkai-abgeschlossen-13369.html) | VerkehrsRundschau, Transport online, 2019 | Auszug |
 | Q10 | [Doppelspiele eines Portalkrans](https://tore.tuhh.de/bitstreams/a7386abe-f07d-4d3e-80c9-1bfa525b522a/download) | TU Hamburg, 2024 | Auszug |
 | Q11 | [Port of Hamburg Magazine 4/2015](https://epub.sub.uni-hamburg.de/epub/volltexte/2016/52333/pdf/FINAL_PoH_Magazine_4_15_DE.pdf) | Hafen Hamburg Marketing, 2015 | Auszug |
@@ -622,7 +658,7 @@ Alle abgerufen am 2026-12-27. **Ausgewertet** = Dokument aufgerufen und gezielt 
 | Q24 | [Güterfernverkehr im Vergleich, WD 5-166/24](https://www.bundestag.de/resource/blob/1042782/WD-5-166-24-pdf.pdf) | Wissenschaftliche Dienste des Bundestags, 2024, nach Umweltbundesamt 2020 | ausgewertet |
 | Q25 | [Umweltfreundlicher Güterverkehr](https://www.umweltbundesamt.de/daten/umweltindikatoren/indikator-umweltfreundlicher-gueterverkehr) | Umweltbundesamt | Auszug |
 | Q26 | Datenblätter [Sggrs(s) 80](https://www.vtg.com/fileadmin/VTG/Dokumente/waggon_datenblaetter/Containerwagen-Sggrs_s_80.pdf), [Sggrs(s) 80 I71](https://www.vtg.com/fileadmin/user_upload/Containerwagen-Sggrs_s_80-I71.080D.pdf), [Sggns(s) 80](https://a.storyblok.com/f/293270691037764/x/3e3fb00d1c/containerwagen-sggns_s_80-i41-080d_bearbeitet.pdf), [Sggmrs(s) 90](https://www.vtg.com/fileadmin/VTG/Dokumente/waggon_datenblaetter/Containerwagen-Sggmrs_s_90.pdf), [Sggrrs 2×40](https://vtg.com/fileadmin/VTG/Dokumente/waggon_datenblaetter/Modularer-Gueterwagen-Sggrrs_2x40.pdf), [Sgmmns 47](https://a.storyblok.com/f/293270691037764/x/a61f9379e8/containerwagen-sgmmns_s__47_bearbeitet.pdf), [Ermewa Sggrss 80](https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf) (Kopie) | VTG, Ermewa | Auszug |
-| Q27 | [Sdggmrss](https://www.railcargo.com/en/dam/jcr:5a212126-c51b-441f-9f90-edcb1ffc005e/sdggmrss-fs.pdf) | Rail Cargo Group | Auszug |
+| Q27 | [Sdggmrss](https://www.railcargo.com/en/dam/jcr:5a212126-c51b-441f-9f90-edcb1ffc005e/sdggmrss-fs.pdf), [Sdggmrs(s) Twin](https://a.storyblok.com/f/293270691037764/x/9981791ad8/taschenwagen-sdggmrs_s_-twin-t72-096d.pdf) | Rail Cargo Group, VTG | Auszug |
 | Q28 | [60-Fuß-Containertragwagen, mit Vergleich zum Falns](https://www.railcargo.com/cs/dam/jcr:b7581cf1-b3a5-49e8-a55c-5984657e3ab9/60ft-containertragwagen.pdf) | Rail Cargo Group | Auszug |
 | Q29 | [Intelligente Lösungen](https://epub.sub.uni-hamburg.de/epub/volltexte/2015/40567/pdf/hhla_intelligente_loesungen.pdf) | HHLA, um 2015 | Auszug |
 | Q30 | [Lang-Lkw auf Rastanlagen, V 296](https://opus4.hbz-nrw.de/opus45-bast/files/1787/V296_barrierefreies_ELBA_Final.pdf), [Bemessungsfahrzeuge, V 331](https://opus4.hbz-nrw.de/opus45-bast/files/2440/V331_Anhang_1_barrFrei.pdf) | Bundesanstalt für Straßenwesen | Auszug |
@@ -630,7 +666,7 @@ Alle abgerufen am 2026-12-27. **Ausgewertet** = Dokument aufgerufen und gezielt 
 | Q32 | [Eisenbahn-Bau- und Betriebsordnung](https://buzer.de/gesetz/1420/b26959.htm), Neigungen auch in [Beleg Bahnhofsentwurf](https://tu-dresden.de/bu/verkehr/ibv/gvb/ressourcen/dateien/download_gvb/belege/beleg-strecken--und-bahnhofsentwurf_ap.pdf) | Bund, TU Dresden | Auszug |
 | Q33 | [Formelsammlung Bahnverkehr](https://bahnsys.uni-wuppertal.de/fileadmin/bauing/bahnsys/Bahnverkehr_1_LuFG_Oeffentlicher_Verkehr_2011_FORMELSAMMLUNG_ZUR_VERTIEFUNG.pdf) | Universität Wuppertal, 2011 | Auszug |
 | Q34 | [Fachbuchauszug, Tabelle 4.4 Grundformen von Weichen](https://files.hanser.de/Files/Article/ARTK_ZCO_9783446448940_0001.pdf) | Hanser Verlag | Auszug |
-| Q35 | [Nutzungsbedingungen Burchardkai](https://hhla.de/fileadmin/download/HHLA_Anlage_2_NBS_Betrieblicher_Teil_CTB.pdf) | HHLA | Auszug |
+| Q35 | [Nutzungsbedingungen Burchardkai](https://hhla.de/fileadmin/download/HHLA_Anlage_2_NBS_Betrieblicher_Teil_CTB.pdf) | HHLA | ausgewertet |
 | Q36 | [Lehrbuchauszug zu Landstraßen](https://www.lehmanns.ch/media/80457042) | Fachbuch, 2014 | Auszug |
 | Q37 | [Neubau der Rethebrücke](https://www.dbz.de/download/256912/Neubau_der_Rethebruecke.pdf) | Ingenieurbüro Grassl und HPA | Auszug |
 | Q38 | [Arten von Kreisverkehren](https://shop.forum-verlag.com/media/0b/24/5c/1738076303/lp_1429_arten_kreisverkehr.pdf) | Forum Verlag, nach der Richtlinie für Stadtstraßen | Auszug |
@@ -644,11 +680,34 @@ Alle abgerufen am 2026-12-27. **Ausgewertet** = Dokument aufgerufen und gezielt 
 | Q46 | [Retheklappbrücke wieder freigegeben](https://www.verkehrsrundschau.de/nachrichten/transport-logistik/retheklappbruecke-im-hafen-wieder-freigegeben-2976447) | VerkehrsRundschau, 2019 | Auszug |
 | Q47 | [Bauinformationen Mai 2026](https://www.hamburg-port-authority.de/fileadmin/system/download/hafenbahn/de/Downloads_Hafenbahn/20260528_Bauinformationsveranstaltung_final.pdf) | HPA, 2026 | Auszug |
 | Q48 | [Hafenlage 5. bis 10. Juli 2025](https://mykn.kuehne-nagel.com/news/article/shipping-news-port-disruptions-week28) | Kühne+Nagel, 2025 | Auszug |
-| Q49 | [Straßenverkehrsbericht 2023](https://www.hamburg-port-authority.de/fileadmin/user_upload/Strassenverkehrsbericht2023.pdf) | HPA, 2024 | Auszug |
+| Q49 | [Straßenverkehrsbericht 2023](https://www.hamburg-port-authority.de/fileadmin/user_upload/Strassenverkehrsbericht2023.pdf) | HPA, 2024 | ausgewertet |
 | Q50 | [Lenk- und Ruhezeiten](https://www.ihk.de/bodensee-oberschwaben/branchen/verkehrswirtschaft/beschaeftigung-im-verkehrsgewerbe/lenk-ruhe-und-arbeitszeiten-im-strassenverkehr-1940304), [Infoblatt der EU](https://www.ela.europa.eu/sites/default/files/2023-10/driving-resting-time-rules-infographic_DE.pdf) | IHK, Europäische Arbeitsbehörde | Auszug |
 | Q51 | [Port Railway Transport Volume](https://www.hafen-hamburg.de/en/statistics/port-railway-transport-volume/) | Hafen Hamburg Marketing | Auszug |
 | Q52 | [Liste der Entgelte Hafenbahn](https://hamburg-port-authority.de/fileadmin/system/download/hafenbahn/de/Downloads_Hafenbahn/HPA_LdE_01.01.2025.pdf) | HPA, 2025 | Auszug |
 | Q53 | [Hinterland, Schiene](https://www.hafen-hamburg.de/en/hinterland/rail/) | Hafen Hamburg Marketing | Auszug |
 | Q54 | [Rethehubbrücke wird gesperrt](https://www.verkehrsrundschau.de/nachrichten/transport-logistik/hafen-hamburg-rethehubbruecke-wird-gesperrt-3023699) | VerkehrsRundschau | Auszug |
+| Q55 | [Betriebskennlinien für Portalkrane, Schlussbericht BePoT](https://www.bvl.de/files/1951/2125/2131/2133/Schlussbericht_BePoT.pdf) | TU Hamburg, um 2024. Teils Simulation | ausgewertet |
+| Q56 | [Spätschicht auf dem Portalkran](https://www.eurotransport.de/logistik/spedition-und-logistik/umschlag-spaetschicht-auf-dem-portalkran/) | eurotransport | Auszug |
+| Q57 | Bremsprobe: [45 Minuten](https://pjm.co.at/en/wp-content/uploads/sites/2/2021/04/EI_ABP0421web.pdf) und [90 Minuten](https://pjm.co.at/en/wp-content/uploads/sites/2/2021/03/BahnManager_ABP0121.pdf), [40 gegen 10 Minuten](https://sbbcargo.com/content/dam/internet/cargo/downloads/de/medien/cargo-medienmitteilungen/Automatische-Bremsprobe.pdf.sbbdownload.pdf), [bis 50 Minuten](https://www.computerwoche.de/a/deutsche-bahn-baut-ersten-digitalen-gueterbahnhof,3551273), [rund eine Stunde](https://transport-online.de/news/schienengueterverkehr-vdv-fordert-standards-fuer-digitale-automatische-kupplung-195165.html) | PJM (Hersteller), SBB Cargo, Computerwoche, Verkehrsverband VDV | Auszug |
+| Q58 | Fahrbahnbreiten nach der Richtlinie für Stadtstraßen: [Bayern](https://mobilitaet.bayern.de/assets/stmi/vum/strasse/planung/49_einfuehrung_rast_20110209.pdf), [HafenCity Universität](https://www.hcu-hamburg.de/fileadmin/documents/REAP/BGS/BGS_2.0/250218_Planungshilfe_BGS2.0_Umwidmungen_Strassenraum.pdf) | Bayerisches Innenministerium 2009, HCU Hamburg 2025 | Auszug |
+| Q59 | [Merkblatt zu Straßen für die Abfallsammlung](https://publikationen.dguv.de/widgets/pdf/download/article/259) | Deutsche Gesetzliche Unfallversicherung | ausgewertet |
+| Q60 | [Verkehrserschließung, Bemessungsfahrzeuge](https://www.nauen.de/media/9835/05_verkehrserschliessung.pdf) | Stadt Nauen | Auszug |
+| Q61 | Schüttgutwagen: [Falns 87 m³](https://www.vtg.com/fileadmin/VTG/Dokumente/waggon_datenblaetter/Hopper-Wagen-Falns-H42.087D.pdf), [Lastgrenzen dazu](https://a.storyblok.com/f/293270691037764/x/d5b9dcbb3d/hopper-wagen-falns-h42-087d_bearbeitet.pdf), [Falns-x](https://www.railcargo.com/sl/dam/jcr:19c6aa82-cd74-43a4-9103-441409b0dd06/falns-x-fs.pdf), [Eanos](https://www.railcargo.com/sl/dam/jcr:747382af-3b8d-4176-8b9e-7e337c8d3ac2/eanos-fs.pdf), [Eanos, Lastgrenzen](https://www.vtg.com/fileadmin/VTG/Dokumente/waggon_datenblaetter/Boxwagen-Eanos-B41.082D.pdf), [Talns](https://www.railcargo.com/pl/dam/jcr:6ff48b6d-569d-42a6-ac00-db47440e953b/talns-fs.pdf) | VTG, Rail Cargo Group | Auszug |
+| Q62 | Kesselwagen: [Zacns 88 m³](https://wascosa.alpha.bag.ch/99-datenobjekte/wagenpark/Typenbl%C3%A4tter/de/kesselwagen/mineraloelkesselwagen/mutant_88m3_de_201707.pdf), [Zacns 95 m³](https://wascosa.alpha.bag.ch/99-datenobjekte/wagenpark/Typenbl%C3%A4tter/de/kesselwagen/mineraloelkesselwagen/Kesselwagen%20Wascosa%20%20Euro%20tank%20car%C2%AE%2C%20Za%28c%29ns_DE.pdf), [Zans 98 m³](https://a.storyblok.com/f/293270691037764/x/a1695333c7/mineraloelkesselwagen-m16-098d_zans_beschichtet_bearbeitet.pdf) | Wascosa, VTG | Auszug |
+| Q63 | [200 neue Wagen für Autotransporte](https://transport-online.de/news/oebb-rail-cargo-group-200-neue-wagen-fuer-autotransporte-193597.html). Wagen je Zug: [BLG Autorail](https://www.verkehrsrundschau.de/nachrichten/transport-logistik/blg-autorail-verkehrsmengenentwicklung-verlaeuft-positiv-3014275) | Transport online, um 2026. VerkehrsRundschau, 2010 | Auszug |
+| Q64 | [Faltblatt Lkw-Parkplätze](https://www.hamburg-port-authority.de/fileadmin/user_upload/flyer_lkw_Parkplaetze.pdf) | HPA, 2016 | Auszug |
+| Q65 | Köhlbrandbrücke: [Sperrung über 44 t](https://www.verkehrsrundschau.de/nachrichten/transport-logistik/koehlbrandbruecke-fuer-schwertransporte-ueber-44-tonnen-gesperrt-3799947), [Papier der HPA](https://www.hamburg-port-authority.de/fileadmin/user_upload/bauprojekte/Koehlbrandbruecke/260528_Grundlagenpapier_KBB_A5.pdf), [Sperrwochenenden](https://trans.info/de/koehlbrandbruecke-vollsperrungen-2026-2027-499813), [55 Stunden](https://www.auto-motor-und-sport.de/verkehr/koehlbrandbruecke-in-hamburg-voll-gesperrt-nichts-geht-fuer-55-stunden-14-17-11/). Beispiel: [Transport der Sternbrücke](https://transport-online.de/news/schwertransport-xxl-lkw-rollen-durch-st-pauli-164643.html) | Fachpresse und HPA, 2025 und 2026 | Auszug |
+| Q66 | [Schwerlast und Gefahrgut in Bremerhaven](https://www.rathaus.bremen.de/sixcms/media.php/13/top%2057_20230425_Schwerlast_und_Gefahrengut.pdf) | Senat Bremen, 2023 | Auszug |
+| Q67 | [Verkehrsanteile Antwerpen 2021](https://de.statista.com/statistik/daten/studie/30596/umfrage/modal-split-fuer-den-hafen-von-antwerpen), [Straßenanteil](https://theloadstar.com/port-of-antwerp-bruges-can-help-shippers-get-your-boxes-off-the-roads) | Statista nach Hafen Antwerpen, The Loadstar | Auszug |
+| Q68 | Erzzüge: [bis 6.600 t](https://hafen-hamburg.de/en/transportation/rail/), [bis 6.000 t](https://hhla.de/en/magazine/rail-port), [über ein Dutzend am Tag](https://hafen-hamburg.de/en/address/hansaport-hafenbetriebsgesellschaft-mbh-7950/) | Hafen Hamburg Marketing, HHLA | Auszug |
+| Q69 | Hafenbahn: [Lokservicestelle](https://www.hamburg-port-authority.de/fileadmin/system/download/hafenbahn/de/Downloads_Hafenbahn/TL_Hafenbahn_Flyer_LSS_Digital_RZ_20230328.pdf), [Lokabstellplätze](https://www.hamburg-port-authority.de/fileadmin/system/download/hafenbahn/de/Downloads_Hafenbahn/240402_Flyer_Lokabstellung.pdf), [öffentliche Ladestellen](https://www.hamburg-port-authority.de/fileadmin/user_upload/HPA-NBS-BT_Anlage_9_ab_01.10.2020.pdf), [Karte der Gleisgruppen](https://www.hamburg-port-authority.de/fileadmin/system/download/hafenbahn/de/Downloads_Hafenbahn/Vertriebsthemen-Kombi_April2022.pdf), [Geschichte](https://www.hafen-hamburg.de/en/hinterland/tracks-with-tradition/) | HPA 2020 bis 2024, Hafen Hamburg Marketing | Auszug |
+| Q70 | [Trucking Productivity Metrics](https://www.wita.org/wp-content/uploads/2021/02/WITA-Presentation.pdf) | Vortrag mit Daten des Fuhrverbands HTA, 2021. Interessengruppe | Auszug |
+| Q71 | [Truck Drayage Productivity Guide, Kapitel 7](https://nap.nationalacademies.org/read/14536/chapter/8), [Beispielrechnung](https://nap.nationalacademies.org/read/14536/chapter/13) | National Academies, USA | Auszug |
+| Q72 | [Daten und Fakten 2016](https://www.hafen-hamburg.de/site/assets/files/164648/hhm_d-f_2016_de-7.pdf) | Hafen Hamburg Marketing, Werte 2015 | Auszug |
+| Q73 | [Head-on Collision of Two Trains](https://transport-online.de/en/news/hamburg-port-railway-head-collision-two-trains-partially-disrupts-rail-traffic-189354.html) | Transport online, Datum im Auszug nicht genannt | Auszug |
+| Q74 | [Autozüge nach Bremerhaven](https://www.verkehrsrundschau.de/nachrichten/transport-logistik/blg-uebernimmt-e-h-harms-3020398) | VerkehrsRundschau | Auszug |
+| Q75 | [Auf dem Thron](https://taz.de/Auf-dem-Thron/!879065/) | taz | Auszug |
+| Q76 | [Faltplan Hafen Hamburg](https://www.hafen-hamburg.de/site/assets/files/377236/hhm_faltplan_d_rz_x3-4.pdf) | Hafen Hamburg Marketing, Werte um 2018 | Auszug |
+| Q77 | [Lkw-Stellplätze](https://presse.adac.de/regionalclubs/hansa/lkw-parken-hansa.html) | ADAC Hansa | Auszug |
 
 Dazu: [R01 Überblick](R01-ueberblick.md), [R02 Container](R02-container.md), [R03 Trockenes Schüttgut](R03-trockenes-schuettgut.md), [R05 Technik](R05-technik.md), [R15 Häfen und Kartendaten](R15-haefen-und-kartendaten.md), [R19 Fuhrpark](R19-fuhrpark.md).
