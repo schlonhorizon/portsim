@@ -43,7 +43,7 @@ Regel dazu: Jede Zahl steht auf genau einer Ebene. Braucht man sie dauernd, stei
 | Bereich | Inhalt |
 |---|---|
 | oben | Symbol und Name der Stufe, z. B. „Regionalhafen“ |
-| Mitte | was neu ist, als Karten mit Bild: Schiffsklassen, Gebäude, Geräte |
+| Mitte | was neu ist, als Karten mit Bild: Felder, Geldbonus, am Anfang neue Grundlagen, später ein Wahrzeichen zur Wahl |
 | Seite | „2 neue Felder“ mit Knopf zur Karte, dazu die neuen Skillpunkte |
 | unten | die Stufen als Leiste, die nächste mit ihren Bedingungen und dem Stand |
 

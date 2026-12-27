@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 14 · 2026-12-27 · Arbeitstitel
+Entwurf 15 · 2026-12-27 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -203,6 +203,21 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 
 - **Ein Tag zählt als ein Monat** (Abschnitt 9). Leon ist damit nicht ganz zufrieden. Es wird so gebaut, dass man es ändern kann, und in der ersten spielbaren Fassung beurteilt.
 
+### Planungssession 2026-12-27, neuntes Diktat (Leon)
+
+**Entschieden**
+
+- **Meilensteine stehen für Wachstum:** neue Felder und Geld. Am Anfang führen sie zusätzlich Grundlagen ein, um nicht zu überfordern.
+- **Technik gehört in den Skilltree,** z. B. Containerbrücken und Schlepper.
+- **Mehr Stufen:** ungefähr 15, flexibel. Der erste Meilenstein kommt früh, in den ersten fünf Spielstunden liegen fünf oder sechs.
+- **Schiffsgrößen hängen nicht an Meilensteinen.** Ab dem Seehafen steht alles offen. Ausschlaggebend ist der Tiefgang.
+- **Hafenpunkte müssen nachvollziehbar sein.** Klar sein muss, was sie messen und wie man sie bekommt.
+
+**Offen**
+
+- Welche Kennzahl hinter den Hafenpunkten steht (Vorschlag in Abschnitt 5).
+- **Bewährungsproben** findet Leon gut, will sie aber noch nicht festlegen.
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.
@@ -357,7 +372,7 @@ Jeder Container trägt:
 | 4 | Spezialisierung | RoRo, Flüssigkeiten, Massengut, Kreuzfahrt | 200 bis 350 m |
 | 5 | Tiefseeterminal | Containerbrücken, Automatisierung, Großflächen | 400 m |
 
-**Anmerkung 2026-12-27:** Die Stufen beschreiben, was nach und nach dazukommt. Als Pflichtweg passen sie nicht mehr: Leon findet Binnenschiffe weniger spannend als große Schiffe, und auf einer Map wie Hamburg beginnt man mit einem kleinen Seehafen (Stufe 3). Stufen 1 und 2 gehören zu Binnenhafen-Maps.
+**Anmerkung 2026-12-27:** Die Stufen beschreiben, was nach und nach dazukommt. Als Pflichtweg passen sie nicht mehr: Leon findet Binnenschiffe weniger spannend als große Schiffe, und auf einer Map wie Hamburg beginnt man mit einem kleinen Seehafen (Stufe 3). Stufen 1 und 2 gehören zu Binnenhafen-Maps. Die Schiffsgrößen sind keine Grenzen (Leon, neuntes Diktat).
 
 **Maps geben den Schwerpunkt vor.** Ein Binnenhafen am Fluss kann im echten Maßstab nicht zum Tiefseehafen werden, der Fluss ist zu klein. Deshalb entscheidet die Map, wie weit der Aufstieg geht und welche Ladung die Region braucht.
 
@@ -378,47 +393,79 @@ Zwei getrennte Wege, damit jeder etwas anderes leistet:
 |---|---|---|
 | Frage | Wie groß darf ich werden? | Worin will ich gut werden? |
 | Man bekommt es durch | Leistung des Hafens | Punkte, die man selbst verteilt |
-| Es schaltet frei | ein bis drei neue Felder nach Wahl, größere Schiffsklassen, neue Hafenarten | bessere und größere Geräte, Automatisierung, Drohnen, autonome Fahrzeuge |
+| Es schaltet frei | ein bis drei neue Felder nach Wahl, Geldbonus, am Anfang Grundlagen | bessere und größere Geräte, Automatisierung, Drohnen, autonome Fahrzeuge |
 | Reihenfolge | fest | frei wählbar |
 
 - **Deko ist von Anfang an frei.** Wer schön bauen will, soll nicht erst Container stapeln müssen.
 - **Größere Versionen** ersetzen ein Gerät an Ort und Stelle, wo es passt. Wo nicht, muss umgebaut werden, z. B. weil die Kaimauer zu schwach für die neue Brücke ist.
 
-### Meilensteine im Einzelnen (💬 Vorschlag 2026-12-27)
+### Wer bestimmt was? (Grundsatz von Leon, 2026-12-27)
 
-Leitgedanke: **Jede Stufe bringt ein neues Rätsel, nicht nur größere Zahlen.** Die Stunden sind Zielwerte zum Abstimmen, keine Messung.
-
-| Stufe | etwa nach | Schiffe bis | Neu dazu | Das neue Rätsel |
-|---|---|---|---|---|
-| 1 Anleger | Start | 90 m | Fischkutter, Kies, Stückgut, Mobilkran, Radlader, Lkw | Schiff, Kran, Lager und Straße hängen zusammen |
-| 2 Kleiner Hafen | 1 bis 2 h | 130 m | Holz, Stahl, erste Container mit Reach Stacker, kleine Fähre, Gleisanschluss | mehrere Ladungen auf wenig Platz, die erste Bahn |
-| 3 Regionalhafen | 5 h | 200 m | Schlepper und Lotsen, Containerdienste in der Region, Neuwagen, Getreide mit Silo, kleine Werft | Terminals trennen, Verkehr entflechten |
-| 4 Seehafen | 10 h | 300 m | Containerbrücken, Portalhubwagen, Tanklager, Kreuzfahrt, großes Dock | Wassertiefe, Sicherheitsabstände, Wellen von Passagieren |
-| 5 Großhafen | 20 h | 370 m | Lagerkrane auf Schienen, Erz und Kohle im großen Stil, Raffinerie, Marine | Bahn und Binnenschiff müssen die Straße entlasten |
-| 6 Welthafen | 40 h | 400 m | größte Containerbrücken, automatische Terminals, Flüssiggas | alte Terminals erneuern, während der Betrieb läuft |
-| 7 Superhafen | 80 h | 400 m, mehrere gleichzeitig | Dock für 400-m-Schiffe, letzte Ausbaustufen | alles zusammen im Fluss halten |
-
-**So steigt man auf: eine Zahl und eine Probe**
-
-- **Hafenpunkte** sammeln sich aus allem, was der Hafen gut macht: abgefertigte Schiffe, Fahrgäste, Pünktlichkeit, angesiedelte Betriebe. Das ist die Mischung, die Leon wollte, in einer einzigen Anzeige. Gezählt wird Leistung, nicht Gewicht, sonst gewinnt immer das Erz. Geld zählt nicht mit, sonst belohnt man Sparen statt Bauen.
-- **Bewährungsprobe,** eine je Stufe, passend zum gelernten Rätsel. Ohne Zeitdruck, beliebig oft wiederholbar, bei Misserfolg verliert man nichts:
-
-| Aufstieg zu | Probe |
+| | Zuständig für |
 |---|---|
-| Kleiner Hafen | drei Schiffe hintereinander pünktlich |
-| Regionalhafen | zwei Schiffe gleichzeitig abfertigen, eine Ladung davon mit der Bahn abfahren |
-| Seehafen | zehn Schiffe hintereinander pünktlich, aus mindestens drei Frachtarten |
-| Großhafen | ein Schiff über 280 m pünktlich abfertigen, ohne dass ein anderes warten muss |
-| Welthafen | ein Jahr lang mindestens die Hälfte der Ladung mit Bahn oder Binnenschiff bewegen |
-| Superhafen | ein 400-m-Schiff in höchstens 36 Stunden, während der übrige Hafen pünktlich bleibt |
+| **Meilensteine** | Wachstum: neue Felder, Geldbonus. Am Anfang führen sie außerdem Schritt für Schritt Grundlagen ein, damit man nicht überfordert wird |
+| **Skilltree** | Technik: Containerbrücken, Schlepper, größere Geräte, Automatisierung |
+| **Die Welt selbst** | welche Schiffe kommen können. Keine Stufe begrenzt die Schiffsgröße |
 
-- **Erreichtes bleibt.** Man steigt nie wieder ab.
-- **Dazwischen passiert auch etwas:** Skillpunkte gibt es alle paar Hafenpunkte, nicht nur beim Aufstieg. Sonst wäre zwischen 20 und 40 Stunden lange Ruhe.
-- **Im freien Modus** sind alle Stufen offen.
+**Schiffe (💬 Ausgestaltung):** Ein Schiff kann kommen, wenn vier Dinge passen: Wassertiefe, Kailänge, Platz zum Drehen und Krane, die weit genug reichen. Am wichtigsten ist die Tiefe, und die lässt sich ausbaggern. Eine Reederei fragt an, sobald der Hafen zu ihrem Schiff passt. Vorbild Hamburg: Schiffe mit 400 m kommen dort [bis 13,10 m Tiefgang unabhängig von der Tide](https://www.hafen-hamburg.de/en/portofhamburg/fairway-adjustment/) hinein.
 
-**Mindestrechner:** 💬 Ziel ist, dass 8 GB und RTX 2060 bis einschließlich **Großhafen** reichen, also etwa bis zur heutigen Größe von Hamburg bei niedrigen Einstellungen und 30 Bildern pro Sekunde. [R05](research/R05-technik.md) schätzt dort 470 bis 1.150 Fahrzeuge und Geräte gleichzeitig, der Mindestrechner soll 500 bis 1.000 tragen. Das ist knapp und noch nicht gemessen.
+### Meilensteine (💬 zweiter Vorschlag 2026-12-27)
 
-**Neu gegenüber dem ersten Vorschlag:** Umschlag und Ruf waren zwei getrennte Bedingungen, jetzt stecken beide in den Hafenpunkten. „Welttor“ heißt „Superhafen“, weil Leon das Wort selbst benutzt.
+Vorgabe von Leon: etwa 15 Stufen, flexibel. Fünf oder sechs davon in den ersten fünf Spielstunden. Namen sind Platzhalter, Stunden sind Zielwerte.
+
+| Nr. | Name | etwa nach | Neben Feldern, Geld und Skillpunkten |
+|---|---|---|---|
+| – | Start | 0 | Kai, Kran, Lager, Straße, Lkw |
+| 1 | Anleger | 15 min | Betriebshof und eigener Fuhrpark |
+| 2 | Kleiner Hafen | 45 min | Kredite, zweites Terminal |
+| 3 | Stadthafen | 1,5 h | Bahn |
+| 4 | Handelshafen | 2,5 h | fremde Betriebe ansiedeln, z. B. Kieswerk oder Werft |
+| 5 | Regionalhafen | 3,5 h | Feuerwehr, Zoll, Hafenpolizei |
+| 6 | **Seehafen** | 5 h | **ab hier ist jeder Bereich offen** |
+| 7 | Überseehafen | 7 h | ab hier je Stufe ein Wahrzeichen oder Großprojekt zur Wahl |
+| 8 | Großhafen | 10 h | |
+| 9 | Drehkreuz | 14 h | |
+| 10 | Hafenmetropole | 19 h | |
+| 11 | Kontinentalhafen | 25 h | |
+| 12 | Welthafen | 33 h | |
+| 13 | Megahafen | 43 h | |
+| 14 | Weltspitze | 55 h | |
+| 15 | Superhafen | 70 h | |
+
+- **Felder:** erst eines, später zwei oder drei je Stufe. Frei wählbar, ohne Namen.
+- **Warum Wahrzeichen und Großprojekte:** In Cities: Skylines 2 bringen die Stufen 11 bis 20 laut [R20](research/R20-oberflaeche-zonen-texte.md) nur noch Mengen, nichts Neues. Damit die zweite Hälfte nicht leer wirkt, gibt es je Stufe etwas Einmaliges zur Auswahl, z. B. Museumsschiff, alter Leuchtturm, große Klappbrücke, Hafengeburtstag mit Schiffsparade, künstliche Insel vor der Küste. Keine Technik, die gehört in den Skilltree.
+- **Erreichtes bleibt.** Man steigt nie ab.
+- **Im freien Modus** ist alles offen.
+
+### Hafenpunkte: Was sie messen (💬 Vorschlag 2026-12-27)
+
+**Wie echte Häfen verglichen werden.** Üblich sind Tonnen im Jahr, bei Containern TEU. Tonnen allein sind zwischen verschiedenen Häfen aber unfair, weil Öl viel wiegt und wenig Arbeit macht. Dafür gibt es seit den 1970er Jahren [Gewichtungsregeln](https://porteconomicsmanagement.org/intrinsic-cargo-handling-values/): Hamburg 1976, Bremen 1982, später Rotterdam und Antwerpen. Die Bremer Regel richtet sich nach den Arbeitskosten: **1 t Stückgut zählt so viel wie 3 t trockenes Schüttgut oder 12 t Flüssiggut.**
+
+Probe mit den Zahlen aus [R01](research/R01-ueberblick.md) für 2025, Container mit 3 angesetzt (Annahme), RoRo wie Stückgut (Annahme):
+
+| | Tonnen | gewichtet |
+|---|---|---|
+| Rotterdam | 428 Mio. | rund 115 Mio. |
+| Antwerpen-Brügge | 266 Mio. | rund 91 Mio. |
+| Abstand | Rotterdam 61 % größer | Rotterdam 25 % größer |
+
+**Im Spiel: Hafenpunkte sind gewichteter Umschlag.** Sie sammeln sich über die ganze Spielzeit und sinken nie. Drei Quellen:
+
+| Quelle | Regel | Wofür |
+|---|---|---|
+| **Umschlag** (der Großteil) | 1 t Stückgut = 1 Punkt, 3 t Schüttgut = 1 Punkt, 12 t Flüssiggut = 1 Punkt. Ein Standardcontainer etwa 3 Punkte. Fahrgäste und Neuwagen je Stück, Werte offen | jede Hafenart kommt voran |
+| **Pünktlichkeit** | Schiff pünktlich: 25 % mehr Punkte. Verspätet: 25 % weniger | gute Abläufe lohnen sich, nicht nur Masse |
+| **Erste Male** | einmaliger Bonus für das erste Schiff, den ersten Zug, die erste neue Frachtart, den ersten Betrieb, das erste 400-m-Schiff | schnelle erste Meilensteine, Anreiz zum Ausprobieren |
+
+- **Warum nicht Geld:** Geld gibt man aus. Wer viel baut, stünde schlecht da, und wer nur spart, käme voran. Außerdem gibt der Meilenstein selbst Geld, das würde sich gegenseitig hochschaukeln.
+- **Immer nachvollziehbar:** Nach jeder Abfahrt steht am Schiff, wie viele Punkte es gebracht hat und warum. Ein Klick auf die Punkte zeigt die Quellen.
+- **Nebenbei als Statistik:** Aus dem gewichteten Umschlag eines Jahres lässt sich zeigen, welchem echten Hafen man gerade entspricht. Reine Spielerei ohne Folgen.
+
+**Bewährungsproben (Idee gefällt Leon, noch nicht festgelegt).** 💬 Vorschlag: freiwillig statt Pflicht. Zu jeder Stufe gibt es eine Aufgabe, etwa zehn pünktliche Schiffe hintereinander. Wer sie schafft, bekommt ein zusätzliches Feld oder einen Skillpunkt. Der Aufstieg selbst hängt nur an den Hafenpunkten, damit niemand an einer Aufgabe hängen bleibt, die ihm nicht liegt.
+
+**Mindestrechner:** 💬 Ziel ist ein Hafen etwa so groß wie Hamburg heute, bei niedrigen Einstellungen und 30 Bildern pro Sekunde. [R05](research/R05-technik.md) schätzt dort 470 bis 1.150 Fahrzeuge und Geräte gleichzeitig, der Mindestrechner soll 500 bis 1.000 tragen. Das ist knapp und noch nicht gemessen.
+
+**Verworfen (Leon, 2026-12-27):** der erste Vorschlag mit sieben Stufen. Zu wenige, der erste Aufstieg erst nach ein bis zwei Stunden, Technik an den Stufen statt im Skilltree und Schiffsgrößen je Stufe begrenzt, sodass 400-m-Schiffe erst ganz am Ende gekommen wären.
 
 ## 6. Geld und Reedereien
 
@@ -678,7 +725,7 @@ Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung b
 1. **Zeit:** Ein Tag zählt als ein Monat, wird in der ersten spielbaren Fassung beurteilt (Abschnitt 9).
 2. **Skilltree:** Zweige und Inhalt (Abschnitt 5)?
 3. **Texte:** Stil ist freigegeben, offen sind nur Beispiel E und der Schluss von G ([TEXTE.md](TEXTE.md)).
-4. **Fortschritt:** Passen die sieben Stufen und die Bewährungsproben (Abschnitt 5)?
+4. **Fortschritt:** Gewichteter Umschlag als Hafenpunkte? Bewährungsproben freiwillig (Abschnitt 5)?
    - Aus dem Research R04 und R05 dazugekommen: Darf ein Räumfahrzeug einen festgefahrenen Stau auflösen? Fallen alte Fahrzeuge aus? Richtet sich das Tempo im Koop nach dem langsamsten Rechner?
 5. **Abrechnung:** pro Schiff bei der Abfahrt (Abschnitt 6)? Nach dem Research.
 6. **Tempostufen:** Startwerte 1, 5, 15, 30, wird laufend getestet.
