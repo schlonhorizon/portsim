@@ -32,7 +32,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R16 | Schiffsklassen, Reedereien, Containeranbieter | 3 | offen | |
 | R17 | Zukunftstechnik, Energie, Umwelt | 3 | offen | |
 | R18 | Gesamtkatalog: Fahrzeuge, Geräte, Geräusche | 4 | offen | |
-| R19 | Fuhrpark: Fahrzeuge und Lagergeräte | 1 | offen | |
+| R19 | Fuhrpark: Fahrzeuge und Lagergeräte | 1 | erster Durchgang abgelegt, zweiter nötig (Abschnitt 16) | [R19-fuhrpark.md](R19-fuhrpark.md) |
 
 **Ergebnis des Probelaufs (2026-12-27):** R01 bis R03 sind brauchbar und tief genug, eine Nachrecherche ist nicht nötig. Gegenproben sind teils unvollständig, das steht jeweils im Dokument. Die offenen Punkte sind auf andere Aufträge verteilt oder bewusst weggelassen, siehe AUFTRAEGE.md, „Aus dem Probelauf“. Neu sind Regel 12 und Auftrag R19.
 
