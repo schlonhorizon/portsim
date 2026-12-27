@@ -27,7 +27,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R11 | Industrie im Hafen | 2 | offen | |
 | R12 | Wasser und Hafenbau | 3 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R12-wasser-und-hafenbau.md](R12-wasser-und-hafenbau.md) |
 | R13 | Bahn und Straße | 3 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R13-bahn-und-strasse.md](R13-bahn-und-strasse.md) |
-| R14 | Betrieb, Personal, Behörden, Geld | 3 | erster Durchgang fertig, zweiter offen (Abschnitt 16) | [R14-betrieb-und-geld.md](R14-betrieb-und-geld.md) |
+| R14 | Betrieb, Personal, Behörden, Geld | 3 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R14-betrieb-und-geld.md](R14-betrieb-und-geld.md) |
 | R15 | Echte Häfen und Kartendaten, zuerst Hamburg | 3 | fertig nach zwei Durchgängen mit Sonderbauwerken, kleine Lücken in Abschnitt 13 | [R15-haefen-und-kartendaten.md](R15-haefen-und-kartendaten.md) |
 | R16 | Schiffsklassen, Reedereien, Containeranbieter | 3 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 11 | [R16-schiffe-und-reedereien.md](R16-schiffe-und-reedereien.md) |
 | R17 | Zukunftstechnik, Energie, Umwelt | 3 | fertig nach zwei Durchgängen mit Entwurf des Technikbaums, kleine Lücken in Abschnitt 10 | [R17-zukunftstechnik-energie-umwelt.md](R17-zukunftstechnik-energie-umwelt.md) |
