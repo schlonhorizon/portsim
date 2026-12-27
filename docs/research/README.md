@@ -18,7 +18,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R02 | Container | 1 | fertig, Gegenprobe teilweise | [R02-container.md](R02-container.md) |
 | R03 | Trockenes Schüttgut | 1 | fertig, Lücken in Abschnitt 16 | [R03-trockenes-schuettgut.md](R03-trockenes-schuettgut.md) |
 | R04 | Vergleichsspiele: Zeit, Geld, Pleite, Mehrspieler | 1 | offen | |
-| R05 | Technik: Engine, Simulation, Mehrspieler, Workshop | 1 | offen | |
+| R05 | Technik: Engine, Simulation, Mehrspieler, Workshop | 1 | fertig, Lücken in Abschnitt 14 | [R05-technik.md](R05-technik.md) |
 | R06 | Flüssiggut und Gas | 2 | offen | |
 | R07 | RoRo, Autos, Fähren | 2 | offen | |
 | R08 | Stückgut, Stahl, Holz, Schwerlast, Schrott | 2 | offen | |
