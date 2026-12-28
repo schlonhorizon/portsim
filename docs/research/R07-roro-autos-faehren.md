@@ -19,12 +19,12 @@ Zwei Durchgänge am selben Tag. Der zweite hat die Lücken bei Rampe, Aufliegern
 - **Ein Fahrer schafft drei bis vier Autos pro Stunde.** Er fährt eins vom Schiff auf seinen Platz und wird mit einem Kleinbus zurückgebracht. In Bremerhaven brachten 40 Fahrer 915 Autos in einer Schicht an Land [Q1]. Das sind rund 120 pro Stunde.
 - **Deine Vermutung stimmt: Autos sind reine Handarbeit.** Ein Mensch bewegt pro Stunde etwa so viele Autos wie Container, nur wiegt ein Auto rund ein Zehntel davon.
 - **Der Autohafen besteht aus Parkplatz.** Rund 300 Autos passen auf einen Hektar, Fahrwege eingerechnet. Eine Ladung von 3.000 Autos füllt also 10 Hektar. Bremerhaven hat 240 bis 295 Hektar und Platz für 70.000 Autos [Q2, Q3, Q4].
-- **Ein Autotransporter braucht keinen Kran und keinen besonderen Liegeplatz.** Er bringt seine Rampe mit, meist um die 32 m lang, die schwersten über 45 m, und klappt sie schräg auf einen gewöhnlichen Kai. Dort muss am Heck eine Fläche frei sein. Eine Fähre braucht dagegen eine Rampe an Land, die mit der Tide auf und ab geht.
+- **Ein Autotransporter braucht keinen Kran und keinen besonderen Liegeplatz.** Er bringt seine Rampe mit, bei einem üblichen Schiff 32 m lang, bei den schwersten über 45 m, und klappt sie schräg auf einen gewöhnlichen Kai. Dort muss am Heck eine Fläche frei sein. Eine Fähre braucht dagegen eine Rampe an Land, die mit der Tide auf und ab geht.
 - **Fähren sind der schnellste Umschlag im ganzen Hafen.** In Dover legt ein Schiff an, wird leer, wird voll und fährt nach 45 bis 50 Minuten wieder ab [Q5, Q6]. Das klappt nur, weil die Fahrer im Lkw sitzen bleiben. Steht der Auflieger allein, dauert alles Stunden.
 - **Die nötige Tiefe ist klein:** Fast alles passt in Stufe 2, nur die größten voll beladenen Schiffe brauchen Stufe 3.
 - **Brandgefahr ist echt, aber Elektroautos sind nicht die einzige Ursache.** Bei einem großen Brand war es höchstwahrscheinlich eins, bei anderen nennen Berichte herkömmliche oder Hafenfahrzeuge, bei manchen ist die Ursache offen (Abschnitt 8).
 - **Eisenbahnfähren gibt es noch.** Zwischen Rostock und Trelleborg fahren zwei Schiffe mit je sechs Gleisen, vereinbart bis Ende 2031. Der Zug wird zerlegt, und alles ist in 90 Minuten erledigt [Q57, Q58, Q59].
-- **Wind ist der Feind des Autotransporters.** Im März 2021 rissen in Bremerhaven bei Böen bis 50 Knoten die Leinen, das Schiff trieb quer durchs Becken [Q60].
+- **Wind ist der Feind des Autotransporters.** Im März 2021 rissen in Bremerhaven bei Böen bis 50 Knoten die Leinen, das Schiff trieb ab und stieß gegen einen Pier und ein Trockendock [Q60].
 - **Für den Skilltree gibt es fünf passende Techniken:** Parkregal, doppelstöckige Fährrampe, Doppelspiel an der Rampe, selbstfahrende Neuwagen, vollautomatisches Autolager. Das letzte wird in Zeebrugge gerade gebaut: 10.000 Autos auf 2,5 Hektar, 44 m hoch [Q7, Q8].
 
 ### Leons Aussagen geprüft
