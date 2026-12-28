@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 20 · 2026-12-28 · Arbeitstitel
+Entwurf 21 · 2026-12-28 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -272,6 +272,14 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 **Idee für später**
 
 - **Farbenblind-Modus.** Muss nicht von Anfang an da sein. 💬 Vorschlag: Von Anfang an gilt nur die Regel, dass Farbe nie allein etwas bedeutet, es gibt immer auch Zahl, Symbol oder Muster. Farben der Ansichten liegen an einer Stelle, dann ist der Modus später schnell ergänzt.
+
+### Planungssession 2026-12-28, Nachricht 14 (Leon)
+
+**Entschieden**
+
+- **Skilltree:** gemeinsame Zweige für jeden Hafen, dazu ein Fachzweig je Hafenart (Abschnitt 5). Die einzelnen Techniken sind noch nicht festgelegt.
+- **Rohre dürfen unter die Erde.** 💬 Ausgestaltung: teurer als oben, mit eigener Kartenansicht.
+- **Ansiedlung:** Der Spieler wählt je Betrieb. Entweder bekommt der Betrieb einen eigenen Kai und zahlt mehr Pacht, oder seine Ladung läuft über das Terminal des Spielers und bringt Umschlag, aber auch Verkehr.
 
 ## 2. Worum es im Spiel geht
 
@@ -591,7 +599,7 @@ Probe mit den Zahlen aus [R01](research/R01-ueberblick.md) für 2025, Container 
 - **Immer nachvollziehbar:** Nach jeder Abfahrt steht am Schiff, wie viele Punkte es gebracht hat und warum. Ein Klick auf die Punkte zeigt die Quellen.
 - **Nebenbei als Statistik:** Aus dem gewichteten Umschlag eines Jahres lässt sich zeigen, welchem echten Hafen man gerade entspricht. Reine Spielerei ohne Folgen.
 
-### Skilltree (💬 zweiter Vorschlag 2026-12-28, alle Hafenarten)
+### Skilltree (Aufteilung entschieden 2026-12-28, einzelne Techniken 💬 Vorschlag)
 
 Zusammengeführt aus [R17](research/R17-zukunftstechnik-energie-umwelt.md), [R06](research/R06-fluessiggut-und-gas.md), [R07](research/R07-roro-autos-faehren.md), [R08](research/R08-stueckgut-schwerlast-schrott.md), [R09](research/R09-passagiere.md) und [R11](research/R11-industrie-im-hafen.md). Der Research lieferte 60 Techniken für 162 Punkte. Hier sind es 53 für 142, weil ähnliche zusammengelegt und einzelne gestrichen sind.
 
@@ -886,6 +894,33 @@ Jeder Schritt beantwortet eine Frage. Erst bei „ja“ geht es weiter.
 
 Stand 2026-12-25: Schritt 1 ist abgenommen ([prototypen/01-ansichtstest](../prototypen/01-ansichtstest/)). Schritt 2 liegt in [prototypen/02-spieltest](../prototypen/02-spieltest/) und ist ebenfalls abgenommen. Wie es weitergeht, steht als Vorschlag in [VORGEHEN.md](VORGEHEN.md).
 
+### 💬 Vorschlag 2026-12-28: Die nächste Demo
+
+Die bisherigen Demos waren Wegwerfversuche im Browser. Die nächste steht zum ersten Mal auf dem echten Fundament und wird weiter ausgebaut. Sie beantwortet vier Fragen: Fühlt sich die Zeit richtig an? Stimmen die Preise? Macht das freie Bauen Spaß? Versteht man die Wassertiefe?
+
+| Thema | In der Demo | Bewusst noch nicht |
+|---|---|---|
+| Karte | ein erfundener kleiner Seehafen, etwa 2 × 2 km | Hamburg, weitere Karten |
+| Bauen | Kaimauer, Straßen, Terminal mit Teilflächen, schräg bauen, Raster als Hilfe | Bauanimation, Deko, Sonderbauwerke |
+| Fracht | Container (Stück) und Kies (Menge) | alle anderen |
+| Schiffe | ein kleines (Stufe 1), ein mittleres (Stufe 2) und ein sehr großes als Ziel (Stufe 4 oder 5) | die übrigen Klassen |
+| Geräte | Mobilkran, Containerbrücke, Reach Stacker, Zugmaschine, Radlader, Lkw | Rest des Fuhrparks |
+| Wasser | fünf Stufen, Baggerschiff, Wassertiefenansicht | Gezeiten |
+| Zeit | 1, 5, 15 und 30, Uhr synchron, ein Tag zählt als Monat, Abstand der Uhren umschaltbar | |
+| Geld | drei Reedereien mit unbefristeten Verträgen, Abrechnung bei der Abfahrt, Preise wie angenommen | Kredite, Pacht, Schwierigkeitsgrade |
+| Aufstieg | Hafenpunkte und die ersten drei Meilensteine | Skilltree |
+| Sonst | Speichern und Laden, freier Modus | Bahn, Koop, Einführung, Hafenfunk, fremde Betriebe, Docks |
+
+**Zielumfang:** zwei bis drei Stunden Spiel.
+
+**Warum Container und Kies:** Container zeigen Umstapeln, Lager und Fuhrpark. Kies zeigt, dass dieselbe Mechanik auch mit Mengen funktioniert. Zeigt sich ein Fehler im Fundament, dann hier. Stückgut wäre der leichtere Einstieg für Spieler, bringt der Demo aber keine neue Erkenntnis und folgt danach.
+
+**Reihenfolge**
+
+1. **Fundament auf Papier:** Datenmodell gegen alle gesammelten Härtefälle aus dem Research prüfen. Kein Code.
+2. **Drei technische Tests** aus [R05](research/R05-technik.md): Bild, Verkehr, gleiche Ergebnisse auf jedem Rechner. Wegwerfcode, startet erst auf Leons Wort.
+3. **Demo.**
+
 Bewusst später: weitere Hafenarten in voller Tiefe, Personal im Detail, Steuern einzelner Kräne von Hand. Mehrspieler kommt später ins Spiel, muss aber schon im Fundament vorgesehen sein (Vorschlag 2026-12-27, Abschnitt 12).
 
 ## 12. Offene Entscheidungen
@@ -895,9 +930,8 @@ Fragen, die aus dem Research kommen, stehen sortiert in [research/FRAGEN.md](res
 Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung beim Look, Mehrspieler, Pleite, erste Maps und die Rolle fremder Betriebe.
 
 1. **Zeit:** Ein Tag zählt als ein Monat, wird in der ersten spielbaren Fassung beurteilt (Abschnitt 9).
-2. **Skilltree:** Gemeinsame Zweige plus ein Fachzweig je Hafenart (Abschnitt 5)?
-   - **Rohre:** Dürfen sie unter die Erde? Betrifft das Fundament ([R06](research/R06-fluessiggut-und-gas.md)).
-   - **Ansiedlung:** Wählt der Spieler je Betrieb zwischen eigenem Kai und dem Weg über sein Terminal ([R11](research/R11-industrie-im-hafen.md))?
+2. **Skilltree:** Aufteilung steht, einzelne Techniken im Spiel beurteilen (Abschnitt 5).
+   - **Demo:** Umfang und Fracht (Abschnitt 11)?
    - **Bauanimation:** wenige allgemeine Bausteine, nur Bild ohne Wirkung (Abschnitt 3)?
 3. **Texte:** Stil ist freigegeben, offen sind nur Beispiel E und der Schluss von G ([TEXTE.md](TEXTE.md)).
 4. **Fortschritt:** Hafenpunkte und 15 Stufen im Spiel beurteilen. Offen: Bewährungsproben freiwillig, Liste der Sonderbauwerke (Abschnitt 5)?

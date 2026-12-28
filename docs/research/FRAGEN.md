@@ -6,11 +6,7 @@
 
 ## Jetzt klären
 
-| Nr. | Frage | Aus | Vorschlag | Warum jetzt |
-|---|---|---|---|---|
-| 1 | Skilltree mit gemeinsamen Zweigen und einem Fachzweig je Hafenart? | R06 bis R09, R11, R17 | ja, Entwurf im Konzept, Abschnitt 5 | Leon wollte auf alle Hafenarten warten, jetzt sind sie da |
-| 2 | Dürfen Rohre unter die Erde? | R06 | ja, teurer und mit eigener Ansicht | ändert das Fundament |
-| 3 | Wählt der Spieler je Betrieb: eigener Kai oder über das eigene Terminal? | R11 | ja | prägt Ansiedlung, Kai und Verkehr |
+Zurzeit nichts. Die drei Fragen vom 2026-12-28 sind beantwortet, siehe unten.
 
 ## Vorbereiten, später entscheiden
 
@@ -76,3 +72,6 @@ Das Fundament sieht beide Möglichkeiten vor. Entschieden wird beim Ausprobieren
 | Vertiefen sofort oder sichtbar? | sichtbar mit Baggerschiff (Leon, 2026-12-27) |
 | Fünf feste Tiefenstufen? | ja (Leon, 2026-12-27) |
 | Baupreise oder Einnahmen unrealistisch? (R14) | beides etwas: Einnahmen und laufende Kosten mal 30, Baupreise durch 3, in der Demo prüfen (Leon, 2026-12-28) |
+| Skilltree mit gemeinsamen Zweigen und einem Fachzweig je Hafenart? | ja, einzelne Techniken zeigt das Spiel (Leon, 2026-12-28) |
+| Rohre unter die Erde? (R06) | ja (Leon, 2026-12-28) |
+| Je Betrieb wählen: eigener Kai oder über das eigene Terminal? (R11) | ja (Leon, 2026-12-28) |
