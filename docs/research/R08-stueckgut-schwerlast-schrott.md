@@ -1,6 +1,8 @@
 # R08: Stückgut, Stahl, Holz, Schwerlast, Schrott
 
-Stand 2026-12-28 · Auftrag [R08](AUFTRAEGE.md) · Bearbeitet von Claude · erster Durchgang
+Stand 2026-12-28 · Auftrag [R08](AUFTRAEGE.md) · Bearbeitet von Claude
+
+Zwei Durchgänge. Im zweiten kamen Lagerdichten, Regeln für Schrotthaufen, Windgrenzen, Kühlhallen und die Dauer schwerer Hübe dazu. Mehrere Werte aus dem ersten Durchgang waren falsch oder zu grob, sie sind berichtigt und in Abschnitt 16 aufgelistet.
 
 **Lesehilfe:** `[Q1]` verweist auf die Quellenliste am Ende, `[R19]` auf ein anderes Dokument in diesem Ordner. *Ableitung* heißt: von mir gerechnet, der Rechenweg steht dabei. `°` heißt: Fachwissen ohne Beleg, vor Verwendung prüfen. `💬 Vorschlag:` ist eine Idee fürs Spiel und keine Entscheidung. „Eine Quelle“ steht bei Schlüsselzahlen, die nur einmal belegt sind. Was nur im Suchauszug und nicht auf der Seite selbst gelesen wurde, ist in der Quellenliste mit „Auszug“ gekennzeichnet.
 
@@ -10,9 +12,9 @@ Stand 2026-12-28 · Auftrag [R08](AUFTRAEGE.md) · Bearbeitet von Claude · erst
 - **Das ist die Arbeit, die der Container ersetzt hat.** Eine Gruppe von zwölf Leuten kostet heute rund 1.200 € je Stunde. Bei Säcken sind das etwa 80 € je Tonne, bei Stahlrollen 7 € (Ableitung). Übrig geblieben ist, was groß, schwer oder gut gebündelt ist.
 - **Stückgut ist der ideale Anfang.** Fast alle Schiffe kommen mit Tiefenstufe 2 aus (11,5 m), das kleinste mit Stufe 1. Ein Mobilkran, eine Halle, ein Freilager und ein paar Stapler reichen.
 - **Regen ist hier echt wichtig, aber nur bei der Hälfte.** Papier, Zellstoff und hochwertiger Stahl müssen trocken bleiben. Stammholz, Schrott, Rohre und Windräder nicht.
-- **Schwerlast ist eine Frage des Bodens.** Ein üblicher Kai trägt rund 2 t je m² [R12]. Für Windkraft auf See werden 10 bis 30 t verlangt. Dazu 20 bis 30 ha Fläche für einen Windpark mit 1 GW.
+- **Schwerlast ist eine Frage des Bodens.** Ein üblicher Kai trägt rund 2 t je m² [R12]. Für Windkraft auf See werden 10 bis 30 t verlangt. Dazu 20 bis 30 ha Fläche für einen Windpark mit 1 GW. Ab 10 m/s Wind wird dort nicht mehr gehoben.
 - **Schrott ist Schüttgut, das sich wie Stückgut benimmt:** Greifer und Magnet statt Band, Haufen nach Sorte, laut, staubig, brennbar.
-- **Leons Aussage stimmt halb.** Stahl, Edelstahl, Aluminium und Kupfer werden getrennt. Das prägende Bild am Seekai ist aber ein anderes: mehrere große Haufen **Stahlschrott** nach Güte. Kupfer und Aluminium sind kleine, wertvolle Mengen.
+- **Leons Aussage stimmt halb.** Stahl, Edelstahl, Aluminium und Kupfer werden getrennt. Das prägende Bild am Seekai ist aber ein anderes: mehrere große Haufen **Stahlschrott** nach Güte. Von allen Metallresten, die die EU 2024 ausführte, waren rund 88 % Eisen und Stahl (Ableitung). Kupfer und Aluminium sind kleine, wertvolle Mengen.
 - **Wichtigster Punkt fürs Fundament:** Jedes Stück braucht Gewicht, Maße und eine Liste, welches Geschirr es greifen kann. Das Werkzeug am Kran ist wechselbar und bestimmt die Leistung.
 
 ## 2. Ablauf Schritt für Schritt
@@ -38,11 +40,11 @@ Die am besten belegte Kette [Q8 bis Q12]:
 3. Der Kran hebt sie hinein. Im Laderaum und an Deck richten kleine Bagger mit Greifer die Stämme aus [Q10].
 4. Ein Teil liegt an Deck zwischen seitlichen Stützen. Die Ladung reicht dort 12 bis 15 m hoch [Q10].
 
-Ein Schiff liegt dafür in Gisborne (Neuseeland) im Mittel **43 Stunden** [Q9, Q11].
+Ein Schiff braucht dafür in Gisborne (Neuseeland) im Mittel **43 Stunden** für rund 23.000 t, gerechnet vom Einsteigen bis zum Aussteigen des Lotsen [Q11]. Das sind etwa 540 t je Stunde (Ableitung).
 
 ### Export von Schrott
 
-1. Lkw, Bahn und Binnenschiff bringen gemischtes Material. Am Tor wird gewogen und auf Strahlung geprüft [Q23].
+1. Lkw, Bahn und Binnenschiff bringen gemischtes Material. Am Tor wird gewogen und auf Strahlung geprüft [Q20b, Q23].
 2. Sortieren in Haufen. Sperriges kommt in Schere oder Schredder.
 3. Fertige Sorten liegen am Kai oder kommen mit Zubringerschiffen [Q19].
 4. Greifer und Magnet füllen den Laderaum. Ein Band wird dafür nicht benutzt, deshalb geht es viel langsamer als bei Kohle [Q19].
@@ -53,8 +55,11 @@ Ein Schiff liegt dafür in Gisborne (Neuseeland) im Mittel **43 Stunden** [Q9, Q
 |---|---|
 | Landkran | bis zur Traglast. Große Mobilkrane heben bis 154 t [R02], Lübeck nennt für seine zwei Mobilkrane Schwergut bis 185 t [Q5] |
 | Bordkran | das Schwergutschiff bringt ihn mit, Beispiel 2 × 400 t [R16] |
+| Autokran oder Raupenkran | wird eigens aufgebaut und danach wieder abgebaut. In Nürnberg drei Tage Aufbau für einen Trafo mit 406 t, das Verladen selbst dauerte **etwa zwei Stunden** [Q45] |
 | Schwimmkran | das Stück kommt auf einer Plattform übers Wasser oder wird direkt vom Kai gehoben [Q25] |
-| Rollen | Schwerlastmodule fahren das Stück aufs Schiff [R19] |
+| Rollen | Schwerlastmodule fahren das Stück aufs Schiff [R19]. Die Rampe im Hafen Nürnberg ist für Lasten bis 1.250 t ausgelegt [Q45] |
+
+**Transformatoren sind der Klassiker:** 280 bis 406 t, einer mit 280 t misst 11,1 × 3,7 × 4,4 m [Q45, Q46]. Fast immer reisen sie zuerst per Binnenschiff und nur das letzte Stück auf Straße oder Schiene. In Köln gibt es dafür seit 2025 einen eigenen Schwergutplatz [Q46b], in Brunsbüttel kam der Schwimmkran Enak aus Hamburg [Q46c].
 
 ### Liegezeit in typischen Fällen
 
@@ -65,11 +70,13 @@ Ableitung mit den festen Werten aus Abschnitt 15, reine Arbeitszeit rund um die 
 | Küstenfrachter, 3.000 t Stahlrollen, ein Kran | 3.000 ÷ 150 | 20 h | 40 min |
 | Zellstoff, 10.000 t, zwei Krane | 10.000 ÷ 400 | 25 h | 50 min |
 | Kühlschiff, 5.000 Paletten Obst, vier Krane | 5.000 ÷ 300 | 17 h | 33 min |
-| Stammholz, 28.000 t | belegt [Q9, Q11] | 43 h | 86 min |
-| Schrott, 40.000 t, zwei Geräte | 40.000 ÷ 500 | 80 h | 2,7 h |
+| Stammholz, 23.000 t | belegt, mit An- und Ablegen [Q11] | 43 h | 86 min |
+| Schrott, 40.000 t, zwei Geräte | 40.000 ÷ 400 | 100 h | 3,3 h |
+| Vier Windräder auf ein Errichterschiff | belegt, 4 h je Anlage [Q47] | 16 h | 32 min |
+| Trafo mit rund 400 t | belegt, nur der Hub [Q45] | 2 h | 4 min |
 | Sackware, 4.000 t, zwei Krane | 4.000 ÷ 50 | 80 h | 2,7 h |
 
-**Die letzte Zeile ist die Pointe:** Ein kleines Schiff mit Säcken liegt so lange wie eines mit der zehnfachen Menge Schrott.
+**Die letzte Zeile ist die Pointe:** Ein kleines Schiff mit Säcken liegt fast so lange wie eines mit der zehnfachen Menge Schrott.
 
 ## 3. Verfahren im Vergleich
 
@@ -86,19 +93,29 @@ Tonnen je Stunde. „Gruppe“ meint die Leute an einem Haken.
 | Fässer zu 220 kg | 18 bis rund 27 je Gruppe | 1,0 t je Hub, 18 bis 27 Hübe. Als Höchstwert steht dort 21, das passt nicht zu den eigenen Zahlen | [Q1] |
 | Paletten | 22 bis 30 je Gruppe | 1,0 t je Hub | [Q1] |
 | Papierrollen einzeln | 30 bis 36 je Gruppe | eine 2-t-Rolle je Hub | [Q1] |
-| Papier mit Vakuumgeschirr | 400 mit zwei Kranen | 6 oder 12 Rollen je Hub, Nettowert eines schwedischen Werkshafens, alte Quelle | [Q6] |
+| Papier mit Vakuumgeschirr | 400 mit zwei Kranen | 6 oder 12 Rollen je Hub, Nettowert mit zwei Portalkranen **auf dem Schiff**, schwedischer Holzkonzern SCA um 1968 | [Q6] |
 | Papier über die Seitenpforte | 310 je Schiff | Angabe der Reederei Spliethoff, fünf Aufzüge im Schiff | [Q7] |
 | Schnittholz | 47 bis 106 je Schiff | heute und als Ziel in einer JICA-Hafenstudie | [Q3] |
-| Schnittholz gebündelt | 500 mit zwei Kranen | wie Papier, Werkshafen | [Q6] |
+| Schnittholz gebündelt | 500 mit zwei Kranen | wie Papier, vier Pakete je Hub | [Q6] |
 | Stammholz | 83 bis 99 je Kran | berechnet aus einer Regression für drei Häfen in Neuseeland, Tauranga noch etwas schneller. Einheit ist JAS, etwa 1 m³° | [Q8] |
 | Stammholz, ganzes Schiff | rund 420 | 10.000 JAS am Tag bei 33.000 Ladung | [Q8] |
+| Großsäcke | 70 je Haken | Vorgabe in Indien, 560 t je Schicht (Ableitung) | [Q2] |
+| Hartholz | 60 je Haken | Vorgabe in Indien, 480 t je Schicht (Ableitung) | [Q2] |
 | Stahlrollen, Brammen | 170 je Haken | Vorgabe in Indien, 1.360 t je Schicht (Ableitung bei 8 h) | [Q2] |
 | Stahlrollen | 188 | Vorgabe in Haldia, 1.500 t je Schicht (Ableitung) | [Q2b] |
+| Stahlrollen | **250** | Angabe des Hafens Westports in Malaysia, ob je Kran oder Schiff steht nicht dabei | [Q48] |
+| Stahlrollen | rund 330 je Kran | 27 Rollen je Stunde und Schiff mit zwei Mobilkranen in Dighi (Indien), bei 24 t je Rolle 655 t (Ableitung). Bestwert 21.436 t in 26 h | [Q48b] |
+| Stahlrollen | 2.500 bis 5.000 t je Arbeitstag und Schiff | übliche Spanne laut Befrachter. Im kleinen Hafen Elefsina nur 1.000 t am Tag | [Q48c, Q48d] |
+| Rohre, Bleche | 35 je Haken | Vorgabe in Indien, 280 t je Schicht (Ableitung) | [Q2] |
+| Stahl gemischt | 100 | Westports | [Q48] |
+| Projektladung | 50 | Westports | [Q48] |
 | Bleche, Brammen | 101 | Haldia, 805 t je Schicht (Ableitung) | [Q2b] |
 | Stahl gemischt | 27 bis 54 je Gruppe | gemessen in Tema | [Q4] |
-| Zellstoff gebündelt | 500 mit zwei Kranen, Bestwert 450 je Kran | Werkshafen, dazu Rekord eines Geschirrherstellers | [Q6, Q13] |
+| Zellstoff gebündelt | 500 mit zwei Kranen, Bestwert 450 je Kran | SCA um 1968 mit 64 Ballen je Hub (rund 13 t), dazu Rekord eines Geschirrherstellers | [Q6, Q13] |
 | Obst auf Paletten | mehr als 2.500 Paletten je Schicht und Schiff | Werbeangabe des Hafens Antwerpen. Bei 48 Kisten zu 18 kg rund 270 t je Stunde (Ableitung) | [Q15, Q16] |
-| Schrott | 10.000 bis 25.000 t am Tag je Schiff | Angabe eines Händlers für Rotterdam, **eine schwache Quelle** | [Q18] |
+| Schrott laden | **10.000 t je Schiff und Arbeitstag** | in einem Frachtvertrag vereinbart, überliefert durch ein US-Gericht | [Q49] |
+| Schrott laden | 5.000 bis 25.000 t je Tag | ein Rotterdamer Händler nennt auf verschiedenen Seiten 5.000 bis 8.000 und 10.000 bis 25.000 | [Q18] |
+| Schrott löschen | 1.500 t je Schiff und Arbeitstag | derselbe Frachtvertrag, langsamer Zielhafen | [Q49] |
 
 **Drei Regeln stecken darin:**
 
@@ -124,15 +141,17 @@ Tonnen je Stunde. „Gruppe“ meint die Leute an einem Haken.
 
 | Form | Für | Dichte | Merkmale |
 |---|---|---|---|
-| **Einfache Halle** | Säcke, Papier, Zellstoff, Paletten | nicht gefunden | trocken und sauber, Boden glatt [Q14] |
+| **Einfache Halle, Zellstoff und Papier** | mit Klammerstapler | **2,5 t/m²** [Q50] bis **3,7 t/m²** (Ableitung aus einem geplanten Terminal in Brasilien: 220.000 t auf 59.000 m² [Q51]) | trocken und sauber, Boden glatt [Q14]. Papierrollen bis etwa 7,5 m hoch [Q52] |
+| **Automatisches Hochregal** | Zellstoff, Papier | **9 bis 10 t/m²** [Q50] | viermal so dicht, keine Stapler |
+| **Einfache Halle, Säcke und Paletten** | drei bis vier Paletten übereinander [Q53] | rund **1,2 t/m²** (Ableitung: drei Paletten mit 1 t auf 1,2 m², halbe Fläche für Gänge angenommen) | |
 | **Halle mit Brückenkran** | Stahlrollen, Bleche | **4,2 bis 5,5 t/m²** voll belegt (Ableitung aus Gent: 60.000 t auf 240 × 60 m geplant [Q27] oder 200 × 55 m gebaut [Q28]) | Kran über allem, keine Fahrgassen nötig |
-| **Freilager in Reihen** | Stammholz | **0,8 bis 1,3 t/m²** einschließlich Wege (Ableitung aus drei Plätzen in Gisborne [Q9]) | riesig, dafür billig |
+| **Freilager in Reihen** | Stammholz | **1,1 t/m²** einschließlich Wege (Ableitung: 138.000 t auf 12,4 ha in Gisborne [Q9, Q11]) | riesig, dafür billig |
 | **Freilager lose** | Rohre, Träger, Maschinen | nicht gefunden | Hölzer darunter° |
-| **Kühlhalle** | Obst, Fisch | nicht gefunden | 13 °C, 2 °C oder −18 °C, siehe Abschnitt 6 |
-| **Haufen und Boxen** | Schrott | nicht gefunden | Wände aus Betonblöcken°, Gassen gegen Feuer |
+| **Kühlhalle** | Obst, Fisch | **rund 0,5 Paletten je m²** (Ableitung aus zwei Hallen in Antwerpen: 6.000 auf 13.500 m² [Q54], 11.400 auf 22.000 m² [Q55]) | 13 °C, 2 °C oder −18 °C, siehe Abschnitt 6 |
+| **Haufen und Boxen** | Schrott | brennbarer Mischschrott **0,7 bis 1,1 t/m²** (Ableitung, Abschnitt 6). Sauberer Stahlschrott nicht gefunden | Wände aus Blech [Q20b] oder Betonblöcken°, Gassen gegen Feuer |
 | **Schwerlastfläche** | Windkraft, Trafos | sperrig: 20 bis 30 ha je GW [Q30] | verdichteter Boden, viel leerer Raum |
 
-**Vergleich (Ableitung):** Eine Schiffsladung mit 28.000 t braucht als Stammholz rund 2,5 ha (28.000 ÷ 1,1) und als Stahlrollen in der Halle rund 0,7 ha (28.000 ÷ 4,2).
+**Vergleich (Ableitung):** Eine Schiffsladung mit 23.000 t braucht als Stammholz rund 2,1 ha (÷ 1,1), als Zellstoff in der einfachen Halle 0,9 ha (÷ 2,5) und als Stahlrollen mit Hallenkran 0,55 ha (÷ 4,2). **Ein Kühlschiff mit 5.000 Paletten wiegt nur rund 4.000 t und füllt trotzdem 1 ha Kühlhalle.**
 
 ## 4. Geräte und Fahrzeuge
 
@@ -144,11 +163,11 @@ Fahrzeuge stehen mit Maßen in [R19]: Gabelstapler, Schwerlaststapler, Umschlagb
 |---|---|---|---|---|
 | **Hafenmobilkran** | Arbeitspferd für alles | Ausladung 54 bis 66 m, bis 154 t. Kauf rund 5 Mio. € | ein Kranführer | [R02, R14] |
 | **Schwimmkran HHLA III** | Einzelstücke bis 100 t | 76 m hoch, 48 m Hubweg, Baujahr 1941 | eigenes Schiff | [Q25, Q26] |
-| **Schwimmkran HHLA IV** | Einzelstücke bis 200 t | 55 m hoch, wiegt 2.750 t, von 1956 oder 1957. Zu zweit heben beide 300 t | neuer Antrieb nach rund 60 Jahren | [Q24 bis Q26] |
+| **Schwimmkran HHLA IV** | Einzelstücke bis 200 t | 55 m hoch, wiegt 2.750 t, von 1956 oder 1957. Zu zweit heben beide 300 t | neuer Antrieb nach rund 60 Jahren. Heutige Schwimmkrane anderswo sind stärker: Antwerpen setzt einen mit 800 t ein [Q46] | [Q24 bis Q26] |
 | **Schwimmkran Enak** | bis 600 t | seit 2018 in Hamburg stationiert | | [Q24] |
 | **Automatischer Hallenkran** | Stahlrollen einlagern und heraussuchen | Gent: drei Krane mit 53 m Spannweite und zwei Sortierkrane mit 14,5 m, je 40 t. Heben beladen 20 m/min | fahrerlos | [Q28] |
 | **Verschiebewagen** | bringt Rollen zwischen Halle und Kai | acht Stück, 20 m/min | fahrerlos | [Q28] |
-| **Schrottschredder** | zerkleinert Autos, Blech, Mischschrott | Liverpool 10.000 PS, rund 400 t je Stunde. New Jersey 9.000 PS, 4.000 t am Tag | elektrisch° | [Q20, Q21] |
+| **Schrottschredder** | zerkleinert Autos, Blech, Mischschrott | Liverpool 10.000 PS, rund 400 t je Stunde. New Jersey 9.000 PS, 4.000 t am Tag. Eine kleinere Klasse mit 6.000 PS schafft 180 bis 250 t je Stunde, die Mahlkammer ist 2,7 m breit, die Trommel 2,4 m dick | elektrisch° | [Q20, Q21, Q56, Q57] |
 | **Schrottschere** | schneidet Träger und Platten | Presskraft 1.000 t in Liverpool. Herstellerangabe für 2.000 t Presskraft: 250 bis 300 t am Tag | elektrisch° | [Q20, Q22] |
 
 **Zu den Hamburger Schwimmkranen:** Eine Übersichtsseite des Hafens vertauscht die Tragkraft der beiden. Vier andere Quellen nennen übereinstimmend 100 t für III und 200 t für IV.
@@ -180,7 +199,7 @@ Ableitung mit angenommenen zehn Minuten je Runde, also sechs Fahrten je Stunde u
 | Zellstoff | 200 t/h | 40 t auf dem Anhänger (Annahme) | 1 Zugmaschine, dazu 2 Stapler zum Umsetzen (Annahme) |
 | Obst | 75 Paletten/h | 2 Paletten (Annahme) | 6 Gabelstapler |
 | Säcke | 25 t/h | 1,2 t | 3 bis 4 Gabelstapler |
-| Schrott | 250 t/h | 0, wenn der Haufen am Kai liegt | keine, sonst 2 Muldenkipper |
+| Schrott | 200 t/h | 0, wenn der Haufen am Kai liegt | keine, sonst 2 Muldenkipper |
 
 **Obst braucht also die meisten Fahrzeuge,** obwohl es fast nichts wiegt. In einer Kühlhalle sieht man dann echtes Gewimmel.
 
@@ -194,9 +213,10 @@ Ableitung mit angenommenen zehn Minuten je Runde, also sechs Fahrten je Stunde u
 | Stahlhalle, klein | Hartlepool: rund 7.000 m², zwei Krane mit je 40 t | nein | [Q29] |
 | Stahlterminal, mittel | Alabama: 16.600 m² Halle, 15.600 m² Freilager, 218 m Kai, 12,2 m tief. Bis rund 590.000 t im Jahr | Halle direkt am Kai | [Q29b] |
 | Halle über dem Liegeplatz | Gent: 240 × 60 m geplant, gebaut 200 m lang, davon 55 m Lagerbreite, dazu Sortierzone und Liegeplatz unter Dach | ja | [Q27, Q28] |
-| Holzplatz | Gisborne: 6,7, 2,8 und 1,8 ha im Hafen, dazu ein Platz 11 km entfernt für 55.000 t | nah am Kai lohnt sich | [Q9] |
+| Holzplatz | Gisborne: 12,4 ha im Hafen für 138.000 t, dazu 7,4 ha elf Kilometer entfernt | nah am Kai lohnt sich | [Q9, Q11] |
+| Kühlhalle | Antwerpen: 13.500 m² gekühlt und 8.100 m² trocken, 430 m Kai, 5,5 ha Gelände. Eine zweite mit 22.000 m² in 14 Räumen | Halle nah am Kai, damit das Obst kurz draußen ist | [Q54, Q55] |
 | Schrottplatz | Liverpool: 12 ha, zwei Tiefwasserplätze, über 1 Mio. t im Jahr | Haufen am Kai, Schredder dahinter | [Q20] |
-| Windkraft-Basis | 20 bis 30 ha je GW [Q30], 200 bis 700 m Kai [Q30, Q33] | Kai und Schwerlastfläche ja, Rest dahinter | |
+| Windkraft-Basis | 20 bis 30 ha je GW, davon Fundamente 15 bis 60 ha, Türme 4 bis 30, Blätter 5 bis 20, Gondeln 3 bis 6, je nach Projekt [Q30]. 200 bis 700 m Kai [Q30, Q33], Einfahrt 200 m breit, nach oben mehr als 150 m frei [Q30] | Kai und Schwerlastfläche ja, Rest dahinter | |
 
 **Rechenwerte (Ableitung):**
 
@@ -225,6 +245,13 @@ Ableitung mit angenommenen zehn Minuten je Runde, also sechs Fahrten je Stunde u
 | Gondel mit 800 t | 6 | 4 |
 | Fundamentrohr mit 2.500 t | 17 | 12 |
 | Fundamentrohr mit 3.500 t | 23 | 17 |
+
+### Vom Kai aufs Meer
+
+- Ein Errichterschiff nimmt drei bis acht Anlagen je Fahrt mit [Q58], kleine alte mit 3 MW auch neun [Q47].
+- Das Beladen dauert rund vier Stunden je Anlage [Q47]. Ein Modell rechnet mit zwei Stunden je Turm und drei je Gondel [Q59].
+- **Rechnung für 1 GW (Ableitung):** 67 Anlagen mit 15 MW, bei vier je Fahrt sind das rund 17 Fahrten. Der Kai arbeitet also immer wieder einen Tag lang und wartet dann.
+- **Wind:** Gehoben wird bis 10 m/s [Q60, Q61]. Einzelne Blätter vertragen 8 bis 10 m/s, ein ganzer Rotor nur 6 [Q62]. Containerbrücken arbeiten bis 20 m/s [R02].
 
 **Rotorblätter mit 108 m kommen praktisch nicht über die Straße°.** Deshalb stehen die Werke direkt am Kai, in Cuxhaven Siemens Gamesa und künftig ein Werk für Fundamentrohre [Q35, Q36].
 
@@ -279,7 +306,10 @@ Ableitung mit angenommenen zehn Minuten je Runde, also sechs Fahrten je Stunde u
 
 - **Warum trennen?** Rotterdam analysiert, sortiert, zerkleinert und mischt, bis die bestellte Güte stimmt [Q37]. Mischen ist also Teil des Geschäfts, nicht nur ein Unfall.
 - **Wohin?** Stahlschrott aus Rotterdam geht vor allem in die Türkei und nach Ägypten, Edelstahl nach Finnland, Spanien, Italien und Fernost [Q37].
-- **Strahlung:** Lkw und Züge fahren langsam durch Messsäulen. Die Säulen stehen höchstens 6 m auseinander, schneller als 10 km/h darf man nicht fahren. Es gibt sie auch für Fahrzeuge, die Schiffe entladen [Q23].
+- **Strahlung:** Lkw und Züge fahren langsam durch Messsäulen. Die Säulen stehen höchstens 6 m auseinander, schneller als 10 km/h darf man nicht fahren. Es gibt sie auch für Fahrzeuge, die Schiffe entladen [Q23]. Liverpool hat dazu einen eigenen Strahlenbunker für Funde [Q20b].
+- **Wie viel wovon?** Die EU führte 2024 rund 16,7 Mio. t Eisen- und Stahlschrott aus, mehr als 60 % davon in die Türkei [Q63]. Alle Metalle zusammen waren rund 19 Mio. t [Q64]. Für alles andere bleiben 2,3 Mio. t oder 12 % (Ableitung).
+- **Haufen haben in England feste Höchstmaße,** wenn sie brennen können: höchstens 4 m hoch, 20 m lang oder breit, 450 bis 750 m³ je Haufen und mindestens 6 m Abstand [Q65, Q66]. Ein Betreiber mit eigenem Kai lässt Material höchstens ein bis drei Monate liegen [Q67]. Daraus ergibt sich je Haufen samt Gasse eine Fläche von 26 × 26 m, also 0,7 bis 1,1 t je m² bei 1 t/m³ (Ableitung). Für sauberen, schweren Stahlschrott gilt das nicht, der brennt nicht°.
+- **Schredder brauchen Schutz vor Explosionen.** In Liverpool gibt es dafür Klappen, Schaum in der Mühle und eine Anlage, die den Sauerstoff senkt. Danach trennen Siebe, Wirbelstrom und Schwimmbecken die Metalle vom Rest [Q20b].
 - **Feuer:** Gefährlich sind Lithiumbatterien, Ölfilter und ölige Lappen im Haufen, feine nasse Späne erhitzen sich selbst [Q38]. 2022 brannte an der US-Ostküste ein Leichter mit rund 6.400 t Schrott, die Feuerwehr brauchte 30 Stunden [Q39].
 
 ## 7. Kennzahlen
@@ -299,20 +329,20 @@ Ableitung mit angenommenen zehn Minuten je Runde, also sechs Fahrten je Stunde u
 | Störung | Wirkung | Beleg |
 |---|---|---|
 | **Regen** | Papier, Zellstoff und guter Stahl stehen, Schrott und Holz laufen weiter | [Q14, Q27] |
-| **Wind** | Rotorblätter und hohe Türme lassen sich nicht heben° | Grenzwert nicht gefunden |
-| **Schwell am offenen Kai** | Gisborne verlor im Juli 2019 rund 24 % der Zeit am Holzkai. Im Mai 2019 stand das Laden sechs Tage | [Q9] |
+| **Wind** | ab 10 m/s, das sind 36 km/h, wird bei Windkraft nichts mehr gehoben | [Q60, Q61] |
+| **Schwell am offenen Kai** | Gisborne verlor im Juli 2019 rund 24 % der Zeit am Holzkai. Im Mai 2019 stand das Laden sechs Tage. Wetter und anderes kosten im Jahr 30 %, es bleiben 256 Arbeitstage | [Q9, Q11] |
 | **Warten auf Reede** | 2021 lagen vor Tauranga und Gisborne zusammen etwa 30 Schiffe, Wartezeit 10 bis 15 Tage | [Q12b] |
 | **Halle voll** | nächstes Schiff findet keinen trockenen Platz | |
 | **Falsches Geschirr** | Kran steht, bis umgerüstet ist° | Dauer nicht gefunden |
 | **Feuer im Schrott** | Haufen brennt tagelang, Kai gesperrt | [Q39] |
 | **Gesperrte Brücke** | Schwertransporte über 44 t müssen in Hamburg Umwege fahren oder aufs Wasser | [R13] |
 
-**Gegen Feuer im Haufen** helfen Abstand, Größe und Zeit: Ein Betrieb in Kalifornien lässt 2,4 m Gasse zwischen den Haufen, begrenzt ihre Höhe und wässert [Q40]. Liverpool hat Wärmebildkameras, zwei eigene Löschfahrzeuge mit je 6.000 l und verarbeitet das Material schneller, damit es kürzer liegt [Q20].
+**Gegen Feuer im Haufen** helfen Abstand, Größe und Zeit: Ein Betrieb in Kalifornien lässt 2,4 m Gasse zwischen den Haufen, begrenzt ihre Höhe und wässert [Q40]. England verlangt mehr, siehe Abschnitt 6. Liverpool hat Wärmebildkameras, eigene Löschfahrzeuge mit je 6.000 l und verarbeitet das Material schneller, damit es kürzer liegt [Q20].
 
 ## 9. Personal
 
 - **Klassische Gruppe:** etwa acht Leute im Laderaum bei loser Ware, etwa vier bei Paletten, dazu zwei bis drei am Kai [Q1]. Mit Kranführer also **elf bis zwölf je Haken**.
-- **Mit Automatikgeschirr:** nur der Kranführer, dazu die Fahrer [Q13]. In einem schwedischen Werkshafen war schon vor Jahrzehnten niemand mehr im Laderaum [Q6].
+- **Mit Automatikgeschirr:** nur der Kranführer, dazu die Fahrer [Q13]. Auf den Schiffen von SCA war schon um 1968 niemand mehr im Laderaum [Q6].
 - **Stammholz:** Mit einem neuen Ladeverfahren kam ein Betrieb in Neuseeland mit etwa halb so vielen Leuten aus [Q10].
 - **Berufe:** Kranführer, Staplerfahrer, Anschläger, Ladungssicherer, Tallymann (zählt und prüft), Lagermeister°. Beim Schrott Sortierer und Brenner, die Großes mit der Flamme zerlegen°.
 
@@ -343,12 +373,15 @@ Tiefgang aus [R16], plus 10 % wie im Konzept (Ableitung):
 | Schwergutschiff | 9,1 m | 10,0 m | **2** |
 | Kühlschiff | 9,5 m | 10,5 m | **2** |
 | Handysize mit Holz oder Schrott, 30.000 t | 9,9 m | 10,9 m | **2** |
+| Holzfrachter, 185 m [Q11] | 10,7 m | 11,8 m | **3**, voll beladen 30 cm zu knapp für Stufe 2 |
 | Supramax mit Schrott, 63.500 t | 13,3 m | 14,6 m | **3**, voll beladen 13 cm zu knapp. Mit 40.000 t passt er° |
 | Errichterschiff, klein und groß | 5,8 und 7,5 m | 6,4 und 8,3 m | **2** |
 | Halbtaucher auf Fahrt | 11 m | 12,1 m | **3**. Zum Absenken 31 m, also nicht am Kai |
 | Großer Schwimmkran (Thialf) | rund 12 m | 13,2 m | **3**, im Hafen selten |
 
 **Gegenprobe:** Für Häfen mit Windkraft auf See werden 8 bis 12 m Wassertiefe genannt [Q30, Q33]. Stufe 2 mit 11,5 m passt also bis auf den obersten Wert.
+
+Gisborne selbst baggert seinen Hauptkai auf 10,3 m, die großen Holzfrachter fahren dort nicht immer voll [Q11].
 
 **Ergebnis: Mit Stufe 2 ist fast der ganze Bereich offen.** Zum Vergleich braucht ein großes Containerschiff Stufe 4 oder 5.
 
@@ -367,7 +400,8 @@ Tiefgang aus [R16], plus 10 % wie im Konzept (Ableitung):
 
 - **Der Startwert 11 € je Tonne aus [R14] passt.** Dort stammt er aus den Emiraten, Hamburg nimmt für Übersee 10,90 €.
 - **Projektladung kostet je Tonne das 2,5- bis 5-Fache** von normalem Stückgut: Rostock 2,8 bis 5,0, Emden 2,5 [R14] (Ableitung).
-- **Das Lagergeld ist eine Strafe für Trödler,** kein Mietpreis. Der Satz gilt für kleinteilige Ware. Für lange Lagerung und große Partien gelten andere Verträge°.
+- **Es gibt zwei Arten Lagergeld.** Das der HHLA gilt für kleinteilige Ware und bestraft Trödler. In **Brake** kostet dagegen ein ganzer **Monat** 0,55 € je Tonne auf gepflasterter Fläche, 0,27 € auf unbefestigter und 0,77 € nah am Wasser, oder 0,65, 0,30 und 0,90 € je m² [Q44]. Das ist rund 170- bis 230-mal billiger (Ableitung).
+- **Ufernähe hat einen Preis:** in Brake rund 40 % Aufschlag. Das ist genau die Knappheit, die das Konzept will.
 
 ### Was am meisten kostet: Menschen
 
@@ -384,6 +418,18 @@ HHLA rechnet 2026 eine Arbeitskraft mit 101,30 € je Stunde ab [Q41]. Bei zwöl
 **Damit erklärt sich der Containersieg in einer Zeile.** Und es zeigt, warum im Spiel Säcke nur am Anfang lohnen: 11 € Einnahme gegen 49 bis 81 € Lohn. In echt gehen Säcke deshalb in Häfen mit niedrigen Löhnen oder in den Container°.
 
 Stapler ohne Fahrer kosten dort je Stunde 77 € (bis 5 t) bis 397 € (bis 28 t) [Q41].
+
+### Was Anlagen kosten
+
+| Anlage | Preis | Güte |
+|---|---|---|
+| Kühlhalle | 8,2 Mio. € für 13.950 m² gekühlt und trocken (2013), also rund **590 € je m²** (Ableitung) | zwei Fachmedien [Q54b] |
+| Ganzes Obstterminal | 40 Mio. € mit 22.000 m² Kühlfläche und 350 Kühlanschlüssen (2009) | Fachpresse [Q55] |
+| Halle über dem Liegeplatz | über 50 Mio. € [Q27b] | Fachpresse |
+| Schredder | ab 2 bis 3 Mio. US-Dollar für eine übliche Anlage. Für die 10.000-PS-Klasse nicht gefunden | alte und werbliche Quellen [Q56, Q68] |
+| Große Schere, 2.000 t | über 1,5 Mio. US-Dollar, dazu rund 20 % für den Einbau | Werbetext [Q68] |
+| Schwimmkran für den Hafen | nicht gefunden. Ein 5.000-t-Kran braucht zwei Jahre Bauzeit [Q69] | |
+| Errichterschiff mit 900-t-Kran | 139 Mio. US-Dollar (2012) | Wikipedia [Q70] |
 
 ### Schrott und Windkraft
 
@@ -410,12 +456,12 @@ Stapler ohne Fahrer kosten dort je Stunde 77 € (bis 5 t) bis 397 € (bis 28 t
 
 - 12 ha, zwei Tiefwasserplätze, Gleisanschluss, über 1 Mio. t im Jahr, Schiffe im Mittel mit 40.000 t [Q20].
 - Rechnerisch sind das **25 große Schiffe im Jahr**, also alle zwei Wochen eins (Ableitung, falls alles übers Meer geht). Dazwischen wachsen die Haufen.
-- Ein Schredder für 400 t je Stunde und kleinere Zulieferplätze in der Umgebung [Q20].
+- Ein Schredder für 400 t je Stunde, genehmigt sind 400.000 t im Jahr [Q20, Q20b]. Dazu kleinere Zulieferplätze in der Umgebung [Q20].
 
 ### Gisborne: ein Hafen lebt vom Holz
 
-- Rund 3 Mio. t Stammholz im Jahr, zeitweise über nur einen Holzkai, Lager für 125.000 bis 138.000 t im Hafen [Q9]. (Die Einzelflächen ergeben 125.000, die Quelle nennt als Summe 138.000.)
-- Im November 2025 luden zehn Schiffe 282.248 t [Q11], im Schnitt 28.200 t je Schiff.
+- Rund 3 Mio. t Stammholz im Jahr mit etwa 130 Schiffen, bisher über einen einzigen Holzkai, Lager für 138.000 t im Hafen [Q9, Q11].
+- Im November 2025 luden zehn Schiffe 282.248 t [Q11], im Schnitt 28.200 t je Schiff. Über mehrere Jahre waren es 23.000 t [Q11].
 - Schwell schließt den Kai manchmal tagelang [Q9].
 
 ### Cuxhaven: Windkraft auf See
@@ -462,6 +508,8 @@ Ohne eigene Quelle, Beschreibung nach allgemeiner Kenntnis° für den Modellbau:
 15. **Holz liegt an Deck.** **Schiffe haben Ladeplätze außerhalb des Laderaums.** Das ändert auch das Aussehen des Modells je Beladung.
 16. **Eine Fläche für ein Projekt.** Die Windkraft-Basis ist nach zwei Jahren leer. **Zonen müssen sich ohne Abriss umwidmen lassen.**
 17. **Fracht ohne Empfänger.** Der Schrotthändler kauft an und wartet auf ein Schiff. Die Sendung hat zunächst kein Ziel. **Vorschlag: Der Haufen selbst ist das Ziel, das Schiff startet eine neue Sendung.**
+18. **Der Kran kommt nur für einen Hub.** Drei Tage Aufbau, zwei Stunden Arbeit, wieder weg. **Geräte auf Zeit, die einen Platz am Kai belegen,** ohne zum Fuhrpark zu gehören.
+19. **Wind stoppt nur bestimmte Hübe.** Am selben Kai läuft der Container weiter und das Rotorblatt wartet. **Die Windgrenze hängt an der Ware,** wie der Regen.
 
 ## 15. Fürs Spiel
 
@@ -479,17 +527,18 @@ Konstante Durchschnittswerte, gerundet, mit Spanne aus Abschnitt 3:
 
 | Ware | Spielwert je Kran | Belegte Spanne | Fläche im Lager |
 |---|---|---|---|
-| Säcke | 25 t/h | 12 bis 41 | 1 t/m² (Annahme) |
-| Paletten, Kisten, Fässer | 30 t/h | 18 bis 30 | 1 t/m² (Annahme) |
-| Obst | 75 Paletten/h | rund 80 bei vier Kranen (Annahme) | eine Palette je m² (Annahme) |
-| Papier und Zellstoff, Haken | 35 t/h | 30 bis 36 | 2 t/m² (Annahme) |
-| Papier und Zellstoff, Spezialgeschirr | 200 t/h | 200 bis 450 | 2 t/m² (Annahme) |
+| Säcke | 25 t/h | 12 bis 41 | 1 t/m² |
+| Paletten, Kisten, Fässer | 30 t/h | 18 bis 30 | 1 t/m² |
+| Obst | 75 Paletten/h | rund 80 bei vier Kranen (Annahme) | 0,5 Paletten je m² |
+| Papier und Zellstoff, Haken | 35 t/h | 30 bis 36 | 2,5 t/m² |
+| Papier und Zellstoff, Spezialgeschirr | 200 t/h | 200 bis 450 | 2,5 t/m², im automatischen Lager 10 |
 | Schnittholz | 60 t/h, gebündelt mit Spezialgeschirr 200 | 47 bis 250 | 1 t/m² (Annahme) |
 | Stammholz | 100 t/h | 83 bis 108 | 1 t/m² |
-| Stahlrollen | 150 t/h | 170 bis 188 als Vorgabe | 4 t/m² mit Hallenkran, 2 mit Stapler (Annahme) |
+| Stahlrollen | 150 t/h | rund 50 bis 330, Bestwert 410 | 4 t/m² mit Hallenkran, 2 mit Stapler (Annahme) |
 | Bleche, Rohre, Träger | 80 t/h | 27 bis 101 | 2 t/m² (Annahme) |
-| Schrott | 250 t/h | 200 bis 520 bei zwei Geräten | 3 t/m² (Annahme) |
-| Schwere Einzelstücke | 1 h je Stück, ab 100 t 4 h | nicht gefunden | eigene Grundfläche |
+| Schrott | 200 t/h | 100 bis 520 bei zwei Geräten | Mischschrott 1 t/m², sauberer Stahlschrott 3 (Annahme) |
+| Schwere Einzelstücke | 1 h je Stück (Annahme), ab 100 t 2 h | 2 h bei 406 t | eigene Grundfläche |
+| Windrad auf Errichterschiff | 4 h je Anlage | 4 bis rund 6 | siehe Abschnitt 5 |
 
 ### 💬 Vorschlag: fünf Zonenarten genügen
 
@@ -507,14 +556,14 @@ Wie in [R03] wenige Schalter statt vieler Sonderfälle: **muss trocken bleiben**
 
 ### 💬 Vorschlag: Techniken für den Skilltree
 
-Geprüft mit den vier Fragen aus [R17], Abschnitt 5. Zusammen 13 Punkte, Kosten wie dort 1, 2, 4 oder 8. Leon will über den Baum erst entscheiden, wenn alle Hafenarten recherchiert sind (Konzept, 2026-12-28).
+Geprüft mit den vier Fragen aus [R17], Abschnitt 5. Zusammen 15 Punkte, Kosten wie dort 1, 2, 4 oder 8. Leon will über den Baum erst entscheiden, wenn alle Hafenarten recherchiert sind (Konzept, 2026-12-28).
 
 | Technik | Punkte | Löst | Neuer Ärger | Grundlage |
 |---|---|---|---|---|
 | **S1 Spezialgeschirr** | 1 | Der Kran hebt eine Rolle nach der anderen, das Schiff liegt ewig | Jedes Geschirr kann nur eine Ware. Die Stapler kommen nicht mehr nach | [Q6, Q13] |
 | **S2 Eigener Schwimmkran** | 2 | Schwere Stücke muss man ablehnen oder auf einen gemieteten Kran warten | Es gibt nur einen. Er ist langsam, belegt Kai und wird überall zugleich gebraucht | [Q24 bis Q26] |
 | **S3 Schiff unter Dach** ← S1 | 4 | Bei Regen steht das Papier- und Stahlschiff | Nur Schiffe bis 10.000 t passen hinein, und die Halle steht für immer an diesem Kaistück | [Q27, Q28] |
-| **S4 Halle ohne Stapler** ← S3 | 2 | Stapler verstopfen die Halle, die richtige Rolle liegt hinten | Nur noch Stahlrollen, alles andere muss raus | [Q28] |
+| **S4 Halle ohne Stapler** ← S1 | 4 | Die Halle ist voll, Stapler verstopfen die Gänge, die richtige Rolle liegt hinten. Jetzt passt bei Zellstoff viermal so viel hinein | Nur noch **eine** Ware, entweder Stahl oder Zellstoff und Papier. Alles andere muss raus | [Q28, Q50] |
 | **S5 Schredder** | 4 | Sperriger Mischschrott füllt den Platz und bringt wenig | hungrig nach 400 t je Stunde, sehr laut, Brandgefahr, und der Abfall muss auch weg | [Q20] |
 
 | Prüffrage | S1 | S2 | S3 | S4 | S5 |
@@ -522,7 +571,7 @@ Geprüft mit den vier Fragen aus [R17], Abschnitt 5. Zusammen 13 Punkte, Kosten 
 | Sieht oder hört man es? | ja | ja, sehr | ja, sehr | ja | ja, laut |
 | Hatte man den Ärger vorher? | ja | ja | ja | ja | ja |
 | Muss man umbauen oder abwägen? | abwägen | abwägen | umbauen | umbauen | umbauen |
-| Ohne Prozentzahl sagbar? | „hebt zwölf Rollen auf einmal“ | „hebt, was kein Kran am Kai schafft“ | „lädt bei Regen“ | „findet jede Rolle allein“ | „macht aus Autos Kies“ |
+| Ohne Prozentzahl sagbar? | „hebt zwölf Rollen auf einmal“ | „hebt, was kein Kran am Kai schafft“ | „lädt bei Regen“ | „stapelt bis unters Dach und findet alles allein“ | „macht aus Autos Kies“ |
 
 **Aussortiert:**
 
@@ -553,7 +602,7 @@ Geprüft mit den vier Fragen aus [R17], Abschnitt 5. Zusammen 13 Punkte, Kosten 
 
 ### 💬 Vorschlag: Schwerlast als Ereignis
 
-Eine Anfrage nennt Gewicht, Maße und Termin: „Transformator, 300 t, 12 m lang. Haben Sie einen Kran dafür?“ Das Spiel zeigt den Weg auf der Karte, zu enge Kurven und zu schwache Brücken rot mit Symbol. Der Spieler kann umbauen, den Schwimmkran nehmen oder ablehnen. Selten, gut bezahlt, sehenswert.
+Eine Anfrage nennt Gewicht, Maße und Termin: „Transformator, 300 t, 12 m lang. Haben Sie einen Kran dafür?“ Das Spiel zeigt den Weg auf der Karte, zu enge Kurven und zu schwache Brücken rot mit Symbol. Der Spieler hat vier Wege: einen Kran mieten, der erst aufgebaut wird und solange Kai belegt, den Schwimmkran nehmen, einen Weg umbauen oder ablehnen. Selten, gut bezahlt, sehenswert.
 
 ### Weglassen oder vereinfachen
 
@@ -572,6 +621,8 @@ Eine Anfrage nennt Gewicht, Maße und Termin: „Transformator, 300 t, 12 m lang
 - **Konzept, Abschnitt 4:** Beim Stückgut steht „frei, aber passendes Gerät nötig“. Für Maschinen stimmt das. Gestapelte Stahlrollen und Holz verhalten sich eher wie Container: Obenliegendes muss zuerst weg. `💬` Zugriff im Spiel trotzdem frei lassen, der Unterschied ist die Mühe nicht wert.
 - **R12:** Traglast der Kais nur für einen Kreuzfahrtkai belegt. Für Schwerlast gelten 10 bis 30 t je m².
 - **R14:** Startwert 11 € je Tonne bestätigt.
+- **R11:** Schrottplatz und Elektrostahlwerk passen zusammen. Das Werk im Vorschlag dort braucht alle drei Tage 3.800 t Schrott. Damit hat der Schrottplatz auch ohne Schiff einen Kunden.
+- **R16:** Der Handysize mit 9,9 m Tiefgang ist für Holz eher klein. Gisborne plant mit 185 m Länge und 10,7 m [Q11].
 - **R18:** Neu für den Katalog sind Schwimmkran, Hallenkran, Schredder, Schere und zehn Geschirre.
 
 ### Fragen an Leon
@@ -584,56 +635,63 @@ Eine Anfrage nennt Gewicht, Maße und Termin: „Transformator, 300 t, 12 m lang
 
 ### Nicht gefunden
 
-- **Windgrenzen** beim Heben von Rotorblättern und Türmen
-- **Dauer eines schweren Einzelhubs** samt Anschlagen, Umrüstzeit des Geschirrs
-- **Lagerdichte** von Papier, Zellstoff, Säcken, Schrott und Obst je m², zulässige Stapelhöhen
-- **Höhe von Schrotthaufen** in Metern und deutsche Vorgaben dazu
-- **Unabhängige Ladeleistung für Schrott.** Es gibt nur die Angabe eines Händlers
-- **Maße der neueren Geräte** wie Schere, Schredder und Verschiebewagen
-- **Zahl der Windanlagen je Errichterschiff** und Dauer der Beladung im Hafen
-- **Preise** für Schwimmkran, Halle mit Kran, Schredder, Kühlhalle
-- **Lagergeld für lange Lagerung.** Ein Preisverzeichnis für Brake 2026 gibt es [Q44], es wurde nicht gelesen
+- **Preis eines Schwimmkrans** in Hafengröße und eines Schredders mit 10.000 PS
+- **Lagerdichte** von sauberem Stahlschrott und Schnittholz, von Stahlrollen ohne Hallenkran
+- **Umrüstzeit des Geschirrs**
+- **Außenmaße** von Schere, Schredderanlage und Verschiebewagen
+- **Zahl der Anlagen je Fahrt bei 15 MW.** Belegt sind drei bis acht bei älteren, kleineren Anlagen
+- **Deutsche Vorgaben für Schrotthaufen.** Belegt sind nur englische
+- **Wie Kupfer und Aluminium im Seehafen lagern.** Der Umweltplan aus Liverpool macht dazu keine Angabe
 - **Geräusche** mit Beleg, Farben der Geschirre
+
+Nichts davon hält das Fundament auf. Ein dritter Durchgang lohnt sich nicht, Maße für Modelle kann R18 mitnehmen.
 
 ### Unsicher
 
-- **Leistungen aus Indien** sind Vorgaben je Schicht und Haken, keine Messwerte. Schichtlänge mit 8 Stunden angenommen.
-- **Alte Quellen:** Die Handbuchwerte der UN stammen aus den 1980er Jahren, der schwedische Werkshafen ist noch älter. Als Größenordnung brauchbar, denn Hübe je Stunde haben sich wenig geändert°.
+- **Leistungen aus Indien** sind Vorgaben je Haken und Schicht, keine Messwerte. Die Schichtlänge steht im gelesenen Teil nicht, angenommen sind 8 Stunden.
+- **Alte Quellen:** Die Handbuchwerte der UN stammen aus den 1980er Jahren, SCA von etwa 1968. Als Größenordnung brauchbar, denn Hübe je Stunde haben sich wenig geändert°.
 - **JICA-Studie:** Land und Jahr waren aus dem Auszug nicht erkennbar.
+- **Stahlrollen streuen am stärksten:** von 1.000 t am Tag in einem kleinen griechischen Hafen bis 21.436 t in 26 Stunden als Bestwert in Indien. 150 t je Stunde und Kran liegen in der Mitte.
+- **Schrott laden:** Der Frachtvertrag ist älter und nennt eine vereinbarte, keine gemessene Leistung. Der Händler widerspricht sich selbst.
 - **Bananen:** Ein Fachbuch nennt 385 Kisten je Minute und Kran mit Käfig. Das wären 480 Paletten je Stunde und passt nicht zu 2.500 Paletten je Schicht für ein ganzes Schiff. Vermutlich ein Bestwert. Verwendet wird die Angabe aus Antwerpen.
-- **Stammholz:** Die zwei Quellen widersprechen sich. 33.000 bei 10.000 am Tag sind 79 Stunden, Gisborne nennt 43 Stunden. Die zweite Zahl ist jünger und ein Mittelwert über alle Schiffe, vermutlich mit kleineren Ladungen.
+- **Stammholz:** Eine Abschlussarbeit rechnet mit 10.000 am Tag, Gisborne kommt auf rund 12.900 (23.110 in 43 Stunden). Gleiche Größenordnung.
 - **Cuxhaven:** 28 ha laut Meldung von 2024, 38 ha laut Hafenbetreiber 2026. Verwendet wird die jüngere Zahl des Betreibers. Als Fertigstellung stehen 2027 (Teil 1) und 2029.
 - **Halle in Gent:** Planung 240 × 60 m, laut Kranbauer 200 m lang mit 55 m breitem Lager.
 - **Kaitraglast für Windkraft** reicht je nach Quelle von 10 bis 100 t je m². Unterschieden wird zwischen festen und schwimmenden Anlagen.
 - **Alabama:** 650.000 „tons“ als amerikanische Tonnen gelesen, das sind rund 590.000 metrische.
+- **12 % Nichteisenmetalle** sind die Differenz zweier Meldungen zu Zahlen von Eurostat. Ob Edelstahl beim Eisen mitzählt, ist offen.
 
-### Gegenprobe
+### Korrigiert gegenüber dem ersten Durchgang
 
-**Nur teilweise erledigt.** Das Webkontingent dieser Antwort (20 Abrufe) war nach der Recherche verbraucht. „Seite“ heißt: Zahl erst im Suchauszug gesehen, dann auf der Seite selbst wiedergefunden. Der Zugriff liefert maschinelle Auszüge.
+| Was | Vorher | Jetzt |
+|---|---|---|
+| Ladung des Holzschiffs in 43 Stunden | 28.000 t, zwei Zeiträume vermischt | 23.000 t [Q11] |
+| Holzfrachter und Tiefe | immer Stufe 2 | der übliche mit 185 m braucht voll Stufe 3 |
+| Schrott je Gerät | 250 t/h | 200 t/h, nach dem Frachtvertrag |
+| Obst im Lager | eine Palette je m² (Annahme) | eine halbe, aus zwei echten Hallen |
+| Papier und Zellstoff im Lager | 2 t/m² (Annahme) | 2,5 t/m² |
+| Schwere Hübe | 4 h (Annahme) | 2 h |
+| Hohe Papierleistung | „Werkshafen“ | Krane auf dem Schiff, um 1968 |
+| Lagergeld | nur der hohe Tagessatz der HHLA | dazu der Monatssatz aus Brake |
+| Holzlager Gisborne | Einzelflächen passten nicht zur Summe | 12,4 ha und 138.000 t passen zusammen |
+| Technik S4 | nur für Stahlrollen, nach S3, 2 Punkte | auch für Zellstoff und Papier, nach S1, 4 Punkte |
+
+### Gegenprobe der zehn wichtigsten Zahlen
+
+Stand nach beiden Durchgängen. „Seite“ heißt: auf der geöffneten Seite wiedergefunden. Der Zugriff liefert maschinelle Auszüge.
 
 | Nr. | Zahl | Ergebnis |
 |---|---|---|
 | 1 | Säcke 12 bis 18 t je Gruppe und Stunde | Seite, bestätigt. Rechnung passt (1,2 t × 10 bis 15) |
-| 2 | Paletten 22 bis 30, Papierrollen 30 bis 36 | Seite, gelesen. Rechnung passt |
-| 3 | Stahlrollen rund 170 bis 188 t je Haken und Stunde | zwei indische Häfen mit ähnlicher Vorgabe, nur Auszüge |
-| 4 | Zellstoff bis 450 t je Stunde | eine Quelle (Hersteller). Werkshafen mit 250 je Kran liegt darunter, plausibel |
+| 2 | Paletten 22 bis 30, Papierrollen 30 bis 36 | Seite, bestätigt. Rechnung passt |
+| 3 | Stahlrollen 1.360 t je Haken und Schicht | Seite, bestätigt. Drei weitere Häfen und ein Befrachter liefern die Spanne |
+| 4 | Zellstoff 250 bis 450 t je Kran und Stunde | 500 t mit zwei Kranen auf der Seite bestätigt. 450 weiter nur vom Hersteller |
 | 5 | Halle Gent 60.000 t | Seite, bestätigt, dazu drei Pressetexte |
-| 6 | Liverpool: 1 Mio. t, 400 t je Stunde, 40.000 t je Schiff | Seite, bestätigt. **Eine Quelle,** 2019 |
-| 7 | Holzschiff 43 Stunden | zwei Dokumente desselben Projekts, nur Auszüge. Beim Öffnen der Seite kam nur der erste Teil, die Zahl war dort nicht zu sehen |
-| 8 | 20 bis 30 ha je GW und 25 bis 30 t je m² | nur Auszug. Andere Studien nennen ähnliche Flächen, aber teils nur 10 bis 20 t |
-| 9 | Schwimmkrane 100, 200 und 600 t | fünf Quellen, eine davon vertauscht III und IV |
-| 10 | HHLA 10,90 € und 101,30 € | Seite, einmal gelesen, amtlicher Tarif |
-
-### Für einen zweiten Durchgang
-
-In dieser Reihenfolge, etwa 15 Abrufe:
-
-1. Gegenprobe für Nr. 3, 7 und 8 in den Originalen
-2. Unabhängige Ladeleistung und Haufenhöhe beim Schrott
-3. Windkraft: Windgrenze, Anlagen je Fahrt, Dauer der Beladung
-4. Lagerdichte und Stapelhöhe von Papier, Zellstoff und Obst
-5. Preise für Schwimmkran, Schredder und Kühlhalle, dazu Lagergeld in Brake [Q44]
-6. Dauer schwerer Hübe, Maße von Schere und Schredder
+| 6 | Liverpool: 1 Mio. t, 400 t je Stunde, 40.000 t je Schiff | Seite, bestätigt. Menge und Schiffsgröße stammen aus einer Quelle. Der Umweltplan nennt genehmigte Mengen in ähnlicher Höhe |
+| 7 | Holzschiff 43 Stunden | Seite, bestätigt, **Ladung berichtigt** |
+| 8 | 20 bis 30 ha je GW und 25 bis 30 t je m² | Seite, bestätigt. Andere Studien nennen teils nur 10 bis 20 t je m² |
+| 9 | Schwimmkrane 100, 200 und 600 t | fünf Quellen, eine davon vertauscht III und IV. Nur Auszüge |
+| 10 | HHLA 10,90 € und 101,30 €, Brake 0,55 € | Seite, amtliche Tarife |
 
 ## 17. Quellen
 
@@ -642,18 +700,18 @@ Alle abgerufen am 2026-12-28. **Seite** = Seite geöffnet (maschineller Auszug),
 | Nr. | Quelle | Herausgeber, Jahr | Gelesen |
 |---|---|---|---|
 | Q1 | [Operations planning in ports, Monograph 4](https://unctad.org/system/files/official-document/ship4944_en.pdf) | UNCTAD, 1980er Jahre | Seite |
-| Q2 | [Tarifbeschluss New Mangalore](https://www.abmp.gov.in/uploads/tariff_orders_master/order_6a45109310b0e.pdf), [Richtlinie des Hafens](https://newmangaloreport.gov.in/sites/default/files/inline-files/Stevodering%20%26%20Shore%20Handling%20Policy_0.pdf) | indische Tarifbehörde, um 2018 | Auszug |
+| Q2 | [Tarifbeschluss New Mangalore](https://www.abmp.gov.in/uploads/tariff_orders_master/order_6a45109310b0e.pdf), [Richtlinie des Hafens](https://newmangaloreport.gov.in/sites/default/files/inline-files/Stevodering%20%26%20Shore%20Handling%20Policy_0.pdf) | indische Tarifbehörde, um 2018 | Seite (Richtlinie, erster Teil) |
 | Q2b | [Haldia Dock Complex, Anlage VI](https://smportkolkata.shipping.gov.in/smpk/wp-content/uploads/2020/11/22059558.pdf) | Hafen Kolkata, 2020 | Auszug |
 | Q3 | JICA-Hafenstudie, [Teil II](https://openjicareport.jica.go.jp/pdf/11550373_04.pdf) und [Teil IV](https://openjicareport.jica.go.jp/pdf/11550373_06.pdf) | JICA, Jahr nicht erkennbar | Auszug |
 | Q4 | [Bericht zum Hafen Tema](https://openjicareport.jica.go.jp/pdf/11681590_03.pdf) | JICA, Jahr nicht erkennbar | Auszug |
 | Q5 | [Lübeck](https://www.haefen-sh.de/luebeck) | Häfen Schleswig-Holstein, Zahlen 2023 | Auszug |
 | Q5b | [Terminal Schlutup](https://www.lhg.com/transport/unsere-terminals/schlutup/) | Lübecker Hafen-Gesellschaft | Auszug |
-| Q6 | [New SCA transport system](https://www.fao.org/4/81146e/81146e03.htm) | FAO, Zeitschrift Unasylva Nr. 90, alt | Auszug |
+| Q6 | [New SCA transport system](https://www.fao.org/4/81146e/81146e03.htm) | FAO, Zeitschrift Unasylva Nr. 90, um 1968 | Seite |
 | Q7 | [Snapshot of the Breakbulk Shipping Industry](https://shippingaustralia.com.au/wp-content/uploads/2012/07/2012-Snapshot-of-the-Breakbulk-Shipping-Industry-in-Australia.pdf) | Shipping Australia, 2012 | Auszug |
-| Q8 | [Vessel Loading of Export Logs at Four New Zealand Ports](https://ir.canterbury.ac.nz/server/api/core/bitstreams/5d163c43-4070-446d-a84e-f6fe2b620845/content) | University of Canterbury, Abschlussarbeit | Auszug, Seite nicht abrufbar |
-| Q9 | [Umweltprüfung Twin Berths Gisborne](https://www.gdc.govt.nz/__data/assets/pdf_file/0027/43686/AEE-Assessment-of-Environmental-Effects.pdf) | Gisborne District Council, um 2022 | Seite, erster Teil. 43 Stunden nur im Auszug |
+| Q8 | [Vessel Loading of Export Logs at Four New Zealand Ports](https://ir.canterbury.ac.nz/server/api/core/bitstreams/5d163c43-4070-446d-a84e-f6fe2b620845/content) | University of Canterbury, Abschlussarbeit | Auszug, Seite zweimal nicht abrufbar |
+| Q9 | [Umweltprüfung Twin Berths Gisborne](https://www.gdc.govt.nz/__data/assets/pdf_file/0027/43686/AEE-Assessment-of-Environmental-Effects.pdf) | Gisborne District Council, um 2022 | Seite, erster Teil |
 | Q10 | [Logging on](https://nzlogger.co.nz/forest-talk/logging-on), [Log Loading](https://nzlogger.co.nz/articles/july-2022-special-feature-log-loading) | NZ Logger, 2022. Fachpresse | Auszug |
-| Q11 | [Technischer Bericht Gisborne](https://www.gdc.govt.nz/__data/assets/pdf_file/0019/43624/Appendix-E-Worley-Project-Design-Justification-Report.pdf), [November 2025](https://www.nzherald.co.nz/gisborne-herald/news/busy-november-for-log-loading-at-gisborne-port/C3RBR43WGNHYVMQZ3C5SIBRHVY/) | Worley für Eastland Port, Gisborne Herald 2025 | Auszug |
+| Q11 | [Technischer Bericht Gisborne](https://www.gdc.govt.nz/__data/assets/pdf_file/0019/43624/Appendix-E-Worley-Project-Design-Justification-Report.pdf) (Seite), [November 2025](https://www.nzherald.co.nz/gisborne-herald/news/busy-november-for-log-loading-at-gisborne-port/C3RBR43WGNHYVMQZ3C5SIBRHVY/) | Worley für Eastland Port, Gisborne Herald 2025 | Auszug |
 | Q12 | [Port Logistics](https://www.eastlandwood.co.nz/wp-content/uploads/2019/09/FFL_Logistics0919.pdf) | Eastland Wood Council, 2019 | Auszug |
 | Q12b | [Marktbericht August 2021](https://www.laurieforestry.co.nz/wp-content/uploads/2022/08/monthly_reports_2021_2108_LFL_August2021_ForestryNews.pdf) | Laurie Forestry, 2021 | Auszug |
 | Q13 | [Cargo handling attachments](https://porttechnology.org/technical-papers/latest_technology_in_cargo_handling_attachments) | Stevenel in Port Technology, um 2011. Hersteller | Auszug |
@@ -668,6 +726,7 @@ Alle abgerufen am 2026-12-28. **Seite** = Seite geöffnet (maschineller Auszug),
 | Q18 | [Ferrous](https://nauticametalscrap.com/ferrous), [Sortenübersicht](https://nauticametalscrap.com/pillar/ferrous-scrap) | Nautica, Schrotthändler. Werbetext | Auszug |
 | Q19 | [Scrap Metal Shipping](https://www.bulkargo.com/dry-bulk-shipping/scrap-metal/) | Bulkargo, 2026 | Auszug |
 | Q20 | [EMR Liverpool](https://www.letsrecycle.com/news/emr-global-leader-sustainability/) | letsrecycle, 2019. Fachpresse | Seite |
+| Q20b | [Umweltplan EMR Liverpool](https://consult.environment-agency.gov.uk/psc/l20-1bx-european-metal-recycling-limited/supporting_documents/Application%20Variation%20%20VAR.AD.EMP%20Environmental%20Management%20Plan%20Aug%2022%20%20RP3794CG%20V009%2011122023.pdf) | EMR für die britische Umweltbehörde, 2023 | Seite |
 | Q21 | [Scrap metal shredder](https://en.wikipedia.org/wiki/Scrap_metal_shredder) | Wikipedia | Auszug |
 | Q22 | [Sizing a Scrap Metal Shear](https://scraprecyclingmachine.com/25-tons-per-hour-scrap-metal-shear/) | Hersteller, 2026. Werbetext | Auszug |
 | Q23 | [Radioactive Material in Scrap Metal](https://www.southernscientific.co.uk/data/file/3/6/Radioactive%20Material%20in%20Scrap%20Metal%20EU%20Version%201.0.1636126410.pdf) | Leitfaden, verbreitet von Southern Scientific | Auszug |
@@ -681,7 +740,7 @@ Alle abgerufen am 2026-12-28. **Seite** = Seite geöffnet (maschineller Auszug),
 | Q28 | [All Weather Terminal in Ghent](https://www.timmers.be/story/all-weather-terminal-ghent-sets-new-standards) | Timmers, Kranbauer | Seite |
 | Q29 | [Hartlepool Steel Terminal](https://www.pdports.co.uk/news/hartlepool-steel-coil-storage-facility/) | PD Ports, 2023 | Auszug |
 | Q29b | [AST Steel](https://alports.com/facilities/ast-steel/) | Alabama Port Authority | Auszug |
-| Q30 | [Offshore Wind Opportunity: Ports Assessment](https://www.systemiq.earth/wp-content/uploads/2025/06/Offshore-wind-opportunity-Ports-Assessment.pdf) | Systemiq, 2025 | Auszug |
+| Q30 | [Offshore Wind Opportunity: Ports Assessment](https://www.systemiq.earth/wp-content/uploads/2025/06/Offshore-wind-opportunity-Ports-Assessment.pdf) | Systemiq, 2025 | Seite |
 | Q31 | [Report on infrastructural requirements](https://www.etipocean.eu/wp-content/uploads/2024/04/D3.3-Report-on-infrastructural-and-industrial-production-requirements.pdf) | ETIP Ocean, 2024 | Auszug |
 | Q32 | [Port requirements for floating wind](https://journals.sagepub.com/doi/10.1177/14750902221078425) | Crowle und Thies, Fachaufsatz, 2022 | Auszug |
 | Q33 | Importance of Ports in Offshore Wind, Vortrag von M. Durak, abgelegt bei der Universität Samsun (der Link läuft ab), dazu [Ports and Vessels](https://eos-omnia.com/ports-vessels) | ohne Jahr und 2026 | Auszug |
@@ -699,9 +758,41 @@ Alle abgerufen am 2026-12-28. **Seite** = Seite geöffnet (maschineller Auszug),
 | Q42 | [Hafenentgelte 2027](https://www.rostock-port.de/fileadmin/Media/Entgelte/Hafenentgelte_20_10_2027.pdf) | Rostock Port, 2027 | Auszug |
 | Q43 | [Forstprodukte](https://jmueller.de/geschaeftsbereiche/forstprodukte/) | J. Müller, Betreiber in Brake | Auszug |
 | Q43b | [Imagebroschüre](https://www.seaports.de/content/uploads/2021/08/J_Mueller_Image_Broschuere.pdf) | J. Müller, um 2021 | Auszug |
-| Q44 | [Lagergeld Brake 2026](https://www.nports.de/media//haefen/brake/downloads/nports-hafen-brake-sonstige-dienstleistungen-tarif-2026.pdf) | Niedersachsen Ports, 2026 | nur gefunden, nicht ausgewertet |
+| Q44 | [Lagergeld Brake 2026](https://www.nports.de/media//haefen/brake/downloads/nports-hafen-brake-sonstige-dienstleistungen-tarif-2026.pdf) | Niedersachsen Ports, 2026 | Seite |
+| Q45 | [406-Tonnen-Transformator am Haken](https://www.pressebox.de/inaktiv/bayernhafen-gmbh-co-kg/Schwergutumschlag-im-bayernhafen-Nuernberg-406-Tonnen-Transformator-am-Haken/boxid/282546) | bayernhafen, 2009 | Auszug |
+| Q46 | [Projektbeispiele Schwertransport](https://www.kahl-schwerlast.de/projektbeispiele/) | Kahl, Schwerlastfirma | Auszug |
+| Q46b | [320-Tonnen-Trafo über Niehler Hafen](https://binnenschifffahrt-online.de/2025/09/logistik/37432/ein-dickes-ding-320-tonnen-trafo-ueber-niehler-hafen-auf-reisen/), [HGK](https://www.hgk.de/2025/ein-wirklich-dickes-ding-im-niehler-hafen-320-tonnen-trafo-effektiv-transportiert/) | Binnenschifffahrt, HGK, 2025 | Auszug |
+| Q46c | [Umschlag von Transformatoren](https://www.brunsbuettel-ports.de/artikel/umschlag-von-transformatoren.html) | Brunsbüttel Ports, 2019 | Auszug |
+| Q47 | [Assessment of Vessel Requirements](https://www.energy.gov/sites/prod/files/2013/12/f5/assessment_vessel_requirements_US_offshore_wind_report.pdf) | US-Energieministerium, 2013 | Auszug, geöffneter Teil ohne die Werte |
+| Q48 | [Conventional](https://www.westportsholdings.com/our-port/conventional/) | Westports, Malaysia, Zahlen 2025 | Auszug |
+| Q48b | Dighi Port, [Vortrag 2014](https://www.transportevents.com/presentations/Chennai14/RonjoyRajkhowa.pdf), [Vortrag 2015](https://www.transportevents.com/presentations/Mumbai15/CaptBrPathak.pdf) | Hafenbetreiber | Auszug |
+| Q48c | [Steel Shipping by Sea](https://www.bulkargo.com/project-cargo/steel-products/) | Bulkargo, 2026 | Auszug |
+| Q48d | [Port of Elefsina](https://ismreport.com/ports-logistics/474-central-port-of-elefsina-continues-handling-steel-products-fertilizers-and-quartz-sand) | ISM Report | Auszug |
+| Q49 | [Orient Shipping Rotterdam gegen Hugo Neu](https://www.courtlistener.com/opinion/8737351/orient-shipping-rotterdam-bv-v-hugo-neu-sons-inc/) | US-Bundesgericht, Jahr im Auszug nicht erkennbar | Auszug |
+| Q50 | [Next level automated warehousing](https://pesmel.com/insight/next-level-automated-warehousing/), [Broschüre 2022](https://pesmel.com/wp-content/uploads/2024/03/Pesmel-FlowHow-Pulp-Paper-2022_updated.pdf), [NewsFlow 2016](https://pesmel.com/wp-content/uploads/2020/05/Pesmel_NewsFlow_Paper_2016_lores-1.pdf) | Pesmel, Hersteller | Auszug |
+| Q51 | [CMPC Rio Grande Pulp Terminal](https://www.jotamachinery.com/category/blog/industry-news/cmpc-rio-grande-pulp-terminal/) | Jota Machinery, 2026 | Auszug |
+| Q52 | [Guide for the Storage of Paper Reels](https://alier.com/wp-content/uploads/2024/04/GUIDE-FOR-THE-STORAGE-AND-HANDLING-OF-PAPER-REELS-compressed.pdf) | Alier, Papierhersteller, 2024 | Auszug |
+| Q53 | [Monograph 7, Lagerplanung](https://unctad.org/system/files/official-document/ship4947_en.pdf) | UNCTAD, 1980er Jahre | Auszug |
+| Q54 | [EuroFruitPorts Antwerpen](https://www.euroports.com/terminal/euro-fruit-port-fruit-terminal-efp-antwerp-jv-belgium/), [ältere Fassung](https://euroports.de/terminal/euro-fruit-port-fruit-terminal-efp-antwerp-jv-belgium/) | Euroports | Auszug |
+| Q54b | [Baukosten Kühlhalle](https://www.freshplaza.com/north-america/article/2102324/belgium-new-multi-purpose-refrigerated-fruit-terminal-in-antwerp/), [The Loadstar](https://theloadstar.com/compagnie-fruitiere-aims-for-greater-supply-chain-control-with-antwerp-development/) | FreshPlaza 2012, Loadstar 2015 | Auszug |
+| Q55 | [BNFW launches new produce terminal](https://www.fruitnet.com/eurofruit/bnfw-launches-new-produce-terminal/4396.article) | Fruitnet, 2009 | Auszug |
+| Q56 | [Shredder Guide](https://www.recyclingtoday.com/article/shredder-guide----high-speed-machinery-/) | Recycling Today, alter Beitrag | Auszug |
+| Q57 | [Schredder mit 6.000 PS](https://scraprecyclingmachine.com/product/80-150-tph-scrap-metal-crusher/) | Hersteller, 2026. Werbetext | Auszug |
+| Q58 | [Offshore wind installation vessels](https://strathprints.strath.ac.uk/61620/8/Paterson_etal_OE_2017_Offshore_wind_installation_vessels_a_comparative.pdf) | Paterson u. a., Fachaufsatz, 2017 | Auszug |
+| Q59 | [Installation Concepts, Simulation](https://www.researchgate.net/publication/318339477_A_Study_of_new_Installation_Concepts_of_Offshore_Wind_Farms_by_Means_of_Simulation_Model) | Fachaufsatz, 2017 | Auszug |
+| Q60 | [Logistics for offshore wind installation](https://skat.ihmc.us/rid=1SXKVLBQM-1CLJBTC-3B03/Logistics%20for%20offshore%20wind%20energy%20installation.pdf) | Vis und Ursavas, Fachaufsatz, 2016 | Auszug |
+| Q61 | [Scenario Planning, Floating Wind](https://www.researchgate.net/publication/368998955_Offshore_Logistics_Scenario_Planning_and_Installation_Modeling_of_Floating_Offshore_Wind_Projects) | Fachaufsatz, 2023 | Auszug |
+| Q62 | [Innovative developments to installation](https://strathprints.strath.ac.uk/54728/1/Barlow_etal_OE_2015_Exploring_the_impact_of_innovative_developments_to_the_installation_process.pdf) | Barlow u. a., Fachaufsatz, 2015 | Auszug |
+| Q63 | [EU exported 16.7 million tons of scrap](https://gmk.center/en/news/the-eu-exported-16-7-million-tons-of-scrap-in-2024/) | GMK Center nach Eurostat, 2025 | Auszug |
+| Q64 | [Scrap Metal Recycling in the EU](https://hub.claight.com/statistics/scrap-metal-recycling-in-eu), [Ferrous Export Corridors](https://tdcventures.com/ferrous-export-corridors-sanctions-bans-and-workarounds-navigating-the-shifting-landscape) | Claight 2026, TDC 2025, beide nach Eurostat | Auszug |
+| Q65 | [Fire prevention plans](http://www.360environmental.co.uk/wp-content/uploads/2023/05/Fire-Prevention-Guidance-V3.pdf) | britische Umweltbehörde, 2016 (Kopie) | Auszug |
+| Q66 | [Entwurf der Leitlinie mit Tabelle](https://www.sea.org.uk/wp-content/uploads/2019/06/fpp_v3_final_draft_-_for_sharing.pdf), [Bericht zu 6 m Abstand](https://www.letsrecycle.com/news/metal-recyclers-push-for-sector-specific-fire-guidance/) | Umweltbehörde, letsrecycle 2017 | Auszug |
+| Q67 | [Brandschutzplan EMR Silvertown](https://consult.environment-agency.gov.uk/psc/e16-2ej-european-metal-recycling-limited-v004/supporting_documents/Application%20Variation%20%20129002808%20EMR%20Silvertown%20FPP%20%2004072023.pdf) | EMR, 2023 | Auszug |
+| Q68 | [Kosten von Schreddern](https://www.energycle.com/metal-scrap-shredder-guide/), [Schrottscheren](https://industryidx.com/hydraulic-scrap-shears-guide/) | Hersteller und Einkaufsportal, 2026. Werbetexte | Auszug |
+| Q69 | [Floating Sheerleg Crane](https://container-news.com/drydocks-world-orders-new-floating-sheerleg-crane-from-zpmc/) | Container News, 2024 | Auszug |
+| Q70 | [Sea Installer](https://en.wikipedia.org/wiki/Sea_Installer) | Wikipedia | Auszug |
 
-Dazu aus diesem Ordner: [R01](R01-ueberblick.md), [R02](R02-container.md), [R03](R03-trockenes-schuettgut.md), [R12](R12-wasser-und-hafenbau.md), [R13](R13-bahn-und-strasse.md), [R14](R14-betrieb-und-geld.md), [R15](R15-haefen-und-kartendaten.md), [R16](R16-schiffe-und-reedereien.md), [R17](R17-zukunftstechnik-energie-umwelt.md), [R19](R19-fuhrpark.md).
+Dazu aus diesem Ordner: [R01](R01-ueberblick.md), [R02](R02-container.md), [R03](R03-trockenes-schuettgut.md), [R11](R11-industrie-im-hafen.md), [R12](R12-wasser-und-hafenbau.md), [R13](R13-bahn-und-strasse.md), [R14](R14-betrieb-und-geld.md), [R15](R15-haefen-und-kartendaten.md), [R16](R16-schiffe-und-reedereien.md), [R17](R17-zukunftstechnik-energie-umwelt.md), [R19](R19-fuhrpark.md).
 
 [R01]: R01-ueberblick.md
 [R02]: R02-container.md
