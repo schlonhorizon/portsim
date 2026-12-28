@@ -540,7 +540,7 @@ Nur der Streifen am tiefen Wasser kostet den hohen Satz, der Rest den niedrigen.
 
 **Abgleich mit [R06]** (am selben Tag erschienen): Dort sind Rohre und Rohrbrücken ein normales Bauteil ohne Technikpunkt. Das passt besser, deshalb habe ich eine geplante Technik „Rohrbrücke“ gestrichen. Das CO₂-Terminal (L5 in R06, 4 Punkte) hängt an Stahl- und Zementwerk und gehört inhaltlich zu diesem Zweig. Bei I3 „Elektrostahl“ fällt ein Teil dieses Bedarfs weg: Der Spieler wählt also zwischen CO₂ verschiffen und das Stahlwerk umbauen.
 
-**Alle Hafenarten liegen jetzt vor.** Zählt man die Vorschläge zusammen, wächst der Baum von 100 auf **158 Punkte:** R17 mit 100, R06 mit 13, R07 mit 15, R08 mit 13, R09 mit 5 und R11 mit 12. Der Baum ist laut Konzept noch nicht entschieden. Vor der Auswahl müssen die Punkte je Meilenstein aus [R17], Abschnitt 6.1, neu verteilt oder Techniken gestrichen werden.
+**Alle Hafenarten liegen jetzt vor.** Zählt man die Vorschläge zusammen, wächst der Baum von 100 auf **162 Punkte:** R17 mit 100, R06 mit 13, R07 mit 17, R08 mit 15, R09 mit 5 und R11 mit 12 (Stand 2026-12-28, R06 bekommt noch einen zweiten Durchgang). Der Baum ist laut Konzept noch nicht entschieden. Vor der Auswahl müssen die Punkte je Meilenstein aus [R17], Abschnitt 6.1, neu verteilt oder Techniken gestrichen werden.
 
 **Aussortiert:** Fernwärme (man sieht sie nicht, und Anwohner sind kein Thema), CO₂-Abscheidung am Werk (unsichtbar, sichtbar ist erst das Terminal aus R06), größere Öfen (nur mehr Menge).
 
@@ -590,7 +590,7 @@ Einzelne Ölsorten, Reinheit von Metallen, Edelmetalle, Produktlisten mit 300 St
 - **[R06]:** Eine Leitung kann mehrere Abnehmer haben, einer davon außerhalb der Karte. Schwefelsäure als eigenes Gut prüfen, bei Kupferhütten eine große Menge.
 - **[R08]:** Elektrostahlwerk als Abnehmer für den Schredder.
 - **[R03]:** Hansaport und EECV liefern übereinstimmend rund 235.000 t je Hektar und Jahr, brauchbar als Richtwert für Erzterminals.
-- **[R17]:** Zweig I mit 12 Punkten einplanen, Gesamtsumme 158 prüfen.
+- **[R17]:** Zweig I mit 12 Punkten einplanen, Gesamtsumme 162 prüfen.
 
 ## 16. Nicht gefunden, unsicher, Gegenprobe
 
