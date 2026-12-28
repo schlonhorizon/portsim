@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 21 · 2026-12-28 · Arbeitstitel
+Entwurf 22 · 2026-12-28 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -280,6 +280,11 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 - **Skilltree:** gemeinsame Zweige für jeden Hafen, dazu ein Fachzweig je Hafenart (Abschnitt 5). Die einzelnen Techniken sind noch nicht festgelegt.
 - **Rohre dürfen unter die Erde.** 💬 Ausgestaltung: teurer als oben, mit eigener Kartenansicht.
 - **Ansiedlung:** Der Spieler wählt je Betrieb. Entweder bekommt der Betrieb einen eigenen Kai und zahlt mehr Pacht, oder seine Ladung läuft über das Terminal des Spielers und bringt Umschlag, aber auch Verkehr.
+
+### Planungssession 2026-12-28, Nachricht 15 (Leon)
+
+- **Umfang der Demo:** „klingt soweit gut“ (Abschnitt 11).
+- **Fundament auf Papier** ist beauftragt und liegt als Entwurf in [FUNDAMENT.md](FUNDAMENT.md).
 
 ## 2. Worum es im Spiel geht
 
@@ -879,6 +884,11 @@ Uhr, Sonne, Krane und Fahrzeuge bleiben synchron, wie bisher geplant. Nur der Ka
 
 Der Steckbrief ist der entscheidende Teil: Wird später der Stil geändert, baut man alle Schiffe neu, statt 100 Modelle von Hand anzufassen.
 
+**Erkenntnisse aus einer Modellstudie (2026-12-28, 💬 Vorschläge für den Modellstandard):** Leon hat ein 400-m-Containerschiff als reine Studie bauen lassen. Sie liegt nicht in diesem Repo.
+
+- **Übernehmen:** 1 Einheit = 1 Meter, Kiel auf Höhe 0, Bug zeigt immer in dieselbe Richtung. Schiff und Ladung sind getrennt, die Stellplätze stehen in einer Datei. Der Tiefgang folgt der Ladung. Der Rumpf lässt sich umfärben.
+- **Ändern:** drei Detailstufen statt einer. Der Rumpf allein hat 119.000 Dreiecke, mit voller Decksladung sind es rund 1,6 Mio. Höchstens eine Handvoll Materialien statt 87. Laderäume unter Deck und 20-Fuß-Container fehlen. Spuren von Gebrauch fehlen auch, der Look ist noch werksneu.
+
 Der Skill kommt erst, wenn Stil und Modellstandard feststehen. Namen und Logos echter Reedereien vor einer Veröffentlichung klären oder erfinden.
 
 ## 11. Der Weg zum Spiel
@@ -894,7 +904,7 @@ Jeder Schritt beantwortet eine Frage. Erst bei „ja“ geht es weiter.
 
 Stand 2026-12-25: Schritt 1 ist abgenommen ([prototypen/01-ansichtstest](../prototypen/01-ansichtstest/)). Schritt 2 liegt in [prototypen/02-spieltest](../prototypen/02-spieltest/) und ist ebenfalls abgenommen. Wie es weitergeht, steht als Vorschlag in [VORGEHEN.md](VORGEHEN.md).
 
-### 💬 Vorschlag 2026-12-28: Die nächste Demo
+### Die nächste Demo (Umfang von Leon angenommen 2026-12-28)
 
 Die bisherigen Demos waren Wegwerfversuche im Browser. Die nächste steht zum ersten Mal auf dem echten Fundament und wird weiter ausgebaut. Sie beantwortet vier Fragen: Fühlt sich die Zeit richtig an? Stimmen die Preise? Macht das freie Bauen Spaß? Versteht man die Wassertiefe?
 
@@ -917,7 +927,7 @@ Die bisherigen Demos waren Wegwerfversuche im Browser. Die nächste steht zum er
 
 **Reihenfolge**
 
-1. **Fundament auf Papier:** Datenmodell gegen alle gesammelten Härtefälle aus dem Research prüfen. Kein Code.
+1. **Fundament auf Papier:** Entwurf liegt vor, siehe [FUNDAMENT.md](FUNDAMENT.md).
 2. **Drei technische Tests** aus [R05](research/R05-technik.md): Bild, Verkehr, gleiche Ergebnisse auf jedem Rechner. Wegwerfcode, startet erst auf Leons Wort.
 3. **Demo.**
 
@@ -931,7 +941,7 @@ Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung b
 
 1. **Zeit:** Ein Tag zählt als ein Monat, wird in der ersten spielbaren Fassung beurteilt (Abschnitt 9).
 2. **Skilltree:** Aufteilung steht, einzelne Techniken im Spiel beurteilen (Abschnitt 5).
-   - **Demo:** Umfang und Fracht (Abschnitt 11)?
+   - **Fundament:** Was passiert beim Abriss, wenn noch etwas drin ist ([FUNDAMENT.md](FUNDAMENT.md), Baustein 14)?
    - **Bauanimation:** wenige allgemeine Bausteine, nur Bild ohne Wirkung (Abschnitt 3)?
 3. **Texte:** Stil ist freigegeben, offen sind nur Beispiel E und der Schluss von G ([TEXTE.md](TEXTE.md)).
 4. **Fortschritt:** Hafenpunkte und 15 Stufen im Spiel beurteilen. Offen: Bewährungsproben freiwillig, Liste der Sonderbauwerke (Abschnitt 5)?
