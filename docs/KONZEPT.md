@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 19 · 2026-12-28 · Arbeitstitel
+Entwurf 20 · 2026-12-28 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -462,7 +462,7 @@ Neue Hafenarten brauchen damit nur ein neues Lager, eine Zugriffsregel und passe
 
 **Wenn das Schiff selbst der Kunde ist (entschieden 2026-12-27).** Bei Werft, Yachthafen und Marine kommt keine Ladung, um die es geht. Das Schiff ist die Sendung: Es kommt an, belegt Dock oder Steg, wird repariert oder liegt, und fährt wieder. Dafür braucht das Fundament nur zu erlauben, dass auch ein Schiff einen Plan mit Bearbeitungsschritten hat.
 
-**Verarbeitung (Vorschlag 2026-12-27).** Eine Fabrik im Hafen beendet eine Sendung und erzeugt eine neue, z. B. Rohöl zu Diesel oder Gestein zu drei Körnungen. Die Summe muss stimmen, Abfall eingeschlossen. Dasselbe Prinzip gilt für Kraftstoff, den der Hafen selbst verbraucht oder an Schiffe abgibt.
+**Verarbeitung (Vorschlag 2026-12-27).** Eine Fabrik im Hafen beendet eine Sendung und erzeugt eine neue, z. B. Rohöl zu Diesel oder Gestein zu drei Körnungen. Die Summe muss stimmen, Abfall eingeschlossen. Dasselbe Prinzip gilt für Kraftstoff, den der Hafen selbst verbraucht oder an Schiffe abgibt. (Nach R11 zählen bei Fabriken auch Luft und Wasser als Ausgleich mit, sonst geht die Rechnung nicht auf.)
 
 **Passagiere** gehen den Weg Anreise, Check-in, Sicherheit, Warten, Schiff und zurück. Jeder hat sein Schiff und seine Weiterreise. Sie stapelt man nicht, dafür werden sie unzufrieden, und das Gepäck ist eine eigene Sendung mit eigenem Weg.
 
@@ -591,34 +591,45 @@ Probe mit den Zahlen aus [R01](research/R01-ueberblick.md) für 2025, Container 
 - **Immer nachvollziehbar:** Nach jeder Abfahrt steht am Schiff, wie viele Punkte es gebracht hat und warum. Ein Klick auf die Punkte zeigt die Quellen.
 - **Nebenbei als Statistik:** Aus dem gewichteten Umschlag eines Jahres lässt sich zeigen, welchem echten Hafen man gerade entspricht. Reine Spielerei ohne Folgen.
 
-### Skilltree (💬 Vorschlag aus R17, geprüft 2026-12-27)
+### Skilltree (💬 zweiter Vorschlag 2026-12-28, alle Hafenarten)
 
-Der vollständige Entwurf mit 38 Techniken steht in [R17, Abschnitt 6](research/R17-zukunftstechnik-energie-umwelt.md). Kern:
+Zusammengeführt aus [R17](research/R17-zukunftstechnik-energie-umwelt.md), [R06](research/R06-fluessiggut-und-gas.md), [R07](research/R07-roro-autos-faehren.md), [R08](research/R08-stueckgut-schwerlast-schrott.md), [R09](research/R09-passagiere.md) und [R11](research/R11-industrie-im-hafen.md). Der Research lieferte 60 Techniken für 162 Punkte. Hier sind es 53 für 142, weil ähnliche zusammengelegt und einzelne gestrichen sind.
 
-- **Jede Technik löst einen Ärger, den man vorher selbst hatte, und bringt einen neuen mit.** Beispiel: Die Containerbrücke ist schnell, aber ohne genug Fahrzeuge steht sie still.
-- **Nichts, was nur Prozente erhöht.** Man muss den Unterschied auf der Karte sehen oder hören.
-- **Freischalten baut nichts um.** Alte Terminals bleiben, bis man sie umbaut.
-- **Punkte** kommen aus den Meilensteinen und reichen am Ende für alles.
-- **Schiffsgrößen hängen nicht am Baum:** Die Containerbrücke kostet einen Punkt und schaltet alle Größen frei. Schlepper kann man von Anfang an mieten, eigene sind eine Technik.
+**Grundsätze**
 
-| Zweig | Beispiele, früh bis spät |
-|---|---|
-| Kai und Krane | Containerbrücke, zwei Container je Hub, Kranleitstand |
-| Containerlager | Portalkran auf Reifen, auf Schienen, automatisches Lager, Hochregallager |
-| Fuhrpark | Portalhubwagen, Batterie, autonom auf eigener Fläche, autonom im gemischten Verkehr |
-| Bahn und Straße | Zeitfenster für Lkw, schnellere Zugabfertigung, Lager im Hinterland |
-| Wasser | eigene Schlepper, Hafenleitstelle, autonome Hafenfähre |
-| Schüttgut | geschlossener Entlader, Kombigerät für die Halde, Zugbelader |
-| Energie und Umwelt | Solardach, Windrad, Landstrom, neue Kraftstoffe |
-| Überblick | Drohnen, Vorausschau auf die nächsten Tage |
-| Werft | Schiffslift |
+- **Jede Technik löst einen Ärger, den man vorher selbst hatte, und bringt einen neuen mit.** Nichts, was nur Prozente erhöht.
+- **Gemeinsame Zweige nützen jedem Hafen,** egal was er umschlägt. Dazu hat **jede Hafenart einen eigenen Fachzweig.** Damit dreht sich der Baum nicht mehr um Container.
+- Freischalten baut nichts um. Alte Terminals bleiben, bis man sie umbaut.
+- Punkte kommen aus den Meilensteinen und reichen am Ende für alles.
+- Schiffsgrößen hängen nicht am Baum. Die Containerbrücke schaltet alle Größen frei, Schlepper kann man von Anfang an mieten.
 
-**Einschätzung von Claude:**
+**Gemeinsame Zweige** (20 Techniken, 53 Punkte)
 
-- **Stark:** das Prinzip mit dem neuen Ärger und das Hochregallager als Krönung.
-- **Noch unausgewogen:** Der Baum ist auf Container ausgerichtet. Flüssiggut, Autos, Stückgut, Passagiere und Industrie fehlen, bis R06 bis R09 und R11 fertig sind. Vorher wird nichts festgelegt.
-- **Zu fein:** Die drei Zwischenschritte der Containerbrücke (zwei Container, zweite Katze, vier Standardcontainer je Hub) lassen sich auf zwei kürzen.
-- **Zu früh erreichbar:** Das Hochregallager wäre nach etwa fünf Stunden möglich. Vorschlag aus R17 übernehmen: Die teuersten Techniken öffnen erst ab Stufe 10.
+| Zweig | Techniken (Punkte) | Summe |
+|---|---|---|
+| Fuhrpark | Batterie (2), Wasserstoff (2), autonom auf eigener Fläche (4), autonom im gemischten Verkehr (8) | 16 |
+| Bahn und Straße | Zeitfenster für Lkw (1), Bringen und Holen (2), schnelle Zugabfertigung (2), Lager im Hinterland (4) | 9 |
+| Wasser | eigene Schlepper (1), Baggern mit der Strömung (2), Festmachen ohne Leinen (2), autonome Hafenfähre (4) | 9 |
+| Energie | Solardach (1), Landstrom (2), Windrad (2), neue Kraftstoffe (2), Wasserstoffwerk (4) | 11 |
+| Überblick | Hafenleitstelle (2), Drohnen (2), Vorausschau (4) | 8 |
+
+**Fachzweige** (33 Techniken, 89 Punkte)
+
+| Zweig | Techniken (Punkte) | Summe |
+|---|---|---|
+| Container | Containerbrücke (1), Portalhubwagen (1), Portalkrane für das Lager (2), mehrere Container je Hub (2), automatisches Lager (4), Hochregallager (8) | 18 |
+| Schüttgut | geschlossener Entlader (1), Rohrband (2), Kombigerät für die Halde (2), Zugbelader (2), staubdichte Halle (2), Halde ohne Fahrer (4) | 13 |
+| Flüssiggut und Gas | Molchleitung (1), Füllstation für ganze Züge (2), Tank mit zweiter Wand (2), schwimmendes LNG-Terminal (4), CO₂-Terminal (4) | 13 |
+| Autos und Fähren | Parkregal (1), doppelstöckige Fährrampe (2), Doppelspiel an der Rampe (2), Neuwagen fahren selbst (4), automatisches Autolager (8) | 17 |
+| Stückgut und Schrott | Spezialgeschirr (1), eigener Schwimmkran (2), Schiff unter Dach (4), Halle ohne Stapler (4), Schredder (4) | 15 |
+| Passagiere | Fahrgastbrücke (1), Terminal auf mehreren Ebenen (2), schnelle Kontrolle (2) | 5 |
+| Werft und Industrie | Schiffslift (2), Nebenprodukte verkaufen (2), Elektrostahl (4) | 8 |
+
+**Punkte je Meilenstein:** 3, 3, 4, 5, 6, 7, 8, 8, 9, 10, 12, 14, 16, 18, 19. Beim Seehafen (Stufe 6, etwa 5 Stunden) hat man 28, das reicht für zwei bis drei Schwerpunkte. Techniken für 8 Punkte öffnen erst ab Stufe 10.
+
+**Zusammengelegt oder gestrichen (Kennungen aus dem Research):** A2 bis A4 sind eine Technik, B1 und B2 ebenso, C3 steckt in C2. Gestrichen sind A6 Kranleitstand, B3 Abholprognose und G5 Fuhrpark als Stromspeicher, weil man sie kaum sieht. E4 kostet 4 statt 8.
+
+**Schwachstelle:** Der Zweig Passagiere ist mit drei Techniken noch dünn. Er muss nicht so groß sein wie die anderen, etwas Besonderes am Ende fehlt aber.
 
 **Bewährungsproben (Idee gefällt Leon, noch nicht festgelegt).** 💬 Vorschlag: freiwillig statt Pflicht. Zu jeder Stufe gibt es eine Aufgabe, etwa zehn pünktliche Schiffe hintereinander. Wer sie schafft, bekommt ein zusätzliches Feld oder einen Skillpunkt. Der Aufstieg selbst hängt nur an den Hafenpunkten, damit niemand an einer Aufgabe hängen bleibt, die ihm nicht liegt.
 
@@ -884,7 +895,9 @@ Fragen, die aus dem Research kommen, stehen sortiert in [research/FRAGEN.md](res
 Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung beim Look, Mehrspieler, Pleite, erste Maps und die Rolle fremder Betriebe.
 
 1. **Zeit:** Ein Tag zählt als ein Monat, wird in der ersten spielbaren Fassung beurteilt (Abschnitt 9).
-2. **Skilltree:** wartet auf R06 bis R09 und R11 (Leon, 2026-12-28), dann Zweige und Inhalt (Abschnitt 5).
+2. **Skilltree:** Gemeinsame Zweige plus ein Fachzweig je Hafenart (Abschnitt 5)?
+   - **Rohre:** Dürfen sie unter die Erde? Betrifft das Fundament ([R06](research/R06-fluessiggut-und-gas.md)).
+   - **Ansiedlung:** Wählt der Spieler je Betrieb zwischen eigenem Kai und dem Weg über sein Terminal ([R11](research/R11-industrie-im-hafen.md))?
    - **Bauanimation:** wenige allgemeine Bausteine, nur Bild ohne Wirkung (Abschnitt 3)?
 3. **Texte:** Stil ist freigegeben, offen sind nur Beispiel E und der Schluss von G ([TEXTE.md](TEXTE.md)).
 4. **Fortschritt:** Hafenpunkte und 15 Stufen im Spiel beurteilen. Offen: Bewährungsproben freiwillig, Liste der Sonderbauwerke (Abschnitt 5)?

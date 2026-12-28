@@ -39,7 +39,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 
 **Ergebnis des Probelaufs (2026-12-27):** R01 bis R03 sind brauchbar und tief genug, eine Nachrecherche ist nicht nötig. Gegenproben sind teils unvollständig, das steht jeweils im Dokument. Die offenen Punkte sind auf andere Aufträge verteilt oder bewusst weggelassen, siehe AUFTRAEGE.md, „Aus dem Probelauf“. Neu sind Regel 12 und Auftrag R19.
 
-**Als Nächstes (Vorschlag, 2026-12-27, nach R14, R17 und R20):** die Hafenarten R06, R07, R08, R09 und R11. Sie fehlen noch im Entwurf des Skilltrees. Zuletzt R18 als Gesamtkatalog. Offene Fragen an Leon stehen in [FRAGEN.md](FRAGEN.md).
+**Als Nächstes (2026-12-28):** Bis auf R18 ist alles fertig. R18 (Gesamtkatalog) fasst zusammen und kann jederzeit laufen, gebraucht wird er erst für die Modelle. Offene Fragen an Leon stehen in [FRAGEN.md](FRAGEN.md).
 
 **Ursprüngliche Reihenfolge:** Zuerst R01, R02 und R03 als Probelauf. Danach prüfen, ob Tiefe und Gliederung stimmen, und die Regeln wenn nötig anpassen. Erst dann der Rest. R04 und R05 sind unabhängig und können jederzeit laufen. R18 fasst zusammen und kommt zuletzt.
 

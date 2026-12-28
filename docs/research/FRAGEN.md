@@ -6,7 +6,11 @@
 
 ## Jetzt klären
 
-Zurzeit nichts. Der Skilltree wartet auf R06 bis R09 und R11 (Leon, 2026-12-28).
+| Nr. | Frage | Aus | Vorschlag | Warum jetzt |
+|---|---|---|---|---|
+| 1 | Skilltree mit gemeinsamen Zweigen und einem Fachzweig je Hafenart? | R06 bis R09, R11, R17 | ja, Entwurf im Konzept, Abschnitt 5 | Leon wollte auf alle Hafenarten warten, jetzt sind sie da |
+| 2 | Dürfen Rohre unter die Erde? | R06 | ja, teurer und mit eigener Ansicht | ändert das Fundament |
+| 3 | Wählt der Spieler je Betrieb: eigener Kai oder über das eigene Terminal? | R11 | ja | prägt Ansiedlung, Kai und Verkehr |
 
 ## Vorbereiten, später entscheiden
 
@@ -30,6 +34,20 @@ Das Fundament sieht beide Möglichkeiten vor. Entschieden wird beim Ausprobieren
 | Bahn | Kommt ein Terminal ohne Wartegleise aus, solange nur ein Zug am Tag fährt? | R13 | ja |
 | Verkehr | Machen Pkw der Beschäftigten echten Verkehr? | R13 | wenige, nur zum Schichtwechsel |
 | Fuhrpark | Fallen alte Fahrzeuge aus oder kosten sie nur mehr? | R04 | erst teurer, sehr alte fallen selten aus |
+| Flüssiggut | Supertanker halb voll in Stufe 5, voll nur am Außenanleger? | R06 | ja |
+| Flüssiggut | Tank vermieten gegen feste Miete, dann nicht selbst nutzbar? | R06 | ja, je Tank ein Schalter |
+| Flüssiggut | Abstand von Gas und Ammoniak zu Fahrgästen als feste Bauregel? | R06 | ja, mit sichtbarem Kreis |
+| Unfälle | Brände bei Tanks, Schrott und Autotransportern? | R06, R07, R08 | selten, mit erkennbarer Ursache und Vorwarnung, abschaltbar |
+| Autos | Neuwagen stehen nur etwa drei Tage statt zwei bis drei Wochen? | R07 | ja |
+| Autos | Fahrer als Figuren? | R07 | nein, nur Fahrzeuge |
+| Fähren | Eisenbahnfähre als Großprojekt? | R07 | ja, passt zu den Stufen ab 7 |
+| Stückgut | Rüstet der Kran sein Geschirr selbst um? | R08 | ja, sichtbar |
+| Stückgut | Windkraft-Basis als befristeter Sonderauftrag? | R08 | ja |
+| Passagiere | Fahrgäste als Gruppen rechnen, Menschen nur zeichnen? | R09 | ja |
+| Passagiere | Kreuzfahrt früh erlauben? | R09 | ja, sobald Kai und Tiefenstufe 2 da sind |
+| Passagiere | Fracht auf dem Kreuzfahrtkai an freien Tagen, alter Schuppen als Terminal? | R09 | beides ja |
+| Industrie | Betriebe kleiner als in echt, in drei Größen? | R11 | ja |
+| Industrie | Können Betriebe schließen? | R11 | selten, mit langer Vorwarnung |
 | Skilltree | Gefällt das Prinzip: Jede Technik löst einen Ärger und bringt einen neuen mit? | R17 | ja |
 | Skilltree | Schaltet die Containerbrücke alle Größen auf einmal frei? | R17 | ja, sonst hängen 400-m-Schiffe doch am Baum |
 | Verträge | Einzelne Schiffe fahren vor einer Kündigung sichtbar woanders hin? | R14 | ja, als zusätzliche Warnung |
