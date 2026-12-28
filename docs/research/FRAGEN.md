@@ -1,14 +1,12 @@
 # Fragen aus dem Research an Leon
 
-**Stand 2026-12-27.** Gesammelt aus den Abschlussantworten der Research-Chats, sortiert nach Dringlichkeit. Alle Antworten in der Spalte „Vorschlag“ stammen von Claude und gelten erst, wenn Leon zustimmt. Entscheidungen wandern ins [Konzept](../KONZEPT.md).
+**Stand 2026-12-28.** Gesammelt aus den Abschlussantworten der Research-Chats, sortiert nach Dringlichkeit. Alle Antworten in der Spalte „Vorschlag“ stammen von Claude und gelten erst, wenn Leon zustimmt. Entscheidungen wandern ins [Konzept](../KONZEPT.md).
 
 **Maßstab für „jetzt“:** Die Antwort ändert, wie der Hafen im Kern funktioniert oder was im Fundament vorgesehen sein muss. Alles andere kann warten.
 
 ## Jetzt klären
 
-| Nr. | Frage | Aus | Vorschlag | Warum jetzt |
-|---|---|---|---|---|
-| 1 | Gefällt das Prinzip des Skilltrees: Jede Technik löst einen Ärger und bringt einen neuen mit? | R17 | ja | Die nächsten Aufträge liefern Techniken nach diesem Muster |
+Zurzeit nichts. Der Skilltree wartet auf R06 bis R09 und R11 (Leon, 2026-12-28).
 
 ## Vorbereiten, später entscheiden
 
@@ -19,7 +17,6 @@ Das Fundament sieht beide Möglichkeiten vor. Entschieden wird beim Ausprobieren
 | Gezeiten nur sichtbar oder mit Folgen? | R12 | zuerst nur sichtbar, Folgen als Einstellung. Jedes Becken bekommt einen veränderlichen Wasserstand |
 | Züge über einen zweiten Kartenrand? | R13 | die Karte erlaubt beliebig viele Anschlüsse für Straße, Bahn und Wasser |
 | Tempo im Koop nach dem langsamsten Rechner? | R04 | ja, mit sichtbarer Anzeige |
-| Baupreise oder Einnahmen: Welche Seite darf unrealistisch aussehen? | R14 | Einnahmen und laufende Kosten mal 30, Baupreise durch 3, beides als Einstellung |
 | Strom als gezählte Anschlüsse oder nur über Geld? | R17 | Anschlüsse je Umspannwerk zählen, kein Netz |
 | Darf ein Räumfahrzeug einen festen Stau auflösen? | R04 | ja, als letzter Ausweg und sichtbar, nichts verschwindet einfach |
 
@@ -33,6 +30,7 @@ Das Fundament sieht beide Möglichkeiten vor. Entschieden wird beim Ausprobieren
 | Bahn | Kommt ein Terminal ohne Wartegleise aus, solange nur ein Zug am Tag fährt? | R13 | ja |
 | Verkehr | Machen Pkw der Beschäftigten echten Verkehr? | R13 | wenige, nur zum Schichtwechsel |
 | Fuhrpark | Fallen alte Fahrzeuge aus oder kosten sie nur mehr? | R04 | erst teurer, sehr alte fallen selten aus |
+| Skilltree | Gefällt das Prinzip: Jede Technik löst einen Ärger und bringt einen neuen mit? | R17 | ja |
 | Skilltree | Schaltet die Containerbrücke alle Größen auf einmal frei? | R17 | ja, sonst hängen 400-m-Schiffe doch am Baum |
 | Verträge | Einzelne Schiffe fahren vor einer Kündigung sichtbar woanders hin? | R14 | ja, als zusätzliche Warnung |
 | Wirtschaft | Personal als eine Zahl je Terminal mit Schalter für die Schichten? | R14 | ja |
@@ -59,3 +57,4 @@ Das Fundament sieht beide Möglichkeiten vor. Entschieden wird beim Ausprobieren
 | Fragt das erste 400-m-Schiff von selbst an? (R16) | ja, zuerst ein einzelner Besuch, danach ein fester Dienst (Leon, 2026-12-27) |
 | Vertiefen sofort oder sichtbar? | sichtbar mit Baggerschiff (Leon, 2026-12-27) |
 | Fünf feste Tiefenstufen? | ja (Leon, 2026-12-27) |
+| Baupreise oder Einnahmen unrealistisch? (R14) | beides etwas: Einnahmen und laufende Kosten mal 30, Baupreise durch 3, in der Demo prüfen (Leon, 2026-12-28) |

@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 18 · 2026-12-27 · Arbeitstitel
+Entwurf 19 · 2026-12-28 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -257,6 +257,21 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 **Idee, abhängig vom Aufwand**
 
 - **Bauanimation wie bei Siedler:** kurz ein Gerüst, ein oder zwei Baumaschinen, ein Kran wird angeliefert. Nur zum Zuschauen. Ist das zu aufwendig, steht alles sofort da wie in Cities: Skylines, das wäre für Leon auch in Ordnung. Vorschlag zur Umsetzung in Abschnitt 3, „Bauen zum Zuschauen“.
+
+### Planungssession 2026-12-28, dreizehntes Diktat (Leon)
+
+**Angenommen für die Demo, danach Gefühl und Balance prüfen**
+
+- **Preise:** Einnahmen und laufende Kosten mal 30, Baupreise durch 3 (Abschnitt 12, Punkt 5).
+
+**Entschieden**
+
+- **Skilltree wartet,** bis die übrigen Hafenarten recherchiert sind. Ein Baum, der sich fast nur um Container und Schüttgut dreht, passt Leon nicht.
+- **Wassertiefenansicht:** Weg des Schiffs weiß statt grün, wegen Rot-Grün-Schwäche.
+
+**Idee für später**
+
+- **Farbenblind-Modus.** Muss nicht von Anfang an da sein. 💬 Vorschlag: Von Anfang an gilt nur die Regel, dass Farbe nie allein etwas bedeutet, es gibt immer auch Zahl, Symbol oder Muster. Farben der Ansichten liegen an einer Stelle, dann ist der Modus später schnell ergänzt.
 
 ## 2. Worum es im Spiel geht
 
@@ -869,13 +884,13 @@ Fragen, die aus dem Research kommen, stehen sortiert in [research/FRAGEN.md](res
 Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung beim Look, Mehrspieler, Pleite, erste Maps und die Rolle fremder Betriebe.
 
 1. **Zeit:** Ein Tag zählt als ein Monat, wird in der ersten spielbaren Fassung beurteilt (Abschnitt 9).
-2. **Skilltree:** Zweige und Inhalt (Abschnitt 5)?
+2. **Skilltree:** wartet auf R06 bis R09 und R11 (Leon, 2026-12-28), dann Zweige und Inhalt (Abschnitt 5).
    - **Bauanimation:** wenige allgemeine Bausteine, nur Bild ohne Wirkung (Abschnitt 3)?
 3. **Texte:** Stil ist freigegeben, offen sind nur Beispiel E und der Schluss von G ([TEXTE.md](TEXTE.md)).
 4. **Fortschritt:** Hafenpunkte und 15 Stufen im Spiel beurteilen. Offen: Bewährungsproben freiwillig, Liste der Sonderbauwerke (Abschnitt 5)?
    - Aus dem Research R04 und R05 dazugekommen: Darf ein Räumfahrzeug einen festgefahrenen Stau auflösen? Fallen alte Fahrzeuge aus? Richtet sich das Tempo im Koop nach dem langsamsten Rechner?
 5. **Abrechnung:** pro Schiff bei der Abfahrt (Abschnitt 6)? [R14](research/R14-betrieb-und-geld.md) stützt das.
-   - **Preise:** Mit echten Preisen wäre eine Containerbrücke erst nach rund 800 Stunden bezahlt. 💬 Vorschlag: Einnahmen und laufende Kosten mal 30, Baupreise durch 3. Mal 30 passt zum Kalender: Ein Spieltag zählt als Monat, also bringt er auch so viel wie ein Monat, und die Jahresbilanz sieht echt aus. Die Brücke ist dann nach etwa elf Spieltagen bezahlt, rund neun Stunden auf höchster Stufe. Beide Zahlen bleiben Einstellungen.
+   - **Preise:** Mit echten Preisen wäre eine Containerbrücke erst nach rund 800 Stunden bezahlt. Für die Demo angenommen (Leon, 2026-12-28): Einnahmen und laufende Kosten mal 30, Baupreise durch 3. Mal 30 passt zum Kalender: Ein Spieltag zählt als Monat, also bringt er auch so viel wie ein Monat, und die Jahresbilanz sieht echt aus. Die Brücke ist dann nach etwa elf Spieltagen bezahlt, rund neun Stunden auf höchster Stufe. Beide Zahlen bleiben Einstellungen.
 6. **Tempostufen:** Startwerte 1, 5, 15, 30, wird laufend getestet.
 7. **Koop:** offiziell 4, das Limit ist nur eine Einstellung, Technik von Anfang an mit 8 testen?
 8. **Gezeiten:** Echte Seehäfen wie Hamburg sind davon geprägt. Bleibt es bei „vielleicht“?
