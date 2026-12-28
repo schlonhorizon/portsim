@@ -24,7 +24,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R08 | Stückgut, Stahl, Holz, Schwerlast, Schrott | 2 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R08-stueckgut-schwerlast-schrott.md](R08-stueckgut-schwerlast-schrott.md) |
 | R09 | Passagiere: Kreuzfahrt, Fähre, Tourismus | 2 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R09-passagiere.md](R09-passagiere.md) |
 | R10 | Schiff als Kunde: Werft, Yachthafen, Marine, Behörden | 2 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R10-schiff-als-kunde.md](R10-schiff-als-kunde.md) |
-| R11 | Industrie im Hafen | 2 | erster Durchgang abgelegt, zweiter nötig (Plan in Abschnitt 16) | [R11-industrie-im-hafen.md](R11-industrie-im-hafen.md) |
+| R11 | Industrie im Hafen | 2 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R11-industrie-im-hafen.md](R11-industrie-im-hafen.md) |
 | R12 | Wasser und Hafenbau | 3 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R12-wasser-und-hafenbau.md](R12-wasser-und-hafenbau.md) |
 | R13 | Bahn und Straße | 3 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R13-bahn-und-strasse.md](R13-bahn-und-strasse.md) |
 | R14 | Betrieb, Personal, Behörden, Geld | 3 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R14-betrieb-und-geld.md](R14-betrieb-und-geld.md) |
