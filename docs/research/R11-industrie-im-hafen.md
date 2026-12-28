@@ -107,7 +107,7 @@ Jeder Betrieb hat denselben Rhythmus. Vorn kommt die Ladung in großen Stößen,
 
 ## 4. Geräte und Fahrzeuge
 
-Entlader, Bänder, Halden- und Kaigeräte stehen in [R03], Fahrzeuge in [R19], Ladearme in R06. Hier nur, was Industrie zusätzlich mitbringt.
+Entlader, Bänder, Halden- und Kaigeräte stehen in [R03], Fahrzeuge in [R19], Ladearme in [R06]. Hier nur, was Industrie zusätzlich mitbringt.
 
 | Gerät | Aufgabe | Belegt |
 |---|---|---|
@@ -383,7 +383,7 @@ Der Betrieb fragt an, und der Spieler wählt, wie die Ladung zu ihm kommt:
 |---|---|---|
 | **Eigener Kai** | Pacht, Hafengeld, kein Aufwand | Ufer, das kein anderer nutzen kann |
 | **Über dein Terminal** | zusätzlich Umschlag je Tonne, bessere Auslastung | deinen Kai, deine Krane. Kommst du nicht nach, steht der Betrieb und beschwert sich |
-| **Rohr oder Band vom Terminal** | wie oben, ohne Lkw dazwischen | eine Trasse, die andere Pläne zerschneidet |
+| **Rohr oder Band vom Terminal** | wie oben, ohne Lkw dazwischen. Bauweise in [R03] und [R06] | eine Trasse, die andere Pläne zerschneidet |
 | **Vorhafen** | Werk an flachem Wasser möglich | zweites Grundstück, doppelter Umschlag |
 
 Alle vier haben echte Vorbilder (Abschnitt 3). Die Wahl lässt sich später ändern. Anfragen dazu kommen von selbst: „Wir möchten einen eigenen Kai mit 5 ha dahinter.“
@@ -441,29 +441,29 @@ Belegt sind davon nur 5 ha beim Splitt, 87 ha beim Kupfer, 550 ha bei der Raffin
 
 Nur der Streifen am tiefen Wasser kostet den hohen Satz, der Rest den niedrigen. Beispiel Kupferhütte mit 87 ha: 10 ha zu 25 € und 77 ha zu 6 € ergeben rund 7 Mio. € im Jahr statt 22 Mio. €. Das löst die Unstimmigkeit aus Abschnitt 11 und belohnt den Spieler, der das Hinterland füllt und das Ufer spart.
 
-### 💬 Vorschlag: fünf Techniken für den Skilltree (Zweig I, 13 Punkte)
+### 💬 Vorschlag: vier Techniken für den Skilltree (Zweig I, 12 Punkte)
 
 | Technik | Punkte | Löst | Neuer Ärger | Grundlage |
 |---|---|---|---|---|
-| **I1 Rohrbrücke** | 1 | Tankwagen fahren den ganzen Tag zwischen Anleger und Werk hin und her | Die Trasse zerschneidet das Gelände. Hält ein Betrieb an, läuft beim anderen der Tank voll | Pernis, Botlek [Q2, Q3] |
-| **I2 Staubdichte Halle** | 2 | Erz- und Zementstaub liegt auf Neuwagen und Mehl | Die Halle ist so groß wie die Halde und lässt sich nicht verschieben | Aurubis [Q10] |
-| **I3 Nebenprodukte verkaufen** | 2 | Schlacke, Gips und Kleie verstopfen Lager und Kai | Der Abnehmer nebenan verlässt sich darauf. Steht der Erste, steht der Zweite | IJmuiden, Gent, HKM [Q16, Q17, Q43] |
-| **I4 Stahl ohne Kohle** | 4 | Kohlehalde und Kokerei fressen Platz am tiefsten Kai | braucht sehr viel Strom und einen Schrottplatz, der nie leer wird | Hamburg [Q7] |
-| **I5 Wasserstoffwerk** | 4 | Kraftstoff für Fahrzeuge und Schiffe muss angeliefert werden (C4 und G4 in [R17]) | Umspannwerk ist voll, Abstand zu den Nachbarn | Moorburg [Q18, Q20] |
+| **I1 Staubdichte Halle** | 2 | Erz- und Zementstaub liegt auf Neuwagen und Mehl | Die Halle ist so groß wie die Halde und lässt sich nicht verschieben | Aurubis [Q10] |
+| **I2 Nebenprodukte verkaufen** | 2 | Schlacke, Gips und Kleie verstopfen Lager und Kai | Der Abnehmer nebenan verlässt sich darauf. Steht der Erste, steht der Zweite | IJmuiden, Gent, HKM [Q16, Q17, Q43] |
+| **I3 Stahl ohne Kohle** | 4 | Kohlehalde und Kokerei fressen Platz am tiefsten Kai | braucht sehr viel Strom und einen Schrottplatz, der nie leer wird | Hamburg [Q7] |
+| **I4 Wasserstoffwerk** | 4 | Kraftstoff für Fahrzeuge und Schiffe muss angeliefert werden (C4 und G4 in [R17]) | Umspannwerk ist voll, Abstand zu den Nachbarn | Moorburg [Q18, Q20] |
 
 **Die vier Prüffragen aus [R17]**
 
 | | Sichtbar? | Eigenes Problem? | Umbauen oder abwägen? | Ein Satz ohne Prozent? |
 |---|---|---|---|---|
-| I1 | ja, Rohrbrücke statt Tankwagen | ja | ja, Trasse | Öl fließt, statt zu fahren |
-| I2 | ja, Dach über der Halde | ja | ja, Platz | Der Staub bleibt drin |
-| I3 | ja, Schlacke fährt zum Nachbarn | ja | ja, Lage der Betriebe | Abfall wird Ladung |
-| I4 | ja, Kohlehalde verschwindet | ja | ja, ganzer Betrieb | Schrott statt Kohle |
-| I5 | ja, neues Werk am alten Kai | nur, wer C4 oder G4 hat | ja, Strom | Der Hafen macht seinen Kraftstoff selbst |
+| I1 | ja, Dach über der Halde | ja | ja, Platz | Der Staub bleibt drin |
+| I2 | ja, Schlacke fährt zum Nachbarn | ja | ja, Lage der Betriebe | Abfall wird Ladung |
+| I3 | ja, Kohlehalde verschwindet | ja | ja, ganzer Betrieb | Schrott statt Kohle |
+| I4 | ja, neues Werk am alten Kai | nur, wer C4 oder G4 hat | ja, Strom | Der Hafen macht seinen Kraftstoff selbst |
 
-**Abgrenzung:** Rohrleitungen können auch in R06 auftauchen. Dann gehört I1 dorthin und der Zweig hat zwölf Punkte. Die Verteilung der Punkte in [R17], Abschnitt 6.1, muss neu gerechnet werden, sobald R06 bis R09 fertig sind.
+**Abgleich mit [R06]** (am selben Tag erschienen): Dort sind Rohre und Rohrbrücken ein normales Bauteil ohne Technikpunkt. Das passt besser, deshalb habe ich eine geplante Technik „Rohrbrücke“ gestrichen. Das CO₂-Terminal (L5 in R06, 4 Punkte) hängt an Stahl- und Zementwerk und gehört inhaltlich zu diesem Zweig. Bei I3 „Stahl ohne Kohle“ fällt ein Teil dieses Bedarfs weg: Der Spieler wählt also zwischen CO₂ verschiffen und das Stahlwerk umbauen.
 
-**Aussortiert:** Fernwärme (man sieht sie nicht, und Anwohner sind kein Thema), CO₂-Abscheidung (unsichtbar), größere Öfen (nur mehr Menge).
+Mit R06 (13) und R11 (12) stiege der Baum aus [R17] von 100 auf 125 Punkte. Die Verteilung je Meilenstein muss neu gerechnet werden, sobald R07 bis R09 fertig sind.
+
+**Aussortiert:** Fernwärme (man sieht sie nicht, und Anwohner sind kein Thema), CO₂-Abscheidung am Werk (unsichtbar, sichtbar ist erst das Terminal aus R06), größere Öfen (nur mehr Menge).
 
 **Kein Technikpunkt nötig** sind der Vorhafen und der eigene Kai. Das sind Bauentscheidungen.
 
@@ -475,8 +475,8 @@ Nur der Streifen am tiefen Wasser kostet den hohen Satz, der Rest den niedrigen.
 | Ölmühle oder Getreidemühle | **zuerst** | nutzt Silos aus R03, zwei klare Produkte |
 | Schmierstoffwerk | **zuerst** | führt Flüssiges im Kleinen ein |
 | Elektrostahlwerk, Kupferhütte | zweite Welle | bringt Schrott, Erz, Pendelschiff und Säure |
-| Zementmahlwerk | zweite Welle | wird erst mit I3 richtig gut |
-| Raffinerie mit Chemie | Großprojekt | braucht R06, prägt die ganze Karte |
+| Zementmahlwerk | zweite Welle | wird erst mit I2 richtig gut |
+| Raffinerie mit Chemie | Großprojekt | baut auf [R06] auf, prägt die ganze Karte |
 | Hochofenwerk | Großprojekt | größte Schiffe, größte Halden |
 | Kraftwerk | später | reizvoll, weil es irgendwann schließt und ein leerer Kai bleibt |
 | Aluminium mit Tonerde | einfach | wenig zu sehen, Strom als Hauptthema |
@@ -507,9 +507,9 @@ Einzelne Ölsorten, Reinheit von Metallen, Edelmetalle, Produktlisten mit 300 St
 
 - **Konzept, Abschnitt 4 (Verarbeitung):** „Die Summe muss stimmen, Abfall eingeschlossen“ um „Luft und Wasser zählen als Ausgleich mit“ ergänzen.
 - **[R14], Ansiedlung:** 25 € je m² nur für den Streifen am Wasser.
-- **R06:** Rohrtrasse mit mehreren Abnehmern, Säure als eigenes Gut, Anleger getrennt vom Werk.
+- **[R06]:** Eine Leitung kann mehrere Abnehmer haben, einer davon außerhalb der Karte. Schwefelsäure als eigenes Gut prüfen, bei Kupferhütten eine große Menge.
 - **R08:** Schrott per Schiff für das Elektrostahlwerk, Stahl unter Dach verladen.
-- **[R17]:** Zweig I mit 13 Punkten einplanen.
+- **[R17]:** Zweig I mit 12 Punkten einplanen.
 
 ## 16. Nicht gefunden, unsicher, Gegenprobe
 
