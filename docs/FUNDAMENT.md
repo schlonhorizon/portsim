@@ -96,7 +96,7 @@
 - Hafenpunkte entstehen aus derselben Abrechnung.
 
 ### 14 Bauen und Umbauen
-- Beim Umbau steht oft etwas im Weg. 💬 Vorschlag: **Vormerken, leeren, abreißen.** Es kommt nichts Neues mehr hinein, das Vorhandene wird weggebracht, dann verschwindet das Bauwerk. Leere Dinge verschwinden sofort.
+- Beim Umbau steht oft etwas im Weg. Regel (Leon einverstanden, 2026-12-28): **Vormerken, leeren, abreißen.** Es kommt nichts Neues mehr hinein, das Vorhandene wird weggebracht, dann verschwindet das Bauwerk. Leere Dinge verschwinden sofort.
 - Flächen sind freie Formen. Das Spiel lehnt Formen ab, die sich selbst überschneiden, und erlaubt Löcher.
 - Freischalten ändert nichts an vorhandenen Geräten.
 - Im Koop entscheidet die Reihenfolge der Befehle. Geprüft wird beim Ausführen, nicht beim Klicken.
@@ -184,5 +184,4 @@ Koop ist in der Demo nicht spielbar. Befehle und gleiche Ergebnisse gelten trotz
 
 ## 9. Offen
 
-1. **Abriss mit Inhalt:** Vormerken, leeren, abreißen (Baustein 14)?
-2. **Drei technische Tests** vor der Demo, sie starten erst auf Leons Wort.
+1. **Drei technische Tests** vor der Demo, von Leon am 2026-12-28 freigegeben, siehe [TESTS.md](TESTS.md). Ihr Ergebnis kann dieses Dokument noch ändern.
