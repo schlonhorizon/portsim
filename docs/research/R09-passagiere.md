@@ -2,7 +2,7 @@
 
 Stand 2026-12-28 · Bearbeitet von Claude · Auftrag: [AUFTRAEGE.md](AUFTRAEGE.md), Regeln: [README](README.md)
 
-**Erster Durchgang.** Das Webkontingent (20 Abrufe) ist verbraucht. Kreuzfahrt ist gut belegt, Fähren mittel, Rundfahrten und Ausflugsziele dünn. Was fehlt, steht in Abschnitt 16.
+Zwei Durchgänge am selben Tag. Der zweite hat die meisten Lücken geschlossen: Fährterminal, Baukosten, Wind, Rundfahrten, Aussicht, Tenderboote und Flusskreuzfahrt. Dabei wurden vier Aussagen des ersten korrigiert. Korrekturen und restliche Lücken stehen in Abschnitt 16.
 
 **Lesehilfe**
 
@@ -19,10 +19,12 @@ Stand 2026-12-28 · Bearbeitet von Claude · Auftrag: [AUFTRAEGE.md](AUFTRAEGE.m
 - **Schwierig ist nicht die Menge, sondern die Gleichzeitigkeit.** Alte Gäste, neue Gäste, Koffer, Proviant, Taxis und Busse wollen alle am selben Vormittag über denselben Streifen Kai.
 - **Die Schiffe sind lang, aber flach.** Tiefenstufe 2 (11,5 m) reicht für jedes Kreuzfahrtschiff und jede Fähre aus [R16]. Riesige Schiffe sind damit schon früh im Spiel möglich, ohne dass man bis zu den tiefen Stufen baggern muss.
 - **Das Gebäude ist kleiner, als man denkt, der Parkplatz größer.** Rund 1 m² Terminal je Fahrgast genügt. Der Parkplatz für ein einziges Schiff mit 6.000 Gästen braucht rund 3,6 ha (Ableitung).
+- **Nicht die Koffer bremsen, sondern die Vorräte.** In Seattle waren über 4.000 Koffer in 45 Minuten aus dem Schiff, die letzte Palette erst nach sieben Stunden hinein [Q3].
+- **Teuer ist das Parkhaus, nicht die Fahrgastbrücke.** In Galveston kosteten 1.650 Stellplätze rund 48 Mio. €, so viel wie vier Containerbrücken. Eine Fahrgastbrücke kostet knapp ein Drittel einer Containerbrücke (Abschnitt 11.6).
 - **Der Hafen verdient am Schiff wenig, am Parkplatz womöglich genauso viel.** Ein großer Wechseltag bringt nach dem Rostocker Tarif rund 108.000 €. Ein 400-m-Containerschiff bringt über das Zehnfache [R14].
 - **Start- und Zwischenhafen sind zwei verschiedene Anlagen.** Im Zwischenhafen gibt es kaum Gepäck und wenig Proviant°, dafür warten morgens Dutzende Busse.
 - **Fähren sind das Gegenteil der Kreuzfahrt:** wenig Aufwand je Fahrt, aber alle halbe bis dreiviertel Stunde eine. In Puttgarden liegt das Schiff nur 15 Minuten [Q16], in Dover 45 bis 50 [R07].
-- **Die unscheinbaren Hafenfähren befördern die meisten Menschen:** In Hamburg waren es 2025 rund 10 Millionen, Kreuzfahrtgäste nur 1,4 Millionen [Q15, Q23].
+- **Die unscheinbaren Hafenfähren befördern die meisten Menschen:** In Hamburg sind es rund 10 Millionen im Jahr, Kreuzfahrtgäste nur 1,4 Millionen [Q15, Q23b].
 - **Fürs Spiel empfohlen:** Fahrgäste als Gruppen rechnen, einzelne Menschen nur zeichnen. Echte Terminals arbeiten beim Aussteigen auch in Gruppen, nach Koffernummern [Q1].
 
 ## 2. Ablauf Schritt für Schritt
@@ -40,8 +42,8 @@ Beispiel mit 6.000 Gästen. Uhrzeiten nach den Berichten über Royal Caribbean, 
 | parallel | Koffer kommen in die Gepäckhalle und werden nach Nummern ausgelegt | [Q1, Q1b] |
 | bis 8 Uhr | Kabinen müssen leer sein | [Q1, Q1b] |
 | 8 bis 13 Uhr | Kabinen putzen, bei der Star of the Seas sind es 2.805 | [Q1] |
-| 9 bis 10 Uhr | Die letzten alten Gäste sind von Bord | [Q1] |
-| ab etwa 11 Uhr (Annahme) | Neue Gäste steigen in Gruppen ein, sobald die alten weg sind | Reihenfolge [Q1], Uhrzeit gesetzt |
+| 9 bis 10:30 Uhr | Die letzten alten Gäste sind von Bord | [Q1, Q2] |
+| ab 11 oder 11:30 Uhr | Neue Gäste steigen in Gruppen ein. Bei der Oasis geht es 15 bis 30 Minuten nach dem letzten alten Gast los | [Q2, Q3] |
 | während der Liegezeit | 500 Paletten Vorräte, Abfall von Bord, Trinkwasser, Treibstoff | [Q1, Q4], Treibstoff in [R10] |
 | 15 bis 16:30 Uhr | Einstieg endet, je nach Quelle | [Q1, Q1c] |
 | nachmittags | Sicherheitsübung, danach ablegen. Die Oasis fuhr um 16:30 Uhr | [Q1, Q2] |
@@ -52,12 +54,28 @@ Beispiel mit 6.000 Gästen. Uhrzeiten nach den Berichten über Royal Caribbean, 
 
 | Strom | Rechnung | Ergebnis |
 |---|---|---|
-| Aussteigen | 6.000 in rund 3 Stunden (7 bis 10 Uhr) | 2.000 je Stunde, 33 je Minute |
+| Aussteigen | 6.000 in rund 3,5 Stunden (7 bis 10:30 Uhr) | 1.700 je Stunde, knapp 30 je Minute |
 | Einsteigen | 6.000 in rund 4 Stunden (11 bis 15 Uhr) | 1.500 je Stunde |
 | Paletten | 500 in 8 Stunden | gut 60 je Stunde, eine je Minute |
 | Lkw für Proviant | bis zu 40 Anfahrten je Schiff [Q4b] | rund 12 Paletten je Lkw |
 
-Zum Vergleich ein kleineres Schiff: Die Eurodam (285 m, 1.052 Kabinen, also rund 2.100 Gäste) hatte für über 8.000 Gepäckstücke und rund 350 Paletten weniger als neun Stunden, für die Kabinen vier [Q3].
+**Ein kompletter Tag zum Nachbauen: die Eurodam in Seattle, 2018.** Ein mittleres Schiff mit 285 m [Q3b], gut 2.100 Gästen, 856 Leuten Besatzung und 1.052 Kabinen. Alle Zeiten aus [Q3].
+
+| Uhrzeit | Was passiert |
+|---|---|
+| 5:45 | Schiff kommt an |
+| 7:00 | Kaikrane heben die Koffer in 63 Behältern aus zwei Türen knapp über der Wasserlinie. **Nach 45 Minuten sind über 4.000 Koffer draußen** |
+| danach | Gabelstapler holen Paletten aus einem großen weißen Zelt auf dem Kai |
+| 7:30 | Kabinen, Teams zu dritt für je 30 Kabinen, rund 20 Minuten je Kabine |
+| 11:00 | **Die Paletten stauen sich vor den Lastenaufzügen des Schiffs** |
+| 11:30 | die ersten neuen Gäste gehen an Bord |
+| 14:00 | letzte von rund 350 Paletten |
+| 15:15 | alle an Bord, Sicherheitsübung |
+| 15:55 | ablegen, fünf Minuten vor der Zeit |
+
+- **Der Engpass sitzt im Schiff,** nicht am Kai: die Aufzüge. Mehr Stapler helfen dann nicht.
+- Eine Palette wiegt im Schnitt rund 450 kg (350.000 Pfund Vorräte ÷ 350 Paletten, Ableitung).
+- Einstieg: 2.100 Gäste in 3,75 Stunden, also rund 560 je Stunde (Ableitung).
 
 ### 2.2 Weg eines Fahrgasts durch das Terminal
 
@@ -75,7 +93,8 @@ Beide Ströme sollen sich nicht treffen. Hamburg-Steinwerder hat dafür zwei get
 2. Ein großer Teil geht an Land. Die Schätzungen: 87 % der Gäste und 45 % der Besatzung in Australien [Q20], rund 80 % in Kalifornien [Q20b], etwa 70 % in Maine [Q20c].
 3. Davon bucht ein Teil Ausflüge mit dem Bus. Die Angaben gehen weit auseinander: 20 % in einem kleinen Hafen [Q20b], 50 bis 80 % in einer älteren Studie [Q20].
 4. Wer allein loszieht, ist in Kiel im Schnitt 3,7 Stunden unterwegs [Q10].
-5. Abends kommen alle fast gleichzeitig zurück und müssen wieder durch die Sicherheitskontrolle°.
+5. Das Aus- und Einsteigen selbst dauert meist unter einer Stunde [Q27].
+6. Abends kommen alle fast gleichzeitig zurück und müssen wieder durch die Sicherheitskontrolle°.
 
 **Busse (Ableitung):** 3.000 Gäste, 20 bis 80 % mit Ausflug, 50 Plätze je Bus (Annahme): **12 bis 48 Busse, mittlerer Fall 30.**
 
@@ -91,7 +110,21 @@ Beide Ströme sollen sich nicht treffen. Hamburg-Steinwerder hat dafür zwei get
 
 **Fußgänger sind die umständlichste Gruppe.** In Dover und Trelleborg fahren sie mit einem Bus vom Terminal zum Schiff [Q17d, Q18]. In Dover müssen sie 90 Minuten vorher da sein, Autos nur 60 [Q17d].
 
+**15 Minuten sind kein Einzelfall:** Am Autofähranleger Fauntleroy in Seattle liegen die Schiffe 5 bis 30 Minuten, im Schnitt ebenfalls 15 [Q30b].
+
+**Wie schnell rollt eine Fähre leer? (Ableitung)** Eine Rampenspur schafft rund 10,7 Autos je Minute, also 640 je Stunde [Q30]. 300 Autos brauchen über eine Spur 28 Minuten hinaus und 28 hinein. **Unter einer halben Stunde Liegezeit geht das nur mit mehreren Spuren.** Das begründet die doppelstöckige Rampe aus [R07].
+
+**Wann kommen Fußgänger?** Pendler im letzten Moment: 55 % in den letzten zehn Minuten vor der Abfahrt. Auf einer Ausflugsstrecke sind es nur 10 % [Q30c].
+
 **Warum in Puttgarden 15 Minuten reichen:** Die Schiffe sind an beiden Enden gleich gebaut. Sie fahren an einem Ende hinein, am anderen wieder hinaus und drehen nie [Q16b].
+
+### 2.5 Tenderboote
+
+Hat der Hafen keinen passenden Kai, ankert das Schiff und schickt seine Rettungsboote. Das Ankern dauert 30 bis 45 Minuten [Q31b]. Ein Boot fasst rund 100 bis 200 Menschen und fährt 5 bis 20 Minuten [Q31, Q31c]. Drei Boote mit 120 Plätzen schaffen rund 720 Menschen je Stunde (Rechnung aus einem Forum [Q31d]). Für 2.600 Gäste sind das gut dreieinhalb Stunden je Richtung (Ableitung). Bei Wellen oder Nebel fällt der Besuch aus [Q31].
+
+### 2.6 Flusskreuzfahrt
+
+Ein Terminal gibt es nicht, nur einen Steg und einen Platz für Busse. Köln hat über 20 Liegestellen und kein Kreuzfahrtterminal [Q32b]. **Der Trick ist das Nebeneinander:** Zwei Schiffe liegen Seite an Seite an einem Steg, die Gäste des äußeren gehen durch das innere° [Q32]. In Passau passen so an 17 Anleger bis zu 20 Schiffe gleichzeitig [Q32c].
 
 ## 3. Verfahren im Vergleich
 
@@ -102,7 +135,7 @@ Beide Ströme sollen sich nicht treffen. Hamburg-Steinwerder hat dafür zwei get
 | **Treppe oder kleine Gangway** | wird vom Schiff oder Kai angelegt° | billig, überall | Gäste laufen über den Kai, zwischen Staplern hindurch | kleine Schiffe, Zwischenhafen |
 | **Fahrbare Gangway** | Turm auf Rädern mit Steg. Ein Modell erreicht Türen von 1,1 bis 9,5 m über dem Kai [Q8d] | passt zu vielen Schiffen, braucht kein Gebäude | dauert länger je Person° | gemischte Häfen |
 | **Fahrgastbrücke** | verglaster Tunnel vom Obergeschoss, 5 bis 7 m über dem Kai [Q4] | trocken, Lkw fahren darunter durch | teuer, braucht ein passendes Gebäude | Starthafen |
-| **Tenderboot** | Schiff liegt auf Reede, Boote bringen die Gäste° | kein Kai nötig | langsam, wetterabhängig° | kleine Orte |
+| **Tenderboot** | Schiff liegt auf Reede, Boote bringen die Gäste° | kein Kai nötig | langsam, fällt bei Wellen und Nebel aus [Q31] | kleine Orte |
 
 ### 3.2 Gepäck
 
@@ -134,6 +167,8 @@ Zwischen Schiff und Gebäude liegt die Vorfläche. Dort liegen Leinen, dort steh
 |---|---|---|---|---|
 | **Fahrgastbrücke, fest** | Gebäude zum Schiff | Bremerhaven: 56 m lang, drei Stück, zwei verglaste Tunnel und eine Kabine. Laut Hersteller die größte ihrer Bauart | elektrisch° | [Q8] |
 | **Fahrgastbrücke, fahrbar** | wie oben, fährt am Kai entlang | Miami: vier Stück, erreichen jede Tür des Gebäudes. Singapur: 40 m lang, vier Stück, Lkw fahren unten durch | elektrisch, Hubwerk mit Elektromotoren | [Q8b, Q8c] |
+| **Fahrgastbrücke, Galveston** | zwei Stück für ein neues Terminal | je 38 m lang, 12,8 m breit, 17,7 m hoch, 208 t. **Kamen fertig per Schiff** | n. g. | [Q28b] |
+| **Kaikran für Gepäck** | hebt Kofferbehälter aus dem Schiff | 63 Behälter in 45 Minuten, mehrere Krane | n. g. | [Q3] |
 | **Fahrbare Gangway** | ohne Gebäude | Türhöhe 1,1 bis 9,5 m | n. g. | [Q8d] |
 | **Gabelstapler** | Paletten und Kofferkäfige° vom Kai ins Schiff | siehe [R19], 2 bis 3,5 t | elektrisch oder Gas | [Q1, R19] |
 | **Kühl-Lkw und Lkw** | Proviant | bis zu 40 Anfahrten je Schiff | Diesel | [Q4b], Maße in [R13] |
@@ -146,7 +181,7 @@ Zwischen Schiff und Gebäude liegt die Vorfläche. Dort liegen Leinen, dort steh
 | **Barkasse** | Rundfahrt | 18 × 4,15 m, 70 Gäste [R16] | Diesel° | [R16] |
 | **Hafenfähre** | Linienverkehr | 30 × 8 m, 250 Gäste [R16]. Neue Bauart rund 33 m lang mit größeren Einstiegen [Q23] | | [R16, Q23] |
 
-**Eine Brücke oder mehrere?** Üblich sind eine oder zwei je Terminal, über 4.000 Gästen mehr als eine [Q4]. Bremerhaven hat drei [Q8].
+**Eine Brücke oder mehrere?** Üblich sind eine oder zwei je Terminal, über 4.000 Gästen mehr als eine [Q4]. Alle fünf Terminals in Southampton haben eine oder zwei [Q29], Bremerhaven drei [Q8]. **Zwei Brücken schaffen zusammen über 1.000 Gäste je Stunde** [Q27]. Beim Horizon-Terminal müssten es rund 1.500 sein, damit 6.000 Gäste in vier Stunden an Bord sind (Ableitung).
 
 **Schiffe und Tiefenstufe (Ableitung: Tiefgang aus [R16] plus 10 %)**
 
@@ -163,9 +198,11 @@ Zwischen Schiff und Gebäude liegt die Vorfläche. Dort liegen Leinen, dort steh
 | Flusskreuzfahrt, 135 m | 1,6 m | 1,8 m | **1** |
 | Hafenfähre, Barkasse | 1,4 bis 1,7 m | 1,6 bis 1,9 m | **1** |
 
+**Gegenprobe an echten Kais:** Southampton 10,5 bis 11,7 m [Q29], Hamburg höchstens 10,3 bis 10,5 m Tiefgang [Q7]. Flussanleger haben 2,5 bis 3 m Wasser [Q32d]. Alles passt zu den Stufen.
+
 **Kein Passagierschiff braucht mehr als Stufe 2.** Das Expeditionsschiff würde ich auf Stufe 1 setzen, damit auch der kleine alte Hafen einen besonderen Gast bekommt.
 
-**Kailänge:** Drei Regeln für ein 365-m-Schiff: 415 m nach Hongkong, 395 m nach dem Lehrbuch (beide [R12]) und 456 m nach der saudischen Regel mit 1,25 × Länge [Q4b]. **Es bleibt besser bei der Regel aus R12, damit im Spiel für alle Schiffe dieselbe gilt.**
+**Kailänge:** Vier Regeln für ein 365-m-Schiff: 415 m nach Hongkong, 395 m nach dem Lehrbuch (beide [R12]), rund 400 m mit 10 % Zuschlag [Q27] und 456 m nach der saudischen Regel mit 1,25 × Länge [Q4b]. **Es bleibt besser bei der Regel aus R12, damit im Spiel für alle Schiffe dieselbe gilt.**
 
 **Zu breit geht auch:** Die größten Schiffe sind oben 65 bis 66 m breit, im Wasser aber nur 47 bis 48,5 m [R16]. Rettungsboote und Balkone ragen über den Kai°. Hohe Krane an der Kante wären dort im Weg (Ableitung).
 
@@ -176,6 +213,8 @@ Zwischen Schiff und Gebäude liegt die Vorfläche. Dort liegen Leinen, dort steh
 | Terminal | Fläche | Leistung | m² je Gast (Ableitung) |
 |---|---|---|---|
 | Hamburg-Steinwerder | 9.000 m², zwei Gebäude [Q7, Q7b] | rund 8.000 je Anlauf [Q7b, Q7c] | 1,1 |
+| Hamburg-Altona | 1.800 m², 400 m Kai, 238 Parkplätze [Q7] | n. g. | |
+| Galveston, Terminal 16 | rund 15.300 m², zwei umgebaute Lagerhallen [Q28] | n. g. | |
 | Hamburg-HafenCity | 10.000 m² [Q7] | im Schnitt 2.500 je Anlauf [Q7e], schwache Quelle | 4 |
 | Horizon, Southampton | 5.825 m², nur die genannten Haupträume [Q4] | ein Schiff mit 6.000 oder zwei mit 3.000 | 1,0 |
 | MSC-Terminal, Miami | 45.700 m² [R15] | 36.000 am Tag, drei Schiffe [Q9, R15] | 1,3 |
@@ -199,7 +238,19 @@ Zwischen Schiff und Gebäude liegt die Vorfläche. Dort liegen Leinen, dort steh
 
 Alles aus [Q4]. **Eine einfache Regel fällt heraus: eine Spur je 1.000 Gäste.** Bei vier Stunden Einstieg schafft eine Spur dann 250 Menschen je Stunde (Ableitung).
 
-**Dazu:** rund 50 Check-in-Schalter von je 1 m Breite für 6.000 Gäste, 3 bis 5 Minuten je Vorgang, mindestens 1.000 Sitzplätze, ein Gang zum Schiff von 3 m Breite und 150 m Länge [Q4].
+**Gegenprobe mit den fünf Terminals in Southampton [Q29]:**
+
+| Terminal | Check-in-Schalter | Sitzplätze | Busplätze | Fahrgastbrücken |
+|---|---|---|---|---|
+| Horizon | 52 | 985 | 27 | 2 |
+| Ocean | 40 | 1.100 | 26 | 2 |
+| City | 50 | 450 | 25 | 2 |
+| Mayflower | 36 | 700 | 28 | 1 |
+| QEII | 36 | 1.200 | 18 | 1 |
+
+**Die Planungswerte stimmen also:** rund 50 Schalter und 1.000 Sitze für ein großes Schiff. **Busplätze braucht man mehr als gedacht,** 18 bis 28 statt der errechneten 15, weil morgens und mittags gleichzeitig Busse stehen (Vermutung).
+
+**Dazu nach Planungsregel:** rund 50 Check-in-Schalter von je 1 m Breite für 6.000 Gäste, 3 bis 5 Minuten je Vorgang, mindestens 1.000 Sitzplätze, ein Gang zum Schiff von 3 m Breite und 150 m Länge [Q4].
 
 **Gegenrechnung:** 50 Schalter mit 4 Minuten schaffen 750 Vorgänge je Stunde. Für 6.000 einzelne Gäste wären das acht Stunden. Es geht nur auf, wenn eine Kabine gemeinsam eincheckt. Bei zwei Personen je Vorgang sind es vier Stunden, genau das Zeitfenster.
 
@@ -219,11 +270,37 @@ Alles aus [Q4]. **Eine einfache Regel fällt heraus: eine Spur je 1.000 Gäste.*
 
 ### 5.4 Fährterminal
 
-Belegt sind nur Teile. Dover arbeitet auf engem Raum vor einer Steilküste und hat keinen Parkplatz für Fahrgäste, weil die Spuren für fahrende Autos gebraucht werden [Q17, Q17d]. Der Hafen bittet, höchstens zwei Stunden vorher zu kommen [Q17d]. Rampen, Aufstellreihen und Auflieger stehen in [R07](R07-roro-autos-faehren.md).
+**Die Wartespuren sind das eigentliche Terminal.** Fahrgäste mit Auto betreten meist gar kein Gebäude [Q30c].
+
+| Wert | Angabe | Quelle |
+|---|---|---|
+| Platz zum Warten | 1,25- bis 2,5-mal so viele Autos, wie auf das Schiff passen. Je nach Betreiber: 1,25 bis 2 (British Columbia), 1,5 (Washington), 2,5 (Cape May) | [Q30] |
+| Länge einer Spur | 10 bis 20 Autos | [Q30] |
+| Breite einer Spur | 2,75 m, für hohe Fahrzeuge 3,05 m | [Q30] |
+| Platz je Auto in der Länge | 5,5 bis 6,1 m | [Q30] |
+| Bus und Wohnmobil zählen | wie 3 Autos | [Q30] |
+| Sattelzug zählt | wie 5 Autos | [Q30] |
+| Kasse | 150 Autos je Stunde und Schalter, beim Barzahlen 30 Sekunden bis 2 Minuten | [Q30, Q30d] |
+
+**Beispiel (Ableitung):** Fähre für 300 Autos, Faktor 1,5: 450 Plätze × 6,1 × 2,75 m = **rund 0,75 ha,** etwa 23 bis 45 Spuren. Dazu kommen Rampe, Kassen und Zufahrt.
+
+**Was bei zu wenig Platz passiert:** Fauntleroy hat vier Spuren für 80 Autos, weniger als eine Schiffsladung. Die übrigen warten auf dem Seitenstreifen der Straße, noch vor der Kasse. Dann bestimmt die Kasse, wie voll die Fähre fährt [Q30b].
+
+Dover arbeitet auf engem Raum vor einer Steilküste und hat keinen Parkplatz für Fahrgäste, weil die Spuren für fahrende Autos gebraucht werden [Q17, Q17d]. Der Hafen bittet, höchstens zwei Stunden vorher zu kommen [Q17d]. Rampen, Aufstellreihen und Auflieger stehen in [R07](R07-roro-autos-faehren.md).
 
 ### 5.5 Anleger für Rundfahrten und Hafenfähren
 
 Vorbild sind die St. Pauli-Landungsbrücken: **688 m schwimmende Pontons, über bewegliche Brücken mit dem Land verbunden** [Q22, Q22b]. Die Zahl der Brücken wird mit neun [Q22] und mit zehn [Q22c] angegeben. Dahinter steht ein 205 m langes Gebäude mit Kuppeln und Turm [Q22d]. Jede Reederei hat ihre feste Brücke, die Hafenfähren legen dazwischen an [Q22c].
+
+**Kleiner Anleger als Bauteil:** Der neue Flussanleger in Köln-Deutz von 2024 besteht aus einem Ponton von 43 × 5 m, einer 42 m langen Zugangsbrücke und zwei Pfählen, die sich bei Hochwasser von selbst verlängern. Er trägt zwei 135-m-Schiffe nebeneinander und hat Landstrom und Trinkwasser [Q32]. **Der Steg ist also nur ein Drittel so lang wie das Schiff.**
+
+**Hafenfähren in Hamburg:** 8 Linien, 18 Anleger, 28 Schiffe, über 180.000 Abfahrten im Jahr [Q23b]. Das sind rund 490 am Tag und im Schnitt gut 55 Fahrgäste je Abfahrt (Ableitung).
+
+**Rundfahrten:** Der Marktführer hatte 2016 rund 1,3 Millionen Fahrgäste mit 25 Schiffen, darunter 15 Barkassen. Insgesamt sollen über zwei Dutzend Anbieter mindestens 100 Boote betreiben [Q33, schwache Quelle]. Zwei andere nennen 10 und 12 Schiffe [Q33b, Q33c]. Eine Fahrt dauert eine Stunde, los geht es alle 30 Minuten [Q33d].
+
+### 5.6 Aussicht
+
+**Vorbild Plaza der Elbphilharmonie:** eine öffentliche, kostenlose Terrasse in 37 m Höhe mit Blick über Hafen und Stadt [Q34]. 2025 kamen über 2,2 Millionen Besucher [Q34b], das Haus selbst sprach im Juli von über drei Millionen im Jahr [Q34]. Der stärkste Monat war der August [Q34b]. **Das sind mehr Menschen, als in Hamburg mit Kreuzfahrtschiffen kommen und gehen.** Ein guter Aussichtspunkt ist also mehr als Deko.
 
 ## 6. Güter und Unterarten
 
@@ -240,17 +317,20 @@ Vorbild sind die St. Pauli-Landungsbrücken: **688 m schwimmende Pontons, über 
 | Hafenfähre | nichts | Ponton | wie eine Buslinie |
 | Rundfahrt, Museumsschiff | nichts | Ponton, Kasse | reine Freizeit |
 | Besatzung | nichts | Weg in die Stadt | gibt in Kiel mehr aus als die Gäste [Q10] |
-| Flusskreuzfahrt | Koffer | kleiner Anleger | in Hamburg 47 Anläufe für 2026 geplant [Q15d] |
+| Flusskreuzfahrt | Koffer | kleiner Anleger | bis 135 m lang, liegt oft doppelt (2.6). In Hamburg 47 Anläufe für 2026 geplant [Q15d] |
 
 ### 6.2 Was sonst noch über den Kai geht
 
 | Gut | Menge je Wechsel | Beleg |
 |---|---|---|
+| Vorräte, Eurodam | rund 160 t, Einkaufswert rund 300.000 US-Dollar von fast 700 Lieferanten aus der Region | [Q3] |
 | Lebensmittel und Getränke, Oasis-Klasse | rund 270 t (600.000 Pfund) | [Q1] |
 | Paletten insgesamt | 350 (Eurodam) bis 500 (große Schiffe) | [Q1, Q3] |
 | frisches Obst und Gemüse, Eurodam | 67 t, dazu 35.000 Eier | [Q3] |
 | Bier, Oasis | 24.000 Flaschen | [Q2] |
-| Trinkwasser | mindestens 1.500 t in 6 Stunden, also 250 t je Stunde | [Q4b], eine Quelle |
+| Trinkwasser, Leistung des Anschlusses | mindestens 1.500 t in 6 Stunden, also 250 t je Stunde | [Q4b] |
+| Trinkwasser, wirklich gebraucht | Ein Schiff mit 3.500 Gästen verbraucht rund 5.300 t in sieben Tagen und macht 75 bis 90 % selbst aus Meerwasser. Vom Land kommen also **rund 500 bis 1.300 t** | [Q27], Ableitung |
+| Fester Abfall | rund 50 t je Woche bei 3.000 Gästen | [Q35, Q35b]. Geschätzt und alt, siehe Abschnitt 16 |
 | Abwasser aus Duschen und Küchen | Pumpleistung 40 bis 140 m³ je Stunde (Warnemünde) | [Q11] |
 | Strom | 12 bis 16 MVA Anschluss | [R10] |
 
@@ -265,15 +345,16 @@ Vorbild sind die St. Pauli-Landungsbrücken: **688 m schwimmende Pontons, über 
 | Kennzahl | Wert | Quelle |
 |---|---|---|
 | Wie lange ein Kreuzfahrtschiff auf den Liegeplatz wartet | höchstens 30 Minuten | [R12] |
-| Letzter alter Gast von Bord | 9 bis 10 Uhr | [Q1] |
-| Liegezeit am Wechseltag | 8 bis 12 Stunden | [Q1, Q2, Q4] |
+| Letzter alter Gast von Bord | 9 bis 10:30 Uhr | [Q1, Q2] |
+| Liegezeit am Wechseltag | 8 bis 12 Stunden, angestrebt höchstens 8 | [Q1, Q2, Q4, Q27] |
+| Volle Fähre | Wartende Autos im Verhältnis zur Schiffsgröße: 1,25 bis 2,5 | [Q30] |
 | Gäste je Anlauf, Hamburg 2025 | 4.800 (1.416.715 ÷ 295) | [Q15], Ableitung |
 | Gäste je Anlauf, Kiel 2025 | 5.900 (1.106.505 ÷ 188) | [Q13], Ableitung |
 | Gäste je Anlauf, Warnemünde 2025 | 3.600 (592.000 ÷ 165) | [Q13], Ableitung |
 | Anteil Wechseltage | Kiel 89 %, Warnemünde 66 %, Kopenhagen 35 % | [Q13] |
 | Wartezeit an der Grenze, Dover | Spitze 2023: 150 Minuten | [Q17b] |
 
-**Vorsicht beim Vergleichen: Gäste am Wechseltag zählen doppelt,** einmal beim Aussteigen und einmal beim Einsteigen [Q13]. Kiel liegt deshalb trotz weniger Schiffen vor Kopenhagen. Hamburgs 1,4 Millionen „gingen auf Kreuzfahrt“, heißt es beim Hafen [Q15]. Bei 4.800 je Anlauf ist auch das vermutlich doppelt gezählt.
+**Vorsicht beim Vergleichen: Gäste am Wechseltag zählen doppelt,** einmal beim Aussteigen und einmal beim Einsteigen [Q13, Q36]. Kiel liegt deshalb trotz weniger Schiffen vor Kopenhagen. Hamburgs 1,4 Millionen „gingen auf Kreuzfahrt“, heißt es beim Hafen [Q15]. Bei 4.800 je Anlauf ist auch das vermutlich doppelt gezählt.
 
 ## 8. Engpässe und Störungen
 
@@ -284,13 +365,24 @@ Vorbild sind die St. Pauli-Landungsbrücken: **688 m schwimmende Pontons, über 
 | | Seattle 2026: alle Gäste eines Schiffs mussten auf einmal zum Zoll, 2,5 Stunden Schlange bis hinaus an die Uferstraße | [Q25b] |
 | **Nebel** | Schiff wartet stundenlang vor dem Hafen. Texas im Winter ist dafür bekannt | [Q25] |
 | **Alle kommen zu früh** | Dover bittet, nicht zu früh zu kommen, weil der Platz fehlt | [Q17d] |
+| **Aufzüge im Schiff verstopft** | Paletten stauen sich auf dem Kai, obwohl genug Stapler da sind | [Q3] |
 | **Zu wenige Busse** | Sri Lanka: über 20 gute Reisebusse auf einmal sind schwer zu bekommen, man bucht Monate vorher | [Q21] |
 | **Schiff kommt spät** | alte und neue Gäste stehen gleichzeitig im Terminal (Ableitung) | |
 | **Fähre verpasst** | umbuchen auf die nächste. Es bleibt ein Auto in der Spur stehen | [Q18c] |
 
 **Der Kern:** Ein Kreuzfahrtschiff kann nicht warten. Verspätet sich ein Frachter um zwei Stunden, verschiebt sich Arbeit. Verspätet sich ein Wechseltag um zwei Stunden, treffen sich zwei Ströme von je 6.000 Menschen in einem Gebäude für 6.000.
 
-**Wind:** Grenzwerte für Brücken und Festmachen großer Kreuzfahrtschiffe habe ich nicht gefunden.
+**Wind (Dauerwind, nicht Böen)**
+
+| Ort | Ab wann | Was passiert | Quelle |
+|---|---|---|---|
+| Victoria, vermutlich Kanada | 25 kn, 46 km/h | Kreuzfahrtschiffe laufen nicht ein | [Q37d], Auszug nennt nur den Wert |
+| Sir Baniyas, Emirate | 33 kn, 61 km/h, mit fast 1 m Welle | Grenze für den Liegeplatz am Terminal | [Q37c] |
+| Liverpool, Kreuzfahrtkai | **35 kn, 65 km/h,** Böen 40 kn, bei Wind aus Nordwest über Nord bis Süd. Sonst 45 kn | Schlepper in Bereitschaft. Kapitän, Lotse und Terminal entscheiden, ob weiter ein- und ausgestiegen wird | [Q37b, Q37d] |
+| Dover, ganzer Hafen | **40 kn, 74 km/h** | keine Schiffsbewegung mehr | [Q37] |
+| Dover, ganzer Hafen | 55 kn, 102 km/h, aus Südwest | Hafen geschlossen | [Q37] |
+
+**Startwert: Ab 65 km/h steht das Ein- und Aussteigen, ab 74 km/h fährt kein Schiff.** Beides ist selten genug, um nicht zu nerven.
 
 ## 9. Personal
 
@@ -299,9 +391,12 @@ Vorbild sind die St. Pauli-Landungsbrücken: **688 m schwimmende Pontons, über 
 | Sicherheitskontrolle, 6.000 Gäste | 12 Kräfte und 6 Helfer | [Q4] |
 | Check-in, 6.000 Gäste | bis 50 | [Q4], Ableitung aus Schaltern |
 | Besatzung des Schiffs, die mithilft | 2.140 bis 2.394 (Oasis-Klasse), fast alle beteiligt | [Q1, Q2, Q4b] |
-| Kofferträger, Staplerfahrer, Zoll, Busbegleiter | nicht gefunden | |
+| Kabinen reinigen | Teams zu dritt für je 30 Kabinen, gehört zur Besatzung | [Q3] |
+| Hafenarbeiter für Koffer und Paletten | Kopfzahl nicht gefunden. Kosten je Wechseltag in den USA 40.000 bis 50.000 US-Dollar | [Q38], Forum, um 2008. Schwache Quelle |
+| Hafenarbeiter und Festmacher, Liverpool | 1,1 Mio. £ für zwei Jahre, geschätzter Auftragswert | [Q38b] |
+| Zoll, Busbegleiter | nicht gefunden | |
 
-**Besonderheit gegenüber der Fracht:** Das Personal wird nur an Schiffstagen gebraucht, dann aber zu Hunderten°. An den Tagen dazwischen steht das Terminal leer. Steinwerder öffnet den Autoverleih nur an Tagen mit Schiff [Q7g].
+**Besonderheit gegenüber der Fracht:** Das Personal wird nur an Schiffstagen gebraucht, dann aber viel davon. Weil das Geschäft von der Saison abhängt, vergeben viele Terminals die Arbeit an Fremdfirmen [Q27]. An den Tagen dazwischen steht das Terminal leer. Steinwerder öffnet den Autoverleih nur an Tagen mit Schiff [Q7g].
 
 ## 10. Anschlüsse
 
@@ -316,6 +411,8 @@ Vorbild sind die St. Pauli-Landungsbrücken: **688 m schwimmende Pontons, über 
 | Bus | 720 | rund 15 Busse mit 50 Plätzen |
 
 - **Das passt auffallend gut zu Hamburg:** Steinwerder hat 1.500 Parkplätze [Q7], die HafenCity 14 Busplätze [Q7].
+- **Im Autoland mehr:** Galveston baute für ein Terminal ein Parkhaus mit 1.600 bis 1.700 Plätzen und dazu 733 Stellplätze im Freien [Q28, Q28c]. In Southampton wurde ein einzelner Platz für Kreuzfahrtgäste auf 1.493 Stellplätze fast verdoppelt [Q29b].
+- **Geparkte Autos machen wenig Verkehr,** weil sie tagelang stehen. So argumentiert auch das Gutachten in Southampton [Q29b]. Teuer ist ihre Fläche, nicht ihre Fahrt.
 - **Autos je Stunde:** beim Abreisen rund 500 hinaus, beim Anreisen rund 380 hinein. Ein Teil wird nur gebracht und abgeholt und fährt doppelt.
 - **Engpass ist die Straße, nicht der Kai (Ableitung).** Zum Vergleich: In den ganzen Hamburger Hafen fahren an einem Werktag 16.100 Lkw [R13].
 - **Nahverkehr:** HafenCity mit eigener U-Bahn-Station, Steinwerder mit einer Buslinie im Stundentakt [Q7, Q7g].
@@ -380,7 +477,19 @@ Die Studien rechnen unterschiedlich, vor allem bei Hotel und Parken. **Gemeinsam
 
 ### 11.6 Was kostet am meisten?
 
-Baukosten für Terminal und Brücken habe ich nicht gefunden. Laufend teuer ist vermutlich das Leerstehen: Hamburgs drei Terminals teilen sich 295 Anläufe im Jahr, also im Schnitt etwa zwei Schiffe je Terminal und Woche (Ableitung).
+**Beispiel Galveston, Terminal 16, eröffnet im November 2025.** Umrechnung wie in [R14]: 1 € = 1,14 US-Dollar.
+
+| Teil | Kosten | In Containerbrücken zu 11,5 Mio. € [R14] |
+|---|---|---|
+| alles zusammen | 156 Mio. US-Dollar, rund 137 Mio. € [Q28] | 12 |
+| davon Parkhaus, sieben Geschosse, rund 1.650 Plätze | 55 Mio. US-Dollar, rund 48 Mio. € [Q28] | 4 |
+| davon zwei Fahrgastbrücken | 7,8 Mio. US-Dollar, je rund 3,4 Mio. € [Q28b] | je 0,3 |
+| Rest: Terminal in zwei alten Hallen, Kai, Vorfahrt | rund 82 Mio. € (Ableitung) | 7 |
+
+- **Ein Platz im Parkhaus kostet rund 29.000 €.** Bei 174 € je Woche und voller Belegung ist er nach gut drei Jahren bezahlt (Ableitung, ohne Betrieb). Das Parkhaus trägt sich also eher als das Terminal.
+- **Eine gewöhnliche Fahrgastbrücke ist billig.** Ihr Preis ist kein Grund, sie nicht zu bauen. Der wahre Preis ist das vergebene Stück Kai.
+- **Laufend** kosten vor allem Personal, Sicherheit und Gepäck. Insgesamt ist der Betrieb billiger als bei anderen Terminals [Q27].
+- **Und das Leerstehen:** Hamburgs drei Terminals teilen sich 295 Anläufe im Jahr, im Schnitt etwa zwei Schiffe je Terminal und Woche (Ableitung).
 
 ## 12. Echte Anlagen als Beispiel
 
@@ -399,6 +508,14 @@ Baukosten für Terminal und Brücken habe ich nicht gefunden. Laufend teuer ist 
 - Alles gestapelt: Busse, Taxis und Autos fahren unterirdisch, die U-Bahn hält davor [Q7, Q7f].
 
 **Beide zusammen sind das beste Lehrstück für den Spieler:** dieselbe Aufgabe, einmal flach mit viel Fläche, einmal gestapelt mit wenig.
+
+### Galveston, Terminal 16: neues Leben für alte Hallen
+
+- Zwei frühere Lagerhallen eines Obsthändlers, zuletzt für Bananen, verbunden durch einen neuen Mittelbau mit Rolltreppen, Aufzügen und Rampe [Q28, Q28c].
+- In rund 15 Monaten gebaut [Q28]. Die beiden Brücken kamen fertig mit dem Schiff [Q28b].
+- Zwei Reedereien haben sich langfristig gebunden, erst dann wurde gebaut [Q28].
+
+💬 **Das passt sehr gut zu PORTSIM:** Ein aufgegebener Schuppen am alten Kai wird zum Terminal, und der alte Hafen bleibt sichtbar.
 
 ### Dover: jede Sekunde zählt
 
@@ -420,12 +537,14 @@ Baukosten für Terminal und Brücken habe ich nicht gefunden. Laufend teuer ist 
 - Verglaste Tunnel auf hohen Stützen, die sich zum Schiff strecken [Q8, Q8b].
 - Das Schiff überragt alles: 72 m über Wasser bei der Oasis-Klasse [R16]. Das Terminal daneben hat zwei Geschosse.
 - Lange Reihen geparkter Autos, Lkw in drei Reihen am Kai [Q4, Q7d].
+- Weißes Zelt voller Paletten auf dem Kai, Behälter mit Koffern am Kranhaken [Q3].
+- **Klänge am Wechseltag:** Hubwagen, die ohrenbetäubend über genoppten Stahl rollen, klingelnde Telefone, die Töne der Sicherheitsübung und beim Ablegen lautes Horn [Q3].
 - Landungsbrücken: grüne Kuppeln, Turm mit Wasserstand, Pontons, die mit der Tide steigen und fallen [Q22d].
 
 **Einordnung, nicht belegt°**
 
 - Farben: weißes Schiff, heller Beton, Glas. Der sauberste Teil des Hafens, ein guter Gegensatz zur Schüttgutecke.
-- Geräusche: Rollkoffer auf Pflaster, Durchsagen, Piepsen der Stapler, Motoren wartender Busse, Möwen, Musik vom Oberdeck. Beim Ablegen das Horn.
+- Geräusche: Rollkoffer auf Pflaster, Durchsagen, Piepsen der Stapler, Motoren wartender Busse, Möwen, Musik vom Oberdeck.
 - Hafenrundfahrt: tuckernder Diesel und eine Stimme aus dem Lautsprecher.
 - In Bewegung: Stapler im Pendel, Menschenreihen, Taxischlange, Festmacher an den Leinen.
 
@@ -443,7 +562,10 @@ Geräusche gehören zu R18.
 8. **Eine Fähre nimmt beides:** Fahrgäste und Lkw auf einem Schiff, mit verschiedenen Fristen und verschiedenen Wegen. Lkw und Auflieger beschreibt [R07].
 9. **Das Terminal steht meistens leer.** Personal, Busse und Taxis entstehen nur für Schiffstage. Ein Betrieb mit festen Schichten passt hier nicht.
 10. **Tide:** Die Fahrgastbrücke hängt am Gebäude, das Schiff steigt und fällt. Bleibt der Wasserstand zuerst fest, reicht ein veränderlicher Winkel im Modell.
-11. **Tür trifft Brücke:** Jedes Schiff hat die Türen woanders. Feste Brücken passen deshalb nicht zum Kai ohne feste Plätze. Der Liegeplan muss das Schiff zur Brücke schieben, wie beim Landstrom [R17].
+11. **Schiffe nebeneinander.** Zwei Flussschiffe teilen sich einen Steg, das innere darf erst weg, wenn das äußere abgelegt hat. Der Liegeplan braucht dafür eine zweite Reihe.
+12. **Das Lager im Schiff ist der Engpass.** Paletten stauen sich, obwohl der Hafen alles richtig macht. Ein Schiff braucht deshalb eine eigene Höchstleistung beim Annehmen.
+13. **Fahrzeuge zählen verschieden viel.** In der Wartespur und auf dem Schiff gilt ein Bus als 3 Autos, ein Sattelzug als 5.
+14. **Tür trifft Brücke:** Jedes Schiff hat die Türen woanders. Feste Brücken passen deshalb nicht zum Kai ohne feste Plätze. Der Liegeplan muss das Schiff zur Brücke schieben, wie beim Landstrom [R17].
 
 ## 15. Fürs Spiel
 
@@ -455,6 +577,8 @@ Alles in diesem Abschnitt ist `💬 Vorschlag`.
 - **Flach oder gestapelt?** Steinwerder oder HafenCity.
 - **Wohin mit den Autos?** Direkt ans Terminal, wo der beste Kai liegt, oder weiter weg mit Shuttlebus.
 - **Feste oder fahrbare Brücke?** Die feste ist billiger, bindet aber den Kai.
+- **Neubau oder alter Schuppen?** Der Umbau erhält den alten Hafen, liegt aber selten am besten Kai.
+- **Wie viel Wartefläche für die Fähre?** Zu wenig, und die Autos stehen auf der Hafenstraße.
 - **Zwei Schiffe am selben Tag?** Verdient doppelt, verlangt alles doppelt, und danach steht es wieder leer.
 - **Kai mit der Fracht teilen?** An Tagen ohne Schiff könnte dort Stückgut stehen. Das macht den schlecht genutzten Kai interessant.
 
@@ -475,29 +599,36 @@ Alles in diesem Abschnitt ist `💬 Vorschlag`.
 | Liegezeit am Wechseltag | 8 bis 12 h | 10 h, also 20 min auf Stufe 4 (Faktor 30) |
 | Ankunft und Abfahrt | 6 bis 7 Uhr, 16 bis 18 Uhr | 6 Uhr und 16 Uhr |
 | Zwischenhalt | rund 12 h | 11 h |
-| Aussteigen und Einsteigen | rund 2.000 und 1.500 je Stunde | eine Brücke schafft 1.000 Gäste je Stunde (gesetzt), höchstens drei je Schiff |
+| Aussteigen und Einsteigen | rund 1.700 und 1.500 je Stunde, zwei Brücken schaffen über 1.000 | eine Brücke schafft 750 Gäste je Stunde. Mit zwei Brücken dauert ein Wechsel von 6.000 Gästen genau vier und vier Stunden |
 | Sicherheitskontrolle | eine Spur je 1.000 Gäste | 250 Gäste je Stunde und Spur |
 | Terminal | 1,0 bis 2,1 m² je Gast | 1,2 m², auf zwei Geschossen |
 | Vorfläche | 30 m, Zwischenhafen 20 m | genauso |
 | Koffer je Gast | 1,5 bis 2 | 1,5 |
-| Paletten | 350 bis 500 | 80 je 1.000 Gäste |
+| Paletten | 350 bis 500 | 80 je 1.000 Gäste. Das Schiff nimmt höchstens 60 je Stunde an |
+| Trinkwasser | 500 bis 1.300 t | nur als Kosten, der Anschluss gehört zum Kai |
+| Busplätze | 18 bis 28 je Terminal | 4 je 1.000 Gäste |
+| Wartespuren der Fähre | 1,25- bis 2,5-mal die Schiffsladung | 1,5-mal |
+| Rampe der Fähre | 640 Autos je Stunde und Spur | 600 |
+| Wind | 35 und 40 kn | ab 65 km/h kein Einsteigen, ab 74 km/h keine Fahrt |
 | Parkplätze | 1.530 bei 6.000 Einsteigenden | 100 je 400 Einsteigende |
 | Fähre, kurze Strecke | 15 min (Puttgarden) bis 50 min (Dover) | wie in [R07]: 45 min mit doppelter Rampe. Kleine Autofähren mit Rampe an beiden Enden 15 min |
 | Fähre, Nachtfähre | 9,5 h | 9 h |
 | Check-in endet | 15 bis 90 min vorher | 30 min |
-| Hafenfähre | n. g. | hält 2 min |
+| Hafenfähre | rund 55 Fahrgäste je Abfahrt im Schnitt | hält 2 min (gesetzt) |
+| Baupreis, verglichen mit einer Containerbrücke | Fahrgastbrücke 0,3, Parkhaus für ein großes Schiff 4, ganzes Terminal mit Parkhaus 12 | genauso |
 
 **Tageszeit zählt hier wirklich.** Anders als Fracht hängen Kreuzfahrtschiffe an Uhrzeiten. Das passt zur Uhr, die mit der Bewegung gleich läuft.
 
 **Vorsicht beim Kalender:** Zählt ein Tag als Monat, dauert eine Reise mit sieben Nächten sieben Monate. Im Spiel sollte deshalb nur „7 Nächte“ stehen, nie ein Datum für die Rückkehr. Autos auf dem Parkplatz bleiben sieben Spieltage. Das ist auf höchster Stufe fast sechs Stunden Spielzeit. Drei Nächte reichen als Standardreise.
 
-### 15.4 Drei Größen Terminal
+### 15.4 Ein Steg und drei Größen Terminal
 
 | Größe | Schiff | Kai | Gebäude | Parkplatz | Vorbild |
 |---|---|---|---|---|---|
-| **Klein** | Expeditions- und Flussschiff, bis 250 Gäste | 170 m, Stufe 1 | Halle 300 m², Treppe oder fahrbare Gangway | 50 | alter Hafen |
+| **Steg** | Flussschiff bis 135 m, zwei nebeneinander | Ponton 43 m, Stufe 1 | keins, Platz für zwei Busse | keiner | Köln-Deutz |
+| **Klein** | Expeditionsschiff, bis 250 Gäste | 170 m, Stufe 1 | Halle 300 m², Treppe oder fahrbare Gangway | 50 | alter Hafen |
 | **Mittel** | bis 300 m, 2.500 Gäste | 340 m, Stufe 2 | 3.000 m², eine oder zwei Brücken | 600 | |
-| **Groß** | bis 365 m, 6.000 Gäste und mehr | 415 m, Stufe 2 | 7.200 m², drei Brücken | 1.500 | Steinwerder |
+| **Groß** | bis 365 m, 6.000 Gäste und mehr | 415 m, Stufe 2 | 7.200 m², zwei Brücken, eine dritte als Reserve | 1.500 | Steinwerder |
 
 Kai nach der Regel aus [R12]: L + 30 bis L + 50 m. Der Fähranleger ist eine eigene Anlage, siehe [R07].
 
@@ -541,9 +672,10 @@ Geprüft mit den vier Fragen aus [R17], Abschnitt 5. Neue Gruppe **P. Passagiere
 | Hafenfähre | **einfach.** Der Spieler setzt Anleger, die Linie fährt von selbst |
 | Hafenrundfahrt, Barkasse | **Kulisse mit kleiner Pacht.** Zeigt den Hafen vom Wasser aus. Mitfahrkamera |
 | Museumsschiff | **Wahrzeichen** [R15]. Zahlen unten |
-| Aussichtspunkt | **Deko,** dazu ein gespeicherter Kamerablick |
+| Aussichtspunkt | **einfach,** mehr als Deko: zieht Besucher an und speichert einen Kamerablick. Vorbild Plaza, 2 bis 3 Millionen im Jahr |
 | Hotel, Gastronomie | **Kulisse** am Terminal und am Ponton. Als Betrieb auf Pacht denkbar |
-| Tenderboote | **weglassen,** höchstens als Kulisse |
+| Flusskreuzfahrt | **einfach.** Steg, zwei Schiffe nebeneinander, Busse. Der früheste Einstieg in Passagiere, auch im Binnenhafen |
+| Tenderboote | **als Notlösung denkbar:** Ein zu großes Schiff ankert draußen, bringt weniger Geld und fällt bei Wind aus. Sonst weglassen |
 | Passregeln, Buchung, Kabinen | **weglassen** |
 
 **Museumsschiff in Zahlen:** Die Cap San Diego hat im Jahr 100.000 bis 120.000 Besucher [Q24, Q24b], rund 300 am Tag. Sie dient auch als Hotel und für Feiern mit bis zu 1.000 Gästen und fährt höchstens zehnmal im Jahr mit bis zu 500 Gästen aus [Q24c, Q24d]. Alle fünf Jahre muss sie in die Werft, zuletzt für 1,5 Mio. € [Q24b]. 💬 Schöne Verbindung zur eigenen Werft: Das Wahrzeichen kommt alle paar Jahre selbst ins Dock.
@@ -566,7 +698,8 @@ Geprüft mit den vier Fragen aus [R17], Abschnitt 5. Neue Gruppe **P. Passagiere
 
 - **Konzept, Abschnitt 5:** Kreuzfahrt steht in Stufe 4 „200 bis 350 m“. Von der Tiefe her ginge sie früher.
 - **R07** nennt für Dover 45 bis 50 Minuten Wendezeit. Puttgarden schafft 15. Vermutlich liegt es an anderen Schiffen und weniger Lkw, belegt ist der Grund nicht.
-- **R16** nennt rund 400 m Kai für das größte Schiff. Nach R12 sind es 415 m.
+- **R16** nennt rund 400 m Kai für das größte Schiff. Das liegt mitten in den Regeln (395 bis 456 m), für das Spiel gelten 415 m nach R12.
+- **Konzept, „Bauen zum Zuschauen“:** Fahrgastbrücken werden in echt fertig per Schiff geliefert [Q28b], genau wie die großen Krane. Die geplante Lieferszene passt also für beide.
 - **R14** verweist beim Nutzen für die Stadt hierher: Abschnitt 11.4.
 
 ### 15.11 Fragen an Leon
@@ -574,26 +707,38 @@ Geprüft mit den vier Fragen aus [R17], Abschnitt 5. Neue Gruppe **P. Passagiere
 1. Fahrgäste als Gruppen rechnen und einzelne Menschen nur zeichnen? Vorschlag: ja.
 2. Darf die Kreuzfahrt früh kommen, sobald Kai und Tiefenstufe 2 da sind? Vorschlag: ja, ab Stufe 6 wie alle Bereiche, das kleine Expeditionsschiff schon vorher als einzelner Besuch.
 3. Darf auf dem Kreuzfahrtkai an freien Tagen Fracht stehen? Vorschlag: ja.
+4. Darf man einen alten Schuppen zum Terminal umbauen, statt neu zu bauen? Vorschlag: ja, als billigere Variante mit weniger Platz.
 
 ## 16. Nicht gefunden, unsicher, Gegenprobe
 
-### Für den zweiten Durchgang, nach Wichtigkeit
+### Im zweiten Durchgang korrigiert
 
-1. **Fährterminal in Zahlen:** Fläche der Wartespuren, Autos je Spur und Stunde, Rampen, Wege der Fußgänger. R07 beschreibt Rampen und Auflieger, aber nicht die Wege der Fahrgäste.
-2. **Vorfahrt am Wechseltag:** Zahl der Busse, Taxis und Haltebuchten. Die Fachrichtlinie PIANC 152 behandelt das in Kapitel 5, sie ist mir nur aus Verweisen bekannt.
-3. **Baukosten:** Terminal, Fahrgastbrücke, Parkhaus. Für das Spiel braucht es wenigstens Verhältnisse zu einer Containerbrücke.
-4. **Personal am Wechseltag:** Kofferträger, Staplerfahrer, Zoll. Zahl je Schiff.
-5. **Hafenrundfahrten:** Fahrgäste im Jahr, Zahl der Barkassen, Takt. Nichts gefunden.
-6. **Aussichtspunkte, Hotels, Gastronomie:** in diesem Durchgang nicht recherchiert.
-7. **Wetter:** Windgrenzen für Fahrgastbrücken und das Anlegen großer Kreuzfahrtschiffe.
-8. **Einstieg:** gemessene Uhrzeiten und Gäste je Stunde. Der Beginn um 11 Uhr ist eine Annahme.
-9. **Ver- und Entsorgung:** Abfall in Tonnen, Treibstoff je Anlauf, zweite Quelle für das Trinkwasser.
-10. **Tenderboote und Flusskreuzfahrt:** Ablauf und Anleger.
-11. **Geräusche und Aussehen** mit Beleg. Kann auch R18 übernehmen.
+| Erster Durchgang | Jetzt |
+|---|---|
+| Einstieg ab 11 Uhr nur angenommen, letzte Gäste bis 10 Uhr von Bord | belegt: Einstieg ab etwa 11 oder 11:30 Uhr, letzte Gäste bis 10:30 Uhr |
+| Eine Brücke schafft 1.000 Gäste je Stunde (gesetzt), also drei für ein großes Schiff | zwei Brücken zusammen schaffen über 1.000. Zwei je Terminal sind üblich. Startwert 750 je Brücke |
+| Ein Schiff bekommt 1.500 t Trinkwasser | das ist die Leistung des Anschlusses. Gebraucht werden rund 500 bis 1.300 t, den Rest macht das Schiff selbst |
+| Rund 15 Busplätze | Southampton hat 18 bis 28 je Terminal |
+
+### Nicht gefunden
+
+- **Kopfzahl** der Kofferträger, Staplerfahrer und Zollbeamten je Schiff. Im Spiel reicht nach R14 eine Personalzahl je Terminal.
+- **Taxis und Haltebuchten** an der Vorfahrt. Der Transportbericht aus Southampton ließ sich nicht öffnen [Q29b].
+- **Treibstoff je Anlauf** eines Kreuzfahrtschiffs. Allgemeine Werte stehen in [R10].
+- **Hotels und Gastronomie** am Hafen: nur die Übernachtungen in Kiel.
+- **Wechseltag in Europa mit Uhrzeiten.** Alle Zeitpläne stammen aus den USA.
+- **Preise für Hafenfähre, Ponton und kleine Terminals.**
+
+**Ein dritter Durchgang lohnt sich nicht.** Keine dieser Lücken ändert, wie der Hafen im Spiel funktioniert.
 
 ### Unsicher
 
-- **Uhrzeiten des Wechseltags** stammen von einem Fanportal über eine einzige US-Reederei. In Europa können sie abweichen, die Größenordnung wird durch die Seattle Times und die Planungsregel gestützt.
+- **Uhrzeiten des Wechseltags** stammen von zwei US-Reedereien und zwei Häfen. In Europa können sie abweichen.
+- **Abfall:** Die 50 t je Woche tauchen in mehreren Aufsätzen auf, gehen aber wohl auf dieselbe alte Schätzung zurück. Eine Quelle nennt an anderer Stelle nur 8 t [Q35c]. Mit 3,5 kg je Mensch und Tag [Q35] käme man auf rund 100 t.
+- **Zwei Brücken, über 1.000 Gäste je Stunde:** Die Quelle lässt offen, ob das je Brücke oder zusammen gilt. Ich lese es als zusammen.
+- **Plaza:** über 2,2 Millionen Besucher 2025 laut Sprecher, über drei Millionen im Jahr laut Pressemitteilung. Konzertgäste sind in der ersten Zahl nicht enthalten.
+- **Rundfahrten:** Fahrgäste und Zahl der Boote von einer Fotoseite, Stand 2016.
+- **Kosten in Galveston:** Umbau alter Hallen, kein Neubau. In den Meldungen schwanken die Flächen (160.000 und 165.000 Quadratfuß) und die Plätze im Parkhaus (über 1.600 und 1.700).
 - **Oasis-Zahlen** (12.000 Koffer, 6 bis 16:30 Uhr) sind von 2015.
 - **Hongkonger Planungswerte** sind von 2004, als Schiffe kleiner waren.
 - **Gäste von Bord im Zwischenhafen:** Schätzungen aus Kalifornien, Maine und Australien, zum Teil über zehn Jahre alt. Die Spanne bei den Ausflügen (20 bis 80 %) ist zu groß für einen festen Wert.
@@ -601,24 +746,27 @@ Geprüft mit den vier Fragen aus [R17], Abschnitt 5. Neue Gruppe **P. Passagiere
 - **Hamburg 2025:** Der Hafen meldet 295 Anläufe und daneben 43 Flussschiffe [Q15, Q15e]. Eine andere Seite zählt die Flussschiffe in die 295 hinein [Q15b]. Ich folge der Mehrheit.
 - **Vortragsfolien [Q13]:** Text war beim Auslesen verrutscht. Die Zuordnung der Zahlen zu Kiel und Warnemünde ist plausibel, aber nicht sicher. Kiel selbst nennt für 2023 rund 1,2 Millionen Gäste [Q10].
 - **Puttgarden:** Reederei nennt 30-Minuten-Takt, Fahrplanseiten für 2026 meist 40. Die 15 Minuten Liegezeit nennen beide.
-- **Hafenfähren, 10 Millionen Fahrgäste:** nur Wikipedia.
 
 ### Gegenprobe der zehn wichtigsten Zahlen
 
-Für ein erneutes Öffnen aller Seiten reichte das Kontingent nicht. „Geöffnet“ heißt: Seite gezielt gelesen. „Auszug“ heißt: nur der Suchausschnitt.
+„Geöffnet“ heißt: Seite gezielt gelesen und die Angabe dort gefunden. „Auszug“ heißt: nur der Suchausschnitt.
 
 | Nr. | Zahl | Ergebnis |
 |---|---|---|
-| 1 | Liegezeit 8 bis 12 h | zwei Seiten geöffnet (Q1, Q4), dazu ein Auszug (Q2). **Doppelt belegt** |
-| 2 | Letzte Gäste 9 bis 10 Uhr von Bord | Q1 geöffnet. **Eine Quelle** |
-| 3 | 1,5 Koffer je Gast, 0,5 m² je Koffer | Q4 geöffnet. Echte Schiffe liegen bei 1,9 bis 2 (Auszüge Q2, Q3) |
-| 4 | Vorfläche 30 m | Q4 und Q4b geöffnet, unabhängig bestätigt durch Auszug Q6 |
-| 5 | Terminal rund 1 m² je Gast | aus vier Terminals abgeleitet, passt zu Auszug Q5. **Doppelt belegt** |
-| 6 | Eine Sicherheitsspur je 1.000 Gäste | in beiden Fassungen gelesen (Q4, Q4b), aber derselbe Herausgeber. **Eine Quelle** |
+| 1 | Liegezeit 8 bis 12 h | Q1, Q2, Q3, Q4 und Q27 geöffnet. **Bestätigt** |
+| 2 | Alte Gäste bis 10:30 Uhr von Bord, neue ab 11 Uhr | Q1, Q2 und Q3 geöffnet. **Bestätigt** für die USA |
+| 3 | 1,5 bis 2 Koffer je Gast | Q2, Q3 und Q4 geöffnet. **Bestätigt** |
+| 4 | Vorfläche 30 m | Q4 und Q4b geöffnet, unabhängig gestützt durch Auszug Q6 |
+| 5 | Terminal rund 1 m² je Gast | aus vier Terminals abgeleitet, passt zu Auszug Q5. Fläche Steinwerder in Q7 bestätigt |
+| 6 | 50 Schalter und 1.000 Sitze für 6.000 Gäste | Q4 geöffnet, durch Southampton bestätigt, Q29 geöffnet |
 | 7 | 51 % Auto, 34 % Bahn | Q10 geöffnet. **Eine Quelle,** aber der Hafen selbst |
-| 8 | 1.500 Parkplätze in Steinwerder | Auszüge vom Betreiber, der Stadt und dem Kreuzfahrtverband stimmen überein |
+| 8 | 1.500 Parkplätze in Steinwerder | Q7 geöffnet. **Bestätigt** |
 | 9 | 4,27 € je Gast, 0,24 € je BRZ | Q11 geöffnet. Summe passt auf 4 % zu R14 |
-| 10 | 15 Minuten Liegezeit in Puttgarden | Auszüge der Reederei und zweier Fahrplanseiten stimmen überein. Vermutlich derselbe Ursprung |
+| 10 | 15 Minuten Liegezeit einer Fähre | Auszüge der Reederei und zweier Portale, dazu unabhängig 15 Minuten im Schnitt bei Seattle (Auszug Q30b) |
+
+Dazu bestätigt: rund 10 Millionen Fahrgäste auf den Hafenfähren, jetzt vom Betreiber selbst [Q23b].
+
+**Weiterhin nur eine Quelle:** eine Sicherheitsspur je 1.000 Gäste [Q4].
 
 ## 17. Quellen
 
@@ -629,14 +777,15 @@ Alle abgerufen am 2026-12-28. „Auszug“ heißt: nur der Textausschnitt aus de
 | Q1 | [How Royal Caribbean turns cruise ships around](https://www.royalcaribbeanblog.com/2026/07/25/how-royal-caribbean-turns-cruise-ships-around) | Royal Caribbean Blog, 2026. Fanportal | Seite |
 | Q1b | [What happens on Turnaround Day](https://www.royalcaribbeanblog.com/2024/04/16/turnaround-day-cruise) | Royal Caribbean Blog, 2024. Fanportal | Auszug |
 | Q1c | [Embarkation day](https://www.royalcaribbeanblog.com/category/category/embarkation-day) | Royal Caribbean Blog. Fanportal | Auszug |
-| Q2 | [Cleaning up cruise ship for 6,000 new people](https://www.seattletimes.com/life/travel/cleaning-up-cruise-ship-for-6000-new-people-in-1-day/) | Seattle Times, 2015 | Auszug |
+| Q2 | [Cleaning up cruise ship for 6,000 new people](https://www.seattletimes.com/life/travel/cleaning-up-cruise-ship-for-6000-new-people-in-1-day/) | Seattle Times, 2015 | Seite |
 | Q2b | [Turnaround Day on Oasis of the Seas](https://cruises.scottsanfilippo.com/turnaround-day-on-the-worlds-largest-cruise-ship-oasis-of-the-seas) | Reiseblog. Schwache Quelle | Auszug |
-| Q3 | [Terminal 91 Cruise Facility](https://pcad.lib.washington.edu/building/9162) | Universität Washington, zitiert die Seattle Times von 2018 | Auszug |
+| Q3 | [Frenetic turnaround day in Seattle](https://www.seattletimes.com/business/cruise-turnaround-feature/) | Seattle Times, 2018 | Seite |
+| Q3b | [Terminal 91 Cruise Facility](https://pcad.lib.washington.edu/building/9162) | Universität Washington, zitiert die Seattle Times von 2018 | Auszug |
 | Q4 | [Cruise Terminal Planning and Design Code](https://www.redsea.gov.sa/sites/default/files/2025-07/Cruise%20Terminal%20Planning%20and%20Design%20Code%20-%20EN.pdf) | Saudi Red Sea Authority, 2025 | Seite, mittlerer Teil |
 | Q4b | [Cruise Terminals Planning and Design Code, erste Fassung](https://istitlaa.scbc.gov.sa/ar/tourism/redsea/ctpdc/Documents/Cruise%20Terminals%20Planning%20and%20Design%20Code.pdf) | Saudi Red Sea Authority, 2024 | Seite |
 | Q5 | [Major Findings, Kreuzfahrtstudie](https://www.tourism.gov.hk/resources/sc_chi/paperreport_doc/consultancy/2005-11-03/Major_findings.pdf) | Tourismusbehörde Hongkong, 2004 | Auszug |
 | Q6 | [Guidelines for building cruise terminals](https://www.seatrade-cruise.com/ports-destinations/first-study-on-guidelines-for-building-cruise-terminals-unveiled-by-port-of-barcelona) | Seatrade Cruise über Hafen Barcelona und PIANC, 2024. Fachpresse | Auszug |
-| Q7 | [Terminals](https://www.cruisegate-hamburg.de/terminals/) | Cruise Gate Hamburg, Betreiber | Auszug |
+| Q7 | [Terminals](https://www.cruisegate-hamburg.de/terminals/) | Cruise Gate Hamburg, Betreiber | Seite |
 | Q7b | [Cruise Center Steinwerder](https://www.hamburg.de/tourismus/hamburger-hafen/kreuzfahrtschiffe/hamburg-cruise-center-steinwerder-342882) | hamburg.de | Auszug |
 | Q7c | [Cruise Center Steinwerder](https://www.architektenstern.de/projekte/cruise-center-steinwerder/) | Architekturbüro | Auszug |
 | Q7d | [Schiffe, Terminals und mehr](https://www.hamburgcruise.net/schiffe-terminals-mehr/) | Hamburg Cruise Net e. V., 2026 | Auszug |
@@ -683,6 +832,7 @@ Alle abgerufen am 2026-12-28. „Auszug“ heißt: nur der Textausschnitt aus de
 | Q22c | [Welches Schiff an welcher Brücke](https://hamburg-rundfahrten.de/anleger/landungsbruecken/) | Reiseportal, 2026 | Auszug |
 | Q22d | [Landungsbrücken Hamburg](https://www.kult-kieztouren.de/landungsbrucken-hamburg/) | Tourenanbieter, 2026 | Auszug |
 | Q23 | [HADAG](https://de.m.wikipedia.org/wiki/HADAG_Seetouristik_und_F%C3%A4hrdienst) | Wikipedia. Schwache Quelle | Auszug |
+| Q23b | [Einschränkungen im Fährbetrieb](https://hadag.de/site/assets/files/3438/20260109_einschraenkungen_im_faehrbetrieb_hadag.pdf) | HADAG, Betreiber, Januar 2026 | Auszug |
 | Q24 | [Cap San Diego](https://de.wikipedia.org/wiki/Cap_San_Diego) | Wikipedia. Schwache Quelle | Auszug |
 | Q24b | [Cap San Diego in der Werft](https://www.nord24.de/nachrichten/cap-san-diego-in-der-werft-ohne-ehrenamtliche-geht-nichts-358295.html) | nord24, 2026 | Auszug |
 | Q24c | [Museumsschiffe in Hamburg](https://www.hamburg-magazin.de/artikel/museumsschiffe-in-hamburg) | Hamburg Magazin | Auszug |
@@ -691,3 +841,37 @@ Alle abgerufen am 2026-12-28. „Auszug“ heißt: nur der Textausschnitt aus de
 | Q25b | [2.5 Hours in Customs Line](https://travel.yahoo.com/cruises/articles/2-5-hours-customs-line-202016746.html) | Yahoo Travel, 2026 | Auszug |
 | Q25c | [How to Avoid Long Lines](https://cruisechaos.com/1169/how-to-avoid-long-lines-on-a-cruise/) | Reiseportal, 2026. Zitiert die US-Grenzbehörde | Auszug |
 | Q26 | [Kreuzfahrten ab Kiel](https://ahoiradar.com/haefen/kiel/) | Buchungsportal, 2026 | Auszug |
+| Q27 | [Cruise Terminal Design and Equipment](https://porteconomicsmanagement.org/pemp/contents/part7_1/cruise-terminal-design-equipment/) | Port Economics, Management and Policy, Lehrbuch | Seite |
+| Q28 | [Terminal 16 opens](https://www.cruisemapper.com/news/15487-galveston-terminal-16-opens), [Houston Public Media](https://www.houstonpublicmedia.org/articles/news/local/galveston/2025/11/18/536518/galveston-debuts-new-156m-cruise-terminal-with-msc-seascape-first-to-set-sail/), [Yahoo](https://www.yahoo.com/news/articles/port-galveston-opens-156m-terminal-222107086.html), [Parkhaus](https://www.galvnews.com/news/parking-garage-rises-at-port-of-galvestons-fourth-cruise-terminal/article_afe53aef-15a8-5484-b981-44589aadd7c5.html) | Presse, 2024 und 2025 | Auszug |
+| Q28b | [Passenger bridges arrive](https://www.galvnews.com/news/passenger-bridges-for-new-cruise-terminal-arrive-at-port-of-galveston/article_39032fe8-516f-574d-8a91-4970b03cf48b.html) | Galveston County Daily News, 2025 | Auszug |
+| Q28c | [Capital plan through 2044](https://www.galvnews.com/news/port-of-galveston-outlines-889-million-capital-plan-through-2044/article_f67273c5-1cd9-55a2-83b2-9eacf1ed9e61.html) | Galveston County Daily News, 2025 | Auszug |
+| Q29 | [Southampton](https://www.cruisebritain.org/ports/southampton/?pdf=194) | Cruise Britain, Verband | Seite |
+| Q29b | [Leisure Car Parking, Vorlage](https://www.southampton.gov.uk/moderngov/documents/s72495/Leisure%20Car%20Parking%20Panel%20Report%20Map.pdf) | Stadt Southampton, 2024 | Auszug, Öffnen gescheitert |
+| Q30 | [Capacity Concepts: Vehicle Ferries](https://nap.nationalacademies.org/read/26748/chapter/6) | US-Akademien der Wissenschaften, Handbuch für Fähren | Seite |
+| Q30b | [Fauntleroy Ferry Terminal](https://wsdot.wa.gov/sites/default/files/2024-04/Fauntleroy%20Ferry%20Terminal%20Purpose%20and%20Need.pdf) | Verkehrsministerium Washington, 2024 | Auszug |
+| Q30c | [Terminal Design Manual, Kapitel 410](https://wsdot.wa.gov/publications/manuals/fulltext/m3082/410.pdf) | Verkehrsministerium Washington, 2025 | Auszug |
+| Q30d | [Terminal Design Manual, Kapitel 510](https://wsdot.wa.gov/publications/manuals/fulltext/M3082/510.pdf) | Verkehrsministerium Washington, 2025 | Auszug |
+| Q31 | [Cruise Ship Tender Boats](https://www.cruisemummy.co.uk/cruise-ship-tender-boats/) | Reiseblog, 2026. Schwache Quelle | Auszug |
+| Q31b | [Cruise Tender Ports](https://www.idyllicpursuit.com/7-cruise-ports-where-the-ship-cant-dock-and-you-ride-a-tender-boat-ashore/) | Reiseportal, 2026. Schwache Quelle | Auszug |
+| Q31c | [What Is a Tender Port](https://cruiseportadvisor.com/what-is-a-tender-port-on-a-cruise/) | Reiseportal, 2026. Schwache Quelle | Auszug |
+| Q31d | [How long at a tender port?](https://boards.cruisecritic.com/topic/582501-how-long-does-it-take-to-get-off-the-ship-at-a-tender-port/) | Forum. Schwache Quelle | Auszug |
+| Q32 | [Neue Anlegestelle in Köln](https://www.ingbuero-schumacher.de/aktuelles/neue-schwimmende-anlegestelle-fuer-flusskreuzfahrtschiffe-in-koeln-eroeffnet/) | Ingenieurbüro Schumacher, Planer | Auszug |
+| Q32b | [Flusskreuzfahrt ab Köln](https://www.flusskreuzfahrt-vergleich.de/rhein/koeln/) | Vergleichsportal, 2026 | Auszug |
+| Q32c | [Binnenhäfen für Flusskreuzfahrt](https://www.hafen-parken.de/aktuelles/deutsche-binnenhaefen-flusskreuzfahrt-check/) | Parkplatzportal, 2026 | Auszug |
+| Q32d | [Landebrücke Köln](https://www.eichberger-landebruecken.de/), [Passau-Racklau](https://www.globus-group.de/liegestellen) | Betreiber der Anleger | Auszug |
+| Q33 | [Barkassen](https://www.kdwupper.de/barkassen.html) | Fotoseite, um 2016. Schwache Quelle | Auszug |
+| Q33b | [Saisonstart bei Barkassen-Meyer](https://www.hafen-hamburg.de/de/presse/news/saisonstart-bei-barkassen-meyer-im-hafen/) | Hafen Hamburg Marketing, 2025 | Auszug |
+| Q33c | [Rundfahrt Hafen Hamburg](https://www.barkassen-ehlers.de/hafenrundfahrt-hamburg/) | Barkassen-Centrale Ehlers, Betreiber | Auszug |
+| Q33d | [Hafenrundfahrten Hamburg](https://www.hamburg.de/tourismus/hamburg-erkunden/hafenrundfahrt/hafenrundfahrten-hamburg-309396) | hamburg.de, 2026 | Auszug |
+| Q34 | [25 Millionen Besucher](https://www.elbphilharmonie.de/de/presse/25millionen) | Elbphilharmonie, 2025 | Auszug |
+| Q34b | [2,2 Millionen Besucher auf der Plaza](https://www.radiohamburg.de/aktuelles/hamburg/22-Millionen-Besucher-auf-der-Elbphilharmonie-Plaza-id1607732.html) | Radio Hamburg, 2026 | Auszug |
+| Q35 | [Clean Cruise Shipping](https://www.mdpi.com/2071-1050/14/9/5002) | Fachaufsatz, Sustainability, 2022 | Auszug |
+| Q35b | [Environmental policies in Cruise Ports](https://spoudai.org/index.php/journal/article/download/155/138/433) | Fachaufsatz, SPOUDAI | Auszug |
+| Q35c | [Waste reception in the Med](https://www.researchgate.net/publication/321099034_Environmental_policies_and_practices_in_Cruise_Ports_Waste_reception_facilities_in_the_Med) | derselbe Aufsatz, ResearchGate | Auszug |
+| Q36 | [Busiest Cruise Ports](https://www.photos4travel.com/resources-tools/busiest-cruise-ports-in-the-world) | Reiseportal, 2026. Schwache Quelle | Auszug |
+| Q37 | [Safety and Emergency Limitations](https://www.portofdover.com/port-information/operating-safety-limitations/), [General Directions](https://www.portofdover.com/wp-content/uploads/2024/02/Section-01-General-Directions-1.pdf) | Hafen Dover | Auszug |
+| Q37b | [Berthing at the City of Liverpool Cruise Terminal](https://www.peelports.com/media/xlkci3ln/ldg07-guidelines-for-vessels-berthing-at-the-city-of-liverpool-cruise-terminal.pdf) | Mersey Docks and Harbour Company | Auszug |
+| Q37c | [Sir Baniyas Island Cruise Procedures](https://ppa.adnoc.ae/-/media/ppa/files/forms/2025/12-sir-baniyas-island-cruise-vessel-procedures.ashx) | Petroleum Ports Authority, Abu Dhabi, 2025 | Auszug |
+| Q37d | [Why the Wind Won](https://cruisechaos.com/2113/royal-caribbean-cruise-to-nowhere-wind-bahamas/) | Reiseportal, 2026 | Auszug |
+| Q38 | [Why the porters?](https://boards.cruisecritic.com/topic/766144-why-the-porters/page/2/) | Forum, um 2008. Schwache Quelle | Auszug |
+| Q38b | [Stevedore and Rope Handling Services](https://www.find-tender.service.gov.uk/Notice/032834-2022) | Stadt Liverpool, Ausschreibung, 2022 | Seite |
