@@ -20,7 +20,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R04 | Vergleichsspiele: Zeit, Geld, Pleite, Mehrspieler | 1 | fertig, Lücken in Abschnitt 15 | [R04-vergleichsspiele.md](R04-vergleichsspiele.md) |
 | R05 | Technik: Engine, Simulation, Mehrspieler, Workshop | 1 | fertig nach zwei Durchgängen, der Rest braucht Messungen (Abschnitt 11) | [R05-technik.md](R05-technik.md) |
 | R06 | Flüssiggut und Gas | 2 | erster Durchgang abgelegt, zweiter nötig: Gegenprobe und Lücken in Abschnitt 16 | [R06-fluessiggut-und-gas.md](R06-fluessiggut-und-gas.md) |
-| R07 | RoRo, Autos, Fähren | 2 | fertig nach einem Durchgang, Gegenprobe teilweise, Lücken in Abschnitt 16 | [R07-roro-autos-faehren.md](R07-roro-autos-faehren.md) |
+| R07 | RoRo, Autos, Fähren | 2 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R07-roro-autos-faehren.md](R07-roro-autos-faehren.md) |
 | R08 | Stückgut, Stahl, Holz, Schwerlast, Schrott | 2 | fertig, Gegenprobe teilweise, zweiter Durchgang in Abschnitt 16 beschrieben | [R08-stueckgut-schwerlast-schrott.md](R08-stueckgut-schwerlast-schrott.md) |
 | R09 | Passagiere: Kreuzfahrt, Fähre, Tourismus | 2 | erster Durchgang fertig, Gegenprobe teilweise, Lücken in Abschnitt 16 | [R09-passagiere.md](R09-passagiere.md) |
 | R10 | Schiff als Kunde: Werft, Yachthafen, Marine, Behörden | 2 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R10-schiff-als-kunde.md](R10-schiff-als-kunde.md) |
