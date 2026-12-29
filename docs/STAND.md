@@ -28,7 +28,8 @@ Ideen, die Leon in Claude Code erwähnt, werden nur notiert und nicht gleich geb
 | 1 Grundgerüst | Karte 2 × 2 km, freie Kamera, Uhr, vier Tempostufen, Speichern | gefällt sehr |
 | 2 Der erste Container | Schiff, Mobilkran, Zugmaschine, Reach Stacker, Lkw, Verkehr, Licht bei Nacht | Tempo passt |
 | 3 Kluge Planung | zwei Liegeplätze, vier Blöcke, Stapeln nach Abholzeit, Wartegründe bis zur Ursache | erst drei Mängel, nach der Überarbeitung „erstmal klug“ |
-| 4 Kies | dritter Liegeplatz mit Greifer, Halde, Radlader und Kippern, läuft neben den Containern | gebaut am 2026-12-29, Urteil steht aus |
+| 4 Kies | dritter Liegeplatz mit Greifer, Halde, Radlader und Kippern, läuft neben den Containern | passt |
+| 5 Selbst bauen | in Arbeit | |
 
 ### Etappe 4 im Einzelnen
 
@@ -55,7 +56,5 @@ Erkenntnisse, die auch für Konzept und Research zählen:
 ## Offen für den Projektchat
 
 - Die fünf Punkte in [DEMO.md](DEMO.md), Abschnitt 4. Keiner hält Etappe 5 auf.
-- Hat fehlendes Licht Folgen für den Betrieb? (Konzept, Abschnitt 12, Punkt 12) Gebraucht vor Etappe 5.
-- Sollen eigene Tore, Namen für alles und mehrere Straßenanschlüsse schon in Etappe 5 kommen? (Vorschlag in DEMO.md, Abschnitt 6)
 - R18, der Gesamtkatalog der Fahrzeuge und Geräte. Gebraucht erst für die endgültigen Modelle.
 - Ein schwächerer Rechner zum Messen, etwa RTX 2060 und 8 GB.

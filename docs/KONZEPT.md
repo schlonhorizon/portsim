@@ -357,6 +357,14 @@ Leons Fragen zu den Abläufen in echten Häfen sind in [R19](research/R19-fuhrpa
 - **Aufteilung:** Ideen, Research und Konzept im Projektchat, die Demo in Claude Code. Der Stand steht für beide in [STAND.md](STAND.md).
 - **Fahrzeuge und Bodentexturen** entstehen später über einen festgelegten Ablauf, am besten wahrscheinlich mit ChatGPT. Was die Demo jetzt zeigt, ist Platzhalter.
 
+### Nach dem Probieren von Etappe 4, 2026-12-29 (Leon)
+
+**Entschieden**
+
+- **Etappe 4 passt,** es geht weiter mit Etappe 5.
+- **In Etappe 5 kommen dazu:** Tore selbst setzen, eigene Namen für alles Gebaute und eigene Straßen bis zum Kartenrand als weitere Anschlüsse. Schranken in verschiedenen Größen folgen später.
+- **Licht hat keine Folgen für den Betrieb.** Ein dunkles Gelände sieht dunkel aus, sonst passiert nichts.
+
 **Beispiel aus einem Zeitraffer, den Leon gesehen hat** (Auckland, Fergusson-Terminal). Es ist eines von vielen Verfahren:
 
 1. Das Schiff kommt an einen leeren Kai, ohne Kran und ohne Fahrzeug. Schlepper drücken es heran.
@@ -398,7 +406,7 @@ Diese Knappheit muss von Anfang an spürbar sein. Ohne sie wäre es nur ein Bauk
 
 - **Frei platzieren mit Einrasten.** Gebäude und Kräne rasten an Kaikanten, Straßen und Nachbarn ein, das lässt sich abschalten. Straßen und Gleise werden als Kurven gezogen.
 - **Zonen** bekommen Ladungsart und Regeln (Containerstapel, Schüttgut, Autos, Tanks). Stapel, Fahrgassen und Markierungen entstehen automatisch. Einzelheiten unter „Zonen und Terminals“.
-- **Zwei Ebenen von Detail.** Funktional zählt, was den Ablauf verändert: Kaie, Kräne, Zonen, Wege, Weichen, Tore. Zäune, Licht, Bäume, Schilder und Parkplätze sind Gestaltung ohne Pflicht. Ob fehlendes Licht Folgen hat, ist seit 2026-12-29 offen (Abschnitt 12, Punkt 12).
+- **Zwei Ebenen von Detail.** Funktional zählt, was den Ablauf verändert: Kaie, Kräne, Zonen, Wege, Weichen, Tore. Zäune, Licht, Bäume, Schilder und Parkplätze sind Gestaltung ohne Pflicht. Fehlendes Licht hat keine Folgen für den Betrieb (Leon, 2026-12-29).
 - **Kai ohne feste Plätze (entschieden 2026-12-27).** Man zieht eine Kaimauer und gibt ihr Eigenschaften: Tiefe, Ausrüstung, erlaubte Ladung, Vorrang für bestimmte Reedereien. Jedes Schiff belegt darauf seine Länge plus Abstand, die Planung schiebt die Schiffe selbst zusammen. Der Spieler sieht das als Liegeplan und kann Abschnitte reservieren. Wegen der Abstände passen auf 400 m eher vier als fünf 80-m-Schiffe.
 - **Umbauen muss leicht gehen:** verschieben, Bereiche kopieren, erst planen und dann bauen lassen.
 
@@ -1050,7 +1058,7 @@ Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung b
 9. **Schiffe:** Reicht ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
 10. **Umwelt:** In welcher Form?
 11. **Name.**
-12. **Licht:** Hat ein dunkles Gelände Folgen für den Betrieb? 💬 Vorschlag: nein, es sieht nur dunkel aus. Schönes Bauen soll Spaß machen und keine Pflicht sein.
+12. **Licht:** entschieden am 2026-12-29. Ein dunkles Gelände sieht nur dunkel aus.
 13. **Pausen und Schichten:** Gilt der Vorschlag in Abschnitt 4 („Warten, Ausweichen, Pausen“)? Nötig erst nach der Demo.
 
 ## 13. Ähnliche Spiele
