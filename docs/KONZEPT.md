@@ -293,6 +293,12 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 - **Abriss mit Inhalt:** vormerken, leeren, dann abreißen. Es geht nie etwas verloren, Leeres verschwindet sofort.
 - **Die drei technischen Tests dürfen starten.** Auftrag in [TESTS.md](TESTS.md). Das ist Wegwerfcode, Spielcode bleibt gesperrt.
 
+### Nachtrag zu den technischen Tests 2026-12-29 (Leon)
+
+**Entschieden**
+
+- **Test 1 „Bild“ gilt als bestanden.** Der Vergleich in Unity entfällt. Messwerte, auch die erste Messung mit einem knapp verfehlten Grenzwert, stehen in [ERGEBNIS.md](../prototypen/04-technische-tests/ERGEBNIS.md).
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.

@@ -6,7 +6,7 @@
 
 | Test | Ergebnis |
 |---|---|
-| 1 Bild | **erste Messung nicht bestanden:** 4 von 5 Grenzwerten erfüllt, einer knapp verfehlt (2,03-fach statt höchstens 2-fach). **Wiederholung von Stufe B bestanden** (1,74-fach). Was zählt, entscheidet Leon |
+| 1 Bild | **bestanden,** entschieden von Leon am 2026-12-29. Die erste Messung verfehlte einen von 5 Grenzwerten knapp (2,03-fach statt höchstens 2-fach), die Wiederholung von Stufe B hielt ihn ein (1,74-fach) |
 | 2 Verkehr | noch nicht begonnen, wartet auf Leon |
 | 3 Gleiches Ergebnis | noch nicht begonnen, wartet auf Leon |
 
@@ -65,12 +65,14 @@ Alle Läufe stehen in [test1-bild/messwerte](test1-bild/messwerte).
 
 ## 4. Was das bedeutet
 
-💬 Alles in diesem Abschnitt ist Einschätzung und Vorschlag der KI, keine Entscheidung.
+**Entschieden von Leon (2026-12-29):** Test 1 gilt als bestanden, der Vergleich in Unity entfällt.
+
+💬 Alles Weitere in diesem Abschnitt ist Einschätzung und Vorschlag der KI, keine Entscheidung.
 
 - **Zeichnen ist nach dieser Szene kein Grund gegen Godot.** Bis zum Ziel von 6 ms bleibt bei Stufe A viel Luft. Nach der Faustregel aus R05 würde auch eine RTX 2060 reichen. Gemessen ist das nicht, ein echter Mindestrechner fehlt weiter.
 - **Fürs Fundament:** Containerlager von Anfang an in Blöcke teilen, jeder mit eigener Detailstufe. Jedes große Modell braucht drei Stufen.
 - **Für die Demo:** Lange Einzelbilder von Beginn an mitschreiben, nicht nur den Durchschnitt.
-- **Offene Entscheidung für Leon:** Zählt Test 1 mit der Wiederholung als bestanden? Vorschlag: ja, und der Vergleich in Unity entfällt. Die einzelnen langen Bilder bleiben als offener Punkt und werden in der Demo beobachtet.
+- **Einzelne lange Bilder** bleiben ein offener Punkt, die Ursache ist nicht geklärt. In der Demo weiter beobachten.
 
 ## 5. Selbst starten
 
