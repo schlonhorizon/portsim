@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 25 · 2026-12-29 · Arbeitstitel
+Entwurf 26 · 2026-12-29 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -302,6 +302,14 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 - **Fundament freigegeben.** [FUNDAMENT.md](FUNDAMENT.md), Fassung 2, gilt als Grundlage für die Demo. Wo es vom Konzept abweicht (dort Abschnitt 4), gilt das Fundament.
 - **Bauplan für die Demo freigegeben,** Spielcode ist damit erlaubt, Etappe für Etappe ([DEMO.md](DEMO.md)).
 
+### Nach dem Probieren von Etappe 1, 2026-12-29 (Leon)
+
+**Entschieden**
+
+- **Etappe 1 gefällt:** Kamera, Wasser, Schatten, Himmel und die Farben von Morgen- und Abendröte. Es läuft flüssig.
+- **Die Nacht bleibt so dunkel, wie sie ist.** „Häfen schlafen nicht“: Hell wird es durch die Beleuchtung, und um die kümmert sich der Spieler auf seinem Gelände.
+- **Automatisch erzeugte Gebäude und Flächen bringen eigenes Licht mit,** besonders Industrieanlagen und Grundstücke, die man anderen Firmen überlässt.
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.
@@ -334,7 +342,7 @@ Diese Knappheit muss von Anfang an spürbar sein. Ohne sie wäre es nur ein Bauk
 
 - **Frei platzieren mit Einrasten.** Gebäude und Kräne rasten an Kaikanten, Straßen und Nachbarn ein, das lässt sich abschalten. Straßen und Gleise werden als Kurven gezogen.
 - **Zonen** bekommen Ladungsart und Regeln (Containerstapel, Schüttgut, Autos, Tanks). Stapel, Fahrgassen und Markierungen entstehen automatisch. Einzelheiten unter „Zonen und Terminals“.
-- **Zwei Ebenen von Detail.** Funktional zählt, was den Ablauf verändert: Kaie, Kräne, Zonen, Wege, Weichen, Tore. Zäune, Licht, Bäume, Schilder und Parkplätze sind Gestaltung ohne Pflicht.
+- **Zwei Ebenen von Detail.** Funktional zählt, was den Ablauf verändert: Kaie, Kräne, Zonen, Wege, Weichen, Tore. Zäune, Licht, Bäume, Schilder und Parkplätze sind Gestaltung ohne Pflicht. Ob fehlendes Licht Folgen hat, ist seit 2026-12-29 offen (Abschnitt 12, Punkt 12).
 - **Kai ohne feste Plätze (entschieden 2026-12-27).** Man zieht eine Kaimauer und gibt ihr Eigenschaften: Tiefe, Ausrüstung, erlaubte Ladung, Vorrang für bestimmte Reedereien. Jedes Schiff belegt darauf seine Länge plus Abstand, die Planung schiebt die Schiffe selbst zusammen. Der Spieler sieht das als Liegeplan und kann Abschnitte reservieren. Wegen der Abstände passen auf 400 m eher vier als fünf 80-m-Schiffe.
 - **Umbauen muss leicht gehen:** verschieben, Bereiche kopieren, erst planen und dann bauen lassen.
 
@@ -743,6 +751,13 @@ Leitidee: klare, gut lesbare Formen, aber Oberflächen, denen man Arbeit ansieht
 
 Schicht 3 könnte aus dem Betrieb entstehen: Wo viele Lkw fahren, nutzt sich der Boden ab. Dann sieht man dem Hafen an, wo er arbeitet, und erkennt stark belastete Wege auch ohne Datenansicht.
 
+**Licht bei Nacht (💬 Vorschlag 2026-12-29, Grundsatz von Leon in Abschnitt 1):**
+
+- Zum Standard jedes Modells gehört, was daran leuchtet: Fahrzeuge, Krane, Schiffe, Gebäude mit Fenstern und Außenlampen.
+- Neue Zonen bekommen passende Lichtmasten als Teil der Grundausstattung. Man kann sie behalten, versetzen oder entfernen.
+- Fremde Betriebe beleuchten ihr Grundstück selbst, je nach Branche verschieden: eine Raffinerie mit vielen kleinen Lampen, eine Werft mit wenigen starken Flutern.
+- Ein- und ausgeschaltet wird von selbst mit der Dämmerung.
+
 **Schiffe:** Woran es bei einfachen Modellen meist hängt, und was der Standard deshalb verlangt:
 
 - geschwungener Rumpf mit echter Bug- und Heckform statt gerader Kanten
@@ -971,6 +986,7 @@ Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung b
 9. **Schiffe:** Reicht ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
 10. **Umwelt:** In welcher Form?
 11. **Name.**
+12. **Licht:** Hat ein dunkles Gelände Folgen für den Betrieb? 💬 Vorschlag: nein, es sieht nur dunkel aus. Schönes Bauen soll Spaß machen und keine Pflicht sein.
 
 ## 13. Ähnliche Spiele
 

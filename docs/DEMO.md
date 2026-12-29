@@ -95,6 +95,7 @@ Beim Abgleich mit dem Konzept passen fünf Dinge noch nicht zusammen. Keins davo
 | Die Planung wirkt dumm | Etappe 3 vor allem, was Zeit in Aussehen und Bauwerkzeuge steckt |
 | Der Umfang wächst | Neue Ideen kommen auf eine Liste für nach der Demo. Rein kommt nur, was eine der vier Fragen beantwortet |
 | Freies Bauen hat endlose Sonderfälle | erst gerade und schräge Linien, Kurven nur bei Straßen |
+| Viele Lampen bei Nacht kosten Bildzeit. Die technischen Tests haben das nicht gemessen | ab der ersten Etappe mit Lampen auch nachts messen. Ferne Lampen leuchten nur selbst, nur nahe erhellen den Boden |
 | Es läuft nur auf Leons Rechner | nach Etappe 3 und 8 auf einem schwächeren Rechner messen, etwa RTX 2060 und 8 GB. Dafür wird einer gesucht |
 
 ## 6. Bewusst nicht dabei
@@ -103,4 +104,4 @@ Bahn, Skilltree, Koop, Einführung, Hafenfunk, fremde Betriebe, Docks, Kredite, 
 
 ## 7. Wie es losgeht
 
-**Stand 2026-12-29:** Etappe 1 ist gebaut und wartet auf Leons Urteil (Anleitung: [spiel/README.md](../spiel/README.md)). Jede weitere Etappe startet, wenn Leon „weiter“ sagt. Welche gerade freigegeben ist, steht in `AGENTS.md`.
+**Stand 2026-12-29:** Etappe 1 ist gebaut und gefällt Leon (Anleitung: [spiel/README.md](../spiel/README.md)). Etappe 2 ist noch nicht freigegeben. Jede weitere Etappe startet, wenn Leon „weiter“ sagt. Welche gerade freigegeben ist, steht in `AGENTS.md`.
