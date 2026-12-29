@@ -29,7 +29,7 @@ Ideen, die Leon in Claude Code erwähnt, werden nur notiert und nicht gleich geb
 | 2 Der erste Container | Schiff, Mobilkran, Zugmaschine, Reach Stacker, Lkw, Verkehr, Licht bei Nacht | Tempo passt |
 | 3 Kluge Planung | zwei Liegeplätze, vier Blöcke, Stapeln nach Abholzeit, Wartegründe bis zur Ursache | erst drei Mängel, nach der Überarbeitung „erstmal klug“ |
 | 4 Kies | dritter Liegeplatz mit Greifer, Halde, Radlader und Kippern, läuft neben den Containern | passt |
-| 5 Selbst bauen | Straßen, Kaimauer, Terminal, Lager, Geräte, Tore und Licht selbst setzen, umbauen und abreißen, während der Hafen läuft | erste Fassung nicht spielbar, sie blieb beim Bauen hängen. Urteil zur zweiten steht aus |
+| 5 Selbst bauen | Straßen, Kaimauer, Terminal, Lager, Geräte, Tore und Licht selbst setzen, umbauen und abreißen, während der Hafen läuft | zweite Fassung läuft flüssiger, ist aber noch schwer spielbar: Ein eigener Hafen kam nicht zustande (2026-12-30) |
 
 ### Etappe 5, zweite Fassung
 
@@ -46,6 +46,33 @@ Leon hat die erste Fassung am 2026-12-29 probiert. Das wurde daraus:
 | Kaimauern nur gerade | bis zu 20 Punkte und 1.500 m Länge, auch kleine Vorsprünge und Nischen |
 
 **Hier wich der Code vom Konzept ab:** „Kai ohne feste Plätze“ ist seit 2026-12-27 entschieden. Die erste Fassung hatte trotzdem einen Liegeplatz je Kran und nannte das eine Vereinfachung. Das ist jetzt richtig gebaut. Noch nicht dabei sind Vorrang für Reedereien, reservierte Abschnitte und der Liegeplan zum Ansehen.
+
+### Was nach der zweiten Fassung folgt
+
+Leon hat sie am 2026-12-30 probiert. Sein Feedback steht im [Konzept](KONZEPT.md), Abschnitt 1. **Es gibt eine gemeinsame Ursache:** Im Code hängen Lager, Halde, Abstellplatz und Kran an einer geraden Straße, jeweils mit eigenen festen Abständen. Das Konzept sieht dagegen frei aufgezogene Teilflächen vor, deren Fahrwege von selbst entstehen. Die zweite Fassung hat das als Vereinfachung stehen lassen.
+
+| Was Leon erlebt hat | Ursache im Code |
+|---|---|
+| Kein Schiff legt an | Alles muss zugleich stimmen: 100 m gerade Kante, eine Straße 27 bis 52 m hinter der Kante mit 71 m freiem Stück, dazu Lager, Abstellplatz und Wege. Das meiste meldet das Spiel erst, wenn der Kran schon steht |
+| Halde und Straße passen nicht zusammen | Der Mobilkran braucht die Straße rund 32 m hinter der Kante, die Halde rund 88 m |
+| Lager mit nur zwei Reihen | Bis zu 14 gehen, aber für vier muss man die Maus rund 50 m von der Straße wegziehen. Das sagt niemand |
+| Abstellplatz nur in einer Reihe | Mehrere Reihen gibt es nur im fertigen Hafen, das Werkzeug dafür fehlt |
+| Wenige Krane | 72 m Abstand, weil jeder seine eigene Haltespur bekommt. Mit dem Schwenkbereich hat es nichts zu tun |
+| Kies nur über die Halde | Direkt in den Kipper ist nicht gebaut |
+
+**Warum es nicht auffiel:** Der automatische Bautest kennt alle Abstände schon. Er prüft, ob ein richtiger Bauplan funktioniert, aber nicht, ob jemand ohne Vorwissen darauf kommt.
+
+💬 **Vorschlag für die dritte Fassung** (Claude, 2026-12-30, noch nicht entschieden):
+
+1. **Das Terminal ist eine befahrbare Fläche.** Lager, Halde und Abstellplatz zieht man darin frei auf, in jeder Richtung und mit mehreren Reihen. Fahrwege entstehen von selbst und sind auf dem Boden zu sehen. Eine Straße braucht nur der Anschluss nach draußen, im Terminal ist sie freiwillig.
+2. **Straßen passen sich an, statt abzulehnen.** Nahe Kreuzungen wachsen zusammen, kurze Stücke sind erlaubt, das Straßenende ist schlicht. Abgelehnt wird nur, was wirklich nicht geht, zum Beispiel durch ein Gebäude oder Wasser.
+3. **Krane fahren am Kai entlang** zum Schiff. Man kauft so viele, wie nebeneinander passen. Vorher ist zu sehen, wie viele zugleich an einem Schiff arbeiten können.
+4. **Der Kai erklärt sich beim Ziehen:** Schiffsumriss an der Kante, dazu wie viele Schiffe passen und wie viele Meter bis zum nächsten fehlen.
+5. **Eine Liste zeigt den ganzen Weg der Ladung** vom Schiff bis zum Tor, von Anfang an, und was davon noch fehlt.
+6. **Fahrzeuge kauft man im Menü des Terminals.**
+7. **Kies geht auch direkt in den Kipper.** Die Halde wird zum Puffer, der das Schiff schneller macht. Bei Containern bleibt es vorerst beim Lager, weil ihre Lkw erst Stunden nach dem Schiff kommen.
+
+💬 **Woran es gemessen wird:** Jemand baut auf leerem Gelände ohne Anleitung einen Hafen, und das erste Schiff wird gelöscht.
 
 ### Etappe 5 im Einzelnen
 

@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 31 · 2026-12-29 · Arbeitstitel
+Entwurf 32 · 2026-12-30 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -384,6 +384,25 @@ Leons Fragen zu den Abläufen in echten Häfen sind in [R19](research/R19-fuhrpa
 - **Beim Bauen stärker an Cities: Skylines orientieren,** vor allem bei den Straßen. Es fühlt sich noch nicht flüssig an.
 - **Später, nicht in der Demo:** Straßentypen (einspurig, zweispurig, Einbahn, mit Laternen, mit Haltebuchten) und ein Werkzeug für Laternen am Straßenrand.
 - **Aussehen und Spielgefühl** sind noch weit von dem entfernt, wo Leon hinwill. Bisher ist es für ihn eine reine Tech-Demo.
+
+### Nach dem Probieren der zweiten Fassung von Etappe 5, 2026-12-30 (Leon)
+
+**Kommt dem Ziel näher, ist aber noch schwer spielbar und schwer zu testen**
+
+- **Ein eigener Hafen kam nicht zustande.** Kein Schiff konnte anlegen: Kaimauern zu kurz, Halden an der falschen Stelle. Das Spiel hat es beim Bauen nicht erklärt.
+- **Der Spieler muss wissen, was notwendig ist und wohin es gehört:** wie lang eine Kaikante für ein Schiff sein muss, wie viel Abstand zwischen Kai, Kran, Halde und Straße nötig ist, wo die Fahrzeuge fahren.
+- **Abstellplätze frei platzieren,** wie Parkplätze oder Parks in Cities: Skylines, und mit mehreren Reihen. Nicht nur an einer Straße und nur in einer Reihe.
+- **Fahrzeuge können über die ganzen Flächen fahren,** nicht nur auf Straßen. An Straßen halten sie sich trotzdem.
+- **Straßen docken überall glatt aneinander an.** Meldungen wie „zu nah an einer Kreuzung“ sollen weg. Der Kreisel am Ende jeder Straße stört.
+- **Zugmaschinen kauft man in einem Menü,** man setzt sie nicht auf die Karte.
+- **Krane sind die Entscheidung des Spielers,** auch zehn an 100 m Kai. Gibt es einen echten Grund für Abstand, etwa den Schwenkbereich, muss man ihn sehen.
+- **Warum eine Halde hinter den Kran muss** und er nicht direkt in den Lkw lädt, ist nicht einzusehen.
+- **Containerlager** wirkten weiter so, als gäbe es nur zwei Reihen.
+- **Gefällt:** das Abreißen ist besser, und Laternen übernehmen den Abstand der vorigen. Später soll man mehrere Laternen an einem Pfad entlang ziehen können.
+
+**Vorgabe für die Arbeit**
+
+- **Umfassender denken:** näher an den Vorgaben bleiben, das Ziel des ganzen Spiels im Kopf haben und überlegen, was Spieler für sinnvolle Entscheidungen brauchen. Nachfragen und Widerspruch sind erwünscht.
 
 ## 2. Worum es im Spiel geht
 
