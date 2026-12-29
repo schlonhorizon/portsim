@@ -13,15 +13,21 @@ public sealed class Welt
     private readonly List<Befehl> _verlauf = new();
     private string _hafenName;
 
-    public Welt(Einstellungen einstellungen, Karte karte)
+    /// <param name="plan">Der fertige Hafen, oder null für ein leeres Gelände.</param>
+    public Welt(Einstellungen einstellungen, Karte karte, Hafenplan? plan = null)
     {
         Uhr = new Uhr(einstellungen);
         Karte = karte;
         _hafenName = karte.Name;
+        if (plan == null) return;
+        foreach (var f in plan.Gelaende) karte.Forme(f);
+        Hafen = new Hafen(plan);
     }
 
     public Uhr Uhr { get; }
     public Karte Karte { get; }
+    /// <summary>Der laufende Betrieb. Null auf leerem Gelände.</summary>
+    public Hafen? Hafen { get; }
     public string HafenName => _hafenName;
 
     /// <summary>Alle ausgeführten Befehle in ihrer Reihenfolge. Damit lässt sich ein Spiel vom Anfang an nachspielen.</summary>
@@ -52,6 +58,7 @@ public sealed class Welt
     {
         FuehreAus();
         Uhr.Schritt();
+        Hafen?.Schritt(Uhr.Takt);
     }
 
     private string Wende(Befehl b)
@@ -85,6 +92,7 @@ public sealed class Welt
 
         a.Bereich("Hafen");
         a.Text(ref _hafenName);
+        Hafen?.Zustand(a);
 
         a.Bereich("Befehle");
         var wartend = new List<Befehl>(_wartend);

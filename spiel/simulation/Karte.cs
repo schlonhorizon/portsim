@@ -159,6 +159,17 @@ public sealed class Karte
         }
     }
 
+    /// <summary>Hebt ein Rechteck auf eine Höhe an oder baggert es so tief aus. Baggern macht nie flacher.</summary>
+    internal void Forme(Hafenplan.Flaeche f)
+    {
+        for (int j = Math.Max(0, (f.Y0 + Raster - 1) / Raster); j <= Math.Min(Punkte - 1, f.Y1 / Raster); j++)
+            for (int i = Math.Max(0, (f.X0 + Raster - 1) / Raster); i <= Math.Min(Punkte - 1, f.X1 / Raster); i++)
+            {
+                ref int h = ref _hoehen[j * Punkte + i];
+                h = f.Baggern ? Math.Min(h, f.Hoehe) : f.Hoehe;
+            }
+    }
+
     internal void Zustand(Ablage a)
     {
         a.Bereich("Gelände");

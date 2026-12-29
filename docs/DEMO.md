@@ -104,4 +104,4 @@ Bahn, Skilltree, Koop, Einführung, Hafenfunk, fremde Betriebe, Docks, Kredite, 
 
 ## 7. Wie es losgeht
 
-**Stand 2026-12-29:** Etappe 1 ist gebaut und gefällt Leon (Anleitung: [spiel/README.md](../spiel/README.md)). Etappe 2 ist noch nicht freigegeben. Jede weitere Etappe startet, wenn Leon „weiter“ sagt. Welche gerade freigegeben ist, steht in `AGENTS.md`.
+**Stand 2026-12-29:** Etappe 1 ist gebaut und gefällt Leon (Anleitung: [spiel/README.md](../spiel/README.md)). Etappe 2 ist gebaut, auf Leons Wunsch schon mit Lichtmasten und Scheinwerfern. Die Prüfung über 30 Spieltage ist bestanden, Leons Urteil zum Tempo steht noch aus. Jede weitere Etappe startet, wenn Leon „weiter“ sagt. Welche gerade freigegeben ist, steht in `AGENTS.md`.

@@ -33,6 +33,7 @@ public partial class Himmel : Node3D
             TonemapMode = Godot.Environment.ToneMapper.Agx,
             TonemapExposure = 1.15f,
             FogEnabled = true, FogMode = Godot.Environment.FogModeEnum.Exponential, FogDensity = 0.00016f, FogSkyAffect = 0, FogAerialPerspective = 0.6f,
+            GlowEnabled = true, GlowIntensity = 0.5f, GlowStrength = 0.9f, GlowBloom = 0, GlowHdrThreshold = 2.2f, GlowBlendMode = Godot.Environment.GlowBlendModeEnum.Additive,
             SsaoEnabled = true, SsaoRadius = 1.5f, SsaoIntensity = 1.4f,
         };
         AddChild(new WorldEnvironment { Environment = _umgebung });

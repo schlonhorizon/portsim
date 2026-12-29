@@ -20,8 +20,10 @@ probe() { # Name, erwarteter Text
   rm -rf "$ort"
 }
 probe Kommazahl "error PORTSIM01: Fehlerproben"  & a=$!
-probe Vergessen "FEHLER .*(Spielstand|Speichern)" & b=$!
-probe Tempo "FEHLER Stufe [34]: gleich wie Stufe 1" & c=$!
-for p in $a $b $c; do wait "$p" || fehler=1; done
+probe Vergessen "FEHLER .*Speichern" & b=$!
+probe Tempo "FEHLER .*Stufe [34]: gleich wie Stufe 1" & c=$!
+probe Verschwinden "FEHLER (Kein Container verschwindet|Die Simulation bricht ab)" & d=$!
+probe Kreuzung "FEHLER (Nie zwei auf Wegen|Fahrzeuge berühren|Enges Netz: kein Zusammenstoß)" & e=$!
+for p in $a $b $c $d $e; do wait "$p" || fehler=1; done
 [ $fehler -eq 0 ] && echo "ALLE PROBEN BESTANDEN"
 exit $fehler

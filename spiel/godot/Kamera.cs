@@ -1,3 +1,4 @@
+using System;
 using Godot;
 using Portsim.Simulation;
 
@@ -9,12 +10,19 @@ public partial class Kamera : Camera3D
     private const float Naechster = 3, Weitester = 4000, UeberBoden = 1.6f;
 
     private Karte _karte = null!;
-    private Vector3 _blick, _blickZiel;
+    private Vector3 _blick, _blickZiel, _versatz;
     private float _abstand, _abstandZiel, _gier, _gierZiel, _neigung, _neigungZiel;
+
+    /// <summary>Folgt diesem Punkt, bis jemand die Karte schiebt. Muss dafür in jedem Bild neu gesetzt werden.</summary>
+    public Vector3? Verfolgt { get; private set; }
+    /// <summary>Jemand hat die Karte von Hand geschoben und damit das Verfolgen beendet.</summary>
+    public Action? Losgelassen { get; set; }
 
     /// <summary>Gesperrt, solange das Menü offen ist.</summary>
     public bool Gesperrt { get; set; }
     public Vector3 Blick => _blickZiel;
+    /// <summary>Der Punkt, um den sich die Kamera gerade wirklich dreht.</summary>
+    public Vector3 Punkt => _blick;
     public float Abstand => _abstandZiel;
 
     public void Beginne(Karte karte)
@@ -25,16 +33,20 @@ public partial class Kamera : Camera3D
         Sofort();
     }
 
-    public void Uebersicht() => Stelle(new Vector3(0, 0, 20), 620, 12, 24);
+    public void Uebersicht() => Stelle(new Vector3(150, 0, 50), 330, 24, 26);
 
     /// <summary>Gier und Neigung in Grad. Gier 0 blickt nach Norden.</summary>
     public void Stelle(Vector3 blick, float abstand, float gier, float neigung)
     {
+        Verfolgt = null;
         _blickZiel = blick;
         _abstandZiel = abstand;
         _gierZiel = Mathf.DegToRad(gier);
         _neigungZiel = Mathf.DegToRad(neigung);
     }
+
+    /// <summary>Geht näher heran oder weiter weg, ohne den Blick zu drehen.</summary>
+    public void Naehere(float abstand) => _abstandZiel = Mathf.Clamp(abstand, Naechster, Weitester);
 
     public void Sofort()
     {
@@ -70,8 +82,20 @@ public partial class Kamera : Camera3D
 
     private void Neige(float um) => _neigungZiel = Mathf.Clamp(_neigungZiel + um, Mathf.DegToRad(-25), Mathf.DegToRad(89));
 
+    public void Verfolge(Vector3? punkt)
+    {
+        if (Verfolgt == null && punkt is { } p) _versatz = _blick - p;
+        if (Verfolgt != null && punkt == null) _blickZiel = _blick;
+        Verfolgt = punkt;
+    }
+
     private void Schiebe(float rechts, float vor)
     {
+        if (Verfolgt != null)
+        {
+            Verfolge(null);
+            Losgelassen?.Invoke();
+        }
         var nachVorn = new Vector3(-Mathf.Sin(_gierZiel), 0, -Mathf.Cos(_gierZiel));
         var nachRechts = new Vector3(-nachVorn.Z, 0, nachVorn.X);
         _blickZiel += nachRechts * rechts + nachVorn * vor;
@@ -85,6 +109,7 @@ public partial class Kamera : Camera3D
         float neu = Mathf.Clamp(_abstandZiel * mal, Naechster, Weitester);
         float anteil = 1 - neu / _abstandZiel;
         _abstandZiel = neu;
+        if (Verfolgt != null) return;
         var richtung = ProjectRayNormal(maus);
         if (richtung.Y > -0.03f) return;
         var treffer = GlobalPosition + richtung * ((_blick.Y - GlobalPosition.Y) / richtung.Y);
@@ -106,8 +131,18 @@ public partial class Kamera : Camera3D
             Neige(Achse(Key.R, Key.F) * 1.0f * d);
         }
         float g = 1 - Mathf.Exp(-14 * d);
-        _blickZiel.Y = _karte.Oberflaeche(_blickZiel.X, _blickZiel.Z);
-        _blick = _blick.Lerp(_blickZiel, g);
+        if (Verfolgt is { } punkt)
+        {
+            // Der Abstand zum Ziel schmilzt, das Ziel selbst darf beliebig schnell sein
+            _versatz *= Mathf.Exp(-5 * d);
+            _blickZiel = punkt;
+            _blick = punkt + _versatz;
+        }
+        else
+        {
+            _blickZiel.Y = _karte.Oberflaeche(_blickZiel.X, _blickZiel.Z);
+            _blick = _blick.Lerp(_blickZiel, g);
+        }
         _abstand = Mathf.Lerp(_abstand, _abstandZiel, g);
         _gier = Mathf.Lerp(_gier, _gierZiel, g);
         _neigung = Mathf.Lerp(_neigung, _neigungZiel, g);

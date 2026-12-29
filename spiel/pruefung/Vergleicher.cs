@@ -29,6 +29,7 @@ internal static class Vergleicher
         for (var t = typ; t != null && t != typeof(object); t = t.BaseType)
             foreach (var f in t.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
             {
+                if (f.IsDefined(typeof(Portsim.Simulation.NurHilfeAttribute))) continue; // entsteht in jedem Takt neu
                 if (typeof(Delegate).IsAssignableFrom(f.FieldType)) continue; // wer zuhört, gehört nicht zum Hafen
                 if (Unterschied(f.GetValue(a), f.GetValue(b), $"{ort}.{f.Name}") is { } u) return u;
             }

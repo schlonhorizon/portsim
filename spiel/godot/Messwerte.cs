@@ -12,7 +12,7 @@ public partial class Messwerte : Node
     private static readonly CultureInfo Deutsch = CultureInfo.GetCultureInfo("de-DE");
     private readonly double[] _bilder = new double[600];
     private int _anzahl, _naechstes;
-    private double _simMs, _laengstes, _seit;
+    private double _simMs, _bildMs, _laengstes, _seit;
     private long _takte;
     private string? _datei;
 
@@ -25,7 +25,7 @@ public partial class Messwerte : Node
             Directory.CreateDirectory(ordner);
             foreach (string alt in Directory.GetFiles(ordner, "messwerte-*.csv").OrderDescending().Skip(9)) File.Delete(alt);
             _datei = Path.Combine(ordner, $"messwerte-{DateTime.Now:yyyy-MM-dd_HH-mm-ss}.csv");
-            File.WriteAllText(_datei, "Sekunde;Bild_ms;Langsamstes_Prozent_ms;Laengstes_ms;Simulation_ms_je_Sekunde;Takte;Arbeitsspeicher_MB;Grafikspeicher_MB\n");
+            File.WriteAllText(_datei, "Sekunde;Bild_ms;Langsamstes_Prozent_ms;Laengstes_ms;Simulation_ms_je_Sekunde;Hafenbild_ms_je_Sekunde;Takte;Arbeitsspeicher_MB;Grafikspeicher_MB\n");
         }
         catch (IOException) { _datei = null; }
     }
@@ -35,6 +35,9 @@ public partial class Messwerte : Node
         _simMs += ms;
         _takte += takte;
     }
+
+    /// <summary>Rechenzeit, um die bewegten Teile des Hafens zu stellen.</summary>
+    public void Hafenbild(double ms) => _bildMs += ms;
 
     public override void _Process(double delta)
     {
@@ -48,7 +51,7 @@ public partial class Messwerte : Node
         if ((int)(_seit * 2) != (int)(vorher * 2)) Schreibe(false);
         if (_seit < 10) return;
         Schreibe(true);
-        _seit = _simMs = _laengstes = 0;
+        _seit = _simMs = _bildMs = _laengstes = 0;
         _takte = 0;
     }
 
@@ -60,9 +63,9 @@ public partial class Messwerte : Node
         double speicher = System.Diagnostics.Process.GetCurrentProcess().WorkingSet64 / 1048576.0;
         double grafik = Performance.GetMonitor(Performance.Monitor.RenderVideoMemUsed) / 1048576.0;
         var fest = CultureInfo.InvariantCulture;
-        Anzeige = string.Create(Deutsch, $"{1000 / mittel:0} Bilder/s · {mittel:0.0} ms · langsamstes Prozent {langsam:0.0} ms\nSimulation {sim:0.00} ms je Sekunde\nSpeicher {speicher:0} MB · Grafik {grafik:0} MB");
+        Anzeige = string.Create(Deutsch, $"{1000 / mittel:0} Bilder/s · {mittel:0.0} ms · langsamstes Prozent {langsam:0.0} ms\nSimulation {sim:0.00} ms je Sekunde\nHafen zeichnen {_bildMs / Math.Max(0.001, _seit):0} ms je Sekunde\nSpeicher {speicher:0} MB · Grafik {grafik:0} MB");
         if (!inDatei || _datei == null) return;
-        try { File.AppendAllText(_datei, string.Create(fest, $"{Time.GetTicksMsec() / 1000};{mittel:0.00};{langsam:0.00};{_laengstes:0.00};{sim:0.000};{_takte};{speicher:0};{grafik:0}\n")); }
+        try { File.AppendAllText(_datei, string.Create(fest, $"{Time.GetTicksMsec() / 1000};{mittel:0.00};{langsam:0.00};{_laengstes:0.00};{sim:0.000};{_bildMs / Math.Max(0.001, _seit):0.0};{_takte};{speicher:0};{grafik:0}\n")); }
         catch (IOException) { _datei = null; }
     }
 }

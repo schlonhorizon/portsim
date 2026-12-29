@@ -1,0 +1,45 @@
+{
+  "hinweis": "Fertiger kleiner Hafen für Etappe 2. Strecken in Metern, x nach Osten, y nach Norden, Tempo in km/h. Straßen mit höherem rang haben Vorfahrt.",
+  "gelaende": [
+    { "von": [1000, 880], "bis": [1310, 1100], "hoehe": 4 },
+    { "von": [930, 740], "bis": [1330, 870], "hoehe": -8, "art": "baggern" }
+  ],
+  "kai": { "von": [1000, 870], "bis": [1310, 870] },
+  "knoten": {
+    "West": [-1500, 1300], "Einfahrt": [1155, 1300], "Ost": [3500, 1300],
+    "Nord": [1155, 1064], "NW": [1040, 1064], "NO": [1270, 1064],
+    "AW": [1040, 956], "AO": [1270, 956], "BW": [1040, 1010], "BO": [1270, 1010],
+    "KW": [1040, 902], "KO": [1270, 902]
+  },
+  "strassen": [
+    { "von": "West", "nach": "Einfahrt", "tempo": 50, "rang": 3 },
+    { "von": "Einfahrt", "nach": "Ost", "tempo": 50, "rang": 3 },
+    { "von": "Einfahrt", "nach": "Nord", "tempo": 30, "rang": 2 },
+    { "von": "NW", "nach": "Nord", "tempo": 30, "rang": 2 },
+    { "von": "Nord", "nach": "NO", "tempo": 30, "rang": 2 },
+    { "von": "NO", "nach": "BO", "tempo": 30, "rang": 2 },
+    { "von": "BO", "nach": "AO", "tempo": 30, "rang": 2 },
+    { "von": "NW", "nach": "BW", "tempo": 30, "rang": 2 },
+    { "von": "BW", "nach": "AW", "tempo": 30, "rang": 2 },
+    { "von": "AW", "nach": "KW", "tempo": 30, "rang": 2, "einbahn": true },
+    { "von": "KW", "nach": "KO", "tempo": 20, "rang": 1, "einbahn": true },
+    { "von": "KO", "nach": "AO", "tempo": 30, "rang": 2, "einbahn": true },
+    { "von": "AO", "nach": "AW", "tempo": 20, "rang": 1, "einbahn": true },
+    { "von": "BO", "nach": "BW", "tempo": 20, "rang": 1, "einbahn": true }
+  ],
+  "fahrzeugarten": [
+    { "name": "Zugmaschine", "laenge": 15.5, "containermitte": 9.2, "tempo": 30, "beschleunigung": 0.9 },
+    { "name": "Lkw", "laenge": 16.5, "containermitte": 10.2, "tempo": 60, "beschleunigung": 0.8 }
+  ],
+  "zugmaschinen": 3,
+  "tor": { "strasse": ["Einfahrt", "Nord"], "halt": 90, "abfertigung_s": 40, "lkw_je_block": 2 },
+  "kran": { "ort": [1155, 884], "strasse": ["KW", "KO"], "uebergabe_x": 1155 },
+  "bloecke": [
+    { "name": "A", "strasse": ["AO", "AW"], "seite": 1, "erste_bucht_x": 1078, "buchten": 13, "lagen": 3 },
+    { "name": "B", "strasse": ["BO", "BW"], "seite": -1, "erste_bucht_x": 1078, "buchten": 13, "lagen": 3 }
+  ],
+  "umstapelreserve": 6,
+  "schiffsweg": { "start": [900, -2600], "bogen_ab_y": 600, "liegelinie_y": 800, "liegeplatz": [1155, 861], "ende_x": 1400, "warteplatz_y": 250 },
+  "schiff": { "laenge": 100, "breite": 16, "tiefgang": 5.2, "namen": ["Nordlicht", "Seeschwalbe", "Kormoran"], "buchten": 5, "reihen": 5, "lagen": 4, "erste_bucht": -18.4, "buchtabstand": 13.2 },
+  "fahrplan": { "abstand_h": 6, "streuung_min": 50, "container_von": 30, "container_bis": 42, "lagerdauer_h_von": 2, "lagerdauer_h_bis": 14 }
+}

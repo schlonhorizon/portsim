@@ -14,6 +14,10 @@ public partial class Oberflaeche : CanvasLayer
     private readonly List<Button> _stufen = new();
     private Control _wurzel = null!, _menue = null!, _hilfe = null!;
     private PanelContainer _messKasten = null!;
+    private PanelContainer _auskunft = null!;
+    private Label _titel = null!, _unter = null!, _lage = null!;
+    private GridContainer _zeilen = null!;
+    private Button _folgen = null!;
     private Label _name = null!, _datum = null!, _uhrzeit = null!, _messung = null!, _langsam = null!;
     private VBoxContainer _meldungen = null!, _seite = null!;
     private Haupt _haupt = null!;
@@ -41,6 +45,7 @@ public partial class Oberflaeche : CanvasLayer
         _messKasten.AddChild(_messung);
         Verankere(_messKasten, Control.LayoutPreset.TopLeft, 16);
 
+        Auskunftskasten();
         _menue = new ColorRect { Color = new Color(0, 0, 0, 0.45f), Visible = false };
         _menue.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         _wurzel.AddChild(_menue);
@@ -59,6 +64,9 @@ public partial class Oberflaeche : CanvasLayer
         "Drehen, neigen     rechte Maustaste ziehen, Q E und R F\n" +
         "Zoomen             Mausrad\n" +
         "Übersicht          Pos1\n" +
+        "Anklicken          linke Maustaste\n" +
+        "Angeklicktem folgen  V\n" +
+        "Container folgen   N nimmt den nächsten vom Schiff\n" +
         "Tempo              1 2 3 4, Leertaste für Pause\n" +
         "Raster             G\n" +
         "Schnell speichern  F5, laden F9\n" +
@@ -115,6 +123,62 @@ public partial class Oberflaeche : CanvasLayer
         if (_langsam.Visible) _langsam.Text = $"Der Rechner schafft gerade nur {echterFaktor}-fach statt {faktor}-fach";
     }
 
+    private void Auskunftskasten()
+    {
+        _auskunft = new PanelContainer { Visible = false, CustomMinimumSize = new Vector2(400, 0) };
+        Verankere(_auskunft, Control.LayoutPreset.TopRight, 16);
+        var spalte = new VBoxContainer();
+        spalte.AddThemeConstantOverride("separation", 8);
+        _auskunft.AddChild(spalte);
+        _titel = new Label();
+        _titel.AddThemeFontSizeOverride("font_size", 22);
+        spalte.AddChild(_titel);
+        _unter = new Label();
+        _unter.AddThemeColorOverride("font_color", Leise);
+        spalte.AddChild(_unter);
+        _zeilen = new GridContainer { Columns = 2 };
+        _zeilen.AddThemeConstantOverride("h_separation", 16);
+        spalte.AddChild(_zeilen);
+        // Platz für zwei Zeilen, damit der Kasten beim Wechsel nicht springt
+        _lage = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(368, 56), VerticalAlignment = VerticalAlignment.Center };
+        spalte.AddChild(_lage);
+        var reihe = new HBoxContainer();
+        reihe.AddThemeConstantOverride("separation", 8);
+        spalte.AddChild(reihe);
+        _folgen = new Button { Text = "Folgen", ToggleMode = true, FocusMode = Control.FocusModeEnum.None, CustomMinimumSize = new Vector2(0, 38), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, TooltipText = "Die Kamera bleibt dabei (Taste V)" };
+        _folgen.Pressed += () => _haupt.Folgt = _folgen.ButtonPressed;
+        reihe.AddChild(_folgen);
+        var zu = new Button { Text = "Schließen", FocusMode = Control.FocusModeEnum.None, CustomMinimumSize = new Vector2(0, 38), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, TooltipText = "Esc" };
+        zu.Pressed += () => _haupt.Waehle(default);
+        reihe.AddChild(zu);
+    }
+
+    internal void ZeigeAuskunft(Auskunft.Text? a, bool folgt, bool da)
+    {
+        _auskunft.Visible = a != null;
+        if (a == null) return;
+        var titel = a.Titel.Split('\n');
+        _titel.Text = titel[0];
+        _unter.Text = titel.Length > 1 ? titel[1] : "";
+        _unter.Visible = titel.Length > 1;
+        while (_zeilen.GetChildCount() < a.Zeilen.Count * 2)
+            _zeilen.AddChild(new Label { CustomMinimumSize = new Vector2(_zeilen.GetChildCount() % 2 == 0 ? 210 : 142, 0) });
+        for (int i = 0; i < _zeilen.GetChildCount(); i++)
+        {
+            var l = _zeilen.GetChild<Label>(i);
+            l.Visible = i < a.Zeilen.Count * 2;
+            if (!l.Visible) continue;
+            var (was, wert, jetzt) = a.Zeilen[i / 2];
+            // Die laufende Station ist am Zeichen zu erkennen, nicht nur an der Farbe
+            l.Text = i % 2 == 0 ? (jetzt ? "▸ " : "") + was : wert;
+            l.AddThemeColorOverride("font_color", jetzt ? Akzent : i % 2 == 0 ? Leise : Schrift);
+        }
+        _lage.Text = a.Lage;
+        _folgen.SetPressedNoSignal(folgt);
+        _folgen.Disabled = !da;
+        _auskunft.Size = _auskunft.Size with { Y = 0 };
+    }
+
     public void Melde(string text, bool problem = false)
     {
         var kasten = new PanelContainer { SizeFlagsHorizontal = Control.SizeFlags.ShrinkEnd, MouseFilter = Control.MouseFilterEnum.Ignore };
@@ -149,7 +213,7 @@ public partial class Oberflaeche : CanvasLayer
         _seite.AddChild(t);
     }
 
-    private Button Knopf(string text, Action tu, Container? wohin = null)
+    private Button Knopf(string text, Action tu, Godot.Container? wohin = null)
     {
         var k = new Button { Text = text, CustomMinimumSize = new Vector2(0, 42), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, Alignment = HorizontalAlignment.Left, ClipText = true };
         k.Pressed += tu;
@@ -230,7 +294,7 @@ public partial class Oberflaeche : CanvasLayer
     {
         _wurzel.AddChild(c);
         c.SetAnchorsAndOffsetsPreset(wo, Control.LayoutPresetMode.Minsize, abstand);
-        c.GrowHorizontal = wo is Control.LayoutPreset.CenterTop ? Control.GrowDirection.Both : wo is Control.LayoutPreset.BottomRight ? Control.GrowDirection.Begin : Control.GrowDirection.End;
+        c.GrowHorizontal = wo is Control.LayoutPreset.CenterTop ? Control.GrowDirection.Both : wo is Control.LayoutPreset.BottomRight or Control.LayoutPreset.TopRight ? Control.GrowDirection.Begin : Control.GrowDirection.End;
         c.GrowVertical = wo is Control.LayoutPreset.BottomLeft or Control.LayoutPreset.BottomRight ? Control.GrowDirection.Begin : Control.GrowDirection.End;
     }
 

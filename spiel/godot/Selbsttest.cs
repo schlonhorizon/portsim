@@ -4,11 +4,12 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Godot;
+using Portsim.Simulation;
 
 namespace Portsim.Bild;
 
 /// <summary>
-/// Bedient das Spiel von selbst über echte Tasten und Mausklicks und macht Bilder. Start mit: PORTSIM.exe -- --test=Ordner
+/// Bedient das Spiel von selbst über echte Tasten und Mausklicks und macht Bilder. Start mit: PORTSIM.exe -- --test=Ordner [--teil=bedienung|ansichten|reise|bildzeit]
 /// Alles landet in diesem Ordner, eigene Spielstände bleiben unberührt.
 /// </summary>
 public partial class Selbsttest(Haupt haupt) : Node
@@ -62,9 +63,11 @@ public partial class Selbsttest(Haupt haupt) : Node
         {
             Directory.CreateDirectory(haupt.Ordner);
             await Bilder(60);
-            await Bedienung();
-            await Ansichten();
-            await Bildzeit();
+            string? teil = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--teil="))?["--teil=".Length..];
+            if (teil is null or "bedienung") await Bedienung();
+            if (teil is null or "reise") await Reise();
+            if (teil is null or "ansichten") await Ansichten();
+            if (teil is null or "bildzeit") await Bildzeit();
         }
         catch (Exception e) { Pruefe("Selbsttest läuft durch", false, e.ToString()); }
         GD.Print(_fehler == 0 ? "SELBSTTEST BESTANDEN" : $"SELBSTTEST: {_fehler} FEHLER");
@@ -108,7 +111,7 @@ public partial class Selbsttest(Haupt haupt) : Node
         await Bild("02-ganz-weit");
         await Taste(Key.Home);
         await Sekunden(0.6);
-        Pruefe("Pos1 zeigt die Übersicht", Math.Abs(k.Abstand - 620) < 1);
+        Pruefe("Pos1 zeigt die Übersicht", Math.Abs(k.Abstand - 330) < 1);
 
         // Speichern, etwas ändern, laden
         await Taste(Key.Space);
@@ -149,31 +152,130 @@ public partial class Selbsttest(Haupt haupt) : Node
         Pruefe("F1 blendet die Hilfe aus", !haupt.Oberflaeche.HilfeOffen);
     }
 
-    /// <summary>Kamerafahrt über die ganze Karte auf höchster Stufe, ohne Bildsynchronisation. Grenzen vor der Messung festgelegt.</summary>
+    /// <summary>
+    /// Folgt einem Container vom Schiff bis zum Kartenrand, abwechselnd auf allen vier Stufen. In jedem Bild wird nachgemessen,
+    /// ob sich irgendetwas weiter bewegt hat, als es darf. Nur die Zeit im Lager wird übersprungen.
+    /// </summary>
+    private async Task Reise()
+    {
+        haupt.Oberflaeche.HilfeOffen = false;
+        await Taste(Key.N);
+        var was = haupt.Gewaehlt;
+        Pruefe("N wählt den nächsten Container und folgt ihm", was.Art == Sache.Container && haupt.Folgt);
+        if (was.Art != Sache.Container) return;
+        haupt.Stufe = 0;
+        while (haupt.Welt.Hafen!.Kran.Phase is Kranphase.Bereit) for (int i = 0; i < 120; i++) haupt.Vorspulen(1);
+        await Sekunden(1.5);
+        await Bild("20-reise-schiff");
+
+        var bild = new HashSet<Station>();
+        var stufen = new int[5];
+        double laengster = 0, abseits = 0;
+        int spruenge = 0, bilder = 0;
+        string sprung = "";
+        var alt = haupt.Orte();
+        double altZeit = haupt.GezeichneteSekunden;
+        ulong ab = Time.GetTicksUsec();
+        while (haupt.Welt.Hafen!.FindeContainer(was.Id) is { } c && Time.GetTicksUsec() - ab < 170_000_000)
+        {
+            if (c.Ort == Ort.Lager && c.Abholung - haupt.Welt.Uhr.Takt > 600)
+            {
+                if (bild.Add(Station.ImLager)) { haupt.Stufe = 1; await Bild("23-reise-lager"); }
+                haupt.Vorspulen((int)(c.Abholung - haupt.Welt.Uhr.Takt - 300));
+                await Bilder(2); // erst zeichnen lassen, dann wieder messen
+                alt = haupt.Orte();
+                altZeit = haupt.GezeichneteSekunden;
+            }
+            // Meist schnell, aber jede Stufe kommt auf jedem Abschnitt vor
+            long s = (long)((Time.GetTicksUsec() - ab) / 1_000_000);
+            haupt.Stufe = s % 12 < 1 ? 1 : s % 12 < 2 ? 2 : s % 12 < 4 ? 3 : 4;
+            foreach (var (station, name) in new[] { (Station.AmHaken, "21-reise-kran"), (Station.AufZugmaschine, "22-reise-zugmaschine"), (Station.AufLkw, "24-reise-lkw") })
+                if (c.Erreicht(station) >= 0 && haupt.Welt.Uhr.Takt - c.Erreicht(station) > 30 && bild.Add(station))
+                {
+                    int vorher = haupt.Stufe;
+                    haupt.Stufe = 1;
+                    await Sekunden(0.7);
+                    await Bild(name);
+                    haupt.Stufe = vorher;
+                    alt = haupt.Orte();
+                    altZeit = haupt.GezeichneteSekunden;
+                }
+            await Bilder(1);
+            var neu = haupt.Orte();
+            double zeit = haupt.GezeichneteSekunden;
+            bilder++;
+            stufen[haupt.Stufe]++;
+            foreach (var (wer, ort) in neu)
+            {
+                if (!alt.TryGetValue(wer, out var von)) continue;
+                double weg = von.DistanceTo(ort), darf = (zeit - altZeit) * 20 + 0.35;
+                laengster = Math.Max(laengster, weg - (zeit - altZeit) * 20);
+                if (weg <= darf) continue;
+                if (spruenge++ == 0) sprung = $"{wer} um {weg:0.0} m statt höchstens {darf:0.0} m, Takt {haupt.Welt.Uhr.Takt}";
+            }
+            if (haupt.Folgt && neu.TryGetValue(was, out var hier) && Time.GetTicksUsec() - ab > 2_000_000) abseits = Math.Max(abseits, haupt.Kamera.Punkt.DistanceTo(hier));
+            alt = neu;
+            altZeit = zeit;
+        }
+        Pruefe("Der Container verlässt die Karte", haupt.Welt.Hafen!.FindeContainer(was.Id) == null, $"nach {(Time.GetTicksUsec() - ab) / 1e6:0} s, {bilder} Bilder, je Stufe {string.Join(", ", stufen.Skip(1))}");
+        Pruefe("Nichts springt", spruenge == 0, spruenge == 0 ? $"größte Abweichung {Math.Max(0, laengster):0.00} m" : $"{spruenge}-mal, zuerst {sprung}");
+        Pruefe("Die Kamera bleibt am Container", abseits < 0.5, $"höchstens {abseits:0.00} m daneben");
+        await Bilder(3);
+        await Bild("25-reise-ende");
+        Pruefe("Danach folgt die Kamera nichts mehr, die Reise bleibt lesbar", !haupt.Folgt && haupt.Gewaehlt == was);
+        await Taste(Key.Escape);
+        Pruefe("Esc schließt die Auskunft", haupt.Gewaehlt.Art == Sache.Nichts && !haupt.Oberflaeche.MenueOffen);
+
+        // Jede Sache über einen echten Klick auf ihre Stelle im Bild
+        haupt.Stufe = 0;
+        foreach (var ziel in new[] { (Sache.Kran, 0), (Sache.Stapler, 0), (Sache.Fahrzeug, haupt.Welt.Hafen.Verkehr.Fahrzeuge[0].Id), (Sache.Container, haupt.Welt.Hafen.Container.First(c => c.Ort == Ort.Lager && haupt.Welt.Hafen.Hoehe(c.Halter, c.Bucht, c.Reihe) == c.Lage + 1).Id) })
+        {
+            var ort = haupt.Orte()[ziel];
+            haupt.Kamera.Stelle(ort with { Y = 4 }, 60, 20, 50);
+            haupt.Kamera.Sofort();
+            await Bilder(3);
+            var maus = haupt.Kamera.UnprojectPosition(ort) * GetWindow().ContentScaleFactor;
+            foreach (bool an in new[] { true, false })
+            {
+                Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = MouseButton.Left, Pressed = an, Position = maus, GlobalPosition = maus });
+                await Bilder(2);
+            }
+            Pruefe($"Klick trifft {ziel.Item1}", haupt.Gewaehlt == ziel, $"{haupt.Gewaehlt}");
+            await Bild($"26-klick-{ziel.Item1.ToString().ToLowerInvariant()}");
+        }
+        haupt.Waehle(default);
+    }
+
+    /// <summary>Kamerafahrt über den laufenden Hafen auf höchster Stufe, bei Tag und bei Nacht, ohne Bildsynchronisation. Grenzen vor der Messung festgelegt.</summary>
     private async Task Bildzeit()
     {
-        while (haupt.Welt.Uhr.Stunde != 12) haupt.EineStunde();
         haupt.Raster = false;
         haupt.Synchron = false;
-        haupt.Stufe = 4;
-        await Sekunden(2);
-        var zeiten = new List<double>();
-        ulong start = Time.GetTicksUsec(), letzte = start;
-        while (letzte - start < 12_000_000)
+        foreach (var (name, stunde) in new[] { ("am Tag", 12), ("in der Nacht", 23) })
         {
-            float t = (letzte - start) / 12_000_000f;
-            haupt.Kamera.Stelle(new Vector3(Mathf.Sin(t * Mathf.Tau) * 800, 0, Mathf.Cos(t * Mathf.Tau) * 300), Mathf.Lerp(1500, 20, Mathf.Sin(t * Mathf.Pi)), t * 360, 12 + 30 * (1 - Mathf.Sin(t * Mathf.Pi)));
-            haupt.Kamera.Sofort();
-            await Bilder(1);
-            ulong jetzt = Time.GetTicksUsec();
-            zeiten.Add((jetzt - letzte) / 1000.0);
-            letzte = jetzt;
+            // Mit Schiff am Kai, damit alles zu sehen ist
+            haupt.Vorspulen(1);
+            while (haupt.Welt.Uhr.Stunde != stunde || !haupt.Welt.Hafen!.Schiffe.Any(s => s.Phase == Schiffsphase.Loeschen && s.Ladung.Count > 15)) haupt.Vorspulen(400);
+            haupt.Stufe = 4;
+            await Sekunden(2);
+            var zeiten = new List<double>();
+            ulong start = Time.GetTicksUsec(), letzte = start;
+            while (letzte - start < 12_000_000)
+            {
+                float t = (letzte - start) / 12_000_000f;
+                haupt.Kamera.Stelle(new Vector3(155 + Mathf.Sin(t * Mathf.Tau) * 250, 0, 40 + Mathf.Cos(t * Mathf.Tau) * 120), Mathf.Lerp(1500, 25, Mathf.Sin(t * Mathf.Pi)), t * 360, 12 + 30 * (1 - Mathf.Sin(t * Mathf.Pi)));
+                haupt.Kamera.Sofort();
+                await Bilder(1);
+                ulong jetzt = Time.GetTicksUsec();
+                zeiten.Add((jetzt - letzte) / 1000.0);
+                letzte = jetzt;
+            }
+            zeiten.Sort();
+            double mittel = zeiten.Average(), langsam = zeiten.Skip(zeiten.Count * 99 / 100).Average();
+            Pruefe($"Bildzeit {name} im Mittel höchstens 6 ms", mittel <= 6, $"{mittel:0.00} ms bei {GetWindow().Size.X} × {GetWindow().Size.Y}, längstes Bild {zeiten[^1]:0.0} ms, {haupt.Welt.Hafen!.Container.Count} Container, {haupt.Welt.Hafen.Verkehr.Fahrzeuge.Count} Fahrzeuge");
+            Pruefe($"Langsamstes Prozent {name} höchstens 12 ms", langsam <= 12, $"{langsam:0.00} ms");
         }
-        zeiten.Sort();
-        double mittel = zeiten.Average(), langsam = zeiten.Skip(zeiten.Count * 99 / 100).Average();
         haupt.Synchron = true;
-        Pruefe("Bildzeit im Mittel höchstens 6 ms", mittel <= 6, $"{mittel:0.00} ms bei {GetWindow().Size.X} × {GetWindow().Size.Y}, langsamstes Prozent {langsam:0.00} ms, längstes {zeiten[^1]:0.0} ms");
-        Pruefe("Langsamstes Prozent höchstens 12 ms", langsam <= 12);
     }
 
     private async Task Ansichten()
@@ -181,20 +283,36 @@ public partial class Selbsttest(Haupt haupt) : Node
         var k = haupt.Kamera;
         haupt.Stufe = 0;
         await Taste(Key.F3);
-        async Task Um(int stunde) { while (haupt.Welt.Uhr.Stunde != stunde) haupt.EineStunde(); await Bilder(30); }
+        haupt.Oberflaeche.HilfeOffen = false;
+        // Bis zur gewünschten Stunde, und zwar mit Schiff am Kai und Arbeit am Kran
+        async Task Um(int stunde)
+        {
+            var h = haupt.Welt.Hafen!;
+            while (haupt.Welt.Uhr.Stunde != stunde || !h.Schiffe.Any(s => s.Phase == Schiffsphase.Loeschen && s.Ladung.Count is > 8 and < 34) || h.Kran.Phase != Kranphase.ZumLand) haupt.Vorspulen(20);
+            await Bilder(30);
+        }
         var ansichten = new List<(string Name, int Stunde, Vector3 Blick, float Abstand, float Gier, float Neigung, bool Raster)>
         {
-            ("10-mittag-uebersicht", 13, new(0, 0, 20), 620, 12, 24, false),
-            ("11-mittag-oben", 13, new(0, 0, 0), 2300, 0, 80, true),
-            ("12-lkw", 13, new(4, 0, 25), 32, 35, 14, false),
-            ("13-augenhoehe", 13, new(3, 0, 60), 60, 5, 1, false),
-            ("14-abend", 18, new(0, 0, 60), 500, 60, 9, false),
-            ("15-nacht", 23, new(0, 0, 300), 700, 0, 22, false),
-            ("16-morgen", 6, new(200, 0, 60), 420, -60, 8, false),
+            ("10-uebersicht", 13, new(150, 0, 50), 330, 24, 26, false),
+            ("11-von-oben", 13, new(155, 0, 0), 520, 0, 85, false),
+            ("12-ganze-karte", 13, new(0, 0, 0), 2300, 0, 80, true),
+            ("13-kran", 13, new(155, 8, 118), 85, -40, 14, false),
+            ("14-block", 13, new(190, 0, 24), 70, 25, 20, false),
+            ("15-tor", 13, new(155, 0, -190), 45, 30, 16, false),
+            ("16-schiff-von-see", 13, new(155, 0, 139), 130, 20, 8, false),
+            ("17-abend", 18, new(155, 0, 60), 300, 60, 10, false),
+            ("30-nacht-uebersicht", 23, new(150, 0, 50), 330, 24, 26, false),
+            ("31-nacht-kran", 23, new(155, 6, 118), 85, -40, 14, false),
+            ("32-nacht-block", 23, new(190, 0, 24), 70, 25, 20, false),
+            ("33-nacht-tor", 23, new(155, 0, -190), 60, 30, 16, false),
+            ("34-nacht-weit", 23, new(150, 0, 50), 1100, 10, 14, false),
+            ("35-nacht-von-oben", 23, new(155, 0, 0), 520, 0, 85, false),
         };
+        int letzteStunde = -1;
         foreach (var a in ansichten)
         {
-            await Um(a.Stunde);
+            if (a.Stunde != letzteStunde) await Um(a.Stunde);
+            letzteStunde = a.Stunde;
             haupt.Raster = a.Raster;
             k.Stelle(a.Blick, a.Abstand, a.Gier, a.Neigung);
             k.Sofort();

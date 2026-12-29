@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 
@@ -24,6 +25,38 @@ public abstract class Ablage
 
     public void Reihe(int[] werte) => Bytes(MemoryMarshal.AsBytes(werte.AsSpan()));
 
+    public void Reihe(long[] werte) => Bytes(MemoryMarshal.AsBytes(werte.AsSpan()));
+
+    public void Zahlen(List<int> werte)
+    {
+        int anzahl = Anzahl(werte.Count);
+        if (Laedt)
+        {
+            werte.Clear();
+            for (int i = 0; i < anzahl; i++) werte.Add(0);
+        }
+        Bytes(MemoryMarshal.AsBytes(CollectionsMarshal.AsSpan(werte)));
+    }
+
+    /// <summary>Eine Liste von Dingen, die sich selbst ablegen können.</summary>
+    public void Liste<T>(List<T> liste, Func<T> neu, Action<T, Ablage> zustand)
+    {
+        int anzahl = Anzahl(liste.Count);
+        if (Laedt)
+        {
+            liste.Clear();
+            for (int i = 0; i < anzahl; i++) liste.Add(neu());
+        }
+        foreach (var x in liste) zustand(x, this);
+    }
+
+    private int Anzahl(int anzahl)
+    {
+        Wert(ref anzahl);
+        if (anzahl is < 0 or > 5_000_000) throw new InvalidDataException("Liste mit unmöglicher Länge");
+        return anzahl;
+    }
+
     public void Text(ref string text)
     {
         int laenge = text.Length;
@@ -39,9 +72,9 @@ public abstract class Ablage
 public sealed class Pruefsumme : Ablage
 {
     private const ulong Start = 0xCBF29CE484222325UL;
-    private readonly System.Collections.Generic.List<(string Name, ulong Summe)> _bereiche = new();
+    private readonly List<(string Name, ulong Summe)> _bereiche = new();
 
-    public System.Collections.Generic.IReadOnlyList<(string Name, ulong Summe)> Bereiche => _bereiche;
+    public IReadOnlyList<(string Name, ulong Summe)> Bereiche => _bereiche;
 
     public ulong Gesamt
     {

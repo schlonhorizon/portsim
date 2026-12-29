@@ -11,7 +11,8 @@ namespace Portsim.Pruefung;
 
 internal static class Programm
 {
-    private const int Tage = 400;                       // mehr als ein Kalenderjahr auch bei Monaten von 31 Tagen
+    private const int Kalendertage = 400;               // leeres Gelände: mehr als ein Kalenderjahr auch bei Monaten von 31 Tagen
+    private const int Betriebstage = 30;                // mit laufendem Hafen
     private const int TakteJeStunde = 3_600_000 / Uhr.TaktMs;
     private static int _fehler;
 
@@ -22,14 +23,17 @@ internal static class Programm
         {
             case "sauber": return Sauber();
             case "alles": return Alles(a.Length > 1 ? a[1] : "ergebnis");
+            case "netz" when a.Length == 2:
+                foreach (var (was, gut, mehr) in Hafenpruefung.EngesNetz(int.Parse(a[1]))) Pruefe(was, gut, mehr);
+                return Schluss();
             case "vergleich" when a.Length >= 3: return Vergleich(a.Skip(1).ToArray());
             default:
-                Console.WriteLine("Aufruf: sauber | alles [Ordner] | vergleich Ordner Ordner ...");
+                Console.WriteLine("Aufruf: sauber | alles [Ordner] | netz Fahrzeuge | vergleich Ordner Ordner ...");
                 return 2;
         }
     }
 
-    private static void Pruefe(string was, bool gut, string mehr = "")
+    internal static void Pruefe(string was, bool gut, string mehr = "")
     {
         if (!gut) _fehler++;
         Console.WriteLine($"{(gut ? "gut   " : "FEHLER")} {was}{(mehr.Length > 0 ? ": " + mehr : "")}");
@@ -50,7 +54,9 @@ internal static class Programm
     }
 
     private static string Inhalt(string datei) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "inhalte", datei));
-    private static Welt Neu(string karte = "demo") => new(Einstellungen.Lies(Inhalt("einstellungen.json")), Karte.Lies(Inhalt($"karten/{karte}.json")));
+    internal static Hafenplan Plan() => Hafenplan.Lies(Inhalt("haefen/demo.json"));
+    internal static Welt Neu(string karte = "demo") => new(Einstellungen.Lies(Inhalt("einstellungen.json")), Karte.Lies(Inhalt($"karten/{karte}.json")), Plan());
+    private static Welt Leer(string karte = "demo") => new(Einstellungen.Lies(Inhalt("einstellungen.json")), Karte.Lies(Inhalt($"karten/{karte}.json")));
 
     /// <summary>Was der Spieler im Probelauf tut, nach Takt sortiert. Auch zwei Befehle im selben Takt und ungültige sind dabei.</summary>
     private static readonly (long Takt, Func<Befehl> Befehl)[] Drehbuch =
@@ -72,14 +78,14 @@ internal static class Programm
         new("ruckelnd mit wechselnder Stufe", 0, Ruckelt: true), new("mit Speichern und Laden", 30, Speichert: true),
     ];
 
-    private static List<string> Lauf(Art art)
+    private static List<string> Lauf(Art art, int tage, Func<string, Welt> neu)
     {
-        var welt = Neu();
+        var welt = neu("demo");
         var zeit = new Zeitgeber();
         var zeilen = new List<string>();
-        long ende = (long)Tage * 24 * TakteJeStunde;
+        long ende = (long)tage * 24 * TakteJeStunde;
         uint wuerfel = 12345;
-        int naechster = 0, gespeichert = 0;
+        int naechster = 0, gespeichert = 0, abstand = tage / 11 + 1; // Tage zwischen zwei Speicherungen
         while (welt.Uhr.Takt < ende)
         {
             // Höchstens bis zur nächsten Stelle rechnen, an der etwas passiert. Eine Stunde ist die längste Strecke.
@@ -105,24 +111,24 @@ internal static class Programm
                 var p = welt.Pruefe();
                 zeilen.Add($"{welt.Uhr.Takt / TakteJeStunde} " + string.Join(' ', p.Bereiche.Select(b => $"{b.Name}={b.Summe:x16}")));
             }
-            if (art.Speichert && start / (37 * 24 * TakteJeStunde) >= gespeichert)
+            if (art.Speichert && start / (abstand * 24L * TakteJeStunde) >= gespeichert)
             {
                 gespeichert++;
                 welt.Gib(new Befehl(BefehlArt.UhrenabstandSetzen, -1)); // ein wartender Befehl muss den Weg durch die Datei überstehen
                 var alt = welt;
-                welt = DurchDieDatei(welt);
+                welt = DurchDieDatei(welt, neu);
                 if (Vergleicher.Unterschied(alt, welt) is { } u) throw new InvalidDataException("nicht im Spielstand: " + u);
             }
         }
         return zeilen;
     }
 
-    private static Welt DurchDieDatei(Welt welt)
+    private static Welt DurchDieDatei(Welt welt, Func<string, Welt> neu)
     {
         var m = new MemoryStream();
         Spielstand.Schreibe(welt, "demo", m);
         m.Position = 0;
-        return Spielstand.Lies(m, Neu);
+        return Spielstand.Lies(m, neu);
     }
 
     private static int Alles(string ordner)
@@ -132,7 +138,11 @@ internal static class Programm
         Kartenpruefung();
         Befehlspruefung();
         Dateipruefung();
+        // Unabhängige Teile gleichzeitig, jeder sammelt seine Zeilen für sich
+        var teile = new Func<List<(string, bool, string)>>[] { Hafenpruefung.DreissigTage, Hafenpruefung.EngesNetz };
+        var fertig = teile.Select(t => Task.Run(t)).ToArray();
         Laeufe(ordner);
+        foreach (var t in fertig) foreach (var (was, gut, mehr) in t.Result) Pruefe(was, gut, mehr);
         return Schluss();
     }
 
@@ -229,20 +239,26 @@ internal static class Programm
 
     private static void Laeufe(string ordner)
     {
-        var ergebnisse = new List<string>?[Arten.Length];
-        var gruende = new string[Arten.Length];
-        Parallel.For(0, Arten.Length, new ParallelOptions { MaxDegreeOfParallelism = Math.Clamp(Environment.ProcessorCount / 2, 1, 6) }, i =>
+        // Ein Lauf braucht nur einen Kern. Auf GitHub gibt es wenige, deshalb nie mehr gleichzeitig als vorhanden.
+        var soll = new List<string>();
+        foreach (var (name, tage, neu) in new (string, int, Func<string, Welt>)[] { ("Kalender", Kalendertage, Leer), ("Hafen", Betriebstage, Neu) })
         {
-            try { ergebnisse[i] = Lauf(Arten[i]); }
-            catch (Exception e) when (e is InvalidDataException or SpielstandFehler) { gruende[i] = e.Message; }
-        });
-        var soll = ergebnisse[0] ?? [];
-        Pruefe($"{Arten[0].Name}: {Tage} Spieltage gerechnet", soll.Count == Tage * 24, gruende[0] ?? "");
-        for (int i = 1; i < Arten.Length; i++)
-        {
-            string was = $"{Arten[i].Name}: gleich wie {Arten[0].Name}";
-            if (ergebnisse[i] is not { } ist) { Pruefe(was, false, gruende[i]); continue; }
-            Pruefe(was, soll.SequenceEqual(ist), Abweichung(soll, ist) ?? $"{ist.Count} Spielstunden");
+            var ergebnisse = new List<string>?[Arten.Length];
+            var gruende = new string[Arten.Length];
+            Parallel.For(0, Arten.Length, new ParallelOptions { MaxDegreeOfParallelism = Math.Clamp(Environment.ProcessorCount - 1, 1, 6) }, i =>
+            {
+                try { ergebnisse[i] = Lauf(Arten[i], tage, neu); }
+                catch (Exception e) when (e is InvalidDataException or SpielstandFehler or InvalidOperationException or NullReferenceException) { gruende[i] = e.Message; }
+            });
+            var erster = ergebnisse[0] ?? [];
+            Pruefe($"{name}, {Arten[0].Name}: {tage} Spieltage gerechnet", erster.Count == tage * 24, gruende[0] ?? "");
+            for (int i = 1; i < Arten.Length; i++)
+            {
+                string was = $"{name}, {Arten[i].Name}: gleich wie {Arten[0].Name}";
+                if (ergebnisse[i] is not { } ist) { Pruefe(was, false, gruende[i]); continue; }
+                Pruefe(was, erster.SequenceEqual(ist), Abweichung(erster, ist) ?? $"{ist.Count} Spielstunden");
+            }
+            soll.AddRange(erster);
         }
         Directory.CreateDirectory(ordner);
         File.WriteAllText(Path.Combine(ordner, "pruefsummen.txt"), string.Join('\n', soll) + "\n");
@@ -255,7 +271,7 @@ internal static class Programm
         {
             if (i >= soll.Count || i >= ist.Count) return $"verschieden lang ab Spielstunde {i + 1}";
             if (soll[i] == ist[i]) continue;
-            var bereiche = soll[i].Split(' ').Zip(ist[i].Split(' ')).Where(p => p.First != p.Second).Select(p => p.First.Split('=')[0]);
+            var bereiche = soll[i].Split(' ').Skip(1).Zip(ist[i].Split(' ').Skip(1)).Where(p => p.First != p.Second).Select(p => p.First.Split('=')[0]);
             return $"ab Spielstunde {i + 1} verschieden in {string.Join(", ", bereiche)}";
         }
         return null;
@@ -269,7 +285,7 @@ internal static class Programm
         foreach (string o in ordner.Skip(1))
         {
             var ist = File.ReadAllLines(Datei(o, "pruefsummen.txt"));
-            Pruefe($"{Path.GetFileName(ordner[0])} gegen {Path.GetFileName(o)}", soll.Length == Tage * 24 && soll.SequenceEqual(ist), Abweichung(soll, ist) ?? $"{ist.Length} Spielstunden gleich");
+            Pruefe($"{Path.GetFileName(ordner[0])} gegen {Path.GetFileName(o)}", soll.Length == (Kalendertage + Betriebstage) * 24 && soll.SequenceEqual(ist), Abweichung(soll, ist) ?? $"{ist.Length} Spielstunden gleich");
         }
         return Schluss();
     }

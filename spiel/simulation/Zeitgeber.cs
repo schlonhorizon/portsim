@@ -18,12 +18,14 @@ public sealed class Zeitgeber
     public long VerlorenUs { get; private set; }
 
     /// <param name="grenze">So viele Takte höchstens auf einmal, damit ein langsamer Rechner nicht stehen bleibt.</param>
-    public int Rechne(Welt welt, long vergangenUs, int faktor, int grenze = 240)
+    /// <param name="vorTakt">Wird vor jedem Takt gerufen. Das Bild merkt sich dabei, wo alles stand, und zeichnet die Bewegung dazwischen.</param>
+    public int Rechne(Welt welt, long vergangenUs, int faktor, int grenze = 240, Action? vorTakt = null)
     {
         _offenUs += vergangenUs * faktor;
         int takte = 0;
         while (_offenUs >= TaktUs && takte < grenze)
         {
+            vorTakt?.Invoke();
             welt.Schritt();
             _offenUs -= TaktUs;
             takte++;
