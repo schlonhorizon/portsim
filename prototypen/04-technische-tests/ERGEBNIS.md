@@ -8,7 +8,7 @@
 |---|---|
 | 1 Bild | **bestanden,** entschieden von Leon am 2026-12-29. Die erste Messung verfehlte einen von 5 Grenzwerten knapp, die Wiederholung hielt ihn ein |
 | 2 Verkehr | **bestanden,** mit großem Abstand: 0,22 % eines Kerns statt höchstens 20 % |
-| 3 Gleiches Ergebnis | noch nicht begonnen, wartet auf Leon |
+| 3 Gleiches Ergebnis | **bestanden:** alle Prüfsummen in jeder der 43.200 Spielminuten gleich, auch unter Windows und Linux auf GitHub |
 
 ## 2. Messwerte
 
@@ -44,6 +44,19 @@ AMD Ryzen 5 7600X, NVIDIA GeForce RTX 4070, 32 GB Arbeitsspeicher, Windows 11. J
 - Vereinfacht sind: 29 km/h auf jeder Kreuzung, zwei Fahrzeuglängen, Halt und Anfahren in B als feste Zeit.
 - Der Rechner war nicht frei, andere Programme belegten kurz vor der Messung zusammen rund zwei Kerne.
 
+**Test 3** (dasselbe Programm, 2.000 Fahrzeuge, 30 Spieltage, nach jeder Spielminute eine Prüfsumme)
+
+| | Läufe je Rechenart | Fingerabdruck A | Fingerabdruck B |
+|---|---|---|---|
+| Rechner oben, Windows 11 | 6, alle gleich | `5acb5728a397` | `d9387c8de2aa` |
+| GitHub, Windows | 6, alle gleich | `5acb5728a397` | `d9387c8de2aa` |
+| GitHub, Ubuntu 26.04 | 6, alle gleich | `5acb5728a397` | `d9387c8de2aa` |
+
+- **Die 6 Läufe:** Faktor 1, 5, 15 und 30, einmal ruckelnd mit wechselndem Faktor, einmal zweimal gespeichert, geladen und weitergerechnet. [Lauf auf GitHub](https://github.com/schlonhorizon/portsim/actions/runs/52423506407).
+- **Kommazahlen brechen den Bau ab.** Die Prüfung liest das übersetzte Programm und meldet auch fremden Zufall und Uhrzeit. Eine zur Probe eingebaute Kommazahl wurde gefunden.
+- **Gegenprobe:** Ein Fahrzeug um 1 mm verschoben, ein Zufallswert zu viel, ein vergessenes Feld im Spielstand: Alles fällt auf.
+- **Nicht geprüft:** Prozessoren mit ARM, Eingriffe des Spielers während des Laufs und Spielstände aus einer älteren Programmfassung.
+
 ## 3. Was überrascht hat
 
 - **Bild: Zehnmal so viele Container kosten kaum mehr,** 28 % Bildzeit. Vereinzelt dauerte ein Bild 41 bis 115 ms, die Ursache ist offen.
@@ -52,6 +65,7 @@ AMD Ryzen 5 7600X, NVIDIA GeForce RTX 4070, 32 GB Arbeitsspeicher, Windows 11. J
 - **Ein einziger Ring legt einen kleinen Hafen für immer lahm.** Umleiten allein reichte nicht. Erst als notfalls ein Fahrzeug wenden durfte, lief das schlechte Netz 30 Tage durch.
 - **Auch im guten Hafen entstehen Ringe,** bei 2.000 Fahrzeugen 21 bis 26 am Tag. Alle ließen sich auflösen.
 - **Ohne festen Arbeitsbereich klumpt der Verkehr.** Nach etwa einem halben Tag brach er in einer früheren Fassung ein, weil volle Terminals immer voller wurden.
+- **Gleiches Ergebnis: Es stimmte auf Anhieb.** Die Regeln galten schon beim Schreiben von Test 2, nachträglich war nichts zu ändern.
 
 ## 4. Was das bedeutet
 
@@ -59,9 +73,10 @@ AMD Ryzen 5 7600X, NVIDIA GeForce RTX 4070, 32 GB Arbeitsspeicher, Windows 11. J
 
 💬 Alles Weitere in diesem Abschnitt ist Einschätzung und Vorschlag der KI, keine Entscheidung.
 
-- **Godot und C# tragen beides.** C++ ist für den Verkehr nicht nötig. Auf dem Mindestrechner ist nichts gemessen. Ist er halb so schnell, bleiben 20.000 Fahrzeuge bei etwa 9 % eines Kerns.
+- **Alle drei Tests sprechen für Godot mit C#.** C++ ist für den Verkehr nicht nötig. Auf dem Mindestrechner ist nichts gemessen. Ist er halb so schnell, bleiben 20.000 Fahrzeuge bei etwa 9 % eines Kerns.
 - **Für die Demo mit A anfangen.** A ist einfacher, bremst und beschleunigt sichtbar echt und lässt sich leichter prüfen. B bleibt die Reserve für den Superhafen.
 - **Fürs Fundament drei Regeln:** Niemand fährt in eine Kreuzung ohne Platz dahinter. Ringe werden erkannt, gemeldet und durch Umleiten oder Wenden gelöst. Jedes Fahrzeug hat einen Arbeitsbereich.
+- **Gleiches Ergebnis von Anfang an sichern:** ganze Zahlen, eigener Zufall je Fahrzeug, eine einzige Zustandsliste für Prüfsumme und Spielstand. Die Kommazahlen-Prüfung ins Fundament übernehmen.
 - **Weiter gilt aus Test 1:** Containerlager in Blöcke mit eigener Detailstufe teilen, je großem Modell drei Stufen, lange Einzelbilder von Beginn an mitschreiben.
 
 ## 5. Selbst starten
@@ -84,4 +99,12 @@ dotnet run -c Release -- pruefen      # Regeln bei allen Größen
 dotnet run -c Release -- gegenprobe   # merkt der Prüfer Fehler?
 dotnet run -c Release -- ringe        # schlechtes Netz, 30 Tage
 dotnet run -c Release -- dauer        # normaler Hafen, 30 Tage
+```
+
+**Test 3,** im Ordner `test3-gleich`. Nötig ist nur das .NET SDK 10. Auf GitHub: Actions, „Test 3: Gleiches Ergebnis“, „Run workflow“, rund 16 Minuten.
+
+```powershell
+dotnet run -c Release -- laeufe --tage=1   # kurz, für 30 Tage --tage=30
+dotnet run -c Release -- gegenprobe        # merkt der Test Fehler?
+dotnet build -c Release -p:Kommaprobe=ja   # muss scheitern
 ```
