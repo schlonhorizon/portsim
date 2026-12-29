@@ -946,7 +946,7 @@ Die bisherigen Demos waren Wegwerfversuche im Browser. Die nächste steht zum er
 
 1. **Fundament auf Papier:** freigegeben am 2026-12-29, siehe [FUNDAMENT.md](FUNDAMENT.md).
 2. **Drei technische Tests** aus [R05](research/R05-technik.md): Bild, Verkehr, gleiche Ergebnisse auf jedem Rechner. Wegwerfcode, freigegeben am 2026-12-28, Auftrag in [TESTS.md](TESTS.md). Alle drei bestanden am 2026-12-29.
-3. **Demo.**
+3. **Demo.** Bauplan in acht Etappen liegt als 💬 Vorschlag vor, siehe [DEMO.md](DEMO.md).
 
 Bewusst später: weitere Hafenarten in voller Tiefe, Personal im Detail, Steuern einzelner Kräne von Hand. Mehrspieler kommt später ins Spiel, muss aber schon im Fundament vorgesehen sein (Vorschlag 2026-12-27, Abschnitt 12).
 
