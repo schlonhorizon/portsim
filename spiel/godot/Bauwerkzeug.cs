@@ -46,6 +46,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
     private ((int X, int Y) A, (int X, int Y) B)? _strasse; // gerades Straßenstück, an dem gerade gezogen wird
     private Vector2 _maus, _rechtsAb;
     private bool _mausDa;
+    private const ulong Hakt = 400;              // ms
     private int[]? _gefragt, _wirkt;
     private Task<Vorschau>? _rechnet;
     private Welt? _fragte;
@@ -103,6 +104,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         }
         if (k is not { ButtonIndex: MouseButton.Left, Pressed: true }) return;
         GetViewport().SetInputAsHandled();
+        if (Time.GetTicksMsec() - haupt.BildAb > Hakt) return; // Das Spiel stand gerade still. Was in der Zeit geklickt wurde, galt einem alten Bild
         Ziele();
         Klicke();
     }

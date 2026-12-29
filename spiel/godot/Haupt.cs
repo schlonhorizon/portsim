@@ -133,9 +133,12 @@ public partial class Haupt : Node3D
     /// <summary>So lange brauchten im letzten Bild die Befehle und das Aufbauen des Hafens. Für den Selbsttest.</summary>
     public double RechneMs { get; private set; }
     public double ZeichneMs { get; private set; }
+    /// <summary>Wann das letzte Bild anfing, in ms seit dem Start.</summary>
+    public ulong BildAb { get; private set; }
 
     public override void _Process(double delta)
     {
+        BildAb = Time.GetTicksMsec();
         bool pause = _stufe == 0 || Oberflaeche.MenueOffen;
         Kamera.Gesperrt = Oberflaeche.MenueOffen;
         int faktor = pause ? 0 : _einstellungen.Tempostufen[_stufe - 1];
@@ -286,7 +289,22 @@ public partial class Haupt : Node3D
         return Mathf.Abs(o.X) > rand || Mathf.Abs(o.Z) > rand ? null : Welt.Karte.Stelle(o);
     }
 
-    public void Reisse(Bauwerk w) => Welt.Gib(new Befehl(w.Abriss ? BefehlArt.Behalten : BefehlArt.Abreissen, w.Nr));
+    private (int Nr, ulong Ab) _gefragt;
+
+    /// <summary>Reißt etwas ab oder behält es doch. Ein Terminal, in dem etwas steht, geht erst beim zweiten Mal: Daran hängt der halbe Hafen.</summary>
+    public void Reisse(Bauwerk w)
+    {
+        int inhalt = w is { Art: Werkart.Terminal, Abriss: false } ? Welt.Hafen!.Plan.Inhalt(w.Nr).Count : 0;
+        ulong jetzt = Time.GetTicksMsec();
+        if (inhalt > 0 && (_gefragt.Nr != w.Nr || jetzt - _gefragt.Ab is < 400 or > 6_000))
+        {
+            _gefragt = (w.Nr, jetzt);
+            Oberflaeche.Melde($"In {w.Name} {(inhalt == 1 ? "steht 1 Bauwerk" : $"stehen {inhalt} Bauwerke")}. Noch einmal, um alles abzureißen.", problem: true);
+            return;
+        }
+        _gefragt = default;
+        Welt.Gib(new Befehl(w.Abriss ? BefehlArt.Behalten : BefehlArt.Abreissen, w.Nr));
+    }
 
     public void ReisseGewaehltes()
     {

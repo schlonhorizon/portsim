@@ -20,6 +20,36 @@ public partial class Selbsttest(Haupt haupt) : Node
 
     public override void _Ready() => _ = Laufe();
 
+    // Beim Bauen wird jedes einzelne Bild gemessen, nicht nur ausgesuchte Eingriffe. Ein Lager ohne Nachbarn hielt das Spiel einmal 13 Sekunden lang an, und kein Test hatte hingesehen.
+    private bool _misst;
+    private Vector2? _haenge;
+    private string _gerade = "";
+    private readonly Dictionary<string, double> _schritte = new();
+
+    public override void _Process(double delta)
+    {
+        if (_haenge is { } wo)
+        {
+            // Das Spiel steht 0,7 Sekunden still, und genau dann klickt jemand
+            _haenge = null;
+            foreach (bool an in new[] { true, false }) Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = MouseButton.Left, Pressed = an, Position = wo, GlobalPosition = wo });
+            OS.DelayMsec(700);
+        }
+        if (!_misst) return;
+        double ms = haupt.RechneMs + haupt.ZeichneMs;
+        if (ms > _schritte.GetValueOrDefault(_gerade)) _schritte[_gerade] = ms;
+    }
+
+    private void PruefeSchritte()
+    {
+        _misst = false;
+        GD.Print("       Längstes Bild je Werkzeug: " + string.Join(", ", _schritte.OrderByDescending(s => s.Value).Select(s => $"{s.Key} {s.Value:0} ms")));
+        var (name, laengstes) = _schritte.MaxBy(s => s.Value);
+        Pruefe("Kein Bauschritt hält das Spiel an, Grenze 100 ms", laengstes < 100, $"höchstens {laengstes:0} ms ({name})");
+        Pruefe("Der Arbeitsspeicher läuft beim Bauen nicht voll, Grenze 3 GB", System.Diagnostics.Process.GetCurrentProcess().WorkingSet64 is var mb && mb < 3_000_000_000, $"{mb / 1_000_000} MB");
+        _schritte.Clear();
+    }
+
     private void Pruefe(string was, bool gut, string mehr = "")
     {
         if (!gut) _fehler++;
@@ -287,6 +317,7 @@ public partial class Selbsttest(Haupt haupt) : Node
 
     private async Task Werkzeug(string name)
     {
+        _gerade = name;
         if (haupt.Bau.Gewaehlt?.Name != name) await Klick(name);
         Pruefe($"Werkzeug {name} ist gewählt", haupt.Bau.Gewaehlt?.Name == name);
     }
@@ -312,6 +343,7 @@ public partial class Selbsttest(Haupt haupt) : Node
         Pruefe("Leeres Gelände: nur die Landstraße ist da", haupt.Welt.Werke.Count == 1 && !haupt.Oberflaeche.MenueOffen);
         await Bild("71-leer");
         haupt.Stufe = 1;
+        _misst = true;
         haupt.Kamera.Stelle(haupt.Welt.Karte.Ort(new ValueTuple<int, int>(230_000, 1_080_000), 0), 760, 0, 80);
         haupt.Kamera.Sofort();
         await Bilder(5);
@@ -380,6 +412,7 @@ public partial class Selbsttest(Haupt haupt) : Node
         await Baue("Laterne", 1, (ende.X + 11_000, 1_150_000));
         await Baue("Gebäude", 1, P(120, 180));
         await Taste(Key.Escape);
+        PruefeSchritte();
         Pruefe("Esc legt das Werkzeug weg", haupt.Bau.Gewaehlt == null && !haupt.Oberflaeche.MenueOffen);
         var fehlt = Auskunft.Maengel(haupt.Welt.Hafen);
         Pruefe("Dem Hafen fehlt nichts", fehlt.Count == 0, string.Join(" | ", fehlt.Select(f => f.Text)));
@@ -521,6 +554,12 @@ public partial class Selbsttest(Haupt haupt) : Node
         await Klick("Abreißen");
         await Zeige((1_110_000, 965_000));
         int terminal = haupt.Welt.Werke.First(w => w.Art == Werkart.Terminal).Nr;
+        Pruefe("Der erste Klick auf ein Terminal mit Inhalt fragt nur nach", haupt.Welt.FindeWerk(terminal) is { Abriss: false });
+        await Sekunden(0.6);
+        _haenge = haupt.Kamera.UnprojectPosition(haupt.Welt.Karte.Ort(new ValueTuple<int, int>(1_110_000, 965_000), Hafen.Kaihoehe / 1000f)) * GetWindow().ContentScaleFactor;
+        await Bilder(5);
+        Pruefe("Ein Klick, während das Spiel stillsteht, reißt nichts ab", haupt.Welt.FindeWerk(terminal) is { Abriss: false });
+        await Zeige((1_110_000, 965_000));
         Pruefe("Werkzeug Abreißen merkt das Terminal vor", haupt.Welt.FindeWerk(terminal) is { Abriss: true });
         await Zeige((1_110_000, 965_000), klick: false);
         await Bild("91-abreissen");

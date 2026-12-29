@@ -435,6 +435,7 @@ public partial class Hafenbau : Node3D
                         (von, bis) = (Math.Min(von, _plan.Bloecke[a].GasseY), Math.Max(bis, _plan.Bloecke[a].GasseY));
                         strassen.AddRange(querungen);
                     }
+            if (von > bis) continue; // Er verbindet noch keine zwei Gassen, also gibt es nichts zu malen
             var platz = _plan.Gaenge[g];
             foreach (int seite in new[] { -6_400, 6_400 })
                 for (int y = von + 7_000; y + 2_000 < bis - 7_000; y += 5_000)
