@@ -39,6 +39,18 @@ public sealed class RechnungB : Verkehr
         Aufstellen(start);
         for (int s = 0; s < n.Spuren; s++) if (Kopf[s] >= 0) KopfPlanen(s);
     }
+    public override void Zustand(Speicher s)
+    {
+        base.Zustand(s);
+        s.Feld(_ein); s.Feld(_seq); s.Feld(_sum); s.Feld(_steht); s.Feld(_her); s.Feld(_sSeq); s.Feld(_sSum); s.Feld(_abZeit); s.Feld(_abLaenge); s.Feld(_kommt);
+        s.Feld(_vZeit); s.Feld(_vSum); s.Feld(_sAb); s.Feld(_gruenGeplant); s.Wert(ref _ringUhr); s.Wert(ref Ereignisse); s.Wert(ref _lauf); s.Wert(ref _anz);
+        if (_h.Length < _anz) Array.Resize(ref _h, _anz * 2);
+        for (int i = 0; i < _anz; i++)
+        {   // einzeln, damit keine Füllbytes in die Prüfsumme geraten
+            ref var e = ref _h[i]; int was = (int)e.Was;
+            s.Wert(ref e.Zeit); s.Wert(ref e.Nr); s.Wert(ref was); s.Wert(ref e.A); s.Wert(ref e.B); s.Wert(ref e.C); e.Was = (Art2)was;
+        }
+    }
     protected override void Einsetzen(int f, int s, int pos)
     {
         _ein[f] = -(pos / N.STempo[s]); _seq[f] = _sSeq[s]++; _sum[f] = _sSum[s]; _sSum[s] += Bedarf(f);

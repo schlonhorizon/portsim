@@ -54,6 +54,25 @@ public abstract class Verkehr
         _besucht = new int[n.Spuren]; _stapel = new int[n.Spuren];
     }
 
+    /// Der gesamte Zustand. Nicht dabei: das Netz und reine Zwischenablagen (_vorVon, _vorNach, _gibVon, _besucht, _stapel, _stempel).
+    public virtual void Zustand(Speicher s)
+    {
+        s.Wert(ref Jetzt); s.Wert(ref RingeLoesen); s.Wert(ref OhneVorfahrt); s.Wert(ref OhnePlatz);
+        s.Feld(Laenge); s.Feld(Spur); s.Feld(Hinter); s.Feld(Ziel); s.Feld(HeimatZiel); s.Feld(Naechste); s.Feld(ZielSpur); s.Feld(Variante); s.Feld(Heimat); s.Feld(Wuerfel);
+        s.Feld(Kopf); s.Feld(Ende); s.Feld(Frei); s.Feld(LetztAb); s.Feld(Warum); s.Feld(RingNr); s.Feld(_angemeldet);
+        s.Feld(_aktivAnz); s.Feld(_aktivVon); s.Feld(_aktivNach); s.Feld(WartAnz); s.Feld(_wart);
+        s.Wert(ref Fahrten); s.Wert(ref Bruecke); s.Wert(ref Wege); s.Wert(ref Umplanungen); s.Wert(ref Wenden);
+        int n = Ringe.Count; s.Wert(ref n); while (Ringe.Count > n) Ringe.RemoveAt(Ringe.Count - 1);
+        for (int i = 0; i < n; i++)
+        {
+            if (i == Ringe.Count) Ringe.Add(new Ring { Spuren = Array.Empty<int>() });
+            var r = Ringe[i]; s.Wert(ref r.Zeit); s.Wert(ref r.GeloestUm); s.Wert(ref r.Fahrzeuge); s.Wert(ref r.Umgeplant);
+            int l = r.Spuren.Length; s.Wert(ref l); if (l != r.Spuren.Length) r.Spuren = new int[l]; s.Feld(r.Spuren);
+        }
+        int o = _offen.Count; s.Wert(ref o); while (_offen.Count > o) _offen.RemoveAt(_offen.Count - 1);
+        for (int i = 0; i < o; i++) { if (i == _offen.Count) _offen.Add(0); int x = _offen[i]; s.Wert(ref x); _offen[i] = x; }
+    }
+
     /// Verteilt die Fahrzeuge reihum auf zufällig gemischte Straßenspuren. Danach ruft die Rechenart Einsetzen auf.
     protected void Aufstellen(ulong start)
     {

@@ -41,6 +41,11 @@ public sealed class RechnungA : Verkehr
         Array.Fill(_her, -1);
         Aufstellen(start);
     }
+    public override void Zustand(Speicher s)
+    {
+        base.Zustand(s);
+        s.Feld(_pos); s.Feld(_v); s.Feld(_bis); s.Feld(_st); s.Feld(_schritt); s.Feld(_her); s.Feld(_neuPlatz); s.Wert(ref _nr); s.Wert(ref _ringUhr);
+    }
     protected override void Einsetzen(int f, int s, int pos) => _pos[f] = pos;
     public override int Position(int f) => _pos[f];
 

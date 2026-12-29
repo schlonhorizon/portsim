@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Portsim.Test3</RootNamespace>
+    <AssemblyName>Gleich</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <ProjectReference Include="simulation/Simulation.csproj" />
+  </ItemGroup>
+  <!-- Läuft bei jedem Bau: Kommazahlen in der Simulation brechen ihn ab -->
+  <Target Name="KeineKommazahlen" AfterTargets="Build">
+    <Exec Command="dotnet &quot;$(OutDir)Gleich.dll&quot; kommazahlen" />
+  </Target>
+</Project>

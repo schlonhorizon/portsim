@@ -1,0 +1,81 @@
+# Technischer Test 3 aus docs/TESTS.md: Kommt unter Windows und Linux dasselbe heraus?
+# Startet nur von Hand (Actions > "Test 3: Gleiches Ergebnis" > Run workflow).
+name: "Test 3: Gleiches Ergebnis"
+
+on:
+  workflow_dispatch:
+    inputs:
+      tage:
+        description: "Spieltage"
+        default: "30"
+        type: string
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: prototypen/04-technische-tests/test3-gleich
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+
+jobs:
+  rechnen:
+    name: "${{ matrix.system }} ${{ matrix.art }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [windows, linux]
+        art: [A, B]
+        include:
+          - { system: windows, bild: windows-latest }
+          - { system: linux, bild: ubuntu-latest }
+    runs-on: ${{ matrix.bild }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+      - name: Bauen, dabei nach Kommazahlen suchen
+        run: dotnet build Gleich.csproj -c Release
+      - name: Gegenprobe
+        run: dotnet bin/Release/net10.0/Gleich.dll gegenprobe
+      - name: Alle Läufe rechnen
+        env:
+          TAGE: ${{ inputs.tage }}
+          ART: ${{ matrix.art }}
+        run: dotnet bin/Release/net10.0/Gleich.dll laeufe "--tage=$TAGE" "--art=$ART" --ausgabe=ergebnis
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ matrix.system }}-${{ matrix.art }}
+          path: prototypen/04-technische-tests/test3-gleich/ergebnis/
+          if-no-files-found: error
+          retention-days: 30
+
+  vergleichen:
+    name: Windows gegen Linux
+    needs: rechnen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: windows-*
+          merge-multiple: true
+          path: prototypen/04-technische-tests/test3-gleich/ergebnis/windows
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: linux-*
+          merge-multiple: true
+          path: prototypen/04-technische-tests/test3-gleich/ergebnis/linux
+      - run: dotnet build Gleich.csproj -c Release
+      - run: dotnet bin/Release/net10.0/Gleich.dll vergleich ergebnis/windows ergebnis/linux

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Dieselbe Simulation wie in Test 2, hier als eigener Baustein, damit sie sich allein prüfen lässt -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <DefineConstants Condition="'$(Kommaprobe)' == 'ja'">$(DefineConstants);KOMMAPROBE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../test2-verkehr/simulation/*.cs" />
+  </ItemGroup>
+</Project>
