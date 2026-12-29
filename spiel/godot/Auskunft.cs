@@ -43,6 +43,7 @@ internal static class Auskunft
             Sache.Stapler => Stapler(h, h.Stapler[was.Id]),
             Sache.Radlader => Radlader(h, h.Radlader[was.Id]),
             Sache.Halde => Halde(h, was.Id),
+            Sache.Bauwerk when welt.FindeWerk(was.Id) is { } w => Bauwerk(h, w),
             _ => null,
         };
         if (text == null || (was.Art == Sache.Container && h.FindeContainer(was.Id) == null)) return text;
@@ -76,14 +77,14 @@ internal static class Auskunft
         Sache.Container => Nummer(g.Id),
         Sache.Fahrzeug => h.Verkehr.Finde(g.Id) is { } f ? Name(h, f) : "Fahrzeug",
         Sache.Schiff => $"„{h.Schiffsname(g.Id)}“",
-        Sache.Kran => $"Mobilkran {g.Id + 1}",
-        Sache.Radlader => $"Radlader {g.Id + 1}",
-        _ => $"Reach Stacker {g.Id + 1}",
+        Sache.Kran => h.Plan.Krane[g.Id].Name,
+        Sache.Radlader => $"Radlader, {h.Plan.Halden[g.Id].Name}",
+        _ => h.Plan.Stapler[g.Id].Name,
     };
 
     /// <summary>Was ein Fahrzeug oder ein Kran mit Schüttgut bewegt, sonst null.</summary>
     private static string? Gut(Hafen h, Fahrzeug? f) => f is { Nutzlast: > 0 } ? h.Verkehr.Arten[f.Art].Laedt : null;
-    private static string? Gut(Hafen h, Kran k) => h.Plan.Krane[k.Nr].Halde >= 0 ? h.Plan.Krane[k.Nr].Ware : null;
+    private static string? Gut(Hafen h, Kran k) => h.Plan.Krane[k.Nr].Greifer ? h.Plan.Krane[k.Nr].Ware : null;
 
     private static string Was(Hafen h, Glied g) => g.Grund switch
     {
@@ -106,6 +107,7 @@ internal static class Auskunft
         Grund.AufTermin => "wartet auf die Abholung",
         Grund.Abfertigung => "die Papiere werden geprüft",
         Grund.KeineArbeit => g.Art == Sache.Fahrzeug ? "steht auf dem Abstellplatz" : "hat nichts zu tun",
+        Grund.Unfertig => g.Art == Sache.Kran ? "ihm fehlt noch etwas" : "hier fehlt noch etwas",
         Grund.Wartering => "hier schließt sich der Kreis",
         Grund.Arbeitet => g.Art switch
         {
@@ -126,7 +128,7 @@ internal static class Auskunft
         Aufgabe.Holen => "fährt gerade zum Block", Aufgabe.Laden => "fährt gerade zur Halde", Aufgabe.ZumRand => "fährt gerade hinaus", Aufgabe.Abstellen => "fährt zum Abstellplatz", _ => "fährt gerade",
     };
 
-    private static string Arbeit(Hafen h, Stapler s) => s.Container == 0 ? s.ZielBlock >= 0 ? $"fährt zu Block {h.Plan.Bloecke[s.ZielBlock].Name}" : "fährt schon zum nächsten Halteplatz"
+    private static string Arbeit(Hafen h, Stapler s) => s.Container == 0 ? s.ZielBlock >= 0 ? $"fährt zu {h.Plan.Bloecke[s.ZielBlock].Name}" : "fährt schon zum nächsten Halteplatz"
         : s.Fahrzeug == 0 ? "räumt für den nächsten Lkw frei"
         : s.Setzt.Bucht < 0 ? "belädt gerade einen Lkw" : s.Nimmt.Bucht >= 0 ? "räumt einen Container aus dem Weg" : "lädt eine Zugmaschine ab";
 
@@ -187,7 +189,11 @@ internal static class Auskunft
         return null;
     }
 
-    private static string Name(Hafen h, Fahrzeug f) => $"{h.Verkehr.Arten[f.Art].Name} {f.Id}";
+    private static string Name(Hafen h, Fahrzeug f)
+    {
+        foreach (var z in h.Plan.Zugmaschinen) if (z.Werk == f.Werk) return z.Name;
+        return $"{h.Verkehr.Arten[f.Art].Name} {f.Id}";
+    }
 
     private static Text Fahrzeug(Welt welt, Hafen h, Fahrzeug f)
     {
@@ -195,8 +201,8 @@ internal static class Auskunft
         {
             ("Aufgabe", f.Aufgabe switch
             {
-                Aufgabe.ZumKran => "Zum Kran", Aufgabe.ZumLager => $"Zum Block {h.Plan.Bloecke[f.Block].Name}", Aufgabe.ZumTor => "Zum Tor", Aufgabe.AmTor => "Am Tor",
-                Aufgabe.Holen => $"Container holen, Block {h.Plan.Bloecke[f.Block].Name}", Aufgabe.Laden => $"{Gut(h, f)} holen", Aufgabe.ZumRand => $"{Gut(h, f) ?? "Container"} wegbringen", Aufgabe.Abstellen => "Zum Abstellplatz", _ => "Keine",
+                Aufgabe.ZumKran => "Zum Kran", Aufgabe.ZumLager => $"Ins Lager, {h.Plan.Bloecke[f.Block].Name}", Aufgabe.ZumTor => "Zum Tor", Aufgabe.AmTor => "Am Tor",
+                Aufgabe.Holen => $"Container holen, {h.Plan.Bloecke[f.Block].Name}", Aufgabe.Laden => $"{Gut(h, f)} holen", Aufgabe.ZumRand => $"{Gut(h, f) ?? "Container"} wegbringen", Aufgabe.Abstellen => "Zum Abstellplatz", _ => "Keine",
             }, false),
             ("Ladung", f.Container != 0 ? Nummer(f.Container) : f.Menge > 0 ? Kg(f.Menge) : "Leer", false),
             ("Tempo", $"{(f.Tempo * 36 + 5_000) / 10_000} km/h", false),
@@ -208,13 +214,13 @@ internal static class Auskunft
 
     private static string Fahrzeuglage(Hafen h, Fahrzeug f)
     {
-        if (f.Tempo > 0) return Gut(h, f) is { } gut ? f.Menge > 0 ? $"Der Kipper bringt den {gut} von der Karte." : "Der Kipper fährt." : f.Aufgabe == Aufgabe.ZumRand ? "Der Lkw bringt ihn von der Karte." : f.Art == h.Plan.Zugmaschine ? "Die Zugmaschine fährt." : "Der Lkw fährt.";
+        if (f.Tempo > 0) return Gut(h, f) is { } gut ? f.Menge > 0 ? $"Der Kipper bringt den {gut} von der Karte." : "Der Kipper fährt." : f.Aufgabe == Aufgabe.ZumRand ? "Der Lkw bringt ihn von der Karte." : f.Art == h.Vorgaben.Zugmaschine ? "Die Zugmaschine fährt." : "Der Lkw fährt.";
         string wer = f.WartetAuf != 0 && h.Verkehr.Finde(f.WartetAuf) is { } g ? Name(h, g) : "ein anderes Fahrzeug";
         return f.Grund switch
         {
-            Grund.Staplerweg when f.WartetAuf < 0 => $"Reach Stacker {-f.WartetAuf} fährt gerade über die Straße.",
+            Grund.Staplerweg when f.WartetAuf < 0 => $"{h.Plan.Stapler[-f.WartetAuf - 1].Name} fährt gerade über die Straße.",
             Grund.KeineArbeit => "Steht auf dem Abstellplatz, bis ein Kran sie braucht.",
-            Grund.AufStapler when f.Stapler >= 0 => $"Wartet auf Reach Stacker {f.Stapler + 1}.",
+            Grund.AufStapler when f.Stapler >= 0 => $"Wartet auf {h.Plan.Stapler[f.Stapler].Name}.",
             Grund.Vordermann => $"Vor ihm steht: {wer}.",
             Grund.Vorfahrt => $"Vorfahrt hat: {wer}.",
             Grund.KreuzungBesetzt => $"In der Kreuzung ist noch: {wer}.",
@@ -232,7 +238,7 @@ internal static class Auskunft
 
     private static Text Schiff(Hafen h, Schiff s)
     {
-        if (h.FahrplanVon(s.Id).Ware != Hafenplan.Container)
+        if (h.FahrplanVon(s.Id).Ware != Vorgaben.Container)
         {
             var teile = new List<(string, string, bool)> { ("Tempo", $"{(s.Tempo * 36 + 5_000) / 10_000} km/h", false) };
             if (h.Lieferungen.FirstOrDefault(l => l.Schiff == s.Id) is { } l) teile.AddRange(Verteilung(l));
@@ -264,7 +270,7 @@ internal static class Auskunft
         foreach (var l in h.Lieferungen.Where(l => l.Bei(Ort.Lager, nr) > 0))
             zeilen.Add((l.Schiff == 0 ? "Anfangsbestand" : $"Von der „{h.Schiffsname(l.Schiff)}“", Kg(l.Bei(Ort.Lager, nr)), false));
         int kipper = h.Verkehr.Fahrzeuge.Count(f => f.Nutzlast > 0 && f.Aufgabe is Aufgabe.ZumTor or Aufgabe.AmTor or Aufgabe.Laden && f.Block == h.Plan.Lager(nr));
-        string lage = halde.Menge <= p.Grundstock + h.Verkehr.Arten[h.Plan.Kipper].Nutzlast ? $"Es ist fast nichts mehr da. Bis zum nächsten Schiff kommen keine Kipper." : kipper == 0 ? "Der nächste Kipper ist noch nicht bestellt." : kipper == 1 ? "Ein Kipper ist hierher unterwegs oder wird beladen." : $"{kipper} Kipper sind hierher unterwegs oder werden beladen.";
+        string lage = h.WasLagerFehlt(h.Plan.Lager(nr)) is { Length: > 0 } fehlt ? fehlt : p.Abriss ? "Sie wird geleert und verschwindet dann." : halde.Menge <= p.Grundstock + h.Verkehr.Arten[h.Vorgaben.Kipper].Nutzlast ? "Es ist fast nichts mehr da. Bis zum nächsten Schiff kommen keine Kipper." : kipper == 0 ? "Der nächste Kipper ist noch nicht bestellt." : kipper == 1 ? "Ein Kipper ist hierher unterwegs oder wird beladen." : $"{kipper} Kipper sind hierher unterwegs oder werden beladen.";
         return new Text(p.Name, zeilen, lage);
     }
 
@@ -278,12 +284,83 @@ internal static class Auskunft
             Laderphase.ZumLkw => "Er fährt zum Kipper.",
             _ => "Er kippt die Schaufel aus.",
         };
-        return new Text($"Radlader {r.Nr + 1}", [("In der Schaufel", r.Menge > 0 ? Kg(r.Menge) : "Nichts", false), ("Belädt", h.Verkehr.Finde(r.Fahrzeug) is { } f ? Name(h, f) : "Niemanden", false), ("Schaufeln für ihn", r.Fahrzeug != 0 ? r.Schaufeln.ToString() : "–", false)], lage);
+        return new Text($"Radlader\n{h.Plan.Halden[r.Nr].Name}", [("In der Schaufel", r.Menge > 0 ? Kg(r.Menge) : "Nichts", false), ("Belädt", h.Verkehr.Finde(r.Fahrzeug) is { } f ? Name(h, f) : "Niemanden", false), ("Schaufeln für ihn", r.Fahrzeug != 0 ? r.Schaufeln.ToString() : "–", false)], lage);
+    }
+
+    // -------------------------------------------------------------- Gebautes
+
+    public static string Meter(long mm) => $"{(mm + 500) / 1000} m";
+
+    private static Text Bauwerk(Hafen h, Bauwerk w)
+    {
+        var plan = h.Plan;
+        var z = new List<(string, string, bool)>();
+        string lage = "";
+        switch (w.Art)
+        {
+            case Werkart.Strasse:
+                long lang = 0;
+                foreach (var s in plan.Netz.Strassen)
+                {
+                    if (s.Werk != w.Nr) continue;
+                    var (a, b) = (plan.Netz.Knoten[s.Von], plan.Netz.Knoten[s.Nach]);
+                    lang += s.Mitte?.Laenge ?? Linie.Abstand(a.X, a.Y, b.X, b.Y);
+                }
+                z.Add(("Länge", Meter(lang), false));
+                z.Add(("Richtung", w.Einbahn ? "Einbahnstraße" : "Beide", false));
+                z.Add(("Tempo", $"{(w.Tempo * 36 + 5_000) / 10_000} km/h", false));
+                if (w.Fest) lage = "Sie gehört zur Karte.";
+                break;
+            case Werkart.Kaimauer:
+                var kai = plan.Kais.First(k => k.Werk == w.Nr);
+                z.Add(("Länge", Meter(kai.Laenge), false));
+                z.Add(("Krane daran", plan.Krane.Count(k => k.Achse == kai.Achse && kai.Achse.Hier((long)k.Ort.X - kai.Von.X, (long)k.Ort.Y - kai.Von.Y) is { X: >= 0, Y: < 20_000 and > 0 } p && p.X <= kai.Laenge).ToString(), false));
+                lage = "Vor jedem Kran liegt ein Schiff.";
+                break;
+            case Werkart.Terminal:
+                int nr = Array.FindIndex(plan.Terminals, t => t.Werk == w.Nr);
+                z.Add(("Fläche", $"{(Math.Abs(Geometrie.DoppelteFlaeche(plan.Terminals[nr].Rand)) / 2_000_000).ToString("#,0", Deutsch)} m²", false));
+                z.Add(("Zugmaschinen", plan.Zugmaschinen.Count(g => g.Terminal == nr).ToString(), false));
+                z.Add(("Abstellplätze", plan.Abstellplaetze.Where(a => a.Terminal == nr).Sum(a => a.Plaetze).ToString(), false));
+                z.Add(("Reach Stacker", plan.Stapler.Count(g => g.Terminal == nr).ToString(), false));
+                break;
+            case Werkart.Containerlager:
+                int block = Array.FindIndex(plan.Bloecke, b => b.Werk == w.Nr);
+                int da = h.Container.Count(c => c.Ort == Ort.Lager && c.Halter == block);
+                z.Add(("Container", $"{da} von {plan.Bloecke[block].Plaetze}", false));
+                z.Add(("Lagen", plan.Bloecke[block].Lagen.ToString(), false));
+                lage = h.WasLagerFehlt(block);
+                if (w.Abriss) lage = da > 0 ? $"Das Lager wird geleert, {(da == 1 ? "ein Container steht" : $"{da} Container stehen")} noch hier. Danach verschwindet es." : lage;
+                break;
+            case Werkart.Abstellplatz or Werkart.Stellplaetze:
+                z.Add(("Plätze", plan.Abstellplaetze.Where(a => a.Werk == w.Nr).Sum(a => a.Plaetze).ToString(), false));
+                break;
+            case Werkart.Tor:
+                z.Add(("Gerade hier", h.Verkehr.Fahrzeuge.Count(f => f.Tor == w.Nr && f.Aufgabe is Aufgabe.AmTor or Aufgabe.ZumTor) is var n && n == 1 ? "1 Lkw" : $"{n} Lkw", false));
+                lage = "Hier werden die Papiere geprüft. Hinaus geht es ohne Halt.";
+                break;
+        }
+        if (w.Abriss && w.Art != Werkart.Containerlager) lage = "Zum Abriss vorgemerkt. Es verschwindet, sobald es niemand mehr braucht.";
+        return new Text(w.Name, z, lage);
+    }
+
+    /// <summary>Was Kranen und Lagern noch fehlt, und auf leerem Gelände der nächste Schritt. Jede Zeile nennt das Bauwerk, um das es geht.</summary>
+    public static List<(int Werk, string Text)> Maengel(Hafen h)
+    {
+        var plan = h.Plan;
+        var liste = new List<(int, string)>();
+        if (plan.Kais.Length == 0) liste.Add((0, "Der Hafen braucht zuerst eine Kaimauer am Ufer."));
+        else if (plan.Terminals.Length == 0) liste.Add((0, "Hinter der Kaimauer fehlt ein Terminal. Alles andere steht darin."));
+        else if (plan.Krane.Length == 0) liste.Add((0, "Ohne Mobilkran an der Kaimauer kommt kein Schiff."));
+        for (int i = 0; i < plan.Krane.Length; i++) if (!plan.Krane[i].Abriss && h.WasFehlt(i) is { Length: > 0 } s) liste.Add((plan.Krane[i].Werk, $"{plan.Krane[i].Name}: {s}"));
+        for (int i = 0; i < plan.Bloecke.Length; i++) if (!plan.Bloecke[i].Abriss && h.WasLagerFehlt(i) is { Length: > 0 } s) liste.Add((plan.Bloecke[i].Werk, $"{plan.Bloecke[i].Name}: {s}"));
+        for (int i = 0; i < plan.Halden.Length; i++) if (!plan.Halden[i].Abriss && h.WasLagerFehlt(plan.Lager(i)) is { Length: > 0 } s) liste.Add((plan.Halden[i].Werk, $"{plan.Halden[i].Name}: {s}"));
+        return liste;
     }
 
     private static string Schiffslage(Hafen h, Schiff s) => s.Phase switch
     {
-        Schiffsphase.Einlauf when s.Grund == Grund.LiegeplatzBesetzt => h.Plan.Krane.Count(k => k.Ware == h.FahrplanVon(s.Id).Ware) == 1 ? "Der Liegeplatz ist noch besetzt." : "Beide Liegeplätze sind noch besetzt.",
+        Schiffsphase.Einlauf when s.Grund == Grund.LiegeplatzBesetzt => h.Plan.Krane.Count(k => k.Ware == h.FahrplanVon(s.Id).Ware) switch { 0 => "Für diese Ladung gibt es keinen Kran mehr.", 1 => "Der Liegeplatz ist noch besetzt.", _ => "Alle Liegeplätze sind noch besetzt." },
         Schiffsphase.Einlauf or Schiffsphase.Losmachen when s.Grund == Grund.FahrwasserBesetzt => $"Vor dem Kai fährt gerade die „{h.Schiffsname(s.WartetAuf)}“.",
         Schiffsphase.Einlauf when s.Grund == Grund.Vordermann && s.Tempo == 0 => $"Davor wartet die „{h.Schiffsname(s.WartetAuf)}“.",
         Schiffsphase.Einlauf => "Das Schiff läuft ein.",
@@ -297,9 +374,11 @@ internal static class Auskunft
 
     private static Text Kran(Hafen h, Kran k)
     {
+        string fehlt = h.WasFehlt(k.Nr), name = h.Plan.Krane[k.Nr].Name;
+        bool steht = fehlt.Length > 0 && k.Phase == Kranphase.Bereit;
         if (Gut(h, k) is { } gut)
         {
-            string tut = k.Phase switch
+            string tut = steht ? fehlt : k.Phase switch
             {
                 Kranphase.Bereit or Kranphase.Greifen when k.Grund == Grund.LagerVoll => "Die Halde ist voll. Er wartet, bis Kipper etwas abgefahren haben.",
                 Kranphase.Bereit => "Gerade gibt es kein Schiff zu löschen.",
@@ -308,33 +387,33 @@ internal static class Auskunft
                 Kranphase.Loesen => $"Er schüttet {gut} auf die Halde.",
                 _ => $"Er bringt {gut} zur Halde.",
             };
-            return new Text($"Mobilkran {k.Nr + 1}", [("Im Greifer", k.Menge > 0 ? Kg(k.Menge) : "Leer", false)], tut);
+            return new Text(name, [("Im Greifer", k.Menge > 0 ? Kg(k.Menge) : "Leer", false)], tut);
         }
-        string lage = k.Phase switch
+        string lage = steht ? fehlt : k.Phase switch
         {
             Kranphase.UeberFahrzeug => "Er wartet auf eine Zugmaschine.",
-            Kranphase.Bereit or Kranphase.Greifen when k.Grund == Grund.LagerVoll => $"Das Lager ist voll. {h.Plan.Reserve} Plätze je Block bleiben frei, damit umgestapelt werden kann.",
+            Kranphase.Bereit or Kranphase.Greifen when k.Grund == Grund.LagerVoll => $"Das Lager ist voll. {h.Vorgaben.Reserve} Plätze je Block bleiben frei, damit umgestapelt werden kann.",
             Kranphase.Bereit or Kranphase.Greifen when k.Grund == Grund.KeinHalteplatz => "Am Block ist kein Halteplatz frei.",
             Kranphase.Bereit => "Gerade gibt es kein Schiff zu löschen.",
             Kranphase.ZumSchiff or Kranphase.SenkenSchiff or Kranphase.Greifen => "Er holt den nächsten Container.",
             Kranphase.HebenLand => "Er hebt den leeren Greifer.",
             _ => "Er hebt einen Container an Land.",
         };
-        return new Text($"Mobilkran {k.Nr + 1}", [("Am Haken", k.Container != 0 ? Nummer(k.Container) : "Leer", false)], lage);
+        return new Text(name, [("Am Haken", k.Container != 0 ? Nummer(k.Container) : "Leer", false)], lage);
     }
 
     private static Text Stapler(Hafen h, Stapler s)
     {
-        string lage = s.WartetAuf < 0 ? $"Reach Stacker {-s.WartetAuf} ist ihm im Weg."
+        string lage = s.WartetAuf < 0 ? $"{h.Plan.Stapler[-s.WartetAuf - 1].Name} ist ihm im Weg."
             : s.WartetAuf > 0 && h.Verkehr.Finde(s.WartetAuf) is { } vor ? $"Er will über die Straße und wartet auf: {Name(h, vor)}."
             : s.Phase == Staplerphase.Bereit ? "Gerade gibt es nichts zu stapeln."
-            : s.Container == 0 ? s.ZielBlock >= 0 ? $"Er fährt zu Block {h.Plan.Bloecke[s.ZielBlock].Name}." : "Er fährt schon zum nächsten Halteplatz."
+            : s.Container == 0 ? s.ZielBlock >= 0 ? $"Er fährt zu {h.Plan.Bloecke[s.ZielBlock].Name}." : "Er fährt schon zum nächsten Halteplatz."
             : s.Fahrzeug == 0 ? "Er räumt schon frei, was der nächste Lkw abholt."
             : s.Setzt.Bucht < 0 ? "Er belädt einen Lkw."
             : s.Nimmt.Bucht >= 0 ? "Er räumt einen Container aus dem Weg."
             : "Er bringt einen Container ins Lager.";
         bool hat = s.Phase is Staplerphase.FahrtVoll or Staplerphase.Absetzen;
         string wo = s.ZielBlock >= 0 ? $"{h.Plan.Bloecke[s.Block].Name} nach {h.Plan.Bloecke[s.ZielBlock].Name}" : h.Plan.Bloecke[s.Block].Name;
-        return new Text($"Reach Stacker {s.Nr + 1}", [("Block", wo, false), ("Hält", hat ? Nummer(s.Container) : "Nichts", false), ("Umgestapelt", $"{s.Umgestapelt}-mal", false)], lage);
+        return new Text(h.Plan.Stapler[s.Nr].Name, [("Lager", wo, false), ("Hält", hat ? Nummer(s.Container) : "Nichts", false), ("Umgestapelt", $"{s.Umgestapelt}-mal", false)], lage);
     }
 }

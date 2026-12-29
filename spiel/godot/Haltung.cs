@@ -26,23 +26,18 @@ internal sealed class Haltung
     public readonly Dictionary<int, (Stand Kopf, Stand Anhaenger)> Fahrzeuge = new();
     public readonly Dictionary<int, Stand> Schiffe = new();
     public readonly Dictionary<int, Stand> Kisten = new();
+    // Geräte sind unter der Nummer ihres Bauwerks zu finden, der Radlader unter der seiner Halde. Die bleibt beim Umbauen gleich.
     /// <summary>Je Stapler: Stand, Ausladung und Höhe der Unterkante des Containers über dem Boden.</summary>
-    public (Stand Stand, float Aus, float Hoch)[] Stapler = [];
-    /// <summary>Winkel (0 ist Osten, gegen den Uhrzeiger), Ausladung, Höhe der Unterkante der Last über Wasser und wie weit ein Greifer offen ist.</summary>
-    public (float Winkel, float Aus, float Hoch, float Offen)[] Krane = [];
+    public readonly Dictionary<int, (Stand Stand, float Aus, float Hoch)> Stapler = new();
+    /// <summary>Winkel gegen die Kaikante (gegen den Uhrzeiger), Ausladung, Höhe der Unterkante der Last über Wasser und wie weit ein Greifer offen ist.</summary>
+    public readonly Dictionary<int, (float Winkel, float Aus, float Hoch, float Offen)> Krane = new();
     /// <summary>Je Radlader: Stand, Hub des Arms und Neigung der Schaufel von -1 (angekippt) bis 1 (ausgekippt).</summary>
-    public (Stand Stand, float Hub, float Kipp)[] Lader = [];
+    public readonly Dictionary<int, (Stand Stand, float Hub, float Kipp)> Lader = new();
 
     private static Quaternion Blick(Vector3 richtung)
     {
         if (richtung.LengthSquared() < 1e-6f) return Quaternion.Identity;
         return Basis.LookingAt(richtung, Vector3.Up).GetRotationQuaternion();
-    }
-
-    public static Vector3 Aussen(Karte k, long x, long y)
-    {
-        var o = k.Ort(x, y, 0);
-        return o with { Y = k.Boden(o.X, o.Z) };
     }
 
     private static float Sanft(float von, float bis, float t) => Mathf.SmoothStep(von, bis, t);
@@ -52,26 +47,26 @@ internal sealed class Haltung
         Fahrzeuge.Clear();
         Schiffe.Clear();
         Kisten.Clear();
+        Krane.Clear();
+        Stapler.Clear();
+        Lader.Clear();
         if (welt.Hafen is not { } h) return;
         var k = welt.Karte;
         foreach (var f in h.Verkehr.Fahrzeuge) Fahrzeuge[f.Id] = Fahrzeug(k, h, f);
         foreach (var s in h.Schiffe) Schiffe[s.Id] = Schiff(k, h, s);
-        if (Krane.Length != h.Krane.Count) Krane = new (float, float, float, float)[h.Krane.Count];
-        for (int i = 0; i < Krane.Length; i++) Krane[i] = Kranhaltung(h, h.Krane[i], h.Plan.Krane[i]);
-        if (Stapler.Length != h.Stapler.Count) Stapler = new (Stand, float, float)[h.Stapler.Count];
-        if (Lader.Length != h.Radlader.Count) Lader = new (Stand, float, float)[h.Radlader.Count];
-        for (int i = 0; i < Lader.Length; i++) Lader[i] = Laderhaltung(k, h.Radlader[i]);
-        for (int i = 0; i < Stapler.Length; i++) Stapler[i] = Staplerhaltung(k, h, h.Stapler[i]);
+        for (int i = 0; i < h.Krane.Count; i++) Krane[h.Plan.Krane[i].Werk] = Kranhaltung(h, h.Krane[i], h.Plan.Krane[i]);
+        for (int i = 0; i < h.Radlader.Count; i++) Lader[h.Plan.Halden[i].Werk] = Laderhaltung(k, h.Plan, h.Plan.Halden[i].Achse, h.Radlader[i]);
+        for (int i = 0; i < h.Stapler.Count; i++) Stapler[h.Plan.Stapler[i].Werk] = Staplerhaltung(k, h, h.Stapler[i]);
 
         foreach (var c in h.Container)
         {
             Kisten[c.Id] = c.Ort switch
             {
                 Ort.Schiff => AufSchiff(h, Schiffe[c.Halter], c),
-                Ort.Kran => AmHaken(k, h.Plan.Krane[Kranvon(h, c.Id)], Krane[Kranvon(h, c.Id)]),
+                Ort.Kran => AmHaken(k, h.Plan.Krane[Kranvon(h, c.Id)], Krane[h.Plan.Krane[Kranvon(h, c.Id)].Werk]),
                 Ort.Fahrzeug => AufFahrzeug(h, h.Verkehr.Finde(c.Halter)!, Fahrzeuge[c.Halter].Anhaenger),
                 Ort.Lager => ImLager(k, h.Plan.Bloecke[c.Halter], c.Bucht, c.Reihe, c.Lage),
-                _ => AmGreifer(Stapler[c.Halter]),
+                _ => AmGreifer(Stapler[h.Plan.Stapler[c.Halter].Werk]),
             };
         }
         // Beim Aufnehmen hängt er schon am Gerät, bevor die Bewegung zu Ende ist, beim Absetzen steht er schon vorher
@@ -79,7 +74,7 @@ internal sealed class Haltung
         {
             if (s.Container == 0 || s.Dauer == 0) continue;
             float t = (float)s.Ms / s.Dauer;
-            if (s.Phase == Staplerphase.Aufnehmen && t > 0.5f) Kisten[s.Container] = AmGreifer(Stapler[s.Nr]);
+            if (s.Phase == Staplerphase.Aufnehmen && t > 0.5f) Kisten[s.Container] = AmGreifer(Stapler[h.Plan.Stapler[s.Nr].Werk]);
             if (s.Phase == Staplerphase.Absetzen && t > 0.5f)
                 Kisten[s.Container] = s.Setzt.Bucht >= 0
                     ? ImLager(k, h.Plan.Bloecke[s.Block], s.Setzt.Bucht, s.Setzt.Reihe, h.Hoehe(s.Block, s.Setzt.Bucht, s.Setzt.Reihe))
@@ -99,8 +94,9 @@ internal sealed class Haltung
     public static (float Vorn, float Hinten, float Zapfen, float Achse) Masse(Fahrzeugart art) => art.Eigen ? (1.2f, 3.2f, 3.0f, 8.9f) : (1.42f, 3.7f, 3.6f, 8.6f);
 
     /// <summary>Punkt auf dem gefahrenen Weg, so viele Meter hinter der Spitze.</summary>
-    private static Vector3 Dahinter(Karte k, Verkehr v, Fahrzeug f, float meter)
+    private static Vector3 Dahinter(Karte k, Hafen h, Fahrzeug f, float meter)
     {
+        var v = h.Verkehr;
         var (spur, s) = v.Dahinter(f, (int)(meter * 1000));
         var l = v.Netz.Spuren[spur].Linie;
         var (x, y) = l.Ort(Math.Max(0, s));
@@ -110,15 +106,15 @@ internal sealed class Haltung
             x += (int)((long)dx * s / 1000);
             y += (int)((long)dy * s / 1000);
         }
-        return Aussen(k, x, y) + Vector3.Up * 0.05f;
+        return k.Grund(h.Plan, x, y, 0.05f);
     }
 
     private static (Stand, Stand) Fahrzeug(Karte k, Hafen h, Fahrzeug f)
     {
         var (vorn, hinten, zapfen, achse) = Masse(h.Verkehr.Arten[f.Art]);
-        Vector3 a = Dahinter(k, h.Verkehr, f, vorn), b = Dahinter(k, h.Verkehr, f, vorn + hinten);
+        Vector3 a = Dahinter(k, h, f, vorn), b = Dahinter(k, h, f, vorn + hinten);
         var kopf = new Stand(a, Blick(a - b));
-        Vector3 z = kopf.Punkt(new Vector3(0, 0, zapfen)), e = Dahinter(k, h.Verkehr, f, vorn + zapfen + achse);
+        Vector3 z = kopf.Punkt(new Vector3(0, 0, zapfen)), e = Dahinter(k, h, f, vorn + zapfen + achse);
         return (kopf, new Stand(z, Blick(z - e)));
     }
 
@@ -138,18 +134,22 @@ internal sealed class Haltung
 
     private static Stand Schiff(Karte k, Hafen h, Schiff s)
     {
-        var p = h.Platz(s);
-        var liegt = k.Ort(p.Liegeplatz.X, p.Liegeplatz.Y, 0);
-        var ost = Blick(Vector3.Right);
+        if (h.Platz(s) is not { } p)
+        {
+            var (ort, richtung) = h.AufSee(s, s.Stelle);
+            return new Stand(k.Ort(ort, 0), Blick(new Vector3(richtung.Dx, 0, -richtung.Dy)));
+        }
+        var liegt = k.Ort(p.Liegeplatz, 0);
+        var bug = Blick(new Vector3(p.Bug.Ex, 0, -p.Bug.Ey));
         if (s.Phase is Schiffsphase.Einlauf or Schiffsphase.Auslauf)
         {
             var l = s.Phase == Schiffsphase.Einlauf ? p.Einlauf : p.Auslauf;
             return new Stand(Auf(k, l, s.Stelle), Blick(Auf(k, l, s.Stelle + 40_000) - Auf(k, l, s.Stelle - 40_000)));
         }
-        if (s.Phase is not (Schiffsphase.Heran or Schiffsphase.Ablegen)) return new Stand(liegt, ost);
+        if (s.Phase is not (Schiffsphase.Heran or Schiffsphase.Ablegen)) return new Stand(liegt, bug);
         var linie = s.Phase == Schiffsphase.Heran ? Auf(k, p.Einlauf, p.Einlauf.Laenge) : Auf(k, p.Auslauf, 0);
-        float t = Sanft(0, 1, (float)s.Ms / h.SeitwaertsMs);
-        return new Stand(s.Phase == Schiffsphase.Heran ? linie.Lerp(liegt, t) : liegt.Lerp(linie, t), ost);
+        float t = Sanft(0, 1, (float)s.Ms / Hafen.SeitwaertsMs);
+        return new Stand(s.Phase == Schiffsphase.Heran ? linie.Lerp(liegt, t) : liegt.Lerp(linie, t), bug);
     }
 
     /// <summary>Stelle auf dem Schiffsweg, vor dem Anfang und hinter dem Ende geradeaus weiter.</summary>
@@ -163,7 +163,7 @@ internal sealed class Haltung
     }
 
     private static Vector3 Stellplatz(Hafen h, int bucht, int reihe, int lage) => new(
-        ((reihe - (h.Plan.SchiffReihen - 1) / 2f)) * 2.52f, Hafen.SchiffLageHoehe(lage) / 1000f + Hoch / 2, -(h.Plan.SchiffErsteBucht + bucht * h.Plan.SchiffBuchtabstand) / 1000f);
+        (reihe - (h.Vorgaben.SchiffReihen - 1) / 2f) * Hafen.SchiffReihe / 1000f, Hafen.SchiffLageHoehe(lage) / 1000f + Hoch / 2, -(h.Vorgaben.SchiffErsteBucht + bucht * h.Vorgaben.SchiffBuchtabstand) / 1000f);
 
     private static Stand AufSchiff(Hafen h, Stand schiff, Container c) => new(schiff.Punkt(Stellplatz(h, c.Bucht, c.Reihe, c.Lage)), schiff.Dreh * Laengs);
 
@@ -173,7 +173,9 @@ internal sealed class Haltung
     {
         (float W, float R) Zu(int x, int y)
         {
-            float dx = (x - p.Ort.X) / 1000f, dy = (y - p.Ort.Y) / 1000f;
+            // Gegen die Kaikante gerechnet: Das Land liegt immer links, der Schwenk geht immer vorn herum
+            var (hx, hy) = p.Achse.Hier((long)x - p.Ort.X, (long)y - p.Ort.Y);
+            float dx = hx / 1000f, dy = hy / 1000f;
             return (Mathf.Atan2(dy, dx), Mathf.Sqrt(dx * dx + dy * dy));
         }
         var land = Zu(kr.Landpunkt.X, kr.Landpunkt.Y);
@@ -199,24 +201,24 @@ internal sealed class Haltung
 
     public static Stand AmHaken(Karte k, Kranplatz p, (float Winkel, float Aus, float Hoch, float Offen) kran)
     {
-        var o = k.Ort(p.Ort.X, p.Ort.Y, 0);
-        return new Stand(o + new Vector3(Mathf.Cos(kran.Winkel) * kran.Aus, kran.Hoch + Hoch / 2, -Mathf.Sin(kran.Winkel) * kran.Aus), Quaternion.Identity);
+        float w = kran.Winkel + p.Achse.Winkel();
+        return new Stand(k.Ort(p.Ort, kran.Hoch + Hoch / 2) + new Vector3(Mathf.Cos(w) * kran.Aus, 0, -Mathf.Sin(w) * kran.Aus), p.Achse.Dreh());
     }
 
     // -------------------------------------------------------------- Radlader
 
     /// <summary>
-    /// Zwischen Halde und Lkw fährt er ein V: rückwärts im Bogen weg, vorwärts im Bogen zum Ziel. An der Halde blickt er nach Süden, am Lkw nach Norden.
+    /// Zwischen Halde und Lkw fährt er ein V: rückwärts im Bogen weg, vorwärts im Bogen zum Ziel. Im Koordinatenkreuz der Halde liegt der Kies unten, der Lkw steht oben.
     /// </summary>
-    private static (Stand, float, float) Laderhaltung(Karte k, Radlader r)
+    private static (Stand, float, float) Laderhaltung(Karte k, Hafenplan plan, Achse achse, Radlader r)
     {
         float t = r.Dauer == 0 ? 1 : Mathf.Clamp((float)r.Ms / r.Dauer, 0, 1);
         Vector2 a = new(r.Von.X / 1000f, r.Von.Y / 1000f), b = new(r.Nach.X / 1000f, r.Nach.Y / 1000f);
-        Stand Bild(Vector2 p, Vector2 richtung) => new(Aussen(k, (long)(p.X * 1000), (long)(p.Y * 1000)) + Vector3.Up * 0.05f, Blick(new Vector3(richtung.X, 0, -richtung.Y)));
+        Stand Bild(Vector2 p, Vector2 richtung) => Steht(k, plan, achse, p.X, p.Y, richtung.X, richtung.Y);
         switch (r.Phase)
         {
             case Laderphase.ZurHalde or Laderphase.ZumLkw:
-                float hin = r.Phase == Laderphase.ZumLkw ? 1 : -1, quer = b.X >= a.X ? 1 : -1; // hin 1: von der Halde nach Norden
+                float hin = r.Phase == Laderphase.ZumLkw ? 1 : -1, quer = b.X >= a.X ? 1 : -1; // hin 1: von der Halde zum Lkw
                 bool voll = hin > 0;
                 float hub = voll ? Mathf.Lerp(0.12f, 1, Sanft(0.45f, 0.95f, t)) : Mathf.Lerp(1, 0, Sanft(0.05f, 0.6f, t)), kipp = voll ? -1 : Mathf.Lerp(-0.4f, 0, Sanft(0.1f, 0.6f, t));
                 float bogen = (b.Y - a.Y) * hin / 2;
@@ -245,8 +247,15 @@ internal sealed class Haltung
 
     // --------------------------------------------------------------- Stapler
 
+    /// <summary>Ein Gerät am Boden, Ort und Blickrichtung in Metern im gedrehten Koordinatenkreuz.</summary>
+    private static Stand Steht(Karte k, Hafenplan plan, Achse a, float x, float y, float rx, float ry)
+    {
+        var (wx, wy) = a.Welt((long)(x * 1000), (long)(y * 1000));
+        return new Stand(k.Grund(plan, wx, wy, 0.05f), a.Dreh() * Blick(new Vector3(rx, 0, -ry)));
+    }
+
     private static Stand ImLager(Karte k, Block b, int bucht, int reihe, int lage) =>
-        new(k.Ort(b.BuchtX(bucht), b.ReiheY(reihe), Boden + 0.06f + lage * Hoch + Hoch / 2), Quaternion.Identity);
+        new(k.Ort(b.Achse.Welt(b.BuchtX(bucht), b.ReiheY(reihe)), Boden + 0.06f + lage * Hoch + Hoch / 2), b.Achse.Dreh());
 
     /// <summary>Der Container liegt quer vor dem Gerät.</summary>
     public static Stand AmGreifer((Stand Stand, float Aus, float Hoch) s) => new(s.Stand.Punkt(new Vector3(0, s.Hoch + Hoch / 2, -s.Aus)), s.Stand.Dreh);
@@ -258,17 +267,13 @@ internal sealed class Haltung
         float gasse = b.GasseY / 1000f, ms = s.Ms, dauer = s.Dauer;
         // Vor dem Stapel steht der Greifer immer über der höchsten Lage, vor der Fahrspur knapp über dem Fahrzeug
         float Hoehe(int seite) => seite == 1 ? b.Lagen * Hoch + 0.4f : Fahrhoehe;
-        // Richtung in der Karte: Seite 0 blickt zur Fahrspur, Seite 1 zum Stapel
+        // Richtung im Koordinatenkreuz des Blocks: Seite 0 blickt zur Fahrspur, Seite 1 zum Stapel
         float Quer(int seite) => (seite == 1 ? 1 : -1) * b.Seite;
-        Stand Bild(float x, float y, float rx, float ry)
-        {
-            var o = Aussen(k, (long)(x * 1000), (long)(y * 1000));
-            return new Stand(o + Vector3.Up * 0.05f, Blick(new Vector3(rx, 0, -ry)));
-        }
+        Stand Bild(float x, float y, float rx, float ry) => Steht(k, h.Plan, b.Achse, x, y, rx, ry);
         if (s.Phase == Staplerphase.Ausruecken)
         {
             // Rückwärts aus der Lücke in die Gasse, mit der Nase zum Quergang
-            float x0 = s.Von.X / 1000f, d = h.Plan.Staplergaenge[s.Gang] > s.Von.X ? 1 : -1, q = Quer(s.Von.Seite), w = Sanft(0, 1, ms / dauer) * Mathf.Pi / 2;
+            float x0 = s.Von.X / 1000f, d = h.Plan.Gaenge[s.Gang].X > s.Von.X ? 1 : -1, q = Quer(s.Von.Seite), w = Sanft(0, 1, ms / dauer) * Mathf.Pi / 2;
             return (Bild(x0 - d * bogen * (1 - Mathf.Cos(w)), gasse + q * bogen * (1 - Mathf.Sin(w)), d * Mathf.Sin(w), q * Mathf.Cos(w)), nah, Mathf.Lerp(Hoehe(s.Von.Seite), Fahrhoehe, Sanft(0.2f, 1, ms / dauer)));
         }
         if (s.Phase == Staplerphase.Wechsel)
@@ -281,7 +286,7 @@ internal sealed class Haltung
         if (s.Phase == Staplerphase.Einruecken)
         {
             var dort = h.Plan.Bloecke[s.ZielBlock];
-            float x1 = s.Nach.X / 1000f, d = s.Nach.X > h.Plan.Staplergaenge[s.Gang] ? 1 : -1, q = (s.Nach.Seite == 1 ? 1 : -1) * dort.Seite, w = Sanft(0, 1, ms / dauer) * Mathf.Pi / 2;
+            float x1 = s.Nach.X / 1000f, d = s.Nach.X > h.Plan.Gaenge[s.Gang].X ? 1 : -1, q = (s.Nach.Seite == 1 ? 1 : -1) * dort.Seite, w = Sanft(0, 1, ms / dauer) * Mathf.Pi / 2;
             return (Bild(x1 - d * bogen * (1 - Mathf.Sin(w)), dort.GasseY / 1000f + q * bogen * (1 - Mathf.Cos(w)), d * Mathf.Cos(w), q * Mathf.Sin(w)), nah, Mathf.Lerp(Fahrhoehe, s.Nach.Seite == 1 ? dort.Lagen * Hoch + 0.4f : Fahrhoehe, Sanft(0, 0.8f, ms / dauer)));
         }
         if (s.Phase is Staplerphase.FahrtLeer or Staplerphase.FahrtVoll && dauer > 0)

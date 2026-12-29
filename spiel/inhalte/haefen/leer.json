@@ -1,0 +1,10 @@
+{
+  "hinweis": "Leeres Gelände: Es gibt nur die Landstraße.",
+  "zufall": 20261230,
+  "stapelregel": "klug",
+  "container": 0,
+  "je_halde_t": 0,
+  "bauwerke": [
+    {"art": "strasse", "name": "Landstraße", "von": [-1500, 1300], "bis": [3500, 1300], "tempo": 50, "rang": 3, "fest": true}
+  ]
+}

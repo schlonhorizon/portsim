@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
@@ -10,6 +11,11 @@ public partial class Landschaft : Node3D
 {
     private ShaderMaterial _boden = null!, _wasser = null!;
     private readonly List<(Node3D Boje, OmniLight3D Licht, float Versatz)> _bojen = new();
+    private readonly List<(MultiMesh Feld, int Nr, Transform3D Lage)> _baeume = new();
+    private readonly HashSet<int> _gefaellt = new();
+    private const int Kachel = 200;              // Meter. Nach einem Umbau werden nur die Kacheln neu gebaut, in denen sich etwas geändert hat.
+    private MeshInstance3D[] _kacheln = [];
+    private int[] _hoehen = [];
     private float _zeit;
 
     public bool Raster
@@ -28,10 +34,10 @@ public partial class Landschaft : Node3D
         _boden.SetShaderParameter("halbe_karte", karte.Halbe());
         int g = karte.Groesse / 1000;
         // Vier Lagen, nach außen gröber. Jede spart die innere aus.
-        Lage(karte, 0, 0, g, karte.Raster / 1000, 0, 0);
-        Lage(karte, -1000, -1000, g + 2000, 20, 0, g);
-        Lage(karte, -8000, -8000, 18000, 100, -1000, g + 1000);
-        Lage(karte, -34000, -34000, 70000, 1000, -8000, 10000);
+        _kacheln = new MeshInstance3D[(g / Kachel) * (g / Kachel)];
+        for (int i = 0; i < _kacheln.Length; i++) AddChild(_kacheln[i] = new MeshInstance3D());
+        foreach (var netz in new[] { Lage(karte, -1000, -1000, g + 2000, 20, 0, g), Lage(karte, -8000, -8000, 18000, 100, -1000, g + 1000), Lage(karte, -34000, -34000, 70000, 1000, -8000, 10000) })
+            AddChild(new MeshInstance3D { Mesh = netz });
 
         _wasser = new ShaderMaterial { Shader = GD.Load<Shader>("res://shader/wasser.gdshader") };
         _wasser.SetShaderParameter("wellen_a", Wellen(11, 0.018f));
@@ -53,6 +59,46 @@ public partial class Landschaft : Node3D
         }
     }
 
+    /// <summary>Nach einem Umbau: neues Gelände auf der Karte, und außerhalb machen die Bäume den Straßen Platz.</summary>
+    public void Baue(Karte karte, Hafenplan plan, bool gelaende)
+    {
+        if (gelaende)
+        {
+            int jeSeite = karte.Groesse / 1000 / Kachel, felder = Kachel * 1000 / karte.Raster;
+            for (int i = 0; i < _kacheln.Length; i++)
+            {
+                int kx = i % jeSeite, ky = i / jeSeite;
+                if (Anders(kx * felder - 1, ky * felder - 1, felder + 3)) _kacheln[i].Mesh = Lage(karte, kx * Kachel, ky * Kachel, Kachel, karte.Raster / 1000, 0, 0);
+            }
+            _hoehen = plan.Hoehen;
+        }
+        // Mit einem Rand von einem Rasterpunkt, denn die Neigung am Kachelrand hängt vom Nachbarn ab
+        bool Anders(int x, int y, int breit)
+        {
+            if (_hoehen.Length != plan.Hoehen.Length) return true;
+            int von = Math.Max(0, x), lang = Math.Min(karte.Punkte, x + breit) - von;
+            for (int j = Math.Max(0, y); j < Math.Min(karte.Punkte, y + breit); j++)
+                if (!_hoehen.AsSpan(j * karte.Punkte + von, lang).SequenceEqual(plan.Hoehen.AsSpan(j * karte.Punkte + von, lang))) return true;
+            return false;
+        }
+        var wege = new List<(Vector2 Von, Vector2 Bis)>();
+        foreach (var s in plan.Netz.Strassen)
+            foreach (var (rand, andere) in new[] { (s.Von, s.Nach), (s.Nach, s.Von) })
+            {
+                if (!plan.Netz.Knoten[rand].Rand) continue;
+                Vector3 a = karte.Ort(plan.Netz.Knoten[andere].X, plan.Netz.Knoten[andere].Y, 0), b = karte.Ort(plan.Netz.Knoten[rand].X, plan.Netz.Knoten[rand].Y, 0);
+                wege.Add((new(a.X, a.Z), new Vector2(b.X, b.Z) + new Vector2(b.X - a.X, b.Z - a.Z).Normalized() * 6000));
+            }
+        for (int i = 0; i < _baeume.Count; i++)
+        {
+            var (feld, nr, lage) = _baeume[i];
+            var p = new Vector2(lage.Origin.X, lage.Origin.Z);
+            bool weg = false;
+            foreach (var (von, bis) in wege) weg |= Geometry2D.GetClosestPointToSegment(p, von, bis).DistanceSquaredTo(p) < 16 * 16;
+            if (weg ? _gefaellt.Add(i) : _gefaellt.Remove(i)) feld.SetInstanceTransform(nr, weg ? lage.ScaledLocal(Vector3.One * 0.001f) : lage);
+        }
+    }
+
     public override void _Process(double delta)
     {
         _zeit += (float)delta;
@@ -68,7 +114,7 @@ public partial class Landschaft : Node3D
     }
 
     /// <summary>Ein quadratisches Stück Boden. Alle Angaben in Metern ab der Südwestecke der Karte.</summary>
-    private void Lage(Karte karte, int x0, int y0, int kante, int schritt, int lochVon, int lochBis)
+    private ArrayMesh Lage(Karte karte, int x0, int y0, int kante, int schritt, int lochVon, int lochBis)
     {
         int n = kante / schritt;
         var punkte = new List<Vector3>();
@@ -113,7 +159,7 @@ public partial class Landschaft : Node3D
             normalen.Add(normalen[q]);
             ecken.AddRange([p, q, u + 1, p, u + 1, u, p, u + 1, q, p, u, u + 1]);
         }
-        var teile = new Godot.Collections.Array();
+        using var teile = new Godot.Collections.Array(); // ohne using räumt .NET das Feld manchmal weg, während Godot es noch liest
         teile.Resize((int)Mesh.ArrayType.Max);
         teile[(int)Mesh.ArrayType.Vertex] = punkte.ToArray();
         teile[(int)Mesh.ArrayType.Normal] = normalen.ToArray();
@@ -121,7 +167,7 @@ public partial class Landschaft : Node3D
         var netz = new ArrayMesh();
         netz.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, teile);
         netz.SurfaceSetMaterial(0, _boden);
-        AddChild(new MeshInstance3D { Mesh = netz });
+        return netz;
     }
 
     private static NoiseTexture2D Wellen(int startwert, float dichte) => new()
@@ -156,6 +202,7 @@ public partial class Landschaft : Node3D
             for (int i = 0; i < nummern.Length; i++)
             {
                 netz.SetInstanceTransform(i, stellen[nummern[i]]);
+                _baeume.Add((netz, i, stellen[nummern[i]]));
                 netz.SetInstanceColor(i, farben[nummern[i]]);
             }
             AddChild(new MultiMeshInstance3D { Multimesh = netz });

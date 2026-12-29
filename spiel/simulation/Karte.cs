@@ -9,14 +9,14 @@ namespace Portsim.Simulation;
 /// <summary>
 /// Das Gelände in Millimetern: x nach Osten, y nach Norden, Höhe 0 ist der Wasserspiegel.
 /// Die Küste steht als Linie in der Kartendatei, daraus entsteht ein Höhenraster. Das Raster ist Teil des Zustands,
-/// weil der Spieler es später verändert.
+/// weil Kaimauern, Terminals und Schiffswege es verändern.
 /// </summary>
 public sealed class Karte
 {
     private readonly (long X, long Y)[][] _land;
     private readonly (int Abstand, int Tiefe)[] _tiefen;
     private readonly int _landhoehe, _ufer;
-    private readonly int[] _hoehen;
+    private readonly int[] _hoehen, _natur;
 
     public string Name { get; }
     public int Breitengrad { get; }
@@ -45,6 +45,7 @@ public sealed class Karte
         for (int j = 0; j < Punkte; j++)
             for (int i = 0; i < Punkte; i++)
                 _hoehen[j * Punkte + i] = NatuerlicheHoehe((long)i * raster, (long)j * raster);
+        _natur = (int[])_hoehen.Clone();
     }
 
     public static Karte Lies(string json)
@@ -83,14 +84,16 @@ public sealed class Karte
     public int Rasterhoehe(int i, int j) => _hoehen[j * Punkte + i];
 
     /// <summary>Höhe an einer beliebigen Stelle der spielbaren Fläche, zwischen den Rasterpunkten ausgemittelt.</summary>
-    public int Hoehe(int x, int y)
+    public int Hoehe(int x, int y) => Zwischen(_hoehen, Punkte, Raster, x, y);
+
+    internal static int Zwischen(int[] hoehen, int punkte, int raster, int x, int y)
     {
-        x = Math.Clamp(x, 0, Groesse);
-        y = Math.Clamp(y, 0, Groesse);
-        int i = Math.Min(x / Raster, Punkte - 2), j = Math.Min(y / Raster, Punkte - 2);
-        long u = x - (long)i * Raster, v = y - (long)j * Raster, r = Raster;
-        long unten = Rasterhoehe(i, j) * (r - u) + Rasterhoehe(i + 1, j) * u;
-        long oben = Rasterhoehe(i, j + 1) * (r - u) + Rasterhoehe(i + 1, j + 1) * u;
+        int groesse = (punkte - 1) * raster;
+        x = Math.Clamp(x, 0, groesse);
+        y = Math.Clamp(y, 0, groesse);
+        int i = Math.Min(x / raster, punkte - 2), j = Math.Min(y / raster, punkte - 2), n = j * punkte + i;
+        long u = x - (long)i * raster, v = y - (long)j * raster, r = raster;
+        long unten = hoehen[n] * (r - u) + hoehen[n + 1] * u, oben = hoehen[n + punkte] * (r - u) + hoehen[n + punkte + 1] * u;
         return (int)((unten * (r - v) + oben * v) / (r * r));
     }
 
@@ -159,16 +162,11 @@ public sealed class Karte
         }
     }
 
-    /// <summary>Hebt ein Rechteck auf eine Höhe an oder baggert es so tief aus. Baggern macht nie flacher.</summary>
-    internal void Forme(Hafenplan.Flaeche f)
-    {
-        for (int j = Math.Max(0, (f.Y0 + Raster - 1) / Raster); j <= Math.Min(Punkte - 1, f.Y1 / Raster); j++)
-            for (int i = Math.Max(0, (f.X0 + Raster - 1) / Raster); i <= Math.Min(Punkte - 1, f.X1 / Raster); i++)
-            {
-                ref int h = ref _hoehen[j * Punkte + i];
-                h = f.Baggern ? Math.Min(h, f.Hoehe) : f.Hoehe;
-            }
-    }
+    /// <summary>Das Gelände, wie es ohne Umbauten wäre.</summary>
+    internal ReadOnlySpan<int> Natur => _natur;
+
+    /// <summary>Übernimmt das Gelände eines neuen Plans.</summary>
+    internal void Setze(int[] hoehen) => hoehen.CopyTo(_hoehen, 0);
 
     internal void Zustand(Ablage a)
     {

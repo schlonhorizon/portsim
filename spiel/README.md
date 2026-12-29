@@ -1,6 +1,6 @@
 # PORTSIM: das Spiel
 
-Stand: Etappe 4 aus [docs/DEMO.md](../docs/DEMO.md). Ein kleiner fertiger Hafen läuft von selbst, mit zwei Frachten nebeneinander. Container: zwei Liegeplätze mit je einem Mobilkran, sechs Zugmaschinen, vier Reach Stacker, Lkw holen ab. Kies: ein Liegeplatz, ein Mobilkran mit Greifer, eine Halde, ein Radlader, Kipper holen ab. Der Hafen plant selbst, wohin jeder Container kommt und wer ihn fährt. Gebaut werden kann noch nichts.
+Stand: Etappe 5 aus [docs/DEMO.md](../docs/DEMO.md). Du baust auf leerem Gelände einen eigenen Hafen oder baust den fertigen um, während der Betrieb läuft. Der fertige Hafen hat zwei Frachten nebeneinander. Container: zwei Liegeplätze mit je einem Mobilkran, sechs Zugmaschinen, vier Reach Stacker, Lkw holen ab. Kies: ein Liegeplatz, ein Mobilkran mit Greifer, eine Halde, ein Radlader, Kipper holen ab. Der Hafen plant selbst, wohin jeder Container kommt und wer ihn fährt.
 
 ## Bauen und starten (Windows)
 
@@ -25,6 +25,13 @@ Liegt Godot neben dem Repo im Ordner `werkzeuge`, geht es auch ohne `-Godot`. Da
 | Angeklicktem folgen | V, oder „Folgen“ in der Auskunft. Schieben der Karte beendet es |
 | Einem Container vom Schiff bis zum Kartenrand folgen | N |
 | Tempo | 1 2 3 4, Leertaste für Pause |
+| Leeres Gelände oder fertiger Hafen | Menü, „Neuer Hafen“ |
+| Bauen | Werkzeug unten wählen, dann linke Maustaste. Rechte Maustaste oder Esc geht einen Schritt zurück |
+| Einrasten, Winkel, Raster | Schalter über der Bauleiste. Strg halten schaltet das Einrasten kurz aus |
+| Draufsicht | O |
+| Rückgängig | Strg Z |
+| Abreißen | Werkzeug „Abreißen“, oder anklicken und Entf |
+| Umbenennen, Abriss zurücknehmen | Anklicken, dann in der Auskunft |
 | Raster | G (Linien alle 100 m, nah dran alle 10 m) |
 | Schnell speichern, schnell laden | F5, F9 |
 | Stapelregel umschalten, zum Vergleich | Menü, Einstellungen, „Container stapeln“ |
@@ -37,22 +44,51 @@ Die Stufen laufen 1-, 5-, 15- und 30-mal so schnell wie in echt. Ein ganzer Spie
 
 Spielstände und Messwerte liegen unter `%APPDATA%\PORTSIM`.
 
+## Einen Hafen bauen
+
+Diese Reihenfolge führt zum ersten abgeholten Container:
+
+1. **Kaimauer** am Ufer ziehen, mindestens 110 m. Das Hafenbecken davor entsteht von selbst.
+2. **Terminal** als Fläche dahinter aufziehen, Ecke für Ecke.
+3. **Straßen** von der Landstraße zum Kai und als Schleife durch das Terminal. Kreuzungen entstehen von selbst. Eine Straße bis zum Kartenrand ist ein weiterer Anschluss.
+4. **Mobilkran** an die Kaimauer. Hinter ihm muss eine Straße verlaufen.
+5. **Containerlager** und **Abstellplatz** entlang einer Straße ziehen.
+6. **Zugmaschinen** auf den Abstellplatz, **Reach Stacker** an ein Lager.
+7. **Tor** auf die Straße zum Terminal.
+
+Für Kies: ein Greiferkran, in seiner Reichweite eine Halde, dazu eine Straße. Der Radlader kommt mit der Halde.
+
+Oben links steht, was dem Hafen noch fehlt. Geht etwas nicht, steht der Grund am Zeiger.
+
+| Regel | Wert |
+|---|---|
+| Straße | ab 46 m, Kreuzungen mindestens 26 m auseinander, Winkel ab 40° |
+| Terminal | ab 2.000 m², 3 bis 40 Ecken, keine Selbstüberschneidung |
+| Containerlager | ab 7 Container Länge, 1 bis 5 Lagen |
+| Halde | 40 bis 240 m lang, 26 bis 60 m tief, höchstens 7,5 m hoch |
+| Mobilkran | 50 m vom Kaiende, 120 m bis zum nächsten |
+
+**Abriss:** Leeres verschwindet sofort. Alles andere wird vorgemerkt, nimmt nichts Neues mehr an und verschwindet, sobald es leer ist. „Rückgängig“ und „Doch behalten“ nehmen den Abriss zurück.
+
+**Vereinfacht:** Jeder Kran hat seinen eigenen Liegeplatz. Je Gasse arbeiten höchstens zwei Reach Stacker, und zwei erst ab 100 m Länge. Quer liegende Stellplätze gibt es nur im fertigen Hafen. Bauen kostet nichts, Preise kommen in Etappe 7. Wird mehr gebracht, als der Hafen schafft, staut es sich.
+
 ## Aufbau
 
 | Ordner | Inhalt |
 |---|---|
 | `simulation/` | Der Hafen selbst. Reines C# ohne Godot, rechnet nur mit ganzen Zahlen (Millimeter, Millisekunden) in Takten von 500 ms |
 | `godot/` | Bild und Bedienung. Liest die Simulation und schickt ihr Befehle, ändert sie aber nie direkt |
-| `inhalte/` | Karten, der fertige Hafen und Einstellungen als Dateien |
+| `inhalte/` | Als Dateien: Karten, der fertige Hafen, das leere Gelände, Einstellungen und in `betrieb.json` Fahrzeuge, Geräte und Fahrpläne |
 | `pruefung/` | Die Prüfungen der Simulation |
 
 Regeln für den Code:
 
 - Jede Änderung am Hafen läuft als `Befehl` über `Welt.Gib`.
+- Gebautes ist eine Liste von Bauwerken mit Punkten und Zahlen. Straßennetz, Buchten, Liegeplätze und Gassen werden nach jedem Umbau daraus neu berechnet, der laufende Betrieb zieht um. Auch der fertige Hafen entsteht so.
 - Jeder neue Wert der Simulation gehört in `Zustand`. Daraus entstehen Spielstand und Prüfsumme zugleich. Wer einen Wert vergisst, fällt durch die Prüfung.
 - In `simulation/` gibt es keine Kommazahlen, keinen Zufall ohne eigenen Startwert, keine Rechneruhr und keine Threads. Der Bau bricht sonst ab.
 
-## So läuft der Hafen
+## So läuft der fertige Hafen
 
 - Etwa alle zwei Stunden kommt ein Containerschiff mit 30 bis 42 Containern (40 Fuß). Sind seine beiden Liegeplätze besetzt oder fährt vor dem Kai gerade ein anderes, wartet es.
 - Der Kran legt jeden Container auf eine Zugmaschine. Die fährt zu einem der vier Blöcke, dort nimmt ihn ein Reach Stacker ab.
@@ -62,13 +98,13 @@ Regeln für den Code:
 - Das Lager hat 312 Plätze und ist im Mittel zu rund 80 % voll. Je Block bleiben sechs Plätze frei, damit immer umgestapelt werden kann.
 - 4 bis 26 Stunden nach dem Erscheinen des Schiffs wird der Container abgeholt. Den Termin kennt der Hafen, der Lkw kommt aber bis zu 45 Minuten früher oder später.
 - Etwa alle acht Stunden kommt ein Kiesschiff mit 1.900 bis 2.500 t. Der Greifer fasst 12 m³, also rund 18 t, und ist nicht jedes Mal ganz voll.
-- Der Kran schüttet auf den Grat der Halde. Erst wächst ein Berg vor ihm, danach ein Rücken nach beiden Seiten, höchstens 8 m hoch. Ist kein Platz mehr, wartet er.
+- Der Kran schüttet auf den Grat der Halde. Erst wächst ein Berg vor ihm, danach ein Rücken nach beiden Seiten, höchstens 7,5 m hoch. Ist kein Platz mehr, wartet er.
 - Im Schnitt alle fünf Minuten kommt ein Kipper, solange genug Kies da ist. Der Radlader belädt ihn mit rund vier Schaufeln auf 25,5 bis 27 t. Die erste Schaufel nimmt er schon, bevor der Kipper steht.
 - Fahrzeuge achten Vorfahrt, fahren nur in eine Kreuzung, wenn dahinter Platz ist, und lösen Warteringe auf, indem eines ausweicht.
 - Zu jeder Wartezeit gibt es einen Grund. `Ursachen.Kette` folgt ihm von einem zum nächsten, bis jemand selbst auf niemanden mehr wartet.
-- Kai, Straßen, Blöcke, Halde, Fahrpläne, Geräte und Fahrzeuge stehen in `inhalte/haefen/demo.json`. Welche Reihenfolge von Geräten eine Ware durchläuft, steht noch fest im Code.
+- Was gebaut ist, steht in `inhalte/haefen/demo.json`, Fahrpläne, Geräte und Fahrzeuge für jeden Hafen in `inhalte/betrieb.json`. Welche Reihenfolge von Geräten eine Ware durchläuft, steht noch fest im Code.
 
-Spielstände aus früheren Fassungen lassen sich nicht mehr laden, auch nicht aus Etappe 3.
+Spielstände aus früheren Fassungen lassen sich nicht mehr laden, auch nicht aus Etappe 4.
 
 ### Schüttgut
 
@@ -91,7 +127,7 @@ Es sind einfache Regeln, keine Suche nach der perfekten Lösung:
 
 Die letzten vier Punkte gelten auch mit der einfachen Regel.
 
-Zum Vergleich bleibt die einfachste Regel eingebaut: der nächste freie Platz im leersten Block, ohne an die Abholung zu denken. Welche gilt, steht als `stapelregel` in `demo.json`.
+Zum Vergleich bleibt die einfachste Regel eingebaut: der nächste freie Platz im leersten Block, ohne an die Abholung zu denken. Welche gilt, lässt sich im Menü umschalten.
 
 ## Prüfen
 
@@ -100,19 +136,29 @@ Bei jeder Änderung in `spiel/` prüft GitHub von selbst (Ablauf „Spiel prüfe
 ```bash
 dotnet build pruefung/Pruefung.csproj -c Release
 dotnet pruefung/bin/Release/net10.0/Pruefung.dll alles ergebnis   # alle Prüfungen
-bash pruefung/proben.sh                                           # baut Fehler ein, die auffallen müssen
+bash pruefung/proben.sh                                           # baut elf Fehler ein, die auffallen müssen
 ```
 
 Dabei laufen 400 Spieltage auf leerem Gelände und 30 Spieltage mit Hafen, jeweils auf allen Stufen, ruckelnd und mit Speichern und Laden. Ein Beobachter rechnet nach, dass jeder Container an genau einem Ort ist und ankommt und dass sich keine Fahrzeuge berühren. Beim Kies vergleicht er jedes Kilogramm und prüft, dass die Halde nirgends zu steil ist. Er folgt außerdem jeder Wartekette bis zur Ursache. Seit der zweiten Fassung prüft er auch, was Leon beim Zusehen gestört hat: Niemand wartet unter einem Kran ohne Schiff, auf den Lagerstraßen steht niemand länger als drei Minuten, und jeder Reach Stacker arbeitet im ganzen Terminal. Beide Stapelregeln laufen mit denselben Schiffen und Terminen gegeneinander, mit vier Startwerten. Eingestellt wurde die Regel mit anderen (1 bis 8). Ein absichtlich zu enges Straßennetz zeigt, dass sich Warteringe wieder auflösen.
 
+Zum Bauen gehören fünf weitere Teile. Einzeln laufen sie mit `Pruefung.dll <Teil>`:
+
+| Teil | Was er tut | Ergebnis 2026-12-29 |
+|---|---|---|
+| `formen` | baut tausende absichtlich schlimme Formen: winzig, riesig, überkreuzt, im Wasser, außerhalb der Karte | 3402 abgelehnt, 372 gebaut, kein Abbruch |
+| `hand` | baut einen schrägen Hafen, betreibt ihn, reißt ihn im Betrieb ab und macht alles rückgängig | 608 Container in 2 Tagen abgeholt, nichts verschwunden |
+| `wild <Läufe> <Stunden> [Startwert]` | baut und reißt im laufenden Betrieb zufällig, mit Speichern und Laden dazwischen | 12 Läufe über 20 h, 4705 Eingriffe, kein Zusammenstoß, jeder Lauf genau nachspielbar |
+| `kreuzungen` | rechnet in zufälligen Straßennetzen ohne Abkürzung nach, welche Wege sich zu nah kommen | 4279 enge Paare, keins übersehen |
+| `eingriff` | misst, wie lange ein Eingriff im Betrieb dauert (Grenze 100 ms) | im Mittel 14 ms, längster 41 ms. Lasten andere Programme den Prozessor zu 80 bis 100 % aus, im Mittel 32 bis 36 ms, einzelne bis 201 ms |
+
 | 30 Spieltage mit Hafen, 2026-12-29 | Ergebnis |
 |---|---|
 | Container gebracht, abgeholt, noch unterwegs | 13111, 12825, 286 |
-| Kies gebracht, abgeholt, noch da | 196.553.148 kg, 195.359.106 kg, 1.194.042 kg. Differenz 0 kg |
+| Kies gebracht, abgeholt, noch da | 203.061.137 kg, 200.870.572 kg, 2.190.565 kg. Differenz 0 kg |
 | Höchstens auf der Halde | 1.413 t, sie war nie voll |
-| Radlader | arbeitet 51 % der Zeit |
+| Radlader | arbeitet 53 % der Zeit |
 | Vom Erscheinen des Schiffs bis zur Abfahrt von der Karte | im Mittel 15,1 h, höchstens 26,9 h |
-| Weniger umgestapelt als mit „nächster freier Platz“ (Grenze 30 %), je 15 Tage | Demohafen 75 %, Startwerte 11 bis 13: 64, 72, 68 % |
+| Weniger umgestapelt als mit „nächster freier Platz“ (Grenze 30 %), je 15 Tage | Demohafen 74 %, Startwerte 11 bis 13: 66, 71, 69 % |
 | Container, die nie umgestapelt werden (Etappe 3) | 74 %, mit der einfachen Regel 35 % |
 | Lkw am Block (Etappe 3) | im Mittel 1,4 min, mit der einfachen Regel 3,6 min |
 | Längste Wartezeit eines Fahrzeugs (Grenze 20 min) | 14,3 min, am Block beim Warten auf den Reach Stacker |
@@ -120,24 +166,26 @@ Dabei laufen 400 Spieltage auf leerem Gelände und 30 Spieltage mit Hafen, jewei
 | Zugmaschinen auf dem Abstellplatz (Etappe 3) | im Mittel 3,6 von 6 |
 | Zeit, in der ein Kran auf eine Zugmaschine wartete (Etappe 3) | keine gefunden |
 | Reach Stacker | wechseln je rund 69-mal am Tag den Block und arbeiten 28 % der Zeit |
-| Rechenzeit je Spieltag (Grenze 200 ms) | 149 bis 151 ms, bei belastetem Rechner bis 181 ms |
+| Rechenzeit je Spieltag (Grenze 200 ms) | 156 ms. Lasten andere Programme den Prozessor zu rund 80 % aus, wird die Grenze gerissen: 270 bis 440 ms, mit Etappe 4 unter derselben Last 244 bis 494 ms |
 | Windows gegen Linux, beide auf AMD, mit Etappe 3 ([GitHub-Lauf](https://github.com/schlonhorizon/portsim/actions/runs/52467814919)) | gleich |
 | Windows auf AMD gegen Linux auf Intel, mit Etappe 4 ([GitHub-Lauf](https://github.com/schlonhorizon/portsim/actions/runs/52558953900)) | gleich |
 
-Bild und Bedienung prüft das fertige Spiel selbst, etwa vier Minuten lang, über echte Tasten und Klicks. Dabei misst es die Bildzeit und legt Bilder im angegebenen Ordner ab. Eigene Spielstände bleiben unberührt:
+Bild und Bedienung prüft das fertige Spiel selbst, einige Minuten lang, über echte Tasten und Klicks. Dabei misst es die Bildzeit und legt Bilder im angegebenen Ordner ab. Eigene Spielstände bleiben unberührt:
 
 ```powershell
 spiel\build\PORTSIM.exe -- --test=<leerer Ordner>
 ```
 
-Mit `--teil=bedienung`, `reise`, `kette`, `ansichten` oder `bildzeit` läuft nur ein Teil. Die Reise folgt einem Container vom Schiff bis zum Kartenrand über alle vier Tempostufen und misst in jedem Bild nach, ob etwas springt.
+Mit `--teil=bedienung`, `reise`, `kette`, `bauen`, `kies`, `ansichten` oder `bildzeit` läuft nur ein Teil. `bauen` und `kies` bauen mit der Maus auf leerem Gelände je einen Hafen, bis er läuft. Ein Eingriff samt neuem Bild dauerte dabei höchstens 41 ms (Grenze 100 ms). Die Reise folgt einem Container vom Schiff bis zum Kartenrand über alle vier Tempostufen und misst in jedem Bild nach, ob etwas springt.
 
-| Grenze | Wert | Am Tag, 2026-12-29 | In der Nacht, 2026-12-29 |
+| Grenze | Wert | Am Tag, Etappe 4 | In der Nacht, Etappe 4 |
 |---|---|---|---|
 | Bildzeit im Mittel | 6 ms | 4,2 ms | 4,1 ms |
 | Langsamstes Prozent | 12 ms | 8,8 ms | 9,2 ms |
 
 Gemessen mit einer RTX 4070 bei 2560 × 1440 während einer Kamerafahrt über den laufenden Hafen auf Stufe 4, mit je einem Container- und einem Kiesschiff am Kai. Auf GitHub läuft diese Prüfung nicht, dort gibt es keine Grafikkarte.
+
+**Etappe 5 ist noch nicht unter gleichen Bedingungen gemessen.** Beim Messen lief ein anderes Spiel, die Grafikkarte war zu 78 % ausgelastet. Beide Fassungen lagen da über der Grenze: Etappe 4 im Mittel bei 9,1 ms am Tag und 8,7 ms in der Nacht, Etappe 5 bei 8,9 und 8,5 ms. Langsamer geworden ist das Bild also nicht.
 
 ## Herkunft
 

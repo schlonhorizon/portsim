@@ -5,7 +5,7 @@ using Portsim.Simulation;
 
 namespace Portsim.Bild;
 
-/// <summary>Leiste oben, Meldungen rechts unten, Hilfe und Menü. Gestaltung vorläufig, der richtige Entwurf kommt in Etappe 8.</summary>
+/// <summary>Informationen oben, Bauen unten, Meldungen rechts, Hilfe und Menü. Gestaltung vorläufig, der richtige Entwurf kommt in Etappe 8.</summary>
 public partial class Oberflaeche : CanvasLayer
 {
     private static readonly string[] Monate = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
@@ -22,7 +22,16 @@ public partial class Oberflaeche : CanvasLayer
     private readonly List<Button> _glieder = new();
     private readonly List<(Sache Art, int Id)> _ziele = new();
     private Label _name = null!, _datum = null!, _uhrzeit = null!, _messung = null!, _langsam = null!;
-    private VBoxContainer _meldungen = null!, _seite = null!;
+    private VBoxContainer _meldungen = null!, _seite = null!, _links = null!, _maengel = null!;
+    private PanelContainer _maengelkasten = null!, _baukasten = null!;
+    private readonly List<Button> _werkzeuge = new(), _mangelzeilen = new();
+    private readonly List<int> _mangelwerke = new();
+    private Label _bautitel = null!, _bauhinweis = null!, _zahl = null!;
+    private Button _raster = null!, _winkel = null!, _einrasten = null!, _oben = null!, _einbahn = null!, _kurve = null!, _zurueck = null!, _umbenennen = null!, _abreissen = null!;
+    private HBoxContainer _zahlwahl = null!;
+    private LineEdit _neuerName = null!;
+    private Hafenplan? _gemaengelt;
+    private const int Leistenhoehe = 76;
     private Haupt _haupt = null!;
 
     public bool MenueOffen => _menue.Visible;
@@ -38,7 +47,7 @@ public partial class Oberflaeche : CanvasLayer
         Leiste(tempostufen);
 
         _meldungen = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore, Alignment = BoxContainer.AlignmentMode.End };
-        Verankere(_meldungen, Control.LayoutPreset.BottomRight, 16);
+        Verankere(_meldungen, Control.LayoutPreset.BottomRight, 16, Leistenhoehe + 150);
         _meldungen.AddThemeConstantOverride("separation", 6);
 
         _hilfe = Kasten(Control.LayoutPreset.BottomLeft, Hilfetext(), 15);
@@ -46,7 +55,12 @@ public partial class Oberflaeche : CanvasLayer
         _messung.AddThemeFontSizeOverride("font_size", 14);
         _messKasten = new PanelContainer { Visible = false };
         _messKasten.AddChild(_messung);
-        Verankere(_messKasten, Control.LayoutPreset.TopLeft, 16);
+        _links = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        _links.AddThemeConstantOverride("separation", 10);
+        Verankere(_links, Control.LayoutPreset.TopLeft, 16);
+        Maengelkasten();
+        _links.AddChild(_messKasten);
+        Bauleiste();
 
         Auskunftskasten();
         _menue = new ColorRect { Color = new Color(0, 0, 0, 0.45f), Visible = false };
@@ -71,6 +85,12 @@ public partial class Oberflaeche : CanvasLayer
         "Angeklicktem folgen  V\n" +
         "Container folgen   N nimmt den nächsten vom Schiff\n" +
         "Tempo              1 2 3 4, Leertaste für Pause\n" +
+        "Bauen              Werkzeug unten wählen, linke Maustaste\n" +
+        "Ein Schritt zurück   rechte Maustaste oder Esc\n" +
+        "Nicht einrasten    Strg halten\n" +
+        "Rückgängig         Strg Z\n" +
+        "Ausgewähltes abreißen   Entf\n" +
+        "Draufsicht         O\n" +
         "Raster             G\n" +
         "Schnell speichern  F5, laden F9\n" +
         "Messwerte          F3\n" +
@@ -145,6 +165,17 @@ public partial class Oberflaeche : CanvasLayer
         // Platz für zwei Zeilen, damit der Kasten beim Wechsel nicht springt
         _lage = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(368, 56), VerticalAlignment = VerticalAlignment.Center };
         spalte.AddChild(_lage);
+        _neuerName = new LineEdit { MaxLength = Welt.NameLaenge, Visible = false, CustomMinimumSize = new Vector2(368, 40), PlaceholderText = "Neuer Name" };
+        _neuerName.TextSubmitted += name => { _haupt.Benenne(name); _neuerName.Visible = false; };
+        _neuerName.FocusExited += () => _neuerName.Visible = false;
+        spalte.AddChild(_neuerName);
+        spalte.MoveChild(_neuerName, 1);
+        var bau = new HBoxContainer();
+        bau.AddThemeConstantOverride("separation", 8);
+        spalte.AddChild(bau);
+        _umbenennen = Schmal("Umbenennen", "Einen eigenen Namen vergeben", () => { _neuerName.Text = _titel.Text; _neuerName.Visible = true; _neuerName.GrabFocus(); _neuerName.SelectAll(); }, bau);
+        _abreissen = Schmal("Abreißen", "Leeres verschwindet sofort, alles andere wird erst geleert (Entf)", () => _haupt.ReisseGewaehltes(), bau);
+        foreach (var k in new[] { _umbenennen, _abreissen }) k.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         var reihe = new HBoxContainer();
         reihe.AddThemeConstantOverride("separation", 8);
         spalte.AddChild(reihe);
@@ -172,10 +203,15 @@ public partial class Oberflaeche : CanvasLayer
         }
     }
 
-    internal void ZeigeAuskunft(Auskunft.Text? a, bool folgt, bool da)
+    /// <param name="werk">Das Bauwerk dahinter, wenn es eins gibt.</param>
+    internal void ZeigeAuskunft(Auskunft.Text? a, bool folgt, bool da, Bauwerk? werk)
     {
         _auskunft.Visible = a != null;
-        if (a == null) return;
+        if (a == null) { _neuerName.Visible = false; return; }
+        _umbenennen.Visible = werk != null;
+        _abreissen.Visible = werk is { Fest: false };
+        _folgen.Visible = _haupt.Gewaehlt.Art != Sache.Bauwerk; // Gebautes läuft nicht weg
+        if (werk != null) _abreissen.Text = werk.Abriss ? "Doch behalten" : "Abreißen";
         var titel = a.Titel.Split('\n');
         _titel.Text = titel[0];
         _unter.Text = titel.Length > 1 ? titel[1] : "";
@@ -193,6 +229,7 @@ public partial class Oberflaeche : CanvasLayer
             l.AddThemeColorOverride("font_color", jetzt ? Akzent : i % 2 == 0 ? Leise : Schrift);
         }
         _lage.Text = a.Lage;
+        _lage.Visible = a.Lage.Length > 0;
         _kette.Visible = a.Kette.Count > 0;
         for (int i = 0; i < _glieder.Count; i++)
         {
@@ -263,8 +300,17 @@ public partial class Oberflaeche : CanvasLayer
         Knopf("Speichern", () => { if (_haupt.Speichere()) SchliesseMenue(); });
         Knopf("Laden", Ladeseite);
         Knopf("Einstellungen", Einstellungsseite);
-        Knopf("Neuer Hafen", () => Rueckfrage("Neuen Hafen anfangen?", "Was du seit dem letzten Speichern gemacht hast, geht verloren.", "Neu anfangen", () => { _haupt.Neu(); SchliesseMenue(); }));
+        Knopf("Neuer Hafen", Neuseite);
         Knopf("Spiel beenden", () => Rueckfrage("Spiel beenden?", "Was du seit dem letzten Speichern gemacht hast, geht verloren.", "Beenden", () => GetTree().Quit()));
+    }
+
+    private void Neuseite()
+    {
+        Leere("Neuer Hafen");
+        _seite.AddChild(new Label { Text = "Was du seit dem letzten Speichern gemacht hast, geht verloren.", AutowrapMode = TextServer.AutowrapMode.WordSmart });
+        Knopf("Leeres Gelände: alles selbst bauen", () => { _haupt.Neu(leer: true); SchliesseMenue(); });
+        Knopf("Fertiger Hafen: ansehen und umbauen", () => { _haupt.Neu(leer: false); SchliesseMenue(); });
+        Knopf("Zurück", Hauptseite);
     }
 
     private void Rueckfrage(string titel, string text, string ja, Action tu)
@@ -327,12 +373,150 @@ public partial class Oberflaeche : CanvasLayer
         _seite.AddChild(s);
     }
 
-    private void Verankere(Control c, Control.LayoutPreset wo, int abstand)
+    // ------------------------------------------------------------- Bauleiste
+
+    private Button Schmal(string text, string hilfe, Action tu, Control wohin, bool schalter = false)
+    {
+        var k = new Button { Text = text, TooltipText = hilfe, ToggleMode = schalter, FocusMode = Control.FocusModeEnum.None, CustomMinimumSize = new Vector2(0, 38) };
+        k.Pressed += tu;
+        wohin.AddChild(k);
+        return k;
+    }
+
+    private void Bauleiste()
+    {
+        var spalte = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore, Alignment = BoxContainer.AlignmentMode.End };
+        spalte.AddThemeConstantOverride("separation", 8);
+        Verankere(spalte, Control.LayoutPreset.CenterBottom, 10);
+
+        // Der Kasten zum Werkzeug steht über der Leiste und ist nur beim Bauen zu sehen
+        _baukasten = new PanelContainer { Visible = false, SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter, CustomMinimumSize = new Vector2(940, 0) };
+        spalte.AddChild(_baukasten);
+        var innen = new VBoxContainer();
+        innen.AddThemeConstantOverride("separation", 6);
+        _baukasten.AddChild(innen);
+        _bauhinweis = new Label();
+        innen.AddChild(_bauhinweis);
+        _bautitel = new Label();
+        _bautitel.AddThemeColorOverride("font_color", Leise);
+        _bautitel.AddThemeFontSizeOverride("font_size", 16);
+        innen.AddChild(_bautitel);
+        var wahl = new HBoxContainer();
+        wahl.AddThemeConstantOverride("separation", 8);
+        innen.AddChild(wahl);
+        var bau = _haupt.Bau;
+        _einrasten = Schmal("Einrasten", "Straßen, Kaikanten, Ecken und gleiche Abstände ziehen den Zeiger an. Strg hält es kurz an.", () => bau.Einrasten = !bau.Einrasten, wahl, true);
+        _winkel = Schmal("Winkel", "Alle 15 Grad rastet die Richtung ein", () => bau.WinkelFest = !bau.WinkelFest, wahl, true);
+        _raster = Schmal("Raster", "Punkte liegen auf einem Raster von 5 m (Taste G)", () => _haupt.Raster = !_haupt.Raster, wahl, true);
+        _oben = Schmal("Draufsicht", "Senkrecht von oben und wieder zurück (Taste O)", () => _haupt.Kamera.Draufsicht(), wahl, true);
+        wahl.AddChild(new Control { CustomMinimumSize = new Vector2(16, 0) });
+        _einbahn = Schmal("Einbahnstraße", "In der Richtung, in der du ziehst", () => bau.Einbahn = !bau.Einbahn, wahl, true);
+        _kurve = Schmal("Kurve", "Drei Klicks: Anfang, wohin der Bogen zieht, Ende", () => bau.Kurve = !bau.Kurve, wahl, true);
+        _zahlwahl = new HBoxContainer();
+        _zahlwahl.AddThemeConstantOverride("separation", 6);
+        wahl.AddChild(_zahlwahl);
+        void Aendere(int um)
+        {
+            if (bau.Gewaehlt?.Art == Werkart.Halde) bau.Tiefe = Math.Clamp(bau.Tiefe + um * 2, 26, 60);
+            else bau.Lagen = Math.Clamp(bau.Lagen + um, 1, 5);
+        }
+        Schmal("−", "Weniger", () => Aendere(-1), _zahlwahl).CustomMinimumSize = new Vector2(38, 38);
+        _zahl = new Label { CustomMinimumSize = new Vector2(120, 0), HorizontalAlignment = HorizontalAlignment.Center };
+        _zahlwahl.AddChild(_zahl);
+        Schmal("+", "Mehr", () => Aendere(1), _zahlwahl).CustomMinimumSize = new Vector2(38, 38);
+
+        var leiste = new PanelContainer { SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter };
+        leiste.AddThemeStyleboxOverride("panel", Form(Flaeche, Rand, 8, 7));
+        spalte.AddChild(leiste);
+        var reihe = new HBoxContainer();
+        reihe.AddThemeConstantOverride("separation", 5);
+        leiste.AddChild(reihe);
+        foreach (var w in Bauwerkzeug.Alle)
+        {
+            if (w.Art == 0) reihe.AddChild(new Control { CustomMinimumSize = new Vector2(10, 0) });
+            var k = Schmal(w.Name, w.Erklaerung, () => bau.Nimm(w), reihe, true);
+            k.AddThemeFontSizeOverride("font_size", 16);
+            _werkzeuge.Add(k);
+        }
+        _zurueck = Schmal("Rückgängig", "Den letzten Bauschritt zurücknehmen (Strg Z)", () => _haupt.NimmZurueck(), reihe);
+        _zurueck.AddThemeFontSizeOverride("font_size", 16);
+    }
+
+    public void ZeigeBauleiste()
+    {
+        var bau = _haupt.Bau;
+        var w = bau.Gewaehlt;
+        for (int i = 0; i < _werkzeuge.Count; i++) _werkzeuge[i].SetPressedNoSignal(Bauwerkzeug.Alle[i] == w);
+        _zurueck.Disabled = _haupt.Welt.Rueckgaengig == 0;
+        _baukasten.Visible = w != null;
+        if (w == null) return;
+        _bauhinweis.Text = bau.Hinweis;
+        _bautitel.Text = w.Erklaerung;
+        _einrasten.Visible = _winkel.Visible = _raster.Visible = w.Art != 0;
+        _einrasten.SetPressedNoSignal(bau.Einrasten);
+        _winkel.SetPressedNoSignal(bau.WinkelFest);
+        _raster.SetPressedNoSignal(_haupt.Raster);
+        _oben.SetPressedNoSignal(_haupt.Kamera.VonOben);
+        _einbahn.Visible = _kurve.Visible = w.Art == Werkart.Strasse;
+        _einbahn.SetPressedNoSignal(bau.Einbahn);
+        _kurve.SetPressedNoSignal(bau.Kurve);
+        _zahlwahl.Visible = w.Art is Werkart.Containerlager or Werkart.Halde;
+        _zahl.Text = w.Art == Werkart.Halde ? $"{bau.Tiefe} m tief" : bau.Lagen == 1 ? "1 Lage" : $"{bau.Lagen} Lagen";
+    }
+
+    // --------------------------------------------------------------- Mängel
+
+    private void Maengelkasten()
+    {
+        _maengelkasten = new PanelContainer { Visible = false, SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin };
+        _links.AddChild(_maengelkasten);
+        _maengel = new VBoxContainer();
+        _maengel.AddThemeConstantOverride("separation", 4);
+        _maengelkasten.AddChild(_maengel);
+        var kopf = new Label { Text = "Hier fehlt noch etwas" };
+        kopf.AddThemeColorOverride("font_color", Leise);
+        _maengel.AddChild(kopf);
+        for (int i = 0; i < 5; i++)
+        {
+            int nr = i;
+            var k = Schmal("", "Dorthin springen", () => { if (_mangelwerke[nr] != 0) _haupt.GeheZuWerk(_mangelwerke[nr]); }, _maengel);
+            k.Alignment = HorizontalAlignment.Left;
+            k.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+            k.CustomMinimumSize = new Vector2(440, 38);
+            _mangelzeilen.Add(k);
+        }
+    }
+
+    /// <summary>Die Liste ändert sich nur, wenn gebaut wird.</summary>
+    public void ZeigeMaengel(Hafen h)
+    {
+        if (h.Plan == _gemaengelt) return;
+        _gemaengelt = h.Plan;
+        var liste = Auskunft.Maengel(h);
+        _maengelkasten.Visible = liste.Count > 0;
+        _mangelwerke.Clear();
+        for (int i = 0; i < _mangelzeilen.Count; i++)
+        {
+            var k = _mangelzeilen[i];
+            k.Visible = i < liste.Count;
+            _mangelwerke.Add(k.Visible ? liste[i].Werk : 0);
+            if (!k.Visible) continue;
+            bool letzte = i == _mangelzeilen.Count - 1 && liste.Count > _mangelzeilen.Count;
+            k.Text = letzte ? $"… und {liste.Count - i} weitere" : liste[i].Text;
+            k.Disabled = letzte || liste[i].Werk == 0;
+        }
+        _maengelkasten.Size = Vector2.Zero;
+    }
+
+    /// <param name="hoeher">So viel höher als sonst, damit die Bauleiste frei bleibt.</param>
+    private void Verankere(Control c, Control.LayoutPreset wo, int abstand, int hoeher = 0)
     {
         _wurzel.AddChild(c);
         c.SetAnchorsAndOffsetsPreset(wo, Control.LayoutPresetMode.Minsize, abstand);
-        c.GrowHorizontal = wo is Control.LayoutPreset.CenterTop ? Control.GrowDirection.Both : wo is Control.LayoutPreset.BottomRight or Control.LayoutPreset.TopRight ? Control.GrowDirection.Begin : Control.GrowDirection.End;
-        c.GrowVertical = wo is Control.LayoutPreset.BottomLeft or Control.LayoutPreset.BottomRight ? Control.GrowDirection.Begin : Control.GrowDirection.End;
+        c.OffsetTop -= hoeher;
+        c.OffsetBottom -= hoeher;
+        c.GrowHorizontal = wo is Control.LayoutPreset.CenterTop or Control.LayoutPreset.CenterBottom ? Control.GrowDirection.Both : wo is Control.LayoutPreset.BottomRight or Control.LayoutPreset.TopRight ? Control.GrowDirection.Begin : Control.GrowDirection.End;
+        c.GrowVertical = wo is Control.LayoutPreset.BottomLeft or Control.LayoutPreset.BottomRight or Control.LayoutPreset.CenterBottom ? Control.GrowDirection.Begin : Control.GrowDirection.End;
     }
 
     private PanelContainer Kasten(Control.LayoutPreset wo, string text, int groesse)
@@ -354,18 +538,19 @@ public partial class Oberflaeche : CanvasLayer
             }
         }
         k.AddChild(gitter);
-        Verankere(k, wo, 16);
+        Verankere(k, wo, 16, Leistenhoehe);
         return k;
     }
 
+    private static StyleBoxFlat Form(Color flaeche, Color rand, int seite, int oben, int unten = 1) => new()
+    {
+        BgColor = flaeche, BorderColor = rand, BorderWidthLeft = 1, BorderWidthRight = 1, BorderWidthTop = 1, BorderWidthBottom = unten,
+        CornerRadiusBottomLeft = 4, CornerRadiusBottomRight = 4, CornerRadiusTopLeft = 4, CornerRadiusTopRight = 4,
+        ContentMarginLeft = seite, ContentMarginRight = seite, ContentMarginTop = oben, ContentMarginBottom = oben,
+    };
+
     private static Theme Gestalt()
     {
-        static StyleBoxFlat Form(Color flaeche, Color rand, int seite, int oben, int unten = 1) => new()
-        {
-            BgColor = flaeche, BorderColor = rand, BorderWidthLeft = 1, BorderWidthRight = 1, BorderWidthTop = 1, BorderWidthBottom = unten,
-            CornerRadiusBottomLeft = 4, CornerRadiusBottomRight = 4, CornerRadiusTopLeft = 4, CornerRadiusTopRight = 4,
-            ContentMarginLeft = seite, ContentMarginRight = seite, ContentMarginTop = oben, ContentMarginBottom = oben,
-        };
         var t = new Theme { DefaultFontSize = 18 };
         t.SetStylebox("panel", "PanelContainer", Form(Flaeche, Rand, 16, 10));
         t.SetStylebox("panel", "TooltipPanel", Form(Flaeche, Rand, 10, 6));

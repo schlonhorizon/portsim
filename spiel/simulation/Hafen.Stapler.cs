@@ -14,6 +14,7 @@ public sealed partial class Hafen
     private const int Fahrraum = 12_000;        // so viel Gasse braucht ein fahrender Reach Stacker links und rechts seiner Mitte
     private const int Standraum = 8_000;
     private const int Wechseltempo = 4_200, Wechselbremse = 800, Bereitstand = 25_000, AuftragMs = 70_000;
+    private const long Weiterreichen = -1, Weglegen = -2; // Rang eines Auftrags, der nur hilft, damit ein anderer Reach Stacker weiterkommt
     private const int JeBlock = 2;              // dann hat jeder in der Gasse immer eine Seite für sich
     private const int Querhalt = 14_900, Querfrei = 13_000, Querbreite = 4_000; // Abstände beim Überqueren einer Lagerstraße
 
@@ -37,13 +38,13 @@ public sealed partial class Hafen
         offen.Clear();
         foreach (var f in Verkehr.Fahrzeuge)
         {
-            if (f.Aufgabe is not (Aufgabe.ZumLager or Aufgabe.Holen) || Bedient(f)) continue;
+            if (f.Aufgabe is not (Aufgabe.ZumLager or Aufgabe.Holen or Aufgabe.Umlagern) || (f.Aufgabe == Aufgabe.Umlagern && f._container != 0) || Bedient(f)) continue;
             if (Verkehr.Angekommen(f))
             {
-                if (f.Aufgabe == Aufgabe.Holen && FindeContainer(f._bestellt)!.Ort != Ort.Lager) continue; // hat gerade ein Reach Stacker
+                if (f.Aufgabe != Aufgabe.ZumLager && FindeContainer(f._bestellt)!.Ort != Ort.Lager) continue; // hat gerade ein Reach Stacker
                 offen.Add(new Auftrag(f, null, f._block, FahrzeugX(f), 0, f._seit - (Regel == Stapelregel.Klug && f.Aufgabe == Aufgabe.ZumLager ? Vorsprung : 0)));
             }
-            else if (Verkehr.Fahrzeit(f, f._ziel) is < Vorausschau and var bald) offen.Add(new Auftrag(f, null, f._block, HaltX(f._ziel), Math.Max(1, bald), takt + bald)); // nie 0: Solange er rollt, wird nichts angefasst
+            else if (Verkehr.Fahrzeit(f, f._ziel) is < Vorausschau and var bald) offen.Add(new Auftrag(f, null, f._block, HaltX(f._ziel, _plan.Bloecke[f._block].Achse, _v.Lkw), Math.Max(1, bald), takt + bald)); // nie 0: Solange er rollt, wird nichts angefasst
         }
         if (Regel == Stapelregel.Klug && takt % 12 == 0)
             foreach (var f in Verkehr.Fahrzeuge)
@@ -67,11 +68,20 @@ public sealed partial class Hafen
             long bestens = long.MaxValue;
             foreach (var s in _stapler)
             {
+                if (Vorgemerkt(s)) continue;
                 int hin = Anfahrt(block[s._nr], x[s._nr], a.Block, a.X);
+                if (hin == int.MaxValue) continue; // gehört nicht hierher
                 long kosten = Math.Max(frei[s._nr] + hin, a.Ab) + hin / 2; // bei gleicher Zeit lieber der kürzere Weg
                 if (kosten >= bestens) continue;
                 bestens = kosten;
                 beste = s._nr;
+            }
+            if (beste < 0)
+            {
+                // Niemand kommt direkt hin. Vielleicht über einen anderen Block.
+                foreach (var s in _stapler)
+                    if (s.Phase == Staplerphase.Bereit && frei[s._nr] == 0 && _plan.Schritt(s._block, a.Block) is >= 0 and var ueber && Beginne(s, new Auftrag(null, null, ueber, Math.Clamp(s._x, _plan.Bloecke[ueber].VonX, _plan.Bloecke[ueber].BisX), 1, 0), takt)) { frei[s._nr] = AuftragMs; break; }
+                continue;
             }
             var wer = _stapler[beste];
             if (a.Fahrzeug != null) a.Fahrzeug._stapler = beste;
@@ -80,14 +90,24 @@ public sealed partial class Hafen
                 // Er kommt gerade nicht durch. Vielleicht kommt ein anderer hin, der nichts zu tun hat.
                 bool klappt = false;
                 foreach (var s in _stapler)
-                    if (!klappt && s != wer && s.Phase == Staplerphase.Bereit && frei[s._nr] == 0 && Beginne(s, a, takt))
+                    if (!klappt && s != wer && s.Phase == Staplerphase.Bereit && frei[s._nr] == 0 && _plan.Erreicht(s._block, a.Block) && Beginne(s, a, takt))
                     {
                         if (a.Fahrzeug != null) a.Fahrzeug._stapler = s._nr;
                         beste = s._nr;
                         klappt = true;
                     }
                 // Sonst macht Platz, wer untätig im Weg steht
-                if (!klappt && wer._wartetAuf < 0 && _stapler[-1 - wer._wartetAuf] is { Phase: Staplerphase.Bereit } weg && Weiche(weg, takt)) frei[weg._nr] = AuftragMs;
+                if (!klappt && wer._wartetAuf < 0 && _stapler[-1 - wer._wartetAuf] is { Phase: Staplerphase.Bereit } weg)
+                {
+                    if (Weiche(weg, takt) || MachPlatz(weg, GleicheGasse(wer._block, weg._block) ? wer._x : a.X, takt)) frei[weg._nr] = AuftragMs;
+                    else if (GleicheGasse(wer._block, weg._block) && MachPlatz(wer, weg._x, takt)) frei[beste] = AuftragMs; // dann kommt gleich der andere hin
+                    else if (a.Fahrzeug is { Aufgabe: Aufgabe.Holen or Aufgabe.Umlagern } f)
+                    {
+                        // Hilft auch das nicht, ist er frei für den nächsten Auftrag. Danach sieht es hier vielleicht anders aus.
+                        if (Reiche(f, frei, takt) is >= 0 and var reicht) frei[reicht] = AuftragMs;
+                        continue;
+                    }
+                }
             }
             frei[beste] = Math.Max(frei[beste] + Anfahrt(block[beste], x[beste], a.Block, a.X), a.Ab) + AuftragMs;
             (block[beste], x[beste]) = (a.Block, a.X);
@@ -120,11 +140,52 @@ public sealed partial class Hafen
 
     private int Anfahrt(int block, int x, int nach, int nachX)
     {
-        if (block == nach) return Math.Abs(x - nachX) < 1_000 ? 0 : 2 * BogenMs + (int)(Math.Abs((long)x - nachX) * 1000 / StaplerLeer);
+        if (_plan.Bloecke[block].Gasse == _plan.Bloecke[nach].Gasse) return Math.Abs(x - nachX) < 1_000 ? 0 : 2 * BogenMs + (int)(Math.Abs((long)x - nachX) * 1000 / StaplerLeer);
         long beste = long.MaxValue;
-        foreach (int g in _plan.Staplergaenge) beste = Math.Min(beste, Math.Abs((long)x - g) + Math.Abs((long)nachX - g));
+        foreach (var (g, _) in _plan.Verbindungen(block, nach)) beste = Math.Min(beste, Math.Abs((long)x - _plan.Gaenge[g].X) + Math.Abs((long)nachX - _plan.Gaenge[g].X));
+        if (beste == long.MaxValue) return int.MaxValue;
         beste += Math.Abs(_plan.Bloecke[block].GasseY - _plan.Bloecke[nach].GasseY);
         return 2 * BogenMs + 10_000 + (int)(beste * 1000 / Wechseltempo);
+    }
+
+    /// <summary>Liegen zwei Blöcke an derselben Gasse?</summary>
+    private bool GleicheGasse(int a, int b) => a >= 0 && b >= 0 && _plan.Bloecke[a].Gasse == _plan.Bloecke[b].Gasse;
+
+    /// <summary>Kämen sich zwei Reach Stacker in diesen Quergängen in die Quere?</summary>
+    private bool GleicherGang(int a, int b)
+    {
+        if (a < 0 || b < 0) return false;
+        var (g, h) = (_plan.Gaenge[a], _plan.Gaenge[b]);
+        return a == b || (g.Terminal == h.Terminal && g.Achse == h.Achse && Math.Abs(g.X - h.X) < 14_000);
+    }
+
+    /// <summary>Ein neu gekaufter. Er steht dort, wo der Spieler geklickt hat, oder am nächsten freien Platz derselben Gasse.</summary>
+    private static Stapler NeuerStapler(Hafenplan plan, Geraet g, List<Stapler> andere)
+    {
+        if (g.Block < 0) throw new Baufehler("Ein Reach Stacker gehört vor ein Containerlager.", g.Werk);
+        var b = plan.Bloecke[g.Block];
+        int wunsch = Math.Clamp(b.Achse.Hier(g.Ort).X, b.VonX, b.BisX), dort = 0;
+        foreach (var t in andere) if (plan.Bloecke[t._block].Gasse == b.Gasse || (t._zielBlock >= 0 && plan.Bloecke[t._zielBlock].Gasse == b.Gasse)) dort++;
+        if (dort >= JeBlock) throw new Baufehler($"In einer Gasse arbeiten höchstens {JeBlock} Reach Stacker.", b.Werk);
+        int von = b.VonX, bis = b.BisX;
+        foreach (var c in plan.Bloecke) if (c.Gasse == b.Gasse) (von, bis) = (Math.Min(von, c.VonX), Math.Max(bis, c.BisX));
+        if (dort > 0 && bis - von < 100_000) throw new Baufehler("Für zwei Reach Stacker ist diese Gasse zu kurz. Dafür braucht sie 100 m.", b.Werk);
+        for (int weit = 0; weit <= b.BisX - b.VonX; weit += 1_000)
+            foreach (int x in (ReadOnlySpan<int>)[wunsch + weit, wunsch - weit])
+            {
+                if (x < b.VonX || x > b.BisX) continue;
+                bool frei = true;
+                foreach (var t in andere)
+                {
+                    if (plan.Bloecke[t._block].Gasse == b.Gasse && t._lo <= t._hi) frei &= t._lo >= x + Fahrraum || t._hi <= x - Fahrraum;
+                    if (t._zielBlock >= 0 && plan.Bloecke[t._zielBlock].Gasse == b.Gasse) frei &= t._zielLo >= x + Fahrraum || t._zielHi <= x - Fahrraum;
+                }
+                if (!frei) continue;
+                var s = new Stapler { _nr = andere.Count, _block = g.Block, _x = x, _seite = 0, _grund = (int)Grund.KeineArbeit };
+                Schrumpfe(s);
+                return s;
+            }
+        throw new Baufehler("Hier ist gerade kein Platz für einen Reach Stacker.", b.Werk);
     }
 
     /// <summary>
@@ -141,7 +202,7 @@ public sealed partial class Hafen
             for (int i = 0; i < 2; i++)
             {
                 var (b, lo, hi) = i == 0 ? (t._block, t._lo, t._hi) : (t._zielBlock, t._zielLo, t._zielHi);
-                if (b != block || lo > hi) continue;
+                if (!GleicheGasse(b, block) || lo > hi) continue;
                 if (lo < x + Fahrraum && hi > x - Fahrraum) { wer = t._nr; return null; }
                 if (hi <= x) von = Math.Max(von, hi + Fahrraum); else bis = Math.Min(bis, lo - Fahrraum);
             }
@@ -154,17 +215,19 @@ public sealed partial class Hafen
     /// <summary>Versucht, den Auftrag anzufangen. Geht es gerade nicht, steht am Reach Stacker, wer im Weg ist.</summary>
     private bool Beginne(Stapler s, Auftrag a, long takt)
     {
-        if (a.Ab > 0 && s._block == a.Block && Math.Abs(s._x - a.X) < Bereitstand) { (s._grund, s._wartetAuf) = ((int)Grund.KeineArbeit, 0); return true; } // steht schon nah genug
-        if (s._block == a.Block) return Plane(s, a, -1, takt);
-        // Quergang suchen: erst den kürzeren Weg, dann den anderen
+        if (a.Ab > 0 && GleicheGasse(s._block, a.Block) && Math.Abs(s._x - a.X) < Bereitstand) { (s._grund, s._wartetAuf) = ((int)Grund.KeineArbeit, 0); return true; } // steht schon nah genug
+        if (GleicheGasse(s._block, a.Block)) return Plane(s, a, -1, takt);
+        // Quergang suchen: erst den kürzeren Weg, dann die anderen
+        var wege = _plan.Verbindungen(s._block, a.Block);
         int erster = 0;
         long kurz = long.MaxValue;
-        for (int g = 0; g < _plan.Staplergaenge.Length; g++)
+        for (int g = 0; g < wege.Length; g++)
         {
-            long weg = Math.Abs((long)s._x - _plan.Staplergaenge[g]) + Math.Abs((long)a.X - _plan.Staplergaenge[g]);
+            int gx = _plan.Gaenge[wege[g].Gang].X;
+            long weg = Math.Abs((long)s._x - gx) + Math.Abs((long)a.X - gx);
             if (weg < kurz) (kurz, erster) = (weg, g);
         }
-        for (int n = 0; n < _plan.Staplergaenge.Length; n++) if (Plane(s, a, (erster + n) % _plan.Staplergaenge.Length, takt)) return true;
+        for (int n = 0; n < wege.Length; n++) if (Plane(s, a, wege[(erster + n) % wege.Length].Gang, takt)) return true;
         return false;
     }
 
@@ -175,11 +238,49 @@ public sealed partial class Hafen
         for (int b = 0; b < _plan.Bloecke.Length; b++)
         {
             bool leer = true;
-            foreach (var t in _stapler) leer &= t._block != b && t._zielBlock != b;
+            foreach (var t in _stapler) leer &= !GleicheGasse(t._block, b) && !GleicheGasse(t._zielBlock, b);
             int weg = leer ? Anfahrt(s._block, s._x, b, s._x) : int.MaxValue;
             if (weg < kurz) (kurz, beste) = (weg, b);
         }
         return beste >= 0 && Beginne(s, new Auftrag(null, null, beste, s._x, 1, 0), takt);
+    }
+
+    /// <summary>
+    /// Der Container steht am einen Ende der Gasse, das Fahrzeug am anderen, und zwei Reach Stacker versperren einander den Weg.
+    /// Dann stellt der eine ihn dorthin um, wo auch der andere hinkommt. Ist dort alles voll, räumt er vorher etwas anderes an sein Ende.
+    /// Gibt seine Nummer zurück, oder -1.
+    /// </summary>
+    private int Reiche(Fahrzeug f, Span<int> frei, long takt)
+    {
+        if (FindeContainer(f._bestellt) is not { Ort: Ort.Lager } c) return -1;
+        var was = ImWeg(c) ?? c;
+        foreach (var s in _stapler)
+            if (s.Phase == Staplerphase.Bereit && frei[s._nr] == 0 && GleicheGasse(s._block, c._halter) && Beginne(s, new Auftrag(null, was, c._halter, _plan.Bloecke[c._halter].BuchtX(c._bucht), 0, Weiterreichen), takt)) return s._nr;
+        foreach (var s in _stapler)
+        {
+            if (s.Phase != Staplerphase.Bereit || frei[s._nr] != 0 || !GleicheGasse(s._block, c._halter)) continue;
+            foreach (var d in _container)
+                if (d.Ort == Ort.Lager && d._halter == s._block && !Verstellt(d._halter, d._bucht, 0) && ImWeg(d) == null && !Hat(d._id) && InDerMitte(_plan.Bloecke[s._block], d._bucht)
+                    && Beginne(s, new Auftrag(null, d, s._block, _plan.Bloecke[s._block].BuchtX(d._bucht), 0, Weglegen), takt)) return s._nr;
+        }
+        return -1;
+    }
+
+    /// <summary>Kommt man an diese Bucht auch dann, wenn am Ende des Blocks jemand steht?</summary>
+    private static bool InDerMitte(Block b, int bucht) => b.BuchtX(bucht) >= b.VonX + Fahrraum + Standraum && b.BuchtX(bucht) <= b.BisX - Fahrraum - Standraum;
+
+    /// <summary>Gibt es keinen leeren Block, rückt er in seiner Gasse so weit weg wie möglich.</summary>
+    private bool MachPlatz(Stapler s, int vor, long takt)
+    {
+        if (Spielraum(s, s._block, s._x, out _) is not { } raum) return false;
+        int ziel = s._x, block = s._block;
+        for (int b = 0; b < _plan.Bloecke.Length; b++)
+        {
+            if (!GleicheGasse(b, s._block)) continue;
+            int x = s._x >= vor ? Math.Min(_plan.Bloecke[b].BisX, raum.Bis) : Math.Max(_plan.Bloecke[b].VonX, raum.Von);
+            if (s._x >= vor ? x > ziel : x < ziel) (ziel, block) = (x, b);
+        }
+        return Math.Abs(ziel - s._x) > 2_000 && Plane(s, new Auftrag(null, null, block, ziel, 1, 0), -1, takt);
     }
 
     private bool Plane(Stapler s, Auftrag a, int gang, long takt)
@@ -191,11 +292,11 @@ public sealed partial class Hafen
             int dort = 0;
             foreach (var t in _stapler)
             {
-                if (t._gang == gang) return Nein(t._nr);
-                if (t._block == a.Block || t._zielBlock == a.Block) dort++;
+                if (GleicherGang(t._gang, gang)) return Nein(t._nr);
+                if (GleicheGasse(t._block, a.Block) || GleicheGasse(t._zielBlock, a.Block)) dort++;
             }
             if (dort >= JeBlock) return Nein(Naechster(s, a.Block, a.X));
-            start = _plan.Staplergaenge[gang];
+            start = _plan.Gaenge[gang].X;
             if (Spielraum(s, s._block, s._x, out int hier) is not { } raus) return Nein(hier);
             if (start < raus.Von || start > raus.Bis) return Nein(Naechster(s, s._block, start));
         }
@@ -224,8 +325,13 @@ public sealed partial class Hafen
                 if (weg != null)
                 {
                     ohne = c._bucht;
-                    (setz, setzReihe) = FreierPlatz(a.Block, b.BuchtX(ohne), ohne, c, takt, raum.Von, raum.Bis);
-                    if (setz < 0) return Nein(Naechster(s, a.Block, b.BuchtX(ohne)));
+                    var (von, bis) = raum;
+                    if (a.Rang == Weiterreichen) (von, bis) = (Math.Max(von, b.VonX + Fahrraum + Standraum), Math.Min(bis, b.BisX - Fahrraum - Standraum)); // siehe Reiche
+                    if (a.Rang == Weglegen && s._x < b.VonX / 2 + b.BisX / 2) bis = Math.Min(bis, b.VonX + Fahrraum + Standraum);
+                    else if (a.Rang == Weglegen) von = Math.Max(von, b.BisX - Fahrraum - Standraum);
+                    (setz, setzReihe) = FreierPlatz(a.Block, b.BuchtX(ohne), ohne, c, takt, von, bis);
+                    // Wer nur aushilft, stellt nichts dorthin, wo es den nächsten aufhält. Sonst räumen zwei Aufträge einander hin und her.
+                    if (setz < 0 || a.Rang < 0 && a.Fahrzeug == null && Verstellt(a.Block, setz, setzReihe)) return Nein(Naechster(s, a.Block, b.BuchtX(ohne)));
                 }
             }
             foreach (int bucht in new[] { nimm, setz })
@@ -240,6 +346,7 @@ public sealed partial class Hafen
         var (zielX, seite) = nimm >= 0 ? (b.BuchtX(nimm), 1) : (a.X, 0);
         if (gang < 0)
         {
+            s._block = a.Block;
             (s._lo, s._hi) = (lo - Fahrraum, hi + Fahrraum);
             Losfahren(s, Staplerphase.FahrtLeer, zielX, seite, StaplerLeer);
             return true;
@@ -260,8 +367,8 @@ public sealed partial class Hafen
         long nah = long.MaxValue;
         foreach (var t in _stapler)
         {
-            if (t == s || (t._block != block && t._zielBlock != block)) continue;
-            long weit = Math.Abs((long)(t._block == block ? t._x : t._zielX) - x);
+            if (t == s || (!GleicheGasse(t._block, block) && !GleicheGasse(t._zielBlock, block))) continue;
+            long weit = Math.Abs((long)(GleicheGasse(t._block, block) ? t._x : t._zielX) - x);
             if (weit < nah) (nah, wer) = (weit, t._nr);
         }
         return wer;
@@ -318,16 +425,16 @@ public sealed partial class Hafen
                     lkw._container = d._id;
                     lkw._stapler = -1;
                     d.Stelle(Ort.Fahrzeug, lkw._id);
-                    d.Erreiche(Station.AufLkw, takt);
-                    lkw._aufgabe = (int)Aufgabe.ZumRand;
-                    Verkehr.Schicke(lkw, d._ausfahrt, _plan.Netz.Spuren[d._ausfahrt].Laenge);
+                    if (lkw._art == _v.Lkw) d.Erreiche(Station.AufLkw, takt);
+                    if (lkw.Aufgabe == Aufgabe.Umlagern) d._lkw = 0; // bleibt im Hafen, der Block steht gleich fest
+                    else VonDerKarte(lkw, d._ausfahrt);
                 }
                 else
                 {
                     int lage = Hoehe(s._block, s._setzBucht, s._setzReihe);
                     _stapel[s._block][Index(s._block, s._setzBucht, s._setzReihe, lage)] = d._id;
                     d.Stelle(Ort.Lager, s._block, s._setzBucht, s._setzReihe, lage);
-                    if (d.Erreicht(Station.ImLager) < 0) _angekuendigt[s._block]--;
+                    if (s._nimmBucht < 0) _angekuendigt[s._block]--;
                     else
                     {
                         d._umgestapelt++;
@@ -346,17 +453,15 @@ public sealed partial class Hafen
     private void FahreWechsel(Stapler s)
     {
         var weg = s._weg ?? BereiteWechsel(s);
-        int gx = _plan.Staplergaenge[s._gang], halt = weg.Laenge;
+        int gx = _plan.Gaenge[s._gang].X, halt = weg.Laenge;
         (s._grund, s._wartetAuf) = (0, 0);
-        foreach (var (nr, vor, nach) in s._querungen)
+        foreach (var (quer, vor, nach) in s._querungen)
         {
-            var strasse = _plan.Netz.Spuren[nr];
-            if (s._s > nach) { Verkehr.Oeffne(s._nr, strasse.Id); continue; }
-            if (s._s > vor || Verkehr.Gesperrt(s._nr, strasse.Id)) continue;
+            if (s._s > nach) { foreach (var (strecke, _) in quer.Stellen) Verkehr.Oeffne(s._nr, strecke); continue; }
+            if (s._s > vor || Verkehr.Gesperrt(s._nr, quer.Stellen[0].Strecke)) continue;
             if (vor - s._s < 12_000)
             {
-                int stelle = Math.Abs(gx - strasse.Linie.Ort(0).X);
-                if (Verkehr.Sperre(strasse.Id, stelle - Querbreite, stelle + Querbreite, s._nr) is not { } grund) continue;
+                if (Verkehr.Sperre(quer.Stellen, Querbreite, s._nr) is not { } grund) continue;
                 (s._grund, s._wartetAuf) = ((int)grund.Grund, grund.Wer);
             }
             halt = Math.Min(halt, vor);
@@ -375,35 +480,33 @@ public sealed partial class Hafen
     private Linie BereiteWechsel(Stapler s)
     {
         s._weg = _plan.Wechselweg(s._block, s._x, s._zielBlock, s._zielX, s._gang);
-        int y0 = _plan.Bloecke[s._block].GasseY, y1 = _plan.Bloecke[s._zielBlock].GasseY;
-        var quer = new List<(int, int, int)>();
-        foreach (var b in _plan.Bloecke)
-        {
-            int y = _plan.Netz.Spuren[b.Spur].Linie.Ort(0).Y;
-            if (y < Math.Min(y0, y1) || y > Math.Max(y0, y1) || (quer.Count > 0 && quer[^1].Item1 == b.Spur)) continue; // zwei Blöcke teilen sich eine Straße
-            var (vor, nach) = Querung(s._weg, y);
-            quer.Add((b.Spur, vor, nach));
-        }
+        var quer = new List<(Querung, int, int)>();
+        foreach (var (gang, querungen) in _plan.Verbindungen(s._block, s._zielBlock))
+            if (gang == s._gang) foreach (var q in querungen)
+            {
+                var (vor, nach) = Ueber(s._weg, q);
+                quer.Add((q, vor, nach));
+            }
         s._querungen = [.. quer];
         return s._weg;
     }
 
     /// <summary>Wo er auf seinem Weg vor dieser Straße halten muss, und ab wo er sie wieder verlassen hat.</summary>
-    private static (int Vor, int Nach) Querung(Linie weg, int strasseY)
+    private static (int Vor, int Nach) Ueber(Linie weg, Querung q)
     {
-        int vor = 0, s = 0;
-        while (s < weg.Laenge && Math.Abs(weg.Ort(s).Y - strasseY) >= Querhalt)
+        int vor = 0, s = 0, strasseY = q.Y;
+        while (s < weg.Laenge && Math.Abs(weg.Ort(s).Y - strasseY) >= Querhalt + q.Halb)
         {
             vor = s;
             s += 500;
         }
         bool nord = weg.Ort(0).Y < strasseY;
-        while (s < weg.Laenge && (nord ? weg.Ort(s).Y - strasseY : strasseY - weg.Ort(s).Y) < Querfrei) s += 500;
+        while (s < weg.Laenge && (nord ? weg.Ort(s).Y - strasseY : strasseY - weg.Ort(s).Y) < Querfrei + q.Halb) s += 500;
         return (vor, Math.Min(s, weg.Laenge));
     }
 
-    /// <summary>X der Containermitte eines Fahrzeugs, das in einer Haltebucht steht.</summary>
-    private int FahrzeugX(Fahrzeug f) => _plan.Netz.Spuren[f._spuren[0]].Linie.Ort(f._s - _plan.Arten[f._art].Mitte).X;
+    /// <summary>x der Containermitte im Koordinatenkreuz seines Blocks, bei einem Fahrzeugs, das in einer Haltebucht steht.</summary>
+    private int FahrzeugX(Fahrzeug f) => _plan.Bloecke[f._block].Achse.Hier(_plan.Netz.Spuren[f._spuren[0]].Linie.Ort(f._s - _v.Arten[f._art].Mitte)).X;
 
     private (int X, int Seite) Stand(Stapler s, int bucht) => bucht < 0 ? (FahrzeugX(Verkehr.Finde(s._fahrzeug)!), 0) : (_plan.Bloecke[s._block].BuchtX(bucht), 1);
 

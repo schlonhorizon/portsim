@@ -130,7 +130,7 @@ public enum Kranphase { Bereit, SenkenSchiff, Greifen, HebenSchiff, ZumLand, Ueb
 /// <summary>Der Mobilkran. Jede Bewegung hat eine Dauer, die sich aus dem Weg des Hakens ergibt.</summary>
 public sealed class Kran
 {
-    internal int _nr, _phase, _ms, _dauer, _container, _menge, _hub, _grund, _fahrzeug;
+    internal int _nr, _phase, _ms, _dauer, _container, _menge, _hub, _grund, _fahrzeug, _halde = -1; // auf diese Halde kommt, was im Greifer ist
     internal int _sx, _sy, _sz, _lx, _ly, _lz; // zwischen diesen beiden Punkten arbeitet er gerade
     internal long _arbeit, _warten;
 
@@ -160,6 +160,7 @@ public sealed class Kran
         a.Wert(ref _container);
         a.Wert(ref _menge);
         a.Wert(ref _hub);
+        a.Wert(ref _halde);
         a.Wert(ref _sx);
         a.Wert(ref _sy);
         a.Wert(ref _sz);
@@ -184,8 +185,8 @@ public sealed class Stapler
     internal int _lo, _hi, _zielLo, _zielHi = -1;                // so viel Gasse gehört ihm hier und im Zielblock, von x bis x
     internal long _wechsel;
     [NurHilfe] internal Linie? _weg;                             // ergibt sich aus Start, Ziel und Gang
-    [NurHilfe] internal (int Strasse, int Vor, int Nach)[] _querungen = [];
-    internal int _x, _seite, _zielX, _zielSeite;                 // Seite 0 zur Fahrspur, 1 zum Stapel
+    [NurHilfe] internal (Querung Strasse, int Vor, int Nach)[] _querungen = [];
+    internal int _x, _seite, _zielX, _zielSeite;                 // x im Koordinatenkreuz des Blocks, Seite 0 zur Fahrspur, 1 zum Stapel
     internal int _nimmBucht, _nimmReihe, _setzBucht, _setzReihe; // Bucht -1 heißt Fahrzeug
     internal long _arbeit, _umgestapelt;
 
@@ -247,4 +248,5 @@ public sealed class Stapler
     }
 }
 
-public enum Aufgabe { Keine, ZumKran, ZumLager, ZumTor, AmTor, Holen, ZumRand, Abstellen, Laden }
+/// <summary>Neue Aufgaben nur hinten anfügen. Umlagern heißt: Eine Zugmaschine holt einen Container aus einem Block, der abgerissen wird.</summary>
+public enum Aufgabe { Keine, ZumKran, ZumLager, ZumTor, AmTor, Holen, ZumRand, Abstellen, Laden, Umlagern }

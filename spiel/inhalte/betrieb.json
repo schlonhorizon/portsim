@@ -1,0 +1,22 @@
+{
+  "hinweis": "Was für jeden Hafen gleich ist. Strecken in Metern, Tempo in km/h, wo nichts anderes steht, Mengen in Tonnen.",
+  "tempo": {"strasse": 30, "halteplatz": 10, "abstellplatz": 9},
+  "fahrzeugarten": [
+    {"name": "Zugmaschine", "gehoert": "hafen", "laedt": "container", "laenge": 15.5, "ladungsmitte": 9.2, "tempo": 30, "beschleunigung": 0.9},
+    {"name": "Lkw", "gehoert": "kunde", "laedt": "container", "laenge": 16.5, "ladungsmitte": 10.2, "tempo": 60, "beschleunigung": 0.8},
+    {"name": "Kipper", "gehoert": "kunde", "laedt": "Kies", "nutzlast_t": 27, "laenge": 16.5, "ladungsmitte": 11, "tempo": 60, "beschleunigung": 0.8}
+  ],
+  "tor": {"abfertigung_s": 40, "lkw_je_block": 2},
+  "umstapelreserve": 6,
+  "schuettgueter": [{"name": "Kies", "dichte_kg_m3": 1500, "boeschung_mm_m": 839}],
+  "halde": {"hoechstens": 7.5, "grundstock_t": 30, "abholung_s": 300, "streuung_s": 150},
+  "greifer": {"m3": 12, "hoehe": 4.5, "fallhoehe": 2, "schliessen_s": 8, "oeffnen_s": 5, "senken_m_s": 1.5, "heben_m_s": 1.2},
+  "radlader": {"m3": 5, "vorn": 5.5, "tempo": 12, "rangieren_s": 6, "aufnehmen_s": 8, "kippen_s": 6},
+  "schiffsweg": {"see_y": -2600, "warteplatz_y": 250, "ausfahrt_x": 1650},
+  "schiff": {"laenge": 100, "breite": 16, "tiefgang": 5.2, "buchten": 5, "reihen": 5, "lagen": 4, "erste_bucht": -18.4, "buchtabstand": 13.2, "laderaum": {"mitte": 5, "laenge": 60, "breite": 10, "boden": 0.4}},
+  "containerverkehr": {"je_schiff_von": 30, "je_schiff_bis": 42, "abholung_h_von": 4, "abholung_h_bis": 26, "abweichung_min": 45},
+  "fahrplaene": {
+    "container": {"zufahrt_x": 840, "namen": ["Nordlicht", "Seeschwalbe", "Kormoran", "Strandläufer", "Wattwind"], "erstes_min": 0, "je_kran_min": 240, "streuung_prozent": 37.5},
+    "Kies": {"zufahrt_x": 760, "namen": ["Kiebitz", "Findling", "Sandbank"], "erstes_min": 10, "je_kran_min": 480, "streuung_prozent": 12.5, "menge_t_von": 1900, "menge_t_bis": 2500}
+  }
+}

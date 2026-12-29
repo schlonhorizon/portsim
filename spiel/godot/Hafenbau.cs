@@ -6,34 +6,56 @@ using Portsim.Simulation;
 
 namespace Portsim.Bild;
 
-/// <summary>Alles, was im Hafen fest steht: Kai, Flächen, Straßen, Tor, Betriebsgebäude, Masten und Laternen.</summary>
+/// <summary>
+/// Alles, was im Hafen fest steht: Kai, Flächen, Straßen, Tore, Gebäude, Masten und Laternen.
+/// Ändert sich der Plan, wird nur neu gezeichnet, was sich geändert hat.
+/// </summary>
 public partial class Hafenbau : Node3D
 {
-    private readonly Karte _karte;
-    private readonly Hafenplan _plan;
-    private readonly ShaderMaterial _leuchte;
-    private readonly List<Light3D> _lichter = new();
-    private readonly List<float> _staerke = new();
-    private Node3D _schranke = null!;
-    private float _dunkel = -1, _offen;
+    private const float Masthoehe = 30, Kaitiefe = 14, Kaiueberstand = Hafen.Kaihoehe / 1000f;
 
-    public Hafenbau(Karte karte, Hafenplan plan, ShaderMaterial leuchte) => (_karte, _plan, _leuchte) = (karte, plan, leuchte);
-    public Hafenbau() : this(null!, null!, null!) { }
-
-    private Vector3 Ort(float x, float y, float ueber = 0)
+    private sealed class Teil(object stand, Node3D knoten)
     {
-        var o = _karte.Ort((long)(x * 1000), (long)(y * 1000), 0);
-        // Auf der Kaimauer trägt die Platte, darunter fällt das Gelände schon ab
-        bool kai = x * 1000 >= _plan.KaiVon.X && x * 1000 <= _plan.KaiBis.X && y * 1000 >= _plan.KaiVon.Y && y * 1000 < _plan.KaiVon.Y + 12_000;
-        return o with { Y = (kai ? Hafen.Kaihoehe / 1000f : _karte.Boden(o.X, o.Z)) + ueber };
+        public readonly object Stand = stand;
+        public readonly Node3D Knoten = knoten;
+        public readonly List<(Light3D Licht, float Staerke)> Lichter = new();
+        public bool Da = true;
     }
 
-    public override void _Ready()
+    private sealed record Schranke(int Werk, Node3D Baum) { public float Offen; }
+
+    private Karte _karte;
+    private readonly ShaderMaterial _leuchte = null!, _lack = null!, _platte = null!, _asphalt = null!, _spuren = null!, _linien = null!;
+    private readonly Dictionary<(Werkart, int), Teil> _teile = new();
+    private readonly List<Schranke> _schranken = new();
+    private ArrayMesh _mast = null!, _laterne = null!, _tor = null!, _baum = null!, _haus = null!;
+    private Hafenplan _plan = null!;
+    private int[] _hoehen = [];
+    private float _an;
+
+    public Hafenbau() : this(null!, null!) { }
+
+    public Hafenbau(Karte karte, ShaderMaterial leuchte)
     {
-        var lack = Stoff("lack");
-        Kai(lack);
-        Flaechen();
-        Bauten(lack);
+        _karte = karte;
+        if (karte == null) return;
+        _leuchte = leuchte;
+        _lack = Stoff("lack");
+        _platte = Belag(1, 1);
+        _asphalt = Belag(0, 2);
+        _spuren = Belag(0, 3);
+        _linien = Stoff("marke");
+        _linien.SetShaderParameter("stufe", 4f);
+        ArrayMesh Netz(Action<Bauer> bau) { var b = new Bauer(); bau(b); return b.Netz(_lack, _leuchte); }
+        _mast = Netz(b => Modelle.Lichtmast(b, Masthoehe));
+        _laterne = Netz(Modelle.Laterne);
+        _tor = Netz(b =>
+        {
+            Modelle.Tor(b);
+            b.Kasten(-4.75f, 0.6f, 5.6f, 0.4f, 1.2f, 0.5f, new Color(0.80f, 0.60f, 0.12f)); // Fuß der Schranke
+        });
+        _baum = Netz(Modelle.Schranke);
+        _haus = Netz(Betriebsgebaeude);
     }
 
     internal static ShaderMaterial Stoff(string name) => new() { Shader = GD.Load<Shader>($"res://shader/{name}.gdshader") };
@@ -46,290 +68,507 @@ public partial class Hafenbau : Node3D
         return m;
     }
 
-    private void Zeige(Bauer b, Material m, Material? licht = null, bool schatten = true) =>
-        AddChild(new MeshInstance3D { Mesh = b.Netz(m, licht), CastShadow = schatten ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off });
+    // ------------------------------------------------------------ Planwechsel
 
-    private void Kai(Material lack)
+    /// <summary>Alles wegräumen: Es geht mit einem anderen Hafen weiter, und dort hat dieselbe Nummer ein anderes Bauwerk.</summary>
+    public void Wechsle(Karte karte)
     {
-        var b = new Bauer();
-        float x0 = _plan.KaiVon.X / 1000f, x1 = _plan.KaiBis.X / 1000f, y = _plan.KaiVon.Y / 1000f;
-        const float oben = Hafen.Kaihoehe / 1000f;
-        Color beton = new(0.60f, 0.59f, 0.55f), wand = new(0.42f, 0.41f, 0.38f), gummi = new(0.12f, 0.12f, 0.12f), stahl = new(0.30f, 0.31f, 0.32f);
-        for (float x = x0; x < x1 - 1; x += 10)
-        {
-            var m = Ort(x + 5, y + 7) with { Y = 0 };
-            b.Kasten(m + Vector3.Up * -3.5f, new Vector3(10, 13, 14), wand);
-            b.Kasten(m + new Vector3(0, 3.5f, 0.05f), new Vector3(10, 1.02f, 14.1f), beton);
-            b.Kasten(m + new Vector3(0, 1.6f, 7.45f), new Vector3(0.7f, 3.6f, 0.9f), gummi); // Fender
-        }
-        var gelb = new Color(0.80f, 0.60f, 0.12f);
-        for (float x = x0 + 7.5f; x < x1; x += 15)
-        {
-            var p = Ort(x, y + 1.4f) with { Y = oben };
-            b.Walze(p, p + Vector3.Up * 0.45f, 0.24f, 0.2f, stahl, 10);
-            b.Walze(p + Vector3.Up * 0.45f, p + Vector3.Up * 0.65f, 0.36f, 0.34f, stahl, 10);
-        }
-        b.Kasten(Ort((x0 + x1) / 2, y + 0.2f) with { Y = oben + 0.1f }, new Vector3(x1 - x0, 0.2f, 0.3f), gelb);
-        Zeige(b, lack);
+        (_karte, _hoehen) = (karte, []);
+        foreach (var (schluessel, t) in _teile.ToArray()) Weg(schluessel, t);
     }
 
-    /// <summary>Ein ebenes Band entlang einer Mittellinie. Folgt dem Gelände und ist fein genug geteilt, um mit der Entfernung gleichmäßig zu steigen.</summary>
-    private void Band(Bauer b, IReadOnlyList<(float X, float Y)> mitte, (float Quer, Color Farbe)[] profil, float schritt = 10)
+    /// <summary>Gleicht das Bild mit dem Plan ab. Was gleich geblieben ist, bleibt stehen.</summary>
+    /// <returns>Hat sich das Gelände geändert?</returns>
+    public bool Baue(Hafenplan plan)
     {
-        var punkte = new List<(Vector2 P, Vector2 Quer)>();
+        _plan = plan;
+        bool gelaende = !_hoehen.AsSpan().SequenceEqual(plan.Hoehen);
+        _hoehen = plan.Hoehen;
+        foreach (var t in _teile.Values) t.Da = false;
+        foreach (var k in plan.Kais) Setze(Werkart.Kaimauer, k.Werk, k, t => Kai(t.Knoten, k));
+        foreach (var f in plan.Terminals) Setze(Werkart.Terminal, f.Werk, f.Werk, t => Flaeche(t.Knoten, f.Rand));
+        foreach (var b in plan.Bloecke) Setze(Werkart.Containerlager, b.Werk, b.Name, t => Block(t.Knoten, b));
+        foreach (var w in plan.Werke)
+        {
+            if (w.Art == Werkart.Licht) Setze(w.Art, w.Nr, (gelaende ? new object() : 0, w.Laterne), t => Leuchte(t, w));
+            if (w.Art == Werkart.Gebaeude) Setze(w.Art, w.Nr, w.Nr, t => t.Knoten.AddChild(new MeshInstance3D { Mesh = _haus, Position = Ort(w.Punkt(0)) }));
+        }
+        foreach (var tor in plan.Tore) Setze(Werkart.Tor, tor.Werk, tor.Werk, t => Tor(t, tor));
+        // Außerhalb der Karte laufen die Straßen kilometerweit weiter. Daran ändert ein Umbau nichts, also ist das ein eigenes Teil.
+        int arm = 0;
+        foreach (var s in plan.Netz.Strassen)
+            foreach (var (rand, andere) in new[] { (s.Von, s.Nach), (s.Nach, s.Von) })
+            {
+                var k = plan.Netz.Knoten[rand];
+                if (!k.Rand) continue;
+                var (dx, dy) = s.Mitte is { } m ? m.Richtung(rand == s.Von ? 0 : m.Laenge) : new Linie([(plan.Netz.Knoten[s.Von].X, plan.Netz.Knoten[s.Von].Y), (plan.Netz.Knoten[s.Nach].X, plan.Netz.Knoten[s.Nach].Y)]).Richtung(0);
+                if (rand == s.Von) (dx, dy) = (-dx, -dy);
+                Setze(Werkart.Strasse, --arm, (k.X, k.Y, dx, dy, s.Beide), t => Draussen(t.Knoten, Meter((k.X, k.Y)), new Vector2(dx, dy) / 1000f, s.Beide));
+            }
+        // Straßen, Haltebuchten und alles, was darauf gemalt ist, hängen zusammen. Ihr Stand ist eine Zahlenreihe, die sich leicht vergleichen lässt.
+        var stand = Strassenstand();
+        if (gelaende || !_teile.TryGetValue((Werkart.Strasse, 0), out var alt) || !((int[])alt.Stand).AsSpan().SequenceEqual(stand)) Setze(Werkart.Strasse, 0, stand, t => Strassen(t.Knoten));
+        else alt.Da = true;
+        foreach (var (schluessel, t) in _teile.Where(t => !t.Value.Da).ToArray()) Weg(schluessel, t);
+        return gelaende;
+    }
+
+    private void Setze(Werkart art, int nr, object stand, Action<Teil> bau)
+    {
+        if (_teile.TryGetValue((art, nr), out var alt))
+        {
+            if (alt.Stand.Equals(stand)) { alt.Da = true; return; }
+            Weg((art, nr), alt);
+        }
+        var t = new Teil(stand, new Node3D());
+        AddChild(t.Knoten);
+        bau(t);
+        foreach (var (licht, staerke) in t.Lichter) Schalte(licht, staerke);
+        _teile[(art, nr)] = t;
+    }
+
+    private void Weg((Werkart, int Nr) schluessel, Teil t)
+    {
+        _schranken.RemoveAll(s => s.Werk == schluessel.Nr);
+        t.Knoten.QueueFree();
+        _teile.Remove(schluessel);
+    }
+
+    private int[] Strassenstand()
+    {
+        var s = new List<int>();
+        foreach (var k in _plan.Netz.Knoten) { s.Add(k.X); s.Add(k.Y); }
+        foreach (var r in _plan.Netz.Strassen) { s.AddRange([r.Von, r.Nach, r.Beide ? 1 : 0, r.Mitte?.Laenge ?? 0]); if (r.Mitte is { } m) { var (x, y) = m.Ort(m.Laenge / 3); s.AddRange([x, y]); } }
+        foreach (var n in _plan.Netz.Spuren)
+        {
+            if (n.Neben is not { } neben) continue;
+            var ((x0, y0), (x1, y1)) = (n.Linie.Punkt(0), n.Linie.Punkt(n.Linie.Punkte - 1));
+            s.AddRange([x0, y0, x1, y1, neben.Halt, n.Laenge]);
+        }
+        foreach (var k in _plan.Krane) { s.Add(k.Spur); s.Add(k.Uebergabe.X); s.Add(k.Uebergabe.Y); }
+        foreach (var t in _plan.Tore) { s.Add(t.Spur); s.Add(t.Halt); }
+        foreach (var g in _plan.Gaenge) { s.Add(g.X); s.Add(g.Achse.Ex); }
+        foreach (var b in _plan.Bloecke) s.Add(b.GasseY);
+        return [.. s];
+    }
+
+    // ------------------------------------------------------------ Hilfsmittel
+
+    private Vector3 Ort(float x, float y, float ueber = 0) => _karte.Grund(_plan, (long)(x * 1000), (long)(y * 1000), ueber);
+    private Vector3 Ort((int X, int Y) p, float ueber = 0) => _karte.Grund(_plan, p.X, p.Y, ueber);
+
+    private static void Zeige(Node3D an, Bauer b, Material m, Material? licht = null, bool schatten = true) =>
+        an.AddChild(new MeshInstance3D { Mesh = b.Netz(m, licht), CastShadow = schatten ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off });
+
+    /// <summary>Ein ebenes Band entlang einer Mittellinie. Folgt dem Gelände und ist fein genug geteilt, um mit der Entfernung gleichmäßig zu steigen.</summary>
+    private void Band(Bauer b, IReadOnlyList<Vector2> mitte, (float Quer, Color Farbe)[] profil, float schritt = 10)
+    {
+        var (vorher, jetzt) = (new Vector3[profil.Length], new Vector3[profil.Length]);
+        var (ecken, farben) = (new Vector3[4], new Color[4]);
+        bool erster = true;
         for (int i = 0; i + 1 < mitte.Count; i++)
         {
-            Vector2 a = new(mitte[i].X, mitte[i].Y), c = new(mitte[i + 1].X, mitte[i + 1].Y);
+            Vector2 a = mitte[i], c = mitte[i + 1];
             int n = Mathf.Max(1, Mathf.CeilToInt((c - a).Length() / schritt));
             var r = (c - a).Normalized();
-            for (int k = i == 0 ? 0 : 1; k <= n; k++) punkte.Add((a.Lerp(c, (float)k / n), new Vector2(r.Y, -r.X)));
-        }
-        for (int i = 0; i + 1 < punkte.Count; i++)
-            for (int q = 0; q + 1 < profil.Length; q++)
+            // Am Knick zeigt der Rand dorthin, wo sich beide Stücke treffen
+            var vor = i > 0 ? (a - mitte[i - 1]).Normalized() : r;
+            for (int k = i == 0 ? 0 : 1; k <= n; k++)
             {
-                Vector3 P(int nr, int s) { var o = punkte[nr].P + punkte[nr].Quer * profil[s].Quer; return Ort(o.X, o.Y, 0.03f); }
-                b.Viereck([P(i, q), P(i, q + 1), P(i + 1, q + 1), P(i + 1, q)], [profil[q].Farbe, profil[q + 1].Farbe, profil[q + 1].Farbe, profil[q].Farbe]);
+                var laengs = k == 0 ? (r + vor).Normalized() : k == n && i + 2 < mitte.Count ? (r + (mitte[i + 2] - c).Normalized()).Normalized() : r;
+                Vector2 p = a.Lerp(c, (float)k / n), quer = new(laengs.Y, -laengs.X);
+                for (int q = 0; q < profil.Length; q++) { var o = p + quer * profil[q].Quer; jetzt[q] = Ort(o.X, o.Y, 0.03f); }
+                if (!erster)
+                    for (int q = 0; q + 1 < profil.Length; q++)
+                    {
+                        (ecken[0], ecken[1], ecken[2], ecken[3]) = (vorher[q], vorher[q + 1], jetzt[q + 1], jetzt[q]);
+                        (farben[0], farben[1], farben[2], farben[3]) = (profil[q].Farbe, profil[q + 1].Farbe, profil[q + 1].Farbe, profil[q].Farbe);
+                        b.Viereck(ecken, farben);
+                    }
+                (vorher, jetzt, erster) = (jetzt, vorher, false);
             }
+        }
     }
 
     private static (float, Color)[] Voll(float halb, Color f) => [(-halb, f), (halb, f)];
 
-    private static List<(float X, float Y)> Punkte(Linie l) => Enumerable.Range(0, l.Punkte).Select(i => (l.Punkt(i).X / 1000f, l.Punkt(i).Y / 1000f)).ToList();
+    private static Vector2 Meter((int X, int Y) p) => new(p.X / 1000f, p.Y / 1000f);
+    private static List<Vector2> Punkte(Linie l) => Enumerable.Range(0, l.Punkte).Select(i => Meter(l.Punkt(i))).ToList();
 
-    private void Flaechen()
+    /// <summary>Ein Stück einer Linie, seitlich versetzt. An einer Geraden sind es zwei Punkte, in einer Kurve viele.</summary>
+    private static List<Vector2> Stueck(Linie l, int von, int bis, float quer)
     {
-        Bauer platte = new(), asphalt = new(), spuren = new(), marke = new();
-        Color glatt = new(0, 0, 0), spur = new(1, 0, 0), weiss = new(0.80f, 0.80f, 0.76f), gelb = new(0.86f, 0.66f, 0.18f);
-        (float, Color)[] reifen = [(-1.9f, glatt), (-1.35f, spur), (-0.75f, spur), (-0.2f, glatt), (0.2f, glatt), (0.75f, spur), (1.35f, spur), (1.9f, glatt)];
-        foreach (var f in _plan.Gelaende.Where(f => !f.Baggern))
+        int teile = l.Punkte > 2 ? Mathf.Max(1, (bis - von) / 4_000) : 1;
+        var p = new List<Vector2>(teile + 1);
+        for (int i = 0; i <= teile; i++)
         {
-            // Grenzt links eine andere Fläche an, geht der Beton ohne Lücke weiter
-            float x0 = f.X0 / 1000f + (_plan.Gelaende.Any(g => !g.Baggern && g.X1 == f.X0) ? -1 : 1), x1 = f.X1 / 1000f - 1, y0 = _plan.KaiVon.Y / 1000f + 0.4f, y1 = f.Y1 / 1000f - 1;
-            for (float y = y0; y < y1; y += 10)
-                Band(platte, [(x0, Mathf.Min(y + 5, (y + y1) / 2)), (x1, Mathf.Min(y + 5, (y + y1) / 2))], Voll(Mathf.Min(5, (y1 - y) / 2), glatt));
+            int s = von + (int)((long)(bis - von) * i / teile);
+            var (dx, dy) = l.Richtung(s);
+            p.Add(Meter(l.Ort(s)) + new Vector2(dy, -dx) / 1000f * quer);
         }
-        foreach (var s in _plan.Netz.Strassen)
+        return p;
+    }
+
+    private void Rahmen(Bauer b, Achse a, float x, float y, float hx, float hy, float halb, Color f)
+    {
+        Vector2 P(float px, float py) => Meter(a.Welt((long)(px * 1000), (long)(py * 1000)));
+        foreach (float s in new[] { -1f, 1f })
         {
-            var (a, c) = (_plan.Netz.Knoten[s.Von], _plan.Netz.Knoten[s.Nach]);
-            Vector2 p = new(a.X / 1000f, a.Y / 1000f), q = new(c.X / 1000f, c.Y / 1000f), r = (q - p).Normalized();
-            float halb = s.Beide ? 4.3f : 2.6f;
-            // Ränder und Mitte, nur auf dem freien Stück zwischen den Kreuzungen. Am offenen Ende läuft die Straße weit über die Karte hinaus
-            const float frei = Netz.Kreuzungsradius / 1000f, weiter = 6000;
-            int armeP = Arme(s.Von), armeQ = Arme(s.Nach);
-            Vector2 von = armeP > 1 ? p + r * frei : p - r * weiter, bis = armeQ > 1 ? q - r * frei : q + r * weiter;
-            // In einer einfachen Ecke liegt nur die Kurve, in einer Kreuzung geht der Belag bis zur Mitte
-            Vector2 va = armeP > 2 ? p : von, vb = armeQ > 2 ? q : bis;
-            Band(asphalt, [(va.X, va.Y), (vb.X, vb.Y)], Voll(halb, glatt));
-            foreach (float rand in new[] { -halb + 0.25f, halb - 0.25f })
+            Band(b, [P(x - hx, y + s * hy), P(x + hx, y + s * hy)], Voll(halb, f));
+            Band(b, [P(x + s * hx, y - hy), P(x + s * hx, y + hy)], Voll(halb, f));
+        }
+    }
+
+    // ----------------------------------------------------------------- Kaimauer
+
+    private void Kai(Node3D an, Kaiplatz k)
+    {
+        // Der Knoten liegt am Anfang der Kante: x läuft an ihr entlang, das Land liegt bei -z
+        an.Position = _karte.Ort(k.Von, 0);
+        an.Quaternion = k.Achse.Dreh();
+        var b = new Bauer();
+        float lang = k.Laenge / 1000f;
+        Color beton = new(0.60f, 0.59f, 0.55f), wand = new(0.42f, 0.41f, 0.38f), gummi = new(0.12f, 0.12f, 0.12f), stahl = new(0.30f, 0.31f, 0.32f), gelb = new(0.80f, 0.60f, 0.12f);
+        int teile = Mathf.Max(1, Mathf.RoundToInt(lang / 10));
+        float breit = lang / teile;
+        for (int i = 0; i < teile; i++)
+        {
+            float x = (i + 0.5f) * breit;
+            b.Kasten(x, -3.5f, -Kaitiefe / 2, breit, 13, Kaitiefe, wand);
+            b.Kasten(x, 3.5f, -Kaitiefe / 2 + 0.05f, breit, 1.02f, Kaitiefe + 0.1f, beton);
+            b.Kasten(x, 1.6f, 0.45f, 0.7f, 3.6f, 0.9f, gummi); // Fender
+        }
+        for (float x = Pollerabstand / 2; x < lang; x += Pollerabstand)
+        {
+            var p = new Vector3(x, Kaiueberstand, -1.4f);
+            b.Walze(p, p + Vector3.Up * 0.45f, 0.24f, 0.2f, stahl, 10);
+            b.Walze(p + Vector3.Up * 0.45f, p + Vector3.Up * 0.65f, 0.36f, 0.34f, stahl, 10);
+        }
+        b.Kasten(lang / 2, Kaiueberstand + 0.1f, -0.2f, lang, 0.2f, 0.3f, gelb);
+        Zeige(an, b, _lack);
+    }
+
+    /// <summary>Poller stehen in diesem Abstand, der erste einen halben hinter dem Anfang der Mauer.</summary>
+    public const float Pollerabstand = 15;
+
+    // ------------------------------------------------------------------ Flächen
+
+    /// <summary>
+    /// Betonplatten auf einer beliebig geformten Fläche. Sie wird in Felder geschnitten, damit sie mit der Entfernung gleichmäßig steigt wie die Straßen darauf.
+    /// </summary>
+    private void Flaeche(Node3D an, (int X, int Y)[] rand)
+    {
+        const int feld = 10_000;
+        var b = new Bauer();
+        var form = rand.Select(Meter).ToArray();
+        var kanten = rand.Select((p, i) => (A: p, B: rand[(i + 1) % rand.Length])).ToArray();
+        int x0 = rand.Min(p => p.X) / feld - 1, x1 = rand.Max(p => p.X) / feld + 1, y0 = rand.Min(p => p.Y) / feld - 1, y1 = rand.Max(p => p.Y) / feld + 1;
+        Vector3 P(Vector2 p) => _karte.Ort((long)(p.X * 1000), (long)(p.Y * 1000), Kaiueberstand + 0.03f);
+        for (int j = y0; j <= y1; j++)
+            for (int i = x0; i <= x1; i++)
             {
-                var quer = new Vector2(r.Y, -r.X) * rand;
-                Randlinie(marke, von + quer, bis + quer, weiss);
-            }
-            if (s.Beide)
-                for (float m = 0; m + 4 < (bis - von).Length(); m += 12)
+                (int X, int Y)[] ecken = [(i * feld, j * feld), ((i + 1) * feld, j * feld), ((i + 1) * feld, (j + 1) * feld), (i * feld, (j + 1) * feld)];
+                bool geschnitten = false;
+                foreach (var (p, q) in kanten)
+                    geschnitten |= Math.Max(p.X, q.X) >= ecken[0].X && Math.Min(p.X, q.X) <= ecken[2].X && Math.Max(p.Y, q.Y) >= ecken[0].Y && Math.Min(p.Y, q.Y) <= ecken[2].Y;
+                var quadrat = ecken.Select(Meter).ToArray();
+                if (!geschnitten)
                 {
-                    Vector2 u = von + r * m, v = u + r * 4;
-                    Band(marke, [(u.X, u.Y), (v.X, v.Y)], Voll(0.07f, weiss));
+                    if (Geometrie.Innen(rand, ecken[0].X, ecken[0].Y)) b.Viereck(P(quadrat[0]), P(quadrat[1]), P(quadrat[2]), P(quadrat[3]), Vector3.Up, Colors.Black);
+                    continue;
                 }
-        }
-        foreach (var s in _plan.Netz.Spuren)
+                foreach (var teil in Geometry2D.IntersectPolygons(quadrat, form))
+                {
+                    int[] dreiecke = Geometry2D.TriangulatePolygon(teil);
+                    for (int d = 0; d + 2 < dreiecke.Length; d += 3)
+                    {
+                        Vector3 p = P(teil[dreiecke[d]]), q = P(teil[dreiecke[d + 1]]), r = P(teil[dreiecke[d + 2]]);
+                        b.Viereck(p, q, r, r, Vector3.Up, Colors.Black);
+                    }
+                }
+            }
+        Zeige(an, b, _platte, schatten: false);
+    }
+
+    private void Block(Node3D an, Block b)
+    {
+        var marke = new Bauer();
+        for (int i = 0; i < b.Buchten; i++)
+            for (int r = 0; r < Simulation.Block.Reihen; r++)
+                Rahmen(marke, b.Achse, b.BuchtX(i) / 1000f, b.ReiheY(r) / 1000f, 6.25f, 1.32f, 0.06f, Weiss);
+        Zeige(an, marke, _linien, schatten: false);
+        foreach (int ende in new[] { -1, 1 })
         {
-            if (s.Neben is { } neben)
+            int x = b.BuchtX(ende < 0 ? 0 : b.Buchten - 1) + ende * 9_500, y = (b.ReiheY(0) + b.ReiheY(1)) / 2;
+            an.AddChild(new Label3D
             {
-                Band(asphalt, Punkte(s.Linie), Voll(2.1f, glatt), 3);
-                if (neben.Von != neben.Nach) Band(spuren, Punkte(s.Linie), reifen, 3); // neben der Straße zeichnet unten ein durchgehender Streifen
+                Text = b.Name.StartsWith("Block ") ? b.Name[6..] : b.Name, FontSize = 256, PixelSize = 0.014f, Position = Ort(b.Achse.Welt(x, y), 0.16f), Rotation = new Vector3(-Mathf.Pi / 2, b.Achse.Winkel(), 0), Shaded = true, DoubleSided = false,
+                HorizontalAlignment = ende < 0 ? HorizontalAlignment.Right : HorizontalAlignment.Left, Modulate = new Color(0.62f, 0.62f, 0.58f), OutlineSize = 0,
+            });
+        }
+    }
+
+    // ------------------------------------------------------------------ Straßen
+
+    private static readonly Color Glatt = new(0, 0, 0), Reifen = new(1, 0, 0), Weiss = new(0.80f, 0.80f, 0.76f), Gelb = new(0.86f, 0.66f, 0.18f);
+    private static readonly (float, Color)[] Reifenspur = [(-1.9f, Glatt), (-1.35f, Reifen), (-0.75f, Reifen), (-0.2f, Glatt), (0.2f, Glatt), (0.75f, Reifen), (1.35f, Reifen), (1.9f, Glatt)];
+    private const float Hinaus = 6000; // so viele Meter läuft eine Straße am Kartenrand noch weiter
+
+    private void Strassen(Node3D an)
+    {
+        Bauer asphalt = new(), spuren = new(), marke = new();
+        var netz = _plan.Netz;
+        var arme = new int[netz.Knoten.Count];
+        foreach (var s in netz.Strassen) { arme[s.Von]++; arme[s.Nach]++; }
+        var neben = new List<List<Vector2>>[netz.Strassen.Count];
+        foreach (var s in netz.Spuren)
+            if (s.Neben is { } n)
+                foreach (int an_ in new[] { n.Von, n.Nach }) (neben[netz.Spuren[an_].Strasse] ??= []).Add(Punkte(s.Linie));
+
+        for (int nr = 0; nr < netz.Strassen.Count; nr++)
+        {
+            var s = netz.Strassen[nr];
+            var (von, nach) = (netz.Knoten[s.Von], netz.Knoten[s.Nach]);
+            var mitte = s.Mitte ?? new Linie([(von.X, von.Y), (nach.X, nach.Y)]);
+            float halb = s.Beide ? Hafenplan.Strassenhalb / 1000f : Hafenplan.Einbahnhalb / 1000f;
+            const int frei = Netz.Kreuzungsradius;
+            // In einer einfachen Ecke liegt nur die Kurve, in einer Kreuzung geht der Belag bis zur Mitte
+            var belag = Stueck(mitte, arme[s.Von] == 2 ? frei : 0, mitte.Laenge - (arme[s.Nach] == 2 ? frei : 0), 0);
+            Band(asphalt, belag, Voll(halb, Glatt));
+            int ab = von.Rand ? 0 : frei, bis = mitte.Laenge - (nach.Rand ? 0 : frei);
+            foreach (float rand in new[] { -halb + 0.25f, halb - 0.25f }) Randlinie(marke, mitte, ab, bis, rand, neben[nr]);
+            if (!s.Beide) continue;
+            for (int m = ab; m + 4_000 < bis; m += 12_000) Band(marke, Stueck(mitte, m, m + 4_000, 0), Voll(0.07f, Weiss));
+        }
+        foreach (var s in netz.Spuren)
+        {
+            if (s.Neben is { } n)
+            {
+                Band(asphalt, Punkte(s.Linie), Voll(2.1f, Glatt), 3);
+                if (n.Von != n.Nach) Band(spuren, Punkte(s.Linie), Reifenspur, 3); // neben der Straße zeichnet unten ein durchgehender Streifen
                 if (_plan.Krane.Any(k => k.Spur == s.Id)) continue;
                 // Links und rechts vom Stellplatz eine Linie
-                var ((ax, ay), (cx, cy)) = (s.Linie.Ort(neben.Halt + 700), s.Linie.Ort(neben.Halt - 17_000));
-                Vector2 vorn = new(ax / 1000f, ay / 1000f), hinten = new(cx / 1000f, cy / 1000f), seite = (vorn - hinten).Normalized();
-                seite = new Vector2(seite.Y, -seite.X) * 1.95f;
-                foreach (float q in new[] { -1f, 1f }) Band(marke, [(vorn.X + seite.X * q, vorn.Y + seite.Y * q), (hinten.X + seite.X * q, hinten.Y + seite.Y * q)], Voll(0.07f, weiss));
+                foreach (float q in new[] { -1.95f, 1.95f }) Band(marke, Stueck(s.Linie, n.Halt - 17_000 - (n.Plaetze - 1) * 18_000, n.Halt + 700, q), Voll(0.07f, Weiss));
                 continue;
             }
-            if (s.Kreuzung >= 0) { if (!s.Wende) Band(asphalt, Punkte(s.Linie), Voll(2.4f, glatt), 3); continue; }
+            if (s.Kreuzung >= 0)
+            {
+                if (s.Schleife) Scheibe(asphalt, netz.Knoten[s.Kreuzung]);
+                else if (!s.Wende) Band(asphalt, Punkte(s.Linie), Voll(2.4f, Glatt), 3);
+                continue;
+            }
             // Dunkle Streifen, wo die Reifen laufen
-            var weg = Punkte(s.Linie);
-            Vector2 ra = new Vector2(weg[^1].X - weg[0].X, weg[^1].Y - weg[0].Y).Normalized() * 6000;
-            if (s.Weiter.Length == 0) weg.Add((weg[^1].X + ra.X, weg[^1].Y + ra.Y));
-            if (Array.IndexOf(_plan.Zufahrten, s.Id) >= 0) weg.Insert(0, (weg[0].X - ra.X, weg[0].Y - ra.Y));
-            Band(spuren, weg, reifen);
+            Band(spuren, Punkte(s.Linie), Reifenspur);
         }
         // Haltebuchten liegen auf einem durchgehenden Streifen neben der Straße
-        foreach (var reihe in _plan.Haltebuchten.Concat(_plan.Halden.Select(h => h.Haltebuchten)).Concat(_plan.Krane.Where(k => k.Spur >= 0).Select(k => new[] { k.Spur })))
+        foreach (var reihe in _plan.Bloecke.Select(b => b.Haltebuchten).Concat(_plan.Halden.Select(h => h.Haltebuchten)).Concat(_plan.Krane.Where(k => k.Spur >= 0).Select(k => new[] { k.Spur }))
+                     .Concat(_plan.Abstellplaetze.Where(a => netz.Spuren[a.Spur].Neben is { } n && n.Von == n.Nach).Select(a => new[] { a.Spur })))
         {
-            Spur erste = _plan.Netz.Spuren[reihe[0]], letzte = _plan.Netz.Spuren[reihe[^1]];
-            var ((ax, ay), (cx, cy)) = (erste.Linie.Ort(erste.Neben!.EinBis), letzte.Linie.Ort(letzte.Neben!.FreiBis));
-            (float, float)[] streifen = [(ax / 1000f, ay / 1000f), (cx / 1000f, cy / 1000f)];
-            Band(asphalt, streifen, Voll(2.1f, glatt));
-            Band(spuren, streifen, reifen);
+            Spur erste = netz.Spuren[reihe[0]], letzte = netz.Spuren[reihe[^1]];
+            Vector2[] streifen = [Meter(erste.Linie.Ort(erste.Neben!.EinBis)), Meter(letzte.Linie.Ort(letzte.Neben!.FreiBis))];
+            Band(asphalt, streifen, Voll(2.1f, Glatt));
+            Band(spuren, streifen, Reifenspur);
         }
-        foreach (var b in _plan.Bloecke)
-            for (int i = 0; i < b.Buchten; i++)
-                for (int r = 0; r < Block.Reihen; r++)
-                {
-                    float x = b.BuchtX(i) / 1000f, y = b.ReiheY(r) / 1000f;
-                    Rahmen(marke, x, y, 6.25f, 1.32f, 0.06f, weiss);
-                }
-        foreach (var k in _plan.Krane.Where(k => k.Spur >= 0)) Rahmen(marke, k.Uebergabe.X / 1000f, k.Uebergabe.Y / 1000f, 8.5f, 2.3f, 0.12f, gelb);
-        // Quergänge der Reach Stacker, mit Lücken an den Lagerstraßen
-        int gasseVon = _plan.Bloecke.Min(b => b.GasseY), gasseBis = _plan.Bloecke.Max(b => b.GasseY);
-        foreach (int g in _plan.Staplergaenge)
-            foreach (float seite in new[] { -6.4f, 6.4f })
-                for (float y = gasseVon / 1000f + 7; y + 2 < gasseBis / 1000f - 7; y += 5)
-                    if (_plan.Bloecke.All(b => Mathf.Abs(_plan.Netz.Spuren[b.Spur].Linie.Ort(0).Y / 1000f - y - 1) > 8))
-                        Band(marke, [(g / 1000f + seite, y), (g / 1000f + seite, y + 2)], Voll(0.08f, gelb));
-        var tor = _plan.Netz.Spuren[_plan.TorSpur].Linie.Ort(_plan.TorHalt);
-        Band(marke, [(tor.X / 1000f - 1.8f, tor.Y / 1000f - 0.5f), (tor.X / 1000f + 1.8f, tor.Y / 1000f - 0.5f)], Voll(0.25f, weiss));
+        foreach (var k in _plan.Krane)
+        {
+            if (k.Spur < 0) continue;
+            var a = Achse.Von(netz.Spuren[netz.Spuren[k.Spur].Neben!.Von].Linie.Punkt(0), netz.Spuren[netz.Spuren[k.Spur].Neben!.Von].Linie.Punkt(1));
+            var (x, y) = a.Hier(k.Uebergabe);
+            Rahmen(marke, a, x / 1000f, y / 1000f, 8.5f, 2.3f, 0.12f, Gelb);
+        }
+        Quergaenge(marke);
+        foreach (var t in _plan.Tore) Band(marke, [Quer(t, -1.8f), Quer(t, 1.8f)], Voll(0.25f, Weiss));
 
-        Zeige(platte, Belag(1, 1), schatten: false);
-        Zeige(asphalt, Belag(0, 2), schatten: false);
-        Zeige(spuren, Belag(0, 3), schatten: false);
-        var linien = Stoff("marke");
-        linien.SetShaderParameter("stufe", 4f);
-        Zeige(marke, linien, schatten: false);
-        foreach (var b in _plan.Bloecke)
-            foreach (int ende in new[] { -1, 1 })
-            {
-                float x = b.BuchtX(ende < 0 ? 0 : b.Buchten - 1) / 1000f + ende * 9.5f, y = (b.ReiheY(0) + b.ReiheY(1)) / 2000f;
-                AddChild(new Label3D
-                {
-                    Text = b.Name, FontSize = 256, PixelSize = 0.014f, Position = Ort(x, y, 0.16f), RotationDegrees = new Vector3(-90, 0, 0), Shaded = true, DoubleSided = false,
-                    Modulate = new Color(0.62f, 0.62f, 0.58f), OutlineSize = 0,
-                });
-            }
+        Zeige(an, asphalt, _asphalt, schatten: false);
+        Zeige(an, spuren, _spuren, schatten: false);
+        Zeige(an, marke, _linien, schatten: false);
+    }
+
+    /// <summary>Die Straße hinter dem Kartenrand.</summary>
+    private void Draussen(Node3D an, Vector2 ab, Vector2 r, bool beide)
+    {
+        Bauer asphalt = new(), spuren = new(), marke = new();
+        float halb = (beide ? Hafenplan.Strassenhalb : Hafenplan.Einbahnhalb) / 1000f;
+        var quer = new Vector2(r.Y, -r.X);
+        List<Vector2> Entlang(float q) => [ab + quer * q, ab + quer * q + r * Hinaus];
+        Band(asphalt, Entlang(0), Voll(halb, Glatt));
+        foreach (float q in new[] { -halb + 0.25f, halb - 0.25f }) Band(marke, Entlang(q), Voll(0.07f, Weiss));
+        foreach (float q in beide ? new[] { -Netz.Spurversatz / 1000f, Netz.Spurversatz / 1000f } : [0f]) Band(spuren, Entlang(q), Reifenspur);
+        if (beide) for (float m = 8; m < Hinaus; m += 12) Band(marke, [ab + r * m, ab + r * (m + 4)], Voll(0.07f, Weiss));
+        Zeige(an, asphalt, _asphalt, schatten: false);
+        Zeige(an, spuren, _spuren, schatten: false);
+        Zeige(an, marke, _linien, schatten: false);
+    }
+
+    private Vector2 Quer(Torplatz t, float quer)
+    {
+        var l = _plan.Netz.Spuren[t.Spur].Linie;
+        var (dx, dy) = l.Richtung(t.Halt);
+        return Meter(l.Ort(t.Halt)) + new Vector2(dy, -dx) / 1000f * quer + new Vector2(dx, dy) / 1000f * 0.5f;
+    }
+
+    private void Scheibe(Bauer b, Knoten k)
+    {
+        const int n = 24;
+        const float r = 11.5f;
+        Vector2 m = new(k.X / 1000f, k.Y / 1000f);
+        Vector2 P(int i, float weit) => m + Vector2.Right.Rotated(Mathf.Tau * i / n) * weit;
+        for (int i = 0; i < n; i++)
+        {
+            Vector2 a = P(i, r), c = P(i + 1, r);
+            b.Viereck(Ort(m.X, m.Y, 0.03f), Ort(a.X, a.Y, 0.03f), Ort(c.X, c.Y, 0.03f), Ort(c.X, c.Y, 0.03f), Vector3.Up, Glatt);
+        }
+    }
+
+    /// <summary>Gestrichelte Wege, auf denen Reach Stacker die Gasse wechseln, mit Lücken an den Straßen dazwischen.</summary>
+    private void Quergaenge(Bauer marke)
+    {
+        for (int g = 0; g < _plan.Gaenge.Length; g++)
+        {
+            int von = int.MaxValue, bis = int.MinValue;
+            var strassen = new List<Querung>();
+            for (int a = 0; a < _plan.Bloecke.Length; a++)
+                for (int b = 0; b < _plan.Bloecke.Length; b++)
+                    foreach (var (gang, querungen) in _plan.Verbindungen(a, b))
+                    {
+                        if (gang != g) continue;
+                        (von, bis) = (Math.Min(von, _plan.Bloecke[a].GasseY), Math.Max(bis, _plan.Bloecke[a].GasseY));
+                        strassen.AddRange(querungen);
+                    }
+            var platz = _plan.Gaenge[g];
+            foreach (int seite in new[] { -6_400, 6_400 })
+                for (int y = von + 7_000; y + 2_000 < bis - 7_000; y += 5_000)
+                    if (strassen.All(q => Math.Abs(q.Y - y - 1_000) > 8_000))
+                        Band(marke, [Meter(platz.Achse.Welt(platz.X + seite, y)), Meter(platz.Achse.Welt(platz.X + seite, y + 2_000))], Voll(0.08f, Gelb));
+        }
     }
 
     /// <summary>Randlinie einer Straße. Wo eine Nebenspur anschließt, ist sie gestrichelt.</summary>
-    private void Randlinie(Bauer marke, Vector2 von, Vector2 bis, Color farbe)
+    private void Randlinie(Bauer marke, Linie mitte, int von, int bis, float quer, List<List<Vector2>>? neben)
     {
-        const float schritt = 2;
-        var neben = _plan.Netz.Spuren.Where(s => s.Neben != null).Select(s => Punkte(s.Linie)).ToList();
-        var r = (bis - von).Normalized();
-        float lang = (bis - von).Length(), ab = 0;
-        bool Offen(Vector2 p) => neben.Any(l => l.Zip(l.Skip(1)).Any(t => Geometry2D.GetClosestPointToSegment(p, new(t.First.X, t.First.Y), new(t.Second.X, t.Second.Y)).DistanceSquaredTo(p) < 2.1f * 2.1f));
-        void Strich(float a, float b) { if (b - a > 0.1f) Band(marke, [((von + r * a).X, (von + r * a).Y), ((von + r * b).X, (von + r * b).Y)], Voll(0.07f, farbe)); }
-        if (lang < 1000) // Hafenstraßen. An der langen Straße über die Karte liegt keine Nebenspur
-            for (int i = 0; i * schritt < lang; i++)
-            {
-                if (!Offen(von + r * (i * schritt + schritt / 2))) continue;
-                if (i % 2 == 0) Strich(ab, (i + 1) * schritt); else Strich(ab, i * schritt);
-                ab = (i + 1) * schritt;
-            }
-        Strich(ab, lang);
-    }
-
-    private int Arme(int knoten) => _plan.Netz.Strassen.Count(s => s.Von == knoten || s.Nach == knoten);
-
-    private void Rahmen(Bauer b, float x, float y, float hx, float hy, float halb, Color f)
-    {
-        foreach (float s in new[] { -1f, 1f })
+        const int schritt = 2_000;
+        int ab = von;
+        void Strich(int a, int b)
         {
-            Band(b, [(x - hx, y + s * hy), (x + hx, y + s * hy)], Voll(halb, f));
-            Band(b, [(x + s * hx, y - hy), (x + s * hx, y + hy)], Voll(halb, f));
+            if (b - a < 100) return;
+            Band(marke, Stueck(mitte, a, b, quer), Voll(0.07f, Weiss));
         }
+        bool Offen(Vector2 p)
+        {
+            foreach (var l in neben!)
+                for (int i = 0; i + 1 < l.Count; i++)
+                    if (Geometry2D.GetClosestPointToSegment(p, l[i], l[i + 1]).DistanceSquaredTo(p) < 2.1f * 2.1f) return true;
+            return false;
+        }
+        if (neben != null)
+            for (int i = 0; von + i * schritt < bis; i++)
+            {
+                int hier = von + i * schritt, weiter = Math.Min(bis, hier + schritt);
+                if (!Offen(Stueck(mitte, hier, Math.Min(bis, hier + schritt), quer)[0])) continue;
+                Strich(ab, i % 2 == 0 ? weiter : hier);
+                ab = weiter;
+            }
+        Strich(ab, bis);
     }
 
-    private void Bauten(Material lack)
+    // ------------------------------------------------------------ Tore, Licht, Haus
+
+    private void Tor(Teil t, Torplatz tor)
     {
-        // Masten in den Zwischenräumen, wo niemand fährt
-        const float hoch = 30;
-        var mast = new Bauer();
-        Modelle.Lichtmast(mast, hoch);
-        var netz = mast.Netz(lack, _leuchte);
-        float mitte = _plan.Netz.Spuren[_plan.TorSpur].Linie.Ort(_plan.TorHalt).X / 1000f + Netz.Spurversatz / 1000f; // Mitte der Zufahrt
-        // Am Kai stehen sie außerhalb der Reichweite der Ausleger
-        foreach (var (x, y) in new[] { (1027f, 889f), (1160f, 889f), (1293f, 889f), (1070f, 926f), (1237f, 926f), (1085f, 960f), (1165f, 960f), (1008f, 1029f), (1250f, 1029f), (1085f, 1101f), (1215f, 1101f), (1332f, 940f), (1448f, 940f) })
+        // Der Knoten liegt auf der Straßenmitte, wer hereinkommt, fährt nach +z
+        var l = _plan.Netz.Spuren[tor.Spur].Linie;
+        var (dx, dy) = l.Richtung(tor.Halt);
+        var p = Meter(l.Ort(tor.Halt)) + new Vector2(-dy, dx) / 1000f * (Netz.Spurversatz / 1000f);
+        t.Knoten.Position = Ort(p.X, p.Y);
+        t.Knoten.Rotation = new Vector3(0, Mathf.Atan2(dx, -dy), 0);
+        t.Knoten.AddChild(new MeshInstance3D { Mesh = _tor, Position = new Vector3(0, 0, -4) });
+        Licht(t, t.Knoten, new SpotLight3D
         {
-            var o = Ort(x, y);
-            AddChild(new MeshInstance3D { Mesh = netz, Position = o });
-            Licht(new SpotLight3D
+            Position = new Vector3(0, 5.4f, -4), RotationDegrees = new Vector3(-90, 0, 0), SpotRange = 16, SpotAngle = 75, SpotAttenuation = 0.8f, LightColor = new Color(0.88f, 0.94f, 1f),
+            DistanceFadeEnabled = true, DistanceFadeBegin = 700, DistanceFadeLength = 200,
+        }, 4);
+        var baum = new MeshInstance3D { Mesh = _baum, Position = new Vector3(-4.5f, 1.05f, 1.6f) };
+        t.Knoten.AddChild(baum);
+        _schranken.Add(new Schranke(tor.Werk, baum));
+    }
+
+    private void Leuchte(Teil t, Bauwerk w)
+    {
+        t.Knoten.Position = Ort(w.Punkt(0));
+        if (!w.Laterne)
+        {
+            t.Knoten.AddChild(new MeshInstance3D { Mesh = _mast });
+            Licht(t, t.Knoten, new SpotLight3D
             {
-                Position = o + Vector3.Up * (hoch - 1.2f), RotationDegrees = new Vector3(-90, 0, 0), SpotRange = 110, SpotAngle = 72, SpotAngleAttenuation = 0.35f, SpotAttenuation = 0.45f,
+                Position = Vector3.Up * (Masthoehe - 1.2f), RotationDegrees = new Vector3(-90, 0, 0), SpotRange = 110, SpotAngle = 72, SpotAngleAttenuation = 0.35f, SpotAttenuation = 0.45f,
                 LightColor = new Color(1f, 0.90f, 0.74f), ShadowEnabled = true, ShadowBias = 0.06f, ShadowNormalBias = 1.5f,
                 DistanceFadeEnabled = true, DistanceFadeBegin = 2200, DistanceFadeLength = 600, DistanceFadeShadow = 450, LightVolumetricFogEnergy = 0,
             }, 7);
+            return;
         }
-
-        // Laternen an der Zufahrt und an der Einmündung
-        var arm = new Bauer();
-        Modelle.Laterne(arm);
-        var laterne = arm.Netz(lack, _leuchte);
-        void Laterne(float x, float y, float gier)
+        t.Knoten.AddChild(new MeshInstance3D { Mesh = _laterne });
+        // Der Arm zeigt zur nächsten Straße
+        var (px, py) = w.Punkt(0);
+        int nah = int.MaxValue;
+        foreach (var s in _plan.Netz.Strassen)
         {
-            var o = Ort(x, y);
-            var k = new Node3D { Position = o, RotationDegrees = new Vector3(0, gier, 0) };
-            AddChild(k);
-            k.AddChild(new MeshInstance3D { Mesh = laterne });
-            var l = new SpotLight3D
-            {
-                Position = new Vector3(0, 9.2f, -2.5f), RotationDegrees = new Vector3(-90, 0, 0), SpotRange = 34, SpotAngle = 68, SpotAngleAttenuation = 0.6f, SpotAttenuation = 0.9f,
-                LightColor = new Color(1f, 0.86f, 0.66f), DistanceFadeEnabled = true, DistanceFadeBegin = 900, DistanceFadeLength = 300, LightVolumetricFogEnergy = 0,
-            };
-            k.AddChild(l);
-            Merke(l, 7);
+            var (von, nach) = (_plan.Netz.Knoten[s.Von], _plan.Netz.Knoten[s.Nach]);
+            var mitte = s.Mitte ?? new Linie([(von.X, von.Y), (nach.X, nach.Y)]);
+            var (stelle, weit) = mitte.Fuss(px, py);
+            if (weit >= nah || weit == 0) continue;
+            nah = weit;
+            var (fx, fy) = mitte.Ort(stelle);
+            t.Knoten.Rotation = new Vector3(0, Mathf.Atan2(px - fx, fy - py), 0);
         }
-        for (int i = 0; i < 6; i++) Laterne(mitte + 6.2f, 1136 + i * 30, 90);
-        foreach (float x in new[] { -160f, -100, -40, 40, 100, 160 }) Laterne(mitte + x, 1306.2f, 0);
-
-        var tor = _plan.Netz.Spuren[_plan.TorSpur].Linie.Ort(_plan.TorHalt);
-        var t = new Bauer();
-        Modelle.Tor(t);
-        AddChild(new MeshInstance3D { Mesh = t.Netz(lack, _leuchte), Position = Ort(mitte, tor.Y / 1000f + 4) });
-        Licht(new SpotLight3D
+        Licht(t, t.Knoten, new SpotLight3D
         {
-            Position = Ort(mitte, tor.Y / 1000f + 4, 5.4f), RotationDegrees = new Vector3(-90, 0, 0), SpotRange = 16, SpotAngle = 75, SpotAttenuation = 0.8f, LightColor = new Color(0.88f, 0.94f, 1f),
-            DistanceFadeEnabled = true, DistanceFadeBegin = 700, DistanceFadeLength = 200,
-        }, 4);
-        var s = new Bauer();
-        Modelle.Schranke(s);
-        _schranke = new MeshInstance3D { Mesh = s.Netz(lack), Position = Ort(mitte - 4.5f, tor.Y / 1000f - 1.6f, 1.05f) };
-        AddChild(_schranke);
-        var haus = new Bauer();
-        haus.Kasten(Ort(mitte - 4.75f, tor.Y / 1000f - 1.6f, 0.6f), new Vector3(0.4f, 1.2f, 0.5f), new Color(0.80f, 0.60f, 0.12f));
+            Position = new Vector3(0, 9.2f, -2.5f), RotationDegrees = new Vector3(-90, 0, 0), SpotRange = 34, SpotAngle = 68, SpotAngleAttenuation = 0.6f, SpotAttenuation = 0.9f,
+            LightColor = new Color(1f, 0.86f, 0.66f), DistanceFadeEnabled = true, DistanceFadeBegin = 900, DistanceFadeLength = 300, LightVolumetricFogEnergy = 0,
+        }, 7);
+    }
 
-        // Betriebsgebäude: zwei Geschosse, abends brennt in einigen Fenstern Licht
-        var h = Ort(mitte - 41, 1132);
+    /// <summary>Zwei Geschosse, abends brennt in einigen Fenstern Licht.</summary>
+    private static void Betriebsgebaeude(Bauer haus)
+    {
         Color putz = new(0.70f, 0.68f, 0.62f), dach = new(0.30f, 0.31f, 0.32f), glas = new(0.10f, 0.14f, 0.17f);
-        haus.Kasten(h + Vector3.Up * 3.5f, new Vector3(34, 7, 11), putz);
-        haus.Kasten(h + Vector3.Up * 7.15f, new Vector3(34.6f, 0.3f, 11.6f), dach);
-        haus.Kasten(h + new Vector3(-9, 8.1f, 0), new Vector3(3, 1.6f, 3), dach);
+        haus.Kasten(0, 3.5f, 0, 34, 7, 11, putz);
+        haus.Kasten(0, 7.15f, 0, 34.6f, 0.3f, 11.6f, dach);
+        haus.Kasten(-9, 8.1f, 0, 3, 1.6f, 3, dach);
         for (int i = 0; i < 11; i++)
             foreach (float z in new[] { -5.53f, 5.53f })
                 foreach (float y in new[] { 1.9f, 5.2f })
                 {
-                    var p = h + new Vector3(-15 + i * 3, y, z);
+                    var p = new Vector3(-15 + i * 3, y, z);
                     if ((i * 5 + (int)y * 3 + (z > 0 ? 1 : 0)) % 4 == 0) haus.Licht(p, new Vector3(1.9f, 1.4f, 0.06f), Modelle.Lampe with { A = 0.22f });
                     else haus.Kasten(p, new Vector3(1.9f, 1.4f, 0.06f), glas);
                 }
-        Zeige(haus, lack, _leuchte);
     }
 
-    private void Licht(Light3D l, float staerke)
+    private static void Licht(Teil t, Node3D an, Light3D l, float staerke)
     {
-        AddChild(l);
-        Merke(l, staerke);
+        an.AddChild(l);
+        t.Lichter.Add((l, staerke));
     }
 
-    private void Merke(Light3D l, float staerke)
+    private void Schalte(Light3D l, float staerke)
     {
-        l.LightEnergy = 0;
-        l.Visible = false;
-        _lichter.Add(l);
-        _staerke.Add(staerke);
+        l.Visible = _an > 0.01f;
+        l.LightEnergy = staerke * _an;
     }
 
-    /// <param name="schrankeAuf">Gerade fährt jemand durch die Einfahrt.</param>
-    public void Zeige(float dunkelheit, bool schrankeAuf, float delta)
+    public void Zeige(float dunkelheit, Verkehr verkehr, float delta)
     {
-        _offen = Mathf.MoveToward(_offen, schrankeAuf ? 1 : 0, delta * 1.5f);
-        _schranke.Rotation = new Vector3(0, 0, Mathf.SmoothStep(0, 1, _offen) * 1.4f);
-        if (Mathf.Abs(dunkelheit - _dunkel) < 0.002f) return;
-        _dunkel = dunkelheit;
-        float an = Mathf.SmoothStep(0.15f, 0.7f, dunkelheit);
-        for (int i = 0; i < _lichter.Count; i++)
+        foreach (var s in _schranken)
         {
-            _lichter[i].Visible = an > 0.01f;
-            _lichter[i].LightEnergy = _staerke[i] * an;
+            var tor = Array.Find(_plan.Tore, t => t.Werk == s.Werk);
+            bool auf = false; // gerade fährt jemand durch die Einfahrt
+            foreach (var f in verkehr.Fahrzeuge) auf |= f.Tempo > 0 && f.Spuren[0] == tor.Spur && f.Stelle > tor.Halt + 50 && f.Stelle < tor.Halt + 19_000;
+            s.Offen = Mathf.MoveToward(s.Offen, auf ? 1 : 0, delta * 1.5f);
+            s.Baum.Rotation = new Vector3(0, 0, Mathf.SmoothStep(0, 1, s.Offen) * 1.4f);
         }
+        float an = Mathf.SmoothStep(0.15f, 0.7f, dunkelheit);
+        if (Mathf.Abs(an - _an) < 0.002f && (an > 0) == (_an > 0)) return;
+        _an = an;
+        foreach (var t in _teile.Values) foreach (var (licht, staerke) in t.Lichter) Schalte(licht, staerke);
     }
 }

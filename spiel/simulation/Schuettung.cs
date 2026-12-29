@@ -66,7 +66,7 @@ public sealed class Halde
 {
     private const int Spiel = 60; // mm, um die es zu steil sein darf, bevor etwas rutscht
 
-    private readonly Haldenplatz _platz;
+    internal Haldenplatz _platz;
     private readonly int[] _kg;
     private readonly int _breit, _tief;
     internal long _naechster; // Takt, ab dem der nächste Lkw bestellt wird
@@ -194,7 +194,7 @@ public sealed class Radlader
     /// <summary>In der Schaufel, in kg.</summary>
     public int Menge => _menge;
     public Grund Grund => (Grund)_grund;
-    /// <summary>Mitte des Geräts. Unterwegs ist es der Ort, an dem er losfuhr.</summary>
+    /// <summary>Mitte des Geräts im Koordinatenkreuz der Halde. Unterwegs ist es der Ort, an dem er losfuhr.</summary>
     public (int X, int Y) Von => (_x, _y);
     public (int X, int Y) Nach => (_zielX, _zielY);
     /// <summary>So viele Schaufeln hat dieser Lkw schon.</summary>

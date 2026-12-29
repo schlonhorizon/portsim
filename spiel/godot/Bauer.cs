@@ -138,7 +138,7 @@ internal sealed class Bauer
         foreach (var (t, m) in new[] { (_koerper, koerper), (_licht, leuchte) })
         {
             if (t.Punkte.Count == 0) continue;
-            var a = new Godot.Collections.Array();
+            using var a = new Godot.Collections.Array(); // ohne using räumt .NET das Feld manchmal weg, während Godot es noch liest
             a.Resize((int)Mesh.ArrayType.Max);
             a[(int)Mesh.ArrayType.Vertex] = t.Punkte.ToArray();
             a[(int)Mesh.ArrayType.Normal] = t.Normalen.ToArray();

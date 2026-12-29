@@ -5,7 +5,7 @@ using System.IO;
 namespace Portsim.Simulation;
 
 /// <summary>Der ganze Hafen. Weiß nichts von Bild, Kamera oder Tempostufe und kennt nur Takte und Befehle.</summary>
-public sealed class Welt
+public sealed partial class Welt
 {
     public const int NameLaenge = 40;
 
@@ -13,21 +13,25 @@ public sealed class Welt
     private readonly List<Befehl> _verlauf = new();
     private string _hafenName;
 
-    /// <param name="plan">Der fertige Hafen, oder null für ein leeres Gelände.</param>
-    public Welt(Einstellungen einstellungen, Karte karte, Hafenplan? plan = null)
+    /// <param name="vorgaben">Ohne sie gibt es nur Gelände und Uhr, keinen Betrieb und nichts zu bauen.</param>
+    /// <param name="anfang">Womit der Hafen beginnt.</param>
+    public Welt(Einstellungen einstellungen, Karte karte, Vorgaben? vorgaben = null, Anfang? anfang = null)
     {
         Uhr = new Uhr(einstellungen);
         Karte = karte;
         _hafenName = karte.Name;
-        if (plan == null) return;
-        foreach (var f in plan.Gelaende) karte.Forme(f);
-        Hafen = new Hafen(plan);
+        if (vorgaben == null || anfang == null) return;
+        var plan = Hafenplan.Baue(vorgaben, karte, anfang.Werke);
+        karte.Setze(plan.Hoehen);
+        foreach (var w in anfang.Werke) _letzteNr = Math.Max(_letzteNr, w.Nr);
+        Hafen = new Hafen(plan, anfang.Startwert, anfang.Regel);
+        Hafen.Beginne(anfang.Container, anfang.JeHalde);
     }
 
     public Uhr Uhr { get; }
     public Karte Karte { get; }
-    /// <summary>Der laufende Betrieb. Null auf leerem Gelände.</summary>
-    public Hafen? Hafen { get; }
+    /// <summary>Der laufende Betrieb. Nach jedem Umbau ist es ein neuer. Null, wenn es nur Gelände gibt.</summary>
+    public Hafen? Hafen { get; private set; }
     public string HafenName => _hafenName;
 
     /// <summary>Alle ausgeführten Befehle in ihrer Reihenfolge. Damit lässt sich ein Spiel vom Anfang an nachspielen.</summary>
@@ -59,6 +63,7 @@ public sealed class Welt
         FuehreAus();
         Uhr.Schritt();
         Hafen?.Schritt(Uhr.Takt);
+        if (Hafen != null && Uhr.Takt % 20 == 5) RaeumeAb(Uhr.Takt / 20);
     }
 
     private string Wende(Befehl b)
@@ -84,6 +89,11 @@ public sealed class Welt
                 if (Hafen == null) return "Hier gibt es noch kein Lager.";
                 Hafen.SetzeRegel((Stapelregel)b.Wert);
                 return "";
+            case BefehlArt.Bauen: return Versuche(() => Baue(b));
+            case BefehlArt.Abreissen: return Versuche(() => Reisse(b.Wert));
+            case BefehlArt.Behalten: return Versuche(() => Behalte(b.Wert));
+            case BefehlArt.Umbenennen: return Versuche(() => Benenne(b));
+            case BefehlArt.Rueckgaengig: return Versuche(NimmZurueck);
             default:
                 return "Unbekannter Befehl.";
         }
@@ -97,6 +107,7 @@ public sealed class Welt
 
         a.Bereich("Hafen");
         a.Text(ref _hafenName);
+        if (Hafen != null) BauZustand(a);
         Hafen?.Zustand(a);
 
         a.Bereich("Befehle");

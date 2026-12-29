@@ -11,13 +11,14 @@ namespace Portsim.Bild;
 /// <summary>Verbindet Simulation, Bild und Bedienung. Das Bild liest den Hafen nur, jede Änderung geht als Befehl hinein.</summary>
 public partial class Haupt : Node3D
 {
-    private const string KartenName = "demo", HafenName = "demo", Schnellstand = "Schnellstand", Endung = ".portsim";
+    private const string KartenName = "demo", Schnellstand = "Schnellstand", Endung = ".portsim";
 
     private readonly Zeitgeber _zeit = new();
     private readonly Landschaft _landschaft = new();
     private readonly Himmel _himmel = new();
     private readonly Messwerte _messwerte = new();
     private readonly Hafenbild _hafen = new();
+    private readonly Bauzeichnung _zeichnung = new();
     private Container? _container; // bleibt nach der Abfahrt bekannt, damit die Reise bis zum Ende zu sehen ist
     private bool _folgt;
     private Einstellungen _einstellungen = null!;
@@ -28,6 +29,8 @@ public partial class Haupt : Node3D
     public Welt Welt { get; private set; } = null!;
     public Kamera Kamera { get; } = new();
     public Oberflaeche Oberflaeche { get; } = new();
+    public Bauwerkzeug Bau { get; private set; } = null!;
+    internal Bauzeichnung Zeichnung => _zeichnung;
     public string Ordner { get; private set; } = "";
 
     /// <summary>0 ist Pause, sonst die Nummer der Tempostufe.</summary>
@@ -63,7 +66,7 @@ public partial class Haupt : Node3D
         try
         {
             _einstellungen = Einstellungen.Lies(Inhalt("einstellungen.json"));
-            Welt = Frisch(KartenName);
+            Welt = Frisch(KartenName, "demo");
         }
         catch (Exception e) when (e is IOException or InvalidDataException or System.Text.Json.JsonException or KeyNotFoundException or InvalidOperationException)
         {
@@ -82,8 +85,15 @@ public partial class Haupt : Node3D
         AddChild(Oberflaeche);
         AddChild(_messwerte);
         AddChild(_hafen);
+        AddChild(_zeichnung);
+        AddChild(Bau = new Bauwerkzeug(this, _zeichnung));
         _landschaft.Baue(Welt.Karte);
+        _hafen.Umgebaut = gelaende => _landschaft.Baue(Welt.Karte, Welt.Hafen!.Plan, gelaende);
         _hafen.Baue(Welt);
+        // Der erste Umbau soll nicht länger dauern als alle danach
+        var probe = Frisch(KartenName, "demo");
+        probe.Gemeldet = null;
+        _ = System.Threading.Tasks.Task.Run(probe.Warmlaufen);
         Kamera.Beginne(Welt.Karte);
         Kamera.MakeCurrent();
         Kamera.Losgelassen = () => _folgt = false;
@@ -101,16 +111,28 @@ public partial class Haupt : Node3D
         return File.ReadAllText(Path.Combine(ordner, datei));
     }
 
-    private Welt Frisch(string karte)
+    private Welt Frisch(string karte) => Frisch(karte, "leer"); // beim Laden kommen die Bauwerke aus dem Spielstand
+
+    private Welt Frisch(string karte, string hafen)
     {
         if (karte.Length == 0 || karte.Any(z => !char.IsAsciiLetterOrDigit(z) && z is not ('-' or '_'))) throw new InvalidDataException("Unerlaubter Kartenname");
-        return new Welt(_einstellungen, Karte.Lies(Inhalt($"karten/{karte}.json")), Hafenplan.Lies(Inhalt($"haefen/{HafenName}.json"))) { Gemeldet = Zurueck };
+        return new Welt(_einstellungen, Karte.Lies(Inhalt($"karten/{karte}.json")), Vorgaben.Lies(Inhalt("betrieb.json")), Anfang.Lies(Inhalt($"haefen/{hafen}.json"))) { Gemeldet = Zurueck };
     }
 
     private void Zurueck(Rueckmeldung r)
     {
-        if (!r.Geklappt) Oberflaeche.Melde(r.Grund, problem: true);
+        // Was schon am Zeiger steht, muss nicht noch einmal gemeldet werden
+        if (!r.Geklappt)
+        {
+            if (r.Grund != Bau.Ergebnis?.Grund) Oberflaeche.Melde(r.Grund, problem: true);
+        }
+        else if (r.Befehl.Art == BefehlArt.Abreissen && Welt.FindeWerk(r.Befehl.Wert) is { } noch) Oberflaeche.Melde($"{noch.Name} ist vorgemerkt und wird erst geleert.");
+        Bau.Ausgefuehrt(r);
     }
+
+    /// <summary>So lange brauchten im letzten Bild die Befehle und das Aufbauen des Hafens. Für den Selbsttest.</summary>
+    public double RechneMs { get; private set; }
+    public double ZeichneMs { get; private set; }
 
     public override void _Process(double delta)
     {
@@ -119,6 +141,7 @@ public partial class Haupt : Node3D
         int faktor = pause ? 0 : _einstellungen.Tempostufen[_stufe - 1];
         ulong vorher = Time.GetTicksUsec();
         Welt.FuehreAus();
+        RechneMs = (Time.GetTicksUsec() - vorher) / 1000.0;
         int takte = pause ? 0 : _zeit.Rechne(Welt, (long)(delta * 1_000_000), faktor, vorTakt: _hafen.VorTakt);
         _messwerte.Simulation((Time.GetTicksUsec() - vorher) / 1000.0, takte);
 
@@ -141,21 +164,27 @@ public partial class Haupt : Node3D
         ulong bild = Time.GetTicksUsec();
         _hafen.Zeige(takte > 0, _zeit.Anteil / 1000f, _himmel.Dunkelheit, Kamera.GlobalPosition, (float)delta, (float)delta * faktor);
         Folge();
-        _messwerte.Hafenbild((Time.GetTicksUsec() - bild) / 1000.0);
+        ZeichneMs = (Time.GetTicksUsec() - bild) / 1000.0;
+        _messwerte.Hafenbild(ZeichneMs);
         Oberflaeche.Zeige(Welt, _stufe, _messwerte.Anzeige, _echterFaktor, faktor);
+        Oberflaeche.ZeigeBauleiste();
+        Oberflaeche.ZeigeMaengel(Welt.Hafen!);
+        _zeichnung.Zeige(Welt.Karte, Welt.Hafen!.Plan, Gewaehlt.Art == Sache.Bauwerk ? Gewaehlt.Id : 0, Kamera.Abstand);
     }
 
     public override void _UnhandledInput(InputEvent e)
     {
         if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } klick && !Oberflaeche.MenueOffen)
         {
-            Waehle(_hafen.Triff(Kamera, klick.Position));
+            var was = Triff(klick.Position);
+            Waehle(was.Art == Sache.Nichts && Bodenstelle(klick.Position) is { } p && Unten(p) is { } w ? (Sache.Bauwerk, w.Nr) : was);
             return;
         }
         if (e is not InputEventKey { Pressed: true, Echo: false } taste) return;
         if (taste.Keycode == Key.Escape)
         {
             if (Oberflaeche.MenueOffen) Oberflaeche.SchliesseMenue();
+            else if (Bau.Gewaehlt != null) Bau.Zurueck();
             else if (Gewaehlt.Art != Sache.Nichts) Waehle(default);
             else Oberflaeche.OeffneMenue();
             return;
@@ -163,9 +192,12 @@ public partial class Haupt : Node3D
         if (Oberflaeche.MenueOffen) return;
         switch (taste.Keycode)
         {
+            case Key.Z when taste.CtrlPressed: NimmZurueck(); break;
+            case Key.Delete: ReisseGewaehltes(); break;
+            case Key.O: Kamera.Draufsicht(); break;
             case Key.Space: Stufe = _stufe == 0 ? _letzteStufe : 0; break;
             case >= Key.Key1 and <= Key.Key9 when taste.Keycode - Key.Key0 <= _einstellungen.Tempostufen.Length: Stufe = (int)(taste.Keycode - Key.Key0); break;
-            case Key.Home: _folgt = false; Kamera.Uebersicht(); break;
+            case Key.Home: _folgt = false; Uebersicht(); break;
             case Key.V: Folgt = !Folgt; break;
             case Key.N: NaechsterContainer(); break;
             case Key.G: Raster = !Raster; break;
@@ -229,6 +261,55 @@ public partial class Haupt : Node3D
         Folgt = true;
     }
 
+    // ---------------------------------------------------------------- Bauen
+
+    public (Sache Art, int Id) Triff(Vector2 maus) => _hafen.Triff(Kamera, maus);
+    public Bauwerk? Unten((int X, int Y) p) => _hafen.Unten(p);
+
+    /// <summary>Nummer des Bauwerks hinter einer Sache. Auch eine Zugmaschine ist gebaut worden.</summary>
+    public int WerkVon((Sache Art, int Id) was) => was.Art == Sache.Fahrzeug ? Welt.Hafen!.Verkehr.Finde(was.Id)?.Werk ?? 0 : Hafenbild.Werk(Welt.Hafen!.Plan, was);
+
+    /// <summary>Die Stelle auf der Karte unter der Maus, oder null, wenn dort Himmel ist.</summary>
+    /// <param name="kai">Auf Höhe der Kaikante statt auf der Oberfläche. Vor der Mauer läge sonst alles daneben.</param>
+    public (int X, int Y)? Bodenstelle(Vector2 maus, bool kai = false)
+    {
+        Vector3 von = Kamera.ProjectRayOrigin(maus), r = Kamera.ProjectRayNormal(maus);
+        if (r.Y > -0.01f) return null;
+        float hoch = Hafen.Kaihoehe / 1000f;
+        var o = Vector3.Zero;
+        for (int i = 0; i < (kai ? 1 : 4); i++)
+        {
+            o = von + r * ((hoch - von.Y) / r.Y);
+            hoch = Welt.Karte.Oberflaeche(o.X, o.Z);
+        }
+        float rand = Welt.Karte.Halbe() + 60;
+        return Mathf.Abs(o.X) > rand || Mathf.Abs(o.Z) > rand ? null : Welt.Karte.Stelle(o);
+    }
+
+    public void Reisse(Bauwerk w) => Welt.Gib(new Befehl(w.Abriss ? BefehlArt.Behalten : BefehlArt.Abreissen, w.Nr));
+
+    public void ReisseGewaehltes()
+    {
+        if (Welt.FindeWerk(WerkVon(Gewaehlt)) is { } w) Reisse(w);
+    }
+
+    public void NimmZurueck() => Welt.Gib(new Befehl(BefehlArt.Rueckgaengig));
+
+    public void Benenne(string name)
+    {
+        if (Welt.FindeWerk(WerkVon(Gewaehlt)) is { } w && name.Trim() != w.Name) Welt.Gib(new Befehl(BefehlArt.Umbenennen, w.Nr, name));
+    }
+
+    /// <summary>Aus der Mängelliste: das Bauwerk zeigen, um das es geht.</summary>
+    public void GeheZuWerk(int nr)
+    {
+        var plan = Welt.Hafen!.Plan;
+        int kran = Array.FindIndex(plan.Krane, k => k.Werk == nr);
+        GeheZu(kran >= 0 ? (Sache.Kran, kran) : (Sache.Bauwerk, nr));
+        Folgt = false;
+        if (_hafen.Wo(Gewaehlt) is { } o) Kamera.Schaue(o.Lage.Origin);
+    }
+
     private void Folge()
     {
         if (_folgt)
@@ -236,13 +317,15 @@ public partial class Haupt : Node3D
             if (_hafen.Wo(Gewaehlt) is { } o) Kamera.Verfolge(o.Lage.Origin);
             else Folgt = false;
         }
-        Oberflaeche.ZeigeAuskunft(Auskunft.Zu(Welt, Gewaehlt, _container), _folgt, _hafen.Wo(Gewaehlt) != null);
+        Oberflaeche.ZeigeAuskunft(Auskunft.Zu(Welt, Gewaehlt, _container), _folgt, _hafen.Wo(Gewaehlt) != null, Welt.FindeWerk(WerkVon(Gewaehlt)));
     }
 
     /// <summary>Nach Laden oder Neubeginn: Was ausgewählt war, gibt es so nicht mehr.</summary>
     private void NeueWelt()
     {
         Waehle(default);
+        Bau.Nimm(null);
+        Kamera.Wechsle(Welt.Karte);
         _hafen.Springe(Welt);
     }
 
@@ -291,12 +374,22 @@ public partial class Haupt : Node3D
         return false;
     }
 
-    public void Neu()
+    public void Neu(bool leer)
     {
-        Welt = Frisch(KartenName);
+        Welt = Frisch(KartenName, leer ? "leer" : "demo");
         NeueWelt();
         Stufe = 1;
-        Kamera.Uebersicht();
+        Uebersicht();
+    }
+
+    /// <summary>Alles Gebaute im Bild. Steht noch nichts, dann die Küste.</summary>
+    private void Uebersicht()
+    {
+        var plan = Welt.Hafen!.Plan;
+        var orte = plan.Terminals.SelectMany(t => t.Rand).Concat(plan.Kais.SelectMany(k => new[] { k.Von, k.Bis })).Select(p => Welt.Karte.Ort(p, 0)).ToArray();
+        if (orte.Length == 0) { Kamera.Stelle(new Vector3(-150, 0, 40), 700, 0, 50); return; }
+        float x0 = orte.Min(o => o.X), x1 = orte.Max(o => o.X), z0 = orte.Min(o => o.Z), z1 = orte.Max(o => o.Z);
+        Kamera.Stelle(new Vector3((x0 + x1) / 2, 0, (z0 + z1) / 2), Mathf.Clamp(Mathf.Max(x1 - x0, z1 - z0) * 0.8f, Kamera.Uebersichtsabstand, 2000), 24, 26);
     }
 
     /// <summary>Alle Spielstände, der neueste zuerst.</summary>

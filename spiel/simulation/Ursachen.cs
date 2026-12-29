@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace Portsim.Simulation;
 
 /// <summary>Alles im Hafen, was warten kann und sich anklicken lässt.</summary>
-public enum Sache { Nichts, Container, Fahrzeug, Schiff, Kran, Stapler, Radlader, Halde }
+public enum Sache { Nichts, Container, Fahrzeug, Schiff, Kran, Stapler, Radlader, Halde, Bauwerk }
 
 /// <summary>Ein Glied der Kette: Wer steht hier, und warum?</summary>
 public readonly record struct Glied(Sache Art, int Id, Grund Grund);
@@ -15,7 +15,7 @@ public readonly record struct Glied(Sache Art, int Id, Grund Grund);
 public static class Ursachen
 {
     /// <summary>Diese Gründe sind ein Ende. Alle anderen zeigen auf jemanden, der im Weg ist.</summary>
-    public static bool IstEnde(Grund g) => g is Grund.Unterwegs or Grund.Arbeitet or Grund.Abfertigung or Grund.AufSchiff or Grund.AufTermin or Grund.KeineArbeit or Grund.LagerVoll or Grund.Wartering;
+    public static bool IstEnde(Grund g) => g is Grund.Unterwegs or Grund.Arbeitet or Grund.Abfertigung or Grund.AufSchiff or Grund.AufTermin or Grund.KeineArbeit or Grund.LagerVoll or Grund.Wartering or Grund.Unfertig;
 
     public static List<Glied> Kette(Hafen h, Sache art, int id)
     {
@@ -62,7 +62,7 @@ public static class Ursachen
     private static (Grund, Sache, int) Kuemmert(Hafen h, Fahrzeug f)
     {
         foreach (var s in h.Stapler) if (s.Fahrzeug == f.Id) return (Grund.AufStapler, Sache.Stapler, s.Nr);
-        if (f.Aufgabe == Aufgabe.Holen && h.FindeContainer(Hafen.Bestellt(f)) is { Ort: Ort.Stapler } c) return (Grund.AufStapler, Sache.Stapler, c.Halter);
+        if (f.Aufgabe != Aufgabe.ZumLager && h.FindeContainer(Hafen.Bestellt(f)) is { Ort: Ort.Stapler } c) return (Grund.AufStapler, Sache.Stapler, c.Halter);
         return f.Stapler >= 0 ? (Grund.AufStapler, Sache.Stapler, f.Stapler) : Ende(Grund.Unterwegs);
     }
 
@@ -104,7 +104,9 @@ public static class Ursachen
             case Grund.KeineArbeit:
                 return Ende(Grund.KeineArbeit);
             case Grund.Abfertigung:
-                return Ende(Grund.Abfertigung);
+            case Grund.LagerVoll:
+            case Grund.Unfertig:
+                return Ende(f.Grund);
             case Grund.AufEinlass:
                 int lager = f.Block; // beim Kipper steht die Halde schon fest
                 if (h.FindeContainer(Hafen.Bestellt(f)) is { } c)
@@ -137,15 +139,16 @@ public static class Ursachen
         {
             Schiff? bald = null; // das am Kai, das voraussichtlich zuerst fertig ist
             foreach (var g in h.Schiffe)
-                if (g.Platz >= 0 && h.Platz(g).Ware == h.Platz(s).Ware && g.Phase != Schiffsphase.Auslauf && (bald == null || g.Phase > bald.Phase || (g.Phase == bald.Phase && g.Ladung.Count < bald.Ladung.Count))) bald = g;
+                if (g.Platz >= 0 && h.FahrplanVon(g.Id).Ware == h.FahrplanVon(s.Id).Ware && g.Phase != Schiffsphase.Auslauf && (bald == null || g.Phase > bald.Phase || (g.Phase == bald.Phase && g.Ladung.Count < bald.Ladung.Count))) bald = g;
             if (bald != null) return (Grund.LiegeplatzBesetzt, Sache.Schiff, bald.Id);
+            return Ende(Grund.Unfertig); // es gibt keinen fertigen Liegeplatz mehr
         }
         return Ende(s.Phase is Schiffsphase.Festmachen or Schiffsphase.Losmachen ? Grund.Arbeitet : Grund.Unterwegs);
     }
 
     private static (Grund, Sache, int) Kran(Hafen h, Kran k)
     {
-        if (k.Grund == Grund.LagerVoll) return Ende(Grund.LagerVoll);
+        if (k.Grund is Grund.LagerVoll or Grund.Unfertig) return Ende(k.Grund);
         if (k.Grund == Grund.KeinHalteplatz)
         {
             Fahrzeug? steht = null; // wer schon am längsten in einer Haltebucht steht

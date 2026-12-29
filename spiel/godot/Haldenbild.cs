@@ -32,7 +32,8 @@ public partial class Haldenbild : Node3D
         _kies.SetShaderParameter("hoehen", _textur);
         _kies.SetShaderParameter("flaeche", masse);
         _kies.SetShaderParameter("raster", Haldenplatz.Raster / 1000f);
-        Position = karte.Ort((p.X0 + p.X1) / 2, (p.Y0 + p.Y1) / 2, Hafen.Kaihoehe / 1000f);
+        Position = karte.Ort(p.Achse.Welt((p.X0 + p.X1) / 2, (p.Y0 + p.Y1) / 2), Hafen.Kaihoehe / 1000f);
+        Quaternion = p.Achse.Dreh();
         AddChild(new MeshInstance3D
         {
             Mesh = new PlaneMesh { Size = masse, SubdivideWidth = (int)(masse.X / Punktabstand) - 1, SubdivideDepth = (int)(masse.Y / Punktabstand) - 1, Material = _kies },
@@ -55,14 +56,14 @@ public partial class Haldenbild : Node3D
             for (int j = 0; j < _tief; j++)
                 for (int i = 0; i < _breit; i++)
                 {
-                    // Die erste Zeile der Textur liegt im Norden
+                    // Die erste Zeile der Textur liegt an der Straße
                     float hoch = _soll[(_tief - 1 - j) * _breit + i] = h.Hoehe(i, j) / 1000f;
                     oben = Mathf.Max(oben, hoch);
                     if (hoch < 0.5f) continue;
                     (i0, i1, j0, j1) = (Math.Min(i0, i), Math.Max(i1, i), Math.Min(j0, j), Math.Max(j1, j));
                 }
             const float m = Haldenplatz.Raster / 1000f;
-            Umriss = i1 < 0 ? null : (new Transform3D(Basis.Identity, Position + new Vector3(((i0 + i1 + 1) / 2f - _breit / 2f) * m, oben / 2, (_tief / 2f - (j0 + j1 + 1) / 2f) * m)), new Vector3((i1 - i0 + 1) * m, oben, (j1 - j0 + 1) * m) / 2);
+            Umriss = i1 < 0 ? null : (Transform.TranslatedLocal(new Vector3(((i0 + i1 + 1) / 2f - _breit / 2f) * m, oben / 2, (_tief / 2f - (j0 + j1 + 1) / 2f) * m)), new Vector3((i1 - i0 + 1) * m, oben, (j1 - j0 + 1) * m) / 2);
         }
         if (_ruht) return;
         float t = sofort ? 1 : 1 - Mathf.Exp(-zeit * 1.2f);
@@ -82,7 +83,8 @@ public partial class Haldenbild : Node3D
     public float Hoehe(Vector3 ort)
     {
         const float m = Haldenplatz.Raster / 1000f;
-        int i = (int)MathF.Floor((ort.X - Position.X) / m + _breit / 2f), z = (int)MathF.Floor((ort.Z - Position.Z) / m + _tief / 2f);
+        var o = Transform.AffineInverse() * ort;
+        int i = (int)MathF.Floor(o.X / m + _breit / 2f), z = (int)MathF.Floor(o.Z / m + _tief / 2f);
         return i < 0 || z < 0 || i >= _breit || z >= _tief ? 0 : _ist[z * _breit + i];
     }
 }

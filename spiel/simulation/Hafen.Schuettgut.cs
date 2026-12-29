@@ -10,7 +10,6 @@ namespace Portsim.Simulation;
 public sealed partial class Hafen
 {
     private const int LaderVoraus = 45_000;    // so viele ms vor der Ankunft eines Kippers nimmt der Radlader schon die erste Schaufel
-    private const int LaderAbstand = 7_500;    // Mitte des Radladers bis zur Mitte des Kippers, wenn er ihn belädt
     private const int Griffbreite = 2, Grifftiefe = 3; // Felder, die er mit einer Schaufel erreicht
     private const int Kruemel = 300;           // kg je Feld, für die er nicht extra hinfährt
 
@@ -28,24 +27,13 @@ public sealed partial class Hafen
     /// <summary>Schüttgut in kg, das die Karte verlassen hat.</summary>
     public long MengeAbgeholt => _mengeAbgeholt;
 
-    private void BeginneHalden()
+    /// <summary>Zu jeder Halde gehört ein Radlader. Er rechnet in ihrem Koordinatenkreuz.</summary>
+    private Radlader NeuerRadlader(Hafenplan plan, int nr)
     {
-        for (int nr = 0; nr < _plan.Halden.Length; nr++)
-        {
-            var p = _plan.Halden[nr];
-            var h = new Halde(p);
-            _halden.Add(h);
-            int x = HaltX(p.Haltebuchten[0], _plan.Kipper), y = LadeY(nr);
-            _lader.Add(new Radlader { _nr = nr, _x = x, _y = y, _zielX = x, _zielY = y, _grund = (int)Grund.KeineArbeit });
-            if (p.Bestand == 0) continue;
-            NeueLieferung(0, Ort.Lager, nr, p.Bestand);
-            for (int rest = p.Bestand; rest > 0; rest -= 15_000)
-            {
-                int i = Abwurf(nr);
-                if (i < 0) throw new InvalidOperationException("Der Bestand passt nicht auf die Halde");
-                h.Schuette(i, Grat(p), Math.Min(rest, 15_000));
-            }
-        }
+        var p = plan.Halden[nr];
+        var s = plan.Netz.Spuren[p.Haltebuchten[0]];
+        int x = p.Achse.Hier(s.Linie.Ort(s.Neben!.Halt - _v.Arten[_v.Kipper].Mitte)).X;
+        return new Radlader { _nr = nr, _x = x, _y = p.LadeY, _zielX = x, _zielY = p.LadeY, _grund = (int)Grund.KeineArbeit };
     }
 
     private void NeueLieferung(int schiff, Ort ort, int halter, int kg)
@@ -84,28 +72,33 @@ public sealed partial class Hafen
 
     // ------------------------------------------------------- Schiff und Kran
 
-    private void BeladeMitSchuettgut(Schiff s, Fahrplan plan, Zufall zufall)
+    private void BeladeMitSchuettgut(Schiff s, Linienverkehr plan, Zufall zufall)
     {
         s._menge = zufall.Zwischen(plan.MengeVon, plan.MengeBis);
         NeueLieferung(s._id, Ort.Schiff, s._id, s._menge);
     }
 
     /// <summary>Oberfläche des Schüttguts im Laderaum über Wasser in mm.</summary>
-    public int Fuellhoehe(int kg, Schuettgut gut) => _plan.Laderaum.Boden + (int)(kg * 1_000_000_000L / gut.Dichte / _plan.Laderaum.Laenge / _plan.Laderaum.Breite);
+    public int Fuellhoehe(int kg, Schuettgut gut) => _v.Laderaum.Boden + (int)(kg * 1_000_000_000L / gut.Dichte / _v.Laderaum.Laenge / _v.Laderaum.Breite);
 
     private static int Grat(Haldenplatz p) => (p.GratY - p.Y0) / Haldenplatz.Raster;
 
     /// <summary>
     /// Spalte, über der der Kran den Greifer öffnet, oder -1, wenn die Halde voll ist. Erst wächst ein Berg vor dem Kran,
-    /// danach nach beiden Seiten ein Rücken. Am Rand bleibt so viel frei, dass nichts über die Fläche hinausrutscht.
+    /// danach nach beiden Seiten ein Rücken, so weit er reicht. Am Rand bleibt so viel frei, dass nichts über die Fläche hinausrutscht.
     /// </summary>
-    private int Abwurf(int halde)
+    /// <param name="kran">Bei -1 beginnt es in der Mitte der Halde.</param>
+    private int Abwurf(int halde, int kran)
     {
         var p = _plan.Halden[halde];
-        int rand = (int)(p.Hoechstens * 1000L / p.Gut.Boeschung / Haldenplatz.Raster) + 2, mitte = p.Breit / 2, j = Grat(p), voll = _halden[halde].Fuer(p.Hoechstens);
-        for (int weit = 0; weit <= p.Breit / 2; weit++)
+        int rand = Hafenplan.Haldenrand(p), mitte = p.Breit / 2, j = Grat(p), voll = _halden[halde].Fuer(p.Hoechstens);
+        var (kx, ky) = kran >= 0 ? p.Achse.Hier(_plan.Krane[kran].Ort) : (0, 0);
+        if (kran >= 0) mitte = Math.Clamp((kx - p.X0) / Haldenplatz.Raster, rand, p.Breit - rand - 1);
+        // Nimmt der Radlader auf einer Seite weg, wandert der Grat. Dann ist die Reihe daneben die höchste.
+        bool Frei(int i) => _halden[halde].Feld(i, j - 1) < voll && _halden[halde].Feld(i, j) < voll && _halden[halde].Feld(i, j + 1) < voll;
+        for (int weit = 0; weit <= p.Breit; weit++)
             foreach (int i in (ReadOnlySpan<int>)[mitte + weit, mitte - weit])
-                if (i >= rand && i < p.Breit - rand && _halden[halde].Feld(i, j) < voll) return i;
+                if (i >= rand && i < p.Breit - rand && Frei(i) && (kran < 0 || Portsim.Simulation.Linie.Abstand(kx, ky, p.X0 + i * Haldenplatz.Raster, p.GratY) <= Hafenplan.Greifweite)) return i;
         return -1;
     }
 
@@ -113,12 +106,12 @@ public sealed partial class Hafen
     {
         var p = _plan.Krane[k._nr];
         warum = Grund.LagerVoll;
-        if (Abwurf(p.Halde) < 0) return false;
+        if (p.Halde < 0) { warum = Grund.Unfertig; return false; }
+        if (Abwurf(p.Halde, k._nr) < 0) return false;
         // Gleichmäßig über den Laderaum, damit die Ladung überall gleich hoch bleibt
-        var raum = _plan.Laderaum;
+        var raum = _v.Laderaum;
         k._hub++;
-        k._sx = p.Liegeplatz.X + raum.Mitte + (k._hub * 2 % 5 - 2) * raum.Laenge / 6;
-        k._sy = p.Liegeplatz.Y + (k._hub % 3 - 1) * raum.Breite / 5;
+        (k._sx, k._sy) = p.Bug.Ab(p.Liegeplatz, raum.Mitte + (k._hub * 2 % 5 - 2) * raum.Laenge / 6, (k._hub % 3 - 1) * raum.Breite / 5);
         k._sz = Fuellhoehe(s._menge, _plan.Halden[p.Halde].Gut);
         return true;
     }
@@ -126,15 +119,16 @@ public sealed partial class Hafen
     private bool GreifeSchuettgut(Kran k, Schiff s, out Grund warum)
     {
         warum = Grund.LagerVoll;
-        int halde = _plan.Krane[k._nr].Halde, i = Abwurf(halde);
+        int halde = _plan.Krane[k._nr].Halde, i = halde < 0 ? -1 : Abwurf(halde, k._nr);
         if (i < 0) return false;
         var p = _plan.Halden[halde];
-        int voll = (int)((long)_plan.Greifer.Liter * p.Gut.Dichte / 1000);
+        int voll = (int)((long)_v.Greifer.Liter * p.Gut.Dichte / 1000);
+        k._halde = halde;
         k._menge = Math.Min(s._menge, voll - ZufallFuer(s).Unter(voll / 8)); // mal ist er ganz voll, mal nicht
         s._menge -= k._menge;
         Verschiebe(Ort.Schiff, s._id, Ort.Kran, k._nr, k._menge);
-        (k._lx, k._ly) = (p.X0 + i * Haldenplatz.Raster + Haldenplatz.Raster / 2, p.Y0 + Grat(p) * Haldenplatz.Raster + Haldenplatz.Raster / 2);
-        k._lz = Kaihoehe + _halden[halde].Hoehe(i, Grat(p)) + _plan.Greifer.Fallhoehe;
+        (k._lx, k._ly) = p.Achse.Welt(p.X0 + i * Haldenplatz.Raster + Haldenplatz.Raster / 2, p.Y0 + Grat(p) * Haldenplatz.Raster + Haldenplatz.Raster / 2);
+        k._lz = Kaihoehe + _halden[halde].Hoehe(i, Grat(p)) + _v.Greifer.Fallhoehe;
         return true;
     }
 
@@ -142,13 +136,13 @@ public sealed partial class Hafen
 
     private void Schuette(Kran k)
     {
-        int halde = _plan.Krane[k._nr].Halde;
+        int halde = k._halde;
         var p = _plan.Halden[halde];
         Verschiebe(Ort.Kran, k._nr, Ort.Lager, halde, k._menge);
 #if PROBE_SCHWUND
         k._menge -= 1; // absichtlicher Fehler: Bei jedem Hub geht ein Kilogramm verloren
 #endif
-        _halden[halde].Schuette((k._lx - p.X0) / Haldenplatz.Raster, Grat(p), k._menge);
+        _halden[halde].Schuette((p.Achse.Hier(k._lx, k._ly).X - p.X0) / Haldenplatz.Raster, Grat(p), k._menge);
         k._menge = 0;
     }
 
@@ -160,20 +154,21 @@ public sealed partial class Hafen
         for (int nr = 0; nr < _halden.Count; nr++)
         {
             var (h, p) = (_halden[nr], _plan.Halden[nr]);
-            if (takt < h._naechster) continue;
-            int last = _plan.Arten[_plan.Kipper].Nutzlast;
-            long frei = h.Menge - p.Grundstock - last;
+            if (takt < h._naechster || h.Menge == 0) continue;
+            var zufahrten = _zugang[_plan.Lager(nr)];
+            if (zufahrten.Length == 0) continue;
+            int last = _v.Arten[_v.Kipper].Nutzlast;
+            long frei = h.Menge - p.Grundstock;
             foreach (var f in Verkehr.Fahrzeuge) if (f._nutzlast > 0 && f.Aufgabe != Aufgabe.ZumRand && f._block == _plan.Lager(nr)) frei -= f._nutzlast - f._menge;
-            if (frei < 0) continue;
-            var zufall = _wetter[Array.FindIndex(_plan.Fahrplaene, f => f.Ware == p.Gut.Name)];
-            int zufahrt = _plan.Zufahrten[zufall.Unter(_plan.Zufahrten.Length)];
-            if (Verkehr.Setze(_plan.Kipper, zufahrt, _plan.Arten[_plan.Kipper].Laenge) is not { } neu) continue; // Zufahrt gerade belegt
-            neu._tempo = Math.Min(_plan.Arten[neu._art].Tempo, _plan.Netz.Spuren[zufahrt].Tempo) / 2;
-            neu._nutzlast = last - zufall.Unter(1_500); // jeder Kipper wiegt leer etwas anders
+            foreach (var r in _lader) if (p.Abriss && r._nr == nr) frei += r._menge;
+            if (frei < (p.Abriss ? 1 : last)) continue; // wird die Halde geräumt, kommt auch für den Rest noch einer
+            var zufall = _wetter[Array.FindIndex(_v.Linien, f => f.Ware == p.Gut.Name)];
+            int zufahrt = zufahrten[zufall.Unter(zufahrten.Length)];
+            if (Verkehr.Setze(_v.Kipper, zufahrt, _v.Arten[_v.Kipper].Laenge) is not { } neu) continue; // Zufahrt gerade belegt
+            neu._nutzlast = (int)Math.Min(frei, last - zufall.Unter(1_500)); // jeder Kipper wiegt leer etwas anders
             neu._block = _plan.Lager(nr);
             neu._ausfahrt = _plan.Ausfahrten[zufall.Unter(_plan.Ausfahrten.Length)];
-            neu._aufgabe = (int)Aufgabe.ZumTor;
-            Verkehr.Schicke(neu, _plan.TorSpur, _plan.TorHalt);
+            ZumTor(neu, zufahrt, _plan.Lager(nr));
             h._naechster = takt + (p.AbholungMs + zufall.Zwischen(-p.StreuungMs, p.StreuungMs)) / Uhr.TaktMs;
         }
     }
@@ -182,20 +177,14 @@ public sealed partial class Hafen
     private void LassEin(Fahrzeug f)
     {
         var p = _plan.Halden[f._block - _plan.Bloecke.Length];
-        int halt = FreierHalt(p.Haltebuchten, p.X0);
+        int halt = FreierHalt(p.Haltebuchten, p.Achse, p.X0);
         if (halt < 0) return;
+        if (Verkehr.Fahrzeit(f, halt) == int.MaxValue) { SchickeHeim(f); return; }
         f._aufgabe = (int)Aufgabe.Laden;
         Verkehr.Schicke(f, halt);
     }
 
     // -------------------------------------------------------------- Radlader
-
-    /// <summary>Hier steht der Radlader, wenn er über die Bordwand kippt.</summary>
-    private int LadeY(int halde)
-    {
-        var spur = _plan.Netz.Spuren[_plan.Halden[halde].Haltebuchten[0]];
-        return spur.Linie.Ort(spur.Neben!.Halt).Y - LaderAbstand;
-    }
 
     private void FuehreRadlader(long takt)
     {
@@ -205,6 +194,7 @@ public sealed partial class Hafen
             r._ms += Uhr.TaktMs;
             if (r._ms < r._dauer) continue;
             var f = Verkehr.Finde(r._fahrzeug);
+            var p = _plan.Halden[r._nr];
             switch (r.Phase)
             {
                 case Laderphase.Bereit:
@@ -214,31 +204,30 @@ public sealed partial class Hafen
                     if (f == null) break;
                     r._fahrzeug = f._id;
                     r._hub = 0;
-                    ZurHalde(r, HaltX(f._ziel, f._art));
+                    ZurHalde(r, HaltX(f._ziel, p.Achse, f._art));
                     break;
                 case Laderphase.ZurHalde:
                     (r._x, r._y) = (r._zielX, r._zielY);
-                    Weiter(r, Laderphase.Aufnehmen, _plan.Radlader.AufnehmenMs);
+                    Weiter(r, Laderphase.Aufnehmen, _v.Radlader.AufnehmenMs);
                     break;
                 case Laderphase.Aufnehmen:
                     if (Grabe(r, f!._nutzlast - f._menge) == 0) { ZurHalde(r, r._x); break; } // inzwischen ist dort nichts mehr
                     // Abwechselnd vorn und hinten in die Mulde
-                    Fahre(r, Laderphase.ZumLkw, HaltX(f._ziel, f._art) + (r._hub % 2 == 0 ? 1_600 : -1_600), LadeY(r._nr));
+                    Fahre(r, Laderphase.ZumLkw, HaltX(f._ziel, p.Achse, f._art) + (r._hub % 2 == 0 ? 1_600 : -1_600), p.LadeY);
                     break;
                 case Laderphase.ZumLkw:
                     (r._x, r._y) = (r._zielX, r._zielY);
                     if (!Verkehr.Angekommen(f!)) { r._grund = (int)Grund.AufLkw; r._ms = r._dauer; r._arbeit--; break; }
                     r._grund = 0;
-                    Weiter(r, Laderphase.Kippen, _plan.Radlader.KippenMs);
+                    Weiter(r, Laderphase.Kippen, _v.Radlader.KippenMs);
                     break;
                 case Laderphase.Kippen:
                     Verschiebe(Ort.Radlader, r._nr, Ort.Fahrzeug, f!._id, r._menge);
                     f._menge += r._menge;
                     r._menge = 0;
                     r._hub++;
-                    if (f._menge < f._nutzlast) { ZurHalde(r, HaltX(f._ziel, f._art)); break; }
-                    f._aufgabe = (int)Aufgabe.ZumRand;
-                    Verkehr.Schicke(f, f._ausfahrt, _plan.Netz.Spuren[f._ausfahrt].Laenge);
+                    if (f._menge < f._nutzlast) { ZurHalde(r, HaltX(f._ziel, p.Achse, f._art)); break; }
+                    VonDerKarte(f, f._ausfahrt);
                     r._fahrzeug = 0;
                     Weiter(r, Laderphase.Bereit, 0);
                     break;
@@ -288,10 +277,10 @@ public sealed partial class Hafen
             r._spalte = i;
             y = p.Y0 + (j + 1) * Haldenplatz.Raster;
         }
-        Fahre(r, Laderphase.ZurHalde, p.X0 + r._spalte * Haldenplatz.Raster + Griffbreite * Haldenplatz.Raster / 2, y + _plan.Radlader.Vorn);
+        Fahre(r, Laderphase.ZurHalde, p.X0 + r._spalte * Haldenplatz.Raster + Griffbreite * Haldenplatz.Raster / 2, y + _v.Radlader.Vorn);
     }
 
-    private int Schaufel(Haldenplatz p) => (int)((long)_plan.Radlader.Liter * p.Gut.Dichte / 1000);
+    private int Schaufel(Haldenplatz p) => (int)((long)_v.Radlader.Liter * p.Gut.Dichte / 1000);
 
     /// <summary>Das nördlichste Feld mit einer nennenswerten Menge, zur Not irgendeiner. -1, wenn dort nichts liegt.</summary>
     private static int Fuss(Halde h, Haldenplatz p, int spalte)
@@ -320,7 +309,7 @@ public sealed partial class Hafen
     {
         (r._zielX, r._zielY) = (x, y);
         long weg = Portsim.Simulation.Linie.Abstand(r._x, r._y, x, y);
-        Weiter(r, p, _plan.Radlader.RangierenMs + (int)(weg * 1000 / _plan.Radlader.Tempo));
+        Weiter(r, p, _v.Radlader.RangierenMs + (int)(weg * 1000 / _v.Radlader.Tempo));
     }
 
     private static void Weiter(Radlader r, Laderphase p, int dauer)

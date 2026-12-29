@@ -26,9 +26,13 @@ internal static class Programm
             case "netz" when a.Length == 2:
                 foreach (var (was, gut, mehr) in Hafenpruefung.EngesNetz(int.Parse(a[1]))) Pruefe(was, gut, mehr);
                 return Schluss();
+            case "eingriff": foreach (var (was, gut, mehr) in Bauprobe.Eingriffszeit()) Pruefe(was, gut, mehr); return Schluss();
+            case "wild" when a.Length >= 3: foreach (var (was, gut, mehr) in Bauprobe.WilderUmbau(int.Parse(a[1]), int.Parse(a[2]), a.Length > 3 ? uint.Parse(a[3]) : 1)) Pruefe(was, gut, mehr); return Schluss();
+            case "laeufe": Laeufe(a.Length > 1 ? a[1] : "ergebnis"); return Schluss();
+            case { } teil when Teile.TryGetValue(teil, out var nur): foreach (var (was, gut, mehr) in Sicher(nur)) Pruefe(was, gut, mehr); return Schluss();
             case "vergleich" when a.Length >= 3: return Vergleich(a.Skip(1).ToArray());
             default:
-                Console.WriteLine("Aufruf: sauber | alles [Ordner] | netz Fahrzeuge | vergleich Ordner Ordner ...");
+                Console.WriteLine($"Aufruf: sauber | alles [Ordner] | laeufe [Ordner] | {string.Join(" | ", Teile.Keys)} | wild Läufe Stunden [Startwert] | eingriff | netz Fahrzeuge | vergleich Ordner Ordner ...");
                 return 2;
         }
     }
@@ -54,7 +58,6 @@ internal static class Programm
     }
 
     private static string Inhalt(string datei) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "inhalte", datei));
-    internal static Hafenplan Plan(int? startwert = null, Stapelregel? regel = null) => Hafenplan.Lies(Inhalt("haefen/demo.json"), startwert, regel);
     /// <summary>Ein Takt. Sammeln sich Fahrzeuge an, bricht der Lauf ab: Ein Dauerstau löst sich nicht mehr, und jeder Takt dauert länger als der davor.</summary>
     internal static void Schritt(Welt welt)
     {
@@ -62,8 +65,12 @@ internal static class Programm
         if (welt.Hafen?.Verkehr.Fahrzeuge.Count > 80) throw new InvalidOperationException($"Dauerstau: {welt.Hafen.Verkehr.Fahrzeuge.Count} Fahrzeuge auf der Karte, Takt {welt.Uhr.Takt}");
     }
 
-    internal static Welt Neu(int? startwert, Stapelregel regel) => new(Einstellungen.Lies(Inhalt("einstellungen.json")), Karte.Lies(Inhalt("karten/demo.json")), Plan(startwert, regel));
-    internal static Welt Neu(string karte = "demo") => new(Einstellungen.Lies(Inhalt("einstellungen.json")), Karte.Lies(Inhalt($"karten/{karte}.json")), Plan());
+    private static Welt Baue(string karte, string hafen, int? startwert = null, Stapelregel? regel = null) =>
+        new(Einstellungen.Lies(Inhalt("einstellungen.json")), Karte.Lies(Inhalt($"karten/{karte}.json")), Vorgaben.Lies(Inhalt("betrieb.json")), Anfang.Lies(Inhalt($"haefen/{hafen}.json"), startwert, regel));
+    internal static Welt Neu(int? startwert, Stapelregel regel) => Baue("demo", "demo", startwert, regel);
+    internal static Welt Neu(string karte = "demo") => Baue(karte, "demo");
+    /// <summary>Leeres Gelände, auf dem gebaut werden kann.</summary>
+    internal static Welt Wiese(string karte = "demo") => Baue(karte, "leer");
     private static Welt Leer(string karte = "demo") => new(Einstellungen.Lies(Inhalt("einstellungen.json")), Karte.Lies(Inhalt($"karten/{karte}.json")));
 
     /// <summary>Was der Spieler im Probelauf tut, nach Takt sortiert. Auch zwei Befehle im selben Takt und ungültige sind dabei.</summary>
@@ -133,12 +140,30 @@ internal static class Programm
         return zeilen;
     }
 
-    private static Welt DurchDieDatei(Welt welt, Func<string, Welt> neu)
+    internal static Welt DurchDieDatei(Welt welt, Func<string, Welt> neu)
     {
         var m = new MemoryStream();
         Spielstand.Schreibe(welt, "demo", m);
         m.Position = 0;
         return Spielstand.Lies(m, neu);
+    }
+
+    /// <summary>Prüfteile, die nichts voneinander wissen und deshalb gleichzeitig oder einzeln laufen können.</summary>
+    private static readonly SortedDictionary<string, Func<List<(string, bool, string)>>> Teile = new()
+    {
+        ["monat"] = Hafenpruefung.DreissigTage, ["regel"] = Hafenpruefung.Regelvergleich, ["enge"] = Hafenpruefung.EngesNetz,
+        ["kreuzungen"] = Bauprobe.Kreuzungen, ["formen"] = Bauprobe.Formen, ["hand"] = Bauprobe.VonHand, ["umbau"] = () => Bauprobe.WilderUmbau(4, 10),
+    };
+
+    /// <summary>Bricht ein Teil ab, ist das ein Fehler wie jeder andere. Die übrigen Teile sollen trotzdem berichten.</summary>
+    private static List<(string, bool, string)> Sicher(Func<List<(string, bool, string)>> teil)
+    {
+        try { return teil(); }
+        catch (Exception e)
+        {
+            var genau = e is AggregateException { InnerException: { } innen } ? innen : e;
+            return [("Die Simulation bricht ab", false, $"{genau.GetType().Name}: {genau.Message} {string.Join(" ", genau.StackTrace?.Split('\n').Take(3).Select(z => z.Trim()) ?? [])}")];
+        }
     }
 
     private static int Alles(string ordner)
@@ -149,9 +174,9 @@ internal static class Programm
         Befehlspruefung();
         Dateipruefung();
         foreach (var (was, gut, mehr) in Hafenpruefung.Rechenzeit()) Pruefe(was, gut, mehr); // allein, solange sonst nichts rechnet
+        foreach (var (was, gut, mehr) in Bauprobe.Eingriffszeit()) Pruefe(was, gut, mehr);
         // Unabhängige Teile gleichzeitig, jeder sammelt seine Zeilen für sich
-        var teile = new Func<List<(string, bool, string)>>[] { Hafenpruefung.DreissigTage, Hafenpruefung.Regelvergleich, Hafenpruefung.EngesNetz };
-        var fertig = teile.Select(t => Task.Run(t)).ToArray();
+        var fertig = Teile.Values.Select(t => Task.Run(() => Sicher(t))).ToArray();
         Laeufe(ordner);
         foreach (var t in fertig) foreach (var (was, gut, mehr) in t.Result) Pruefe(was, gut, mehr);
         return Schluss();

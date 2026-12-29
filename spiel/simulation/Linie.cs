@@ -53,6 +53,73 @@ public sealed class Linie
         return i;
     }
 
+    /// <summary>Das Stück von „von“ bis „bis“.</summary>
+    public Linie Teil(int von, int bis)
+    {
+        var p = new List<(int, int)> { Ort(von) };
+        for (int i = 0; i < _s.Length; i++) if (_s[i] > von + 20 && _s[i] < bis - 20) p.Add((_x[i], _y[i]));
+        p.Add(Ort(bis));
+        return new Linie(p);
+    }
+
+    public Linie Umgekehrt()
+    {
+        var p = new List<(int, int)>();
+        for (int i = _s.Length - 1; i >= 0; i--) p.Add((_x[i], _y[i]));
+        return new Linie(p);
+    }
+
+    /// <summary>Halbmesser der engsten Stelle, geschätzt aus je drei aufeinanderfolgenden Punkten.</summary>
+    public int EngsterRadius()
+    {
+        long eng = 10_000_000;
+        for (int i = 1; i + 1 < _s.Length; i++)
+        {
+            var (a, b) = (Richtung(_s[i] - 1), Richtung(_s[i]));
+            long dreht = Math.Abs((long)a.Dx * b.Dy - (long)a.Dy * b.Dx) / 1000; // Tausendstel, bei kleinen Winkeln der Winkel selbst
+            if (dreht > 0) eng = Math.Min(eng, (_s[i + 1] - _s[i - 1]) / 2 * 1000L / dreht);
+        }
+        return (int)eng;
+    }
+
+    /// <summary>Eine Linie, die überall so weit links daneben verläuft. Unter 0 heißt rechts.</summary>
+    public Linie Daneben(int links)
+    {
+        var p = new List<(int, int)>();
+        for (int i = 0; i < _s.Length; i++)
+        {
+            var (a, b) = (Richtung(Math.Max(0, _s[i] - 1)), Richtung(_s[i]));
+            long dx = a.Dx + b.Dx, dy = a.Dy + b.Dy, l = Math.Max(1, Karte.Wurzel(dx * dx + dy * dy));
+            p.Add(((int)(_x[i] - dy * links / l), (int)(_y[i] + dx * links / l)));
+        }
+        return new Linie(p);
+    }
+
+    /// <summary>Alle „schritt“ mm ein Punkt, der letzte nur, wenn er genau darauf fällt.</summary>
+    public (int X, int Y)[] Proben(int von, int bis, int schritt)
+    {
+        if (bis < von) return [];
+        var p = new (int, int)[(bis - von) / schritt + 1];
+        for (int i = 0; i < p.Length; i++) p[i] = Ort(von + i * schritt);
+        return p;
+    }
+
+    /// <summary>Die Stelle, die diesem Punkt am nächsten ist, und wie weit er entfernt ist.</summary>
+    public (int Stelle, int Abstand) Fuss(long x, long y)
+    {
+        long bestens = long.MaxValue;
+        int stelle = 0;
+        for (int i = 0; i + 1 < _s.Length; i++)
+        {
+            long dx = _x[i + 1] - _x[i], dy = _y[i + 1] - _y[i], l = _s[i + 1] - _s[i];
+            long t = Math.Clamp(((x - _x[i]) * dx + (y - _y[i]) * dy) / l, 0, l);
+            long fx = _x[i] + dx * t / l - x, fy = _y[i] + dy * t / l - y, d = fx * fx + fy * fy;
+            if (d >= bestens) continue;
+            (bestens, stelle) = (d, _s[i] + (int)t);
+        }
+        return (stelle, (int)Karte.Wurzel(bestens));
+    }
+
     public static int Abstand(long ax, long ay, long bx, long by) => (int)Karte.Wurzel((ax - bx) * (ax - bx) + (ay - by) * (ay - by));
 
     /// <summary>Kurve von a nach b, die in Richtung da losgeht und in Richtung db ankommt (Richtungen mit Länge 1000).</summary>

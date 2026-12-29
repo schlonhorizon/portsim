@@ -11,7 +11,7 @@ public partial class Kamera : Camera3D
 
     private Karte _karte = null!;
     private Vector3 _blick, _blickZiel, _versatz;
-    private float _abstand, _abstandZiel, _gier, _gierZiel, _neigung, _neigungZiel;
+    private float _abstand, _abstandZiel, _gier, _gierZiel, _neigung, _neigungZiel, _neigungDavor = 0.6f;
 
     /// <summary>Folgt diesem Punkt, bis jemand die Karte schiebt. Muss dafür in jedem Bild neu gesetzt werden.</summary>
     public Vector3? Verfolgt { get; private set; }
@@ -24,6 +24,9 @@ public partial class Kamera : Camera3D
     /// <summary>Der Punkt, um den sich die Kamera gerade wirklich dreht.</summary>
     public Vector3 Punkt => _blick;
     public float Abstand => _abstandZiel;
+
+    /// <summary>Ein anderer Hafen hat ein anderes Gelände.</summary>
+    public void Wechsle(Karte karte) => _karte = karte;
 
     public void Beginne(Karte karte)
     {
@@ -48,6 +51,23 @@ public partial class Kamera : Camera3D
         _gierZiel = Mathf.DegToRad(gier);
         _neigungZiel = Mathf.DegToRad(neigung);
     }
+
+    /// <summary>Senkrecht von oben und mit derselben Taste wieder zurück. Beim Bauen sind Abstände so am besten zu sehen.</summary>
+    public void Draufsicht()
+    {
+        const float oben = 1.55f;
+        if (_neigungZiel > oben - 0.02f) { _neigungZiel = _neigungDavor; return; }
+        (_neigungDavor, _neigungZiel) = (_neigungZiel, oben);
+    }
+
+    /// <summary>Rückt diese Stelle in die Mitte, ohne Abstand und Blickrichtung zu ändern.</summary>
+    public void Schaue(Vector3 punkt)
+    {
+        Verfolge(null);
+        _blickZiel = punkt;
+    }
+
+    public bool VonOben => _neigungZiel > 1.52f;
 
     /// <summary>Geht näher heran oder weiter weg, ohne den Blick zu drehen.</summary>
     public void Naehere(float abstand) => _abstandZiel = Mathf.Clamp(abstand, Naechster, Weitester);

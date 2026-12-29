@@ -13,7 +13,7 @@ public enum Grund
     Keiner, Vordermann, Vorfahrt, KreuzungBesetzt, KeinPlatzDahinter,
     AufSchiff, AufKran, AufStapler, AufZugmaschine, AufEinlass, Abfertigung, LagerVoll, KeineArbeit, LiegeplatzBesetzt,
     FahrwasserBesetzt, AufLkw, AufTermin, Unterwegs, Arbeitet, Wartering, Staplerweg, KeinHalteplatz,
-    AufLader,
+    AufLader, Unfertig,
 }
 
 /// <summary>Die Maße einer Fahrzeugart in mm und mm/s.</summary>
@@ -26,7 +26,7 @@ public readonly record struct Fahrzeugart(string Name, int Laenge, int Mitte, in
 /// <summary>Ein Fahrzeug auf der Straße. Es belegt den Weg vom vorderen Ende bis zum Heck.</summary>
 public sealed class Fahrzeug
 {
-    internal int _id, _art, _tempo, _s, _ziel, _halt, _umweg = -1, _freigabe = -1, _grund, _wartetAuf, _aufgabe, _container, _block, _bestellt, _kran, _stapler = -1, _menge, _nutzlast, _ausfahrt;
+    internal int _id, _art, _tempo, _s, _ziel, _halt, _umweg = -1, _freigabe = -1, _grund, _wartetAuf, _aufgabe, _container, _block, _bestellt, _kran, _stapler = -1, _menge, _nutzlast, _ausfahrt, _werk, _tor;
     internal long _seit, _umwegSperre;
     [NurHilfe] internal int _will; // Stück, für das es in diesem Takt die Freigabe möchte
     internal readonly List<int> _spuren = new(); // vorn das Stück mit dem vorderen Ende, dahinter alles bis zum Heck
@@ -57,6 +57,10 @@ public sealed class Fahrzeug
     public int Kran => _kran;
     /// <summary>Reach Stacker, der sich um dieses Fahrzeug kümmern wird. -1, solange keiner eingeteilt ist.</summary>
     public int Stapler => _stapler;
+    /// <summary>Bauwerknummer, wenn das Fahrzeug dem Hafen gehört, sonst 0.</summary>
+    public int Werk => _werk;
+    /// <summary>Bauwerknummer des Tors, durch das es kommt.</summary>
+    public int Tor => _tor;
 
     internal void Zustand(Ablage a)
     {
@@ -79,6 +83,8 @@ public sealed class Fahrzeug
         a.Wert(ref _menge);
         a.Wert(ref _nutzlast);
         a.Wert(ref _ausfahrt);
+        a.Wert(ref _werk);
+        a.Wert(ref _tor);
         a.Wert(ref _seit);
         a.Wert(ref _umwegSperre);
         a.Zahlen(_spuren);
@@ -105,7 +111,7 @@ internal sealed class Taktliste<T>
 /// Rechnet jeden Takt alle Fahrzeuge. Vier Regeln halten den Verkehr heil:
 /// Abstand halten, Vorfahrt achten, nur in eine Kreuzung fahren, wenn dahinter Platz ist, und Warteringe auflösen.
 /// </summary>
-public sealed class Verkehr
+public sealed partial class Verkehr
 {
     /// <summary>Abstand im Stand.</summary>
     public const int Luecke = 2_500;
@@ -114,17 +120,16 @@ public sealed class Verkehr
     private const int Geduld = 120;      // nach so vielen Takten nimmt man sich die Vorfahrt
     private const int RingNach = 60;     // so lange muss jemand stehen, bevor nach einem Ring gesucht wird
 
-    private readonly Netz _netz;
+    private Netz _netz;
     private readonly Fahrzeugart[] _arten;
     private readonly List<Fahrzeug> _fahrzeuge = new();
-    private readonly int[] _ringe;
     private readonly List<int> _sperren = new(); // je vier Zahlen: Strecke, von, bis, Nummer des Reach Stackers, der dort quert
-    private int _letzteId, _ohneAusweg;
+    private int _letzteId, _ringe, _ohneAusweg;
 
-    [NurHilfe] private readonly Taktliste<(Fahrzeug F, int Von, int Bis, bool Fest)>[] _belegt; // Fest: Engstelle, die nicht mitfährt
-    [NurHilfe] private readonly Taktliste<Fahrzeug>[] _vorn;    // Fahrzeuge, deren vorderes Ende hier liegt
+    [NurHilfe] private Taktliste<(Fahrzeug F, int Von, int Bis, bool Fest)>[] _belegt; // Fest: Engstelle, die nicht mitfährt
+    [NurHilfe] private Taktliste<Fahrzeug>[] _vorn;    // Fahrzeuge, deren vorderes Ende hier liegt
     [NurHilfe] private readonly List<int> _benutzt = new(); // Strecken, auf denen im letzten Takt etwas eingetragen war
-    [NurHilfe] private readonly Spur[] _strecken;
+    [NurHilfe] private Spur[] _strecken;
     [NurHilfe] private readonly List<Fahrzeug> _anwaerter = new();
     [NurHilfe] private int[] _neu = new int[32];
 
@@ -132,23 +137,23 @@ public sealed class Verkehr
     {
         _netz = netz;
         _arten = arten;
-        _ringe = new int[netz.Knoten.Count];
-        _strecken = netz.Feld;
-        _belegt = new Taktliste<(Fahrzeug, int, int, bool)>[netz.Spuren.Count];
-        _vorn = new Taktliste<Fahrzeug>[netz.Spuren.Count];
-        for (int i = 0; i < _belegt.Length; i++)
-        {
-            _belegt[i] = new();
-            _vorn[i] = new();
-        }
+        (_strecken, _belegt, _vorn) = Listen(netz);
+    }
+
+    private static (Spur[], Taktliste<(Fahrzeug, int, int, bool)>[], Taktliste<Fahrzeug>[]) Listen(Netz netz)
+    {
+        var belegt = new Taktliste<(Fahrzeug, int, int, bool)>[netz.Spuren.Count];
+        var vorn = new Taktliste<Fahrzeug>[netz.Spuren.Count];
+        for (int i = 0; i < belegt.Length; i++) (belegt[i], vorn[i]) = (new(), new());
+        return (netz.Feld, belegt, vorn);
     }
 
     public Netz Netz => _netz;
     public IReadOnlyList<Fahrzeugart> Arten => _arten;
     public IReadOnlyList<Fahrzeug> Fahrzeuge => _fahrzeuge;
 
-    /// <summary>Aufgelöste Warteringe je Kreuzung. Viele an einer Stelle heißt: Das Straßennetz hat dort eine Schwäche.</summary>
-    public IReadOnlyList<int> Ringe => _ringe;
+    /// <summary>Aufgelöste Warteringe.</summary>
+    public int Ringe => _ringe;
     /// <summary>So oft fand sich für einen Ring im ersten Anlauf kein Ausweg.</summary>
     public int OhneAusweg => _ohneAusweg;
 
@@ -501,7 +506,7 @@ public sealed class Verkehr
 
     /// <summary>Ist es schon auf dem Weg durch eine Kreuzung oder aus einer Nebenspur auf diese Strecke?</summary>
     private bool KommtAuf(Fahrzeug g, int strecke) =>
-        g._freigabe == strecke || (g._freigabe >= 0 ? _strecken[g._freigabe].Weiter[0] == strecke && _strecken[g._freigabe].Kreuzung >= 0 : _strecken[g._spuren[0]].Kreuzung >= 0 && _strecken[g._spuren[0]].Weiter[0] == strecke);
+        g._freigabe == strecke || (g._freigabe >= 0 ? _strecken[g._freigabe].Kreuzung >= 0 && _strecken[g._freigabe].Weiter[0] == strecke : _strecken[g._spuren[0]].Kreuzung >= 0 && _strecken[g._spuren[0]].Weiter[0] == strecke);
 
     /// <summary>Was dagegen spricht, dass sich jemand auf dieses Stück der Strecke stellt. Null, wenn es frei ist und alle Kommenden halten können.</summary>
     private (Grund, int)? Haelt(int strecke, int von, int bis)
@@ -530,11 +535,11 @@ public sealed class Verkehr
         return null;
     }
 
-    /// <summary>Ein Reach Stacker will hier über die Straße. Null heißt: Sie ist jetzt für ihn gesperrt. Sonst der Grund und wer im Weg ist.</summary>
-    internal (Grund Grund, int Wer)? Sperre(int strecke, int von, int bis, int stapler)
+    /// <summary>Ein Reach Stacker will hier über die Straße. Null heißt: Alle Fahrspuren sind jetzt für ihn gesperrt. Sonst der Grund und wer im Weg ist.</summary>
+    internal (Grund Grund, int Wer)? Sperre((int Strecke, int Stelle)[] stellen, int breite, int stapler)
     {
-        if (Haelt(strecke, von, bis) is { } halt) return halt;
-        _sperren.AddRange([strecke, von, bis, stapler]);
+        foreach (var (strecke, stelle) in stellen) if (Haelt(strecke, stelle - breite, stelle + breite) is { } halt) return halt;
+        foreach (var (strecke, stelle) in stellen) _sperren.AddRange([strecke, stelle - breite, stelle + breite, stapler]);
         return null;
     }
 
@@ -670,7 +675,7 @@ public sealed class Verkehr
         if (beste < 0) return false;
         f._umweg = beste;
         f._umwegSperre = takt + 240;
-        _ringe[_strecken[beste].Kreuzung]++;
+        _ringe++;
         return true;
     }
 
@@ -679,7 +684,7 @@ public sealed class Verkehr
         a.Bereich("Verkehr");
         a.Wert(ref _letzteId);
         a.Wert(ref _ohneAusweg);
-        a.Reihe(_ringe);
+        a.Wert(ref _ringe);
         a.Zahlen(_sperren);
         a.Liste(_fahrzeuge, static () => new Fahrzeug(), static (f, x) => f.Zustand(x));
     }
