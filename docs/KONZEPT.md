@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 29 · 2026-12-29 · Arbeitstitel
+Entwurf 30 · 2026-12-29 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -351,6 +351,11 @@ Leons Fragen zu den Abläufen in echten Häfen sind in [R19](research/R19-fuhrpa
 - **Containerbrücken in mehreren Stufen,** weil es sie in sehr vielen Größen gibt.
 - **Festmacher mit Fahrzeug** gehören in die Planung, noch nicht in die Demo. **Schlepper** werden noch besprochen.
 - **Rost und Schmutz nicht übertreiben.** Ein gewisser Abnutzungsgrad gehört dazu, aber nicht flächendeckend auf jedem Container. Dass über etwas ausführlich gesprochen wurde, heißt nicht, dass es überall groß vorkommen muss.
+
+- **Zweck der Demo bestätigt:** ein kleiner spielbarer Hafen für die vier Fragen aus Abschnitt 11, keine Vielfalt.
+- **Ein richtiges, echtes Projekt,** das eventuell andere Spieler erreichen und auf Steam landen soll. Deshalb von Anfang an gute Struktur und Arbeit auf Grundlage echter Ergebnisse aus dem Research.
+- **Aufteilung:** Ideen, Research und Konzept im Projektchat, die Demo in Claude Code. Der Stand steht für beide in [STAND.md](STAND.md).
+- **Fahrzeuge und Bodentexturen** entstehen später über einen festgelegten Ablauf, am besten wahrscheinlich mit ChatGPT. Was die Demo jetzt zeigt, ist Platzhalter.
 
 **Beispiel aus einem Zeitraffer, den Leon gesehen hat** (Auckland, Fergusson-Terminal). Es ist eines von vielen Verfahren:
 

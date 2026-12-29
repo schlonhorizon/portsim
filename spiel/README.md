@@ -63,7 +63,7 @@ Regeln für den Code:
 - 4 bis 26 Stunden nach dem Erscheinen des Schiffs wird der Container abgeholt. Den Termin kennt der Hafen, der Lkw kommt aber bis zu 45 Minuten früher oder später.
 - Fahrzeuge achten Vorfahrt, fahren nur in eine Kreuzung, wenn dahinter Platz ist, und lösen Warteringe auf, indem eines ausweicht.
 - Zu jeder Wartezeit gibt es einen Grund. `Ursachen.Kette` folgt ihm von einem zum nächsten, bis jemand selbst auf niemanden mehr wartet.
-- Kai, Straßen, Blöcke, Fahrplan und Fahrzeuge stehen in `inhalte/haefen/demo.json`. Der Ablauf selbst (Kran, Zugmaschine, Reach Stacker, Lkw) steht noch fest im Code, siehe Vorschlag „3b“ in [docs/DEMO.md](../docs/DEMO.md).
+- Kai, Straßen, Blöcke, Fahrplan und Fahrzeuge stehen in `inhalte/haefen/demo.json`. Der Ablauf selbst (Kran, Zugmaschine, Reach Stacker, Lkw) steht noch fest im Code.
 
 Spielstände aus früheren Fassungen lassen sich nicht mehr laden, auch nicht aus der ersten Fassung von Etappe 3.
 

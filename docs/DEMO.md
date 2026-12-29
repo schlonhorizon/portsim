@@ -46,24 +46,6 @@ Die Demo soll vier Fragen beantworten:
 - **Fertig, wenn:** mindestens 30 % weniger umgestapelt wird als mit der einfachsten Regel („nächster freier Platz“) und jede Wartezeit einen Grund hat.
 - **Leon entscheidet:** Wirkt der Hafen klug? **Bei Nein geht es nicht weiter,** dann wird die Planung überarbeitet.
 
-### 💬 Vorschlag: 3b Abläufe öffnen (2026-12-29, noch nicht freigegeben)
-
-**Warum:** Das Fundament ist offen gedacht („Eigenschaften statt Sonderfälle“), der Code von Etappe 3 ist es noch nicht überall. Fest eingebaut sind:
-
-- Der Kran übergibt nur an eine Zugmaschine. Auf den Boden stellen kann er nicht.
-- Es gibt genau zwei Fahrzeugarten auf der Straße, Zugmaschine und Lkw.
-- Jeder Lagerblock hat zwei Reihen und wird von Reach Stackern bedient.
-- Jeder Liegeplatz hat genau einen Kran, und der bleibt stehen.
-
-Schon offen sind Zeit, Speichern, Straßennetz, Vorfahrt, Stapeln nach Abholzeit und die Kette der Ursachen.
-
-- **Gebaut wird:** Der Ablauf eines Terminals steht in einer Datei: welches Gerät löscht, ob es direkt übergibt oder abstellt, wer fährt, wer stapelt. Als Probe kommt ein zweiter Hafen nach dem Vorbild aus Auckland dazu: mehrere Containerbrücken auf Schienen mit klappbarem Ausleger, Abstellen am Boden, Portalhubwagen. Einfache Modelle reichen.
-- **Leon probiert:** beide Häfen ansehen und umschalten.
-- **Fertig, wenn:** beide Häfen mit demselben Code 30 Spieltage bestehen, der heutige Hafen genauso viel schafft wie vorher und die Simulation nirgends nach einem bestimmten Hafen fragt.
-- **Leon entscheidet:** Wirkt auch der zweite Hafen richtig?
-
-**Folge für den Umfang:** Die Containerbrücke käme früher als in Etappe 6, der Portalhubwagen wäre neu in der Demo. Festmacher und Schlepper bleiben draußen.
-
 ### 4 Kies
 - **Gebaut wird:** die zweite Fracht mit Halde, Greifer und Radlader. Ein Schiff, eine Halde und mehrere Lkw teilen sich dieselbe Lieferung.
 - **Leon probiert:** beide Frachten nebeneinander laufen lassen.
@@ -131,4 +113,4 @@ Bahn, Skilltree, Koop, Einführung, Hafenfunk, fremde Betriebe, Docks, Kredite, 
 
 ## 7. Wie es losgeht
 
-**Stand 2026-12-29:** Etappe 1 ist gebaut und gefällt Leon (Anleitung: [spiel/README.md](../spiel/README.md)). Etappe 2 ist gebaut, auf Leons Wunsch schon mit Lichtmasten und Scheinwerfern. Die Prüfung über 30 Spieltage ist bestanden, und das Tempo passt (Leon, 2026-12-29). Etappe 3 ist gebaut: zwei Liegeplätze, vier Blöcke, ein Lager, das zu rund 80 % voll ist. Die kluge Planung stapelt je nach Lauf 65 bis 74 % weniger um als „nächster freier Platz“ (verlangt waren 30 %), und jede Wartezeit führt bis zu ihrer Ursache. Beim ersten Ansehen gefiel Leon das Stapeln nach Abholzeit, drei Dinge wirkten aber nicht klug: Zugmaschinen warteten unter einem Kran ohne Schiff, jeder Reach Stacker blieb an seinem Stapel, und hinter einem haltenden Lkw staute es sich. Die zweite Fassung ändert alle drei. Damit wirkt der Hafen für Leon „erstmal klug“ (2026-12-29). Seine Sorge, die Abläufe könnten zu fest eingebaut sein, ist teilweise berechtigt. Der Vorschlag dazu steht in Abschnitt 3 unter „3b“. Jede weitere Etappe startet, wenn Leon „weiter“ sagt. Welche gerade freigegeben ist, steht in `AGENTS.md`.
+**Stand 2026-12-29:** Etappe 1 ist gebaut und gefällt Leon (Anleitung: [spiel/README.md](../spiel/README.md)). Etappe 2 ist gebaut, auf Leons Wunsch schon mit Lichtmasten und Scheinwerfern. Die Prüfung über 30 Spieltage ist bestanden, und das Tempo passt (Leon, 2026-12-29). Etappe 3 ist gebaut: zwei Liegeplätze, vier Blöcke, ein Lager, das zu rund 80 % voll ist. Die kluge Planung stapelt je nach Lauf 65 bis 74 % weniger um als „nächster freier Platz“ (verlangt waren 30 %), und jede Wartezeit führt bis zu ihrer Ursache. Beim ersten Ansehen gefiel Leon das Stapeln nach Abholzeit, drei Dinge wirkten aber nicht klug: Zugmaschinen warteten unter einem Kran ohne Schiff, jeder Reach Stacker blieb an seinem Stapel, und hinter einem haltenden Lkw staute es sich. Die zweite Fassung ändert alle drei. Damit wirkt der Hafen für Leon „erstmal klug“ (2026-12-29). Seine Sorge, die Abläufe könnten zu fest eingebaut sein, war teilweise berechtigt. Etappe 4 öffnet sie, soweit Kies es braucht. Einen zweiten Containerhafen zur Probe gibt es in der Demo nicht, er würde nur den Umfang vergrößern. Etappe 4 ist freigegeben (Leon, 2026-12-29). Was gebaut ist und was dabei herauskam, fasst [STAND.md](STAND.md) zusammen. Jede weitere Etappe startet, wenn Leon „weiter“ sagt. Welche gerade freigegeben ist, steht in `AGENTS.md`.
