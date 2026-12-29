@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 27 · 2026-12-29 · Arbeitstitel
+Entwurf 28 · 2026-12-29 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -316,6 +316,32 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 
 - **Das Tempo passt:** Stufen mit Faktor 1, 5, 15 und 30, dazu die Geschwindigkeit von Kran, Reach Stacker, Fahrzeugen und Schiffen.
 
+### Nach dem Probieren von Etappe 3, 2026-12-29 (Leon)
+
+**Gefällt**
+
+- **Stapeln nach Abholzeit:** Wer zuerst geholt wird, steht oben. „Das ist fantastisch.“
+- Alles läuft sehr flüssig. Die Modelle sind noch nicht schön, das ist im Moment auch nicht dran.
+
+**Muss sich ändern, vorher geht es nicht weiter**
+
+- **Niemand wartet unter einem Kran ohne Schiff.** Fahrzeuge ohne Arbeit stellen sich auf einer freien Fläche nebeneinander auf. Von dort startet die Runde, statt dass an der Straße eine lange Schlange steht.
+- **Reach Stacker gehören zum Terminal, nicht zu einem Stapel.** Sie fahren dorthin, wo gerade Arbeit ist: zur Schiffsentladung oder zu dem Container, dessen Lkw gleich kommt.
+- **Wer hält, macht Platz.** Steht ein Lkw am Stapel, fährt eine Zugmaschine daran vorbei, statt dahinter zu warten. Fahrzeuge suchen sich freie Stellen zum Warten und Ausweichen selbst.
+- **Regelbasiert, aber menschlich.** Solange Menschen am Steuer sitzen, soll es organisch wirken. Bei Drohnen und autonomen Fahrzeugen darf es anders aussehen.
+
+**Vorgaben für später**
+
+- **Schichtwechsel und Pausen.** Sie fallen nicht mitten in die Hauptlast, etwa wenn drei Schiffe gleichzeitig am Kai liegen. Mitarbeiter und Fahrer haben dafür eine kleine eigene Intelligenz.
+- **Tore setzt der Spieler selbst.** Mehrere Zugänge zum Hafen, mit Schranke und in verschiedenen Größen.
+- **Alles lässt sich benennen,** wie in Cities: Skylines. Ohne eigenen Namen wird durchgezählt: Tor 1, Tor 2 und so weiter.
+- **Die Karte hat mehrere Anschlüsse** an das Straßennetz draußen.
+- **Straßen zieht der Spieler selbst,** mit Kreuzungen und Schleifen, nicht nur rechtwinklig: schräg, mit mehreren Spuren, auf Brücken, in Tieflage und durch Tunnel.
+- **Lagerplätze sind aufgezogene Zonen** und haben keine festen Fahrzeuge.
+- **Groß denken.** Es soll unglaublich viele Möglichkeiten geben. Weil das sehr komplex wird, werden auch Kleinigkeiten von Anfang an mitbedacht.
+
+Leons Fragen zu den Abläufen in echten Häfen sind in [R19](research/R19-fuhrpark.md) beantwortet (Nachtrag vom 2026-12-29). Was daraus für das Spiel folgen könnte, steht als Vorschlag in Abschnitt 4 unter „Fuhrpark“.
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.
@@ -482,6 +508,14 @@ Der Unterschied liegt also vor allem in der Fläche, weniger im Tempo.
 5. **Wartung läuft von selbst,** solange Werkstatt und Techniker reichen. Startwerte aus R19: 10 bis 15 % der Fahrzeuge sind immer in Wartung, ein Werkstattplatz je 10 Fahrzeuge. Sonst fallen Fahrzeuge häufiger aus, und man sieht sie stehen.
 
 Dasselbe Muster gilt für Radlader, Stapler, Rangierloks und Schlepper.
+
+**Warten, Ausweichen, Pausen** (💬 Vorschlag 2026-12-29, nach Leons Rückmeldung zu Etappe 3)**:**
+
+1. **Wartefläche.** Die Zone „Betriebshof“ bekommt Stellplätze. Fehlt sie, sucht sich ein Fahrzeug eine freie Stelle am Rand befestigter Flächen, nie auf einer Fahrspur. Das sieht unordentlicher aus und kostet Weg, verboten ist es nicht.
+2. **Wie viele am Kran bereitstehen,** hängt vom Gerät ab: beim Mobilkran einer unter dem Haken und einer dahinter, bei der Containerbrücke mehr, weil sie schneller ist und mehrere Spuren unter sich hat.
+3. **Halten neben der Fahrspur.** Lagerstraßen bekommen Haltebuchten oder eine zweite Spur. Zieht der Spieler eine zu schmale Straße, staut es sich dort wirklich, und die Kette der Ursachen nennt die Straße.
+4. **Pausen nach Auslastung.** Jeder Fahrer hat ein Zeitfenster für seine Pause und nimmt sie, wenn am wenigsten los ist. Ist das Fenster fast vorbei, geht er trotzdem, ein Springer übernimmt. Schichtwechsel laufen versetzt, damit nie alle Krane zugleich stehen.
+5. **Personal bleibt eine Zahl je Terminal** (so schon als Frage aus R14 offen). Die Pausen sieht man, einteilen muss man sie nicht.
 
 ### Eine Mechanik für alles, was durch den Hafen geht
 
@@ -993,6 +1027,7 @@ Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung b
 10. **Umwelt:** In welcher Form?
 11. **Name.**
 12. **Licht:** Hat ein dunkles Gelände Folgen für den Betrieb? 💬 Vorschlag: nein, es sieht nur dunkel aus. Schönes Bauen soll Spaß machen und keine Pflicht sein.
+13. **Pausen und Schichten:** Gilt der Vorschlag in Abschnitt 4 („Warten, Ausweichen, Pausen“)? Nötig erst nach der Demo.
 
 ## 13. Ähnliche Spiele
 

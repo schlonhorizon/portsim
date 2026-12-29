@@ -102,6 +102,13 @@ Beim Abgleich mit dem Konzept passen fünf Dinge noch nicht zusammen. Keins davo
 
 Bahn, Skilltree, Koop, Einführung, Hafenfunk, fremde Betriebe, Docks, Kredite, Gezeiten, Bauanimation und Deko. So steht es schon im Konzept. Befehle, gleiche Ergebnisse und ein änderbarer Wasserstand sind trotzdem von Anfang an vorgesehen.
 
+**Liste für nach der Demo** (Leons Ideen vom 2026-12-29, Wortlaut im Konzept, Abschnitt 1):
+
+- Schichtwechsel und Pausen, die nicht in die Hauptlast fallen
+- Straßen mit mehreren Spuren, Brücken, Tieflagen und Tunnel. Schräge Straßen gehören schon zu Etappe 5
+
+💬 Vorschlag: Tore selbst setzen und alles benennen können, dazu mehrere Straßenanschlüsse am Kartenrand, kommen schon in Etappe 5. Sie gehören zur Frage „Macht das freie Bauen Spaß?“ und wären später teurer nachzurüsten.
+
 ## 7. Wie es losgeht
 
-**Stand 2026-12-29:** Etappe 1 ist gebaut und gefällt Leon (Anleitung: [spiel/README.md](../spiel/README.md)). Etappe 2 ist gebaut, auf Leons Wunsch schon mit Lichtmasten und Scheinwerfern. Die Prüfung über 30 Spieltage ist bestanden, und das Tempo passt (Leon, 2026-12-29). Etappe 3 ist gebaut: zwei Liegeplätze, vier Blöcke, ein Lager, das zu rund 80 % voll ist. Die kluge Planung stapelt je nach Lauf 68 bis 77 % weniger um als „nächster freier Platz“ (verlangt waren 30 %), und jede Wartezeit führt bis zu ihrer Ursache. Leons Urteil, ob der Hafen klug wirkt, steht noch aus. Jede weitere Etappe startet, wenn Leon „weiter“ sagt. Welche gerade freigegeben ist, steht in `AGENTS.md`.
+**Stand 2026-12-29:** Etappe 1 ist gebaut und gefällt Leon (Anleitung: [spiel/README.md](../spiel/README.md)). Etappe 2 ist gebaut, auf Leons Wunsch schon mit Lichtmasten und Scheinwerfern. Die Prüfung über 30 Spieltage ist bestanden, und das Tempo passt (Leon, 2026-12-29). Etappe 3 ist gebaut: zwei Liegeplätze, vier Blöcke, ein Lager, das zu rund 80 % voll ist. Die kluge Planung stapelt je nach Lauf 65 bis 74 % weniger um als „nächster freier Platz“ (verlangt waren 30 %), und jede Wartezeit führt bis zu ihrer Ursache. Beim ersten Ansehen gefiel Leon das Stapeln nach Abholzeit, drei Dinge wirkten aber nicht klug: Zugmaschinen warteten unter einem Kran ohne Schiff, jeder Reach Stacker blieb an seinem Stapel, und hinter einem haltenden Lkw staute es sich. Die zweite Fassung ändert alle drei. Leons Urteil dazu steht noch aus. Jede weitere Etappe startet, wenn Leon „weiter“ sagt. Welche gerade freigegeben ist, steht in `AGENTS.md`.

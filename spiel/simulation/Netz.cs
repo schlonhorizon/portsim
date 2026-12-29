@@ -34,6 +34,39 @@ public sealed class Spur
 
     /// <summary>Wege derselben Kreuzung, die sich mit diesem in die Quere kommen.</summary>
     public int[] Konflikte { get; internal set; } = [];
+
+    /// <summary>Angaben zu einer Nebenspur, sonst null.</summary>
+    public Nebenspur? Neben { get; internal set; }
+}
+
+/// <summary>
+/// Ein Platz neben der Straße: Haltebucht am Block, Spur unter dem Kran oder Abstellplatz. Man schert an einer Stelle aus,
+/// hält abseits und fädelt an einer anderen Stelle wieder ein. Auf der Straße können die anderen derweil vorbei.
+/// Stellen mit „Eng“ liegen auf der Straße, alle übrigen auf der Nebenspur.
+/// </summary>
+public sealed class Nebenspur
+{
+    public int Von { get; internal init; }
+    public int VonStelle { get; internal init; }
+    public int Nach { get; internal init; }
+    public int NachStelle { get; internal init; }
+    /// <summary>Hier steht das vorderste Fahrzeug mit seinem vorderen Ende.</summary>
+    public int Halt { get; internal init; }
+    /// <summary>So viele Fahrzeuge passen hintereinander darauf.</summary>
+    public int Plaetze { get; internal init; }
+    /// <summary>Davor schert man aus, dahinter wird gestanden.</summary>
+    public int EinBis { get; internal init; }
+    /// <summary>Bis zu dieser Stelle der Straße ist ein Ausscherender noch im Weg.</summary>
+    public int VonEng { get; internal set; }
+    /// <summary>Ab hier ist das Heck von der Straße herunter.</summary>
+    public int FreiAb { get; internal set; }
+    /// <summary>Bis hierher ragt die Front noch nicht auf die Straße.</summary>
+    public int FreiBis { get; internal set; }
+    /// <summary>Ab dieser Stelle der Straße kommt ein Einfädelnder in den Weg.</summary>
+    public int NachEng { get; internal set; }
+    /// <summary>Nebenspuren, deren Aus- oder Einfahrt sich mit der eigenen Ein- und Ausfahrt überschneidet.</summary>
+    public (int Spur, bool Aus)[] KonfliktEin { get; internal set; } = [];
+    public (int Spur, bool Aus)[] KonfliktAus { get; internal set; } = [];
 }
 
 /// <summary>Das Straßennetz. Entsteht aus Kreuzungen und Straßen und steht während des Fahrens fest.</summary>
@@ -51,7 +84,8 @@ public sealed class Netz
 
     private readonly Knoten[] _knoten;
     private readonly Strasse[] _strassen;
-    private readonly Spur[] _spuren;
+    private Spur[] _spuren;
+    private readonly int _anzahl; // ohne Nebenspuren, für den Wegweiser
     private readonly int[] _naechste; // [von * Anzahl + ziel]
     private readonly int[] _kosten;
 
@@ -125,7 +159,91 @@ public sealed class Netz
                 if (b != a && b.Kreuzung == a.Kreuzung && (b.Von == a.Von || Naehe(a.Linie, b.Linie) < Mindestabstand)) k.Add(b.Id);
             a.Konflikte = [.. k];
         }
+        _anzahl = _spuren.Length;
         (_naechste, _kosten) = Wegweiser();
+    }
+
+    /// <summary>Eine Haltebucht neben einer geraden Straße. Seite 1 liegt links der Fahrtrichtung, -1 rechts.</summary>
+    /// <param name="stand">Länge des Stücks, auf dem gestanden wird. Sein Ende ist der Halt.</param>
+    internal Spur Bucht(Spur strasse, int vonStelle, int seite, int stand, int plaetze, int tempo)
+    {
+        const int schraeg = 18_000;
+        var r = strasse.Linie.Richtung(vonStelle);
+        (int X, int Y) P(int laengs, int quer)
+        {
+            var o = strasse.Linie.Ort(vonStelle);
+            return ((int)(o.X + ((long)r.Dx * laengs - (long)r.Dy * quer) / 1000), (int)(o.Y + ((long)r.Dy * laengs + (long)r.Dx * quer) / 1000));
+        }
+        int q = seite * Seitenabstand, ende = 2 * schraeg + stand;
+        if (vonStelle < 0 || vonStelle + ende > strasse.Laenge) throw new InvalidDataException("Haltebucht passt nicht neben die Straße");
+        var hinein = Linie.Bogen(P(0, 0), r, P(schraeg, q), r, schraeg * 45 / 100);
+        var hinaus = Linie.Bogen(P(schraeg + stand, q), r, P(ende, 0), r, schraeg * 45 / 100);
+        int ein = new Linie(hinein).Laenge;
+        return Dazu(strasse, vonStelle, strasse, vonStelle + ende, new Linie([.. hinein, .. hinaus]), ein, ein + stand, plaetze, tempo);
+    }
+
+    /// <summary>Ein Stellplatz quer zwischen zwei Straßen: von der einen hinein, auf die andere hinaus.</summary>
+    internal Spur Stellplatz(Spur von, int vonStelle, Spur nach, int nachStelle, int radius, int tempo)
+    {
+        var (a, b, ra, rb) = (von.Linie.Ort(vonStelle), nach.Linie.Ort(nachStelle), von.Linie.Richtung(vonStelle), nach.Linie.Richtung(nachStelle));
+        (int X, int Y) ecke = (a.X + (int)((long)ra.Dx * radius / 1000), a.Y + (int)((long)ra.Dy * radius / 1000)), ecke2 = (b.X - (int)((long)rb.Dx * radius / 1000), b.Y - (int)((long)rb.Dy * radius / 1000));
+        var quer = new Linie([ecke, ecke2]);
+        var r = quer.Richtung(0);
+        var (u, v) = (quer.Ort(radius), quer.Ort(quer.Laenge - radius));
+        var hinein = Linie.Bogen(a, ra, u, r, radius * 552 / 1000);
+        var hinaus = Linie.Bogen(v, r, b, rb, radius * 552 / 1000);
+        int ein = new Linie(hinein).Laenge, stand = quer.Laenge - 2 * radius;
+        return Dazu(von, vonStelle, nach, nachStelle, new Linie([.. hinein, .. hinaus]), ein, ein + stand, 1, tempo);
+    }
+
+    /// <summary>Seitlicher Abstand einer Haltebucht von der Straße.</summary>
+    public const int Seitenabstand = 4_000;
+
+    private Spur Dazu(Spur von, int vonStelle, Spur nach, int nachStelle, Linie linie, int einBis, int halt, int plaetze, int tempo)
+    {
+        int vonEng = vonStelle, freiAb = 0, freiBis = linie.Laenge, nachEng = nachStelle;
+        bool Nah(Linie l, int s, Linie m, int t) { var (p, q) = (l.Ort(s), m.Ort(t)); return Linie.Abstand(p.X, p.Y, q.X, q.Y) < Mindestabstand; }
+        // Wie weit reicht die Engstelle auf der Straße und auf der Nebenspur?
+        for (int s = 0; s <= einBis; s += 250)
+            for (int t = vonStelle; t <= Math.Min(von.Laenge, vonStelle + einBis + 5_000); t += 250)
+                if (Nah(linie, s, von.Linie, t)) (freiAb, vonEng) = (Math.Max(freiAb, s + 250), Math.Max(vonEng, t + 250));
+        for (int s = linie.Laenge; s >= halt; s -= 250)
+            for (int t = nachStelle; t >= Math.Max(0, nachStelle - (linie.Laenge - halt) - 5_000); t -= 250)
+                if (Nah(linie, s, nach.Linie, t)) (freiBis, nachEng) = (Math.Min(freiBis, s - 250), Math.Min(nachEng, t - 250));
+        if (freiAb > einBis || freiBis < halt) throw new InvalidDataException("Nebenspur liegt zu nah an der Straße");
+        var neu = new Spur
+        {
+            Id = _spuren.Length, Linie = linie, Tempo = tempo, Rang = 0, Weiter = [nach.Id],
+            Neben = new Nebenspur { Von = von.Id, VonStelle = vonStelle, Nach = nach.Id, NachStelle = nachStelle, EinBis = einBis, Halt = halt, Plaetze = plaetze, VonEng = vonEng, FreiAb = freiAb, FreiBis = freiBis, NachEng = Math.Max(0, nachEng) },
+        };
+        foreach (var alt in _spuren)
+        {
+            if (alt.Neben is not { } n) continue;
+            foreach (bool ich in new[] { false, true })
+            {
+                if (Beruehrt(neu, ich, alt, n.EinBis, n.Halt) || Beruehrt(alt, ich, neu, einBis, halt)) throw new InvalidDataException("Zwei Nebenspuren liegen zu nah beieinander");
+                foreach (bool er in new[] { false, true })
+                {
+                    if (!Beruehrt(neu, ich, alt, er ? n.Halt : 0, er ? alt.Laenge : n.EinBis)) continue;
+                    if (ich) neu.Neben.KonfliktAus = [.. neu.Neben.KonfliktAus, (alt.Id, er)]; else neu.Neben.KonfliktEin = [.. neu.Neben.KonfliktEin, (alt.Id, er)];
+                    if (er) n.KonfliktAus = [.. n.KonfliktAus, (neu.Id, ich)]; else n.KonfliktEin = [.. n.KonfliktEin, (neu.Id, ich)];
+                }
+            }
+        }
+        _spuren = [.. _spuren, neu];
+        return neu;
+    }
+
+    /// <summary>Kommt die Ein- oder Ausfahrt der einen Nebenspur diesem Stück der anderen zu nah?</summary>
+    private static bool Beruehrt(Spur a, bool aus, Spur b, int von, int bis)
+    {
+        for (int s = aus ? a.Neben!.Halt : 0; s <= (aus ? a.Laenge : a.Neben!.EinBis); s += 700)
+            for (int t = von; t <= bis; t += 700)
+            {
+                var (p, q) = (a.Linie.Ort(s), b.Linie.Ort(t));
+                if (Linie.Abstand(p.X, p.Y, q.X, q.Y) < Mindestabstand) return true;
+            }
+        return false;
     }
 
     private static (Linie Linie, int Tempo) Durchfahrt(Spur von, Spur nach, bool wende)
@@ -212,10 +330,13 @@ public sealed class Netz
     }
 
     /// <summary>Das nächste Stück auf dem schnellsten Weg, oder -1, wenn kein Weg hinführt.</summary>
-    public int Naechste(int von, int ziel) => _naechste[von * _spuren.Length + ziel];
+    public int Naechste(int von, int ziel) => _naechste[von * _anzahl + ziel];
 
     /// <summary>Fahrzeit in ms ab dem Ende von „von“ bis zum Ende von „ziel“.</summary>
-    public int Fahrzeit(int von, int ziel) => von == ziel ? 0 : _kosten[von * _spuren.Length + ziel];
+    public int Fahrzeit(int von, int ziel) => von == ziel ? 0 : Runde(von, ziel);
+
+    /// <summary>Wie <see cref="Fahrzeit"/>, aber von einer Strecke zu sich selbst einmal herum.</summary>
+    public int Runde(int von, int ziel) => _kosten[von * _anzahl + ziel];
 
     /// <summary>Die Strecke zwischen zwei Kreuzungen in dieser Richtung.</summary>
     public Spur Strecke(string von, string nach)

@@ -726,6 +726,16 @@ Alle zehn wurden in der Quelle geöffnet. Nur bei Nr. 7 war eine der beiden Quel
 | 9 | 90 Minuten Ladezeit, 18 Stationen | HHLA-Meldung geöffnet | stimmt überein. Verhältnis je Fahrzeug korrigiert |
 | 10 | Zweiwege-Unimog bis 1.000 t, 52 Achsen, 25 km/h | Herstellerseite geöffnet | stimmt überein |
 
+### Nachtrag 2026-12-29: Leons Fragen nach Etappe 3
+
+Gesucht wurde nur kurz. Von den hier verlinkten Seiten wurden lediglich die Auszüge der Suche gelesen, nicht die ganzen Texte. Für Zahlen im Spiel reicht das nicht.
+
+- **Laufen Löschen und Abholen gleichzeitig am selben Lager?** Ja. Importcontainer gehen vom Kran auf die Zugmaschine, ins Lager und von dort auf den Lkw ([Petering und Murty](https://websites.umich.edu/~murty/PeteringMurty_CompsOperResearch_PublishedFinal.pdf)). Schiffsarbeit und Lkw-Abholung konkurrieren dabei um dieselben Lagerkrane ([Dissertation zu Sines, Universität Porto](https://repositorio-aberto.up.pt/bitstream/10216/177047/2/801523.pdf)).
+- **Halten sich Zugmaschinen bereit?** Ja, am arbeitenden Kran. Ihre Runde beginnt mit dem Warten unter der Brücke (Abschnitt 2). Zu eigenen Warteflächen für Zugmaschinen ohne Arbeit wurde nichts gefunden. Der Abstellplatz im Spiel folgt Leons Vorgabe.
+- **Kommt man an haltenden Fahrzeugen vorbei?** Zwischen Lagerblöcken gibt es Überholspuren ([Konecranes](https://konecranes.com/discover/the-case-for-automated-rtg-container-handling)). In Göteborg dürfen Lkw im Lagerbereich weder Pause machen noch untätig herumstehen ([APM Terminals Göteborg](https://www.apmterminals.com/en/gothenburg/practical-information/driver-information)).
+- **Wer hat Vorrang?** In seinem Arbeitsbereich hat der Reach Stacker Vorfahrt ([ECT Delta, Verkehrsregeln](https://www.ect.nl/sites/d10p.ect.nl/files/2026-07/ect_bvr_hprotterdam_4a_en.pdf)).
+- **Pausen:** Brückenfahrer wechseln sich spätestens nach vier Stunden ab ([Hafenlexikon](https://epub.sub.uni-hamburg.de/epub/volltexte/2022/141158/pdf/2018_08_02_Hafenlexikon.pdf)), oft schon nach zwei ([KomNet NRW](https://www.komnet.nrw.de/_sitetools/dialog/2679)). Am Burchardkai sollen Brücken und Portalhubwagen nach einem neuen Arbeitszeitmodell ohne Pausen durchlaufen, das Datum des Artikels ist nicht bekannt ([VerkehrsRundschau](https://www.verkehrsrundschau.de/nachrichten/lager-umschlag/container-terminal-burchardkai-fuehrt-verbessertes-arbeitszeitmodell-ein-2990650)).
+
 ## 17. Quellen
 
 Alle abgerufen am 2026-12-27. **Auszug** bedeutet: nur der Textausschnitt aus der Suche wurde gelesen. **Geöffnet** bedeutet: Seite oder Dokument wurde aufgerufen und ausgewertet, bei Zeilen mit mehreren Links mindestens das genannte.

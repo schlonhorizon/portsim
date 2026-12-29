@@ -7,7 +7,7 @@ namespace Portsim.Simulation;
 /// Der Betrieb: Schiffe, Kran, Stapler, Lager und die Aufträge der Fahrzeuge.
 /// Ein Container wechselt nur über <see cref="Container.Stelle"/> den Ort und verlässt die Karte nur auf einem Lkw.
 /// </summary>
-public sealed class Hafen
+public sealed partial class Hafen
 {
     // Kran: Höhen über Wasser in mm, Tempo in mm/s, Dauern in ms
     public const int Hakenhoehe = 22_000, Kaihoehe = 4_000, Ladehoehe = 1_300, SchiffBoden = 2_600;
@@ -39,21 +39,26 @@ public sealed class Hafen
         for (int b = 0; b < _stapel.Length; b++)
         {
             _stapel[b] = new int[plan.Bloecke[b].Plaetze];
-            _stapler.Add(new Stapler { _block = b, _x = plan.Bloecke[b].BuchtX(plan.Bloecke[b].Buchten - 1), _seite = 1, _grund = (int)Grund.KeineArbeit });
+        }
+        foreach (var (block, x) in plan.Stapler)
+        {
+            var s = new Stapler { _nr = _stapler.Count, _block = block, _x = x, _seite = 0, _grund = (int)Grund.KeineArbeit };
+            Schrumpfe(s);
+            _stapler.Add(s);
         }
         for (int i = 0; i < plan.Krane.Length; i++) _krane.Add(new Kran { _nr = i, _grund = (int)Grund.AufSchiff });
-        for (int i = 0; i < plan.Zugmaschinen.Length; i++)
+        for (int i = 0; i < plan.Zugmaschinen; i++)
         {
-            var (spur, stelle) = plan.Zugmaschinen[i];
-            var z = Verkehr.Setze(Hafenplan.Zugmaschine, spur, stelle) ?? throw new InvalidOperationException("Kein Platz für die Zugmaschinen");
-            ZumKran(z, i * plan.Krane.Length / plan.Zugmaschinen.Length);
+            int platz = plan.Abstellplaetze[i];
+            var z = Verkehr.Setze(Hafenplan.Zugmaschine, platz, plan.Netz.Spuren[platz].Neben!.Halt) ?? throw new InvalidOperationException("Kein Platz für die Zugmaschinen");
+            z._aufgabe = (int)Aufgabe.Abstellen;
         }
         // Das Lager ist zu Beginn schon gefüllt, nach derselben Regel wie später
         for (int i = 0; i < plan.Bestand; i++)
         {
             long termin = _zufall.Zwischen(1_800_000, plan.AbholungBisMs - 4 * 3_600_000) / Uhr.TaktMs;
             var c = Neu(0, termin);
-            int block = BesterBlock(c, 0);
+            int block = BesterBlock(c, 0, out _);
             if (block < 0) throw new InvalidOperationException("Der Bestand passt nicht ins Lager");
             var (bucht, reihe) = FreierPlatz(block, plan.Bloecke[block].BuchtX(plan.Bloecke[block].Buchten - 1), -1, c, 0);
             int lage = Hoehe(block, bucht, reihe);
@@ -133,18 +138,11 @@ public sealed class Hafen
 
     private int Index(int block, int bucht, int reihe, int lage) => (bucht * Block.Reihen + reihe) * _plan.Bloecke[block].Lagen + lage;
 
-    private int HaltBei(int spur, int x, int art)
-    {
-        var l = _plan.Netz.Spuren[spur].Linie;
-        return Math.Abs(x - l.Ort(0).X) + _plan.Arten[art].Mitte;
-    }
-
     private void ZumKran(Fahrzeug z, int kran)
     {
         z._aufgabe = (int)Aufgabe.ZumKran;
         z._kran = kran;
-        var k = _plan.Krane[kran];
-        Verkehr.Schicke(z, k.Spur, HaltBei(k.Spur, k.Uebergabe.X, Hafenplan.Zugmaschine));
+        Verkehr.Schicke(z, _plan.Krane[kran].Spur);
     }
 
     internal void Schritt(long takt)
@@ -152,6 +150,7 @@ public sealed class Hafen
         FuehreSchiffe(takt);
         foreach (var k in _krane) FuehreKran(k, takt);
         FuehreFahrzeuge(takt);
+        TeileStaplerEin(takt);
         foreach (var s in _stapler) FuehreStapler(s, takt);
         Verkehr.Schritt(takt);
     }
@@ -316,7 +315,7 @@ public sealed class Hafen
                 k._ms = k._dauer = 0;
                 if (schiff == null) { k._grund = (int)Grund.AufSchiff; return; }
                 if (schiff._ladung.Count == 0) { k._grund = (int)Grund.KeineArbeit; return; }
-                if (BesterBlock(FindeContainer(schiff._ladung[^1])!, takt) < 0) { k._grund = (int)Grund.LagerVoll; return; }
+                if (BesterBlock(FindeContainer(schiff._ladung[^1])!, takt, out var warum) < 0) { k._grund = (int)warum; return; }
                 k._grund = 0;
                 NimmVor(k, FindeContainer(schiff._ladung[^1])!);
                 Weiter(k, Kranphase.ZumSchiff, Schwenk(k._bucht));
@@ -329,8 +328,8 @@ public sealed class Hafen
                 break;
             case Kranphase.Greifen:
                 var c = FindeContainer(schiff!._ladung[^1])!;
-                int block = BesterBlock(c, takt);
-                if (block < 0) { k._grund = (int)Grund.LagerVoll; k._ms = k._dauer; k._arbeit--; k._warten++; return; }
+                int block = BesterBlock(c, takt, out var voll);
+                if (block < 0) { k._grund = (int)voll; k._ms = k._dauer; k._arbeit--; k._warten++; return; }
                 k._grund = 0;
                 schiff._ladung.RemoveAt(schiff._ladung.Count - 1);
                 _angekuendigt[block]++;
@@ -375,8 +374,9 @@ public sealed class Hafen
                 k._fahrzeug = 0;
                 g._aufgabe = (int)Aufgabe.ZumLager;
                 var ziel = _plan.Bloecke[g._block];
-                Verkehr.Schicke(g, ziel.Spur, HaltBei(ziel.Spur, ziel.BuchtX(FreierPlatz(g._block, ziel.BuchtX(ziel.Buchten - 1), -1, FindeContainer(g._container)!, takt).Bucht), g._art));
-                if (schiff != null && schiff._ladung.Count > 0 && BesterBlock(FindeContainer(schiff._ladung[^1])!, takt) >= 0)
+                int wunsch = ziel.BuchtX(Math.Max(0, FreierPlatz(g._block, ziel.BuchtX(ziel.Buchten / 2), -1, FindeContainer(g._container)!, takt).Bucht));
+                Verkehr.Schicke(g, FreierHalt(_plan.Haltebuchten[g._block], wunsch));
+                if (schiff != null && schiff._ladung.Count > 0 && BesterBlock(FindeContainer(schiff._ladung[^1])!, takt, out _) >= 0)
                 {
                     NimmVor(k, FindeContainer(schiff._ladung[^1])!);
                     Weiter(k, Kranphase.ZumSchiff, Schwenk(k._bucht));
@@ -422,22 +422,24 @@ public sealed class Hafen
     }
 
     /// <summary>
-    /// Der Block für einen neuen Container, oder -1, wenn überall nur noch die Reserve zum Umstapeln frei ist.
+    /// Der Block für einen neuen Container, oder -1, wenn überall nur noch die Reserve zum Umstapeln oder keine Haltebucht frei ist.
     /// Einfach: der leerste. Klug: der mit dem besten Platz, solange dort nicht schon viele anstehen.
     /// </summary>
-    private int BesterBlock(Container c, long takt)
+    private int BesterBlock(Container c, long takt, out Grund warum)
     {
+        warum = Grund.LagerVoll;
         int beste = -1;
         long bestens = long.MaxValue;
         for (int b = 0; b < _plan.Bloecke.Length; b++)
         {
             int frei = Frei(b);
             if (frei <= _plan.Reserve) continue;
+            if (Unterwegs(b) >= _plan.Haltebuchten[b].Length - _plan.LkwJeBlock) { warum = Grund.KeinHalteplatz; continue; }
             long kosten = -frei;
             if (Regel == Stapelregel.Klug)
             {
                 var block = _plan.Bloecke[b];
-                int x = block.BuchtX(block.Buchten - 1);
+                int x = block.BuchtX(block.Buchten / 2);
                 var (bucht, reihe) = FreierPlatz(b, x, -1, c, takt);
                 kosten = Platzkosten(b, bucht, reihe, x, c, takt) + _angekuendigt[b] * Schlange;
                 foreach (var f in Verkehr.Fahrzeuge) if (f.Aufgabe == Aufgabe.Holen && f._block == b) kosten += Schlange;
@@ -449,20 +451,35 @@ public sealed class Hafen
         return beste;
     }
 
+    /// <summary>Container am Haken oder auf Zugmaschinen, die in diesem Block noch eine Haltebucht brauchen.</summary>
+    private int Unterwegs(int block)
+    {
+        int n = 0;
+        foreach (var k in _krane) if (k._container != 0 && FindeContainer(k._container)!._halter == block) n++;
+        foreach (var f in Verkehr.Fahrzeuge) if (f._art == Hafenplan.Zugmaschine && f._container != 0 && f._block == block) n++;
+        return n;
+    }
+
     /// <summary>
     /// Der Platz im Block. Die einfachste Regel nimmt den nächsten freien, hinten zuerst, damit vorn nichts im Weg steht.
     /// Die kluge vergleicht, was jeder Platz später an Umstapeln und Weg kostet.
     /// Für beide gilt: Vorn steht nie mehr als eine Lage höher als hinten. So bleibt jeder freie Platz erreichbar,
     /// und neben der Bucht, die gerade geräumt wird, sind dank der Reserve immer noch mindestens zwei frei.
+    /// Ebenfalls für beide: Nichts kommt auf oder vor einen Container, dessen Lkw schon unterwegs ist, solange im Block etwas anderes frei ist.
+    /// Sonst stellen zwei Reach Stacker, die im selben Block freiräumen, einander die Container immer wieder davor.
+    /// Mit „von“ und „bis“ kommen nur Buchten infrage, die der Reach Stacker gerade erreicht. Bucht -1 heißt: dort ist nichts frei.
     /// </summary>
-    private (int Bucht, int Reihe) FreierPlatz(int block, int x, int ohneBucht, Container c, long takt)
+    private (int Bucht, int Reihe) FreierPlatz(int block, int x, int ohneBucht, Container c, long takt, int von = int.MinValue, int bis = int.MaxValue)
     {
         var b = _plan.Bloecke[block];
         var beste = (Bucht: -1, Reihe: 0);
         long bestens = long.MaxValue;
+        bool woanders = false; // außerhalb der Reichweite ginge es, ohne jemanden zu verstellen
         for (int i = 0; i < b.Buchten; i++)
         {
             if (i == ohneBucht) continue;
+            bool erreicht = b.BuchtX(i) >= von && b.BuchtX(i) <= bis;
+            if (!erreicht && woanders) continue;
             int hinten = Hoehe(block, i, 1), vorn = Hoehe(block, i, 0);
             bool hintenFrei = hinten < b.Lagen, vornFrei = vorn < b.Lagen && vorn <= hinten;
             if (Regel == Stapelregel.Klug)
@@ -470,7 +487,9 @@ public sealed class Hafen
                 for (int r = 0; r < Block.Reihen; r++)
                 {
                     if (!(r == 1 ? hintenFrei : vornFrei)) continue;
-                    long k = Platzkosten(block, i, r, x, c, takt);
+                    bool stoert = Verstellt(block, i, r);
+                    if (!erreicht) { woanders |= !stoert; continue; }
+                    long k = Platzkosten(block, i, r, x, c, takt) + (stoert ? Verboten : 0);
                     if (k >= bestens) continue;
                     bestens = k;
                     beste = (i, r);
@@ -479,12 +498,29 @@ public sealed class Hafen
             }
             int reihe = hintenFrei ? 1 : vornFrei ? 0 : -1;
             if (reihe < 0) continue;
-            long weit = Math.Abs((long)b.BuchtX(i) - x);
+            if (Verstellt(block, i, reihe) && reihe == 1 && vornFrei && !Verstellt(block, i, 0)) reihe = 0;
+            bool imWeg = Verstellt(block, i, reihe);
+            if (!erreicht) { woanders |= !imWeg; continue; }
+            long weit = Math.Abs((long)b.BuchtX(i) - x) + (imWeg ? Verboten : 0);
             if (weit >= bestens) continue;
             bestens = weit;
             beste = (i, reihe);
         }
-        return beste.Bucht >= 0 ? beste : throw new InvalidOperationException("Kein Platz im Block, obwohl einer angekündigt war");
+        return bestens >= Verboten && woanders ? (-1, 0) : beste; // lieber warten, bis der andere Platz erreichbar ist
+    }
+
+    private const long Verboten = 1_000_000_000;
+
+    /// <summary>Stünde ein weiterer Container hier einem im Weg, dessen Lkw schon kommt?</summary>
+    private bool Verstellt(int block, int bucht, int reihe)
+    {
+        int lage = Hoehe(block, bucht, reihe);
+        for (int l = 0; l < lage; l++)
+        {
+            if (FindeContainer(ImStapel(block, bucht, reihe, l))!._lkw != 0) return true;
+            if (reihe == 0 && ImStapel(block, bucht, 1, l) is var h and not 0 && FindeContainer(h)!._lkw != 0) return true;
+        }
+        return false;
     }
 
     // Gewichte der klugen Regel. Einheit ist ungefähr eine Minute, die ein Stapel ungünstig steht.
@@ -540,166 +576,7 @@ public sealed class Hafen
         return oben > c._lage ? FindeContainer(ImStapel(block, c._bucht, c._reihe, oben)) : null;
     }
 
-    // ---------------------------------------------------------------- Stapler
-
-    private void FuehreStapler(Stapler s, long takt)
-    {
-        var b = _plan.Bloecke[s._block];
-        if (s.Phase != Staplerphase.Bereit) s._arbeit++;
-        s._ms += Uhr.TaktMs;
-        if (s._ms < s._dauer) return;
-        switch (s.Phase)
-        {
-            case Staplerphase.Bereit:
-                s._ms = s._dauer = 0;
-                if (!SucheArbeit(s, takt)) { s._grund = (int)Grund.KeineArbeit; return; }
-                s._grund = 0;
-                var (nx, ns) = Stand(s, s._nimmBucht);
-                Losfahren(s, Staplerphase.FahrtLeer, nx, ns, StaplerLeer);
-                break;
-            case Staplerphase.FahrtLeer:
-                (s._x, s._seite) = (s._zielX, s._zielSeite);
-                Weiter(s, Staplerphase.Aufnehmen, Griff(s, s._nimmBucht, s._nimmReihe, -1));
-                break;
-            case Staplerphase.Aufnehmen:
-                var c = FindeContainer(s._container)!;
-                if (s._nimmBucht < 0) Verkehr.Finde(s._fahrzeug)!._container = 0;
-                else _stapel[s._block][Index(s._block, c._bucht, c._reihe, c._lage)] = 0;
-#if PROBE_VERSCHWINDEN
-                if (c._id == 777) { _container.Remove(c); s._phase = 0; return; } // absichtlicher Fehler: Einer fällt vom Haken
-#endif
-                c.Stelle(Ort.Stapler, s._block);
-                if (s._nimmBucht < 0) { Abgeladen(s); }
-                var (zx, zs) = Stand(s, s._setzBucht);
-                Losfahren(s, Staplerphase.FahrtVoll, zx, zs, StaplerVoll);
-                break;
-            case Staplerphase.FahrtVoll:
-                (s._x, s._seite) = (s._zielX, s._zielSeite);
-                Weiter(s, Staplerphase.Absetzen, Griff(s, s._setzBucht, s._setzReihe, 0));
-                break;
-            case Staplerphase.Absetzen:
-                var d = FindeContainer(s._container)!;
-                if (s._setzBucht < 0)
-                {
-                    var lkw = Verkehr.Finde(s._fahrzeug)!;
-                    lkw._container = d._id;
-                    d.Stelle(Ort.Fahrzeug, lkw._id);
-                    d.Erreiche(Station.AufLkw, takt);
-                    lkw._aufgabe = (int)Aufgabe.ZumRand;
-                    Verkehr.Schicke(lkw, d._ausfahrt, _plan.Netz.Spuren[d._ausfahrt].Laenge);
-                }
-                else
-                {
-                    int lage = Hoehe(s._block, s._setzBucht, s._setzReihe);
-                    _stapel[s._block][Index(s._block, s._setzBucht, s._setzReihe, lage)] = d._id;
-                    d.Stelle(Ort.Lager, s._block, s._setzBucht, s._setzReihe, lage);
-                    if (d.Erreicht(Station.ImLager) < 0) _angekuendigt[s._block]--;
-                    else
-                    {
-                        d._umgestapelt++;
-                        s._umgestapelt++;
-                    }
-                    d.Erreiche(Station.ImLager, takt);
-                }
-                s._container = s._fahrzeug = 0;
-                Weiter(s, Staplerphase.Bereit, 0);
-                break;
-        }
-    }
-
-    /// <summary>
-    /// Wer am längsten wartet, kommt zuerst dran. Klug geplant haben Zugmaschinen Vorsprung, weil sonst der Kran steht,
-    /// und in ruhigen Minuten wird schon freigeräumt, was der nächste Lkw abholt.
-    /// </summary>
-    private bool SucheArbeit(Stapler s, long takt)
-    {
-        Fahrzeug? wer = null;
-        foreach (var f in Verkehr.Fahrzeuge)
-        {
-            if (f._block != s._block || f.Aufgabe is not (Aufgabe.ZumLager or Aufgabe.Holen) || !Verkehr.Angekommen(f)) continue;
-            if (wer == null || Seit(f) < Seit(wer) || (Seit(f) == Seit(wer) && f._id < wer._id)) wer = f;
-        }
-        long Seit(Fahrzeug f) => f._seit - (Regel == Stapelregel.Klug && f.Aufgabe == Aufgabe.ZumLager ? Vorsprung : 0);
-        if (wer == null) return Regel == Stapelregel.Klug && takt % 10 == 0 && RaeumeVoraus(s, takt);
-        s._fahrzeug = wer._id;
-        if (wer.Aufgabe == Aufgabe.ZumLager)
-        {
-            s._container = wer._container;
-            (s._nimmBucht, s._nimmReihe) = (-1, 0);
-            (s._setzBucht, s._setzReihe) = FreierPlatz(s._block, FahrzeugX(wer), -1, FindeContainer(wer._container)!, takt);
-            return true;
-        }
-        var c = FindeContainer(wer._bestellt)!;
-        if (ImWeg(c) is { } oben)
-        {
-            Raeume(s, oben, c._bucht, takt);
-            return true;
-        }
-        s._container = c._id;
-        (s._nimmBucht, s._nimmReihe) = (c._bucht, c._reihe);
-        (s._setzBucht, s._setzReihe) = (-1, 0);
-        return true;
-    }
-
-    private const int Vorsprung = 240; // Takte, die eine Zugmaschine einem Lkw voraus ist
-
-    private void Raeume(Stapler s, Container weg, int bucht, long takt)
-    {
-        s._container = weg._id;
-        (s._nimmBucht, s._nimmReihe) = (weg._bucht, weg._reihe);
-        (s._setzBucht, s._setzReihe) = FreierPlatz(s._block, _plan.Bloecke[s._block].BuchtX(weg._bucht), bucht, weg, takt);
-    }
-
-    /// <summary>Der Lkw ist noch unterwegs, sein Container aber verstellt: Dann jetzt schon freiräumen.</summary>
-    private bool RaeumeVoraus(Stapler s, long takt)
-    {
-        foreach (var f in Verkehr.Fahrzeuge)
-        {
-            if (Bestellt(f) == 0 || FindeContainer(f._bestellt) is not { Ort: Ort.Lager } c || c._halter != s._block || ImWeg(c) is not { } oben) continue;
-            Raeume(s, oben, c._bucht, takt);
-            return true;
-        }
-        return false;
-    }
-
-    /// <summary>X der Containermitte eines Fahrzeugs, das auf der Fahrspur eines Blocks steht.</summary>
-    private int FahrzeugX(Fahrzeug f) => _plan.Netz.Spuren[f._spuren[0]].Linie.Ort(f._s - _plan.Arten[f._art].Mitte).X;
-
-    private (int X, int Seite) Stand(Stapler s, int bucht) => bucht < 0 ? (FahrzeugX(Verkehr.Finde(s._fahrzeug)!), 0) : (_plan.Bloecke[s._block].BuchtX(bucht), 1);
-
-    private int Griff(Stapler s, int bucht, int reihe, int dazu) =>
-        StaplerGriffMs + (bucht < 0 ? 0 : (Hoehe(s._block, bucht, reihe) + dazu + reihe) * StaplerLageMs);
-
-    private static void Losfahren(Stapler s, Staplerphase p, int x, int seite, int tempo)
-    {
-        (s._zielX, s._zielSeite) = (x, seite);
-        int dauer = 0;
-        if (x != s._x || seite != s._seite) dauer = 2 * BogenMs + GeradeMs(Math.Abs(x - s._x), tempo);
-        Weiter(s, p, dauer);
-    }
-
-    /// <summary>Dauer der geraden Fahrt zwischen den beiden Bögen, mit Anfahren und Bremsen.</summary>
-    private static int GeradeMs(long weg, int tempo) =>
-        weg < (long)tempo * tempo / StaplerAnzug ? (int)(2 * Karte.Wurzel(weg * 1_000_000 / StaplerAnzug)) : (int)(weg * 1000 / tempo + tempo * 1000L / StaplerAnzug);
-
-    public const int StaplerBogenMs = BogenMs;
-
-    private static void Weiter(Stapler s, Staplerphase p, int dauer)
-    {
-        s._ms = Math.Max(0, s._ms - s._dauer);
-        s._phase = (int)p;
-        s._dauer = dauer;
-    }
-
-    /// <summary>Die Zugmaschine ist leer und fährt zurück zum Kran.</summary>
-    private void Abgeladen(Stapler s)
-    {
-        var z = Verkehr.Finde(s._fahrzeug)!;
-        ZumKran(z, WaehleKran(z));
-        s._fahrzeug = 0;
-    }
-
-    private const int JeKran = 4; // so viele Zugmaschinen passen an einen Kran, ohne die Lagerstraße zu versperren
+    // ----------------------------------------------------------- Zugmaschinen
 
     /// <summary>Container, die der Kran noch an Land bringen muss, sobald oder während sein Schiff liegt.</summary>
     private int Rest(int kran)
@@ -716,17 +593,17 @@ public sealed class Hafen
         return n;
     }
 
-    /// <summary>Der Kran mit Arbeit und den wenigsten Zugmaschinen, bei Gleichstand der nähere.</summary>
+    /// <summary>Der Kran, der noch eine Zugmaschine brauchen kann, oder -1. Unter dem Kran steht eine, dahinter wartet höchstens die nächste.</summary>
     private int WaehleKran(Fahrzeug z)
     {
-        int beste = z._kran;
+        int beste = -1;
         long bestens = long.MaxValue;
         for (int k = 0; k < _krane.Count; k++)
         {
-            int da = Zugeteilt(k, z), rest = Rest(k);
-            long kosten = da * 100_000_000L + Verkehr.Netz.Fahrzeit(z._spuren[0], _plan.Krane[k].Spur);
-            if (da >= rest) kosten += 10_000_000_000L;    // dort wird sie nicht gebraucht
-            if (da >= JeKran) kosten += 100_000_000_000L; // dort ist kein Platz mehr
+            var spur = _plan.Netz.Spuren[_plan.Krane[k].Spur];
+            int da = Zugeteilt(k, z);
+            if (da >= Math.Min(Rest(k), spur.Neben!.Plaetze)) continue;
+            long kosten = da * 100_000_000L + Verkehr.Fahrzeit(z, spur.Id);
             if (kosten >= bestens) continue;
             bestens = kosten;
             beste = k;
@@ -734,12 +611,70 @@ public sealed class Hafen
         return beste;
     }
 
+    /// <summary>Eine leere Zugmaschine fährt zum Kran, wenn dort eine fehlt, sonst auf einen freien Abstellplatz.</summary>
+    private void NaechstesZiel(Fahrzeug z)
+    {
+        z._stapler = -1;
+        int k = WaehleKran(z);
+#if PROBE_ABSTELLEN
+        if (k < 0) k = 0; // absichtlicher Fehler: Sie warten wieder unter dem Kran, auch ohne Schiff
+#endif
+        if (k >= 0) { ZumKran(z, k); return; }
+        z._aufgabe = (int)Aufgabe.Abstellen;
+        Verkehr.Schicke(z, FreierHalt(_plan.Abstellplaetze, _plan.Bloecke[0].ErsteBuchtX));
+    }
+
+    /// <summary>Braucht ein Kran Nachschub, kommt vom Abstellplatz, wer dort am längsten steht. Sonst dreht um, wer erst auf dem Weg dorthin ist.</summary>
+    private void RufeAb()
+    {
+        Fahrzeug? wer = null;
+        long bestens = long.MaxValue;
+        foreach (var f in Verkehr.Fahrzeuge)
+        {
+            if (f.Aufgabe != Aufgabe.Abstellen) continue;
+            long rang = Verkehr.Angekommen(f) ? f._seit : long.MaxValue / 2 + Verkehr.Fahrzeit(f, f._ziel);
+            if (rang >= bestens) continue;
+            bestens = rang;
+            wer = f;
+        }
+        if (wer != null && WaehleKran(wer) is >= 0 and var k) ZumKran(wer, k);
+    }
+
+    /// <summary>Unter diesen Nebenspuren die nächste zu x, die noch niemandem versprochen ist. Steht dort noch jemand, dann nur zur Not. -1 heißt: alle vergeben.</summary>
+    private int FreierHalt(int[] auswahl, int x)
+    {
+        int beste = -1;
+        long bestens = long.MaxValue;
+        foreach (int nr in auswahl)
+        {
+            bool vergeben = false, besetzt = false;
+            foreach (var f in Verkehr.Fahrzeuge)
+            {
+                vergeben |= f._ziel == nr;
+                besetzt |= f._spuren.Contains(nr);
+            }
+            if (vergeben) continue;
+            long kosten = Math.Abs((long)HaltX(nr) - x) + (besetzt ? 1_000_000 : 0);
+            if (kosten >= bestens) continue;
+            bestens = kosten;
+            beste = nr;
+        }
+        return beste;
+    }
+
+    /// <summary>X der Containermitte auf dem vordersten Halt einer Nebenspur.</summary>
+    private int HaltX(int nebenspur)
+    {
+        var s = _plan.Netz.Spuren[nebenspur];
+        return s.Linie.Ort(s.Neben!.Halt - _plan.Arten[Hafenplan.Lkw].Mitte).X;
+    }
+
     // -------------------------------------------------------------- Fahrzeuge
 
     private void FuehreFahrzeuge(long takt)
     {
         if (takt % 10 == 0) BestelleLkw(takt);
-        if (takt % 20 == 0) VerteileUm();
+        if (takt % 4 == 0) RufeAb();
         for (int i = Verkehr.Fahrzeuge.Count - 1; i >= 0; i--)
         {
             var f = Verkehr.Fahrzeuge[i];
@@ -747,7 +682,7 @@ public sealed class Hafen
             switch (f.Aufgabe)
             {
                 case Aufgabe.ZumKran:
-                    f._grund = (int)(_krane[f._kran].Phase != Kranphase.Bereit ? Grund.AufKran : _krane[f._kran].Grund is Grund.LagerVoll ? Grund.AufKran : Grund.AufSchiff);
+                    f._grund = (int)(_krane[f._kran].Phase != Kranphase.Bereit ? Grund.AufKran : _krane[f._kran].Grund is Grund.LagerVoll or Grund.KeinHalteplatz ? Grund.AufKran : Grund.AufSchiff);
                     break;
                 case Aufgabe.ZumTor:
                     f._aufgabe = (int)Aufgabe.AmTor;
@@ -767,10 +702,14 @@ public sealed class Hafen
                     int drin = 0;
                     foreach (var g in Verkehr.Fahrzeuge) if (g.Aufgabe == Aufgabe.Holen && g._block == c._halter) drin++;
                     if (drin >= _plan.LkwJeBlock) break;
+                    int platz = FreierHalt(_plan.Haltebuchten[c._halter], _plan.Bloecke[c._halter].BuchtX(c._bucht));
+                    if (platz < 0) break;
                     f._block = c._halter;
                     f._aufgabe = (int)Aufgabe.Holen;
-                    var b = _plan.Bloecke[f._block];
-                    Verkehr.Schicke(f, b.Spur, HaltBei(b.Spur, b.BuchtX(c._bucht), f._art));
+                    Verkehr.Schicke(f, platz);
+                    break;
+                case Aufgabe.Abstellen:
+                    f._grund = (int)Grund.KeineArbeit;
                     break;
                 case Aufgabe.ZumLager:
                 case Aufgabe.Holen:
@@ -784,19 +723,6 @@ public sealed class Hafen
                     Verkehr.Entferne(f);
                     break;
             }
-        }
-    }
-
-    /// <summary>Steht eine Zugmaschine an einem Kran ohne Schiff, während der andere welche braucht, wechselt sie. Immer die vorderste, hinter ihr käme keine vorbei.</summary>
-    private void VerteileUm()
-    {
-        foreach (var f in Verkehr.Fahrzeuge)
-        {
-            if (f.Aufgabe != Aufgabe.ZumKran || f._container != 0 || !Verkehr.Angekommen(f) || Rest(f._kran) > 0) continue;
-            int k = WaehleKran(f);
-            if (k == f._kran || Zugeteilt(k, f) >= Math.Min(Rest(k), JeKran)) continue;
-            ZumKran(f, k);
-            return;
         }
     }
 

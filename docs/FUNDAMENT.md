@@ -83,6 +83,7 @@
 - Geparkte Fahrzeuge sind Ladung im Lager und kosten keine Rechenzeit.
 - 🧪 **Straßenverkehr rechnet jedes Fahrzeug in jedem Takt** (Rechenart A im Test). Das ist einfach, zeigt echtes Bremsen und Anfahren und kostet bei 2.000 Fahrzeugen und Faktor 30 nur 0,22 % eines Kerns.
 - 🧪 **Niemand fährt in eine Kreuzung, hinter der kein Platz frei ist.** Fahrzeuge ordnen sich rechtzeitig vor dem Abbiegen ein.
+- **Gehalten wird neben der Fahrspur** (seit 2026-12-29, nach Leons Rückmeldung zu Etappe 3). Eine Nebenspur zweigt von der Straße ab und mündet wieder ein: Haltebucht am Lager, Übergabe unter dem Kran, Abstellplatz. Wer ausschert oder einfädelt, meldet das an wie an einer Kreuzung.
 - 🧪 **Warteringe gehören dazu,** auch im gut gebauten Hafen: Im Test waren es bei 2.000 Fahrzeugen 21 bis 26 am Tag. Ein Ring heißt: A wartet auf B, B auf C, C auf A. Das Spiel geht so vor:
   1. **Erkennen:** Es folgt der Kette, wer auf wen wartet.
   2. **Umleiten:** Ein Fahrzeug nimmt einen anderen Weg zum selben Ziel.

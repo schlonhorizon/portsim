@@ -158,17 +158,34 @@ public sealed class Kran
     }
 }
 
-public enum Staplerphase { Bereit, FahrtLeer, Aufnehmen, FahrtVoll, Absetzen }
+/// <summary>Ausrücken, Wechsel und Einrücken führen zu einem anderen Block. Neue Phasen nur hinten anfügen.</summary>
+public enum Staplerphase { Bereit, FahrtLeer, Aufnehmen, FahrtVoll, Absetzen, Ausruecken, Wechsel, Einruecken }
 
-/// <summary>Ein Reach Stacker. Er arbeitet nur in seinem Block und steht immer vor einer Bucht oder vor der Fahrspur.</summary>
+/// <summary>Ein Reach Stacker. Er gehört zum ganzen Terminal und steht immer vor einer Bucht oder vor einer Haltebucht.</summary>
 public sealed class Stapler
 {
-    internal int _block, _phase, _ms, _dauer, _container, _fahrzeug, _grund;
+    internal int _nr, _block, _phase, _ms, _dauer, _container, _fahrzeug, _grund, _wartetAuf;
+    internal int _zielBlock = -1, _gang = -1, _s, _tempo;        // nur beim Wechsel in einen anderen Block
+    internal int _lo, _hi, _zielLo, _zielHi = -1;                // so viel Gasse gehört ihm hier und im Zielblock, von x bis x
+    internal long _wechsel;
+    [NurHilfe] internal Linie? _weg;                             // ergibt sich aus Start, Ziel und Gang
+    [NurHilfe] internal (int Strasse, int Vor, int Nach)[] _querungen = [];
     internal int _x, _seite, _zielX, _zielSeite;                 // Seite 0 zur Fahrspur, 1 zum Stapel
     internal int _nimmBucht, _nimmReihe, _setzBucht, _setzReihe; // Bucht -1 heißt Fahrzeug
     internal long _arbeit, _umgestapelt;
 
+    public int Nr => _nr;
     public int Block => _block;
+    /// <summary>Block, zu dem er gerade fährt, sonst -1.</summary>
+    public int ZielBlock => _zielBlock;
+    public int Gang => _gang;
+    /// <summary>Stelle auf dem <see cref="Hafenplan.Wechselweg"/>.</summary>
+    public int Stelle => _s;
+    public int Tempo => _tempo;
+    /// <summary>So oft hat er den Block gewechselt.</summary>
+    public long Wechsel => _wechsel;
+    /// <summary>Wer im Weg ist: ein Fahrzeug, unter 0 der Reach Stacker Nummer -1 - n, 0 niemand.</summary>
+    public int WartetAuf => _wartetAuf;
     public Staplerphase Phase => (Staplerphase)_phase;
     public int Ms => _ms;
     public int Dauer => _dauer;
@@ -184,6 +201,7 @@ public sealed class Stapler
 
     internal void Zustand(Ablage a)
     {
+        a.Wert(ref _nr);
         a.Wert(ref _block);
         a.Wert(ref _phase);
         a.Wert(ref _ms);
@@ -191,6 +209,16 @@ public sealed class Stapler
         a.Wert(ref _container);
         a.Wert(ref _fahrzeug);
         a.Wert(ref _grund);
+        a.Wert(ref _wartetAuf);
+        a.Wert(ref _zielBlock);
+        a.Wert(ref _gang);
+        a.Wert(ref _s);
+        a.Wert(ref _tempo);
+        a.Wert(ref _lo);
+        a.Wert(ref _hi);
+        a.Wert(ref _zielLo);
+        a.Wert(ref _zielHi);
+        a.Wert(ref _wechsel);
         a.Wert(ref _x);
         a.Wert(ref _seite);
         a.Wert(ref _zielX);
@@ -204,4 +232,4 @@ public sealed class Stapler
     }
 }
 
-public enum Aufgabe { Keine, ZumKran, ZumLager, ZumTor, AmTor, Holen, ZumRand }
+public enum Aufgabe { Keine, ZumKran, ZumLager, ZumTor, AmTor, Holen, ZumRand, Abstellen }

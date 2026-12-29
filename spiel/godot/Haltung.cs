@@ -75,7 +75,7 @@ internal sealed class Haltung
         {
             if (s.Container == 0 || s.Dauer == 0) continue;
             float t = (float)s.Ms / s.Dauer;
-            if (s.Phase == Staplerphase.Aufnehmen && t > 0.5f) Kisten[s.Container] = AmGreifer(Stapler[s.Block]);
+            if (s.Phase == Staplerphase.Aufnehmen && t > 0.5f) Kisten[s.Container] = AmGreifer(Stapler[s.Nr]);
             if (s.Phase == Staplerphase.Absetzen && t > 0.5f)
                 Kisten[s.Container] = s.Setzt.Bucht >= 0
                     ? ImLager(k, h.Plan.Bloecke[s.Block], s.Setzt.Bucht, s.Setzt.Reihe, h.Hoehe(s.Block, s.Setzt.Bucht, s.Setzt.Reihe))
@@ -97,9 +97,8 @@ internal sealed class Haltung
     /// <summary>Punkt auf dem gefahrenen Weg, so viele Meter hinter der Spitze.</summary>
     private static Vector3 Dahinter(Karte k, Verkehr v, Fahrzeug f, float meter)
     {
-        int s = f.Stelle - (int)(meter * 1000), i = 0;
-        while (s < 0 && i + 1 < f.Spuren.Count) s += v.Netz.Spuren[f.Spuren[++i]].Laenge;
-        var l = v.Netz.Spuren[f.Spuren[i]].Linie;
+        var (spur, s) = v.Dahinter(f, (int)(meter * 1000));
+        var l = v.Netz.Spuren[spur].Linie;
         var (x, y) = l.Ort(Math.Max(0, s));
         if (s < 0) // noch nicht ganz auf der Karte
         {
@@ -218,6 +217,25 @@ internal sealed class Haltung
         {
             var o = Aussen(k, (long)(x * 1000), (long)(y * 1000));
             return new Stand(o + Vector3.Up * 0.05f, Blick(new Vector3(rx, 0, -ry)));
+        }
+        if (s.Phase == Staplerphase.Ausruecken)
+        {
+            // Rückwärts aus der Lücke in die Gasse, mit der Nase zum Quergang
+            float x0 = s.Von.X / 1000f, d = h.Plan.Staplergaenge[s.Gang] > s.Von.X ? 1 : -1, q = Quer(s.Von.Seite), w = Sanft(0, 1, ms / dauer) * Mathf.Pi / 2;
+            return (Bild(x0 - d * bogen * (1 - Mathf.Cos(w)), gasse + q * bogen * (1 - Mathf.Sin(w)), d * Mathf.Sin(w), q * Mathf.Cos(w)), nah, Mathf.Lerp(Hoehe(s.Von.Seite), Fahrhoehe, Sanft(0.2f, 1, ms / dauer)));
+        }
+        if (s.Phase == Staplerphase.Wechsel)
+        {
+            var weg = h.Plan.Wechselweg(s.Block, s.Von.X, s.ZielBlock, s.Nach.X, s.Gang);
+            // Die Räder folgen der Linie, das Gerät schaut dorthin, wo es gleich ist
+            var ((x, y), (hx, hy), (vx, vy)) = (weg.Ort(s.Stelle), weg.Ort(Math.Max(0, s.Stelle - 2_500)), weg.Ort(Math.Min(weg.Laenge, s.Stelle + 2_500)));
+            return (Bild(x / 1000f, y / 1000f, vx - hx, vy - hy), nah, Fahrhoehe);
+        }
+        if (s.Phase == Staplerphase.Einruecken)
+        {
+            var dort = h.Plan.Bloecke[s.ZielBlock];
+            float x1 = s.Nach.X / 1000f, d = s.Nach.X > h.Plan.Staplergaenge[s.Gang] ? 1 : -1, q = (s.Nach.Seite == 1 ? 1 : -1) * dort.Seite, w = Sanft(0, 1, ms / dauer) * Mathf.Pi / 2;
+            return (Bild(x1 - d * bogen * (1 - Mathf.Sin(w)), dort.GasseY / 1000f + q * bogen * (1 - Mathf.Cos(w)), d * Mathf.Cos(w), q * Mathf.Sin(w)), nah, Mathf.Lerp(Fahrhoehe, s.Nach.Seite == 1 ? dort.Lagen * Hoch + 0.4f : Fahrhoehe, Sanft(0, 0.8f, ms / dauer)));
         }
         if (s.Phase is Staplerphase.FahrtLeer or Staplerphase.FahrtVoll && dauer > 0)
         {

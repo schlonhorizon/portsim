@@ -232,7 +232,7 @@ public partial class Selbsttest(Haupt haupt) : Node
         foreach (var ziel in new[] { (Sache.Kran, 0), (Sache.Stapler, 0), (Sache.Fahrzeug, haupt.Welt.Hafen.Verkehr.Fahrzeuge[0].Id), (Sache.Container, haupt.Welt.Hafen.Container.First(c => c.Ort == Ort.Lager && haupt.Welt.Hafen.Hoehe(c.Halter, c.Bucht, c.Reihe) == c.Lage + 1).Id) })
         {
             var ort = haupt.Orte()[ziel];
-            haupt.Kamera.Stelle(ort with { Y = 4 }, 60, 20, 50);
+            haupt.Kamera.Stelle(ort with { Y = 4 }, 60, 20, ziel.Item1 == Sache.Container ? 75 : 50); // steil, damit kein höherer Stapel davorsteht
             haupt.Kamera.Sofort();
             await Bilder(3);
             var maus = haupt.Kamera.UnprojectPosition(ort) * GetWindow().ContentScaleFactor;
@@ -253,7 +253,7 @@ public partial class Selbsttest(Haupt haupt) : Node
         haupt.Oberflaeche.HilfeOffen = false;
         haupt.Stufe = 0;
         var h = haupt.Welt.Hafen!;
-        foreach (var (name, art, mindestens, grund) in new[] { ("40-kette-lkw", Sache.Fahrzeug, 4, Grund.Keiner), ("41-kette-lang", Sache.Fahrzeug, 7, Grund.Vordermann), ("42-kette-kran", Sache.Kran, 2, Grund.AufZugmaschine), ("43-kette-schiff", Sache.Schiff, 2, Grund.FahrwasserBesetzt) })
+        foreach (var (name, art, mindestens, grund) in new[] { ("40-kette-lkw", Sache.Fahrzeug, 4, Grund.Keiner), ("41-kette-lang", Sache.Fahrzeug, 5, Grund.Vordermann), ("42-kette-kran", Sache.Kran, 2, Grund.KeinHalteplatz), ("43-kette-schiff", Sache.Schiff, 2, Grund.FahrwasserBesetzt) })
         {
             List<Glied>? kette = null;
             for (int i = 0; kette == null && i < 60_000; i++)
@@ -332,6 +332,8 @@ public partial class Selbsttest(Haupt haupt) : Node
             ("14-block", 13, new(190, 0, 24), 70, 25, 20, false),
             ("15-tor", 13, new(155, 0, -190), 45, 30, 16, false),
             ("16-schiff-von-see", 13, new(155, 0, 139), 130, 20, 8, false),
+            ("18-abstellplatz", 13, new(25, 0, 74), 62, -30, 28, false),
+            ("19-quergang", 13, new(224, 0, 2), 80, 35, 30, false),
             ("17-abend", 18, new(155, 0, 60), 300, 60, 10, false),
             ("30-nacht-uebersicht", 23, new(150, 0, 50), 330, 24, 26, false),
             ("31-nacht-kran", 23, new(155, 6, 118), 85, -40, 14, false),

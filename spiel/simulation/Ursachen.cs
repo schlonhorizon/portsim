@@ -34,7 +34,7 @@ public static class Ursachen
                 Sache.Fahrzeug => Fahrzeug(h, id),
                 Sache.Schiff => Schiff(h, id),
                 Sache.Kran => Kran(h, h.Krane[id]),
-                _ => (h.Stapler[id].Phase == Staplerphase.Bereit ? Grund.KeineArbeit : Grund.Arbeitet, Sache.Nichts, 0),
+                _ => Stapler(h.Stapler[id]),
             };
             kette.Add(new Glied(art, id, grund));
             (art, id) = (naechster, nr);
@@ -43,6 +43,23 @@ public static class Ursachen
     }
 
     private static (Grund, Sache, int) Ende(Grund g) => (g, Sache.Nichts, 0);
+
+    /// <summary>Im Weg stehen kann ein Fahrzeug oder, mit negativer Nummer, ein Reach Stacker.</summary>
+    private static (Grund, Sache, int) Weiter(Grund g, int wer) => wer < 0 ? (g, Sache.Stapler, -1 - wer) : (g, Sache.Fahrzeug, wer);
+
+    private static (Grund, Sache, int) Stapler(Stapler s)
+    {
+        if (s.WartetAuf != 0) return Weiter(s.Grund, s.WartetAuf);
+        return Ende(s.Phase != Staplerphase.Bereit ? Grund.Arbeitet : s.Grund == Grund.Keiner ? Grund.KeineArbeit : s.Grund);
+    }
+
+    /// <summary>Wer sich um das Fahrzeug in der Haltebucht kümmert, schon jetzt oder als Nächstes.</summary>
+    private static (Grund, Sache, int) Kuemmert(Hafen h, Fahrzeug f)
+    {
+        foreach (var s in h.Stapler) if (s.Fahrzeug == f.Id) return (Grund.AufStapler, Sache.Stapler, s.Nr);
+        if (f.Aufgabe == Aufgabe.Holen && h.FindeContainer(Hafen.Bestellt(f)) is { Ort: Ort.Stapler } c) return (Grund.AufStapler, Sache.Stapler, c.Halter);
+        return f.Stapler >= 0 ? (Grund.AufStapler, Sache.Stapler, f.Stapler) : Ende(Grund.Unterwegs);
+    }
 
     private static (Grund, Sache, int) Container(Hafen h, int id)
     {
@@ -68,7 +85,7 @@ public static class Ursachen
     {
         var f = h.Verkehr.Finde(id);
         if (f == null || f.Tempo > 0) return Ende(Grund.Unterwegs);
-        if (f.WartetAuf != 0) return (f.Grund, Sache.Fahrzeug, f.WartetAuf);
+        if (f.WartetAuf != 0) return Weiter(f.Grund, f.WartetAuf);
         switch (f.Grund)
         {
             case Grund.AufKran:
@@ -76,7 +93,9 @@ public static class Ursachen
             case Grund.AufSchiff:
                 return Erwartet(h, f.Kran) is { } s ? (Grund.AufSchiff, Sache.Schiff, s.Id) : Ende(Grund.AufSchiff);
             case Grund.AufStapler:
-                return (Grund.AufStapler, Sache.Stapler, f.Block);
+                return Kuemmert(h, f);
+            case Grund.KeineArbeit:
+                return Ende(Grund.KeineArbeit);
             case Grund.Abfertigung:
                 return Ende(Grund.Abfertigung);
             case Grund.AufEinlass:
@@ -116,6 +135,13 @@ public static class Ursachen
     private static (Grund, Sache, int) Kran(Hafen h, Kran k)
     {
         if (k.Grund == Grund.LagerVoll) return Ende(Grund.LagerVoll);
+        if (k.Grund == Grund.KeinHalteplatz)
+        {
+            Fahrzeug? steht = null; // wer schon am längsten in einer Haltebucht steht
+            foreach (var f in h.Verkehr.Fahrzeuge)
+                if (f.Aufgabe == Aufgabe.ZumLager && (steht == null || (f.Seit > 0 && (steht.Seit == 0 || f.Seit < steht.Seit)))) steht = f;
+            return steht != null ? (Grund.KeinHalteplatz, Sache.Fahrzeug, steht.Id) : Ende(Grund.Arbeitet);
+        }
         if (k.Phase == Kranphase.Bereit) return Erwartet(h, k.Nr) is { Phase: not Schiffsphase.Loeschen } s ? (Grund.AufSchiff, Sache.Schiff, s.Id) : Ende(Grund.AufSchiff);
         if (k.Phase != Kranphase.UeberFahrzeug) return Ende(Grund.Arbeitet);
         // Die nächste leere Zugmaschine. Ist keine zugeteilt, dann die, die am längsten noch beladen steht.
@@ -124,7 +150,7 @@ public static class Ursachen
         foreach (var f in h.Verkehr.Fahrzeuge)
         {
             if (f.Aufgabe != Aufgabe.ZumKran || f.Kran != k.Nr) continue;
-            long w = h.Verkehr.Netz.Fahrzeit(f.Spuren[0], h.Plan.Krane[k.Nr].Spur) - f.Stelle / 1000;
+            long w = h.Verkehr.Fahrzeit(f, h.Plan.Krane[k.Nr].Spur);
             if (w < weit) (weit, z) = (w, f);
         }
         if (z == null)

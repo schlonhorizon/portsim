@@ -55,6 +55,13 @@ internal static class Programm
 
     private static string Inhalt(string datei) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "inhalte", datei));
     internal static Hafenplan Plan(int? startwert = null, Stapelregel? regel = null) => Hafenplan.Lies(Inhalt("haefen/demo.json"), startwert, regel);
+    /// <summary>Ein Takt. Sammeln sich Fahrzeuge an, bricht der Lauf ab: Ein Dauerstau löst sich nicht mehr, und jeder Takt dauert länger als der davor.</summary>
+    internal static void Schritt(Welt welt)
+    {
+        welt.Schritt();
+        if (welt.Hafen?.Verkehr.Fahrzeuge.Count > 80) throw new InvalidOperationException($"Dauerstau: {welt.Hafen.Verkehr.Fahrzeuge.Count} Fahrzeuge auf der Karte, Takt {welt.Uhr.Takt}");
+    }
+
     internal static Welt Neu(int? startwert, Stapelregel regel) => new(Einstellungen.Lies(Inhalt("einstellungen.json")), Karte.Lies(Inhalt("karten/demo.json")), Plan(startwert, regel));
     internal static Welt Neu(string karte = "demo") => new(Einstellungen.Lies(Inhalt("einstellungen.json")), Karte.Lies(Inhalt($"karten/{karte}.json")), Plan());
     private static Welt Leer(string karte = "demo") => new(Einstellungen.Lies(Inhalt("einstellungen.json")), Karte.Lies(Inhalt($"karten/{karte}.json")));
@@ -191,14 +198,14 @@ internal static class Programm
         {
             if (i == 777) welt.Gib(new Befehl(BefehlArt.UhrenabstandSetzen, 7));
             if (i == 31_000) welt.Gib(new Befehl(BefehlArt.MonatslaengeSetzen, 2));
-            welt.Schritt();
+            Schritt(welt);
         }
         var nach = Neu();
         var offen = new Queue<Befehl>(welt.Verlauf);
         while (nach.Uhr.Takt < welt.Uhr.Takt)
         {
             while (offen.TryPeek(out var b) && b.Takt == nach.Uhr.Takt) nach.Gib(offen.Dequeue().Kopie());
-            nach.Schritt();
+            Schritt(nach);
         }
         Pruefe("Nachspielen aus den Befehlen ergibt denselben Hafen", nach.Pruefe().Gesamt == welt.Pruefe().Gesamt && Vergleicher.Unterschied(welt, nach) is null);
     }
@@ -206,7 +213,7 @@ internal static class Programm
     private static void Dateipruefung()
     {
         var welt = Neu();
-        for (int i = 0; i < 1000; i++) welt.Schritt();
+        for (int i = 0; i < 1000; i++) Schritt(welt);
         var m = new MemoryStream();
         Spielstand.Schreibe(welt, "demo", m);
         byte[] heil = m.ToArray();
@@ -234,7 +241,7 @@ internal static class Programm
         {
             string datei = Path.Combine(ordner, "stand.portsim");
             Spielstand.Schreibe(welt, "demo", datei);
-            welt.Schritt();
+            Schritt(welt);
             Spielstand.Schreibe(welt, "demo", datei);
             using var f = File.OpenRead(datei);
             Pruefe("Überschreiben lässt genau eine Datei zurück", Spielstand.Lies(f, Neu).Uhr.Takt == 1001 && Directory.GetFiles(ordner).Length == 1);

@@ -100,6 +100,7 @@ public partial class Hafenbau : Node3D
     {
         Bauer platte = new(), asphalt = new(), spuren = new(), marke = new();
         Color glatt = new(0, 0, 0), spur = new(1, 0, 0), weiss = new(0.80f, 0.80f, 0.76f), gelb = new(0.86f, 0.66f, 0.18f);
+        (float, Color)[] reifen = [(-1.9f, glatt), (-1.35f, spur), (-0.75f, spur), (-0.2f, glatt), (0.2f, glatt), (0.75f, spur), (1.35f, spur), (1.9f, glatt)];
         foreach (var f in _plan.Gelaende.Where(f => !f.Baggern))
         {
             float x0 = f.X0 / 1000f + 1, x1 = f.X1 / 1000f - 1, y0 = _plan.KaiVon.Y / 1000f + 0.4f, y1 = f.Y1 / 1000f - 1;
@@ -121,7 +122,7 @@ public partial class Hafenbau : Node3D
             foreach (float rand in new[] { -halb + 0.25f, halb - 0.25f })
             {
                 var quer = new Vector2(r.Y, -r.X) * rand;
-                Band(marke, [(von.X + quer.X, von.Y + quer.Y), (bis.X + quer.X, bis.Y + quer.Y)], Voll(0.07f, weiss));
+                Randlinie(marke, von + quer, bis + quer, weiss);
             }
             if (s.Beide)
                 for (float m = 0; m + 4 < (bis - von).Length(); m += 12)
@@ -132,13 +133,34 @@ public partial class Hafenbau : Node3D
         }
         foreach (var s in _plan.Netz.Spuren)
         {
+            if (s.Neben is { } neben)
+            {
+                Band(asphalt, Punkte(s.Linie), Voll(2.1f, glatt), 3);
+                if (neben.Von != neben.Nach) Band(spuren, Punkte(s.Linie), reifen, 3); // neben der Straße zeichnet unten ein durchgehender Streifen
+                if (_plan.Krane.Any(k => k.Spur == s.Id)) continue;
+                // Links und rechts vom Stellplatz eine Linie
+                var ((ax, ay), (cx, cy)) = (s.Linie.Ort(neben.Halt + 700), s.Linie.Ort(neben.Halt - 17_000));
+                Vector2 vorn = new(ax / 1000f, ay / 1000f), hinten = new(cx / 1000f, cy / 1000f), seite = (vorn - hinten).Normalized();
+                seite = new Vector2(seite.Y, -seite.X) * 1.95f;
+                foreach (float q in new[] { -1f, 1f }) Band(marke, [(vorn.X + seite.X * q, vorn.Y + seite.Y * q), (hinten.X + seite.X * q, hinten.Y + seite.Y * q)], Voll(0.07f, weiss));
+                continue;
+            }
             if (s.Kreuzung >= 0) { if (!s.Wende) Band(asphalt, Punkte(s.Linie), Voll(2.4f, glatt), 3); continue; }
             // Dunkle Streifen, wo die Reifen laufen
             var weg = Punkte(s.Linie);
             Vector2 ra = new Vector2(weg[^1].X - weg[0].X, weg[^1].Y - weg[0].Y).Normalized() * 6000;
             if (s.Weiter.Length == 0) weg.Add((weg[^1].X + ra.X, weg[^1].Y + ra.Y));
             if (Array.IndexOf(_plan.Zufahrten, s.Id) >= 0) weg.Insert(0, (weg[0].X - ra.X, weg[0].Y - ra.Y));
-            Band(spuren, weg, [(-1.9f, glatt), (-1.35f, spur), (-0.75f, spur), (-0.2f, glatt), (0.2f, glatt), (0.75f, spur), (1.35f, spur), (1.9f, glatt)]);
+            Band(spuren, weg, reifen);
+        }
+        // Haltebuchten liegen auf einem durchgehenden Streifen neben der Straße
+        foreach (var reihe in _plan.Haltebuchten.Concat(_plan.Krane.Select(k => new[] { k.Spur })))
+        {
+            Spur erste = _plan.Netz.Spuren[reihe[0]], letzte = _plan.Netz.Spuren[reihe[^1]];
+            var ((ax, ay), (cx, cy)) = (erste.Linie.Ort(erste.Neben!.EinBis), letzte.Linie.Ort(letzte.Neben!.FreiBis));
+            (float, float)[] streifen = [(ax / 1000f, ay / 1000f), (cx / 1000f, cy / 1000f)];
+            Band(asphalt, streifen, Voll(2.1f, glatt));
+            Band(spuren, streifen, reifen);
         }
         foreach (var b in _plan.Bloecke)
             for (int i = 0; i < b.Buchten; i++)
@@ -148,6 +170,13 @@ public partial class Hafenbau : Node3D
                     Rahmen(marke, x, y, 6.25f, 1.32f, 0.06f, weiss);
                 }
         foreach (var k in _plan.Krane) Rahmen(marke, k.Uebergabe.X / 1000f, k.Uebergabe.Y / 1000f, 8.5f, 2.3f, 0.12f, gelb);
+        // Quergänge der Reach Stacker, mit Lücken an den Lagerstraßen
+        int gasseVon = _plan.Bloecke.Min(b => b.GasseY), gasseBis = _plan.Bloecke.Max(b => b.GasseY);
+        foreach (int g in _plan.Staplergaenge)
+            foreach (float seite in new[] { -6.4f, 6.4f })
+                for (float y = gasseVon / 1000f + 7; y + 2 < gasseBis / 1000f - 7; y += 5)
+                    if (_plan.Bloecke.All(b => Mathf.Abs(_plan.Netz.Spuren[b.Spur].Linie.Ort(0).Y / 1000f - y - 1) > 8))
+                        Band(marke, [(g / 1000f + seite, y), (g / 1000f + seite, y + 2)], Voll(0.08f, gelb));
         var tor = _plan.Netz.Spuren[_plan.TorSpur].Linie.Ort(_plan.TorHalt);
         Band(marke, [(tor.X / 1000f - 1.8f, tor.Y / 1000f - 0.5f), (tor.X / 1000f + 1.8f, tor.Y / 1000f - 0.5f)], Voll(0.25f, weiss));
 
@@ -167,6 +196,25 @@ public partial class Hafenbau : Node3D
                     Modulate = new Color(0.62f, 0.62f, 0.58f), OutlineSize = 0,
                 });
             }
+    }
+
+    /// <summary>Randlinie einer Straße. Wo eine Nebenspur anschließt, ist sie gestrichelt.</summary>
+    private void Randlinie(Bauer marke, Vector2 von, Vector2 bis, Color farbe)
+    {
+        const float schritt = 2;
+        var neben = _plan.Netz.Spuren.Where(s => s.Neben != null).Select(s => Punkte(s.Linie)).ToList();
+        var r = (bis - von).Normalized();
+        float lang = (bis - von).Length(), ab = 0;
+        bool Offen(Vector2 p) => neben.Any(l => l.Zip(l.Skip(1)).Any(t => Geometry2D.GetClosestPointToSegment(p, new(t.First.X, t.First.Y), new(t.Second.X, t.Second.Y)).DistanceSquaredTo(p) < 2.1f * 2.1f));
+        void Strich(float a, float b) { if (b - a > 0.1f) Band(marke, [((von + r * a).X, (von + r * a).Y), ((von + r * b).X, (von + r * b).Y)], Voll(0.07f, farbe)); }
+        if (lang < 1000) // Hafenstraßen. An der langen Straße über die Karte liegt keine Nebenspur
+            for (int i = 0; i * schritt < lang; i++)
+            {
+                if (!Offen(von + r * (i * schritt + schritt / 2))) continue;
+                if (i % 2 == 0) Strich(ab, (i + 1) * schritt); else Strich(ab, i * schritt);
+                ab = (i + 1) * schritt;
+            }
+        Strich(ab, lang);
     }
 
     private int Arme(int knoten) => _plan.Netz.Strassen.Count(s => s.Von == knoten || s.Nach == knoten);
@@ -189,7 +237,7 @@ public partial class Hafenbau : Node3D
         var netz = mast.Netz(lack, _leuchte);
         float mitte = _plan.Netz.Spuren[_plan.TorSpur].Linie.Ort(_plan.TorHalt).X / 1000f + Netz.Spurversatz / 1000f; // Mitte der Zufahrt
         // Am Kai stehen sie außerhalb der Reichweite der Ausleger
-        foreach (var (x, y) in new[] { (1027f, 889f), (1160f, 889f), (1293f, 889f), (1070f, 926f), (1207f, 926f), (1108f, 962f), (1205f, 962f), (1055f, 1025f), (1255f, 1025f), (1095f, 1090f), (1210f, 1090f) })
+        foreach (var (x, y) in new[] { (1027f, 889f), (1160f, 889f), (1293f, 889f), (1070f, 926f), (1237f, 926f), (1085f, 960f), (1165f, 960f), (1008f, 1029f), (1250f, 1029f), (1085f, 1101f), (1215f, 1101f) })
         {
             var o = Ort(x, y);
             AddChild(new MeshInstance3D { Mesh = netz, Position = o });
@@ -219,7 +267,7 @@ public partial class Hafenbau : Node3D
             k.AddChild(l);
             Merke(l, 7);
         }
-        for (int i = 0; i < 6; i++) Laterne(mitte + 6.2f, 1128 + i * 32, 90);
+        for (int i = 0; i < 6; i++) Laterne(mitte + 6.2f, 1136 + i * 30, 90);
         foreach (float x in new[] { -160f, -100, -40, 40, 100, 160 }) Laterne(mitte + x, 1306.2f, 0);
 
         var tor = _plan.Netz.Spuren[_plan.TorSpur].Linie.Ort(_plan.TorHalt);
@@ -239,7 +287,7 @@ public partial class Hafenbau : Node3D
         haus.Kasten(Ort(mitte - 4.75f, tor.Y / 1000f - 1.6f, 0.6f), new Vector3(0.4f, 1.2f, 0.5f), new Color(0.80f, 0.60f, 0.12f));
 
         // Betriebsgebäude: zwei Geschosse, abends brennt in einigen Fenstern Licht
-        var h = Ort(mitte - 41, 1124);
+        var h = Ort(mitte - 41, 1132);
         Color putz = new(0.70f, 0.68f, 0.62f), dach = new(0.30f, 0.31f, 0.32f), glas = new(0.10f, 0.14f, 0.17f);
         haus.Kasten(h + Vector3.Up * 3.5f, new Vector3(34, 7, 11), putz);
         haus.Kasten(h + Vector3.Up * 7.15f, new Vector3(34.6f, 0.3f, 11.6f), dach);
