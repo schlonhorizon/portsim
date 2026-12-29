@@ -9,12 +9,16 @@ namespace Portsim.Simulation;
 /// </summary>
 public sealed partial class Verkehr
 {
+    [NurHilfe] private (int Alt, int Neu)[] _teile = []; // je Paar: Diese neue Straße liegt, wo früher jene war
+
     private const int Umzugsspiel = 1_000; // so weit darf eine Fahrspur nach dem Umbau daneben liegen
 
     /// <summary>Wirft einen <see cref="Baufehler"/>, wenn jemand auf einer Straße steht, die es nicht mehr gibt, oder nicht mehr ans Ziel käme.</summary>
     /// <param name="stapler">Alte Nummer eines Reach Stackers zu seiner neuen.</param>
-    internal void ZieheUm(Hafenplan plan, int[] stapler)
+    /// <param name="teile">Straßen, die geteilt oder wieder zusammengesetzt wurden.</param>
+    internal void ZieheUm(Hafenplan plan, int[] stapler, (int Alt, int Neu)[] teile)
     {
+        _teile = teile;
         var neu = plan.Netz;
         var kam = new List<bool>();
         foreach (var f in _fahrzeuge) kam.Add(Fahrzeit(f, f._ziel) != int.MaxValue);
@@ -108,16 +112,25 @@ public sealed partial class Verkehr
             return nr < 0 ? null : (nr, f._halt == n.Halt ? neu.Spuren[nr].Neben!.Halt : f._halt);
         }
         if (!z.ZumRand || f._halt != z.Laenge) return Wo(neu, z, f._halt);
-        int raus = Ausfahrt(neu, z.Name);
+        int raus = Ausfahrt(neu, z.Name, _teile);
         return raus < 0 ? null : (raus, neu.Spuren[raus].Laenge);
     }
 
     /// <summary>Das letzte Stück dieser Straße vor dem Kartenrand, oder -1.</summary>
-    internal static int Ausfahrt(Netz neu, Spurname name)
+    internal static int Ausfahrt(Netz neu, Spurname name, (int Alt, int Neu)[] teile)
     {
-        foreach (var s in neu.Spuren) if (s.ZumRand && s.Name == name) return s.Id;
+        foreach (var s in neu.Spuren) if (s.ZumRand && Verwandt(name, s.Name, teile)) return s.Id;
         return -1;
     }
+
+    /// <summary>Derselbe Name, oder nur deshalb ein anderer, weil die Straße inzwischen geteilt oder zusammengesetzt wurde?</summary>
+    private static bool Verwandt(Spurname alt, Spurname neu, (int Alt, int Neu)[] teile)
+    {
+        if (alt.Art != neu.Art || alt.B != neu.B || alt.D != neu.D) return false;
+        return alt == neu || alt.Art != 3 && Dasselbe(alt.A, neu.A, teile) && (alt.Art == 1 || Dasselbe(alt.C, neu.C, teile));
+    }
+
+    private static bool Dasselbe(int alt, int neu, (int Alt, int Neu)[] teile) => alt == neu || Array.IndexOf(teile, (alt, neu)) >= 0;
 
     private static int Nebenspur(Netz neu, Spurname name)
     {
@@ -125,23 +138,23 @@ public sealed partial class Verkehr
         return -1;
     }
 
-    private static int Weg(Netz neu, Spur von, Spurname name)
+    private int Weg(Netz neu, Spur von, Spurname name)
     {
-        foreach (int w in von.Weiter) if (neu.Spuren[w].Name == name) return w;
+        foreach (int w in von.Weiter) if (Verwandt(name, neu.Spuren[w].Name, _teile)) return w;
         return -1;
     }
 
     private static bool Gleich((int X, int Y) a, (int X, int Y) b) => Linie.Abstand(a.X, a.Y, b.X, b.Y) < Umzugsspiel;
 
     /// <summary>Wo diese Stelle im neuen Netz liegt. Null, wenn es dort diese Fahrbahn nicht mehr gibt.</summary>
-    private static (int Spur, int Stelle)? Wo(Netz neu, Spur alt, int stelle)
+    private (int Spur, int Stelle)? Wo(Netz neu, Spur alt, int stelle)
     {
         var p = alt.Linie.Ort(stelle);
         (int, int)? beste = null;
         int nah = Umzugsspiel;
         foreach (var s in neu.Spuren)
         {
-            if (!Passt(alt.Name, s.Name)) continue;
+            if (!Passt(alt.Name, s.Name, _teile)) continue;
             if (s.Name == alt.Name && s.Laenge == alt.Laenge && s.Linie.Punkt(0) == alt.Linie.Punkt(0) && s.Linie.Punkt(s.Linie.Punkte - 1) == alt.Linie.Punkt(alt.Linie.Punkte - 1)) return (s.Id, stelle);
             var (hier, weit) = s.Linie.Fuss(p.X, p.Y);
             if (weit >= nah) continue;
@@ -151,11 +164,11 @@ public sealed partial class Verkehr
     }
 
     /// <summary>Dieselbe Fahrbahn? Geradeaus durch eine Kreuzung gehört zur Straße, denn die Kreuzung kann neu sein oder verschwinden.</summary>
-    private static bool Passt(Spurname a, Spurname b)
+    private static bool Passt(Spurname a, Spurname b, (int Alt, int Neu)[] teile)
     {
-        if (a == b) return true;
+        if (Verwandt(a, b, teile)) return true;
         static bool Geradeaus(Spurname n) => n.Art == 2 && n.A == n.C && n.B == n.D;
-        return a.A == b.A && a.B == b.B && (a.Art == 1 && Geradeaus(b) || b.Art == 1 && Geradeaus(a));
+        return Dasselbe(a.A, b.A, teile) && a.B == b.B && (a.Art == 1 && Geradeaus(b) || b.Art == 1 && Geradeaus(a));
     }
 
     /// <summary>Fährt oder steht jemand auf diesem Bauwerk, oder ist er schon dorthin unterwegs?</summary>

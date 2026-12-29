@@ -13,9 +13,11 @@ public partial class Bauzeichnung : Node3D
     /// <param name="Vorschau">Null, solange noch Punkte fehlen oder die Antwort aussteht.</param>
     /// <param name="Reichweiten">Zeigt, wie weit die Greiferkrane reichen.</param>
     /// <param name="Werk">Bauwerk, das hervorgehoben wird: was im Weg ist oder was abgerissen würde.</param>
-    public sealed record Entwurf(List<(int X, int Y)> Linie, Vorschau? Vorschau, string Masse, string Fang, bool Gefangen, int Werk, bool Pfeile, bool Reichweiten);
+    /// <param name="Abschnitt">Nur dieses Straßenstück des Bauwerks hervorheben, -1 heißt: alles.</param>
+    /// <param name="Hilfen">Hilfslinien: von dem, woran der Zeiger ausgerichtet ist, bis zu ihm.</param>
+    public sealed record Entwurf(List<(int X, int Y)> Linie, Vorschau? Vorschau, string Masse, string Fang, bool Gefangen, int Werk, bool Pfeile, bool Reichweiten, int Abschnitt, List<((int X, int Y) Von, (int X, int Y) Bis)> Hilfen);
 
-    private static readonly Color Geht = new(0.55f, 0.82f, 1f), Nicht = new(1f, 0.66f, 0.15f), Ruhig = new(0.92f, 0.94f, 0.95f);
+    private static readonly Color Geht = new(0.55f, 0.82f, 1f), Nicht = new(1f, 0.66f, 0.15f), Ruhig = new(0.92f, 0.94f, 0.95f), Hilfe = new(0.98f, 0.93f, 0.62f);
 
     private readonly MeshInstance3D _bild = new() { CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
     private readonly StandardMaterial3D _farbe = new()
@@ -69,7 +71,7 @@ public partial class Bauzeichnung : Node3D
     }
 
     private static bool Gleich(Entwurf? a, Entwurf? b) =>
-        a == b || a != null && b != null && a.Vorschau == b.Vorschau && a.Masse == b.Masse && a.Fang == b.Fang && a.Gefangen == b.Gefangen && a.Werk == b.Werk && a.Pfeile == b.Pfeile && a.Reichweiten == b.Reichweiten && a.Linie.SequenceEqual(b.Linie);
+        a == b || a != null && b != null && a.Vorschau == b.Vorschau && a.Masse == b.Masse && a.Fang == b.Fang && a.Gefangen == b.Gefangen && a.Werk == b.Werk && a.Pfeile == b.Pfeile && a.Reichweiten == b.Reichweiten && a.Abschnitt == b.Abschnitt && a.Hilfen.SequenceEqual(b.Hilfen) && a.Linie.SequenceEqual(b.Linie);
 
     private static Bauwerk? Finde(Hafenplan plan, int nr)
     {
@@ -82,8 +84,13 @@ public partial class Bauzeichnung : Node3D
         bool schlecht = v.Vorschau is { Grund.Length: > 0 };
         if (v.Reichweiten) foreach (var k in _plan.Krane) if (k.Greifer) Reichweite(k, Ruhig);
         var farbe = schlecht ? Nicht : Geht;
-        if (v.Werk != 0 && Finde(_plan, v.Werk) is { } weg) Umriss(_plan, weg, Nicht, gefuellt: true);
+        if (v.Werk != 0 && Finde(_plan, v.Werk) is { } weg) Umriss(_plan, weg, Nicht, gefuellt: true, abschnitt: v.Abschnitt);
         if (v.Vorschau?.Plan is { } plan && Finde(plan, v.Vorschau.Nr) is { } neu) Umriss(plan, neu, farbe, gefuellt: true);
+        foreach (var (von, bis) in v.Hilfen)
+        {
+            Strich(von, bis, Hilfe, 0.55f, gestrichelt: true);
+            Ring(von, 5, Hilfe);
+        }
         // Geht es nicht, ist die Linie gestrichelt. So sagt es nicht nur die Farbe.
         for (int i = 0; i + 1 < v.Linie.Count; i++)
         {
@@ -169,10 +176,10 @@ public partial class Bauzeichnung : Node3D
         for (int i = 0; i + 2 < d.Length; i += 3) Dreieck(Ort(ecken[d[i]]), Ort(ecken[d[i + 1]]), Ort(ecken[d[i + 2]]), f);
     }
 
-    private void Umriss(Hafenplan plan, Bauwerk w, Color f, bool gefuellt = false, bool gestrichelt = false)
+    private void Umriss(Hafenplan plan, Bauwerk w, Color f, bool gefuellt = false, bool gestrichelt = false, int abschnitt = -1)
     {
         var formen = new List<IReadOnlyList<(int X, int Y)>>();
-        foreach (var k in plan.Koerper) if (k.Werk == w.Nr) formen.Add(k.Ecken);
+        foreach (var k in plan.Koerper) if (k.Werk == w.Nr && (abschnitt < 0 || k.Nr == abschnitt)) formen.Add(k.Ecken);
         foreach (var t in plan.Terminals) if (t.Werk == w.Nr) formen.Add(t.Rand);
         foreach (var k in plan.Kais) if (k.Werk == w.Nr) formen.Add([k.Von, k.Bis, k.Achse.Ab(k.Bis, 0, 14_000), k.Achse.Ab(k.Von, 0, 14_000)]);
         // Geräte haben keine Grundfläche, sie sind an ihrem Bauplatz zu sehen

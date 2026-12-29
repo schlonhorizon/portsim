@@ -126,7 +126,11 @@ public partial class Haupt : Node3D
         {
             if (r.Grund != Bau.Ergebnis?.Grund) Oberflaeche.Melde(r.Grund, problem: true);
         }
-        else if (r.Befehl.Art == BefehlArt.Abreissen && Welt.FindeWerk(r.Befehl.Wert) is { } noch) Oberflaeche.Melde($"{noch.Name} ist vorgemerkt und wird erst geleert.");
+        else if (r.Befehl.Art == BefehlArt.Abreissen && Welt.FindeWerk(r.Befehl.Wert) is { } noch)
+        {
+            if (noch.Abriss) Oberflaeche.Melde($"{noch.Name} ist vorgemerkt und wird erst geleert.");
+            else if (Welt.Werke[^1] is { Art: Werkart.Strasse, Abriss: true } || Welt.Werke[^2] is { Art: Werkart.Strasse, Abriss: true }) Oberflaeche.Melde("Der Abschnitt verschwindet, sobald dort niemand mehr fährt.");
+        }
         Bau.Ausgefuehrt(r);
     }
 
@@ -292,7 +296,8 @@ public partial class Haupt : Node3D
     private (int Nr, ulong Ab) _gefragt;
 
     /// <summary>Reißt etwas ab oder behält es doch. Ein Terminal, in dem etwas steht, geht erst beim zweiten Mal: Daran hängt der halbe Hafen.</summary>
-    public void Reisse(Bauwerk w)
+    /// <param name="stelle">Von einer Straße nur der Abschnitt an dieser Stelle.</param>
+    public void Reisse(Bauwerk w, (int X, int Y)? stelle = null)
     {
         int inhalt = w is { Art: Werkart.Terminal, Abriss: false } ? Welt.Hafen!.Plan.Inhalt(w.Nr).Count : 0;
         ulong jetzt = Time.GetTicksMsec();
@@ -303,7 +308,7 @@ public partial class Haupt : Node3D
             return;
         }
         _gefragt = default;
-        Welt.Gib(new Befehl(w.Abriss ? BefehlArt.Behalten : BefehlArt.Abreissen, w.Nr));
+        Welt.Gib(new Befehl(w.Abriss ? BefehlArt.Behalten : BefehlArt.Abreissen, w.Nr, zahlen: stelle is { } p && w is { Art: Werkart.Strasse, Abriss: false } ? [p.X, p.Y] : null));
     }
 
     public void ReisseGewaehltes()

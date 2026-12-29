@@ -34,7 +34,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         new("Lichtmast", Werkart.Licht, 0, "Beleuchtet eine große Fläche.", "Klicke, wo der Mast stehen soll."),
         new("Laterne", Werkart.Licht, 1, "Beleuchtet eine Straße. Der Arm zeigt zur nächsten.", "Klicke neben eine Straße."),
         new("Gebäude", Werkart.Gebaeude, 0, "Das Betriebsgebäude. Es dient nur der Gestaltung.", "Klicke, wo es stehen soll."),
-        new("Abreißen", 0, 0, "Leeres verschwindet sofort, alles andere wird erst geleert.", "Klicke an, was weg soll."),
+        new("Abreißen", 0, 0, "Leeres verschwindet sofort, alles andere wird erst geleert. Eine ganze Straße: anklicken und Entf.", "Klicke an, was weg soll. Bei Straßen ist es das Stück zwischen zwei Kreuzungen."),
     ];
 
     private const int Kreuzung = Netz.Kreuzungsradius, Kranstrasse = 32_000, Haldenstrasse = 88_000, Lagerstrassen = 62_000;
@@ -44,6 +44,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
     private (string Text, bool Da) _fang;
     private Achse? _bezug;                       // gegen diese Richtung wird der Winkel angezeigt
     private ((int X, int Y) A, (int X, int Y) B)? _strasse; // gerades Straßenstück, an dem gerade gezogen wird
+    private readonly List<((int X, int Y) Von, (int X, int Y) Bis)> _hilfen = new(); // woran der Zeiger gerade ausgerichtet ist
     private Vector2 _maus, _rechtsAb;
     private bool _mausDa;
     private const ulong Hakt = 400;              // ms
@@ -132,6 +133,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         if (haupt.Bodenstelle(_maus, art is Werkart.Kaimauer or Werkart.Kran) is not { } m) return;
         var plan = haupt.Welt.Hafen!.Plan;
         (_fang, _zeiger, _bezug) = (default, m, null);
+        _hilfen.Clear();
         bool frei = Input.IsKeyPressed(Key.Ctrl) || !Einrasten;
         switch (art)
         {
@@ -174,7 +176,23 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
     {
         if (Naechste(m, reichweite) is not { } s) return;
         var l = new Linie([s.A, s.B]);
-        (_zeiger, _fang) = (l.Ort(Math.Clamp(Runde(l.Fuss(m.X, m.Y).Stelle, 1_000), Kreuzung, l.Laenge - Kreuzung)), ("", true));
+        int stelle = Math.Clamp(Runde(l.Fuss(m.X, m.Y).Stelle, 1_000), Kreuzung, l.Laenge - Kreuzung);
+        (_zeiger, _fang) = (l.Ort(stelle), ("", true));
+        if (Input.IsKeyPressed(Key.Ctrl) || !Einrasten || Gewaehlt!.Art is not (Werkart.Containerlager or Werkart.Halde or Werkart.Abstellplatz)) return;
+        // Auf gleicher Höhe mit den Enden der Lager gegenüber und daneben
+        var laengs = Achse.Von(s.A, s.B);
+        int nah = 2 * Reichweite;
+        foreach (var b in haupt.Welt.Hafen!.Plan.Bloecke)
+            foreach (int x in new[] { b.VonX, b.BisX })
+            {
+                var p = b.Achse.Welt(x, b.FahrspurY);
+                int hier = laengs.Hier((long)p.X - s.A.X, (long)p.Y - s.A.Y).X;
+                if (!b.Achse.Parallel(laengs) || Math.Abs(hier - stelle) >= nah || hier < Kreuzung || hier > l.Laenge - Kreuzung || Weit(p, m) > 400_000) continue;
+                nah = Math.Abs(hier - stelle);
+                (_zeiger, _fang) = (laengs.Ab(s.A, hier, 0), ($"Auf gleicher Höhe wie {b.Name}", true));
+                _hilfen.Clear();
+                _hilfen.Add((p, _zeiger));
+            }
     }
 
     /// <summary>Lager und Abstellplätze werden an einer Straße entlang aufgezogen, in ganzen Buchten.</summary>
@@ -299,6 +317,76 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
             if (_punkte.Count > 0 && Weit(p, _punkte[^1]) < 1_000) continue;
             (nah, _zeiger, _fang) = (weit, p, (text, true));
         }
+        if (!_fang.Da) RichteAus(plan, m, art, strahl);
+    }
+
+    /// <summary>
+    /// Hilfslinien: Von jedem Punkt in der Nähe geht es gedacht geradeaus und im rechten Winkel weiter. Kommt der Zeiger auf so eine Linie, bleibt er dort,
+    /// am liebsten da, wo sie den geraden Winkel schneidet oder zwei von ihnen einander. So schließt sich ein Viereck genau, ohne dass jemand Längen vergleicht.
+    /// </summary>
+    private void RichteAus(Hafenplan plan, (int X, int Y) m, Werkart art, (Achse Richtung, (int X, int Y) Ab)? strahl)
+    {
+        const int weitester = 700_000;
+        var linien = new List<((int X, int Y) Punkt, Achse Richtung, long Weit)>();
+        void Punkt((int X, int Y) p, Achse r)
+        {
+            if (Weit(p, m) is < 3_000 or > weitester || _punkte.Count > 0 && Weit(p, _punkte[^1]) < 1_000) return;
+            foreach (var a in new[] { r, r.Links })
+            {
+                long quer = Math.Abs(a.Hier((long)m.X - p.X, (long)m.Y - p.Y).Y);
+                if (quer < 3 * Reichweite) linien.Add((p, a, quer));
+            }
+        }
+        for (int i = 0; i + 1 < _punkte.Count; i++) Punkt(_punkte[i], Achse.Von(_punkte[i], _punkte[i + 1]));
+        foreach (var (a, b) in Geraden().Concat(plan.Kais.Select(k => (k.Von, k.Bis))))
+        {
+            var r = Achse.Von(a, b);
+            Punkt(a, r);
+            Punkt(b, r);
+        }
+        if (art == Werkart.Terminal)
+            foreach (var t in plan.Terminals) for (int i = 0; i < t.Rand.Length; i++) { var r = Achse.Von(t.Rand[i], t.Rand[(i + 1) % t.Rand.Length]); Punkt(t.Rand[i], r); Punkt(t.Rand[(i + 1) % t.Rand.Length], r); }
+
+        // Kandidaten: Schnitt mit dem geraden Winkel, Schnitt zweier Hilfslinien, sonst der Fußpunkt auf einer
+        (int X, int Y)? beste = null;
+        double bestens = double.MaxValue;
+        List<(int X, int Y)> von = [];
+        void Nimm((int X, int Y) p, double malus, params (int X, int Y)[] punkte)
+        {
+            double weit = Weit(p, m);
+            if (weit > Reichweite * (malus > 0 ? 0.6 : 1.3) || _punkte.Count > 0 && Weit(p, _punkte[^1]) < 1_000) return;
+            // Liegen mehrere fast gleich gut, zählt der nähere Bezugspunkt: Seine Linie ist am leichtesten zu sehen
+            double kosten = weit + malus * Reichweite + punkte.Sum(q => (double)Weit(q, p)) * 0.002;
+            if (kosten >= bestens) return;
+            (bestens, beste, von) = (kosten, p, [.. punkte]);
+        }
+        if (strahl is { } st)
+        {
+            foreach (var (p, r, _) in linien) if (Treffpunkt(st.Ab, st.Richtung, p, r) is { } s && st.Richtung.Hier((long)s.X - st.Ab.X, (long)s.Y - st.Ab.Y).X > 1_000) Nimm(s, 0, p);
+        }
+        else
+        {
+            var nahe = linien.OrderBy(l => l.Weit).Take(12).ToArray();
+            foreach (var (p, r, _) in nahe)
+            {
+                Nimm(r.Ab(p, r.Hier((long)m.X - p.X, (long)m.Y - p.Y).X, 0), 1, p);
+                foreach (var (q, t, _) in nahe) if (p != q && Treffpunkt(p, r, q, t) is { } s) Nimm(s, 0, p, q);
+            }
+        }
+        if (beste is not { } ziel) return;
+        _zeiger = ziel;
+        _fang = (von.Exists(p => _punkte.Count > 0 && p == _punkte[0]) ? "Auf einer Linie mit dem Anfang" : von.Count > 1 ? "Auf zwei Linien zugleich" : "Auf einer Linie", true);
+        foreach (var p in von) _hilfen.Add((p, ziel));
+    }
+
+    /// <summary>Wo sich zwei unendlich lange Linien schneiden. Null, wenn sie fast gleich laufen.</summary>
+    private static (int X, int Y)? Treffpunkt((int X, int Y) p, Achse a, (int X, int Y) q, Achse b)
+    {
+        double nenner = (double)a.Ex * b.Ey - (double)a.Ey * b.Ex;
+        if (Math.Abs(nenner) < 0.05e12) return null;
+        double t = (((double)q.X - p.X) * b.Ey - ((double)q.Y - p.Y) * b.Ex) / nenner;
+        double x = p.X + t * a.Ex, y = p.Y + t * a.Ey;
+        return Math.Abs(x) > 5e6 || Math.Abs(y) > 5e6 ? null : ((int)Math.Round(x), (int)Math.Round(y));
     }
 
     /// <summary>Richtung des letzten Stücks. Gibt es noch keins, die der Straße oder Mauer, an der es losgeht.</summary>
@@ -322,12 +410,6 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         if (art == Werkart.Terminal)
         {
             foreach (var t in plan.Terminals) for (int i = 0; i < t.Rand.Length; i++) yield return (t.Rand[i], t.Rand[(i + 1) % t.Rand.Length], t.Name, false);
-            // Auf der Höhe der ersten Ecke: So schließt sich ein Rechteck genau
-            if (_punkte.Count >= 2)
-            {
-                var r = Achse.Von(_punkte[0], _punkte[1]);
-                yield return (r.Ab(_punkte[0], 0, -2_000_000), r.Ab(_punkte[0], 0, 2_000_000), "In einer Linie mit der ersten Ecke", false);
-            }
         }
         foreach (var k in plan.Kais)
         {
@@ -397,7 +479,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         var w = Gewaehlt!;
         if (w.Art == 0)
         {
-            if (Unter() is { } weg) haupt.Reisse(weg);
+            if (Unter() is { } weg) haupt.Reisse(weg, haupt.Bodenstelle(_maus));
             return;
         }
         if (haupt.Bodenstelle(_maus) == null) return;
@@ -442,7 +524,13 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         if (haupt.Welt?.Hafen is not { } h) return;
         if (Gewaehlt == null) { zeichnung.Vorhaben = null; return; }
         Ziele();
-        if (Gewaehlt.Art == 0) { zeichnung.Vorhaben = new Bauzeichnung.Entwurf([], null, "", "", false, Unter()?.Nr ?? 0, false, false); return; }
+        if (Gewaehlt.Art == 0)
+        {
+            var weg = Unter();
+            int abschnitt = weg is { Art: Werkart.Strasse, Fest: false } && haupt.Bodenstelle(_maus) is { } wo ? h.Plan.Abschnitt(weg.Nr, wo) : -1;
+            zeichnung.Vorhaben = new Bauzeichnung.Entwurf([], null, "", "", false, weg?.Nr ?? 0, false, false, abschnitt, []);
+            return;
+        }
         if (h.Plan != _stand) (_stand, _gefragt) = (h.Plan, null);
         var zahlen = Zahlen();
         if (_rechnet is { IsCompleted: true })
@@ -458,7 +546,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         }
         List<(int X, int Y)> linie = [.. _punkte];
         if (_mausDa) linie.Add(_zeiger);
-        zeichnung.Vorhaben = new Bauzeichnung.Entwurf(linie, zahlen == null ? null : _vorschau, Masse(), _fang.Text ?? "", _fang.Da, _vorschau?.ImWeg ?? 0, zahlen != null && Einbahn && Gewaehlt.Art == Werkart.Strasse, Gewaehlt.Art == Werkart.Halde);
+        zeichnung.Vorhaben = new Bauzeichnung.Entwurf(linie, zahlen == null ? null : _vorschau, Masse(), _fang.Text ?? "", _fang.Da, _vorschau?.ImWeg ?? 0, zahlen != null && Einbahn && Gewaehlt.Art == Werkart.Strasse, Gewaehlt.Art == Werkart.Halde, -1, [.. _hilfen]);
     }
 
     /// <summary>Länge und Winkel des Stücks, das gerade gezogen wird.</summary>

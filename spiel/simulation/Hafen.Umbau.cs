@@ -140,14 +140,15 @@ public sealed partial class Hafen
     // ------------------------------------------------------------------ Umzug
 
     /// <summary>Derselbe Betrieb in einem neuen Plan. Der alte bleibt, wie er ist, falls ein <see cref="Baufehler"/> dazwischenkommt.</summary>
-    internal Hafen Umgezogen(Hafenplan neu)
+    /// <param name="teile">Straßen, die dabei geteilt oder wieder zusammengesetzt werden.</param>
+    internal Hafen Umgezogen(Hafenplan neu, (int Alt, int Neu)[]? teile = null)
     {
         var m = new MemoryStream();
         Zustand(new Schreiber(m));
         m.Position = 0;
         var h = Leer(_plan);
         h.Zustand(new Leser(m));
-        h.ZieheUm(neu);
+        h.ZieheUm(neu, teile ?? []);
         return h;
     }
 
@@ -162,7 +163,7 @@ public sealed partial class Hafen
         return wo;
     }
 
-    private void ZieheUm(Hafenplan neu)
+    private void ZieheUm(Hafenplan neu, (int Alt, int Neu)[] teile)
     {
         var alt = _plan;
         int[] block = Nummern(alt.Bloecke.Length, neu.Bloecke.Length, i => alt.Bloecke[i].Werk, i => neu.Bloecke[i].Werk), halde = Nummern(alt.Halden.Length, neu.Halden.Length, i => alt.Halden[i].Werk, i => neu.Halden[i].Werk);
@@ -170,7 +171,7 @@ public sealed partial class Hafen
         int Lager(int nr) => nr < 0 ? -1 : nr < block.Length ? block[nr] : nr - block.Length < halde.Length && halde[nr - block.Length] >= 0 ? neu.Lager(halde[nr - block.Length]) : -1;
         int Raus(int spur, int id)
         {
-            int nr = spur < alt.Netz.Spuren.Count ? Verkehr.Ausfahrt(neu.Netz, alt.Netz.Spuren[spur].Name) : -1;
+            int nr = spur < alt.Netz.Spuren.Count ? Verkehr.Ausfahrt(neu.Netz, alt.Netz.Spuren[spur].Name, teile) : -1;
             return nr >= 0 ? nr : neu.Ausfahrten[id % neu.Ausfahrten.Length];
         }
 
@@ -179,7 +180,7 @@ public sealed partial class Hafen
             var f = Verkehr.Fahrzeuge[i];
             if (f._werk != 0 && !Array.Exists(neu.Zugmaschinen, z => z.Werk == f._werk)) Verkehr.Entferne(f);
         }
-        Verkehr.ZieheUm(neu, stapler);
+        Verkehr.ZieheUm(neu, stapler, teile);
         foreach (var f in Verkehr.Fahrzeuge)
         {
             f._block = Lager(f._block);
@@ -298,7 +299,7 @@ public sealed partial class Hafen
                 foreach (var (g, q) in alt.Verbindungen(vorher, ziel)) if (g == s._gang) frueher = q;
                 foreach (var (g, q) in neu.Verbindungen(s._block, s._zielBlock)) if (neu.Gaenge[g].Achse == gang.Achse && neu.Gaenge[g].X == gang.X) (s._gang, jetzt) = (g, q);
                 if (jetzt == null || frueher == null || jetzt.Length != frueher.Length) throw Unterwegs(werk);
-                for (int i = 0; i < jetzt.Length; i++) if (jetzt[i].Y != frueher[i].Y || jetzt[i].Stellen.Length != frueher[i].Stellen.Length) throw Unterwegs(werk);
+                for (int i = 0; i < jetzt.Length; i++) if (Math.Abs(jetzt[i].Y - frueher[i].Y) > 20 || jetzt[i].Stellen.Length != frueher[i].Stellen.Length) throw Unterwegs(werk);
                 s._weg = null;
             }
             else

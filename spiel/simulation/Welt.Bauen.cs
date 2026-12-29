@@ -132,9 +132,9 @@ public sealed partial class Welt
     /// <summary>Zieht in einen Plan aus diesen Bauwerken um. Geht das nicht, ändert sich nichts.</summary>
     private void Uebernimm(IReadOnlyList<Bauwerk> werke) => Uebernimm(Hafenplan.Baue(Hafen!.Vorgaben, Karte, werke));
 
-    private void Uebernimm(Hafenplan plan)
+    private void Uebernimm(Hafenplan plan, (int Alt, int Neu)[]? teile = null)
     {
-        Hafen = Hafen!.Umgezogen(plan);
+        Hafen = Hafen!.Umgezogen(plan, teile);
         Karte.Setze(plan.Hoehen);
     }
 
@@ -208,6 +208,50 @@ public sealed partial class Welt
     }
 
     // ----------------------------------------------------------------- Abriss
+
+    private void Reisse(Befehl b)
+    {
+        if (b.Zahlen.Count != 0 && b.Zahlen.Count != 2) throw new Baufehler("Die Angaben sind unvollständig.");
+        if (b.Zahlen.Count == 2 && FindeWerk(b.Wert) is { Art: Werkart.Strasse, Fest: false, Abriss: false } w && ReisseAbschnitt(w, (b.Zahlen[0], b.Zahlen[1]))) return;
+        Reisse(b.Wert);
+    }
+
+    /// <summary>
+    /// Reißt nur das Stück einer Straße zwischen zwei Kreuzungen ab. Die Straße wird dafür geteilt: Das erste Stück, das bleibt, behält Nummer und Namen.
+    /// Falsch, wenn sie nur aus diesem einen Abschnitt besteht.
+    /// </summary>
+    private bool ReisseAbschnitt(Bauwerk w, (int X, int Y) p)
+    {
+        int grenze = 2 * Karte.Groesse;
+        if (Math.Abs((long)p.X) > grenze || Math.Abs((long)p.Y) > grenze) throw new Baufehler("Das liegt außerhalb der Karte.");
+        var (davor, selbst, danach) = Hafen!.Plan.Teile(Hafen.Plan.Abschnitt(w.Nr, p));
+        if (davor == null && danach == null) return false;
+        if (Werke.Count + 2 > MeisteWerke) throw new Baufehler($"Mehr als {MeisteWerke} Bauwerke gehen nicht.");
+        var rest = new List<Bauwerk>(Werke);
+        int i = rest.IndexOf(w), nr = _letzteNr;
+        rest[i] = w with { Zahlen = davor ?? danach! };
+        var weg = new Bauwerk(++nr, Werkart.Strasse, w.Name, selbst, true);
+        List<Bauwerk> alle = [.. rest, weg];
+        List<(int, int)> teile = [(w.Nr, weg.Nr)];
+        if (davor != null && danach != null)
+        {
+            var hinten = new Bauwerk(++nr, Werkart.Strasse, Bauwerk.FreierName(Werke, Werkart.Strasse, danach), danach);
+            rest.Add(hinten);
+            alle.Add(hinten);
+            teile.Add((w.Nr, hinten.Nr));
+        }
+        Hafenplan ohne;
+        try { ohne = Hafenplan.Baue(Hafen.Vorgaben, Karte, [.. rest.FindAll(b => !b.Abriss)]); }
+        catch (Baufehler e) when (e.Werk != 0) { throw new Baufehler($"Daran hängt noch {FindeWerk(e.Werk)?.Name ?? "etwas"}. Das muss zuerst weg.", e.Werk); }
+        Uebernimm(Hafenplan.Baue(Hafen.Vorgaben, Karte, alle), [.. teile]);
+        _letzteNr = nr;
+        var eingriff = new Eingriff();
+        eingriff.Werke.Add((w.Nr, w));
+        foreach (var (_, neu) in teile) eingriff.Werke.Add((neu, null));
+        Merke(eingriff);
+        RaeumeAb(0, ohne);
+        return true;
+    }
 
     /// <summary>Merkt ein Bauwerk zum Abriss vor, eine Fläche mit allem, was darin steht. Was leer ist, verschwindet sofort.</summary>
     private void Reisse(int nr)
@@ -297,6 +341,19 @@ public sealed partial class Welt
         int anzahl = _eingriffe.Count - 1;
         var liste = new List<Bauwerk>(Werke);
         int abreissen = 0;
+        bool geteilt = e.Werke.Exists(static w => w.Vorher == null) && e.Werke.Exists(static w => w.Vorher != null);
+        if (geteilt)
+        {
+            // Eine geteilte Straße wird wieder eine. Wer auf einem der Teile fährt, merkt davon nichts.
+            var teile = new List<(int, int)>();
+            foreach (var (nr, vorher) in e.Werke) if (vorher == null) teile.Add((nr, e.Werke[0].Nr));
+            liste.RemoveAll(w => e.Werke.Exists(x => x.Nr == w.Nr));
+            int platz = liste.FindIndex(w => w.Nr > e.Werke[0].Nr);
+            liste.Insert(platz < 0 ? liste.Count : platz, e.Werke[0].Vorher!);
+            Uebernimm(Hafenplan.Baue(Hafen!.Vorgaben, Karte, liste), [.. teile]);
+            _eingriffe.RemoveAt(anzahl);
+            return;
+        }
         foreach (var (nr, vorher) in e.Werke)
         {
             int i = liste.FindIndex(w => w.Nr == nr);

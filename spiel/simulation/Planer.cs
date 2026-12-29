@@ -292,13 +292,7 @@ public sealed partial class Hafenplan
             var punkte = new List<(int X, int Y)>();
             if (w.Kurve)
             {
-                (int X, int Y) g = (w.Zahlen[8], w.Zahlen[9]), h = (w.Zahlen[10], w.Zahlen[11]);
-                const long n = 24;
-                for (long i = 0; i <= n; i++)
-                {
-                    long r = n - i, k0 = r * r * r, k1 = 3 * r * r * i, k2 = 3 * r * i * i, k3 = i * i * i;
-                    punkte.Add(((int)((k0 * a.X + k1 * g.X + k2 * h.X + k3 * b.X) / (n * n * n)), (int)((k0 * a.Y + k1 * g.Y + k2 * h.Y + k3 * b.Y) / (n * n * n))));
-                }
+                punkte = Kurvenpunkte(w);
                 var probe = new Linie(punkte);
                 if (probe.EngsterRadius() < EngsterBogen) throw new Baufehler("Die Kurve ist zu eng.", w.Nr);
                 for (int i = 0; i + 1 < probe.Punkte; i++)

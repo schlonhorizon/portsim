@@ -90,7 +90,7 @@ public sealed partial class Welt
                 Hafen.SetzeRegel((Stapelregel)b.Wert);
                 return "";
             case BefehlArt.Bauen: return Versuche(() => Baue(b));
-            case BefehlArt.Abreissen: return Versuche(() => Reisse(b.Wert));
+            case BefehlArt.Abreissen: return Versuche(() => Reisse(b));
             case BefehlArt.Behalten: return Versuche(() => Behalte(b.Wert));
             case BefehlArt.Umbenennen: return Versuche(() => Benenne(b));
             case BefehlArt.Rueckgaengig: return Versuche(NimmZurueck);

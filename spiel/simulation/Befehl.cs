@@ -11,7 +11,7 @@ public enum BefehlArt
     StapelregelSetzen = 4,
     /// <summary>Wert ist die <see cref="Werkart"/>, Zahlen wie bei <see cref="Bauwerk"/>, Text ein eigener Name oder leer.</summary>
     Bauen = 5,
-    /// <summary>Wert ist die Nummer des Bauwerks, ebenso bei den nächsten beiden.</summary>
+    /// <summary>Wert ist die Nummer des Bauwerks, ebenso bei den nächsten beiden. Stehen in den Zahlen x und y, geht von einer Straße nur der Abschnitt zwischen den Kreuzungen dort weg.</summary>
     Abreissen = 6,
     /// <summary>Doch nicht abreißen.</summary>
     Behalten = 7,

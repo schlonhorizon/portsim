@@ -229,7 +229,12 @@ internal static class Bauprobe
                             };
                         }
                     }
-                    else if (fall < 8) (art, wert) = (BefehlArt.Abreissen, eins.Nr);
+                    else if (fall < 8)
+                    {
+                        (art, wert) = (BefehlArt.Abreissen, eins.Nr);
+                        // Bei Straßen meist nur ein Abschnitt
+                        if (eins.Art == Werkart.Strasse && Wuerfel(4) != 0) zahlen = [(eins.Zahlen[0] + eins.Zahlen[2]) / 2 + Mal(80), (eins.Zahlen[1] + eins.Zahlen[3]) / 2 + Mal(80)];
+                    }
                     else if (fall < 10) (art, wert) = (BefehlArt.Behalten, werke.FirstOrDefault(x => x.Abriss)?.Nr ?? 0);
                     else art = BefehlArt.Rueckgaengig;
                     letzter = $"{art} {(art == BefehlArt.Bauen ? $"{(Werkart)wert} [{string.Join(", ", zahlen!)}]" : wert == 0 ? "" : $"{eins.Art} {wert}")}";
@@ -340,6 +345,64 @@ internal static class Bauprobe
         int schritte = 0;
         while (s.Welt.Rueckgaengig > 0 && s.Gib(BefehlArt.Rueckgaengig) == "") schritte++;
         aus.Add(("Schritt für Schritt zurück bis zur leeren Fläche", s.Welt.Rueckgaengig == 0 && s.Welt.Werke.Count == Programm.Wiese().Werke.Count, $"{schritte} Schritte"));
+        return aus;
+    }
+
+    /// <summary>Eine lange Straße wird nur zwischen zwei Kreuzungen abgerissen, gerade oder als Kurve, auf freiem Feld und mitten im Verkehr.</summary>
+    public static List<(string, bool, string)> Abschnitte()
+    {
+        var aus = new List<(string, bool, string)>();
+        foreach (bool kurve in new[] { false, true })
+        {
+            var s = new Spieler(Programm.Wiese());
+            int[] lang = kurve ? [500_000, 1_400_000, 1_300_000, 1_400_000, 0, 0, 0, 0, 800_000, 1_600_000, 1_000_000, 1_600_000] : [500_000, 1_400_000, 1_300_000, 1_400_000, 0, 0, 0, 0];
+            s.Gib(BefehlArt.Bauen, (int)Werkart.Strasse, lang);
+            int nr = s.Letztes;
+            foreach (int x in new[] { 700_000, 900_000, 1_100_000 }) s.Strasse((x, 1_350_000), (x, 1_750_000));
+            var vorher = s.Welt.Werke;
+            string schlecht = string.Join(" ", s.Abgelehnt);
+            // Jeder der vier Abschnitte einzeln, danach wieder zurück
+            foreach (int x in new[] { 600_000, 800_000, 1_000_000, 1_200_000 })
+            {
+                var plan = s.Welt.Hafen!.Plan;
+                (int, int) p = (x, kurve ? 1_520_000 : 1_400_000);
+                var weg = plan.Netz.Strassen[plan.Abschnitt(nr, p)];
+                int Lang(Hafenplan q) => q.Netz.Strassen.Sum(t => t.Mitte?.Laenge ?? Linie.Abstand(q.Netz.Knoten[t.Von].X, q.Netz.Knoten[t.Von].Y, q.Netz.Knoten[t.Nach].X, q.Netz.Knoten[t.Nach].Y));
+                int davor = Lang(plan), stueck = weg.Mitte?.Laenge ?? 200_000;
+                schlecht += s.Gib(BefehlArt.Abreissen, nr, [p.Item1, p.Item2]);
+                int danach = Lang(s.Welt.Hafen!.Plan), enden = x is 600_000 or 1_200_000 ? 1 : 2;
+                if (Math.Abs(davor - stueck - danach) > 300) schlecht += $"bei {x / 1000}: {davor / 1000} m minus {stueck / 1000} m sind nicht {danach / 1000} m; ";
+                if (s.Welt.Werke.Count != vorher.Count + enden - 1) schlecht += $"bei {x / 1000}: {s.Welt.Werke.Count} Bauwerke statt {vorher.Count + enden - 1}; ";
+                if (s.Welt.FindeWerk(nr) == null) schlecht += "die Straße hat ihren Namen verloren; ";
+                schlecht += s.Gib(BefehlArt.Rueckgaengig);
+                if (!GleicheWerke(vorher, s.Welt.Werke)) schlecht += $"bei {x / 1000}: Rückgängig ergibt etwas anderes; ";
+            }
+            aus.Add((kurve ? "Aus einer Kurve lässt sich jeder Abschnitt einzeln abreißen" : "Aus einer langen Straße lässt sich jeder Abschnitt einzeln abreißen", schlecht == "", schlecht));
+        }
+
+        // Im laufenden Hafen jede Straße, jeder Abschnitt
+        var fehler = new SortedDictionary<string, string>();
+        void Fehler(string was, string genau) => fehler.TryAdd(was, genau);
+        int gingen = 0, nicht = 0;
+        string zurueck = "";
+        var h = new Spieler(Programm.Neu());
+        for (int i = 0; i < 6 * Stunde; i++) Programm.Schritt(h.Welt);
+        var alles = h.Welt.Werke;
+        foreach (var t in h.Welt.Hafen!.Plan.Netz.Strassen.ToArray())
+        {
+            if (h.Welt.FindeWerk(t.Werk) is not { Fest: false }) continue;
+            var netz = h.Welt.Hafen!.Plan.Netz;
+            var (a, b) = (netz.Knoten[t.Von], netz.Knoten[t.Nach]);
+            string grund = h.Gib(BefehlArt.Abreissen, t.Werk, [(a.X + b.X) / 2, (a.Y + b.Y) / 2]);
+            if (grund != "") { nicht++; continue; }
+            gingen++;
+            Bis(h.Welt, 1, () => false, Fehler);
+            grund = h.Gib(BefehlArt.Rueckgaengig);
+            for (int i = 0; i < 40 && grund != ""; i++) { for (int k = 0; k < 20; k++) Programm.Schritt(h.Welt); grund = h.Gib(BefehlArt.Rueckgaengig); }
+            if (grund != "" || !GleicheWerke(alles, h.Welt.Werke)) { zurueck = $"{t.Werk}: {grund}"; break; }
+        }
+        aus.Add(("Abschnitte im laufenden Hafen: nichts verschwindet und stößt zusammen", fehler.Count == 0 && gingen > 0, fehler.Count == 0 ? $"{gingen} abgerissen, {nicht} abgelehnt" : string.Join("; ", fehler.Select(f => $"{f.Key}: {f.Value}"))));
+        aus.Add(("Rückgängig setzt eine geteilte Straße mitten im Verkehr wieder zusammen", zurueck == "", zurueck));
         return aus;
     }
 

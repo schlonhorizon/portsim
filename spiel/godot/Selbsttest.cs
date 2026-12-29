@@ -100,6 +100,7 @@ public partial class Selbsttest(Haupt haupt) : Node
             if (teil is null or "kette") await Kette();
             if (teil is null or "bauen") await Bauen();
             if (teil is null or "kies") await Kiesumschlag();
+            if (teil is null or "hilfen") await Hilfen();
             if (teil is null or "ansichten") await Ansichten();
             if (teil is null or "bildzeit") await Bildzeit();
         }
@@ -510,6 +511,54 @@ public partial class Selbsttest(Haupt haupt) : Node
         Pruefe("Der gebaute Hafen lässt sich speichern und laden", haupt.Welt.Pruefe().Gesamt == soll);
         await Bild("86-geladen");
         Pruefe("Das zweite Lager ist angeklickt worden", lager != 0);
+    }
+
+    /// <summary>Ein schiefes Viereck aus Straßen, das sich genau schließt, und ein einzelner Abschnitt, der wieder verschwindet.</summary>
+    private async Task Hilfen()
+    {
+        haupt.Oberflaeche.HilfeOffen = false;
+        haupt.Neu(leer: true);
+        haupt.Kamera.Stelle(haupt.Welt.Karte.Ort(new ValueTuple<int, int>(640_000, 1_600_000), 0), 560, 0, 80);
+        haupt.Kamera.Sofort();
+        await Bilder(5);
+        var r = Achse.Von((0, 0), (799, 602)); // knapp 37 Grad, passt zu keinem Raster
+        (int X, int Y) a = (560_000, 1_480_000);
+        (int X, int Y) P(double laengs, double quer) => r.Ab(a, (int)(laengs * 1000), (int)(quer * 1000));
+        await Werkzeug("Straße");
+        await Zeige(a);
+        // Die erste Seite mit Strg ganz frei
+        Input.ParseInputEvent(new InputEventKey { Keycode = Key.Ctrl, PhysicalKeycode = Key.Ctrl, Pressed = true });
+        await Zeige(P(240, 0));
+        Input.ParseInputEvent(new InputEventKey { Keycode = Key.Ctrl, PhysicalKeycode = Key.Ctrl, Pressed = false });
+        await Zeige(P(241, 131));
+        await Zeige(P(3, 128), klick: false);
+        await Bild("92-hilfslinie");
+        Pruefe("Eine Hilfslinie zeigt, wo das Viereck genau aufgeht", haupt.Zeichnung.Text.Contains("Auf einer Linie"), haupt.Zeichnung.Text);
+        await Zeige(P(3, 128));
+        await Zeige(P(1, 2));
+        await Taste(Key.Escape);
+        var seiten = haupt.Welt.Werke.Where(w => w is { Art: Werkart.Strasse, Fest: false }).ToArray();
+        double schief = 0;
+        for (int i = 0; i < seiten.Length; i++) schief = Math.Max(schief, Math.Abs(Achse.Von(seiten[i].Punkt(0), seiten[i].Punkt(1)).Gleich(Achse.Von(seiten[(i + 1) % seiten.Length].Punkt(0), seiten[(i + 1) % seiten.Length].Punkt(1)))) / 1e6);
+        Pruefe("Vier Straßen ergeben ein genaues Viereck", seiten.Length == 4 && schief < 0.0002, $"{seiten.Length} Straßen, größte Abweichung {Mathf.RadToDeg(Math.Asin(schief)):0.000}°");
+
+        // Eine lange Straße quer durch, dann nur das Stück in der Mitte weg
+        await Baue("Straße", 1, P(120, -90), P(120, 220));
+        await Taste(Key.Escape);
+        int lang = haupt.Welt.Werke[^1].Nr, vorher = haupt.Welt.Werke.Count;
+        await Werkzeug("Abreißen");
+        await Zeige(P(120, 65), klick: false);
+        await Bild("93-abschnitt");
+        await Zeige(P(120, 65));
+        var netz = haupt.Welt.Hafen!.Plan.Netz;
+        var stuecke = netz.Strassen.Where(s => haupt.Welt.FindeWerk(s.Werk) is { Fest: false }).ToArray();
+        Pruefe("Nur das Stück zwischen den Kreuzungen ist weg", haupt.Welt.Werke.Count == vorher + 1 && haupt.Welt.FindeWerk(lang) != null && stuecke.Length == 8, $"{haupt.Welt.Werke.Count - vorher}, {stuecke.Length} Stücke");
+        await Zeige(P(120, -40), klick: false);
+        await Bild("94-abschnitt-weg");
+        await Taste(Key.Escape);
+        haupt.NimmZurueck();
+        await Bilder(5);
+        Pruefe("Rückgängig setzt die Straße wieder zusammen", haupt.Welt.Werke.Count == vorher);
     }
 
     /// <summary>Ein Hafen nur für Kies, mit einer Kurve als Zufahrt.</summary>

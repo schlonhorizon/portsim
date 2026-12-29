@@ -190,6 +190,90 @@ public sealed partial class Hafenplan
         return werke;
     }
 
+    /// <summary>Das Stück dieser Straße zwischen zwei Kreuzungen, das dem Punkt am nächsten liegt: seine Nummer im Netz, oder -1.</summary>
+    public int Abschnitt(int werk, (int X, int Y) p)
+    {
+        int beste = -1, nah = int.MaxValue;
+        for (int i = 0; i < Netz.Strassen.Count; i++)
+        {
+            if (Netz.Strassen[i].Werk != werk) continue;
+            int weit = Mittellinie(i).Fuss(p.X, p.Y).Abstand;
+            if (weit < nah) (nah, beste) = (weit, i);
+        }
+        return beste;
+    }
+
+    private Linie Mittellinie(int strasse)
+    {
+        var s = Netz.Strassen[strasse];
+        return s.Mitte ?? new Linie([(Netz.Knoten[s.Von].X, Netz.Knoten[s.Von].Y), (Netz.Knoten[s.Nach].X, Netz.Knoten[s.Nach].Y)]);
+    }
+
+    /// <summary>
+    /// Teilt eine Straße an den Enden dieses Abschnitts: was davor liegt, der Abschnitt selbst, was danach kommt. Davor und danach sind null, wo die Straße ohnehin endet.
+    /// </summary>
+    internal (int[]? Davor, int[] Selbst, int[]? Danach) Teile(int strasse)
+    {
+        var s = Netz.Strassen[strasse];
+        var w = Array.Find([.. Werke], w => w.Nr == s.Werk)!;
+        bool erstes = true, letztes = true;
+        foreach (var t in Netz.Strassen) if (t.Werk == s.Werk) (erstes, letztes) = (erstes && t.Ab >= s.Ab, letztes && t.Ab <= s.Ab);
+        (int X, int Y) a = (Netz.Knoten[s.Von].X, Netz.Knoten[s.Von].Y), b = (Netz.Knoten[s.Nach].X, Netz.Knoten[s.Nach].Y);
+        if (!w.Kurve)
+        {
+            int[] Gerade((int X, int Y) p, (int X, int Y) q) => [p.X, p.Y, q.X, q.Y, .. w.Zahlen[4..8]];
+            return (erstes ? null : Gerade(w.Punkt(0), a), Gerade(erstes ? w.Punkt(0) : a, letztes ? w.Punkt(1) : b), letztes ? null : Gerade(b, w.Punkt(1)));
+        }
+        var kurve = new Linie(Kurvenpunkte(w));
+        int t0 = erstes ? 0 : Anteil(kurve, a), t1 = letztes ? Ganz : Anteil(kurve, b);
+        return (erstes ? null : Teilkurve(w, 0, t0, w.Punkt(0), a), Teilkurve(w, t0, t1, erstes ? w.Punkt(0) : a, letztes ? w.Punkt(1) : b), letztes ? null : Teilkurve(w, t1, Ganz, b, w.Punkt(1)));
+    }
+
+    private const int Kurventeile = 24, Ganz = Kurventeile * 1_000; // So fein wird gemessen, wo auf einer Kurve eine Kreuzung liegt
+
+    /// <summary>Punkte auf der Mitte einer kurvigen Straße.</summary>
+    private static List<(int X, int Y)> Kurvenpunkte(Bauwerk w)
+    {
+        (int X, int Y) a = w.Punkt(0), b = w.Punkt(1), g = w.Punkt(4), h = w.Punkt(5);
+        var punkte = new List<(int X, int Y)>();
+        const long n = Kurventeile;
+        for (long i = 0; i <= n; i++)
+        {
+            long r = n - i, k0 = r * r * r, k1 = 3 * r * r * i, k2 = 3 * r * i * i, k3 = i * i * i;
+            punkte.Add(((int)((k0 * a.X + k1 * g.X + k2 * h.X + k3 * b.X) / (n * n * n)), (int)((k0 * a.Y + k1 * g.Y + k2 * h.Y + k3 * b.Y) / (n * n * n))));
+        }
+        return punkte;
+    }
+
+    private static int Anteil(Linie kurve, (int X, int Y) p)
+    {
+        long bestens = long.MaxValue;
+        int teil = 0;
+        for (int i = 0; i + 1 < kurve.Punkte; i++)
+        {
+            var stueck = new Linie([kurve.Punkt(i), kurve.Punkt(i + 1)]);
+            var (stelle, weit) = stueck.Fuss(p.X, p.Y);
+            if (weit < bestens) (bestens, teil) = (weit, i * 1_000 + (int)(stelle * 1_000L / stueck.Laenge));
+        }
+        return teil;
+    }
+
+    /// <summary>Das Stück einer Kurve zwischen zwei Anteilen ist wieder eine Kurve mit zwei Griffen (Verfahren von de Casteljau).</summary>
+    private static int[] Teilkurve(Bauwerk w, int t0, int t1, (int X, int Y) von, (int X, int Y) bis)
+    {
+        (int X, int Y)[] p = [w.Punkt(0), w.Punkt(4), w.Punkt(5), w.Punkt(1)];
+        (int X, int Y) Misch(int a, int b, int c)
+        {
+            var q = ((int X, int Y)[])p.Clone();
+            int[] t = [a, b, c];
+            for (int stufe = 0; stufe < 3; stufe++)
+                for (int i = 0; i + stufe < 3; i++) q[i] = ((int)(q[i].X + ((long)q[i + 1].X - q[i].X) * t[stufe] / Ganz), (int)(q[i].Y + ((long)q[i + 1].Y - q[i].Y) * t[stufe] / Ganz));
+            return q[0];
+        }
+        var (g, h) = (Misch(t0, t0, t1), Misch(t0, t1, t1));
+        return [von.X, von.Y, bis.X, bis.Y, .. w.Zahlen[4..8], g.X, g.Y, h.X, h.Y];
+    }
+
     /// <summary>Das Terminal, in dem dieser Punkt liegt, oder -1.</summary>
     public int TerminalAn((int X, int Y) p)
     {
