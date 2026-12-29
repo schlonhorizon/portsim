@@ -256,7 +256,8 @@ public partial class Haupt : Node3D
     {
         var schiff = Welt.Hafen!.Schiffe.Where(s => s.Ladung.Count > 0).MinBy(s => s.Phase == Schiffsphase.Loeschen ? 0 : 1);
         if (schiff == null) { Oberflaeche.Melde("Gerade ist kein beladenes Schiff da."); return; }
-        Waehle((Sache.Container, schiff.Ladung[^1]));
+        int was = Welt.Hafen.NaechsterVon(schiff);
+        Waehle((Sache.Container, was > 0 ? was : schiff.Ladung[^1]));
         Folgt = true;
         if (Kamera.Abstand > 150) Kamera.Naehere(90);
     }

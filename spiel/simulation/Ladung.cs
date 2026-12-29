@@ -78,7 +78,7 @@ public enum Schiffsphase { Einlauf, Heran, Festmachen, Loeschen, Losmachen, Able
 
 public sealed class Schiff
 {
-    internal int _id, _name, _phase, _s, _tempo, _ms, _grund, _platz = -1, _wartetAuf, _menge;
+    internal int _id, _name, _phase, _s, _tempo, _ms, _grund, _platz = -1, _stelle, _wartetAuf, _menge;
     internal readonly System.Collections.Generic.List<int> _ladung = new(); // der letzte wird zuerst gelöscht
 
     public int Id => _id;
@@ -94,8 +94,10 @@ public sealed class Schiff
     /// <summary>Wie lange die Phase schon dauert.</summary>
     public int Ms => _ms;
     public Grund Grund => (Grund)_grund;
-    /// <summary>Nummer des Liegeplatzes und seines Krans, -1, solange keiner frei war.</summary>
+    /// <summary>Nummer der Liegekante, -1, solange nirgends Platz war.</summary>
     public int Platz => _platz;
+    /// <summary>Wo es an dieser Kante liegt oder liegen wird.</summary>
+    public int Liegt => _stelle;
     /// <summary>Nummer des Schiffs, das im Weg ist, sonst 0.</summary>
     public int WartetAuf => _wartetAuf;
     public System.Collections.Generic.IReadOnlyList<int> Ladung => _ladung;
@@ -110,6 +112,7 @@ public sealed class Schiff
         a.Wert(ref _ms);
         a.Wert(ref _grund);
         a.Wert(ref _platz);
+        a.Wert(ref _stelle);
         a.Wert(ref _wartetAuf);
         a.Wert(ref _menge);
         a.Zahlen(_ladung);
@@ -130,7 +133,7 @@ public enum Kranphase { Bereit, SenkenSchiff, Greifen, HebenSchiff, ZumLand, Ueb
 /// <summary>Der Mobilkran. Jede Bewegung hat eine Dauer, die sich aus dem Weg des Hakens ergibt.</summary>
 public sealed class Kran
 {
-    internal int _nr, _phase, _ms, _dauer, _container, _menge, _hub, _grund, _fahrzeug, _halde = -1; // auf diese Halde kommt, was im Greifer ist
+    internal int _nr, _phase, _ms, _dauer, _container, _menge, _hub, _grund, _fahrzeug, _schiff, _ziel, _bucht = -1, _halde = -1; // auf diese Halde kommt, was im Greifer ist
     internal int _sx, _sy, _sz, _lx, _ly, _lz; // zwischen diesen beiden Punkten arbeitet er gerade
     internal long _arbeit, _warten;
 
@@ -147,6 +150,12 @@ public sealed class Kran
     /// <summary>Wo er an Land absetzt: auf ein Fahrzeug oder über der Halde.</summary>
     public (int X, int Y, int Hoehe) Landpunkt => (_lx, _ly, _lz);
     public Grund Grund => (Grund)_grund;
+    /// <summary>Nummer des Schiffs, an dem er gerade arbeitet, sonst 0.</summary>
+    public int Schiff => _schiff;
+    /// <summary>Der Container, den er als Nächstes greift, sonst 0.</summary>
+    public int Ziel => Phase is Kranphase.ZumSchiff or Kranphase.SenkenSchiff or Kranphase.Greifen ? _ziel : 0;
+    /// <summary>Ladestelle, über der er gerade arbeitet, sonst -1.</summary>
+    public int Bucht => _bucht;
     /// <summary>Takte mit Arbeit, und Takte, in denen er bei liegendem Schiff warten musste.</summary>
     public long Arbeit => _arbeit;
     public long Warten => _warten;
@@ -161,6 +170,9 @@ public sealed class Kran
         a.Wert(ref _menge);
         a.Wert(ref _hub);
         a.Wert(ref _halde);
+        a.Wert(ref _schiff);
+        a.Wert(ref _ziel);
+        a.Wert(ref _bucht);
         a.Wert(ref _sx);
         a.Wert(ref _sy);
         a.Wert(ref _sz);

@@ -101,6 +101,7 @@ public partial class Selbsttest(Haupt haupt) : Node
             if (teil is null or "bauen") await Bauen();
             if (teil is null or "kies") await Kiesumschlag();
             if (teil is null or "hilfen") await Hilfen();
+            if (teil is null or "kai") await Kai();
             if (teil is null or "ansichten") await Ansichten();
             if (teil is null or "bildzeit") await Bildzeit();
         }
@@ -252,7 +253,8 @@ public partial class Selbsttest(Haupt haupt) : Node
             alt = neu;
             altZeit = zeit;
         }
-        Pruefe("Der Container verlässt die Karte", haupt.Welt.Hafen!.FindeContainer(was.Id) == null, $"nach {(Time.GetTicksUsec() - ab) / 1e6:0} s, {bilder} Bilder, je Stufe {string.Join(", ", stufen.Skip(1))}");
+        Pruefe("Der Container verlässt die Karte", haupt.Welt.Hafen!.FindeContainer(was.Id) == null, $"nach {(Time.GetTicksUsec() - ab) / 1e6:0} s, {bilder} Bilder, je Stufe {string.Join(", ", stufen.Skip(1))}{Rest()}");
+        string Rest() => haupt.Welt.Hafen!.FindeContainer(was.Id) is not { } c ? "" : $", noch da: {c.Ort} bei {c.Halter}, Abholung {c.Abholung}, jetzt {haupt.Welt.Uhr.Takt}, erreicht {string.Join(" ", Enum.GetValues<Station>().Select(x => $"{x}:{c.Erreicht(x)}"))}";
         Pruefe("Nichts springt", spruenge == 0, spruenge == 0 ? $"größte Abweichung {Math.Max(0, laengster):0.00} m" : $"{spruenge}-mal, zuerst {sprung}");
         Pruefe("Die Kamera bleibt am Container", abseits < 0.5, $"höchstens {abseits:0.00} m daneben");
         await Bilder(3);
@@ -354,6 +356,7 @@ public partial class Selbsttest(Haupt haupt) : Node
         await Zeige((398_000, 966_000), klick: false);
         await Bild("72-kaimauer");
         await Zeige((398_000, 966_000));
+        await Zeige((398_000, 966_000)); // zweiter Klick auf dieselbe Stelle: fertig
         Pruefe("Kaimauer steht", haupt.Welt.Hafen!.Plan.Kais.Length == 1, haupt.Bau.Ergebnis?.Grund ?? "");
         if (haupt.Welt.Hafen.Plan.Kais.Length == 0) { await Bild("72-fehlt"); return; }
         var kai = haupt.Welt.Hafen.Plan.Kais[0];
@@ -562,6 +565,83 @@ public partial class Selbsttest(Haupt haupt) : Node
         Pruefe("Rückgängig setzt die Straße wieder zusammen", haupt.Welt.Werke.Count == vorher);
     }
 
+    /// <summary>Eine Kaimauer mit Ecken, gezogen mit der Maus. Dahinter ein Hafen, in dem Schiffe frei anlegen und zwei Krane sich eins teilen.</summary>
+    private async Task Kai()
+    {
+        haupt.Oberflaeche.HilfeOffen = false;
+        haupt.Neu(leer: true);
+        haupt.Kamera.Stelle(haupt.Welt.Karte.Ort(new ValueTuple<int, int>(240_000, 1_010_000), 0), 560, 0, 80);
+        haupt.Kamera.Sofort();
+        await Bilder(5);
+        var r = Achse.Von((60_000, 880_000), (400_000, 960_000));
+        (int X, int Y) P(double laengs, double quer) => r.Ab((60_000, 880_000), (int)(laengs * 1000), (int)(quer * 1000));
+        (int X, int Y)[] ecken = [P(-15, 15), P(0, 0), P(215, 0), P(225, 10), P(338, 10), P(349, 24)];
+        haupt.Bau.Einrasten = haupt.Bau.WinkelFest = false;
+        await Werkzeug("Kaimauer");
+        foreach (var e in ecken) await Zeige(e);
+        Pruefe("Nach jeder Ecke geht die Mauer weiter", haupt.Welt.Hafen!.Plan.Kais.Length == 0);
+        await Bild("95-mauer-mit-ecken");
+        await Zeige(ecken[^1]);
+        Pruefe("Eine Kaimauer mit vier Ecken steht", haupt.Welt.Hafen!.Plan.Kais.Length == 5, haupt.Bau.Ergebnis?.Grund ?? "");
+        await Taste(Key.Escape);
+        haupt.Bau.Einrasten = haupt.Bau.WinkelFest = true;
+
+        // Der Rest geht als Befehl, die Maus ist anderswo geprüft
+        string schlecht = "";
+        void Los(Werkart art, (int X, int Y)[] punkte, params int[] dazu)
+        {
+            var b = new Befehl(BefehlArt.Bauen, (int)art, zahlen: [.. punkte.SelectMany(p => new[] { p.X, p.Y }), .. dazu]);
+            haupt.Welt.Gemeldet += Merke;
+            haupt.Welt.Gib(b);
+            haupt.Welt.FuehreAus();
+            haupt.Welt.Gemeldet -= Merke;
+            void Merke(Rueckmeldung m) { if (!m.Geklappt) schlecht += $"{art}: {m.Grund} "; }
+        }
+        void Strasse((int, int) a, (int, int) b, bool einbahn = true) => Los(Werkart.Strasse, [a, b], einbahn ? 1 : 0, 0, 0, 0);
+        Los(Werkart.Terminal, [P(0, 0), P(215, 0), P(225, 10), P(338, 10), P(349, 24), P(349, 180), P(0, 180)]);
+        Strasse(P(5, 32), P(200, 32));
+        Strasse(P(200, 32), P(250, 42));
+        Strasse(P(250, 42), P(344, 42));
+        Strasse(P(344, 42), P(344, 110));
+        Strasse(P(344, 110), P(5, 110));
+        Strasse(P(5, 110), P(5, 32));
+        Strasse(P(344, 110), (430_000, 1_300_000), einbahn: false);
+        Los(Werkart.Kran, [P(80, 0)], 0);
+        Los(Werkart.Kran, [P(152, 0)], 0);
+        Los(Werkart.Containerlager, [P(40, 110), P(300, 110)], 1, 3, 4);
+        Los(Werkart.Containerlager, [P(40, 110), P(180, 110)], -1, 3);
+        Los(Werkart.Abstellplatz, [P(195, 110), P(315, 110)], -1);
+        for (int i = 0; i < 4; i++) Los(Werkart.Zugmaschine, [P(100 + 5 * i, 55)]);
+        foreach (var (x, y) in new[] { (95, 124), (240, 124), (95, 96), (150, 96) }) Los(Werkart.Stapler, [P(x, y)]);
+        var oben = P(344, 110);
+        Los(Werkart.Tor, [((oben.X + 860_000) / 3, (oben.Y + 2_600_000) / 3)]);
+        await Bilder(5);
+        schlecht += string.Join(" ", Auskunft.Maengel(haupt.Welt.Hafen!).Select(m => m.Text));
+        Pruefe("Der Hafen hinter der Mauer ist fertig", schlecht == "", schlecht);
+        if (schlecht != "") return;
+        var h = haupt.Welt.Hafen!;
+        for (int i = 0; i < 100_000 && !h.Schiffe.Any(s => h.Krane.Count(k => k.Schiff == s.Id && k.Bucht >= 0) == 2); i++) { haupt.Vorspulen(1); h = haupt.Welt.Hafen!; }
+        var schiff = h.Schiffe.FirstOrDefault(s => h.Krane.Count(k => k.Schiff == s.Id) == 2);
+        Pruefe("Zwei Krane arbeiten zugleich an einem Schiff", schiff != null);
+        while (haupt.Welt.Uhr.Stunde != 13 || !h.Schiffe.Any(s => h.Krane.Count(k => k.Schiff == s.Id && k.Bucht >= 0) == 2)) { haupt.Vorspulen(1); h = haupt.Welt.Hafen!; }
+        haupt.Kamera.Stelle(haupt.Welt.Karte.Ort(P(116, 0), 0), 190, 200, 28);
+        haupt.Kamera.Sofort();
+        await Bilder(5);
+        await Bild("96-zwei-krane-ein-schiff");
+        haupt.Kamera.Stelle(haupt.Welt.Karte.Ort(P(220, 5), 0), 90, 200, 35);
+        haupt.Kamera.Sofort();
+        await Bilder(5);
+        await Bild("97-ecke-der-mauer");
+        haupt.Kamera.Stelle(haupt.Welt.Karte.Ort(P(0, 5), 0), 90, 170, 35);
+        haupt.Kamera.Sofort();
+        await Bilder(5);
+        await Bild("98-ende-der-mauer");
+        haupt.Waehle((Sache.Bauwerk, h.Plan.Kais[0].Werk));
+        await Bilder(5);
+        await Bild("99-auskunft-kai");
+        haupt.Waehle(default);
+    }
+
     /// <summary>Ein Hafen nur für Kies, mit einer Kurve als Zufahrt.</summary>
     private async Task Kiesumschlag()
     {
@@ -570,7 +650,7 @@ public partial class Selbsttest(Haupt haupt) : Node
         haupt.Kamera.Stelle(haupt.Welt.Karte.Ort(new ValueTuple<int, int>(1_180_000, 1_060_000), 0), 880, 0, 80);
         haupt.Kamera.Sofort();
         await Bilder(5);
-        await Baue("Kaimauer", 1, (1_100_000, 870_000), (1_330_000, 870_500));
+        await Baue("Kaimauer", 1, (1_100_000, 870_000), (1_330_000, 870_500), (1_330_000, 870_500));
         await Baue("Terminal", 1, (1_100_500, 870_500), (1_329_500, 870_500), (1_330_500, 971_000), (1_100_500, 970_500), (1_100_500, 870_500));
         await Baue("Straße", 2, (1_290_000, 1_300_500), (1_291_000, 958_500), (1_130_000, 957_000));
         await Klick("Kurve");

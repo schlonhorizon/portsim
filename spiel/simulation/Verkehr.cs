@@ -13,7 +13,7 @@ public enum Grund
     Keiner, Vordermann, Vorfahrt, KreuzungBesetzt, KeinPlatzDahinter,
     AufSchiff, AufKran, AufStapler, AufZugmaschine, AufEinlass, Abfertigung, LagerVoll, KeineArbeit, LiegeplatzBesetzt,
     FahrwasserBesetzt, AufLkw, AufTermin, Unterwegs, Arbeitet, Wartering, Staplerweg, KeinHalteplatz,
-    AufLader, Unfertig,
+    AufLader, Unfertig, Nachbarkran,
 }
 
 /// <summary>Die Maße einer Fahrzeugart in mm und mm/s.</summary>

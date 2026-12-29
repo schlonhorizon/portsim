@@ -29,27 +29,45 @@ Ideen, die Leon in Claude Code erwähnt, werden nur notiert und nicht gleich geb
 | 2 Der erste Container | Schiff, Mobilkran, Zugmaschine, Reach Stacker, Lkw, Verkehr, Licht bei Nacht | Tempo passt |
 | 3 Kluge Planung | zwei Liegeplätze, vier Blöcke, Stapeln nach Abholzeit, Wartegründe bis zur Ursache | erst drei Mängel, nach der Überarbeitung „erstmal klug“ |
 | 4 Kies | dritter Liegeplatz mit Greifer, Halde, Radlader und Kippern, läuft neben den Containern | passt |
-| 5 Selbst bauen | Straßen, Kaimauer, Terminal, Lager, Geräte, Tore und Licht selbst setzen, umbauen und abreißen, während der Hafen läuft | steht aus |
+| 5 Selbst bauen | Straßen, Kaimauer, Terminal, Lager, Geräte, Tore und Licht selbst setzen, umbauen und abreißen, während der Hafen läuft | erste Fassung nicht spielbar, sie blieb beim Bauen hängen. Urteil zur zweiten steht aus |
+
+### Etappe 5, zweite Fassung
+
+Leon hat die erste Fassung am 2026-12-29 probiert. Das wurde daraus:
+
+| Leons Kritik | Jetzt |
+|---|---|
+| Das Spiel steht 10 bis 20 Sekunden still, sobald ein Containerlager gebaut ist | behoben. Ein Eingriff dauert samt Bild höchstens 39 ms |
+| Ein zweiter Klick beim Abreißen löschte das ganze Terminal | Ein Terminal mit Inhalt fragt vor dem Abriss nach. Klicks während eines Stillstands zählen nicht |
+| Einzelne Straßenabschnitte lassen sich nicht löschen | Das Abreißwerkzeug nimmt das Stück zwischen zwei Kreuzungen |
+| Hilfslinien fehlen, ein echtes Viereck gelingt nur nach Gefühl | Von Straßenenden, Kreuzungen, Mauern und Ecken gehen gedachte Linien aus, an denen der Zeiger einrastet. Ein Viereck schließt sich so genau |
+| Containerlager haben nur zwei Reihen | 2 bis 14 Reihen, die Tiefe zieht man mit der Maus |
+| Feste Anlegeplätze, nur ein Kran je Schiff | Schiffe legen dort an, wo am Kai Platz ist. Mehrere Krane teilen sich ein Schiff. Zwei löschen es in 0,88 statt 1,45 Stunden |
+| Kaimauern nur gerade | bis zu 20 Punkte und 1.500 m Länge, auch kleine Vorsprünge und Nischen |
+
+**Hier wich der Code vom Konzept ab:** „Kai ohne feste Plätze“ ist seit 2026-12-27 entschieden. Die erste Fassung hatte trotzdem einen Liegeplatz je Kran und nannte das eine Vereinfachung. Das ist jetzt richtig gebaut. Noch nicht dabei sind Vorrang für Reedereien, reservierte Abschnitte und der Liegeplan zum Ansehen.
 
 ### Etappe 5 im Einzelnen
 
 - **Zwei Wege hinein:** leeres Gelände, auf dem alles selbst gebaut wird, oder der fertige Hafen zum Umbauen. Er besteht aus denselben Bauteilen, es gibt keinen Sonderfall mehr.
 - **Werkzeuge:** Straße (auch Kurve und Einbahn), Kaimauer, Terminal, Containerlager, Halde, Abstellplatz, Mobilkran, Greiferkran, Zugmaschine, Reach Stacker, Tor, Lichtmast, Laterne, Gebäude. Alles darf schräg stehen. Einrasten, Winkel und Raster lassen sich abschalten.
-- **Was von selbst entsteht:** Kreuzungen, Haltebuchten, Gassen für Reach Stacker, Hafenbecken und Liegeplatz vor der Kaimauer.
+- **Was von selbst entsteht:** Kreuzungen, Haltebuchten, Gassen für Reach Stacker, das Hafenbecken vor der Kaimauer.
 - **Hinweise:** Geht etwas nicht, steht der Grund am Zeiger. Oben links steht, was dem Hafen noch fehlt.
-- **Abriss:** Leeres verschwindet sofort, alles andere wird vorgemerkt, geleert und dann abgerissen. Es geht nichts verloren. Ein ganzes Terminal im Betrieb war nach 26 Stunden leer.
+- **Abriss:** Leeres verschwindet sofort, alles andere wird vorgemerkt, geleert und dann abgerissen. Es geht nichts verloren. Ein ganzes Terminal im Betrieb war nach 20 Stunden leer.
 - **Leons Entscheidungen sind umgesetzt:** Tore selbst setzen, alles Gebaute benennen, eigene Straßen bis zum Kartenrand als weitere Anschlüsse. Fehlendes Licht hat keine Folgen.
-- **Bedingungen aus dem Bauplan:** 3402 schlimme Formen abgelehnt, 372 gebaut, das Spiel lief weiter. Ein Eingriff im Betrieb dauert samt Bild höchstens 41 ms, erlaubt sind 100. Ist der Prozessor durch andere Programme fast voll ausgelastet, brauchen einzelne länger, gemessen bis 201 ms.
-- **Noch zu messen:** die Bildzeit auf einem freien Rechner. Unter Last war Etappe 5 so schnell wie Etappe 4.
+- **Bedingungen aus dem Bauplan:** 3417 schlimme Formen abgelehnt, 405 gebaut, das Spiel lief weiter. Ein Eingriff im Betrieb dauert samt Bild höchstens 39 ms, erlaubt sind 100. Ist der Prozessor durch andere Programme fast voll ausgelastet, brauchen einzelne länger, gemessen bis 201 ms.
+- **Noch zu messen:** die Bildzeit auf einem freien Rechner. Unter Last sind beide Fassungen von Etappe 5 gleich schnell, die erste war so schnell wie Etappe 4.
 
 **Vereinfacht, damit es für die Frage nach dem Bauen reicht:**
 
-- Jeder Kran hat seinen eigenen Liegeplatz, Krane stehen 120 m auseinander. Mehrere Krane an einem Schiff kommen mit Etappe 6.
+- Mobilkrane stehen mindestens 72 m auseinander, weil jeder eine Haltespur unter sich braucht. An ein 100-m-Schiff passen damit zwei. Sie bleiben an ihrer Stelle und fahren nicht am Kai entlang.
+- Schiffe liegen nur an einem geraden Stück ab 100 m, nicht um eine Ecke herum.
 - Je Gasse höchstens zwei Reach Stacker, zwei erst ab 100 m Länge.
+- In einem tiefen Lager kann oft nur einer zugleich tragen, das reicht für etwa zwei Krane. Für mehr braucht es ein zweites Lager.
 - Lager, Halde und Abstellplatz liegen immer an einer geraden Straße. Das Konzept sieht frei aufgezogene Teilflächen vor, deren Stellplätze und Fahrgassen sich selbst einrichten. 💬 Ob das nötig ist, zeigt sich beim Probieren.
 - Bauen kostet nichts, Preise kommen in Etappe 7.
 - Ein zu kleiner Hafen staut sich. Schiffe kommen nach festem Plan, je Kran einer.
-- Spielstände aus Etappe 4 passen nicht mehr.
+- Spielstände aus früheren Fassungen passen nicht mehr.
 
 ### Etappe 4 im Einzelnen
 
@@ -71,12 +89,17 @@ Erkenntnisse, die auch für Konzept und Research zählen:
 - **Pausen und Schichten** gibt es noch nicht.
 - **Ist das Lager voll, müssen Zugmaschinen weg vom Kran.** Beim Messen mit anderen Startwerten standen sie dort bis zu 38 Minuten. Das war schon in Etappe 3 so und fiel im Standardlauf nicht auf. Jetzt fahren sie nach fünf Minuten auf den Abstellplatz, und niemand steht dort länger als neun Minuten.
 - **Schiffe brauchen Abstand am ganzen Kai.** Mit dem dritten Liegeplatz fuhr ein auslaufendes Schiff zu dicht an einem ablegenden vorbei. Jetzt wartet das zweite, bis das erste an seinem Liegeplatz vorbei ist.
-- **Der Ablauf war in Etappe 3 noch zu fest eingebaut.** Etappe 4 hat ihn für eine zweite Warenart geöffnet. Weiter fest sind: Ein Block gehört Reach Stackern, eine Halde hat genau einen Radlader, und jeder Kran hat seinen Liegeplatz. Mehrere Krane an einem Schiff folgen mit der Containerbrücke in Etappe 6.
-- **Umbauen im Betrieb ist der schwierigste Teil am Bauen.** Fahrzeuge, Aufträge und Ladung ziehen bei jedem Eingriff auf das neue Straßennetz um. Geprüft wird das mit zufälligen Umbauten: 4705 Eingriffe ohne Zusammenstoß und ohne Verlust.
+- **Der Ablauf war in Etappe 3 noch zu fest eingebaut.** Etappe 4 hat ihn für eine zweite Warenart geöffnet. Weiter fest sind: Ein Block gehört Reach Stackern, und eine Halde hat genau einen Radlader.
+- **Umbauen im Betrieb ist der schwierigste Teil am Bauen.** Fahrzeuge, Aufträge und Ladung ziehen bei jedem Eingriff auf das neue Straßennetz um. Geprüft wird das mit tausenden zufälligen Umbauten, ohne Zusammenstoß und ohne Verlust.
 - **Schräge Kreuzungen brauchen eigene Prüfungen.** Beim Abreißen berührten sich zwei Fahrzeuge, weil das Spiel zwei Wege mit demselben Ziel nicht als Konflikt erkannte. Im rechtwinkligen fertigen Hafen fiel das nie auf. Behoben, und eine eigene Prüfung rechnet es jetzt nach.
+
+- **Tiefe Lager können sich selbst zustellen.** Mit mehreren Gassen versperrten Reach Stacker einander so den Weg, dass nichts mehr ging und sich 81 Fahrzeuge stauten. Jetzt sucht das Spiel dann wie bei einem Schiebepuzzle die kürzeste Folge von Zügen, und nur dieses Lager hält kurz an. In echt nimmt man für tiefe Blöcke deshalb Portalkrane oder Portalstapler. 💬 Das spricht dafür, dass tiefe Lager später an ein anderes Lagersystem gebunden sind.
+- **Was besprochen ist, muss beim Bauen nachgeschlagen werden.** Der feste Liegeplatz je Kran stand gegen eine Entscheidung im Konzept und fiel erst Leon auf.
 
 ## Offen für den Projektchat
 
+- **Straßentypen und Laternen am Straßenrand** (Leon, 2026-12-29), ausdrücklich nicht für die Demo. Notiert in [DEMO.md](DEMO.md), Abschnitt 6.
+- **Das Bauen soll sich stärker an Cities: Skylines orientieren** und flüssiger werden (Leon, 2026-12-29). Was genau, zeigt das nächste Probieren.
 - Die fünf Punkte in [DEMO.md](DEMO.md), Abschnitt 4. Nr. 3 (Containerbrücke) und Nr. 4 (Schlepper) müssen vor Etappe 6 entschieden sein.
 - R18, der Gesamtkatalog der Fahrzeuge und Geräte. Gebraucht erst für die endgültigen Modelle.
 - Ein schwächerer Rechner zum Messen, etwa RTX 2060 und 8 GB.

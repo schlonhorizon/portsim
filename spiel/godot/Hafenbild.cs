@@ -21,7 +21,7 @@ public partial class Hafenbild : Node3D
     private static readonly Color[] Rumpffarben = [new(0.13f, 0.24f, 0.38f), new(0.18f, 0.34f, 0.30f), new(0.42f, 0.18f, 0.14f)];
 
     private sealed record Wagen(Node3D Kopf, Node3D Anhaenger, SpotLight3D Licht);
-    private sealed record Kranbild(Node3D Fuss, Node3D Oben, Node3D Arm, Node3D Rahmen, MeshInstance3D[] Seile, Node3D Leinen, Greiferteile? Greifer);
+    private sealed record Kranbild(Node3D Fuss, Node3D Oben, Node3D Arm, Node3D Rahmen, MeshInstance3D[] Seile, Greiferteile? Greifer);
     /// <summary>Nur beim Kran an der Halde: zwei Schalen, was darin liegt und was gerade herausfällt.</summary>
     private sealed record Greiferteile(Node3D[] Schalen, Node3D Ladung, Node3D Strahl);
     private sealed record Laderbild(Node3D Wagen, Node3D Arm, Node3D Schaufel, Node3D Ladung);
@@ -34,6 +34,7 @@ public partial class Hafenbild : Node3D
     private readonly Dictionary<int, Laderbild> _lader = new();
     private readonly Dictionary<int, Haldenbild> _halden = new();
     private readonly Dictionary<int, Kranbild> _krane = new();
+    private readonly Dictionary<int, Node3D> _leinen = new(); // je Schiff, solange es festgemacht hat
     private Hafenplan _plan = null!;
     private readonly Dictionary<int, (Node3D Haufen, float Kg)> _mulden = new(); // je Kipper, was gerade darin zu sehen ist
     private readonly Dictionary<int, (Node3D Haufen, float Kg)> _laderaeume = new();
@@ -125,7 +126,7 @@ public partial class Hafenbild : Node3D
         Raeume(_stapler, _plan.Stapler.Select(p => p.Werk), s => Loesche(s.Wagen));
         Raeume(_krane, _plan.Krane.Select(p => p.Werk), k =>
         {
-            foreach (var n in new[] { k.Fuss, k.Rahmen, k.Leinen }.Concat(k.Seile)) Loesche(n);
+            foreach (var n in new[] { k.Fuss, k.Rahmen }.Concat(k.Seile)) Loesche(n);
             if (k.Greifer != null) Loesche(k.Greifer.Strahl);
         });
         foreach (var p in _plan.Halden)
@@ -213,22 +214,27 @@ public partial class Hafenbild : Node3D
         // Ein Strahler am Turm auf die Übergabe, einer am Ausleger auf das Schiff
         Lampe(o, new Vector3(0, 18.2f, -1.4f), -52, 70, 34, 22);
 
-        // Vier Leinen vom Schiff zu den Pollern. Gerechnet wird ab dem Anfang der Kaimauer, x läuft an ihr entlang.
+        return new Kranbild(fuss, o, a, rahmen, seile, greifer);
+    }
+
+    /// <summary>Vier Leinen vom Schiff zu den Pollern, je nachdem, wo es liegt. Gerechnet wird ab dem Anfang der Kaimauer, x läuft an ihr entlang.</summary>
+    private Node3D Leinen(Hafen h, Schiff s)
+    {
+        var p = h.Platz(s)!;
+        var mauer = _plan.Kais[p.Kai];
         var l = new Bauer();
         float halb = h.Vorgaben.SchiffLaenge / 2000f, seite = h.Vorgaben.SchiffBreite / 2000f;
-        var mauer = h.Plan.Kais.First(k => k.Achse == p.Achse && Math.Abs(k.Achse.Hier((long)p.Ort.X - k.Von.X, (long)p.Ort.Y - k.Von.Y).Y - Hafenplan.KranVomKai) < 1_000 && k.Achse.Hier((long)p.Ort.X - k.Von.X, (long)p.Ort.Y - k.Von.Y).X is >= 0 and var x && x <= k.Laenge);
-        var (lx, ly) = mauer.Achse.Hier((long)p.Liegeplatz.X - mauer.Von.X, (long)p.Liegeplatz.Y - mauer.Von.Y);
-        float bug = p.Bug == p.Achse ? 1 : -1, erster = Hafenbau.Pollerabstand / 2;
-        Vector3 platz = new(lx / 1000f, 0, -ly / 1000f), kai = new(0, Hafen.Kaihoehe / 1000f + 0.5f, -1.4f);
+        float bug = p.Bug == p.Achse ? 1 : -1, erster = Hafenbau.Pollerabstand / 2, letzter = erster + Mathf.Floor((mauer.Laenge / 1000f - 0.01f - erster) / Hafenbau.Pollerabstand) * Hafenbau.Pollerabstand;
+        Vector3 platz = new(p.Laengs(s.Liegt) / 1000f, 0, Hafenplan.LiegeplatzVomKai / 1000f), kai = new(0, Hafen.Kaihoehe / 1000f + 0.5f, -1.4f);
         foreach (var (von, poller, hoch) in new[] { (halb - 7, 4.5f, 5.0f), (halb - 9, -13f, 4.6f), (-halb + 3, -4f, 3.2f), (-halb + 5, 14f, 3.2f) })
         {
-            float ziel = erster + Mathf.Round((platz.X + (von + poller) * bug - erster) / Hafenbau.Pollerabstand) * Hafenbau.Pollerabstand;
+            float ziel = Mathf.Clamp(erster + Mathf.Round((platz.X + (von + poller) * bug - erster) / Hafenbau.Pollerabstand) * Hafenbau.Pollerabstand, erster, letzter);
             l.Strebe(new Vector3(platz.X + von * bug, hoch, platz.Z - seite * (von > 0 ? 0.55f : 0.8f)), new Vector3(ziel, kai.Y, kai.Z), 0.08f, new Color(0.72f, 0.69f, 0.58f));
         }
         var leinen = Teil(l.Netz(_lack));
-        (leinen.Position, leinen.Quaternion) = (welt.Karte.Ort(mauer.Von, 0), mauer.Achse.Dreh());
+        (leinen.Position, leinen.Quaternion) = (_welt.Karte.Ort(mauer.Von, 0), mauer.Achse.Dreh());
         AddChild(leinen);
-        return new Kranbild(fuss, o, a, rahmen, seile, leinen, greifer);
+        return leinen;
     }
 
     private ArrayMesh Netz(Action<Bauer> bau)
@@ -376,7 +382,13 @@ public partial class Hafenbild : Node3D
             _schiffe.Remove(id);
             _laderaeume.Remove(id);
         }
-        foreach (var k in _krane.Values) k.Leinen.Visible = false;
+        bool Fest(Schiff s) => s.Phase == Schiffsphase.Loeschen || s.Phase == Schiffsphase.Festmachen && s.Ms > 120_000 || s.Phase == Schiffsphase.Losmachen && s.Ms < 120_000;
+        foreach (int id in _leinen.Keys.Where(i => h.FindeSchiff(i) is not { } s || !Fest(s)).ToArray())
+        {
+            _leinen[id].QueueFree();
+            _leinen.Remove(id);
+        }
+        foreach (var s in h.Schiffe) if (Fest(s) && !_leinen.ContainsKey(s.Id)) _leinen[s.Id] = Leinen(h, s);
         foreach (var s in h.Schiffe)
         {
             if (!_schiffe.TryGetValue(s.Id, out var k))
@@ -400,7 +412,6 @@ public partial class Hafenbild : Node3D
                 r.Haufen.Position = new Vector3(0, h.Fuellhoehe((int)r.Kg, h.Vorgaben.Gueter[0]) / 1000f - 0.55f, -h.Vorgaben.Laderaum.Mitte / 1000f);
                 _laderaeume[s.Id] = r;
             }
-            if (h.Platz(s) is { } platz && (s.Phase is Schiffsphase.Loeschen || s.Phase == Schiffsphase.Festmachen && s.Ms > 120_000 || s.Phase == Schiffsphase.Losmachen && s.Ms < 120_000)) _krane[platz.Werk].Leinen.Visible = true;
         }
     }
 
@@ -506,7 +517,7 @@ public partial class Hafenbild : Node3D
     /// <summary>Mitte eines Bauwerks am Boden, für Kamera und Zeiger.</summary>
     private Vector3 Mitte(Bauwerk w)
     {
-        int punkte = w.Art switch { Werkart.Terminal => w.Zahlen.Length / 2, Werkart.Strasse or Werkart.Kaimauer or Werkart.Containerlager or Werkart.Halde or Werkart.Abstellplatz or Werkart.Stellplaetze => 2, _ => 1 };
+        int punkte = w.Art switch { Werkart.Terminal or Werkart.Kaimauer => w.Zahlen.Length / 2, Werkart.Strasse or Werkart.Containerlager or Werkart.Halde or Werkart.Abstellplatz or Werkart.Stellplaetze => 2, _ => 1 };
         var m = Vector3.Zero;
         for (int i = 0; i < punkte; i++) m += _welt.Karte.Ort(w.Punkt(i), 0) / punkte;
         float rand = _welt.Karte.Halbe();

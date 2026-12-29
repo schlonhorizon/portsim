@@ -193,13 +193,13 @@ public partial class Bauzeichnung : Node3D
             if (gefuellt) Flaeche(form, f with { A = 0.28f });
             for (int i = 0; i < form.Count; i++) Strich(form[i], form[(i + 1) % form.Count], f with { A = 0.9f }, 0.7f, gestrichelt);
         }
-        // Beim Kran gehört dazu, wo das Schiff liegt
+        // An der Kaimauer steht, wo Schiffe liegen können, beim Kran, wie weit er am Kai entlang reicht
         foreach (var k in plan.Krane)
         {
             if (k.Werk != w.Nr || gestrichelt) continue;
-            int halb = plan.Vorgaben.SchiffLaenge / 2, seite = plan.Vorgaben.SchiffBreite / 2;
-            (int X, int Y)[] schiff = [k.Bug.Ab(k.Liegeplatz, -halb, -seite), k.Bug.Ab(k.Liegeplatz, halb * 3 / 4, -seite), k.Bug.Ab(k.Liegeplatz, halb, 0), k.Bug.Ab(k.Liegeplatz, halb * 3 / 4, seite), k.Bug.Ab(k.Liegeplatz, -halb, seite)];
-            for (int i = 0; i < schiff.Length; i++) Strich(schiff[i], schiff[(i + 1) % schiff.Length], f with { A = 0.7f }, 0.7f);
+            int vorn = Hafenplan.LiegeplatzVomKai - plan.Vorgaben.SchiffBreite / 2, hinten = vorn + plan.Vorgaben.SchiffBreite;
+            (int X, int Y)[] reich = [k.Achse.Ab(k.Ort, -Hafenplan.Kranreich, -Hafenplan.KranVomKai - vorn), k.Achse.Ab(k.Ort, -Hafenplan.Kranreich, -Hafenplan.KranVomKai - hinten), k.Achse.Ab(k.Ort, Hafenplan.Kranreich, -Hafenplan.KranVomKai - hinten), k.Achse.Ab(k.Ort, Hafenplan.Kranreich, -Hafenplan.KranVomKai - vorn)];
+            for (int i = 0; i < reich.Length; i++) Strich(reich[i], reich[(i + 1) % reich.Length], f with { A = 0.7f }, 0.7f);
             if (k.Greifer) Reichweite(k, f);
         }
     }

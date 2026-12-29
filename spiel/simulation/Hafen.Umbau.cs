@@ -48,11 +48,13 @@ public sealed partial class Hafen
         }
         _bereit = new string[_plan.Krane.Length];
         for (int k = 0; k < _bereit.Length; k++) _bereit[k] = Fehlt(_plan.Krane[k]);
+        UeberblickeKanten();
     }
 
     private string Fehlt(Kranplatz p)
     {
         if (p.Abriss) return "Er wird abgerissen, sobald kein Schiff mehr hier liegt.";
+        if (p.Kante < 0) return $"Die Kaimauer ist hier zu kurz für ein Schiff. Es braucht {_v.SchiffLaenge / 1000} m gerade Kante.";
         if (p.Greifer)
         {
             if (p.Halde < 0) return $"In Reichweite fehlt eine Halde. Der Greifer reicht {Hafenplan.Greifweite / 1000} m weit.";
@@ -221,10 +223,20 @@ public sealed partial class Hafen
         foreach (var s in _schiffe)
         {
             if (s._platz < 0) continue;
-            var (a, b) = (alt.Krane[s._platz], kran[s._platz] < 0 ? null : neu.Krane[kran[s._platz]]);
+            var a = alt.Kanten[s._platz];
+            Liegekante? b = null;
+            int nr = -1, stelle = 0;
+            for (int i = 0; i < neu.Kanten.Length; i++)
+            {
+                var n = neu.Kanten[i];
+                if (n.Werk != a.Werk || n.Ware != a.Ware || n.Bug != a.Bug) continue;
+                var o = a.Ort(s._stelle);
+                var (laengs, quer) = n.Bug.Hier((long)o.X - n.Null.X, (long)o.Y - n.Null.Y);
+                if (Math.Abs(quer) < 20 && laengs >= -20 && laengs <= n.Laenge + 20) (b, nr, stelle) = (n, i, Math.Clamp(laengs, 0, n.Laenge));
+            }
             bool faehrt = s.Phase == Schiffsphase.Einlauf ? s._s > _v.Warteplatz && (b == null || !Gleich(a.Einlauf, b.Einlauf)) : s.Phase is Schiffsphase.Ablegen or Schiffsphase.Auslauf && (b == null || !Gleich(a.Auslauf, b.Auslauf));
             if (faehrt || b == null && s.Phase != Schiffsphase.Einlauf) throw new Baufehler("Hier ist gerade ein Schiff unterwegs.", a.Werk);
-            s._platz = kran[s._platz];
+            (s._platz, s._stelle) = (nr, stelle);
         }
 
         for (int h = 0; h < halde.Length; h++) if (halde[h] >= 0) (_halden[h]._platz, _lader[h]._nr) = (neu.Halden[halde[h]], halde[h]);
@@ -243,8 +255,9 @@ public sealed partial class Hafen
         for (int k = 0; k < kran.Length; k++)
         {
             if (kran[k] < 0 || !Beliefert(alt, alt.Krane[k]) || Beliefert(neu, neu.Krane[kran[k]])) continue;
-            bool gebraucht = _krane[kran[k]]._container != 0;
-            foreach (var s in _schiffe) gebraucht |= s._platz == kran[k] && s.Phase < Schiffsphase.Losmachen && (s.Phase != Schiffsphase.Einlauf || s._s > _v.Warteplatz);
+            var p = neu.Krane[kran[k]];
+            bool gebraucht = _krane[kran[k]].Phase != Kranphase.Bereit;
+            foreach (var s in _schiffe) gebraucht |= Unterwegs(s) && s._platz == p.Kante && s.Phase < Schiffsphase.Losmachen && neu.ReichtAn(p, s._stelle);
             if (gebraucht) throw new Baufehler($"{alt.Krane[k].Name} entlädt gerade ein Schiff und braucht das noch.", alt.Krane[k].Werk);
         }
 
@@ -404,7 +417,10 @@ public sealed partial class Hafen
     {
         var k = _krane[kran];
         if (k.Phase != Kranphase.Bereit || k._container != 0 || k._menge != 0 || k._fahrzeug != 0) return false;
-        foreach (var s in _schiffe) if (s._platz == kran && (s.Phase != Schiffsphase.Einlauf || s._s > _v.Warteplatz)) return false;
+        bool letzter = true; // solange an der Kante noch jemand liegt oder fährt, bleibt einer
+        for (int p = 0; p < _krane.Count; p++) letzter &= p == kran || _plan.Krane[p].Kante != _plan.Krane[kran].Kante || _plan.Krane[p].Abriss;
+        foreach (var s in _schiffe)
+            if (Unterwegs(s) && s._platz == _plan.Krane[kran].Kante && (letzter || s.Phase < Schiffsphase.Losmachen && Reicht(kran, s) && NurEr(kran, s))) return false;
         foreach (var f in Verkehr.Fahrzeuge) if (f.Aufgabe == Aufgabe.ZumKran && f._kran == kran) return false;
         return _plan.Krane[kran].Spur < 0 || !Verkehr.Benutzt(_plan.Krane[kran].Werk);
     }
@@ -430,7 +446,7 @@ public sealed partial class Hafen
             {
                 if (_plan.Krane[k].Terminal != terminal || _plan.Krane[k].Greifer) continue;
                 if (_krane[k]._container != 0) return false;
-                foreach (var s in _schiffe) if (s._platz == k && !s.Leer && (s.Phase != Schiffsphase.Einlauf || s._s > _v.Warteplatz)) return false;
+                foreach (var s in _schiffe) if (Unterwegs(s) && !s.Leer && Reicht(k, s)) return false;
             }
             return true;
         }

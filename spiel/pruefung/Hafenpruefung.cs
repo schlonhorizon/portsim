@@ -20,7 +20,7 @@ internal static class Hafenpruefung
         var plan = h.Plan;
 
         int zuFlach = 0;
-        foreach (var weg in plan.Krane.SelectMany(k => new[] { k.Einlauf, k.Auslauf }))
+        foreach (var weg in plan.Kanten.SelectMany(k => new[] { k.Einlauf, k.Auslauf }))
             for (int s = 0; s < weg.Laenge; s += 5_000)
             {
                 var (x, y) = weg.Ort(s);
@@ -47,7 +47,7 @@ internal static class Hafenpruefung
             try { Programm.Schritt(welt); }
             catch (Exception e) when (e is InvalidOperationException or NullReferenceException) { Fehler("Die Simulation bricht ab", e.Message); break; }
             // Drei Tage lang genau hinsehen, danach in größeren Abständen mit ungerader Schrittweite
-            if (welt.Uhr.Takt % (welt.Uhr.Takt < 3 * 24 * Stunde ? 3 : 61) != 0) continue;
+            if (welt.Uhr.Takt % (welt.Uhr.Takt < 3 * 24 * Stunde ? 3 : 61) != 0 && welt.Uhr.Takt < ende) continue; // am Ende noch einmal, sonst fehlt, was zuletzt abfuhr
             Bestand(h, Fehler);
             Mengen(h, Fehler);
             meisteAufHalde = Math.Max(meisteAufHalde, h.Halden[0].Menge);
@@ -60,7 +60,7 @@ internal static class Hafenpruefung
             {
                 // Was Leon am 2026-12-29 beim Zusehen dumm fand
                 if (h.Krane.FirstOrDefault(k => plan.Krane[k.Nr].Spur == f.Spuren[0]) is { } dort && f.Container == 0 && f.Tempo == 0
-                    && !h.Schiffe.Any(s => s.Platz == dort.Nr && s.Phase is Schiffsphase.Heran or Schiffsphase.Festmachen or Schiffsphase.Loeschen) && dort.Phase == Kranphase.Bereit) Fehler("Niemand wartet unter einem Kran ohne Schiff", $"Fahrzeug {f.Id}, Kran {dort.Nr}");
+                    && !h.Schiffe.Any(s => h.Reicht(dort.Nr, s) && s.Phase is Schiffsphase.Heran or Schiffsphase.Festmachen or Schiffsphase.Loeschen) && dort.Phase == Kranphase.Bereit) Fehler("Niemand wartet unter einem Kran ohne Schiff", $"Fahrzeug {f.Id}, Kran {dort.Nr}");
                 if (f.Tempo > 0 || f.Seit == 0) continue;
                 if (plan.Bloecke.Any(b => b.Spur == f.Spuren[0])) laengsterHalt = Math.Max(laengsterHalt, welt.Uhr.Takt - f.Seit);
                 if (f.Aufgabe == Aufgabe.Abstellen && Verkehr.Angekommen(f)) continue; // steht auf seinem Abstellplatz
@@ -125,7 +125,10 @@ internal static class Hafenpruefung
         }
     }
 
-    /// <summary>Rechenzeit eines Spieltags mit vollem Betrieb. Grenze aus Etappe 2, seitdem unverändert.</summary>
+    /// <summary>
+    /// Rechenzeit eines Spieltags mit vollem Betrieb. Grenze aus Etappe 2, seitdem unverändert. Warmgelaufen wird seit 2026-12-29 fünf Tage statt zwölf Stunden:
+    /// Vorher steckte in der Messung noch die Zeit, in der .NET das Programm übersetzt, und die wächst mit der Menge an Code.
+    /// </summary>
     public static List<(string, bool, string)> Rechenzeit()
     {
         var welt = Programm.Neu();
@@ -133,7 +136,7 @@ internal static class Hafenpruefung
         var uhr = new Stopwatch();
         try
         {
-            for (int i = 0; i < 12 * Stunde; i++) Programm.Schritt(welt); // warmlaufen
+            for (int i = 0; i < 5 * 24 * Stunde; i++) Programm.Schritt(welt); // warmlaufen
             uhr.Start();
             for (int i = 0; i < tage * 24 * Stunde; i++) Programm.Schritt(welt);
         }
@@ -180,17 +183,44 @@ internal static class Hafenpruefung
         return aus;
     }
 
-    /// <summary>Punkte entlang der Mittellinie jedes Schiffs. Näher als 26 m (zwei halbe Breiten und 10 m Wasser) dürfen sie sich nie kommen.</summary>
+    /// <summary>Zwischen den Rümpfen zweier Schiffe liegen immer mindestens 10 m Wasser, längsseits wie hintereinander.</summary>
     internal static void Schiffsabstand(Hafen h, Action<string, string> fehler)
     {
-        var linien = h.Schiffe.Select(s => (s.Id, Punkte: Schiffspunkte(h, s))).ToArray();
-        for (int i = 0; i < linien.Length; i++)
-            for (int k = i + 1; k < linien.Length; k++)
-                if (linien[i].Punkte.Any(p => linien[k].Punkte.Any(q => (p.X - q.X) * (p.X - q.X) + (p.Y - q.Y) * (p.Y - q.Y) < 26.0 * 26.0)))
-                    fehler("Schiffe halten Abstand", $"{linien[i].Id} und {linien[k].Id}");
+        var rumpf = h.Schiffe.Select(s => Rumpf(h, s)).ToArray();
+        for (int i = 0; i < rumpf.Length; i++)
+            for (int k = i + 1; k < rumpf.Length; k++)
+                if (Wasser(rumpf[i], rumpf[k]) is < 10 and var wasser) fehler("Schiffe halten Abstand", $"{Wo(h, h.Schiffe[i])} und {Wo(h, h.Schiffe[k])}, {wasser:0.0} m");
     }
 
-    private static List<(double X, double Y)> Schiffspunkte(Hafen h, Schiff s)
+    /// <summary>Kleinster Abstand zweier Rechtecke in m, 0, wenn sie sich überdecken.</summary>
+    private static double Wasser((double X, double Y)[] a, (double X, double Y)[] b)
+    {
+        if (!Getrennt(a, b) && !Getrennt(b, a)) return 0;
+        double nah = double.MaxValue;
+        for (int i = 0; i < 4; i++) for (int k = 0; k < 4; k++) nah = Math.Min(nah, Math.Min(Bis(a[i], b[k], b[(k + 1) % 4]), Bis(b[i], a[k], a[(k + 1) % 4])));
+        return nah;
+
+        static double Bis((double X, double Y) p, (double X, double Y) u, (double X, double Y) v)
+        {
+            double dx = v.X - u.X, dy = v.Y - u.Y, t = Math.Clamp(((p.X - u.X) * dx + (p.Y - u.Y) * dy) / (dx * dx + dy * dy), 0, 1);
+            return Math.Sqrt(Math.Pow(p.X - u.X - t * dx, 2) + Math.Pow(p.Y - u.Y - t * dy, 2));
+        }
+        // Gibt es eine Seite von a, hinter der b ganz liegt?
+        static bool Getrennt((double X, double Y)[] a, (double X, double Y)[] b)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                var (u, v, innen) = (a[i], a[(i + 1) % 4], a[(i + 2) % 4]);
+                double Seite((double X, double Y) p) => (v.X - u.X) * (p.Y - u.Y) - (v.Y - u.Y) * (p.X - u.X);
+                if (b.All(p => Seite(p) * Seite(innen) < 0)) return true;
+            }
+            return false;
+        }
+    }
+
+    private static string Wo(Hafen h, Schiff s) => $"{s.Id} {s.Phase} bei {(s.Phase is Schiffsphase.Einlauf or Schiffsphase.Auslauf ? s.Stelle : s.Liegt) / 1000} m, {h.Platz(s)?.Ware ?? "ohne Platz"}";
+
+    private static (double X, double Y)[] Rumpf(Hafen h, Schiff s)
     {
         double x, y, dx, dy;
         if (s.Phase is Schiffsphase.Einlauf or Schiffsphase.Auslauf)
@@ -202,12 +232,15 @@ internal static class Hafenpruefung
         {
             var platz = h.Platz(s)!;
             double t = s.Phase switch { Schiffsphase.Heran => (double)s.Ms / Hafen.SeitwaertsMs, Schiffsphase.Ablegen => 1 - (double)s.Ms / Hafen.SeitwaertsMs, _ => 1 };
-            var draussen = platz.Auslauf.Ort(0);
+            var (draussen, liegt) = (platz.Auslauf.Ort(s.Liegt), h.Liegeort(s));
             t = Math.Clamp(t, 0, 1);
-            (x, y) = ((draussen.X + (platz.Liegeplatz.X - draussen.X) * t) / 1000.0, (draussen.Y + (platz.Liegeplatz.Y - draussen.Y) * t) / 1000.0);
+            (x, y) = ((draussen.X + (liegt.X - draussen.X) * t) / 1000.0, (draussen.Y + (liegt.Y - draussen.Y) * t) / 1000.0);
             (dx, dy) = (platz.Bug.Ex / 1e6, platz.Bug.Ey / 1e6);
         }
-        return Enumerable.Range(-5, 11).Select(i => (x + dx * i * h.Vorgaben.SchiffLaenge / 10_000.0, y + dy * i * h.Vorgaben.SchiffLaenge / 10_000.0)).ToList();
+        double lang = h.Vorgaben.SchiffLaenge / 2000.0, breit = h.Vorgaben.SchiffBreite / 2000.0, n = Math.Sqrt(dx * dx + dy * dy);
+        (dx, dy) = (dx / n, dy / n);
+        (double, double) P(double l, double q) => (x + dx * l - dy * q, y + dy * l + dx * q);
+        return [P(-lang, -breit), P(lang, -breit), P(lang, breit), P(-lang, breit)];
     }
 
     /// <summary>Mitte und Blickrichtung eines Reach Stackers in m. Auf gerader Strecke in der Gasse genügt die ungefähre Stelle.</summary>

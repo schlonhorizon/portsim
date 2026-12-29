@@ -85,7 +85,20 @@ public partial class Hafenbau : Node3D
         bool gelaende = !_hoehen.AsSpan().SequenceEqual(plan.Hoehen);
         _hoehen = plan.Hoehen;
         foreach (var t in _teile.Values) t.Da = false;
-        foreach (var k in plan.Kais) Setze(Werkart.Kaimauer, k.Werk, k, t => Kai(t.Knoten, k));
+        foreach (var k in plan.Kais)
+        {
+            var mauer = plan.Kais.Where(b => b.Werk == k.Werk).ToArray();
+            if (k != mauer[0]) continue;
+            Setze(Werkart.Kaimauer, k.Werk, string.Join(' ', mauer.Select(b => $"{b.Von} {b.Bis}")), t =>
+            {
+                for (int i = 0; i < mauer.Length; i++)
+                {
+                    var stueck = new Node3D();
+                    t.Knoten.AddChild(stueck);
+                    Kai(stueck, mauer[i], i + 1 < mauer.Length ? mauer[i + 1] : null);
+                }
+            });
+        }
         foreach (var f in plan.Terminals) Setze(Werkart.Terminal, f.Werk, f.Werk, t => Flaeche(t.Knoten, f.Rand));
         foreach (var v in plan.Bloecke)
         {
@@ -226,7 +239,7 @@ public partial class Hafenbau : Node3D
 
     // ----------------------------------------------------------------- Kaimauer
 
-    private void Kai(Node3D an, Kaiplatz k)
+    private void Kai(Node3D an, Kaiplatz k, Kaiplatz? weiter)
     {
         // Der Knoten liegt am Anfang der Kante: x läuft an ihr entlang, das Land liegt bei -z
         an.Position = _karte.Ort(k.Von, 0);
@@ -242,6 +255,13 @@ public partial class Hafenbau : Node3D
             b.Kasten(x, -3.5f, -Kaitiefe / 2, breit, 13, Kaitiefe, wand);
             b.Kasten(x, 3.5f, -Kaitiefe / 2 + 0.05f, breit, 1.02f, Kaitiefe + 0.1f, beton);
             b.Kasten(x, 1.6f, 0.45f, 0.7f, 3.6f, 0.9f, gummi); // Fender
+        }
+        if (weiter != null && k.Achse.Quer(weiter.Achse) < 0)
+        {
+            // Knickt die Mauer vom Land weg, klafft dahinter ein Keil
+            float winkel = (float)(weiter.Achse.Winkel() - k.Achse.Winkel());
+            Vector3 ecke = new(lang, Kaiueberstand + 0.01f, 0), a = new(0, 0, -Kaitiefe), c = new(-Mathf.Sin(winkel) * Kaitiefe, 0, -Mathf.Cos(winkel) * Kaitiefe);
+            b.Viereck(ecke, ecke + a, ecke + (a + c) / (1 + Mathf.Cos(winkel)), ecke + c, Vector3.Up, beton);
         }
         for (float x = Pollerabstand / 2; x < lang; x += Pollerabstand)
         {

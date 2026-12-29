@@ -106,7 +106,7 @@ public sealed partial class Welt
     {
         if (!Enum.IsDefined(art)) throw new Baufehler("Das lässt sich nicht bauen.");
         if (Werke.Count >= MeisteWerke) throw new Baufehler($"Mehr als {MeisteWerke} Bauwerke gehen nicht.");
-        bool passt = art == Werkart.Terminal ? zahlen.Length is >= 6 and <= 80 && zahlen.Length % 2 == 0 : zahlen.Length == Laenge(art) || art == Werkart.Strasse && zahlen.Length == 12 || art == Werkart.Containerlager && zahlen.Length == 7;
+        bool passt = art == Werkart.Terminal ? zahlen.Length is >= 6 and <= 80 && zahlen.Length % 2 == 0 : art == Werkart.Kaimauer ? zahlen.Length is >= 4 and <= 80 && zahlen.Length % 2 == 0 : zahlen.Length == Laenge(art) || art == Werkart.Strasse && zahlen.Length == 12 || art == Werkart.Containerlager && zahlen.Length == 7;
         if (!passt) throw new Baufehler("Die Angaben sind unvollständig.");
         int grenze = 2 * Karte.Groesse;
         foreach (int z in zahlen) if (z < -grenze || z > grenze) throw new Baufehler("Das liegt außerhalb der Karte.");

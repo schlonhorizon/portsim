@@ -38,7 +38,7 @@ internal static class Bauprobe
             var uhr = Stopwatch.StartNew();
             Welt.FuehreAus();
             Laengster = Math.Max(Laengster, uhr.Elapsed.TotalMilliseconds);
-            if (!_letzte.Geklappt) Abgelehnt.Add($"{art} {(art == BefehlArt.Bauen ? (Werkart)wert : wert)}: {_letzte.Grund}");
+            if (!_letzte.Geklappt) Abgelehnt.Add($"{art} {(art == BefehlArt.Bauen ? $"{(Werkart)wert} {string.Join(' ', zahlen ?? [])}" : wert)}: {_letzte.Grund}");
             return _letzte.Grund;
         }
 
@@ -214,8 +214,8 @@ internal static class Bauprobe
                         else if (fall < 4) (wert, zahlen) = ((int)Werkart.Strasse, [a.Item1, a.Item2, b.Item1 + Mal(60), b.Item2 + Mal(60), Wuerfel(2), 0, 0, 0]);
                         else
                         {
-                            var str = strassen.Length > 0 ? strassen[Wuerfel(strassen.Length)] : eins;
-                            var (p, q) = (str.Punkt(0), str.Punkt(1));
+                            var str = strassen.Length > 0 ? strassen[Wuerfel(strassen.Length)] : null; // ohne Straße an der gedachten entlang
+                            ((int X, int Y) p, (int X, int Y) q) = str != null ? (str.Punkt(0), str.Punkt(1)) : (a, b);
                             (int, int) Bei(int proz) => ((int)(p.X + (long)(q.X - p.X) * proz / 100), (int)(p.Y + (long)(q.Y - p.Y) * proz / 100));
                             var ((ax, ay), (bx, by)) = (Bei(Wuerfel(50)), Bei(50 + Wuerfel(50)));
                             int seite = Wuerfel(2) * 2 - 1;
@@ -412,6 +412,149 @@ internal static class Bauprobe
         return aus;
     }
 
+    /// <summary>Kaimauern mit Ecken: welche gehen, und ob dahinter wirklich Land und davor wirklich Wasser ist.</summary>
+    public static List<(string, bool, string)> Ecken()
+    {
+        var aus = new List<(string, bool, string)>();
+        var p = new Spieler(Programm.Wiese(), (60_000, 880_000), (400_000, 960_000));
+        int gerade = 0; // niedrigste Stelle hinter der Platte einer geraden Mauer, der Maßstab für die anderen
+        foreach (var (was, geht, punkte) in new (string, bool, (double L, double Q)[])[]
+        {
+            ("ohne Ecken", true, [(0, 0), (349, 0)]),
+            ("mit einem kleinen Vorsprung", true, [(0, 0), (120, 0), (132, -14), (180, -14), (192, 0), (349, 0)]),
+            ("mit einer Nische", true, [(0, 0), (120, 0), (120, 14), (180, 14), (180, 0), (349, 0)]),
+            ("mit leichten Knicken", true, [(0, 0), (110, 8), (230, 4), (349, -12)]),
+            ("mit abgewinkelten Enden", true, [(-20, 25), (0, 0), (349, 0), (369, 25)]),
+            ("nur 20 m lang", true, [(100, 0), (120, 0)]),
+            ("mit einem Stück von 5 m", false, [(0, 0), (120, 0), (120, -5), (349, -5)]),
+            ("mit einer Spitze", false, [(0, 0), (150, 0), (20, -30)]),
+            ("die sich selbst kreuzt", false, [(0, 0), (150, 0), (150, 40), (100, 40), (100, -40)]),
+        })
+        {
+            var s = new Spieler(Programm.Wiese(), (60_000, 880_000), (400_000, 960_000));
+            string grund = s.Baue(Werkart.Kaimauer, [.. punkte.Select(q => ((int X, int Y))p.P(q.L, q.Q))]), schlecht = "";
+            var plan = s.Welt.Hafen!.Plan;
+            // Bis 14 m trägt die Platte der Mauer, dahinter muss das Gelände selbst tragen. Davor braucht es Wasser
+            int land = int.MaxValue, wasser = int.MinValue, tief = int.MinValue;
+            foreach (var k in plan.Kais)
+                for (int x = 0; x <= k.Laenge; x += 1_000)
+                    foreach (int quer in new[] { 14_000, 17_000, 25_000, -5_000, -20_000, -60_000 })
+                    {
+                        var (wx, wy) = k.Achse.Ab(k.Von, x, quer);
+                        if (plan.Kais.Any(n => n != k && new Linie([n.Von, n.Bis]).Fuss(wx, wy).Abstand < Math.Min(14_000, Math.Abs(quer)))) continue; // gehört zum Nachbarstück
+                        if (quer < 0 && Math.Min(x, k.Laenge - x) < 10_000) continue;
+                        int hoch = s.Welt.Karte.Hoehe(wx, wy);
+                        if (quer > 0) land = Math.Min(land, hoch);
+                        else if (quer == -5_000) wasser = Math.Max(wasser, hoch);
+                        else if (k.Laenge >= 60_000) tief = Math.Max(tief, hoch);
+                    }
+            if (gerade == 0) gerade = land;
+            if (geht && (land < Math.Min(gerade, 3_500) - 300 || wasser > -1_000 || tief > -7_500 && tief != int.MinValue)) schlecht = "Falsche Höhe: ";
+            if (geht) schlecht += $"Land ab {land / 1000.0:0.0} m" + (wasser == int.MinValue ? "" : $", Wasser an der Wand bis {wasser / 1000.0:0.0} m");
+            aus.Add(($"Eine Kaimauer {was} {(geht ? "steht" : "wird abgelehnt")}", geht ? grund == "" && !schlecht.StartsWith("Falsch") : grund != "", (grund + " " + schlecht)[..Math.Min(300, (grund + " " + schlecht).Length)]));
+        }
+        return aus;
+    }
+
+    /// <summary>Freie Liegeplätze: Ein Kran löscht ein Schiff allein, drei zusammen sind schneller, und die Schiffe liegen nicht immer an derselben Stelle.</summary>
+    public static List<(string, bool, string)> Freiliegen()
+    {
+        var aus = new List<(string, bool, string)>();
+        var laeufe = new (string Name, double[] Krane, bool Ecken)[] { ("einem Kran", [130], false), ("zwei Kranen nebeneinander", [100, 172], false), ("drei Kranen an gerader Mauer", [86, 158, 302], false), ("zwei Kranen am Kai mit Ecken", [78, 280], true) };
+        var berichte = new (string Fehlt, string Fehler, double Stunden, int Stellen, int Zugleich, int Schiffe, int Gemeinsam, long Weg)[laeufe.Length];
+        System.Threading.Tasks.Parallel.For(0, laeufe.Length, nr =>
+        {
+            var s = new Spieler(Programm.Wiese(), (60_000, 880_000), (400_000, 960_000));
+            Uferhafen(s, laeufe[nr].Ecken);
+            foreach (double x in laeufe[nr].Krane) s.Baue(Werkart.Kran, [s.P(x, x > 173 && laeufe[nr].Ecken ? 10 : 0)], 0);
+            for (int i = 0; i < 7; i++) s.Baue(Werkart.Zugmaschine, [s.P(100 + 5 * i, 55)]);
+            foreach (var (x, y) in new[] { (95, 124), (240, 124), (95, 176), (240, 176), (95, 204), (240, 204), (95, 96), (150, 96) }) s.Baue(Werkart.Stapler, [s.P(x, y)]);
+            var h = s.Welt.Hafen!;
+            string fehlt = string.Join(" ", s.Abgelehnt.Concat(Enumerable.Range(0, h.Krane.Count).Select(h.WasFehlt)).Where(f => f != "")), fehler = "";
+            void Fehler(string was, string genau) { if (!fehler.Contains(was)) fehler += $"{was}: {genau}; "; }
+            var (stellen, seit) = (new HashSet<(int, int)>(), new Dictionary<int, long>());
+            var dauer = new List<long>();
+            int zugleich = 0, gemeinsam = 0;
+            for (int i = 0; i < 72 * Stunde && fehlt == ""; i++)
+            {
+                try { Programm.Schritt(s.Welt); }
+                catch (InvalidOperationException e) { Fehler("Abbruch", e.Message); lock (aus) Console.WriteLine(Lage(s.Welt)); break; }
+                if (i % 5 != 0) continue;
+                h = s.Welt.Hafen!;
+                Hafenpruefung.Bestand(h, Fehler);
+                Hafenpruefung.Schiffsabstand(h, Fehler);
+                Krane(h, Fehler);
+                foreach (var schiff in h.Schiffe)
+                {
+                    if (schiff.Phase == Schiffsphase.Loeschen) { stellen.Add((schiff.Platz, schiff.Liegt)); seit.TryAdd(schiff.Id, s.Welt.Uhr.Takt); if (h.Krane.Count(k => k.Schiff == schiff.Id) > 1) gemeinsam++; }
+                    else if (schiff.Phase == Schiffsphase.Losmachen && seit.Remove(schiff.Id, out long ab)) dauer.Add(s.Welt.Uhr.Takt - ab);
+                }
+                zugleich = Math.Max(zugleich, h.Schiffe.Count(x => x.Phase == Schiffsphase.Loeschen));
+            }
+            berichte[nr] = (fehlt, fehler, dauer.Count < 3 ? 0 : dauer.Take(3).Average() / Stunde, stellen.Count, zugleich, (int)h.Abgefertigt, gemeinsam, h.Ausgeliefert);
+            if (h.Abgefertigt < 5 && fehlt == "") lock (aus) Console.WriteLine(Lage(s.Welt));
+        });
+        for (int i = 0; i < laeufe.Length; i++)
+        {
+            var b = berichte[i];
+            aus.Add(($"Ein Hafen mit {laeufe[i].Name} läuft drei Tage", b.Fehlt == "" && b.Fehler == "" && b.Schiffe >= 10, $"{b.Fehlt}{b.Fehler}{b.Schiffe} Schiffe, die ersten je {b.Stunden:0.00} h gelöscht, {b.Stellen} verschiedene Stellen, bis zu {b.Zugleich} zugleich, {b.Weg} abgeholt"));
+        }
+        aus.Add(("Bremst das Lager nicht, löschen zwei Krane ein Schiff mindestens ein Drittel schneller als einer", berichte[1].Gemeinsam > 0 && berichte[1].Stunden > 0 && berichte[1].Stunden * 3 <= berichte[0].Stunden * 2, $"{berichte[1].Stunden:0.00} h statt {berichte[0].Stunden:0.00} h"));
+        aus.Add(("Schiffe liegen dort, wo Platz ist, auch mehrere zugleich", berichte[2].Zugleich >= 2 && berichte[2].Stellen >= 2 && berichte[3].Zugleich >= 2, $"{berichte[2].Stellen} Stellen, {berichte[2].Zugleich} zugleich, mit Ecken {berichte[3].Zugleich}"));
+
+        // Ein Kran ganz am Ende der Mauer erreicht nie ein ganzes Schiff. Er sagt das, und ein zweiter hilft ihm.
+        var e = new Spieler(Programm.Wiese(), (60_000, 880_000), (400_000, 960_000));
+        Uferhafen(e, false, 29.5);
+        e.Baue(Werkart.Kran, [e.P(57, 0)], 0);
+        e.Baue(Werkart.Zugmaschine, [e.P(120, 55)]);
+        e.Baue(Werkart.Stapler, [e.P(120, 124)]);
+        string allein = string.Join(" ", e.Abgelehnt.Concat(Enumerable.Range(0, e.Welt.Hafen!.Krane.Count).Select(e.Welt.Hafen.WasFehlt)));
+        aus.Add(("Allein am Rand sagt ein Kran, was ihm fehlt", allein.StartsWith("Kein Schiff"), allein));
+        e.Baue(Werkart.Kran, [e.P(130, 0)], 0);
+        string zuzweit = string.Join(" ", e.Abgelehnt.Concat(Enumerable.Range(0, e.Welt.Hafen!.Krane.Count).Select(e.Welt.Hafen.WasFehlt)).Where(f => f != ""));
+        aus.Add(("Mit einem zweiten Kran daneben ist auch er fertig", zuzweit == "", zuzweit));
+        return aus;
+    }
+
+    /// <summary>Alles außer Kranen und Geräten für die Läufe mit freien Liegeplätzen.</summary>
+    private static void Uferhafen(Spieler s, bool ecken, double ab = 0)
+    {
+        s.Baue(Werkart.Kaimauer, ecken ? [s.P(-15, 15), s.P(0, 0), s.P(163, 0), s.P(173, 10), s.P(338, 10), s.P(349, 24)] : [s.P(ab, 0), s.P(349, 0)]);
+        s.Baue(Werkart.Terminal, ecken ? [s.P(0, 0), s.P(163, 0), s.P(173, 10), s.P(338, 10), s.P(349, 24), s.P(349, 260), s.P(0, 260)] : [s.P(ab, 0), s.P(349, 0), s.P(349, 260), s.P(ab, 260)]);
+        double hinten = ecken ? 42 : 32;
+        if (ecken)
+        {
+            s.Strasse(s.P(5, 32), s.P(130, 32), true);
+            s.Strasse(s.P(130, 32), s.P(180, 42), true);
+            s.Strasse(s.P(180, 42), s.P(344, 42), true);
+        }
+        else Ring((5, 32), (344, 32));
+        Ring((344, hinten), (344, 110));
+        Ring((344, 110), (5, 110));
+        Ring((5, 110), (5, 32));
+        void Ring((double L, double Q) a, (double L, double Q) b) => _ = ab > 0 ? s.Strasse(s.P(b.L, b.Q), s.P(a.L, a.Q), true) : s.Strasse(s.P(a.L, a.Q), s.P(b.L, b.Q), true); // herum geht es auch andersherum
+        s.Strasse(s.P(344, 190), (430_000, 1_300_000));
+        // Zweite Lagerstraße: Ein einziges tiefes Lager schafft höchstens, was zwei Krane bringen
+        Ring((344, 110), (344, 190));
+        Ring((344, 190), (5, 190));
+        Ring((5, 190), (5, 110));
+        foreach (var (y, seite) in new[] { (110, 1), (190, -1), (190, 1) }) s.Baue(Werkart.Containerlager, [s.P(40 + ab, y), s.P(300, y)], seite, 3);
+        s.Baue(Werkart.Containerlager, [s.P(40 + ab, 110), s.P(180, 110)], -1, 3);
+        s.Baue(Werkart.Abstellplatz, [s.P(195, 110), s.P(315, 110)], -1);
+        s.Baue(Werkart.Abstellplatz, [s.P(210, hinten), s.P(312, hinten)], 1);
+        var oben = s.P(344, 190);
+        s.Baue(Werkart.Tor, [((oben.X + 430_000 * 2) / 3, (oben.Y + 1_300_000 * 2) / 3)]);
+    }
+
+    /// <summary>Zwei Krane kommen sich nie zu nah: am selben Schiff zwei Ladestellen Abstand, und keiner greift über den anderen hinweg.</summary>
+    private static void Krane(Hafen h, Action<string, string> fehler)
+    {
+        foreach (var a in h.Krane)
+            foreach (var b in h.Krane)
+                if (a.Nr < b.Nr && a.Schiff != 0 && a.Schiff == b.Schiff && a.Bucht >= 0 && b.Bucht >= 0
+                    && (Math.Abs(a.Bucht - b.Bucht) < 2 || h.Plan.Krane[a.Nr].Laengs < h.Plan.Krane[b.Nr].Laengs != a.Bucht < b.Bucht)) fehler("Krane kommen sich nicht in die Quere", $"{a.Bucht} und {b.Bucht} an Schiff {a.Schiff}");
+    }
+
     /// <summary>Eine lange Straße wird nur zwischen zwei Kreuzungen abgerissen, gerade oder als Kurve, auf freiem Feld und mitten im Verkehr.</summary>
     public static List<(string, bool, string)> Abschnitte()
     {
@@ -535,7 +678,20 @@ internal static class Bauprobe
             }
             return (netze, enge, fehlt, erster);
         }).ToArray();
-        return [("Wege, die sich in einer Kreuzung zu nah kommen, sind alle erkannt", teile.Sum(t => t.fehlt) == 0 && teile.Sum(t => t.enge) > 1_000, $"{teile.Sum(t => t.netze)} Netze, {teile.Sum(t => t.enge)} enge Paare, {teile.Sum(t => t.fehlt)} übersehen {teile.FirstOrDefault(t => t.fehlt > 0).erster}")];
+        // Eine gerade Straße geht in derselben Richtung weiter, auch wenn die Punkte auf Millimeter gerundet sind
+        int versuche = 0;
+        string flucht = "";
+        for (int grad = 0; grad < 180; grad += 7)
+            foreach (bool her in new[] { false, true })
+            {
+                var s = new Spieler(Programm.Wiese());
+                (int X, int Y) P(double weit) => ((int)Math.Round(800_000 + Math.Cos(grad * Math.PI / 180) * weit * 1000), (int)Math.Round(1_400_000 + Math.Sin(grad * Math.PI / 180) * weit * 1000));
+                versuche++;
+                string grund = s.Strasse(P(0), P(78.3), true) + s.Strasse(her ? P(157.9) : P(78.3), her ? P(78.3) : P(157.9), true) + s.Strasse(P(157.9), P(230.1));
+                if (grund != "") flucht += $"{grad}°: {grund} ";
+            }
+        return [("Eine gerade Straße lässt sich in jeder Richtung verlängern", flucht == "", flucht == "" ? $"{versuche} Versuche" : flucht),
+            ("Wege, die sich in einer Kreuzung zu nah kommen, sind alle erkannt", teile.Sum(t => t.fehlt) == 0 && teile.Sum(t => t.enge) > 1_000, $"{teile.Sum(t => t.netze)} Netze, {teile.Sum(t => t.enge)} enge Paare, {teile.Sum(t => t.fehlt)} übersehen {teile.FirstOrDefault(t => t.fehlt > 0).erster}")];
     }
 
     public static List<(string, bool, string)> WilderUmbau(int laeufe, int stunden, uint erster = 1)

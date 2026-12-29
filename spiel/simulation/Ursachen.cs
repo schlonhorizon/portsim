@@ -126,14 +126,14 @@ public static class Ursachen
     /// <summary>Das Schiff, das als Nächstes an diesen Kran kommt.</summary>
     private static Schiff? Erwartet(Hafen h, int kran)
     {
-        foreach (var s in h.Schiffe) if (s.Platz == kran && s.Phase < Schiffsphase.Losmachen) return s;
+        foreach (var s in h.Schiffe) if (h.Reicht(kran, s) && s.Phase < Schiffsphase.Losmachen) return s;
         return null;
     }
 
     private static (Grund, Sache, int) Schiff(Hafen h, int id)
     {
         if (h.FindeSchiff(id) is not { } s) return Ende(Grund.Unterwegs);
-        if (s.Phase == Schiffsphase.Loeschen) return (Grund.AufKran, Sache.Kran, s.Platz);
+        if (s.Phase == Schiffsphase.Loeschen) return h.KranFuer(s) is >= 0 and var loescht ? (Grund.AufKran, Sache.Kran, loescht) : Ende(Grund.Unfertig);
         if (s.WartetAuf != 0) return (s.Grund, Sache.Schiff, s.WartetAuf);
         if (s.Grund == Grund.LiegeplatzBesetzt)
         {
@@ -156,6 +156,8 @@ public static class Ursachen
                 if (f.Aufgabe == Aufgabe.ZumLager && (steht == null || (f.Seit > 0 && (steht.Seit == 0 || f.Seit < steht.Seit)))) steht = f;
             return steht != null ? (Grund.KeinHalteplatz, Sache.Fahrzeug, steht.Id) : Ende(Grund.Arbeitet);
         }
+        if (k.Grund == Grund.Nachbarkran)
+            foreach (var t in h.Krane) if (t != k && t.Bucht >= 0 && h.Plan.Krane[t.Nr].Kante == h.Plan.Krane[k.Nr].Kante) return (Grund.Nachbarkran, Sache.Kran, t.Nr);
         if (k.Phase == Kranphase.Bereit) return Erwartet(h, k.Nr) is { Phase: not Schiffsphase.Loeschen } s ? (Grund.AufSchiff, Sache.Schiff, s.Id) : Ende(Grund.AufSchiff);
         if (k.Phase != Kranphase.UeberFahrzeug) return Ende(Grund.Arbeitet);
         // Die nächste leere Zugmaschine. Ist keine zugeteilt, dann die, die am längsten noch beladen steht.

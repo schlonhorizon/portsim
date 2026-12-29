@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 30 · 2026-12-29 · Arbeitstitel
+Entwurf 31 · 2026-12-29 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -373,6 +373,17 @@ Leons Fragen zu den Abläufen in echten Häfen sind in [R19](research/R19-fuhrpa
 4. Drei Containerbrücken fahren auf Schienen heran, mit hochgeklapptem Ausleger. Über dem Schiff klappen sie ihn herunter und fangen an.
 5. Sie setzen die Container zwischen ihren Stützen auf den Boden.
 6. Geschätzt 20 bis 30 Portalhubwagen holen sie ab und bringen sie ins Lager. Sie kommen aus allen Richtungen, haben auch anderes zu tun und sind meist genau rechtzeitig da. Manchmal stehen ein oder zwei schon bereit.
+
+### Nach dem Probieren von Etappe 5, 2026-12-29 (Leon)
+
+- **Kein festes Schema am Kai:** Es gibt keine festen Anlegeplätze, und an einen Kai passen mehrere Krane. Das war schon besprochen (Abschnitt 3).
+- **Hilfslinien beim Bauen** gehören dazu, wie in Cities: Skylines. Man soll sehen, wie lang eine Straße sein muss, damit sie mit dem Anfang fluchtet, ohne sich Längen zu merken. Die Hilfe beim Winkel gefällt schon.
+- **Einzelne Straßenabschnitte löschen,** auch wenn sie nicht als Abschnitte gebaut wurden.
+- **Kaimauern mit Konturen und kleinen Ecken,** nicht nur gerade.
+- **Containerlager** sollen den Platz füllen, der da ist, nicht nur zwei Reihen haben.
+- **Beim Bauen stärker an Cities: Skylines orientieren,** vor allem bei den Straßen. Es fühlt sich noch nicht flüssig an.
+- **Später, nicht in der Demo:** Straßentypen (einspurig, zweispurig, Einbahn, mit Laternen, mit Haltebuchten) und ein Werkzeug für Laternen am Straßenrand.
+- **Aussehen und Spielgefühl** sind noch weit von dem entfernt, wo Leon hinwill. Bisher ist es für ihn eine reine Tech-Demo.
 
 ## 2. Worum es im Spiel geht
 

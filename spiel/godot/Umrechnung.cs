@@ -1,3 +1,4 @@
+using System;
 using Godot;
 using Portsim.Simulation;
 
@@ -36,7 +37,9 @@ internal static class Umrechnung
         foreach (var kai in plan.Kais)
         {
             var (laengs, quer) = kai.Achse.Hier(x - kai.Von.X, y - kai.Von.Y);
-            if (laengs >= 0 && laengs <= kai.Laenge && quer >= 0 && quer < Kaiplatte) return o with { Y = Hafen.Kaihoehe / 1000f + ueber };
+            // Hinter einer Ecke reicht die Platte ein Stück über das Ende hinaus
+            int ecke = Array.Exists(plan.Kais, n => n.Werk == kai.Werk && n != kai) ? Math.Min(quer, 5_000) : 0;
+            if (laengs >= -ecke && laengs <= kai.Laenge + ecke && quer >= 0 && quer < Kaiplatte) return o with { Y = Hafen.Kaihoehe / 1000f + ueber };
         }
         return o with { Y = k.Boden(o.X, o.Z) + ueber };
     }

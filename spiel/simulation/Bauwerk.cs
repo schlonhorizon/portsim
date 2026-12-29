@@ -20,7 +20,7 @@ public sealed class Baufehler(string grund, int werk = 0) : Exception(grund)
 /// <param name="Nr">Bleibt gleich, solange es steht, und wird nie wieder vergeben.</param>
 /// <param name="Zahlen">
 /// Punkte und Angaben in mm. Bei Straße: Anfang, Ende, Einbahn, Tempo, Rang, fest vorgegeben, dazu bei Kurven zwei Griffe.
-/// Kaimauer: Anfang, Ende, das Wasser liegt rechts. Terminal: die Ecken gegen den Uhrzeigersinn.
+/// Kaimauer: Anfang, Ecken, Ende, das Wasser liegt rechts. Terminal: die Ecken gegen den Uhrzeigersinn.
 /// Containerlager, Halde und Abstellplatz: Anfang und Ende auf der Straßenmitte, Seite (1 links, -1 rechts), dahinter Lagen und Reihen, Tiefe oder nichts. Beim Containerlager kommt zuletzt noch sein Koordinatenkreuz.
 /// Stellplätze: der erste von Straße zu Straße, Schritt zum nächsten, Anzahl. Kran: Punkt auf der Kaikante, 1 für Greifer. Licht: Punkt, 1 für Laterne statt Mast. Alles andere: ein Punkt.
 /// </param>

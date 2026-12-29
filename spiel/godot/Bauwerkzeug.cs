@@ -21,12 +21,12 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
     public static readonly Werkzeug[] Alle =
     [
         new("Straße", Werkart.Strasse, 0, "Kreuzungen entstehen von selbst. Am Kartenrand schließt sie an das übrige Straßennetz an.", "Klicke, wo die Straße anfängt.", "Klicke, wo sie endet. Danach geht es dort weiter."),
-        new("Kaimauer", Werkart.Kaimauer, 0, "Hier legen Schiffe an. Dahinter wird das Ufer aufgefüllt.", "Klicke am Ufer, wo die Mauer anfängt.", "Klicke, wo sie endet. Je Kran braucht ein Schiff etwa 120 m."),
+        new("Kaimauer", Werkart.Kaimauer, 0, "Hier legen Schiffe an. Dahinter wird das Ufer aufgefüllt.", "Klicke am Ufer, wo die Mauer anfängt.", "Klicke die nächste Ecke oder das Ende. Ein Schiff braucht 100 m gerade Kante.", "Klicke weitere Ecken. Ein zweiter Klick auf die letzte Stelle baut die Mauer."),
         new("Terminal", Werkart.Terminal, 0, "Eine Fläche mit beliebig vielen Ecken. Krane, Lager und Geräte stehen darin.", "Klicke die erste Ecke.", "Klicke die nächste Ecke.", "Klicke weitere Ecken. Ein Klick auf die erste Ecke schließt die Fläche."),
         new("Containerlager", Werkart.Containerlager, 0, "Entsteht neben einer geraden Straße. Haltebuchten, Gassen und Quergänge kommen von selbst.", "Klicke an einer geraden Straße, wo das Lager anfängt.", "Zieh eine Fläche neben der Straße auf und klicke. Je tiefer sie ist, desto mehr Reihen passen hinein."),
         new("Halde", Werkart.Halde, 0, "Für Kies. Sie liegt neben einer geraden Straße und muss in Reichweite eines Krans mit Greifer sein.", "Klicke an einer geraden Straße, wo die Halde anfängt.", "Zieh an der Straße entlang und klicke. Die Maus bestimmt auch die Straßenseite."),
         new("Abstellplatz", Werkart.Abstellplatz, 0, "Hier warten Zugmaschinen. Jede braucht einen Platz.", "Klicke an einer geraden Straße, wo der Abstellplatz anfängt.", "Zieh an der Straße entlang und klicke. Je Zugmaschine kommen 18 m dazu."),
-        new("Mobilkran", Werkart.Kran, 0, "Löscht Containerschiffe. Er braucht eine gerade Straße am Kai entlang, etwa 32 m hinter der Kante.", "Klicke auf eine Kaimauer."),
+        new("Mobilkran", Werkart.Kran, 0, "Löscht Containerschiffe, auch mehrere zusammen an einem. Er braucht eine gerade Straße am Kai entlang, etwa 32 m hinter der Kante.", "Klicke auf eine Kaimauer."),
         new("Greiferkran", Werkart.Kran, 1, "Löscht Kies und schüttet ihn auf eine Halde in Reichweite.", "Klicke auf eine Kaimauer."),
         new("Zugmaschine", Werkart.Zugmaschine, 0, "Bringt Container vom Kran ins Lager. Sie gehört zu dem Terminal, in das du klickst.", "Klicke in ein Terminal."),
         new("Reach Stacker", Werkart.Stapler, 0, "Stapelt Container und belädt Lkw. Er fährt auch in andere Gassen, wenn ein Quergang hinführt.", "Klicke vor ein Containerlager."),
@@ -273,6 +273,11 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
             (nah, _zeiger, _fang, fest) = (weit, p, (text, true), true);
         }
         if (art == Werkart.Terminal && _punkte.Count >= 3) Punkt(_punkte[0], "Fläche schließen", Reichweite / 2);
+        if (art == Werkart.Kaimauer && _punkte.Count >= 2 && Weit(_punkte[^1], m) < Math.Max(Reichweite, 4_000))
+        {
+            (_zeiger, _fang, _bezug) = (_punkte[^1], ("Klick baut die Mauer", true), Bezug(plan));
+            return;
+        }
         _bezug = Bezug(plan);
         if (frei && !fest) { if (_punkte.Count == 0 || !WinkelFest || Input.IsKeyPressed(Key.Ctrl)) return; }
         if (!frei)
@@ -460,12 +465,21 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
             case Werkart.Strasse:
                 return _punkte.Count == 1 && !Kurve && _punkte[0] != z ? [.. Flach(_punkte[0], z), Einbahn ? 1 : 0, 0, 0, 0] : null;
             case Werkart.Kaimauer:
-                if (_punkte.Count == 0 || _punkte[0] == z) return null;
+                List<(int X, int Y)> ecken = [.. _punkte];
+                if (ecken.Count > 0 && ecken[^1] != z) ecken.Add(z);
+                if (ecken.Count < 2) return null;
                 // Das Wasser gehört auf die rechte Seite, egal wie herum gezogen wurde
-                var r = Achse.Von(_punkte[0], z);
-                (int X, int Y) m = ((int)(((long)_punkte[0].X + z.X) / 2), (int)(((long)_punkte[0].Y + z.Y) / 2)), links = r.Ab(m, 0, 25_000), rechts = r.Ab(m, 0, -25_000);
                 var karte = haupt.Welt.Karte;
-                return karte.NatuerlicheHoehe(links.X, links.Y) >= karte.NatuerlicheHoehe(rechts.X, rechts.Y) ? Flach(_punkte[0], z) : Flach(z, _punkte[0]);
+                long mehr = 0;
+                for (int i = 0; i + 1 < ecken.Count; i++)
+                {
+                    var r = Achse.Von(ecken[i], ecken[i + 1]);
+                    long lang = Weit(ecken[i], ecken[i + 1]);
+                    (int X, int Y) links = r.Ab(ecken[i], lang / 2, 25_000), rechts = r.Ab(ecken[i], lang / 2, -25_000);
+                    mehr += lang / 1000 * (karte.NatuerlicheHoehe(links.X, links.Y) - karte.NatuerlicheHoehe(rechts.X, rechts.Y));
+                }
+                if (mehr < 0) ecken.Reverse();
+                return Flach([.. ecken]);
             case Werkart.Terminal:
                 List<(int X, int Y)> rand = [.. _punkte];
                 if (rand.Count == 0 || z != rand[0] && z != rand[^1]) rand.Add(z);
@@ -493,7 +507,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         }
         if (haupt.Bodenstelle(_maus) == null) return;
         int[]? zahlen = Zahlen();
-        bool fertig = zahlen != null && (w.Art != Werkart.Terminal || _punkte.Count >= 3 && _zeiger == _punkte[0]);
+        bool fertig = zahlen != null && w.Art switch { Werkart.Terminal => _punkte.Count >= 3 && _zeiger == _punkte[0], Werkart.Kaimauer => _punkte.Count >= 2 && _zeiger == _punkte[^1], _ => true };
         if (!fertig)
         {
             if (w.Art is Werkart.Containerlager or Werkart.Halde or Werkart.Abstellplatz)

@@ -139,7 +139,7 @@ internal sealed class Haltung
             var (ort, richtung) = h.AufSee(s, s.Stelle);
             return new Stand(k.Ort(ort, 0), Blick(new Vector3(richtung.Dx, 0, -richtung.Dy)));
         }
-        var liegt = k.Ort(p.Liegeplatz, 0);
+        var liegt = k.Ort(h.Liegeort(s), 0);
         var bug = Blick(new Vector3(p.Bug.Ex, 0, -p.Bug.Ey));
         if (s.Phase is Schiffsphase.Einlauf or Schiffsphase.Auslauf)
         {
@@ -147,7 +147,7 @@ internal sealed class Haltung
             return new Stand(Auf(k, l, s.Stelle), Blick(Auf(k, l, s.Stelle + 40_000) - Auf(k, l, s.Stelle - 40_000)));
         }
         if (s.Phase is not (Schiffsphase.Heran or Schiffsphase.Ablegen)) return new Stand(liegt, bug);
-        var linie = s.Phase == Schiffsphase.Heran ? Auf(k, p.Einlauf, p.Einlauf.Laenge) : Auf(k, p.Auslauf, 0);
+        var linie = s.Phase == Schiffsphase.Heran ? Auf(k, p.Einlauf, p.Davor + s.Liegt) : Auf(k, p.Auslauf, s.Liegt);
         float t = Sanft(0, 1, (float)s.Ms / Hafen.SeitwaertsMs);
         return new Stand(s.Phase == Schiffsphase.Heran ? linie.Lerp(liegt, t) : liegt.Lerp(linie, t), bug);
     }

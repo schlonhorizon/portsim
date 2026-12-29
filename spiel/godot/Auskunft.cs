@@ -100,7 +100,8 @@ internal static class Auskunft
         Grund.AufZugmaschine => "wartet auf eine Zugmaschine",
         Grund.AufEinlass => Gut(h, h.Verkehr.Finde(g.Id)) != null ? "an der Halde ist kein Platz frei" : "am Block stehen schon genug Lkw",
         Grund.AufLader => "wartet auf den Radlader",
-        Grund.LiegeplatzBesetzt => "kein Liegeplatz frei",
+        Grund.LiegeplatzBesetzt => "am Kai ist kein Platz frei",
+        Grund.Nachbarkran => "der Kran daneben ist im Weg",
         Grund.FahrwasserBesetzt => "das Fahrwasser ist besetzt",
         Grund.LagerVoll => g.Art == Sache.Kran && Gut(h, h.Krane[g.Id]) != null ? "die Halde ist voll" : "das Lager ist voll",
         Grund.AufLkw => "wartet auf den Lkw",
@@ -155,9 +156,8 @@ internal static class Auskunft
             case Ort.Schiff:
                 var s = h.FindeSchiff(c.Halter)!;
                 if (s.Phase != Schiffsphase.Loeschen) return Schiffslage(h, s);
-                int davor = s.Ladung.Count - 1;
-                for (int i = 0; i < s.Ladung.Count; i++) if (s.Ladung[i] == c.Id) davor = s.Ladung.Count - 1 - i;
-                return davor > 1 ? $"Er wartet auf den Kran. Vorher sind noch {davor} andere dran." : davor == 1 ? "Er wartet auf den Kran. Vorher ist noch einer dran." : "Der Kran holt ihn als Nächsten.";
+                foreach (var k in h.Krane) if (k.Ziel == c.Id) return $"{h.Plan.Krane[k.Nr].Name} holt ihn als Nächsten.";
+                return s.Ladung.Count == 1 ? "Er wartet auf den Kran. Es ist der letzte an Bord." : $"Er wartet auf den Kran. An Bord sind noch {s.Ladung.Count} Container.";
             case Ort.Kran:
                 return h.Krane[Kranvon(h, c.Id)].Phase == Kranphase.UeberFahrzeug ? "Der Kran wartet auf eine Zugmaschine." : "Der Kran hebt ihn an Land.";
             case Ort.Fahrzeug:
@@ -312,10 +312,12 @@ internal static class Auskunft
                 if (w.Fest) lage = "Sie gehört zur Karte.";
                 break;
             case Werkart.Kaimauer:
-                var kai = plan.Kais.First(k => k.Werk == w.Nr);
-                z.Add(("Länge", Meter(kai.Laenge), false));
-                z.Add(("Krane daran", plan.Krane.Count(k => k.Achse == kai.Achse && kai.Achse.Hier((long)k.Ort.X - kai.Von.X, (long)k.Ort.Y - kai.Von.Y) is { X: >= 0, Y: < 20_000 and > 0 } p && p.X <= kai.Laenge).ToString(), false));
-                lage = "Vor jedem Kran liegt ein Schiff.";
+                var stuecke = plan.Kais.Where(k => k.Werk == w.Nr).ToArray();
+                z.Add(("Länge", Meter(stuecke.Sum(k => (long)k.Laenge)), false));
+                if (stuecke.Length > 1) z.Add(("Ecken", (stuecke.Length - 1).ToString(), false));
+                z.Add(("Krane daran", plan.Krane.Count(k => stuecke.Any(kai => k.Achse == kai.Achse && kai.Achse.Hier((long)k.Ort.X - kai.Von.X, (long)k.Ort.Y - kai.Von.Y) is { X: >= 0, Y: < 20_000 and > 0 } p && p.X <= kai.Laenge)).ToString(), false));
+                z.Add(("Schiffe", h.Schiffe.Count(s => s.Phase is >= Schiffsphase.Heran and <= Schiffsphase.Ablegen && h.Platz(s)?.Werk == w.Nr).ToString(), false));
+                lage = stuecke.Any(k => k.Laenge >= h.Vorgaben.SchiffLaenge) ? "Schiffe legen an, wo Platz frei ist und Krane an ihre ganze Ladung kommen." : $"Für ein Schiff fehlen {h.Vorgaben.SchiffLaenge / 1000} m gerade Kante am Stück.";
                 break;
             case Werkart.Terminal:
                 int nr = Array.FindIndex(plan.Terminals, t => t.Werk == w.Nr);
@@ -361,7 +363,7 @@ internal static class Auskunft
 
     private static string Schiffslage(Hafen h, Schiff s) => s.Phase switch
     {
-        Schiffsphase.Einlauf when s.Grund == Grund.LiegeplatzBesetzt => h.Plan.Krane.Count(k => k.Ware == h.FahrplanVon(s.Id).Ware) switch { 0 => "Für diese Ladung gibt es keinen Kran mehr.", 1 => "Der Liegeplatz ist noch besetzt.", _ => "Alle Liegeplätze sind noch besetzt." },
+        Schiffsphase.Einlauf when s.Grund == Grund.LiegeplatzBesetzt => h.Plan.Krane.Count(k => k.Ware == h.FahrplanVon(s.Id).Ware) switch { 0 => "Für diese Ladung gibt es keinen Kran mehr.", _ => "Es wartet, bis am Kai vor einem Kran genug Platz frei ist." },
         Schiffsphase.Einlauf or Schiffsphase.Losmachen when s.Grund == Grund.FahrwasserBesetzt => $"Vor dem Kai fährt gerade die „{h.Schiffsname(s.WartetAuf)}“.",
         Schiffsphase.Einlauf when s.Grund == Grund.Vordermann && s.Tempo == 0 => $"Davor wartet die „{h.Schiffsname(s.WartetAuf)}“.",
         Schiffsphase.Einlauf => "Das Schiff läuft ein.",

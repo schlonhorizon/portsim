@@ -168,9 +168,6 @@ public sealed partial class Hafen
         return namen[(id - 1) / _v.Linien.Length % namen.Length];
     }
 
-    /// <summary>Der Liegeplatz eines Schiffs, oder null, solange es noch keinen hat.</summary>
-    public Kranplatz? Platz(Schiff s) => s._platz >= 0 ? _plan.Krane[s._platz] : null;
-
     /// <summary>Stelle und Richtung der Schiffsmitte auf Ein- oder Auslauf. Bis zum Warteplatz fahren alle Schiffe einer Linie auf derselben Geraden.</summary>
     public ((int X, int Y) Ort, (int Dx, int Dy) Richtung) AufSee(Schiff s, int stelle)
     {
@@ -200,6 +197,7 @@ public sealed partial class Hafen
     internal void Schritt(long takt)
     {
         FuehreSchiffe(takt);
+        if (takt % 20 == 7) HoleZugmaschinenZurueck();
         foreach (var k in _krane) FuehreKran(k, takt);
         FuehreFahrzeuge(takt);
         if (_raeumt && takt % 4 == 2) Raeume(takt);
@@ -230,7 +228,7 @@ public sealed partial class Hafen
             switch (s.Phase)
             {
                 case Schiffsphase.Einlauf:
-                    Laufe(s, vordermann[Fahrlinie(s)] == 0 ? null : FindeSchiff(vordermann[Fahrlinie(s)]));
+                    Laufe(s, vordermann[Fahrlinie(s)] == 0 ? null : FindeSchiff(vordermann[Fahrlinie(s)]), takt);
                     vordermann[Fahrlinie(s)] = s._id;
                     break;
                 case Schiffsphase.Heran:
@@ -240,7 +238,9 @@ public sealed partial class Hafen
                     if (s._ms >= LeinenMs) Phase(s, Schiffsphase.Loeschen);
                     break;
                 case Schiffsphase.Loeschen:
-                    if (s.Leer && _krane[s._platz].Phase is Kranphase.Bereit) Phase(s, Schiffsphase.Losmachen);
+                    bool jemandDran = false;
+                    if (s.Leer) foreach (var k in _krane) jemandDran |= k._schiff == s._id;
+                    if (s.Leer && !jemandDran) Phase(s, Schiffsphase.Losmachen);
                     break;
                 case Schiffsphase.Losmachen:
                     if (s._ms < LeinenMs) break;
@@ -250,63 +250,53 @@ public sealed partial class Hafen
                     break;
                 case Schiffsphase.Ablegen:
                     if (s._ms < SeitwaertsMs) break;
-                    s._s = 0;
+                    s._s = s._stelle;
                     _abgefertigt++;
                     Phase(s, Schiffsphase.Auslauf);
                     break;
                 case Schiffsphase.Auslauf:
-                    Fahre(s, _plan.Krane[s._platz].Auslauf.Laenge + 1_000_000, 0);
+                    Fahre(s, _plan.Kanten[s._platz].Auslauf.Laenge + 1_000_000, 0);
                     break;
             }
         }
         for (int i = _schiffe.Count - 1; i >= 0; i--)
-            if (_schiffe[i].Phase == Schiffsphase.Auslauf && _schiffe[i]._s >= _plan.Krane[_schiffe[i]._platz].Auslauf.Laenge) _schiffe.RemoveAt(i);
+            if (_schiffe[i].Phase == Schiffsphase.Auslauf && _schiffe[i]._s >= _plan.Kanten[_schiffe[i]._platz].Auslauf.Laenge) _schiffe.RemoveAt(i);
     }
 
     private int Fahrlinie(Schiff s) => (s._id - 1) % _v.Linien.Length;
 
     /// <summary>Bis zum Warteplatz darf jedes Schiff. Weiter nur mit freiem Liegeplatz und wenn vor dem Kai gerade niemand manövriert.</summary>
-    private void Laufe(Schiff s, Schiff? davor)
+    private void Laufe(Schiff s, Schiff? davor, long takt)
     {
         int bis = _v.Warteplatz;
         s._grund = s._wartetAuf = 0;
-        if (s._platz >= 0 && s._s <= bis && _bereit[s._platz].Length > 0) s._platz = -1; // dort wird gerade umgebaut
-        if (s._platz < 0 && (davor == null || davor._platz >= 0)) s._platz = FreierLiegeplatz(s);
-        if (s._s > _v.Warteplatz) bis = _plan.Krane[s._platz].Einlauf.Laenge;
+        if (s._platz >= 0 && s._s <= bis && !Taugt(s._platz, s._stelle)) s._platz = -1; // dort wird gerade umgebaut
+        if (s._platz < 0 && (takt % 8 == 0 || s._s == 0) && (davor == null || davor._platz >= 0)) SucheStelle(s);
+        int ziel = s._platz >= 0 ? _plan.Kanten[s._platz].Davor + s._stelle : 0;
+        if (s._s > _v.Warteplatz) bis = ziel;
         else if (s._platz < 0) s._grund = (int)Grund.LiegeplatzBesetzt;
         else if ((s._wartetAuf = ImFahrwasser(s)) != 0) s._grund = (int)Grund.FahrwasserBesetzt;
-        else bis = _plan.Krane[s._platz].Einlauf.Laenge;
+        else bis = ziel;
         if (davor != null && davor._s - Schiffsabstand < bis)
         {
             bis = Math.Max(s._s, davor._s - Schiffsabstand);
             s._grund = (int)Grund.Vordermann;
             s._wartetAuf = davor._id;
         }
-        Fahre(s, bis, s._platz >= 0 ? _plan.Krane[s._platz].LangsamAb : _v.Warteplatz + 350_000);
-        if (s._s > _v.Warteplatz && s._s >= _plan.Krane[s._platz].Einlauf.Laenge - 200)
+        Fahre(s, bis, s._platz >= 0 ? _plan.Kanten[s._platz].LangsamAb : _v.Warteplatz + 350_000);
+        if (s._s > _v.Warteplatz && s._s >= ziel - 200)
         {
             s._tempo = 0;
             Phase(s, Schiffsphase.Heran);
         }
     }
 
-    /// <summary>So viele fertige Liegeplätze gibt es für diese Ware. Ohne einen kommt kein Schiff.</summary>
+    /// <summary>So viele fertige Krane gibt es für diese Ware. Ohne einen kommt kein Schiff, und je mehr es sind, desto öfter kommt eins.</summary>
     private int Liegeplaetze(string ware)
     {
         int n = 0;
         for (int p = 0; p < _krane.Count; p++) if (_bereit[p].Length == 0 && _plan.Krane[p].Ware == ware) n++;
         return n;
-    }
-
-    private int FreierLiegeplatz(Schiff ich)
-    {
-        for (int p = 0; p < _krane.Count; p++)
-        {
-            bool frei = _bereit[p].Length == 0 && _plan.Krane[p].Ware == FahrplanVon(ich._id).Ware;
-            foreach (var s in _schiffe) if (s._platz == p && s.Phase != Schiffsphase.Auslauf) frei = false;
-            if (frei) return p;
-        }
-        return -1;
     }
 
     /// <summary>
@@ -315,11 +305,11 @@ public sealed partial class Hafen
     /// </summary>
     private int ImFahrwasser(Schiff ich)
     {
-        int weg = _plan.Krane[ich._platz].Auslauf.Laenge - Schiffsabstand;
+        int weg = _plan.Kanten[ich._platz].Auslauf.Laenge - ich._stelle - Schiffsabstand;
         foreach (var s in _schiffe)
         {
             if (s == ich) continue;
-            if (s.Phase is Schiffsphase.Heran or Schiffsphase.Ablegen || (s.Phase == Schiffsphase.Einlauf && s._s > _v.Warteplatz) || (s.Phase == Schiffsphase.Auslauf && _plan.Krane[s._platz].Auslauf.Laenge - s._s > weg)) return s._id;
+            if (s.Phase is Schiffsphase.Heran or Schiffsphase.Ablegen || (s.Phase == Schiffsphase.Einlauf && s._s > _v.Warteplatz) || (s.Phase == Schiffsphase.Auslauf && _plan.Kanten[s._platz].Auslauf.Laenge - s._s > weg)) return s._id;
         }
         return 0;
     }
@@ -338,7 +328,7 @@ public sealed partial class Hafen
     {
         long zumBogen = Math.Max(0, langsamAb - s._s), zumHalt = Math.Max(0, bis - s._s);
         long grenze = Karte.Wurzel((long)SchiffLangsam * SchiffLangsam + 2 * SchiffBremse * zumBogen);
-        if (langsamAb == 0) grenze = s._s < 500_000 ? SchiffLangsam : SchiffTempo;
+        if (langsamAb == 0) grenze = s._s < s._stelle + 500_000 ? SchiffLangsam : SchiffTempo;
         long halt = Karte.Wurzel(2 * SchiffBremse * zumHalt);
         long v = Math.Min(Math.Min(s._tempo + SchiffBremse / 2, SchiffTempo), Math.Min(grenze, Math.Max(halt, zumHalt > 200 ? 100 : 0)));
         s._tempo = (int)v;
@@ -387,9 +377,10 @@ public sealed partial class Hafen
     /// </summary>
     private void FuehreKran(Kran k, long takt)
     {
-        Schiff? schiff = null;
-        foreach (var s in _schiffe) if (s.Phase == Schiffsphase.Loeschen && s._platz == k._nr) schiff = s;
-        if (schiff != null || k.Phase != Kranphase.Bereit)
+        var schiff = k._schiff != 0 ? FindeSchiff(k._schiff) : null;
+        bool liegt = false;
+        if (k.Phase == Kranphase.Bereit) foreach (var s in _schiffe) liegt = liegt || s.Phase == Schiffsphase.Loeschen && !s.Leer && Reicht(k._nr, s);
+        if (liegt || k.Phase != Kranphase.Bereit)
         {
             if (k.Phase is Kranphase.Bereit or Kranphase.UeberFahrzeug) k._warten++; else k._arbeit++;
         }
@@ -399,9 +390,7 @@ public sealed partial class Hafen
         {
             case Kranphase.Bereit:
                 k._ms = k._dauer = 0;
-                if (schiff == null) { k._grund = (int)Grund.AufSchiff; return; }
-                if (schiff.Leer) { k._grund = (int)Grund.KeineArbeit; return; }
-                if (!Vorhaben(k, schiff, takt, out var warum)) { k._grund = (int)warum; return; }
+                if (!Vorhaben(k, takt, out var warum)) { k._grund = (int)warum; return; }
                 k._grund = 0;
                 Weiter(k, Kranphase.ZumSchiff, Schwenk(k));
                 break;
@@ -417,6 +406,7 @@ public sealed partial class Hafen
                 Weiter(k, Kranphase.HebenSchiff, Hub(k, k._sz, true));
                 break;
             case Kranphase.HebenSchiff:
+                k._bucht = -1; // jetzt ist über dem Schiff Platz für den nächsten Kran
                 Weiter(k, Kranphase.ZumLand, Schwenk(k));
                 break;
             case Kranphase.ZumLand:
@@ -445,7 +435,7 @@ public sealed partial class Hafen
                 break;
             case Kranphase.HebenLand:
                 if (k._fahrzeug != 0) SchickeZumLager(k, takt);
-                if (schiff is { Leer: false } && Vorhaben(k, schiff, takt, out _)) Weiter(k, Kranphase.ZumSchiff, Schwenk(k));
+                if (Vorhaben(k, takt, out _)) Weiter(k, Kranphase.ZumSchiff, Schwenk(k));
                 else Weiter(k, Kranphase.Bereit, 0);
                 break;
         }
@@ -454,27 +444,15 @@ public sealed partial class Hafen
     /// <summary>Hat dieser Kran einen Greifer und schüttet auf eine Halde?</summary>
     private bool Schuettet(Kran k) => _plan.Krane[k._nr].Greifer;
 
-    /// <summary>Sucht aus, was er als Nächstes greift. Falsch, wenn es an Land gerade keinen Platz dafür gibt.</summary>
-    private bool Vorhaben(Kran k, Schiff s, long takt, out Grund warum)
-    {
-        if (Schuettet(k)) return SchuettgutVor(k, s, out warum);
-        var c = FindeContainer(s._ladung[^1])!;
-        if (BesterBlock(c, _plan.Krane[k._nr].Spur, _plan.Krane[k._nr].Terminal, takt, out warum) < 0) return false;
-        var p = _plan.Krane[k._nr];
-        (k._sx, k._sy) = p.Bug.Ab(p.Liegeplatz, _v.SchiffErsteBucht + c._bucht * _v.SchiffBuchtabstand, -(2 * c._reihe - _v.SchiffReihen + 1) * SchiffReihe / 2);
-        k._sz = SchiffLageHoehe(c._lage);
-        return true;
-    }
-
     /// <summary>Abstand der Containerreihen an Deck.</summary>
     public const int SchiffReihe = 2_520;
 
     private bool GreifeContainer(Kran k, Schiff schiff, long takt, out Grund warum)
     {
-        var c = FindeContainer(schiff._ladung[^1])!;
+        var c = FindeContainer(k._ziel)!;
         int block = BesterBlock(c, _plan.Krane[k._nr].Spur, _plan.Krane[k._nr].Terminal, takt, out warum);
         if (block < 0) return false;
-        schiff._ladung.RemoveAt(schiff._ladung.Count - 1);
+        schiff._ladung.Remove(c._id);
         _angekuendigt[block]++;
         k._container = c._id;
         c.Stelle(Ort.Kran, block); // der Halter merkt sich, für welchen Block er bestimmt ist
@@ -724,12 +702,27 @@ public sealed partial class Hafen
 
     // ----------------------------------------------------------- Zugmaschinen
 
-    /// <summary>Container, die der Kran noch an Land bringen muss, sobald oder während sein Schiff liegt.</summary>
-    private int Rest(int kran)
+    /// <summary>Container, die der Kran noch an Land bringen muss, sobald oder während sein Schiff liegt. Gezählt wird nur, bis genug beisammen sind.</summary>
+    private int Rest(int kran, int genug)
     {
         int n = _krane[kran]._container != 0 ? 1 : 0;
-        foreach (var s in _schiffe) if (s._platz == kran && s.Phase is Schiffsphase.Heran or Schiffsphase.Festmachen or Schiffsphase.Loeschen) n += s._ladung.Count;
-        return n;
+        foreach (var s in _schiffe)
+        {
+            if (n >= genug) return genug;
+            if (s.Leer || s.Phase is not (Schiffsphase.Heran or Schiffsphase.Festmachen or Schiffsphase.Loeschen) || !Reicht(kran, s)) continue;
+            int seine = 0, krane = 0;
+            for (int k = 0; k < _krane.Count; k++) if (Reicht(k, s)) krane++;
+            for (int i = 0; i < s._ladung.Count && seine < (genug - n) * krane; i++) if (_plan.Reicht(_plan.Krane[kran], s._stelle, FindeContainer(s._ladung[i])!._bucht)) seine++;
+            n += (seine + krane - 1) / krane;
+        }
+        return Math.Min(n, genug);
+    }
+
+    /// <summary>Hat ein anderer Kran den letzten Container geholt, wartet hier keine Zugmaschine auf ein Schiff, das noch gar nicht da ist.</summary>
+    private void HoleZugmaschinenZurueck()
+    {
+        foreach (var f in Verkehr.Fahrzeuge)
+            if (f.Aufgabe == Aufgabe.ZumKran && f._container == 0 && _krane[f._kran] is { _schiff: 0, _container: 0, _fahrzeug: 0 } && Rest(f._kran, 1) == 0) NaechstesZiel(f);
     }
 
     private int Zugeteilt(int kran, Fahrzeug ohne)
@@ -753,7 +746,7 @@ public sealed partial class Hafen
             if (Stockt(k)) continue;
             var spur = _plan.Netz.Spuren[_plan.Krane[k].Spur];
             int da = Zugeteilt(k, z);
-            if (da >= Math.Min(Rest(k), spur.Neben!.Plaetze)) continue;
+            if (da >= spur.Neben!.Plaetze || Rest(k, da + 1) <= da) continue;
             int hin = Verkehr.Fahrzeit(z, spur.Id);
             long kosten = da * 100_000_000_000L + hin;
             if (kosten >= bestens || hin == int.MaxValue) continue;
@@ -912,7 +905,7 @@ public sealed partial class Hafen
             switch (f.Aufgabe)
             {
                 case Aufgabe.ZumKran:
-                    if (_plan.Krane[f._kran].Abriss && Rest(f._kran) == 0) { NaechstesZiel(f); break; }
+                    if (_plan.Krane[f._kran].Abriss && Rest(f._kran, 1) == 0) { NaechstesZiel(f); break; }
                     if (Stockt(f._kran) && (takt - f._seit) * Uhr.TaktMs > GeduldMs) { NaechstesZiel(f); break; }
                     f._grund = (int)(_krane[f._kran].Phase != Kranphase.Bereit ? Grund.AufKran : _krane[f._kran].Grund is Grund.LagerVoll or Grund.KeinHalteplatz ? Grund.AufKran : Grund.AufSchiff);
                     break;

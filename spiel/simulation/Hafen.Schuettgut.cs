@@ -102,16 +102,15 @@ public sealed partial class Hafen
         return -1;
     }
 
-    private bool SchuettgutVor(Kran k, Schiff s, out Grund warum)
+    private bool SchuettgutVor(Kran k, Schiff s, int punkt, out Grund warum)
     {
         var p = _plan.Krane[k._nr];
         warum = Grund.LagerVoll;
         if (p.Halde < 0) { warum = Grund.Unfertig; return false; }
         if (Abwurf(p.Halde, k._nr) < 0) return false;
-        // Gleichmäßig über den Laderaum, damit die Ladung überall gleich hoch bleibt
         var raum = _v.Laderaum;
         k._hub++;
-        (k._sx, k._sy) = p.Bug.Ab(p.Liegeplatz, raum.Mitte + (k._hub * 2 % 5 - 2) * raum.Laenge / 6, (k._hub % 3 - 1) * raum.Breite / 5);
+        (k._sx, k._sy) = p.Bug.Ab(Liegeort(s), _plan.Ladepunkt(p.Ware, punkt), (k._hub % 3 - 1) * raum.Breite / 5);
         k._sz = Fuellhoehe(s._menge, _plan.Halden[p.Halde].Gut);
         return true;
     }

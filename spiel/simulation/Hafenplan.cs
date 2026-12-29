@@ -43,15 +43,35 @@ public readonly record struct Block(int Werk, string Name, int Terminal, Achse A
     public int Lkw => Haltebuchten.Length / 2;
 }
 
-/// <summary>Ein Liegeplatz mit seinem Kran. Welches Schiff hier festmacht, entscheidet allein, ob die Ware passt.</summary>
+/// <summary>
+/// Ein gerades Stück Kaimauer, an dem Schiffe mit einer bestimmten Ware liegen können, jedes dort, wo gerade Platz ist.
+/// Alle fahren denselben Weg: von See auf die Fahrlinie neben der Mauer, an ihr entlang und am anderen Ende wieder hinaus. Gezählt wird in Fahrtrichtung.
+/// </summary>
 /// <param name="Achse">Richtung der Kaikante, das Land liegt links.</param>
-/// <param name="Bug">In diese Richtung liegt das Schiff, also dieselbe oder genau die andere.</param>
+/// <param name="Bug">In diese Richtung liegen die Schiffe, also dieselbe oder genau die andere.</param>
+/// <param name="Null">Mitte des Schiffs an der ersten möglichen Stelle.</param>
+/// <param name="Von">Anfang des möglichen Stücks, gemessen vom Anfang der Mauer.</param>
+/// <param name="Laenge">So weit liegt die letzte Stelle hinter der ersten.</param>
+/// <param name="Einlauf">Weg von der offenen See bis neben die letzte Stelle.</param>
+/// <param name="Davor">So weit ist es bis neben die erste.</param>
+/// <param name="Auslauf">Weg von neben der ersten Stelle wieder hinaus.</param>
+/// <param name="LangsamAb">Ab dieser Stelle des Einlaufs gilt langsame Fahrt.</param>
+public sealed record Liegekante(int Werk, int Kai, string Ware, Achse Achse, Achse Bug, (int X, int Y) Null, int Von, int Laenge, Linie Einlauf, int Davor, Linie Auslauf, int LangsamAb)
+{
+    public (int X, int Y) Ort(int stelle) => Bug.Ab(Null, stelle, 0);
+    /// <summary>Dieselbe Stelle, gemessen vom Anfang der Mauer.</summary>
+    public int Laengs(int stelle) => Bug == Achse ? Von + stelle : Von + Laenge - stelle;
+}
+
+/// <summary>Ein Kran an der Kaimauer.</summary>
+/// <param name="Achse">Richtung der Kaikante, das Land liegt links.</param>
+/// <param name="Bug">In diese Richtung liegen die Schiffe vor ihm.</param>
+/// <param name="Liegeplatz">Die Schiffsmitte, wenn es genau vor ihm liegt.</param>
+/// <param name="Kante">Liegekante, an der er arbeitet, -1, wenn die Mauer hier für ein Schiff zu kurz ist.</param>
+/// <param name="Laengs">Wo er an der Liegekante steht.</param>
 /// <param name="Spur">Nebenspur, auf der die Zugmaschinen unter dem Kran halten. -1, wenn der Kran nicht auf Fahrzeuge umschlägt oder keine passende Straße da ist.</param>
 /// <param name="Halde">Halde, auf die er mit dem Greifer schüttet, sonst -1.</param>
-/// <param name="Einlauf">Weg der Schiffsmitte von der offenen See bis neben den Liegeplatz.</param>
-/// <param name="Auslauf">Weg von dort wieder hinaus.</param>
-/// <param name="LangsamAb">Ab dieser Stelle des Einlaufs gilt langsame Fahrt.</param>
-public sealed record Kranplatz(int Werk, string Name, int Terminal, (int X, int Y) Ort, Achse Achse, Achse Bug, int Spur, (int X, int Y) Uebergabe, (int X, int Y) Liegeplatz, Linie Einlauf, Linie Auslauf, int LangsamAb, bool Greifer, string Ware, int Halde, bool Abriss);
+public sealed record Kranplatz(int Werk, string Name, int Terminal, (int X, int Y) Ort, Achse Achse, Achse Bug, int Spur, (int X, int Y) Uebergabe, (int X, int Y) Liegeplatz, int Kante, int Laengs, bool Greifer, string Ware, int Halde, bool Abriss);
 
 /// <summary>Eine Fläche, auf der Schüttgut liegt. Im eigenen Koordinatenkreuz fahren Radlader und Lkw oben, bei großem y.</summary>
 /// <param name="GratY">Auf dieser Linie wirft der Kran ab.</param>
@@ -76,6 +96,7 @@ public readonly record struct Abstellplatz(int Werk, int Terminal, int Spur, int
 /// <param name="Rand">Die Ecken gegen den Uhrzeigersinn.</param>
 public sealed record Terminalplatz(int Werk, string Name, (int X, int Y)[] Rand, bool Abriss);
 
+/// <summary>Ein gerades Stück Kaimauer. Eine Mauer mit Ecken besteht aus mehreren, sie haben dieselbe Werknummer.</summary>
 /// <param name="Achse">Von Anfang nach Ende, das Land liegt links.</param>
 public sealed record Kaiplatz(int Werk, string Name, (int X, int Y) Von, (int X, int Y) Bis, Achse Achse, int Laenge);
 
@@ -129,6 +150,22 @@ public sealed partial class Hafenplan
     public Block[] Bloecke { get; private init; } = [];
     public Haldenplatz[] Halden { get; private init; } = [];
     public Kranplatz[] Krane { get; private init; } = [];
+    public Liegekante[] Kanten { get; private init; } = [];
+
+    /// <summary>An so vielen Stellen hintereinander wird ein Schiff mit dieser Ware gelöscht: bei Containern je Bucht eine.</summary>
+    public int Ladepunkte(string ware) => ware == Vorgaben.Container ? Vorgaben.SchiffBuchten : 5;
+    /// <summary>So weit liegt eine davon vor der Schiffsmitte.</summary>
+    public int Ladepunkt(string ware, int i) => ware == Vorgaben.Container ? Vorgaben.SchiffErsteBucht + i * Vorgaben.SchiffBuchtabstand : Vorgaben.Laderaum.Mitte + (i - 2) * Vorgaben.Laderaum.Laenge / 6;
+
+    /// <summary>Erreicht der Kran diese Ladestelle, wenn das Schiff so liegt?</summary>
+    public bool Reicht(Kranplatz p, int stelle, int punkt) => Math.Abs(stelle + Ladepunkt(p.Ware, punkt) - p.Laengs) <= Kranreich;
+
+    /// <summary>Erreicht er wenigstens eine?</summary>
+    public bool ReichtAn(Kranplatz p, int stelle)
+    {
+        for (int i = 0; i < Ladepunkte(p.Ware); i++) if (Reicht(p, stelle, i)) return true;
+        return false;
+    }
     public Abstellplatz[] Abstellplaetze { get; private init; } = [];
     public Torplatz[] Tore { get; private init; } = [];
     public Geraet[] Stapler { get; private init; } = [];
