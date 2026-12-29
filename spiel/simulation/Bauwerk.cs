@@ -21,7 +21,7 @@ public sealed class Baufehler(string grund, int werk = 0) : Exception(grund)
 /// <param name="Zahlen">
 /// Punkte und Angaben in mm. Bei Straße: Anfang, Ende, Einbahn, Tempo, Rang, fest vorgegeben, dazu bei Kurven zwei Griffe.
 /// Kaimauer: Anfang, Ende, das Wasser liegt rechts. Terminal: die Ecken gegen den Uhrzeigersinn.
-/// Containerlager, Halde und Abstellplatz: Anfang und Ende auf der Straßenmitte, Seite (1 links, -1 rechts), dahinter Lagen, Tiefe oder nichts.
+/// Containerlager, Halde und Abstellplatz: Anfang und Ende auf der Straßenmitte, Seite (1 links, -1 rechts), dahinter Lagen und Reihen, Tiefe oder nichts. Beim Containerlager kommt zuletzt noch sein Koordinatenkreuz.
 /// Stellplätze: der erste von Straße zu Straße, Schritt zum nächsten, Anzahl. Kran: Punkt auf der Kaikante, 1 für Greifer. Licht: Punkt, 1 für Laterne statt Mast. Alles andere: ein Punkt.
 /// </param>
 /// <param name="Abriss">Vorgemerkt: Es wird geleert und verschwindet dann.</param>
@@ -43,6 +43,8 @@ public sealed record Bauwerk(int Nr, Werkart Art, string Name, int[] Zahlen, boo
     public int Seite => Zahlen[4];
     public int Lagen => Zahlen[5];
     public int Tiefe => Zahlen[5];
+    /// <summary>Containerreihen von der Straße nach hinten.</summary>
+    public int Reihen => Zahlen.Length > 6 ? Zahlen[6] : Block.Reihen;
 
     public bool Greifer => Zahlen[2] != 0;
     public bool Laterne => Zahlen[2] != 0;

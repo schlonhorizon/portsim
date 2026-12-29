@@ -109,6 +109,7 @@ internal static class Bauprobe
         foreach (int l in new[] { -5, 0, 1, 5, 6, int.MaxValue / 4 / m })
             foreach (int seite in new[] { -1, 0, 1, 2 })
             {
+                yield return (Werkart.Containerlager, [1_250 * m, 1_060 * m, 1_010 * m, 1_060 * m, seite, 3, l]);
                 yield return (Werkart.Containerlager, [1_250 * m, 1_060 * m, 1_010 * m, 1_060 * m, seite, l]);
                 yield return (Werkart.Containerlager, [1_010 * m, 1_300 * m, 1_110 * m, 1_300 * m, seite, l]);
                 yield return (Werkart.Halde, [1_354 * m, 1_114 * m, 1_426 * m, 1_114 * m, seite, l * m]);
@@ -209,7 +210,7 @@ internal static class Bauprobe
                         var wo = arten[Wuerfel(arten.Length)];
                         var strassen = werke.Where(x => x.Art == Werkart.Strasse && !x.Fest).ToArray();
                         var (a, b) = strassen.Length > 0 ? (strassen[Wuerfel(strassen.Length)].Punkt(0), strassen[Wuerfel(strassen.Length)].Punkt(1)) : ((900_000, 1_200_000), (900_000, 1_400_000));
-                        if (fall < 2) (wert, zahlen) = ((int)eins.Art, eins.Zahlen.Take(eins.Art == Werkart.Containerlager ? 6 : eins.Zahlen.Length).Select((z, i) => z + (Math.Abs(z) > 10_000 ? Mal(fall == 0 ? 8 : 80) : 0)).ToArray());
+                        if (fall < 2) (wert, zahlen) = ((int)eins.Art, eins.Zahlen.Take(eins.Art == Werkart.Containerlager ? 7 : eins.Zahlen.Length).Select((z, i) => z + (Math.Abs(z) > 10_000 ? Mal(fall == 0 ? 8 : 80) : 0)).ToArray());
                         else if (fall < 4) (wert, zahlen) = ((int)Werkart.Strasse, [a.Item1, a.Item2, b.Item1 + Mal(60), b.Item2 + Mal(60), Wuerfel(2), 0, 0, 0]);
                         else
                         {
@@ -220,7 +221,7 @@ internal static class Bauprobe
                             int seite = Wuerfel(2) * 2 - 1;
                             (wert, zahlen) = wo switch
                             {
-                                Werkart.Containerlager => ((int)wo, [ax, ay, bx, by, seite, 1 + Wuerfel(5)]),
+                                Werkart.Containerlager => ((int)wo, [ax, ay, bx, by, seite, 1 + Wuerfel(5), 2 + 2 * Math.Max(0, Wuerfel(8) - 3)]),
                                 Werkart.Halde => ((int)wo, [ax, ay, bx, by, seite, 25_000 + Wuerfel(30_000)]),
                                 Werkart.Abstellplatz => ((int)wo, [ax, ay, bx, by, seite]),
                                 Werkart.Strasse => ((int)wo, [ax, ay, ax + Mal(200), ay + Mal(200), Wuerfel(2), 0, 0, 0]),
@@ -345,6 +346,69 @@ internal static class Bauprobe
         int schritte = 0;
         while (s.Welt.Rueckgaengig > 0 && s.Gib(BefehlArt.Rueckgaengig) == "") schritte++;
         aus.Add(("Schritt für Schritt zurück bis zur leeren Fläche", s.Welt.Rueckgaengig == 0 && s.Welt.Werke.Count == Programm.Wiese().Werke.Count, $"{schritte} Schritte"));
+        return aus;
+    }
+
+    /// <summary>
+    /// Derselbe schräge Hafen mit nur einem Lager, dafür zehn Reihen tief. Die Reach Stacker tragen Container zwischen den Gassen hin und her.
+    /// </summary>
+    public static List<(string, bool, string)> TiefesLager()
+    {
+        var aus = new List<(string, bool, string)>();
+        var fehler = new SortedDictionary<string, string>();
+        void Fehler(string was, string genau) => fehler.TryAdd(was, genau);
+        long flach = 0;
+        foreach (var (reihen, bis, geraete, nachbar) in new[] { (2, 290, 2, false), (10, 290, 4, false), (6, 155, 1, false), (6, 290, 2, true) })
+        {
+            var s = new Spieler(Programm.Wiese(), (60_000, 880_000), (400_000, 960_000));
+            s.Baue(Werkart.Kaimauer, [s.P(0, 0), s.P(349, 0)]);
+            s.Baue(Werkart.Terminal, [s.P(0, 0), s.P(349, 0), s.P(349, 240), s.P(0, 240)]);
+            s.Strasse(s.P(20, 32), s.P(330, 32), true);
+            s.Strasse(s.P(330, 32), s.P(330, 100), true);
+            s.Strasse(s.P(330, 100), s.P(20, 100), true);
+            s.Strasse(s.P(20, 100), s.P(20, 32), true);
+            s.Strasse(s.P(330, 100), (430_000, 1_300_000));
+            s.Baue(Werkart.Kran, [s.P(100, 0)], 0);
+            if (nachbar) s.Baue(Werkart.Kran, [s.P(230, 0)], 0);
+            s.Baue(Werkart.Containerlager, [s.P(60, 100), s.P(bis, 100)], 1, 3, reihen);
+            if (nachbar) s.Baue(Werkart.Containerlager, [s.P(60, 100), s.P(290, 100)], -1, 3);
+            s.Baue(Werkart.Abstellplatz, [s.P(60, 32), s.P(170, 32)], 1);
+            for (int i = 0; i < 4; i++) s.Baue(Werkart.Zugmaschine, [s.P(100 + 5 * i, 40)]);
+            for (int i = 0; i < geraete; i++) s.Baue(Werkart.Stapler, [s.P(i % 2 == 0 ? 95 : bis - 40, nachbar && i == 1 ? 86 : reihen == 2 || i % 4 < geraete / 2 ? 114 : 145)]);
+            var oben = s.P(330, 100);
+            s.Baue(Werkart.Tor, [((oben.X + 430_000 * 2) / 3, (oben.Y + 1_300_000 * 2) / 3)]);
+            var welt = s.Welt;
+            var h = welt.Hafen!;
+            string fehlt = string.Concat(s.Abgelehnt.Concat(Enumerable.Range(0, h.Krane.Count).Select(h.WasFehlt)));
+            int meiste = 0;
+            long laengster = 0;
+            for (int i = 0; i < 72 * Stunde && fehlt == ""; i++)
+            {
+                try { Programm.Schritt(welt); }
+                catch (InvalidOperationException) { Console.WriteLine(Lage(welt)); throw; }
+                if (i % 7 != 0) continue;
+                h = welt.Hafen!;
+                Hafenpruefung.Bestand(h, Fehler);
+                Hafenpruefung.Stapler(h, Fehler);
+                meiste = Math.Max(meiste, h.Container.Count(c => c.Ort == Ort.Lager && h.Plan.Bloecke[c.Halter].Tief > 0));
+                foreach (var f in h.Verkehr.Fahrzeuge) if (f.Grund == Grund.AufStapler && f.Seit > 0 && welt.Uhr.Takt - f.Seit > laengster) laengster = welt.Uhr.Takt - f.Seit;
+            }
+            h = welt.Hafen!;
+            int plaetze = h.Plan.Bloecke.Sum(b => b.Plaetze);
+            // Der Maßstab ist derselbe Hafen mit einem flachen Lager. Mehr, als die Schiffe bringen, kann niemand abholen.
+            if (reihen == 2) flach = h.Ausgeliefert;
+            aus.Add(($"Ein Lager mit {reihen} Reihen läuft drei Tage", fehlt == "" && h.Ausgeliefert > 300 && h.Ausgeliefert * 100 >= flach * 95 && (reihen == 2 || nachbar || meiste > 20) && laengster * Uhr.TaktMs < 30 * 60_000,
+                fehlt != "" ? fehlt : $"{plaetze} Plätze, {h.Ausgeliefert} abgeholt, {h.Abgefertigt} Schiffe, bis zu {meiste} Container in hinteren Gassen, {h.Umgestapelt} umgestapelt, längstes Warten {laengster * Uhr.TaktMs / 60_000.0:0.0} min"));
+            if (fehlt != "") continue;
+            if (laengster * Uhr.TaktMs >= 30 * 60_000 || h.Ausgeliefert < flach) Console.WriteLine(Lage(welt));
+            if (!nachbar) foreach (var k in welt.Werke.Where(w => w.Art == Werkart.Kran).ToArray()) s.Gib(BefehlArt.Abreissen, k.Nr);
+            int lager = s.Nr("Block A");
+            string grund = s.Gib(BefehlArt.Abreissen, lager);
+            double weg = Bis(welt, 72, () => welt.FindeWerk(lager) == null, Fehler);
+            if (weg <= 0) Console.WriteLine(Lage(welt));
+            aus.Add(($"Das Lager mit {reihen} Reihen wird leer und verschwindet", grund == "" && weg > 0, $"{grund} nach {weg:0.0} h"));
+        }
+        aus.Add(("In tiefen Lagern verschwindet nichts, und die Reach Stacker halten Abstand", fehler.Count == 0, string.Join("; ", fehler.Select(f => $"{f.Key}: {f.Value}"))));
         return aus;
     }
 

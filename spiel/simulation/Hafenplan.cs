@@ -9,8 +9,13 @@ namespace Portsim.Simulation;
 /// </summary>
 /// <param name="Spur">Die Lagerstraße.</param>
 /// <param name="FahrspurY">Mitte der Haltebuchten, in denen Fahrzeuge zum Übergeben stehen.</param>
+/// <param name="Teil">
+/// Ein tiefes Lager besteht aus mehreren Blöcken zu je zwei Reihen. Teil 0 liegt vorn an der Straße. Dahinter kommen Gassen, an denen links und rechts je ein Teil liegt.
+/// Bei den hinteren ist die Fahrspur nur gedacht. Übergeben wird immer vorn.
+/// </param>
+/// <param name="Vorn">Nummer des vorderen Blocks desselben Lagers. Ihm gehören die Haltebuchten.</param>
 /// <param name="Gasse">Blöcke mit derselben Nummer liegen in einer Reihe. Ihre Reach Stacker teilen sich eine Gasse.</param>
-public readonly record struct Block(int Werk, string Name, int Terminal, Achse Achse, int Spur, int Seite, int FahrspurY, int ErsteBuchtX, int Buchten, int Lagen, int[] Haltebuchten, bool Abriss, int Gasse = 0)
+public readonly record struct Block(int Werk, string Name, int Terminal, Achse Achse, int Spur, int Seite, int FahrspurY, int ErsteBuchtX, int Buchten, int Lagen, int[] Haltebuchten, bool Abriss, int Teil = 0, int Vorn = 0, int Gasse = 0)
 {
     /// <summary>Platz je Container längs der Reihe.</summary>
     public const int Buchtbreite = 12_800;
@@ -19,7 +24,9 @@ public readonly record struct Block(int Werk, string Name, int Terminal, Achse A
     /// <summary>Halbmesser des Bogens, mit dem er zurücksetzt und wieder ansetzt.</summary>
     public const int Bogen = 4_700;
     public const int Reihenabstand = 2_750;
-    public const int Reihen = 2;
+    public const int Reihen = 2, MeisteReihen = 14;
+    /// <summary>Von einer Gasse zur nächsten, dazwischen stehen vier Reihen Rücken an Rücken.</summary>
+    public const int Gassenabstand = 2 * (Ausladung + Bogen) + 3 * Reihenabstand;
 
     public int BuchtX(int bucht) => ErsteBuchtX + bucht * Buchtbreite;
     public int VonX => ErsteBuchtX - Buchtbreite / 2;
@@ -27,6 +34,10 @@ public readonly record struct Block(int Werk, string Name, int Terminal, Achse A
     /// <summary>Linie, auf der der Reach Stacker zwischen den Buchten fährt.</summary>
     public int GasseY => FahrspurY + Seite * (Ausladung + Bogen);
     public int ReiheY(int reihe) => FahrspurY + Seite * (2 * Ausladung + 2 * Bogen + reihe * Reihenabstand);
+    /// <summary>So viele Gassen liegt er hinter der Straße. 0 ist vorn.</summary>
+    public int Tief => (Teil + 1) / 2;
+    /// <summary>Die wievielte Reihe es von der Straße aus ist, ab 1.</summary>
+    public int Reihennummer(int reihe) => 2 * Teil + 1 + (Teil % 2 == 0 ? reihe : 1 - reihe);
     public int Plaetze => Buchten * Reihen * Lagen;
     /// <summary>So viele Lkw dürfen gleichzeitig vor dem Block stehen. Die übrigen Haltebuchten gehören den Zugmaschinen.</summary>
     public int Lkw => Haltebuchten.Length / 2;

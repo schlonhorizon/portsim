@@ -578,13 +578,13 @@ public sealed partial class Hafen
             int frei = Frei(b);
             if (frei <= _v.Reserve) { if (warum == Grund.Unfertig) warum = Grund.LagerVoll; continue; }
             if (Unterwegs(b) >= ziel.Haltebuchten.Length - ziel.Lkw) { warum = Grund.KeinHalteplatz; continue; }
-            long kosten = -frei;
+            long kosten = -frei + 4 * ziel.Tief;
             if (Regel == Stapelregel.Klug)
             {
                 var block = _plan.Bloecke[b];
                 int x = block.BuchtX(block.Buchten / 2);
                 var (bucht, reihe) = FreierPlatz(b, x, -1, c, takt);
-                kosten = Platzkosten(b, bucht, reihe, x, c, takt) + _angekuendigt[b] * Schlange;
+                kosten = Platzkosten(b, bucht, reihe, x, c, takt) + _angekuendigt[b] * Schlange + ziel.Tief * Tragen;
                 foreach (var f in Verkehr.Fahrzeuge) if (f.Aufgabe == Aufgabe.Holen && f._block == b) kosten += Schlange;
             }
             if (kosten >= bestens) continue;
@@ -594,12 +594,15 @@ public sealed partial class Hafen
         return beste;
     }
 
-    /// <summary>Container am Haken oder auf Zugmaschinen, die in diesem Block noch eine Haltebucht brauchen.</summary>
+    /// <summary>Teilen sich zwei Blöcke die Haltebuchten?</summary>
+    private bool GleichesLager(int a, int b) => a >= 0 && b >= 0 && a < _plan.Bloecke.Length && _plan.Bloecke[a].Vorn == _plan.Bloecke[b].Vorn;
+
+    /// <summary>Container am Haken oder auf Zugmaschinen, die an diesem Lager noch eine Haltebucht brauchen.</summary>
     private int Unterwegs(int block)
     {
         int n = 0;
-        foreach (var k in _krane) if (k._container != 0 && FindeContainer(k._container)!._halter == block) n++;
-        foreach (var f in Verkehr.Fahrzeuge) if (f._art == _v.Zugmaschine && f._container != 0 && f._block == block) n++;
+        foreach (var k in _krane) if (k._container != 0 && GleichesLager(FindeContainer(k._container)!._halter, block)) n++;
+        foreach (var f in Verkehr.Fahrzeuge) if (f._art == _v.Zugmaschine && f._container != 0 && GleichesLager(f._block, block)) n++;
         return n;
     }
 
@@ -667,7 +670,7 @@ public sealed partial class Hafen
     }
 
     // Gewichte der klugen Regel. Einheit ist ungefähr eine Minute, die ein Stapel ungünstig steht.
-    private const int Umstapeln = 900, Unsicher = 20, Leerplatz = 400, Schlange = 10;
+    private const int Umstapeln = 900, Unsicher = 20, Leerplatz = 400, Schlange = 10, Tragen = 150;
 
     /// <summary>
     /// Was der Platz voraussichtlich kostet. Steht darunter oder dahinter etwas, das früher geholt wird, muss dieser Container
@@ -878,7 +881,7 @@ public sealed partial class Hafen
             var block = _plan.Bloecke[b];
             if (!block.Abriss || !_versorgt[b]) continue;
             int unterwegs = 0;
-            foreach (var f in Verkehr.Fahrzeuge) if (f.Aufgabe == Aufgabe.Umlagern && f._block == b) unterwegs++;
+            foreach (var f in Verkehr.Fahrzeuge) if (f.Aufgabe == Aufgabe.Umlagern && GleichesLager(f._block, b)) unterwegs++;
             if (unterwegs >= block.Haltebuchten.Length - block.Lkw || Freie(block.Terminal, true) is not { } z || WaehleKran(z) >= 0) continue;
             int halt = FreierHalt(block.Haltebuchten, block.Achse, block.BuchtX(block.Buchten / 2));
             if (halt < 0 || Verkehr.Fahrzeit(z, halt) >= Netz.AbrissKosten) continue;
@@ -930,7 +933,7 @@ public sealed partial class Hafen
                     var c = FindeContainer(f._bestellt)!;
                     if (c.Ort != Ort.Lager) break; // wird gerade umgestapelt
                     int drin = 0;
-                    foreach (var g in Verkehr.Fahrzeuge) if (g.Aufgabe == Aufgabe.Holen && g._block == c._halter) drin++;
+                    foreach (var g in Verkehr.Fahrzeuge) if (g.Aufgabe == Aufgabe.Holen && GleichesLager(g._block, c._halter)) drin++;
                     var lager = _plan.Bloecke[c._halter];
                     if (drin >= lager.Lkw) break;
                     int platz = FreierHalt(lager.Haltebuchten, lager.Achse, lager.BuchtX(c._bucht));

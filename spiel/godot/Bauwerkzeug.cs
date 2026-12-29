@@ -23,7 +23,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         new("Straße", Werkart.Strasse, 0, "Kreuzungen entstehen von selbst. Am Kartenrand schließt sie an das übrige Straßennetz an.", "Klicke, wo die Straße anfängt.", "Klicke, wo sie endet. Danach geht es dort weiter."),
         new("Kaimauer", Werkart.Kaimauer, 0, "Hier legen Schiffe an. Dahinter wird das Ufer aufgefüllt.", "Klicke am Ufer, wo die Mauer anfängt.", "Klicke, wo sie endet. Je Kran braucht ein Schiff etwa 120 m."),
         new("Terminal", Werkart.Terminal, 0, "Eine Fläche mit beliebig vielen Ecken. Krane, Lager und Geräte stehen darin.", "Klicke die erste Ecke.", "Klicke die nächste Ecke.", "Klicke weitere Ecken. Ein Klick auf die erste Ecke schließt die Fläche."),
-        new("Containerlager", Werkart.Containerlager, 0, "Entsteht neben einer geraden Straße. Haltebuchten und Gasse kommen von selbst.", "Klicke an einer geraden Straße, wo das Lager anfängt.", "Zieh an der Straße entlang und klicke. Die Maus bestimmt auch die Straßenseite."),
+        new("Containerlager", Werkart.Containerlager, 0, "Entsteht neben einer geraden Straße. Haltebuchten, Gassen und Quergänge kommen von selbst.", "Klicke an einer geraden Straße, wo das Lager anfängt.", "Zieh eine Fläche neben der Straße auf und klicke. Je tiefer sie ist, desto mehr Reihen passen hinein."),
         new("Halde", Werkart.Halde, 0, "Für Kies. Sie liegt neben einer geraden Straße und muss in Reichweite eines Krans mit Greifer sein.", "Klicke an einer geraden Straße, wo die Halde anfängt.", "Zieh an der Straße entlang und klicke. Die Maus bestimmt auch die Straßenseite."),
         new("Abstellplatz", Werkart.Abstellplatz, 0, "Hier warten Zugmaschinen. Jede braucht einen Platz.", "Klicke an einer geraden Straße, wo der Abstellplatz anfängt.", "Zieh an der Straße entlang und klicke. Je Zugmaschine kommen 18 m dazu."),
         new("Mobilkran", Werkart.Kran, 0, "Löscht Containerschiffe. Er braucht eine gerade Straße am Kai entlang, etwa 32 m hinter der Kante.", "Klicke auf eine Kaimauer."),
@@ -58,6 +58,8 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
 
     public Werkzeug? Gewaehlt { get; private set; }
     public bool Einrasten { get; set; } = true;
+    /// <summary>Containerreihen des Lagers, das gerade aufgezogen wird.</summary>
+    public int Reihen { get; private set; } = Simulation.Block.Reihen;
     public bool WinkelFest { get; set; } = true;
     public bool Einbahn { get; set; }
     public bool Kurve { get; set; }
@@ -210,10 +212,17 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         };
         int hin = bis >= von ? 1 : -1, platz = hin > 0 ? lang - Kreuzung - von : von - Kreuzung;
         int weit = Math.Max(kleinste, (Math.Min(platz, Math.Abs(bis - von)) - fest) / schritt * schritt + fest);
+        if (art == Werkart.Containerlager)
+        {
+            // So viele Reihen, wie bis zur Maus Platz haben
+            int tief = Math.Abs(r.Hier((long)m.X - s.A.X, (long)m.Y - s.A.Y).Y) - Netz.Seitenabstand;
+            Reihen = Simulation.Block.Reihen;
+            while (Reihen + 2 <= Simulation.Block.MeisteReihen && Hafenplan.Lagertiefe(Reihen + 2) <= tief + 3_000) Reihen += 2;
+        }
         _zeiger = r.Ab(s.A, von + hin * weit, 0);
         _fang = (art switch
         {
-            Werkart.Containerlager => $"{weit / schritt} Buchten, {weit / schritt * Simulation.Block.Reihen * Lagen} Container",
+            Werkart.Containerlager => $"{Reihen} Reihen, {Hafenplan.Buchten(weit, Reihen) * Reihen * Lagen} Container",
             Werkart.Abstellplatz => (weit - fest) / schritt is var n && n == 1 ? "1 Platz" : $"{(weit - fest) / schritt} Plätze",
             _ => "",
         }, true);
@@ -466,7 +475,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
             case Werkart.Containerlager or Werkart.Halde or Werkart.Abstellplatz:
                 if (_punkte.Count == 0 || haupt.Bodenstelle(_maus) is not { } maus || _punkte[0] == z) return null;
                 int seite = Geometrie.Kreuz(_punkte[0], z, maus) >= 0 ? 1 : -1;
-                return w.Art switch { Werkart.Containerlager => [.. Flach(_punkte[0], z), seite, Lagen], Werkart.Halde => [.. Flach(_punkte[0], z), seite, Tiefe * 1_000], _ => [.. Flach(_punkte[0], z), seite] };
+                return w.Art switch { Werkart.Containerlager => [.. Flach(_punkte[0], z), seite, Lagen, Reihen], Werkart.Halde => [.. Flach(_punkte[0], z), seite, Tiefe * 1_000], _ => [.. Flach(_punkte[0], z), seite] };
             case Werkart.Kran or Werkart.Licht:
                 return [z.X, z.Y, w.Zusatz];
             default:

@@ -152,7 +152,7 @@ internal static class Programm
     private static readonly SortedDictionary<string, Func<List<(string, bool, string)>>> Teile = new()
     {
         ["monat"] = Hafenpruefung.DreissigTage, ["regel"] = Hafenpruefung.Regelvergleich, ["enge"] = Hafenpruefung.EngesNetz,
-        ["kreuzungen"] = Bauprobe.Kreuzungen, ["formen"] = Bauprobe.Formen, ["hand"] = Bauprobe.VonHand, ["abschnitte"] = Bauprobe.Abschnitte, ["umbau"] = () => Bauprobe.WilderUmbau(4, 10),
+        ["kreuzungen"] = Bauprobe.Kreuzungen, ["formen"] = Bauprobe.Formen, ["hand"] = Bauprobe.VonHand, ["abschnitte"] = Bauprobe.Abschnitte, ["tief"] = Bauprobe.TiefesLager, ["umbau"] = () => Bauprobe.WilderUmbau(4, 10),
     };
 
     /// <summary>Bricht ein Teil ab, ist das ein Fehler wie jeder andere. Die übrigen Teile sollen trotzdem berichten.</summary>

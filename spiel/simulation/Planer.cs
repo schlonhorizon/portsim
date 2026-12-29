@@ -23,6 +23,18 @@ public sealed partial class Hafenplan
     public const int Greifweite = 46_000;
     private const int Gangabstand = 10_600, Ganghalb = 6_400, Gangweite = 60_000, Querbreite = 4_000;
     public const int KleinstesLager = 7;
+    private const int Lagergang = Gangabstand + 400 + Ganghalb, ZweiGaenge = 130_000; // Platz für den Quergang am Ende eines tiefen Lagers. Ab dieser Länge gibt es an beiden Enden einen
+    private const int Durchfahrt = -2;                                   // Nummer von Grundflächen, auf denen Reach Stacker fahren, aber nichts gebaut wird
+
+    /// <summary>Wie viele Buchten auf diese Länge passen. Bei tiefen Lagern geht Platz für die Quergänge ab.</summary>
+    public static int Buchten(int laenge, int reihen) => Math.Min(60, (laenge + 50 - (reihen <= Block.Reihen ? 0 : laenge >= ZweiGaenge ? 2 * Lagergang : Lagergang)) / Block.Buchtbreite);
+
+    /// <summary>Von der gedachten Mitte der Haltebuchten bis hinter die letzte Reihe oder Gasse.</summary>
+    public static int Lagertiefe(int reihen)
+    {
+        int letzter = reihen / 2 - 1, gasse = Block.Ausladung + Block.Bogen + (letzter + 1) / 2 * Block.Gassenabstand;
+        return gasse + (letzter % 2 == 0 ? Block.Ausladung + Block.Bogen + Block.Reihenabstand + 1_400 : Ganghalb);
+    }
 
     public static Hafenplan Baue(Vorgaben v, Karte karte, IReadOnlyList<Bauwerk> werke) => new Planer(v, karte, werke).Baue();
 
@@ -55,7 +67,7 @@ public sealed partial class Hafenplan
                 if (w.Art == Werkart.Abstellplatz) abstell.Add(Reihe(w));
                 else if (w.Art == Werkart.Stellplaetze) Quer(w, abstell);
             var bloecke = new List<Block>();
-            foreach (var w in werke) if (w.Art == Werkart.Containerlager) bloecke.Add(Lager(w));
+            foreach (var w in werke) if (w.Art == Werkart.Containerlager) Lager(w, bloecke);
             foreach (var w in werke)
             {
                 if (w.Art is not (Werkart.Licht or Werkart.Gebaeude)) continue;
@@ -425,16 +437,24 @@ public sealed partial class Hafenplan
 
         // ----------------------------------------------------------- Teilflächen
 
-        private Block Lager(Bauwerk w)
+        /// <summary>Ein Containerlager: vorn an der Straße der erste Block, dahinter so viele, wie es Reihen haben soll.</summary>
+        private void Lager(Bauwerk w, List<Block> bloecke)
         {
             var (a, b) = (w.Punkt(0), w.Punkt(1));
             var (spur, links) = SpurNeben(a, b, w.Seite, w.Nr);
             if (w.Lagen is < 1 or > 5) throw new Baufehler("Container stehen in 1 bis 5 Lagen.", w.Nr);
-            var achse = w.Zahlen.Length > 7 ? new Achse(w.Zahlen[6], w.Zahlen[7]) : Achse.Von(a, b).Nordost;
+            if (w.Reihen is < 2 or > Block.MeisteReihen || w.Reihen % 2 != 0) throw new Baufehler($"Ein Containerlager hat 2 bis {Block.MeisteReihen} Reihen, immer zwei zusammen.", w.Nr);
+            var achse = w.Zahlen.Length > 8 ? new Achse(w.Zahlen[7], w.Zahlen[8]) : Achse.Von(a, b).Nordost;
             int x0 = Math.Min(achse.Hier(a).X, achse.Hier(b).X), laenge = Math.Abs(achse.Hier(a).X - achse.Hier(b).X), buchten = (laenge + 50) / Block.Buchtbreite;
             if (buchten < KleinstesLager) throw new Baufehler($"Ein Containerlager ist mindestens {(KleinstesLager * Block.Buchtbreite + 999) / 1000} m lang.", w.Nr);
-            buchten = Math.Min(buchten, 60);
-            laenge = buchten * Block.Buchtbreite;
+            int teile = w.Reihen / 2, links0 = 0, rechts0 = 0; // Platz für die Quergänge an den Enden
+            if (teile > 1)
+            {
+                rechts0 = Lagergang;
+                if (laenge >= ZweiGaenge) links0 = Lagergang;
+            }
+            buchten = Buchten(laenge, w.Reihen);
+            laenge = buchten * Block.Buchtbreite + links0 + rechts0;
             int seite = Achse.Von(a, b).Gleich(achse) > 0 ? w.Seite : -w.Seite;
             var mitte = achse.Welt(x0 + laenge / 2, achse.Hier(a).Y);
             int fahrspur = achse.Hier(spur.Linie.Ort(Math.Clamp(StelleBei(spur, mitte), 0, spur.Laenge))).Y + seite * Netz.Seitenabstand;
@@ -446,12 +466,18 @@ public sealed partial class Hafenplan
             if (Math.Min(e0, e1) < -Netz.Kreuzungsradius + 8_000 || Math.Max(e0, e1) > spur.Laenge + Netz.Kreuzungsradius - 8_000) throw new Baufehler("Das Lager reicht über die Kreuzung hinaus.", w.Nr);
             var halt = new int[zahl];
             for (int i = 0; i < zahl; i++) halt[i] = _netz.Bucht(spur, erster + i * Buchtabstand, links, Stand, 1, v.Haltetempo, w.Nr, i).Id;
-            var block = new Block(w.Nr, w.Name, 0, achse, spur.Id, seite, fahrspur, x0 + Block.Buchtbreite / 2, buchten, w.Lagen, halt, w.Abriss);
-            int innen = fahrspur - seite * (Netz.Seitenabstand - NebenInnen), aussen = block.ReiheY(Block.Reihen - 1) + seite * 1_400;
+            int innen = fahrspur - seite * (Netz.Seitenabstand - NebenInnen), aussen = fahrspur + seite * Lagertiefe(w.Reihen), b0 = x0 + links0, b1 = b0 + buchten * Block.Buchtbreite;
             var ecken = Geometrie.Rechteck(achse, x0, Math.Min(innen, aussen), x0 + laenge, Math.Max(innen, aussen));
-            Stelle(new Koerper(w.Nr, w.Art, ecken));
+            Stelle(new Koerper(w.Nr, w.Art, Geometrie.Rechteck(achse, b0, Math.Min(innen, aussen), b1, Math.Max(innen, aussen))));
+            if (links0 > 0) Stelle(new Koerper(w.Nr, w.Art, Geometrie.Rechteck(achse, x0, Math.Min(innen, aussen), b0, Math.Max(innen, aussen)), Durchfahrt));
+            if (rechts0 > 0) Stelle(new Koerper(w.Nr, w.Art, Geometrie.Rechteck(achse, b1, Math.Min(innen, aussen), b1 + rechts0, Math.Max(innen, aussen)), Durchfahrt));
             Stelle(new Koerper(w.Nr, w.Art, Neben(spur, erster + Anlauf, erster + (zahl - 1) * Buchtabstand + Buchtlaenge - Anlauf, links, NebenInnen, NebenAussen)));
-            return block with { Terminal = GanzIn(ecken, w.Nr, "Das Containerlager") };
+            int terminal = GanzIn(ecken, w.Nr, "Das Containerlager"), vorn = bloecke.Count;
+            for (int t = 0; t < teile; t++)
+            {
+                int blick = t % 2 == 0 ? seite : -seite, gasse = fahrspur + seite * (Block.Ausladung + Block.Bogen + (t + 1) / 2 * Block.Gassenabstand);
+                bloecke.Add(new Block(w.Nr, w.Name, terminal, achse, spur.Id, blick, gasse - blick * (Block.Ausladung + Block.Bogen), b0 + Block.Buchtbreite / 2, buchten, w.Lagen, halt, w.Abriss, t, vorn));
+            }
         }
 
         private Haldenplatz Halde(Bauwerk w)
@@ -805,7 +831,7 @@ public sealed partial class Hafenplan
                 for (int k = 0; k < i && gasse < 0; k++)
                 {
                     var (a, b) = (bloecke[i], bloecke[k]);
-                    if (a.Terminal != b.Terminal || a.Achse != b.Achse || a.Seite != b.Seite || Math.Abs(a.GasseY - b.GasseY) > 200) continue;
+                    if (a.Terminal != b.Terminal || a.Achse != b.Achse || Math.Abs(a.GasseY - b.GasseY) > 200) continue;
                     if (Leer(a.Achse, Math.Min(a.BisX, b.BisX), a.GasseY - Ganghalb, Math.Max(a.VonX, b.VonX), a.GasseY + Ganghalb, a.Terminal, null)) gasse = b.Gasse;
                 }
                 bloecke[i] = bloecke[i] with { Gasse = gasse >= 0 ? gasse : zahl++ };
@@ -825,7 +851,7 @@ public sealed partial class Hafenplan
             var feld = new Koerper(0, Werkart.Stapler, ecken);
             foreach (var k in _koerper)
             {
-                if (!k.Stoesst(feld)) continue;
+                if (k.Nr == Durchfahrt && k.Art == Werkart.Containerlager || !k.Stoesst(feld)) continue;
                 if (k.Art != Werkart.Strasse || strassen == null || Wende(k)) return false;
                 if (!strassen.Contains(k.Nr)) strassen.Add(k.Nr);
             }

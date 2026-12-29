@@ -166,7 +166,7 @@ public sealed partial class Hafen
     private void ZieheUm(Hafenplan neu, (int Alt, int Neu)[] teile)
     {
         var alt = _plan;
-        int[] block = Nummern(alt.Bloecke.Length, neu.Bloecke.Length, i => alt.Bloecke[i].Werk, i => neu.Bloecke[i].Werk), halde = Nummern(alt.Halden.Length, neu.Halden.Length, i => alt.Halden[i].Werk, i => neu.Halden[i].Werk);
+        int[] block = Nummern(alt.Bloecke.Length, neu.Bloecke.Length, i => alt.Bloecke[i].Werk * 16 + alt.Bloecke[i].Teil, i => neu.Bloecke[i].Werk * 16 + neu.Bloecke[i].Teil), halde = Nummern(alt.Halden.Length, neu.Halden.Length, i => alt.Halden[i].Werk, i => neu.Halden[i].Werk);
         int[] kran = Nummern(alt.Krane.Length, neu.Krane.Length, i => alt.Krane[i].Werk, i => neu.Krane[i].Werk), stapler = Nummern(alt.Stapler.Length, neu.Stapler.Length, i => alt.Stapler[i].Werk, i => neu.Stapler[i].Werk);
         int Lager(int nr) => nr < 0 ? -1 : nr < block.Length ? block[nr] : nr - block.Length < halde.Length && halde[nr - block.Length] >= 0 ? neu.Lager(halde[nr - block.Length]) : -1;
         int Raus(int spur, int id)
@@ -361,7 +361,7 @@ public sealed partial class Hafen
                 _ => true,
             };
 #if !PROBE_ABRISS
-            if (w.Art == Werkart.Containerlager) leer = BlockLeer(Array.FindIndex(_plan.Bloecke, b => b.Werk == w.Nr));
+            if (w.Art == Werkart.Containerlager) for (int b = 0; b < _plan.Bloecke.Length; b++) if (_plan.Bloecke[b].Werk == w.Nr) leer &= BlockLeer(b);
 #endif
             if (leer) weg.Add(w.Nr);
         }

@@ -107,7 +107,7 @@ internal static class Hafenpruefung
 
         // Sein Container wurde eben fertig umgestapelt und am Block ist Platz: Dann fährt der Lkw im nächsten Takt los
         bool DarfGleichRein(Fahrzeug f) => f.Nutzlast > 0 && f.Grund == Grund.AufEinlass && h.Verkehr.Fahrzeuge.Count(g => g.Aufgabe == Aufgabe.Laden) < plan.Halden[0].Haltebuchten.Length || f.Grund == Grund.AufEinlass && h.FindeContainer(Hafen.Bestellt(f)) is { Ort: Ort.Lager } c
-            && h.Verkehr.Fahrzeuge.Count(g => g.Aufgabe == Aufgabe.Holen && g.Block == c.Halter) < plan.Bloecke[c.Halter].Lkw;
+            && h.Verkehr.Fahrzeuge.Count(g => g.Aufgabe == Aufgabe.Holen && plan.Bloecke[g.Block].Vorn == plan.Bloecke[c.Halter].Vorn) < plan.Bloecke[c.Halter].Lkw;
 
         // Folgt der Wartekette und prüft, dass am Ende eine echte Ursache steht
         Glied Kette(Sache art, int id)
@@ -283,7 +283,7 @@ internal static class Hafenpruefung
             foreach (var s in h.Schiffe) halter += s.Ladung.Count(l => l == c.Id);
             halter += h.Krane.Count(k => k.Container == c.Id);
             halter += h.Verkehr.Fahrzeuge.Count(f => f.Container == c.Id);
-            foreach (var s in h.Stapler) if (s.Container == c.Id && s.Phase is Staplerphase.FahrtVoll or Staplerphase.Absetzen && s.Container == c.Id) halter++;
+            foreach (var s in h.Stapler) if (s.Container == c.Id && (s.Phase is Staplerphase.FahrtVoll or Staplerphase.Absetzen || c.Ort == Ort.Stapler && s.Phase is (Staplerphase.Ausruecken or Staplerphase.Wechsel or Staplerphase.Einruecken))) halter++;
             bool stimmt = c.Ort switch
             {
                 Ort.Schiff => h.FindeSchiff(c.Halter)?.Ladung.Contains(c.Id) == true,

@@ -364,10 +364,10 @@ public partial class Selbsttest(Haupt haupt) : Node
         // Die Mausklicks liegen absichtlich ein, zwei Meter daneben. Das Einrasten muss es richten.
         double l = kai.Laenge / 1000.0;
         await Werkzeug("Terminal");
-        foreach (var p in new[] { P(1, 1), P(l - 1, 1), P(l + 1, 151) }) await Zeige(p);
-        await Zeige(P(2, 149), klick: false);
+        foreach (var p in new[] { P(1, 1), P(l - 1, 1), P(l + 1, 181) }) await Zeige(p);
+        await Zeige(P(2, 179), klick: false);
         await Bild("73-terminal");
-        await Zeige(P(2, 149));
+        await Zeige(P(2, 179));
         await Zeige(P(1, 1));
         var rand = haupt.Welt.Hafen.Plan.Terminals.FirstOrDefault()?.Rand;
         Pruefe("Das Terminal ist ein genaues Rechteck am Kai", rand?.Length == 4 && rand.Contains(kai.Von) && rand.Contains(kai.Bis) && rand.All(e => kai.Achse.Hier((long)e.X - kai.Von.X, (long)e.Y - kai.Von.Y) is var h && (Math.Abs(h.X) < 20 || Math.Abs(h.X - kai.Laenge) < 20)), rand == null ? haupt.Bau.Ergebnis?.Grund ?? "" : string.Join(" ", rand));
@@ -396,12 +396,13 @@ public partial class Selbsttest(Haupt haupt) : Node
         await Zeige(P(230, 1));
         await Werkzeug("Containerlager");
         await Zeige(P(60, 101));
-        await Zeige(P(291, 115), klick: false);
+        await Zeige(P(291, 160), klick: false);
         await Bild("77-lager");
-        await Zeige(P(291, 115));
+        await Zeige(P(291, 160));
+        Pruefe("Bis zur Maus aufgezogen, sechs Reihen tief", haupt.Welt.Hafen.Plan.Bloecke is { Length: 3 } tief && tief[2].Reihennummer(1) == 6, haupt.Bau.Ergebnis?.Grund ?? $"{haupt.Welt.Hafen.Plan.Bloecke.Length} Blöcke");
         await Zeige(P(60, 101));
         await Zeige(P(291, 86));
-        Pruefe("Zwei Containerlager", haupt.Welt.Hafen.Plan.Bloecke.Length == 2, haupt.Bau.Ergebnis?.Grund ?? "");
+        Pruefe("Zwei Containerlager", haupt.Welt.Hafen.Plan.Bloecke.Count(b => b.Teil == 0) == 2, haupt.Bau.Ergebnis?.Grund ?? "");
         await Baue("Zugmaschine", 4, P(105, 60), P(112, 60), P(119, 60), P(126, 60));
         await Baue("Reach Stacker", 2, P(100, 114), P(200, 86));
         await Baue("Tor", 1, (ende.X + 4_000, 1_210_000));

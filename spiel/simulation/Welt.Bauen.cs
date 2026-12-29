@@ -106,7 +106,7 @@ public sealed partial class Welt
     {
         if (!Enum.IsDefined(art)) throw new Baufehler("Das lässt sich nicht bauen.");
         if (Werke.Count >= MeisteWerke) throw new Baufehler($"Mehr als {MeisteWerke} Bauwerke gehen nicht.");
-        bool passt = art == Werkart.Terminal ? zahlen.Length is >= 6 and <= 80 && zahlen.Length % 2 == 0 : zahlen.Length == Laenge(art) || art == Werkart.Strasse && zahlen.Length == 12;
+        bool passt = art == Werkart.Terminal ? zahlen.Length is >= 6 and <= 80 && zahlen.Length % 2 == 0 : zahlen.Length == Laenge(art) || art == Werkart.Strasse && zahlen.Length == 12 || art == Werkart.Containerlager && zahlen.Length == 7;
         if (!passt) throw new Baufehler("Die Angaben sind unvollständig.");
         int grenze = 2 * Karte.Groesse;
         foreach (int z in zahlen) if (z < -grenze || z > grenze) throw new Baufehler("Das liegt außerhalb der Karte.");
@@ -119,7 +119,7 @@ public sealed partial class Welt
             // Blöcke, die gleich ausgerichtet sind, rechnen im selben Koordinatenkreuz. Nur so können Reach Stacker zwischen ihnen wechseln.
             var achse = Achse.Von((zahlen[0], zahlen[1]), (zahlen[2], zahlen[3])).Nordost;
             foreach (var b in Hafen!.Plan.Bloecke) if (b.Achse.Parallel(achse) && b.Achse.Gleich(achse) > 0) { achse = b.Achse; break; }
-            zahlen = [.. zahlen, achse.Ex, achse.Ey];
+            zahlen = [.. zahlen[..6], zahlen.Length > 6 ? zahlen[6] : Block.Reihen, achse.Ex, achse.Ey];
         }
         return new Bauwerk(_letzteNr + 1, art, name.Length > 0 ? name : Bauwerk.FreierName(Werke, art, zahlen), zahlen);
     }

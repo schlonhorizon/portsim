@@ -166,7 +166,7 @@ public sealed class Anfang
             switch (werk)
             {
                 case Werkart.Strasse: zahlen.AddRange([Ja("einbahn") ? 1 : 0, Vorgaben.KmH(b.GetProperty("tempo")), Zahl("rang", 1), Ja("fest") ? 1 : 0]); break;
-                case Werkart.Containerlager: zahlen.AddRange([Zahl("seite", 1), Zahl("lagen", 3)]); break;
+                case Werkart.Containerlager: zahlen.AddRange([Zahl("seite", 1), Zahl("lagen", 3), Zahl("reihen", Block.Reihen)]); break;
                 case Werkart.Halde: zahlen.AddRange([Zahl("seite", 1), Vorgaben.Mm(b.GetProperty("tiefe"))]); break;
                 case Werkart.Abstellplatz: zahlen.Add(Zahl("seite", 1)); break;
                 case Werkart.Stellplaetze: P("schritt"); zahlen.Add(Zahl("anzahl", 1)); break;

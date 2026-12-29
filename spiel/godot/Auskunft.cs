@@ -128,7 +128,7 @@ internal static class Auskunft
         Aufgabe.Holen => "fährt gerade zum Block", Aufgabe.Laden => "fährt gerade zur Halde", Aufgabe.ZumRand => "fährt gerade hinaus", Aufgabe.Abstellen => "fährt zum Abstellplatz", _ => "fährt gerade",
     };
 
-    private static string Arbeit(Hafen h, Stapler s) => s.Container == 0 ? s.ZielBlock >= 0 ? $"fährt zu {h.Plan.Bloecke[s.ZielBlock].Name}" : "fährt schon zum nächsten Halteplatz"
+    private static string Arbeit(Hafen h, Stapler s) => s.Container == 0 ? s.ZielBlock >= 0 ? Ziel(h, s, "fährt") : "fährt schon zum nächsten Halteplatz"
         : s.Fahrzeug == 0 ? "räumt für den nächsten Lkw frei"
         : s.Setzt.Bucht < 0 ? "belädt gerade einen Lkw" : s.Nimmt.Bucht >= 0 ? "räumt einen Container aus dem Weg" : "lädt eine Zugmaschine ab";
 
@@ -326,8 +326,9 @@ internal static class Auskunft
                 break;
             case Werkart.Containerlager:
                 int block = Array.FindIndex(plan.Bloecke, b => b.Werk == w.Nr);
-                int da = h.Container.Count(c => c.Ort == Ort.Lager && c.Halter == block);
-                z.Add(("Container", $"{da} von {plan.Bloecke[block].Plaetze}", false));
+                int da = h.Container.Count(c => c.Ort == Ort.Lager && plan.Bloecke[c.Halter].Werk == w.Nr);
+                z.Add(("Container", $"{da} von {plan.Bloecke.Where(b => b.Werk == w.Nr).Sum(b => b.Plaetze)}", false));
+                z.Add(("Reihen", w.Reihen.ToString(), false));
                 z.Add(("Lagen", plan.Bloecke[block].Lagen.ToString(), false));
                 lage = h.WasLagerFehlt(block);
                 if (w.Abriss) lage = da > 0 ? $"Das Lager wird geleert, {(da == 1 ? "ein Container steht" : $"{da} Container stehen")} noch hier. Danach verschwindet es." : lage;
@@ -353,7 +354,7 @@ internal static class Auskunft
         else if (plan.Terminals.Length == 0) liste.Add((0, "Hinter der Kaimauer fehlt ein Terminal. Alles andere steht darin."));
         else if (plan.Krane.Length == 0) liste.Add((0, "Ohne Mobilkran an der Kaimauer kommt kein Schiff."));
         for (int i = 0; i < plan.Krane.Length; i++) if (!plan.Krane[i].Abriss && h.WasFehlt(i) is { Length: > 0 } s) liste.Add((plan.Krane[i].Werk, $"{plan.Krane[i].Name}: {s}"));
-        for (int i = 0; i < plan.Bloecke.Length; i++) if (!plan.Bloecke[i].Abriss && h.WasLagerFehlt(i) is { Length: > 0 } s) liste.Add((plan.Bloecke[i].Werk, $"{plan.Bloecke[i].Name}: {s}"));
+        for (int i = 0; i < plan.Bloecke.Length; i++) if (plan.Bloecke[i].Teil == 0 && !plan.Bloecke[i].Abriss && h.WasLagerFehlt(i) is { Length: > 0 } s) liste.Add((plan.Bloecke[i].Werk, $"{plan.Bloecke[i].Name}: {s}"));
         for (int i = 0; i < plan.Halden.Length; i++) if (!plan.Halden[i].Abriss && h.WasLagerFehlt(plan.Lager(i)) is { Length: > 0 } s) liste.Add((plan.Halden[i].Werk, $"{plan.Halden[i].Name}: {s}"));
         return liste;
     }
@@ -402,18 +403,21 @@ internal static class Auskunft
         return new Text(name, [("Am Haken", k.Container != 0 ? Nummer(k.Container) : "Leer", false)], lage);
     }
 
+    private static string Ziel(Hafen h, Stapler s, string verb) =>
+        h.Plan.Bloecke[s.ZielBlock].Werk == h.Plan.Bloecke[s.Block].Werk ? $"{verb} in eine andere Gasse" : $"{verb} zu {h.Plan.Bloecke[s.ZielBlock].Name}";
+
     private static Text Stapler(Hafen h, Stapler s)
     {
         string lage = s.WartetAuf < 0 ? $"{h.Plan.Stapler[-s.WartetAuf - 1].Name} ist ihm im Weg."
             : s.WartetAuf > 0 && h.Verkehr.Finde(s.WartetAuf) is { } vor ? $"Er will über die Straße und wartet auf: {Name(h, vor)}."
             : s.Phase == Staplerphase.Bereit ? "Gerade gibt es nichts zu stapeln."
-            : s.Container == 0 ? s.ZielBlock >= 0 ? $"Er fährt zu {h.Plan.Bloecke[s.ZielBlock].Name}." : "Er fährt schon zum nächsten Halteplatz."
+            : s.Container == 0 ? s.ZielBlock >= 0 ? $"Er {Ziel(h, s, "fährt")}." : "Er fährt schon zum nächsten Halteplatz."
             : s.Fahrzeug == 0 ? "Er räumt schon frei, was der nächste Lkw abholt."
             : s.Setzt.Bucht < 0 ? "Er belädt einen Lkw."
             : s.Nimmt.Bucht >= 0 ? "Er räumt einen Container aus dem Weg."
             : "Er bringt einen Container ins Lager.";
-        bool hat = s.Phase is Staplerphase.FahrtVoll or Staplerphase.Absetzen;
-        string wo = s.ZielBlock >= 0 ? $"{h.Plan.Bloecke[s.Block].Name} nach {h.Plan.Bloecke[s.ZielBlock].Name}" : h.Plan.Bloecke[s.Block].Name;
+        bool hat = s.Container != 0 && h.FindeContainer(s.Container)?.Ort == Ort.Stapler;
+        string wo = s.ZielBlock >= 0 && h.Plan.Bloecke[s.ZielBlock].Werk != h.Plan.Bloecke[s.Block].Werk ? $"{h.Plan.Bloecke[s.Block].Name} nach {h.Plan.Bloecke[s.ZielBlock].Name}" : h.Plan.Bloecke[s.Block].Name;
         return new Text(h.Plan.Stapler[s.Nr].Name, [("Lager", wo, false), ("Hält", hat ? Nummer(s.Container) : "Nichts", false), ("Umgestapelt", $"{s.Umgestapelt}-mal", false)], lage);
     }
 }

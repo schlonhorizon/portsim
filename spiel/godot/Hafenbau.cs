@@ -87,7 +87,12 @@ public partial class Hafenbau : Node3D
         foreach (var t in _teile.Values) t.Da = false;
         foreach (var k in plan.Kais) Setze(Werkart.Kaimauer, k.Werk, k, t => Kai(t.Knoten, k));
         foreach (var f in plan.Terminals) Setze(Werkart.Terminal, f.Werk, f.Werk, t => Flaeche(t.Knoten, f.Rand));
-        foreach (var b in plan.Bloecke) Setze(Werkart.Containerlager, b.Werk, b.Name, t => Block(t.Knoten, b));
+        foreach (var v in plan.Bloecke)
+        {
+            if (v.Teil != 0) continue;
+            var alle = plan.Bloecke.Where(b => b.Werk == v.Werk).ToArray();
+            Setze(Werkart.Containerlager, v.Werk, (v.Name, alle.Length), t => { foreach (var b in alle) Block(t.Knoten, b); });
+        }
         foreach (var w in plan.Werke)
         {
             if (w.Art == Werkart.Licht) Setze(w.Art, w.Nr, (gelaende ? new object() : 0, w.Laterne), t => Leuchte(t, w));
@@ -302,7 +307,7 @@ public partial class Hafenbau : Node3D
             int x = b.BuchtX(ende < 0 ? 0 : b.Buchten - 1) + ende * 9_500, y = (b.ReiheY(0) + b.ReiheY(1)) / 2;
             an.AddChild(new Label3D
             {
-                Text = b.Name.StartsWith("Block ") ? b.Name[6..] : b.Name, FontSize = 256, PixelSize = 0.014f, Position = Ort(b.Achse.Welt(x, y), 0.16f), Rotation = new Vector3(-Mathf.Pi / 2, b.Achse.Winkel(), 0), Shaded = true, DoubleSided = false,
+                Text = (b.Name.StartsWith("Block ") ? b.Name[6..] : b.Name) + (b.Teil > 0 ? $" {b.Teil + 1}" : ""), FontSize = 256, PixelSize = 0.014f, Position = Ort(b.Achse.Welt(x, y), 0.16f), Rotation = new Vector3(-Mathf.Pi / 2, b.Achse.Winkel(), 0), Shaded = true, DoubleSided = false,
                 HorizontalAlignment = ende < 0 ? HorizontalAlignment.Right : HorizontalAlignment.Left, Modulate = new Color(0.62f, 0.62f, 0.58f), OutlineSize = 0,
             });
         }
