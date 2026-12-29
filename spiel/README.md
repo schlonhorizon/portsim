@@ -80,6 +80,7 @@ Dabei laufen 400 Spieltage auf leerem Gelände und 30 Spieltage mit Hafen, jewei
 | Umgestapelt | 5238-mal |
 | Längste Wartezeit eines Fahrzeugs | 11,8 min |
 | Rechenzeit je Spieltag (Grenze 200 ms) | 77 bis 119 ms |
+| Windows auf AMD gegen Linux auf Intel ([GitHub-Lauf](https://github.com/schlonhorizon/portsim/actions/runs/52453518070)) | gleich |
 
 Bild und Bedienung prüft das fertige Spiel selbst, etwa drei Minuten lang, über echte Tasten und Klicks. Dabei misst es die Bildzeit und legt Bilder im angegebenen Ordner ab. Eigene Spielstände bleiben unberührt:
 

@@ -188,7 +188,7 @@ Die Zahlen sind die Nummern im Abschnitt „Härtefälle“ des jeweiligen Dokum
 |---|---|---|
 | **Die Planung im Hintergrund** ist der schwierigste Teil: Welcher Container geht wann mit welchem Fahrzeug wohin? | Schlechte Planung sieht aus wie ein dummes Spiel | einfache, sichtbare Regeln zuerst. In der Demo als Erstes beurteilen |
 | **Verklemmung,** auf Gleisen schlimmer als auf Straßen | Niemand darf verschwinden | nichts belegen, was man nicht wieder verlassen kann. 🧪 Für Straßen getestet: 30 Tage im schlechten Netz, kein Fahrzeug blieb dauerhaft stehen. **Für Gleise offen,** ein Zug kann nicht wenden |
-| **Abweichende Ergebnisse im Koop** | nachträglich kaum zu reparieren | Regel 7. 🧪 Über 30 Tage unter Windows und Linux gleich. Ungeprüft sind Befehle während des Laufs und ein gezielter Vergleich von AMD und Intel. Deshalb läuft der Vergleich ab der Demo regelmäßig mit |
+| **Abweichende Ergebnisse im Koop** | nachträglich kaum zu reparieren | Regel 7. 🧪 Über 30 Tage unter Windows und Linux gleich. Seit 2026-12-29 auch AMD gegen Intel gleich, über 400 Tage leeres Gelände und 30 Tage Betrieb aus Etappe 2. Der Vergleich läuft bei jeder Änderung mit |
 | 🧪 **Der Test war einfacher als das Spiel** | nur Verkehr, ohne Krane, Aufträge und Planung, in einem passend gebauten Netz | Rechenzeit in der Demo von Anfang an mitschreiben, je Bereich |
 | **Freie Formen** beim Bauen | viele Sonderfälle an Ecken | früh mit absichtlich schlimmen Formen testen |
 | **Zu allgemein gebaut** | Ein System, das alles kann, wird nie fertig | jeder Baustein bekommt zuerst nur, was die Demo braucht |
