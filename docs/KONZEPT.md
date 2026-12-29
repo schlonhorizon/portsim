@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 23 · 2026-12-28 · Arbeitstitel
+Entwurf 24 · 2026-12-29 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -298,6 +298,7 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 **Entschieden**
 
 - **Test 1 „Bild“ gilt als bestanden.** Der Vergleich in Unity entfällt. Messwerte, auch die erste Messung mit einem knapp verfehlten Grenzwert, stehen in [ERGEBNIS.md](../prototypen/04-technische-tests/ERGEBNIS.md).
+- **Engine: Godot 4 mit C#.** Alle drei technischen Tests sind bestanden, damit ist die Wahl endgültig.
 
 ## 2. Worum es im Spiel geht
 
@@ -761,7 +762,9 @@ Schicht 3 könnte aus dem Betrieb entstehen: Wo viele Lkw fahren, nutzt sich der
 
 ## 8. Engine
 
-Empfehlung: **Godot 4**, dieselbe Engine wie bei GRIDMASTER.
+**Entschieden (Leon, 2026-12-29): Godot 4 mit C#,** nach drei bestandenen technischen Tests ([Ergebnis](../prototypen/04-technische-tests/ERGEBNIS.md)). Auf einem Rechner der Mindestklasse ist noch nichts gemessen. Der Rest dieses Abschnitts zeigt den Weg dorthin.
+
+Empfehlung vor der Entscheidung: **Godot 4**, dieselbe Engine wie bei GRIDMASTER.
 
 - Projektdateien sind Text. Damit können KI-Agenten gut arbeiten, und Änderungen sind in Git lesbar.
 - Erfahrung und Werkzeuge aus GRIDMASTER lassen sich weiter nutzen.
@@ -950,7 +953,7 @@ Bewusst später: weitere Hafenarten in voller Tiefe, Personal im Detail, Steuern
 
 Fragen, die aus dem Research kommen, stehen sortiert in [research/FRAGEN.md](research/FRAGEN.md).
 
-Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung beim Look, Mehrspieler, Pleite, erste Maps und die Rolle fremder Betriebe.
+Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung beim Look, Mehrspieler, Pleite, erste Maps und die Rolle fremder Betriebe, seit 2026-12-29 auch die Engine.
 
 1. **Zeit:** Ein Tag zählt als ein Monat, wird in der ersten spielbaren Fassung beurteilt (Abschnitt 9).
 2. **Skilltree:** Aufteilung steht, einzelne Techniken im Spiel beurteilen (Abschnitt 5).
@@ -965,8 +968,7 @@ Stand 2026-12-27, nach dem zweiten Diktat. Erledigt sind Kamera, Grundrichtung b
 8. **Gezeiten:** Echte Seehäfen wie Hamburg sind davon geprägt. Bleibt es bei „vielleicht“?
 9. **Schiffe:** Reicht ein guter Baukasten mit echten Rumpfformen, oder braucht es genaue Nachbauten?
 10. **Umwelt:** In welcher Form?
-11. **Engine:** Godot 4 mit C#, endgültig nach dem Leistungstest.
-12. **Name.**
+11. **Name.**
 
 ## 13. Ähnliche Spiele
 
