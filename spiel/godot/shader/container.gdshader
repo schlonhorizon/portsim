@@ -50,11 +50,12 @@ void fragment() {
 	vec3 n = normalize(seite + quer * schraeg * 0.75 * an);
 	NORMAL = normalize((VIEW_MATRIX * MODEL_MATRIX * vec4(n, 0.0)).xyz);
 	farbe *= mix(1.0, 1.0 - 0.22 * tief, an);
-	float alt = 0.25 + 0.75 * eigen;
+	// Gut die Hälfte ist gepflegt und ganz ohne Rost, nur wenige sind sichtbar alt
+	float alt = smoothstep(0.55, 0.95, eigen);
 	float fleck = rauschen(flaeche * 0.9 + eigen * 91.0) * 0.6 + rauschen(flaeche * vec2(5.0, 1.2) + eigen * 37.0) * 0.4;
-	farbe = mix(farbe, vec3(dot(farbe, vec3(0.33))) + 0.03, 0.22 * alt);
-	farbe *= 0.80 + 0.34 * fleck;
-	float rost = smoothstep(0.80, 0.96, fleck + alt * 0.12 + 0.12 * rahmen + 0.10 * smoothstep(0.4, 0.0, zumRand.y));
+	farbe = mix(farbe, vec3(dot(farbe, vec3(0.33))) + 0.03, 0.05 + 0.15 * alt);
+	farbe *= mix(0.90 + 0.15 * fleck, 0.82 + 0.30 * fleck, alt);
+	float rost = alt * smoothstep(0.70, 0.88, fleck + 0.10 * rahmen + 0.08 * smoothstep(0.4, 0.0, zumRand.y));
 	farbe = mix(farbe, vec3(0.130, 0.055, 0.025), rost * 0.75 * mix(0.4, 1.0, nah));
 	if (a.y < 0.5 && !tuer && a.x < 0.5) {
 		// Aufschrift: Block aus kurzen Balken rechts oben, aus der Ferne wie eine Nummer

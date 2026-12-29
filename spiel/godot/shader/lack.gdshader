@@ -27,7 +27,7 @@ void fragment() {
 	float gross = rauschen(lokal * 0.9);
 	float fein = mix(0.5, rauschen(lokal * vec3(6.0, 1.6, 6.0)), nah);
 	farbe *= 0.80 + 0.24 * gross + 0.16 * fein;
-	farbe = mix(farbe, vec3(0.095, 0.070, 0.050), smoothstep(0.60, 0.85, fein * 0.7 + gross * 0.4) * 0.45 * nah);
+	farbe = mix(farbe, vec3(0.095, 0.070, 0.050), smoothstep(0.60, 0.85, fein * 0.7 + gross * 0.4) * 0.18 * nah);
 	ALBEDO = farbe;
 	ROUGHNESS = 0.55 + 0.3 * fein;
 	SPECULAR = 0.35;

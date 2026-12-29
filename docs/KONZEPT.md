@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 28 · 2026-12-29 · Arbeitstitel
+Entwurf 29 · 2026-12-29 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -341,6 +341,25 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 - **Groß denken.** Es soll unglaublich viele Möglichkeiten geben. Weil das sehr komplex wird, werden auch Kleinigkeiten von Anfang an mitbedacht.
 
 Leons Fragen zu den Abläufen in echten Häfen sind in [R19](research/R19-fuhrpark.md) beantwortet (Nachtrag vom 2026-12-29). Was daraus für das Spiel folgen könnte, steht als Vorschlag in Abschnitt 4 unter „Fuhrpark“.
+
+### Nach der zweiten Fassung von Etappe 3, 2026-12-29 (Leon)
+
+- **Der Hafen wirkt „jetzt an sich erstmal klug“.**
+- **Sorge:** Die Abläufe könnten schon zu fest eingebaut sein. Der Horizont ist von Anfang an auf sehr viele Möglichkeiten gesetzt: verschiedenste Fahrzeuge, Abläufe und Frachtarten. Auch wenn es dadurch deutlich komplexer wird, ist genau das der Sinn. Es soll Leute begeistern, die sich mit dem Thema auskennen.
+- **Verschiedene Verfahren sollen alle vorkommen,** mit ihren eigenen Kranen und Fahrzeugen.
+- **Vollständige Fahrzeugliste.** Leon will genau durchgehen, welches Fahrzeug wann und wie umgesetzt wird.
+- **Containerbrücken in mehreren Stufen,** weil es sie in sehr vielen Größen gibt.
+- **Festmacher mit Fahrzeug** gehören in die Planung, noch nicht in die Demo. **Schlepper** werden noch besprochen.
+- **Rost und Schmutz nicht übertreiben.** Ein gewisser Abnutzungsgrad gehört dazu, aber nicht flächendeckend auf jedem Container. Dass über etwas ausführlich gesprochen wurde, heißt nicht, dass es überall groß vorkommen muss.
+
+**Beispiel aus einem Zeitraffer, den Leon gesehen hat** (Auckland, Fergusson-Terminal). Es ist eines von vielen Verfahren:
+
+1. Das Schiff kommt an einen leeren Kai, ohne Kran und ohne Fahrzeug. Schlepper drücken es heran.
+2. Zuerst halten es etwa zwei Leinen. Kurz darauf kommt ein Fahrzeug mit ein paar Festmachern, teils mit Winde oder Haken, und zieht die übrigen Leinen.
+3. Nach einer Weile geht die Gangway herunter.
+4. Drei Containerbrücken fahren auf Schienen heran, mit hochgeklapptem Ausleger. Über dem Schiff klappen sie ihn herunter und fangen an.
+5. Sie setzen die Container zwischen ihren Stützen auf den Boden.
+6. Geschätzt 20 bis 30 Portalhubwagen holen sie ab und bringen sie ins Lager. Sie kommen aus allen Richtungen, haben auch anderes zu tun und sind meist genau rechtzeitig da. Manchmal stehen ein oder zwei schon bereit.
 
 ## 2. Worum es im Spiel geht
 
