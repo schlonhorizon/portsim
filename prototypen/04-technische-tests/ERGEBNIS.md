@@ -6,62 +6,52 @@
 
 | Test | Ergebnis |
 |---|---|
-| 1 Bild | **bestanden,** entschieden von Leon am 2026-12-29. Die erste Messung verfehlte einen von 5 Grenzwerten knapp (2,03-fach statt höchstens 2-fach), die Wiederholung von Stufe B hielt ihn ein (1,74-fach) |
-| 2 Verkehr | noch nicht begonnen, wartet auf Leon |
+| 1 Bild | **bestanden,** entschieden von Leon am 2026-12-29. Die erste Messung verfehlte einen von 5 Grenzwerten knapp, die Wiederholung hielt ihn ein |
+| 2 Verkehr | **bestanden,** mit großem Abstand: 0,22 % eines Kerns statt höchstens 20 % |
 | 3 Gleiches Ergebnis | noch nicht begonnen, wartet auf Leon |
-
-**Test 1, erste Messung** (RTX 4070, 2560 × 1440, mittlerer von drei Läufen):
-
-| Grenzwert | erlaubt | gemessen | |
-|---|---|---|---|
-| Stufe A, mittlere Bildzeit | 12 ms, Ziel 6 ms | 1,03 ms | bestanden, Ziel erreicht |
-| Stufe B, mittlere Bildzeit | 16 ms | 1,32 ms | bestanden |
-| Stufe A, langsamstes Prozent | 2-mal Mittelwert | 1,98-mal (2,03 ms) | knapp bestanden |
-| Stufe B, langsamstes Prozent | 2-mal Mittelwert | **2,03-mal (2,67 ms)** | **nicht bestanden** |
-| Stufe A, Grafikspeicher | 4,5 GB | 0,67 GB | bestanden |
-
-**Wiederholung von Stufe B am selben Tag,** gleiche Fassung, gleiche Grenzwerte, wieder drei Läufe. Vorher war festgelegt, dass das erste Ergebnis stehen bleibt. Anlass: Laut Leon wurden während der ersten Messung nebenbei andere Programme geöffnet und geschlossen.
-
-| Stufe B, 1440p | erlaubt | erste Messung | Wiederholung |
-|---|---|---|---|
-| mittlere Bildzeit | 16 ms | 1,32 ms | 1,26 ms |
-| langsamstes Prozent | 2-mal Mittelwert | 2,03-mal (2,67 ms) | 1,74-mal (2,19 ms) |
-| Verhältnis, alle drei Läufe | | 1,70 / 1,99 / 2,03 | 1,69 / 1,74 / 1,86 |
-| längstes Bild, alle drei Läufe | | 4 / 52 / 93 ms | 3 / 3 / 41 ms |
 
 ## 2. Messwerte
 
-AMD Ryzen 5 7600X, NVIDIA GeForce RTX 4070 (Treiber 621.14), 32 GB Arbeitsspeicher, Windows 11. Godot 4.8 stable .NET, Forward+ mit Vulkan, Kantenglättung MSAA 2×, fertige Fassung ohne Editor, Bildsynchronisation aus. Je Lauf 60 Sekunden Kamerafahrt nach dem Aufwärmen.
+AMD Ryzen 5 7600X, NVIDIA GeForce RTX 4070, 32 GB Arbeitsspeicher, Windows 11. Jeweils drei Läufe, der mittlere zählt.
 
-| Erste Messung, mittlerer Lauf | A 1440p | B 1440p | A 1080p | B 1080p |
+**Test 1** (Godot 4.8 stable .NET, fertige Fassung, 2560 × 1440). 1080p, alle Läufe und Einschränkungen: [Einzelheiten](test1-bild/EINZELHEITEN.md).
+
+| | erlaubt | Stufe A | Stufe B, erste Messung | Stufe B, Wiederholung |
 |---|---|---|---|---|
-| mittlere Bildzeit | 1,03 ms | 1,32 ms | 0,66 ms | 0,96 ms |
-| langsamstes Prozent | 2,03 ms | 2,67 ms | 1,49 ms | 2,32 ms |
-| Verhältnis, mittlerer Lauf | 1,98 | 2,03 | 2,26 | 2,42 |
-| Verhältnis, alle drei Läufe | 2,13 / 1,98 / 2,02 | 1,70 / 1,99 / 2,03 | 2,25 / 2,26 / 2,26 | 2,42 / 3,79 / 1,96 |
-| längstes Bild, alle drei Läufe | 44 / 5 / 12 ms | 4 / 52 / 93 ms | 3 / 3 / 3 ms | 115 / 6 / 7 ms |
-| Zeichenaufträge, Mittel / höchstens | 204 / 384 | 674 / 1.252 | 202 / 384 | 665 / 1.253 |
-| Dreiecke, Mittel / höchstens | 0,9 / 2,7 Mio. | 1,6 / 2,8 Mio. | 0,9 / 2,7 Mio. | 1,6 / 2,8 Mio. |
-| Grafikspeicher laut Windows | 670 MB | 682 MB | 635 MB | 623 MB |
-| Arbeitsspeicher | 637 MB | 676 MB | 631 MB | 675 MB |
+| mittlere Bildzeit | A 12 ms, B 16 ms | 1,03 ms | 1,32 ms | 1,26 ms |
+| langsamstes Prozent | 2-mal Mittelwert | 1,98-mal | **2,03-mal** | 1,74-mal |
+| Grafikspeicher | A 4,5 GB | 0,67 GB | 0,68 GB | 0,68 GB |
+| Arbeitsspeicher | | 0,64 GB | 0,68 GB | 0,68 GB |
+| Zeichenaufträge, Mittel | | 204 | 674 | 668 |
 
-Alle Läufe stehen in [test1-bild/messwerte](test1-bild/messwerte).
+**Test 2** (C# mit .NET 10, ohne Godot, ein fester Prozessorkern). Eine Spielstunde Vorlauf, dann 3 bis 24 Spielstunden Messung. **A** rechnet jedes Fahrzeug alle 0,5 Sekunden, **B** nur bei Ereignissen.
 
-**So ist gerechnet:** „Langsamstes Prozent“ ist der Mittelwert der langsamsten 1 % aller Bilder. Das stand vor der Messung fest, TESTS.md lässt die Rechenart offen. Die mildere Lesart (99. Perzentil) ergäbe in 1440p 1,78 für A und 1,76 für B. Sie zählt hier nicht. Der mittlere Lauf ist der mit der mittleren Bildzeit.
+| Fahrzeuge | Last bei Faktor 30: A | B | höchster Faktor: A | B | Fahrten je Stunde: A | B |
+|---|---|---|---|---|---|---|
+| 500 | 0,06 % | 0,01 % | 51.000 | 218.000 | 6.424 | 6.382 |
+| **2.000** (erlaubt 20 %) | **0,22 %** | **0,05 %** | 13.900 | 57.000 | 19.359 | 18.812 |
+| 5.000 | 0,66 % | 0,19 % | 4.600 | 15.700 | 51.495 | 51.432 |
+| 20.000 (kein Muss) | 4,5 % | 1,4 % | 670 | 2.200 | 244.176 | 243.511 |
 
-**Einschränkungen**
+- **Alle Fahrzeuge bleiben da:** 2.000 am Anfang und am Ende von 30 Spieltagen, in A und B.
+- **Regeln:** Ein getrennter Prüfer sah bei allen Größen jede halbe Sekunde jedes Fahrzeug an, 30 bis 60 Spielminuten lang. Kein Sprung, kein zu kleiner Abstand, keine blockierte Kreuzung. Schaltet man Vorfahrt oder Platzregel ab, schlägt er an.
+- **Schlechtes Netz, 30 Spieltage mit 40, 60 und 90 Fahrzeugen:** Ringe entstehen und werden mit Ort und Zahl der Fahrzeuge gemeldet. Ohne Auflösen steht am Ende alles, und jeder Dauerhalt geht auf einen gemeldeten Ring zurück.
 
-- **Der Rechner war nicht ganz frei.** Ein anderes Programm kodierte vor und nach der Messung Video auf der Grafikkarte (8 bis 13 % der Videoeinheit). Das lief auch bei der Wiederholung weiter. Am Ende der Wiederholung war kein neu gestartetes Programm offen.
-- **Die Szene ist einfacher als ein Spiel:** keine Texturen, keine Menschen, keine Oberfläche, keine Simulation, kein Wetter.
-- Rundum verdeckte Container werden nicht gezeichnet. Von 200.000 im Lager und rund 21.000 auf den Schiffen sind etwa 149.000 einzeln zeichenbar.
-- Schatten reichen 1.500 m weit. In der hohen Übersicht sieht man deshalb kaum welche.
+**Einschränkungen zu Test 2**
+
+- **Es ist nur Verkehr:** keine Krane, keine Aufträge, keine Ladungsplanung, keine Wegsuche nach Staulage.
+- **Das Netz wurde beim Bauen angepasst, bis der Verkehr dauerhaft floss.** Größere Flotten haben größere Netze (286 bis 5.435 km Spur). Bei 2.000 Fahrzeugen stehen im Schnitt rund 60 %, auch zum Laden und an Toren.
+- Vereinfacht sind: 29 km/h auf jeder Kreuzung, zwei Fahrzeuglängen, Halt und Anfahren in B als feste Zeit.
+- Der Rechner war nicht frei, andere Programme belegten kurz vor der Messung zusammen rund zwei Kerne.
 
 ## 3. Was überrascht hat
 
-- **Zehnmal so viele Container kosten kaum mehr.** Von A nach B steigt die Bildzeit in 1440p nur um 28 %. Blöcke, die von Weitem ein einziger Körper mit Muster sind, tragen den Hafen.
-- **Schwer ist die Gleichmäßigkeit, nicht die Menge.** Vereinzelt dauerte ein Bild 41 bis 115 ms, das kann man als Ruckler sehen. In der ersten Messung traf es 4 von 12 Läufen, bei Sekunde 11, 23, 47,5 und 48 der Fahrt, in der Wiederholung 1 von 3 (41 ms bei Sekunde 59,5). Zwei davon liegen dicht beieinander am Schiff, in fünf anderen Läufen von B blieb aber jedes Bild unter 7 ms. Das passt zu Störungen durch andere Programme, bewiesen ist es nicht.
-- **Im gewerteten Lauf von B gab ein einziges Bild den Ausschlag.** Ohne das Bild mit 93 ms läge das Verhältnis bei 1,88. Am Ergebnis ändert das nichts.
-- **In 1080p liegt Stufe A ohne jeden Ausreißer über 2.** Am Boden und am Schiff kostet ein Bild deutlich mehr als in der Übersicht. Ein Verhältnis zum Mittelwert schlägt bei so kurzen Bildzeiten auch ohne Ruckeln an.
+- **Bild: Zehnmal so viele Container kosten kaum mehr,** 28 % Bildzeit. Vereinzelt dauerte ein Bild 41 bis 115 ms, die Ursache ist offen.
+- **Verkehr: Die einfache Rechenart A reicht längst.** Selbst 20.000 Fahrzeuge brauchen unter 5 % eines Kerns.
+- **Bs Vorsprung schrumpft, sobald man zeichnet.** Die Position muss dort für jedes Bild ausgerechnet werden. Bei 60 Bildern pro Sekunde und 2.000 Fahrzeugen kostet das rund 0,14 % eines Kerns, mehr als die Simulation selbst (0,05 %).
+- **Ein einziger Ring legt einen kleinen Hafen für immer lahm.** Umleiten allein reichte nicht. Erst als notfalls ein Fahrzeug wenden durfte, lief das schlechte Netz 30 Tage durch.
+- **Auch im guten Hafen entstehen Ringe,** bei 2.000 Fahrzeugen 21 bis 26 am Tag. Alle ließen sich auflösen.
+- **Ohne festen Arbeitsbereich klumpt der Verkehr.** Nach etwa einem halben Tag brach er in einer früheren Fassung ein, weil volle Terminals immer voller wurden.
 
 ## 4. Was das bedeutet
 
@@ -69,14 +59,14 @@ Alle Läufe stehen in [test1-bild/messwerte](test1-bild/messwerte).
 
 💬 Alles Weitere in diesem Abschnitt ist Einschätzung und Vorschlag der KI, keine Entscheidung.
 
-- **Zeichnen ist nach dieser Szene kein Grund gegen Godot.** Bis zum Ziel von 6 ms bleibt bei Stufe A viel Luft. Nach der Faustregel aus R05 würde auch eine RTX 2060 reichen. Gemessen ist das nicht, ein echter Mindestrechner fehlt weiter.
-- **Fürs Fundament:** Containerlager von Anfang an in Blöcke teilen, jeder mit eigener Detailstufe. Jedes große Modell braucht drei Stufen.
-- **Für die Demo:** Lange Einzelbilder von Beginn an mitschreiben, nicht nur den Durchschnitt.
-- **Einzelne lange Bilder** bleiben ein offener Punkt, die Ursache ist nicht geklärt. In der Demo weiter beobachten.
+- **Godot und C# tragen beides.** C++ ist für den Verkehr nicht nötig. Auf dem Mindestrechner ist nichts gemessen. Ist er halb so schnell, bleiben 20.000 Fahrzeuge bei etwa 9 % eines Kerns.
+- **Für die Demo mit A anfangen.** A ist einfacher, bremst und beschleunigt sichtbar echt und lässt sich leichter prüfen. B bleibt die Reserve für den Superhafen.
+- **Fürs Fundament drei Regeln:** Niemand fährt in eine Kreuzung ohne Platz dahinter. Ringe werden erkannt, gemeldet und durch Umleiten oder Wenden gelöst. Jedes Fahrzeug hat einen Arbeitsbereich.
+- **Weiter gilt aus Test 1:** Containerlager in Blöcke mit eigener Detailstufe teilen, je großem Modell drei Stufen, lange Einzelbilder von Beginn an mitschreiben.
 
 ## 5. Selbst starten
 
-Nötig sind Godot 4.8 in der .NET-Fassung mit Exportvorlagen und das .NET SDK 10. Im Ordner `test1-bild`:
+**Test 1,** im Ordner `test1-bild`. Nötig sind Godot 4.8 .NET mit Exportvorlagen und das .NET SDK 10.
 
 ```powershell
 .\bauen.ps1 -Godot <Pfad zur Godot-Konsolenfassung>
@@ -84,11 +74,14 @@ Nötig sind Godot 4.8 in der .NET-Fassung mit Exportvorlagen und das .NET SDK 10
 .\messen.ps1                 # alles messen, rund 14 Minuten
 ```
 
-| Taste | Wirkung |
-|---|---|
-| Klick ins Bild, dann Maus | umsehen |
-| W A S D, E / Q | fliegen, hoch / runter |
-| Shift, Mausrad | schneller, Grundtempo ändern |
-| 1 / 2 | Stufe A / Stufe B |
-| F1, F2, F3 | Anzeige, Kamerafahrt, Bildsynchronisation |
-| Esc, nochmals Esc | Maus freigeben, beenden |
+Klick ins Bild und Maus: umsehen. W A S D, E / Q: fliegen. Shift, Mausrad: Tempo. 1 / 2: Stufe A / B. F1 Anzeige, F2 Kamerafahrt, F3 Bildsynchronisation. Zweimal Esc: beenden.
+
+**Test 2,** im Ordner `test2-verkehr`. Nötig ist nur das .NET SDK 10.
+
+```powershell
+dotnet run -c Release -- messen       # Rechenzeit, rund 3 Minuten
+dotnet run -c Release -- pruefen      # Regeln bei allen Größen
+dotnet run -c Release -- gegenprobe   # merkt der Prüfer Fehler?
+dotnet run -c Release -- ringe        # schlechtes Netz, 30 Tage
+dotnet run -c Release -- dauer        # normaler Hafen, 30 Tage
+```
