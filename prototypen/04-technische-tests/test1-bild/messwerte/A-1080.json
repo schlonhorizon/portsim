@@ -1,0 +1,16 @@
+{
+  "grafikspeicher_windows_mb": 635,
+  "stufe": "A",
+  "aufloesung": "1920x1080",
+  "godot": "4.8-stable (official)",
+  "fertige_fassung": true,
+  "grafikkarte": "NVIDIA GeForce RTX 4070",
+  "schnittstelle": "vulkan 1.4.357",
+  "prozessor": "AMD Ryzen 5 7600X 6-Core Processor",
+  "bestand": "20000 Container im Lager, 8373 auf 2 Schiffen, davon einzeln zeichenbar 21197, 20 Brücken, 500 Lkw. Dreiecke: Schiff 101488/9136/1012, Kran 5208/372, Lkw 1474/36, Container 438, alle Blockkörper 86736",
+  "laeufe": [
+    {"bilder": 91217, "mittel_ms": 0.658, "langsamstes_prozent_ms": 1.481, "perzentil_99_ms": 1.336, "verhaeltnis": 2.25, "laengstes_ms": 2.868, "laengstes_bei_s": 41.8, "grafikkarte_ms": 0.594, "zeichnen_prozessor_ms": 0.154, "auftraege_mittel": 202, "auftraege_max": 384, "dreiecke_mittel": 879712, "dreiecke_max": 2704060, "grafikspeicher_godot_mb": 225, "arbeitsspeicher_mb": 616, "abschnitte_ms": {"Uebersicht": 0.500, "Sinkflug": 0.610, "Boden": 0.862, "Schiff": 0.862, "Rueckflug": 0.551}},
+    {"bilder": 90842, "mittel_ms": 0.660, "langsamstes_prozent_ms": 1.491, "perzentil_99_ms": 1.343, "verhaeltnis": 2.26, "laengstes_ms": 3.143, "laengstes_bei_s": 48.4, "grafikkarte_ms": 0.597, "zeichnen_prozessor_ms": 0.154, "auftraege_mittel": 202, "auftraege_max": 384, "dreiecke_mittel": 872525, "dreiecke_max": 2704060, "grafikspeicher_godot_mb": 225, "arbeitsspeicher_mb": 631, "abschnitte_ms": {"Uebersicht": 0.496, "Sinkflug": 0.607, "Boden": 0.877, "Schiff": 0.872, "Rueckflug": 0.558}},
+    {"bilder": 90064, "mittel_ms": 0.666, "langsamstes_prozent_ms": 1.506, "perzentil_99_ms": 1.349, "verhaeltnis": 2.26, "laengstes_ms": 2.780, "laengstes_bei_s": 43.7, "grafikkarte_ms": 0.607, "zeichnen_prozessor_ms": 0.152, "auftraege_mittel": 202, "auftraege_max": 384, "dreiecke_mittel": 882156, "dreiecke_max": 2704060, "grafikspeicher_godot_mb": 225, "arbeitsspeicher_mb": 618, "abschnitte_ms": {"Uebersicht": 0.507, "Sinkflug": 0.626, "Boden": 0.877, "Schiff": 0.856, "Rueckflug": 0.557}}
+  ]
+}

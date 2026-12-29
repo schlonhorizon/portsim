@@ -1,0 +1,16 @@
+{
+  "grafikspeicher_windows_mb": 682,
+  "stufe": "B",
+  "aufloesung": "2560x1440",
+  "godot": "4.8-stable (official)",
+  "fertige_fassung": true,
+  "grafikkarte": "NVIDIA GeForce RTX 4070",
+  "schnittstelle": "vulkan 1.4.357",
+  "prozessor": "AMD Ryzen 5 7600X 6-Core Processor",
+  "bestand": "200000 Container im Lager, 20929 auf 5 Schiffen, davon einzeln zeichenbar 149082, 100 Brücken, 2000 Lkw. Dreiecke: Schiff 101488/9136/1012, Kran 5208/372, Lkw 1474/36, Container 438, alle Blockkörper 582916",
+  "laeufe": [
+    {"bilder": 48024, "mittel_ms": 1.249, "langsamstes_prozent_ms": 2.124, "perzentil_99_ms": 1.966, "verhaeltnis": 1.70, "laengstes_ms": 3.500, "laengstes_bei_s": 32.9, "grafikkarte_ms": 1.163, "zeichnen_prozessor_ms": 0.359, "auftraege_mittel": 669, "auftraege_max": 1253, "dreiecke_mittel": 1601929, "dreiecke_max": 2785050, "grafikspeicher_godot_mb": 378, "arbeitsspeicher_mb": 677, "abschnitte_ms": {"Uebersicht": 1.266, "Sinkflug": 1.293, "Boden": 1.184, "Schiff": 1.315, "Rueckflug": 1.205}},
+    {"bilder": 44737, "mittel_ms": 1.341, "langsamstes_prozent_ms": 2.675, "perzentil_99_ms": 2.402, "verhaeltnis": 1.99, "laengstes_ms": 51.617, "laengstes_bei_s": 11.2, "grafikkarte_ms": 1.225, "zeichnen_prozessor_ms": 0.375, "auftraege_mittel": 672, "auftraege_max": 1253, "dreiecke_mittel": 1577077, "dreiecke_max": 2785050, "grafikspeicher_godot_mb": 378, "arbeitsspeicher_mb": 688, "abschnitte_ms": {"Uebersicht": 1.223, "Sinkflug": 1.402, "Boden": 1.306, "Schiff": 1.482, "Rueckflug": 1.338}},
+    {"bilder": 45632, "mittel_ms": 1.315, "langsamstes_prozent_ms": 2.669, "perzentil_99_ms": 2.308, "verhaeltnis": 2.03, "laengstes_ms": 93.309, "laengstes_bei_s": 48.1, "grafikkarte_ms": 1.198, "zeichnen_prozessor_ms": 0.372, "auftraege_mittel": 674, "auftraege_max": 1252, "dreiecke_mittel": 1601996, "dreiecke_max": 2785050, "grafikspeicher_godot_mb": 378, "arbeitsspeicher_mb": 676, "abschnitte_ms": {"Uebersicht": 1.354, "Sinkflug": 1.422, "Boden": 1.250, "Schiff": 1.381, "Rueckflug": 1.187}}
+  ]
+}
