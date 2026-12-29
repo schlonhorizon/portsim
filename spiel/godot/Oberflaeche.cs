@@ -1,0 +1,287 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+using Portsim.Simulation;
+
+namespace Portsim.Bild;
+
+/// <summary>Leiste oben, Meldungen rechts unten, Hilfe und Menü. Gestaltung vorläufig, der richtige Entwurf kommt in Etappe 8.</summary>
+public partial class Oberflaeche : CanvasLayer
+{
+    private static readonly string[] Monate = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+    private static readonly Color Flaeche = new(0.075f, 0.095f, 0.115f, 0.93f), Rand = new(0.24f, 0.29f, 0.33f), Schrift = new(0.90f, 0.92f, 0.92f), Leise = new(0.62f, 0.67f, 0.70f), Akzent = new(0.93f, 0.70f, 0.24f);
+
+    private readonly List<Button> _stufen = new();
+    private Control _wurzel = null!, _menue = null!, _hilfe = null!;
+    private PanelContainer _messKasten = null!;
+    private Label _name = null!, _datum = null!, _uhrzeit = null!, _messung = null!, _langsam = null!;
+    private VBoxContainer _meldungen = null!, _seite = null!;
+    private Haupt _haupt = null!;
+
+    public bool MenueOffen => _menue.Visible;
+    public bool HilfeOffen { get => _hilfe.Visible; set => _hilfe.Visible = value; }
+    public bool MessungOffen { get => _messKasten.Visible; set => _messKasten.Visible = value; }
+
+    public void Baue(Haupt haupt, int[] tempostufen)
+    {
+        _haupt = haupt;
+        _wurzel = new Control { Theme = Gestalt(), MouseFilter = Control.MouseFilterEnum.Ignore };
+        _wurzel.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        AddChild(_wurzel);
+        Leiste(tempostufen);
+
+        _meldungen = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore, Alignment = BoxContainer.AlignmentMode.End };
+        Verankere(_meldungen, Control.LayoutPreset.BottomRight, 16);
+        _meldungen.AddThemeConstantOverride("separation", 6);
+
+        _hilfe = Kasten(Control.LayoutPreset.BottomLeft, Hilfetext(), 15);
+        _messung = new Label();
+        _messung.AddThemeFontSizeOverride("font_size", 14);
+        _messKasten = new PanelContainer { Visible = false };
+        _messKasten.AddChild(_messung);
+        Verankere(_messKasten, Control.LayoutPreset.TopLeft, 16);
+
+        _menue = new ColorRect { Color = new Color(0, 0, 0, 0.45f), Visible = false };
+        _menue.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        _wurzel.AddChild(_menue);
+        var mitte = new CenterContainer();
+        mitte.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        _menue.AddChild(mitte);
+        var kasten = new PanelContainer { CustomMinimumSize = new Vector2(520, 0) };
+        mitte.AddChild(kasten);
+        _seite = new VBoxContainer();
+        _seite.AddThemeConstantOverride("separation", 10);
+        kasten.AddChild(_seite);
+    }
+
+    private static string Hilfetext() =>
+        "Bewegen            W A S D oder Pfeile, mittlere Maustaste ziehen\n" +
+        "Drehen, neigen     rechte Maustaste ziehen, Q E und R F\n" +
+        "Zoomen             Mausrad\n" +
+        "Übersicht          Pos1\n" +
+        "Tempo              1 2 3 4, Leertaste für Pause\n" +
+        "Raster             G\n" +
+        "Schnell speichern  F5, laden F9\n" +
+        "Messwerte          F3\n" +
+        "Menü               Esc\n" +
+        "Diese Hilfe        F1\n\n" +
+        "Zum Testen: T rechnet eine Stunde weiter";
+
+    private void Leiste(int[] tempostufen)
+    {
+        var leiste = new PanelContainer();
+        Verankere(leiste, Control.LayoutPreset.CenterTop, 0);
+        var reihe = new HBoxContainer();
+        reihe.AddThemeConstantOverride("separation", 10);
+        leiste.AddChild(reihe);
+        _name = new Label { CustomMinimumSize = new Vector2(220, 0), ClipText = true, TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis };
+        _name.AddThemeColorOverride("font_color", Leise);
+        reihe.AddChild(_name);
+        // Feste Breiten: Nichts springt, wenn sich eine Zahl ändert
+        _datum = new Label { CustomMinimumSize = new Vector2(190, 0), HorizontalAlignment = HorizontalAlignment.Right };
+        _uhrzeit = new Label { CustomMinimumSize = new Vector2(96, 0), HorizontalAlignment = HorizontalAlignment.Right };
+        reihe.AddChild(_datum);
+        reihe.AddChild(_uhrzeit);
+        reihe.AddChild(new Control { CustomMinimumSize = new Vector2(8, 0) });
+        for (int i = 0; i <= tempostufen.Length; i++)
+        {
+            int stufe = i;
+            var k = new Button
+            {
+                Text = i == 0 ? "Pause" : i.ToString(), ToggleMode = true, FocusMode = Control.FocusModeEnum.None, CustomMinimumSize = new Vector2(i == 0 ? 76 : 42, 36),
+                TooltipText = i == 0 ? "Anhalten (Leertaste)" : tempostufen[i - 1] == 1 ? "So schnell wie in echt (Taste 1)" : $"{tempostufen[i - 1]}-mal so schnell wie in echt (Taste {i})",
+            };
+            k.Pressed += () => _haupt.Stufe = stufe;
+            _stufen.Add(k);
+            reihe.AddChild(k);
+        }
+        var menue = new Button { Text = "Menü", FocusMode = Control.FocusModeEnum.None, CustomMinimumSize = new Vector2(76, 36), TooltipText = "Speichern, Laden, Einstellungen (Esc)" };
+        menue.Pressed += OeffneMenue;
+        reihe.AddChild(menue);
+        _langsam = new Label { Visible = false, HorizontalAlignment = HorizontalAlignment.Center };
+        _langsam.AddThemeColorOverride("font_color", Akzent);
+        Verankere(_langsam, Control.LayoutPreset.CenterTop, 62);
+    }
+
+    public void Zeige(Welt welt, int stufe, string messung, int echterFaktor, int faktor)
+    {
+        var u = welt.Uhr;
+        _name.Text = welt.HafenName;
+        _datum.Text = u.TageJeMonat == 1 ? $"{Monate[u.Monat - 1]}, Jahr {u.Jahr}" : $"{u.Tag}. {Monate[u.Monat - 1]}, Jahr {u.Jahr}";
+        _uhrzeit.Text = $"{u.Stunde:00}:{u.Minute:00} Uhr";
+        for (int i = 0; i < _stufen.Count; i++) _stufen[i].SetPressedNoSignal(i == stufe);
+        if (_messKasten.Visible) _messung.Text = messung;
+        _langsam.Visible = echterFaktor < faktor;
+        if (_langsam.Visible) _langsam.Text = $"Der Rechner schafft gerade nur {echterFaktor}-fach statt {faktor}-fach";
+    }
+
+    public void Melde(string text, bool problem = false)
+    {
+        var kasten = new PanelContainer { SizeFlagsHorizontal = Control.SizeFlags.ShrinkEnd, MouseFilter = Control.MouseFilterEnum.Ignore };
+        var zeile = new Label { Text = problem ? "!  " + text : text };
+        if (problem) zeile.AddThemeColorOverride("font_color", Akzent);
+        kasten.AddChild(zeile);
+        _meldungen.AddChild(kasten);
+        while (_meldungen.GetChildCount() > 5) { var alt = _meldungen.GetChild(0); _meldungen.RemoveChild(alt); alt.QueueFree(); }
+        var ablauf = kasten.CreateTween();
+        ablauf.TweenInterval(problem ? 9 : 4);
+        ablauf.TweenProperty(kasten, "modulate:a", 0f, 0.5f);
+        ablauf.TweenCallback(Callable.From(kasten.QueueFree));
+    }
+
+    public void OeffneMenue()
+    {
+        _menue.Visible = true;
+        Hauptseite();
+    }
+
+    public void SchliesseMenue()
+    {
+        _menue.Visible = false;
+        GetViewport().GuiReleaseFocus();
+    }
+
+    private void Leere(string titel)
+    {
+        foreach (var kind in _seite.GetChildren()) { _seite.RemoveChild(kind); kind.QueueFree(); }
+        var t = new Label { Text = titel };
+        t.AddThemeFontSizeOverride("font_size", 24);
+        _seite.AddChild(t);
+    }
+
+    private Button Knopf(string text, Action tu, Container? wohin = null)
+    {
+        var k = new Button { Text = text, CustomMinimumSize = new Vector2(0, 42), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, Alignment = HorizontalAlignment.Left, ClipText = true };
+        k.Pressed += tu;
+        (wohin ?? _seite).AddChild(k);
+        return k;
+    }
+
+    private void Hauptseite()
+    {
+        Leere("PORTSIM");
+        Knopf("Weiterspielen", SchliesseMenue);
+        Knopf("Speichern", () => { if (_haupt.Speichere()) SchliesseMenue(); });
+        Knopf("Laden", Ladeseite);
+        Knopf("Einstellungen", Einstellungsseite);
+        Knopf("Neuer Hafen", () => Rueckfrage("Neuen Hafen anfangen?", "Was du seit dem letzten Speichern gemacht hast, geht verloren.", "Neu anfangen", () => { _haupt.Neu(); SchliesseMenue(); }));
+        Knopf("Spiel beenden", () => Rueckfrage("Spiel beenden?", "Was du seit dem letzten Speichern gemacht hast, geht verloren.", "Beenden", () => GetTree().Quit()));
+    }
+
+    private void Rueckfrage(string titel, string text, string ja, Action tu)
+    {
+        Leere(titel);
+        _seite.AddChild(new Label { Text = text, AutowrapMode = TextServer.AutowrapMode.WordSmart });
+        Knopf(ja, tu);
+        Knopf("Zurück", Hauptseite);
+    }
+
+    private void Ladeseite()
+    {
+        Leere("Laden");
+        var liste = _haupt.Spielstaende();
+        if (liste.Count == 0) _seite.AddChild(new Label { Text = "Noch nichts gespeichert." });
+        var rolle = new ScrollContainer { CustomMinimumSize = new Vector2(0, Mathf.Min(8, liste.Count) * 48), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        var spalte = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        rolle.AddChild(spalte);
+        _seite.AddChild(rolle);
+        foreach (var (datei, name) in liste) Knopf(name, () => { if (_haupt.Lade(datei)) SchliesseMenue(); }, spalte);
+        Knopf("Zurück", Hauptseite);
+    }
+
+    private void Einstellungsseite()
+    {
+        Leere("Einstellungen");
+        var uhr = _haupt.Welt.Uhr;
+
+        _seite.AddChild(new Label { Text = "Name des Hafens" });
+        var name = new LineEdit { Text = _haupt.Welt.HafenName, MaxLength = Welt.NameLaenge, CustomMinimumSize = new Vector2(0, 40) };
+        void Benenne() { if (name.Text != _haupt.Welt.HafenName) _haupt.Welt.Gib(new Befehl(BefehlArt.HafenBenennen, text: name.Text)); }
+        name.TextSubmitted += _ => { Benenne(); name.ReleaseFocus(); };
+        name.FocusExited += Benenne;
+        _seite.AddChild(name);
+
+        Auswahl("Sonne und Kalender laufen", [("so schnell wie der Betrieb", 1), ("2-mal so schnell", 2), ("3-mal so schnell", 3)], uhr.Abstand, w => _haupt.Welt.Gib(new Befehl(BefehlArt.UhrenabstandSetzen, w)));
+        Auswahl("Ein Monat dauert", [("1 Tag", 1), ("2 Tage", 2), ("3 Tage", 3), ("30 Tage", 30)], uhr.TageJeMonat, w => _haupt.Welt.Gib(new Befehl(BefehlArt.MonatslaengeSetzen, w)));
+        Schalter("Vollbild", _haupt.Vollbild, an => _haupt.Vollbild = an);
+        Schalter("Bildsynchronisation", _haupt.Synchron, an => _haupt.Synchron = an);
+        Knopf("Zurück", () => { Benenne(); Hauptseite(); });
+    }
+
+    private void Auswahl(string titel, (string Text, int Wert)[] werte, int jetzt, Action<int> tu)
+    {
+        _seite.AddChild(new Label { Text = titel });
+        var feld = new OptionButton { CustomMinimumSize = new Vector2(0, 40) };
+        foreach (var (text, wert) in werte) feld.AddItem(text, wert);
+        if (feld.GetItemIndex(jetzt) < 0) feld.AddItem(jetzt.ToString(), jetzt);
+        feld.Select(feld.GetItemIndex(jetzt));
+        feld.ItemSelected += i => tu(feld.GetItemId((int)i));
+        _seite.AddChild(feld);
+    }
+
+    private void Schalter(string titel, bool an, Action<bool> tu)
+    {
+        var s = new CheckButton { Text = titel, ButtonPressed = an };
+        s.Toggled += x => tu(x);
+        _seite.AddChild(s);
+    }
+
+    private void Verankere(Control c, Control.LayoutPreset wo, int abstand)
+    {
+        _wurzel.AddChild(c);
+        c.SetAnchorsAndOffsetsPreset(wo, Control.LayoutPresetMode.Minsize, abstand);
+        c.GrowHorizontal = wo is Control.LayoutPreset.CenterTop ? Control.GrowDirection.Both : wo is Control.LayoutPreset.BottomRight ? Control.GrowDirection.Begin : Control.GrowDirection.End;
+        c.GrowVertical = wo is Control.LayoutPreset.BottomLeft or Control.LayoutPreset.BottomRight ? Control.GrowDirection.Begin : Control.GrowDirection.End;
+    }
+
+    private PanelContainer Kasten(Control.LayoutPreset wo, string text, int groesse)
+    {
+        var k = new PanelContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        var gitter = new GridContainer { Columns = 2, MouseFilter = Control.MouseFilterEnum.Ignore };
+        gitter.AddThemeConstantOverride("h_separation", 24);
+        gitter.AddThemeConstantOverride("v_separation", 3);
+        foreach (string zeile in text.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+        {
+            int trenn = zeile.IndexOf("  ", StringComparison.Ordinal);
+            string links = trenn > 0 ? zeile[..trenn] : zeile.Split(": ")[0], rechts = trenn > 0 ? zeile[trenn..].Trim() : zeile.Split(": ")[^1];
+            foreach (var (t, farbe) in new[] { (links, Leise), (rechts, Schrift) })
+            {
+                var l = new Label { Text = t };
+                l.AddThemeFontSizeOverride("font_size", groesse);
+                l.AddThemeColorOverride("font_color", farbe);
+                gitter.AddChild(l);
+            }
+        }
+        k.AddChild(gitter);
+        Verankere(k, wo, 16);
+        return k;
+    }
+
+    private static Theme Gestalt()
+    {
+        static StyleBoxFlat Form(Color flaeche, Color rand, int seite, int oben, int unten = 1) => new()
+        {
+            BgColor = flaeche, BorderColor = rand, BorderWidthLeft = 1, BorderWidthRight = 1, BorderWidthTop = 1, BorderWidthBottom = unten,
+            CornerRadiusBottomLeft = 4, CornerRadiusBottomRight = 4, CornerRadiusTopLeft = 4, CornerRadiusTopRight = 4,
+            ContentMarginLeft = seite, ContentMarginRight = seite, ContentMarginTop = oben, ContentMarginBottom = oben,
+        };
+        var t = new Theme { DefaultFontSize = 18 };
+        t.SetStylebox("panel", "PanelContainer", Form(Flaeche, Rand, 16, 10));
+        t.SetStylebox("panel", "TooltipPanel", Form(Flaeche, Rand, 10, 6));
+        t.SetFontSize("font_size", "TooltipLabel", 15);
+        t.SetColor("font_color", "Label", Schrift);
+        var knopf = new Color(0.14f, 0.175f, 0.205f);
+        foreach (string art in new[] { "Button", "OptionButton", "LineEdit" })
+        {
+            t.SetStylebox("normal", art, Form(knopf, Rand, 12, 5));
+            t.SetStylebox("hover", art, Form(knopf.Lightened(0.08f), Rand.Lightened(0.2f), 12, 5));
+            // Gedrückt ist nicht nur eine andere Farbe, sondern hat auch einen Strich unten
+            t.SetStylebox("pressed", art, Form(knopf.Lightened(0.14f), Akzent, 12, 5, 4));
+            t.SetStylebox("hover_pressed", art, Form(knopf.Lightened(0.18f), Akzent, 12, 5, 4));
+            t.SetStylebox("focus", art, Form(Colors.Transparent, Akzent, 12, 5));
+            foreach (string farbe in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color" }) t.SetColor(farbe, art, Schrift);
+        }
+        t.SetStylebox("focus", "CheckButton", Form(Colors.Transparent, Akzent, 4, 2));
+        return t;
+    }
+}

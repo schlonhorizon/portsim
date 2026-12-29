@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Der Hafen selbst: reines C# ohne Godot, nur ganze Zahlen -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Portsim.Simulation</RootNamespace>
+    <AssemblyName>Portsim.Simulation</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <PathMap>$(MSBuildProjectDirectory)=/simulation</PathMap>
+    <!-- Absichtliche Fehler, um die Prüfungen zu prüfen: Kommazahl, Vergessen oder Tempo -->
+    <DefineConstants Condition="'$(Probe)' == 'Kommazahl'">$(DefineConstants);PROBE_KOMMAZAHL</DefineConstants>
+    <DefineConstants Condition="'$(Probe)' == 'Vergessen'">$(DefineConstants);PROBE_VERGESSEN</DefineConstants>
+    <DefineConstants Condition="'$(Probe)' == 'Tempo'">$(DefineConstants);PROBE_TEMPO</DefineConstants>
+  </PropertyGroup>
+</Project>

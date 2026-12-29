@@ -300,6 +300,7 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 - **Test 1 „Bild“ gilt als bestanden.** Der Vergleich in Unity entfällt. Messwerte, auch die erste Messung mit einem knapp verfehlten Grenzwert, stehen in [ERGEBNIS.md](../prototypen/04-technische-tests/ERGEBNIS.md).
 - **Engine: Godot 4 mit C#.** Alle drei technischen Tests sind bestanden, damit ist die Wahl endgültig.
 - **Fundament freigegeben.** [FUNDAMENT.md](FUNDAMENT.md), Fassung 2, gilt als Grundlage für die Demo. Wo es vom Konzept abweicht (dort Abschnitt 4), gilt das Fundament.
+- **Bauplan für die Demo freigegeben,** Spielcode ist damit erlaubt, Etappe für Etappe ([DEMO.md](DEMO.md)).
 
 ## 2. Worum es im Spiel geht
 
@@ -946,7 +947,7 @@ Die bisherigen Demos waren Wegwerfversuche im Browser. Die nächste steht zum er
 
 1. **Fundament auf Papier:** freigegeben am 2026-12-29, siehe [FUNDAMENT.md](FUNDAMENT.md).
 2. **Drei technische Tests** aus [R05](research/R05-technik.md): Bild, Verkehr, gleiche Ergebnisse auf jedem Rechner. Wegwerfcode, freigegeben am 2026-12-28, Auftrag in [TESTS.md](TESTS.md). Alle drei bestanden am 2026-12-29.
-3. **Demo.** Bauplan in acht Etappen liegt als 💬 Vorschlag vor, siehe [DEMO.md](DEMO.md).
+3. **Demo.** Bauplan in acht Etappen, freigegeben am 2026-12-29, siehe [DEMO.md](DEMO.md).
 
 Bewusst später: weitere Hafenarten in voller Tiefe, Personal im Detail, Steuern einzelner Kräne von Hand. Mehrspieler kommt später ins Spiel, muss aber schon im Fundament vorgesehen sein (Vorschlag 2026-12-27, Abschnitt 12).
 

@@ -1,0 +1,92 @@
+# Prüft jede Änderung am Spiel: keine Kommazahlen in der Simulation, gleiches Ergebnis unter Windows und Linux,
+# Speichern und Laden ohne Abweichung. Baut außerdem absichtlich Fehler ein, die auffallen müssen.
+name: "Spiel prüfen"
+
+on:
+  push:
+    paths:
+      - "spiel/**"
+      - ".github/workflows/spiel-pruefen.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spiel-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+    working-directory: spiel
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+
+jobs:
+  pruefen:
+    name: "Simulation ${{ matrix.system }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: windows, bild: windows-latest }
+          - { system: linux, bild: ubuntu-latest }
+    runs-on: ${{ matrix.bild }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+      - name: Bauen, dabei nach Kommazahlen suchen
+        run: dotnet build pruefung/Pruefung.csproj -c Release
+      - name: Alle Prüfungen
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            export PROZESSOR="$(powershell -NoProfile -Command '(Get-CimInstance Win32_Processor | Select-Object -First 1).Name' | tr -d '\r')"
+          fi
+          dotnet pruefung/bin/Release/net10.0/Pruefung.dll alles ergebnis
+      - name: Eingebaute Fehler müssen auffallen
+        run: bash pruefung/proben.sh
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: ergebnis-${{ matrix.system }}
+          path: spiel/ergebnis/
+          if-no-files-found: error
+          retention-days: 30
+
+  bild:
+    name: Bild und Oberfläche übersetzen
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet build godot/Portsim.csproj
+
+  vergleichen:
+    name: Windows gegen Linux
+    needs: pruefen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/download-artifact@v8
+        with:
+          name: ergebnis-windows
+          path: spiel/ergebnis/windows
+      - uses: actions/download-artifact@v8
+        with:
+          name: ergebnis-linux
+          path: spiel/ergebnis/linux
+      - run: dotnet build pruefung/Pruefung.csproj -c Release
+      - run: dotnet pruefung/bin/Release/net10.0/Pruefung.dll vergleich ergebnis/windows ergebnis/linux

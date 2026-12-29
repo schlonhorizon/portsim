@@ -1,0 +1,128 @@
+using Godot;
+using Portsim.Simulation;
+
+namespace Portsim.Bild;
+
+/// <summary>Freie Kamera um einen Blickpunkt am Boden. Von 3 m Abstand bis zur Übersicht über die ganze Karte.</summary>
+public partial class Kamera : Camera3D
+{
+    private const float Naechster = 3, Weitester = 4000, UeberBoden = 1.6f;
+
+    private Karte _karte = null!;
+    private Vector3 _blick, _blickZiel;
+    private float _abstand, _abstandZiel, _gier, _gierZiel, _neigung, _neigungZiel;
+
+    /// <summary>Gesperrt, solange das Menü offen ist.</summary>
+    public bool Gesperrt { get; set; }
+    public Vector3 Blick => _blickZiel;
+    public float Abstand => _abstandZiel;
+
+    public void Beginne(Karte karte)
+    {
+        _karte = karte;
+        Fov = 45;
+        Uebersicht();
+        Sofort();
+    }
+
+    public void Uebersicht() => Stelle(new Vector3(0, 0, 20), 620, 12, 24);
+
+    /// <summary>Gier und Neigung in Grad. Gier 0 blickt nach Norden.</summary>
+    public void Stelle(Vector3 blick, float abstand, float gier, float neigung)
+    {
+        _blickZiel = blick;
+        _abstandZiel = abstand;
+        _gierZiel = Mathf.DegToRad(gier);
+        _neigungZiel = Mathf.DegToRad(neigung);
+    }
+
+    public void Sofort()
+    {
+        _blick = _blickZiel;
+        _abstand = _abstandZiel;
+        _gier = _gierZiel;
+        _neigung = _neigungZiel;
+        Setze();
+    }
+
+    public override void _UnhandledInput(InputEvent e)
+    {
+        if (Gesperrt) return;
+        if (e is InputEventMouseButton { Pressed: true } taste)
+        {
+            if (taste.ButtonIndex == MouseButton.WheelUp) Zoome(1 / 1.18f, taste.Position);
+            if (taste.ButtonIndex == MouseButton.WheelDown) Zoome(1.18f, taste.Position);
+        }
+        else if (e is InputEventMouseMotion zug)
+        {
+            if (zug.ButtonMask.HasFlag(MouseButtonMask.Right))
+            {
+                _gierZiel -= zug.Relative.X * 0.005f;
+                Neige(zug.Relative.Y * 0.004f);
+            }
+            else if (zug.ButtonMask.HasFlag(MouseButtonMask.Middle))
+            {
+                float jePixel = 2 * _abstandZiel * Mathf.Tan(Mathf.DegToRad(Fov / 2)) / GetViewport().GetVisibleRect().Size.Y;
+                Schiebe(-zug.Relative.X * jePixel, zug.Relative.Y * jePixel / Mathf.Max(0.35f, Mathf.Sin(_neigung)));
+            }
+        }
+    }
+
+    private void Neige(float um) => _neigungZiel = Mathf.Clamp(_neigungZiel + um, Mathf.DegToRad(-25), Mathf.DegToRad(89));
+
+    private void Schiebe(float rechts, float vor)
+    {
+        var nachVorn = new Vector3(-Mathf.Sin(_gierZiel), 0, -Mathf.Cos(_gierZiel));
+        var nachRechts = new Vector3(-nachVorn.Z, 0, nachVorn.X);
+        _blickZiel += nachRechts * rechts + nachVorn * vor;
+        float rand = _karte.Halbe() + 400;
+        _blickZiel = new Vector3(Mathf.Clamp(_blickZiel.X, -rand, rand), 0, Mathf.Clamp(_blickZiel.Z, -rand, rand));
+    }
+
+    /// <summary>Die Stelle unter dem Mauszeiger bleibt beim Zoomen dort, wo sie ist.</summary>
+    private void Zoome(float mal, Vector2 maus)
+    {
+        float neu = Mathf.Clamp(_abstandZiel * mal, Naechster, Weitester);
+        float anteil = 1 - neu / _abstandZiel;
+        _abstandZiel = neu;
+        var richtung = ProjectRayNormal(maus);
+        if (richtung.Y > -0.03f) return;
+        var treffer = GlobalPosition + richtung * ((_blick.Y - GlobalPosition.Y) / richtung.Y);
+        var weg = (treffer - _blickZiel) * anteil;
+        if (weg.Length() < _abstandZiel * 2) { _blickZiel += weg with { Y = 0 }; Schiebe(0, 0); }
+    }
+
+    public override void _Process(double delta)
+    {
+        float d = Mathf.Min((float)delta, 0.1f);
+        if (!Gesperrt && GetViewport().GuiGetFocusOwner() is not LineEdit)
+        {
+            float tempo = Mathf.Max(8, _abstandZiel) * 0.9f * d * (Input.IsKeyPressed(Key.Shift) ? 3 : 1);
+            float Achse(Key plus, Key minus) => (Input.IsPhysicalKeyPressed(plus) ? 1 : 0) - (Input.IsPhysicalKeyPressed(minus) ? 1 : 0);
+            float rechts = Mathf.Clamp(Achse(Key.D, Key.A) + Achse(Key.Right, Key.Left), -1, 1);
+            float vor = Mathf.Clamp(Achse(Key.W, Key.S) + Achse(Key.Up, Key.Down), -1, 1);
+            if (rechts != 0 || vor != 0) Schiebe(rechts * tempo, vor * tempo);
+            _gierZiel += Achse(Key.Q, Key.E) * 1.6f * d;
+            Neige(Achse(Key.R, Key.F) * 1.0f * d);
+        }
+        float g = 1 - Mathf.Exp(-14 * d);
+        _blickZiel.Y = _karte.Oberflaeche(_blickZiel.X, _blickZiel.Z);
+        _blick = _blick.Lerp(_blickZiel, g);
+        _abstand = Mathf.Lerp(_abstand, _abstandZiel, g);
+        _gier = Mathf.Lerp(_gier, _gierZiel, g);
+        _neigung = Mathf.Lerp(_neigung, _neigungZiel, g);
+        Setze();
+    }
+
+    private void Setze()
+    {
+        var drehung = Basis.FromEuler(new Vector3(-_neigung, _gier, 0));
+        // Ganz nah schaut man auf Augenhöhe, nicht auf den Boden
+        var ort = _blick + Vector3.Up * Mathf.Min(1.5f, _abstand * 0.2f) + drehung.Z * _abstand;
+        ort.Y = Mathf.Max(ort.Y, _karte.Oberflaeche(ort.X, ort.Z) + UeberBoden);
+        GlobalTransform = new Transform3D(drehung, ort);
+        // Weit weg darf die nahe Grenze größer sein, das hält ferne Flächen ruhig
+        Near = Mathf.Clamp(_abstand * 0.02f, 0.1f, 5);
+        Far = 70000;
+    }
+}

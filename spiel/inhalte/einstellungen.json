@@ -1,0 +1,6 @@
+{
+  "tempostufen": [1, 5, 15, 30],
+  "uhrenabstand": 1,
+  "tage_je_monat": 1,
+  "start": { "jahr": 1, "monat": 3, "stunde": 9 }
+}

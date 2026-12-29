@@ -1,6 +1,6 @@
 # Bauplan für die Demo
 
-**Entwurf 1 · 2026-12-29 · 💬 Vorschlag von Claude.** Gilt erst, wenn Leon zustimmt. Der Umfang steht im [Konzept](KONZEPT.md) (Abschnitt 11, „Die nächste Demo“), der innere Aufbau im [Fundament](FUNDAMENT.md). Hier steht nur, in welcher Reihenfolge gebaut wird.
+**Fassung 1 · von Leon freigegeben am 2026-12-29** mit der Ansage „Etappe 1 starten“. Offen bleiben die fünf Punkte in Abschnitt 4. Der Umfang steht im [Konzept](KONZEPT.md) (Abschnitt 11, „Die nächste Demo“), der innere Aufbau im [Fundament](FUNDAMENT.md). Hier steht nur, in welcher Reihenfolge gebaut wird.
 
 ## 1. In Kürze
 
@@ -103,4 +103,4 @@ Bahn, Skilltree, Koop, Einführung, Hafenfunk, fremde Betriebe, Docks, Kredite, 
 
 ## 7. Wie es losgeht
 
-Spielcode entsteht erst auf Leons ausdrückliche Ansage. Dann wird zuerst die Sperre in `AGENTS.md` angepasst, danach beginnt Etappe 1. Jede weitere Etappe startet, wenn Leon „weiter“ sagt.
+**Stand 2026-12-29:** Etappe 1 ist gebaut und wartet auf Leons Urteil (Anleitung: [spiel/README.md](../spiel/README.md)). Jede weitere Etappe startet, wenn Leon „weiter“ sagt. Welche gerade freigegeben ist, steht in `AGENTS.md`.
