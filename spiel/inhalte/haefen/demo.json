@@ -1,18 +1,21 @@
 {
-  "hinweis": "Fertiger Hafen für Etappe 3, zweite Fassung. Strecken in Metern, x nach Osten, y nach Norden, Tempo in km/h. Straßen mit höherem rang haben Vorfahrt.",
+  "hinweis": "Fertiger Hafen für Etappe 4: links das Containerterminal, rechts der Kiesplatz. Strecken in Metern, x nach Osten, y nach Norden, Tempo in km/h, Mengen in Tonnen. Straßen mit höherem rang haben Vorfahrt.",
   "zufall": 20261229,
   "stapelregel": "klug",
   "gelaende": [
     { "von": [950, 880], "bis": [1310, 1148], "hoehe": 4 },
-    { "von": [830, 740], "bis": [1390, 870], "hoehe": -8, "art": "baggern" }
+    { "von": [1310, 880], "bis": [1480, 978], "hoehe": 4 },
+    { "von": [830, 740], "bis": [1730, 870], "hoehe": -8, "art": "baggern" },
+    { "von": [1560, 540], "bis": [1760, 740], "hoehe": -8, "art": "baggern" }
   ],
-  "kai": { "von": [950, 870], "bis": [1310, 870] },
+  "kai": { "von": [950, 870], "bis": [1480, 870] },
   "knoten": {
     "West": [-1500, 1300], "Einfahrt": [1155, 1300], "Ost": [3500, 1300],
     "Nord": [1155, 1114], "NW": [990, 1114], "NO": [1270, 1114],
     "ZW": [990, 1060], "ZO": [1270, 1060], "AW": [990, 998], "AO": [1270, 998],
     "QW": [990, 950], "QM": [1145, 950], "QO": [1270, 950],
-    "KW": [990, 902], "KM": [1145, 902], "KO": [1270, 902]
+    "KW": [990, 902], "KM": [1145, 902], "KO": [1270, 902],
+    "HN": [1345, 1114], "HO": [1465, 1114], "HW": [1345, 958], "HS": [1465, 958]
   },
   "strassen": [
     { "von": "West", "nach": "Einfahrt", "tempo": 50, "rang": 3 },
@@ -34,11 +37,17 @@
     { "von": "KW", "nach": "KM", "tempo": 15, "rang": 1, "einbahn": true },
     { "von": "KM", "nach": "KO", "tempo": 15, "rang": 1, "einbahn": true },
     { "von": "AO", "nach": "AW", "tempo": 20, "rang": 1, "einbahn": true },
-    { "von": "ZO", "nach": "ZW", "tempo": 20, "rang": 1, "einbahn": true }
+    { "von": "ZO", "nach": "ZW", "tempo": 20, "rang": 1, "einbahn": true },
+    { "von": "NO", "nach": "HN", "tempo": 30, "rang": 1 },
+    { "von": "HN", "nach": "HW", "tempo": 30, "rang": 1, "einbahn": true },
+    { "von": "HW", "nach": "HS", "tempo": 15, "rang": 1, "einbahn": true },
+    { "von": "HS", "nach": "HO", "tempo": 30, "rang": 1, "einbahn": true },
+    { "von": "HO", "nach": "HN", "tempo": 30, "rang": 1, "einbahn": true }
   ],
   "fahrzeugarten": [
-    { "name": "Zugmaschine", "laenge": 15.5, "containermitte": 9.2, "tempo": 30, "beschleunigung": 0.9 },
-    { "name": "Lkw", "laenge": 16.5, "containermitte": 10.2, "tempo": 60, "beschleunigung": 0.8 }
+    { "name": "Zugmaschine", "gehoert": "hafen", "laedt": "container", "laenge": 15.5, "ladungsmitte": 9.2, "tempo": 30, "beschleunigung": 0.9 },
+    { "name": "Lkw", "gehoert": "kunde", "laedt": "container", "laenge": 16.5, "ladungsmitte": 10.2, "tempo": 60, "beschleunigung": 0.8 },
+    { "name": "Kipper", "gehoert": "kunde", "laedt": "Kies", "nutzlast_t": 27, "laenge": 16.5, "ladungsmitte": 11, "tempo": 60, "beschleunigung": 0.8 }
   ],
   "abstellplatz": { "von": ["QW", "QM"], "nach": ["KW", "KM"], "erster_x": 1015.5, "abstand": 4, "plaetze": 6, "radius": 12, "tempo": 9 },
   "zugmaschinen": 6,
@@ -48,7 +57,8 @@
   "tor": { "strasse": ["Einfahrt", "Nord"], "halt": 90, "abfertigung_s": 40, "lkw_je_block": 2 },
   "krane": [
     { "ort": [1095, 884], "strasse": ["KW", "KM"], "liegeplatz": [1095, 861], "stand": 35, "plaetze": 2 },
-    { "ort": [1225, 884], "strasse": ["KM", "KO"], "liegeplatz": [1225, 861], "stand": 35, "plaetze": 2 }
+    { "ort": [1225, 884], "strasse": ["KM", "KO"], "liegeplatz": [1225, 861], "stand": 35, "plaetze": 2 },
+    { "ort": [1390, 884], "liegeplatz": [1390, 861], "halde": "Kieshalde" }
   ],
   "bloecke": [
     { "name": "A", "strasse": ["AO", "AW"], "seite": -1, "erste_bucht_x": 1053, "buchten": 13, "lagen": 3 },
@@ -56,9 +66,26 @@
     { "name": "C", "strasse": ["ZO", "ZW"], "seite": -1, "erste_bucht_x": 1053, "buchten": 13, "lagen": 3 },
     { "name": "D", "strasse": ["ZO", "ZW"], "seite": 1, "erste_bucht_x": 1053, "buchten": 13, "lagen": 3 }
   ],
+  "schuettgueter": [ { "name": "Kies", "dichte_kg_m3": 1500, "boeschung_mm_m": 839 } ],
+  "halden": [
+    {
+      "name": "Kieshalde", "ware": "Kies", "von": [1354, 896], "bis": [1426, 930], "grat_y": 909, "hoechstens": 8, "bestand_t": 600, "grundstock_t": 30,
+      "strasse": ["HW", "HS"], "halteplaetze": { "erster": 4, "abstand": 36, "anzahl": 2 }, "abholung_s": 300, "streuung_s": 150
+    }
+  ],
+  "greifer": { "m3": 12, "hoehe": 4.5, "fallhoehe": 2, "schliessen_s": 8, "oeffnen_s": 5, "senken_m_s": 1.5, "heben_m_s": 1.2 },
+  "radlader": { "m3": 5, "vorn": 5.5, "tempo": 12, "rangieren_s": 6, "aufnehmen_s": 8, "kippen_s": 6 },
   "umstapelreserve": 6,
   "bestand": 200,
-  "schiffsweg": { "start": [840, -2600], "bogen_ab_y": 600, "liegelinie_y": 800, "ende_x": 1450, "warteplatz_y": 250 },
-  "schiff": { "laenge": 100, "breite": 16, "tiefgang": 5.2, "namen": ["Nordlicht", "Seeschwalbe", "Kormoran", "Strandläufer", "Wattwind"], "buchten": 5, "reihen": 5, "lagen": 4, "erste_bucht": -18.4, "buchtabstand": 13.2 },
-  "fahrplan": { "abstand_min": 120, "streuung_min": 45, "container_von": 30, "container_bis": 42, "abholung_h_von": 4, "abholung_h_bis": 26, "abweichung_min": 45 }
+  "schiffsweg": { "start_y": -2600, "bogen_ab_y": 600, "liegelinie_y": 800, "ende_x": 1650, "warteplatz_y": 250 },
+  "schiff": { "laenge": 100, "breite": 16, "tiefgang": 5.2, "buchten": 5, "reihen": 5, "lagen": 4, "erste_bucht": -18.4, "buchtabstand": 13.2,
+    "laderaum": { "mitte": 5, "laenge": 60, "breite": 10, "boden": 0.4 }
+  },
+  "fahrplaene": {
+    "container": {
+      "zufahrt_x": 840, "namen": ["Nordlicht", "Seeschwalbe", "Kormoran", "Strandläufer", "Wattwind"],
+      "abstand_min": 120, "streuung_min": 45, "container_von": 30, "container_bis": 42, "abholung_h_von": 4, "abholung_h_bis": 26, "abweichung_min": 45
+    },
+    "Kies": { "zufahrt_x": 760, "erstes_min": 10, "namen": ["Kiebitz", "Findling", "Sandbank"], "abstand_min": 480, "streuung_min": 60, "menge_t_von": 1900, "menge_t_bis": 2500 }
+  }
 }

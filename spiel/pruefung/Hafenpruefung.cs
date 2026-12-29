@@ -34,6 +34,7 @@ internal static class Hafenpruefung
         var angekommen = new SortedDictionary<int, long>();
         long laengsterStand = 0, laengsterWeg = 0, laengsterHalt = 0;
         double summeWeg = 0;
+        long meisteAufHalde = 0;
         int raus = 0, meisteFahrzeuge = 0, meisteImLager = 0;
         string standort = "";
         var zuletztFrei = new Dictionary<int, long>(); // bis wann ein Fahrzeug zuletzt fuhr oder zu Recht auf ein Schiff wartete
@@ -48,6 +49,8 @@ internal static class Hafenpruefung
             // Drei Tage lang genau hinsehen, danach in größeren Abständen mit ungerader Schrittweite
             if (welt.Uhr.Takt % (welt.Uhr.Takt < 3 * 24 * Stunde ? 3 : 61) != 0) continue;
             Bestand(h, Fehler);
+            Mengen(h, Fehler);
+            meisteAufHalde = Math.Max(meisteAufHalde, h.Halden[0].Menge);
             Schiffsabstand(h, Fehler);
             Strasse(h.Verkehr, Fehler);
             Stapler(h, Fehler);
@@ -82,7 +85,7 @@ internal static class Hafenpruefung
             }
         }
 
-        foreach (string was in new[] { "Die Simulation bricht ab", "Kein Container verschwindet oder verdoppelt sich", "Jeder Container ist genau dort, wo er sein soll", "Nur der oberste wird bewegt, keine Lücke im Stapel", "Fahrzeuge halten Abstand", "Fahrzeuge berühren sich auch nach Maßband nicht", "Nie zwei auf Wegen, die sich kreuzen", "Schiffe halten Abstand", "Jede Wartezeit hat einen Grund", "Jede Kette führt bis zu einer Ursache" })
+        foreach (string was in new[] { "Die Simulation bricht ab", "Kein Container verschwindet oder verdoppelt sich", "Jeder Container ist genau dort, wo er sein soll", "Nur der oberste wird bewegt, keine Lücke im Stapel", "Schüttgut stimmt aufs Kilogramm", "Die Halde bleibt auf ihrer Fläche und nirgends zu steil", "Fahrzeuge halten Abstand", "Fahrzeuge berühren sich auch nach Maßband nicht", "Nie zwei auf Wegen, die sich kreuzen", "Schiffe halten Abstand", "Jede Wartezeit hat einen Grund", "Jede Kette führt bis zu einer Ursache" })
             if (was != "Die Simulation bricht ab" || fehler.ContainsKey(was))
                 aus.Add((was, !fehler.ContainsKey(was), fehler.TryGetValue(was, out var f) ? $"{f.Zahl}-mal, zuerst {f.Erster}" : ""));
 
@@ -94,13 +97,16 @@ internal static class Hafenpruefung
         long zuAlt = angekommen.Values.Count(t => welt.Uhr.Takt - t > 30 * Stunde); // spätester Termin 26 h nach dem Erscheinen, dazu Abweichung, Anfahrt und Abfahrt
         aus.Add(("Jeder Container kommt an", h.Ausgeliefert > 3_000 && h.Ausgeliefert == raus && zuAlt == 0 && h.Angekommen == h.Ausgeliefert + h.Container.Count,
             $"{h.Angekommen} gebracht, {h.Ausgeliefert} abgeholt, {h.Container.Count} noch unterwegs, keiner länger als {(double)laengsterWeg / Stunde:0.0} h, im Mittel {summeWeg / Math.Max(1, raus) / Stunde:0.0} h"));
+        long kies = h.Lieferungen.Sum(l => (long)l.Menge - l.An(Ort.Weg));
+        aus.Add(("Kies: gebracht ist gleich abgeholt und noch da", h.MengeAbgeholt > 100_000_000 && h.MengeGebracht == h.MengeAbgeholt + kies,
+            $"{h.MengeGebracht:#,0} kg gebracht, {h.MengeAbgeholt:#,0} kg abgeholt, {kies:#,0} kg noch da, höchstens {meisteAufHalde / 1000} t auf der Halde, Radlader arbeitet {100.0 * h.Radlader[0].Arbeit / welt.Uhr.Takt:0} % der Zeit"));
         aus.Add(("Niemand steht länger als 20 Minuten im Verkehr oder am Block", laengsterStand * Uhr.TaktMs / 60_000 < 20, $"{laengsterStand * Uhr.TaktMs / 60_000.0:0.0} min ({standort})"));
         aus.Add(("Woran es am Ende liegt", ursachen.Count > 3, $"{string.Join(", ", ursachen.OrderByDescending(u => u.Value).Take(8).Select(u => $"{u.Key} {100.0 * u.Value / ursachen.Values.Sum():0.#} %"))}; längste Kette {laengsteKette}: {beispiel}"));
         aus.Add(("Schiffe legen wieder ab", h.Abgefertigt > 100, $"{h.Abgefertigt} Schiffe, die Kräne warten {100.0 * h.Krane.Sum(k => k.Warten) / h.Krane.Sum(k => k.Warten + k.Arbeit):0} % der Liegezeit, {h.Umgestapelt}-mal umgestapelt, höchstens {meisteImLager} im Lager und {meisteFahrzeuge} Fahrzeuge, {h.Verkehr.Ringe.Sum()} Ringe"));
         return aus;
 
         // Sein Container wurde eben fertig umgestapelt und am Block ist Platz: Dann fährt der Lkw im nächsten Takt los
-        bool DarfGleichRein(Fahrzeug f) => f.Grund == Grund.AufEinlass && h.FindeContainer(Hafen.Bestellt(f)) is { Ort: Ort.Lager } c
+        bool DarfGleichRein(Fahrzeug f) => f.Nutzlast > 0 && f.Grund == Grund.AufEinlass && h.Verkehr.Fahrzeuge.Count(g => g.Aufgabe == Aufgabe.Laden) < plan.Halden[0].Haltebuchten.Length || f.Grund == Grund.AufEinlass && h.FindeContainer(Hafen.Bestellt(f)) is { Ort: Ort.Lager } c
             && h.Verkehr.Fahrzeuge.Count(g => g.Aufgabe == Aufgabe.Holen && g.Block == c.Halter) < plan.LkwJeBlock;
 
         // Folgt der Wartekette und prüft, dass am Ende eine echte Ursache steht
@@ -186,7 +192,7 @@ internal static class Hafenpruefung
 
     private static List<(double X, double Y)> Schiffspunkte(Hafen h, Schiff s)
     {
-        var platz = h.Plan.Krane[Math.Max(0, s.Platz)]; // ohne Liegeplatz ist es noch auf dem gemeinsamen Stück
+        var platz = h.Platz(s);
         double x, y, dx = 1, dy = 0;
         if (s.Phase is Schiffsphase.Einlauf or Schiffsphase.Auslauf)
         {
@@ -284,6 +290,47 @@ internal static class Hafenpruefung
                     }
                 }
         if (gestapelt != h.Container.Count(c => c.Ort == Ort.Lager)) fehler("Jeder Container ist genau dort, wo er sein soll", $"{gestapelt} in den Stapeln");
+    }
+
+    /// <summary>
+    /// Doppelte Buchführung: Was die Lieferungen über ihre Orte sagen, muss zu dem passen, was Schiffe, Kräne, Halden, Radlader und Kipper
+    /// wirklich haben, und zwar jedes einzelne Kilogramm.
+    /// </summary>
+    private static void Mengen(Hafen h, Action<string, string> fehler)
+    {
+        const string was = "Schüttgut stimmt aufs Kilogramm";
+        long Laut(Ort ort, int halter) => h.Lieferungen.Sum(l => (long)l.Bei(ort, halter));
+        void Gleich(Ort ort, int halter, long ist)
+        {
+            if (Laut(ort, halter) != ist) fehler(was, $"{ort} {halter}: laut Lieferungen {Laut(ort, halter)} kg, wirklich {ist} kg");
+        }
+        foreach (var s in h.Schiffe) Gleich(Ort.Schiff, s.Id, s.Menge);
+        foreach (var k in h.Krane) Gleich(Ort.Kran, k.Nr, k.Menge);
+        foreach (var r in h.Radlader) Gleich(Ort.Radlader, r.Nr, r.Menge);
+        foreach (var f in h.Verkehr.Fahrzeuge)
+        {
+            Gleich(Ort.Fahrzeug, f.Id, f.Menge);
+            if (f.Menge > f.Nutzlast || f.Menge > 0 && f.Container != 0) fehler(was, $"Fahrzeug {f.Id} ist überladen");
+        }
+        for (int n = 0; n < h.Halden.Count; n++) Gleich(Ort.Lager, n, h.Halden[n].Menge);
+        long wirklich = h.Schiffe.Sum(s => (long)s.Menge) + h.Krane.Sum(k => (long)k.Menge) + h.Halden.Sum(x => x.Menge) + h.Radlader.Sum(r => (long)r.Menge) + h.Verkehr.Fahrzeuge.Sum(f => (long)f.Menge);
+        if (h.MengeGebracht != h.MengeAbgeholt + wirklich) fehler(was, $"{h.MengeGebracht} kg gebracht, {h.MengeAbgeholt} kg abgeholt, {wirklich} kg da");
+        foreach (var l in h.Lieferungen)
+            if (Enum.GetValues<Ort>().Sum(o => (long)l.An(o)) != l.Menge) fehler(was, $"Lieferung {l.Id}");
+
+        for (int n = 0; n < h.Halden.Count; n++)
+        {
+            var (halde, p) = (h.Halden[n], h.Plan.Halden[n]);
+            double steil = Math.Tan(41.5 * Math.PI / 180); // 40° laut Research (R03) und etwas Spiel
+            for (int j = 0; j < p.Tief; j++)
+                for (int i = 0; i < p.Breit; i++)
+                {
+                    bool rand = i == 0 || j == 0 || i == p.Breit - 1 || j == p.Tief - 1;
+                    if (halde.Feld(i, j) < 0 || rand && halde.Feld(i, j) != 0) fehler("Die Halde bleibt auf ihrer Fläche und nirgends zu steil", $"{halde.Feld(i, j)} kg auf Feld {i}, {j}");
+                    if (i > 0 && Math.Abs(halde.Hoehe(i, j) - halde.Hoehe(i - 1, j)) > steil * Haldenplatz.Raster || j > 0 && Math.Abs(halde.Hoehe(i, j) - halde.Hoehe(i, j - 1)) > steil * Haldenplatz.Raster)
+                        fehler("Die Halde bleibt auf ihrer Fläche und nirgends zu steil", $"zu steil bei {i}, {j}");
+                }
+        }
     }
 
     public static void Strasse(Verkehr v, Action<string, string> fehler)

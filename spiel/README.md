@@ -1,6 +1,6 @@
 # PORTSIM: das Spiel
 
-Stand: Etappe 3 aus [docs/DEMO.md](../docs/DEMO.md), zweite Fassung. Ein kleiner fertiger Hafen läuft von selbst: Schiffe kommen an zwei Liegeplätze, zwei Mobilkrane löschen, sechs Zugmaschinen fahren, vier Reach Stacker stapeln, Lkw holen ab. Der Hafen plant selbst, wohin jeder Container kommt und wer ihn fährt. Gebaut werden kann noch nichts.
+Stand: Etappe 4 aus [docs/DEMO.md](../docs/DEMO.md). Ein kleiner fertiger Hafen läuft von selbst, mit zwei Frachten nebeneinander. Container: zwei Liegeplätze mit je einem Mobilkran, sechs Zugmaschinen, vier Reach Stacker, Lkw holen ab. Kies: ein Liegeplatz, ein Mobilkran mit Greifer, eine Halde, ein Radlader, Kipper holen ab. Der Hafen plant selbst, wohin jeder Container kommt und wer ihn fährt. Gebaut werden kann noch nichts.
 
 ## Bauen und starten (Windows)
 
@@ -10,7 +10,7 @@ Gebraucht werden das .NET SDK 10 und Godot 4.8 in der .NET-Fassung samt Exportvo
 powershell -ExecutionPolicy Bypass -File spiel\bauen.ps1 -Godot <Pfad zu Godot_v4.8-stable_mono_win64_console.exe>
 ```
 
-Liegt Godot neben dem Repo im Ordner `werkzeuge`, geht es auch ohne `-Godot`. Das fertige Spiel ist danach `spiel/build/PORTSIM.exe`.
+Liegt Godot neben dem Repo im Ordner `werkzeuge`, geht es auch ohne `-Godot`. Das fertige Spiel ist danach `spiel/build/PORTSIM.exe`. Läuft es gerade, ist die Datei gesperrt. Mit `-Ziel <Ordner>` baut man dann woandershin.
 
 ## Bedienung
 
@@ -20,7 +20,7 @@ Liegt Godot neben dem Repo im Ordner `werkzeuge`, geht es auch ohne `-Godot`. Da
 | Drehen und neigen | Rechte Maustaste ziehen, oder Q E und R F |
 | Zoomen | Mausrad, geht auf die Stelle unter dem Zeiger zu |
 | Übersicht | Pos1 |
-| Auskunft | Linke Maustaste auf Container, Fahrzeug, Kran, Reach Stacker oder Schiff |
+| Auskunft | Linke Maustaste auf Container, Fahrzeug, Kran, Reach Stacker, Radlader, Halde oder Schiff |
 | Woran liegt es? | Etwas Wartendes anklicken. Unter „Woran es liegt“ steht, wer im Weg ist, bis zur Ursache. Ein Klick auf eine Zeile springt hin |
 | Angeklicktem folgen | V, oder „Folgen“ in der Auskunft. Schieben der Karte beendet es |
 | Einem Container vom Schiff bis zum Kartenrand folgen | N |
@@ -54,18 +54,27 @@ Regeln für den Code:
 
 ## So läuft der Hafen
 
-- Etwa alle zwei Stunden kommt ein Schiff mit 30 bis 42 Containern (40 Fuß). Sind beide Liegeplätze besetzt oder fährt vor dem Kai gerade ein anderes, wartet es.
+- Etwa alle zwei Stunden kommt ein Containerschiff mit 30 bis 42 Containern (40 Fuß). Sind seine beiden Liegeplätze besetzt oder fährt vor dem Kai gerade ein anderes, wartet es.
 - Der Kran legt jeden Container auf eine Zugmaschine. Die fährt zu einem der vier Blöcke, dort nimmt ihn ein Reach Stacker ab.
 - Zugmaschinen ohne Arbeit stehen nebeneinander auf dem Abstellplatz im Südwesten. Legt ein Schiff an, fährt los, wer am längsten steht.
 - Reach Stacker gehören zum ganzen Terminal. Wer am schnellsten da sein kann, übernimmt den nächsten Auftrag und wechselt dafür über einen der beiden Quergänge den Block.
 - Am Lager und unter dem Kran wird neben der Straße gehalten, in Buchten. Alle anderen fahren vorbei.
 - Das Lager hat 312 Plätze und ist im Mittel zu rund 80 % voll. Je Block bleiben sechs Plätze frei, damit immer umgestapelt werden kann.
 - 4 bis 26 Stunden nach dem Erscheinen des Schiffs wird der Container abgeholt. Den Termin kennt der Hafen, der Lkw kommt aber bis zu 45 Minuten früher oder später.
+- Etwa alle acht Stunden kommt ein Kiesschiff mit 1.900 bis 2.500 t. Der Greifer fasst 12 m³, also rund 18 t, und ist nicht jedes Mal ganz voll.
+- Der Kran schüttet auf den Grat der Halde. Erst wächst ein Berg vor ihm, danach ein Rücken nach beiden Seiten, höchstens 8 m hoch. Ist kein Platz mehr, wartet er.
+- Im Schnitt alle fünf Minuten kommt ein Kipper, solange genug Kies da ist. Der Radlader belädt ihn mit rund vier Schaufeln auf 25,5 bis 27 t. Die erste Schaufel nimmt er schon, bevor der Kipper steht.
 - Fahrzeuge achten Vorfahrt, fahren nur in eine Kreuzung, wenn dahinter Platz ist, und lösen Warteringe auf, indem eines ausweicht.
 - Zu jeder Wartezeit gibt es einen Grund. `Ursachen.Kette` folgt ihm von einem zum nächsten, bis jemand selbst auf niemanden mehr wartet.
-- Kai, Straßen, Blöcke, Fahrplan und Fahrzeuge stehen in `inhalte/haefen/demo.json`. Der Ablauf selbst (Kran, Zugmaschine, Reach Stacker, Lkw) steht noch fest im Code.
+- Kai, Straßen, Blöcke, Halde, Fahrpläne, Geräte und Fahrzeuge stehen in `inhalte/haefen/demo.json`. Welche Reihenfolge von Geräten eine Ware durchläuft, steht noch fest im Code.
 
-Spielstände aus früheren Fassungen lassen sich nicht mehr laden, auch nicht aus der ersten Fassung von Etappe 3.
+Spielstände aus früheren Fassungen lassen sich nicht mehr laden, auch nicht aus Etappe 3.
+
+### Schüttgut
+
+- Eine `Lieferung` kennt alle Orte, an denen etwas von ihr liegt. Nur `Hafen.Verschiebe` bewegt Mengen, und nie mehr, als da ist. Schiff, Kran, Halde, Radlader und Kipper führen ihre Menge zusätzlich selbst. Die Prüfung vergleicht beides in jedem untersuchten Takt.
+- Die `Halde` ist ein Raster aus Feldern von 2 × 2 m, jedes mit seiner Menge in kg. Die Höhe folgt aus der Dichte (1.500 kg/m³). Liegt ein Feld steiler als 40° über dem nächsten, rutscht etwas nach.
+- Wird abgeholt, geht die älteste Lieferung zuerst.
 
 ### Die Planung
 
@@ -75,7 +84,7 @@ Es sind einfache Regeln, keine Suche nach der perfekten Lösung:
 - **Block:** Es zählt der beste Platz. Blöcke, vor denen schon Fahrzeuge anstehen, bekommen einen Aufschlag. Ist keine Haltebucht frei, kommt ein anderer Block dran.
 - **Vorarbeit:** Ist ein Lkw unterwegs und sein Container verstellt, räumt ein Reach Stacker in ruhigen Minuten schon frei.
 - **Vorrang:** Zugmaschinen kommen am Block etwas früher dran als Lkw, damit der Kran nicht steht.
-- **Zugmaschinen:** Je Kran steht eine unter dem Haken und höchstens eine dahinter. Wird keine gebraucht, geht es auf den Abstellplatz.
+- **Zugmaschinen:** Je Kran steht eine unter dem Haken und höchstens eine dahinter. Wird keine gebraucht oder ist das Lager länger als fünf Minuten voll, geht es auf den Abstellplatz.
 - **Reach Stacker:** Alle Aufträge werden der Reihe nach an den vergeben, der am frühesten dort sein kann. Wer noch arbeitet, zählt mit. Ist in Kürze ein Fahrzeug zu erwarten, fährt schon jemand hin.
 - **Kein Gedränge:** Jeder Reach Stacker reserviert vor dem Losfahren das Stück Gasse, das er braucht. Je Block arbeiten höchstens zwei. Beim Überqueren einer Lagerstraße warten die Fahrzeuge auf ihn.
 - **Nichts verstellen:** Auf oder vor einen Container, dessen Lkw schon unterwegs ist, kommt nichts, solange im Block ein anderer Platz geht.
@@ -94,22 +103,25 @@ dotnet pruefung/bin/Release/net10.0/Pruefung.dll alles ergebnis   # alle Prüfun
 bash pruefung/proben.sh                                           # baut Fehler ein, die auffallen müssen
 ```
 
-Dabei laufen 400 Spieltage auf leerem Gelände und 30 Spieltage mit Hafen, jeweils auf allen Stufen, ruckelnd und mit Speichern und Laden. Ein Beobachter rechnet nach, dass jeder Container an genau einem Ort ist und ankommt und dass sich keine Fahrzeuge berühren. Er folgt außerdem jeder Wartekette bis zur Ursache. Seit der zweiten Fassung prüft er auch, was Leon beim Zusehen gestört hat: Niemand wartet unter einem Kran ohne Schiff, auf den Lagerstraßen steht niemand länger als drei Minuten, und jeder Reach Stacker arbeitet im ganzen Terminal. Beide Stapelregeln laufen mit denselben Schiffen und Terminen gegeneinander, mit vier Startwerten. Eingestellt wurde die Regel mit anderen (1 bis 8). Ein absichtlich zu enges Straßennetz zeigt, dass sich Warteringe wieder auflösen.
+Dabei laufen 400 Spieltage auf leerem Gelände und 30 Spieltage mit Hafen, jeweils auf allen Stufen, ruckelnd und mit Speichern und Laden. Ein Beobachter rechnet nach, dass jeder Container an genau einem Ort ist und ankommt und dass sich keine Fahrzeuge berühren. Beim Kies vergleicht er jedes Kilogramm und prüft, dass die Halde nirgends zu steil ist. Er folgt außerdem jeder Wartekette bis zur Ursache. Seit der zweiten Fassung prüft er auch, was Leon beim Zusehen gestört hat: Niemand wartet unter einem Kran ohne Schiff, auf den Lagerstraßen steht niemand länger als drei Minuten, und jeder Reach Stacker arbeitet im ganzen Terminal. Beide Stapelregeln laufen mit denselben Schiffen und Terminen gegeneinander, mit vier Startwerten. Eingestellt wurde die Regel mit anderen (1 bis 8). Ein absichtlich zu enges Straßennetz zeigt, dass sich Warteringe wieder auflösen.
 
 | 30 Spieltage mit Hafen, 2026-12-29 | Ergebnis |
 |---|---|
 | Container gebracht, abgeholt, noch unterwegs | 13111, 12825, 286 |
+| Kies gebracht, abgeholt, noch da | 196.553.148 kg, 195.359.106 kg, 1.194.042 kg. Differenz 0 kg |
+| Höchstens auf der Halde | 1.413 t, sie war nie voll |
+| Radlader | arbeitet 51 % der Zeit |
 | Vom Erscheinen des Schiffs bis zur Abfahrt von der Karte | im Mittel 15,1 h, höchstens 26,9 h |
-| Weniger umgestapelt als mit „nächster freier Platz“ (Grenze 30 %), je 15 Tage | Demohafen 74 %, Startwerte 11 bis 13: 65, 72, 66 % |
-| Container, die nie umgestapelt werden | 74 %, mit der einfachen Regel 35 % |
-| Lkw am Block | im Mittel 1,4 min, mit der einfachen Regel 3,6 min |
-| Längste Wartezeit eines Fahrzeugs (Grenze 20 min) | 16,8 min, am Kran |
+| Weniger umgestapelt als mit „nächster freier Platz“ (Grenze 30 %), je 15 Tage | Demohafen 75 %, Startwerte 11 bis 13: 64, 72, 68 % |
+| Container, die nie umgestapelt werden (Etappe 3) | 74 %, mit der einfachen Regel 35 % |
+| Lkw am Block (Etappe 3) | im Mittel 1,4 min, mit der einfachen Regel 3,6 min |
+| Längste Wartezeit eines Fahrzeugs (Grenze 20 min) | 14,3 min, am Block beim Warten auf den Reach Stacker |
 | Längster Halt auf einer Lagerstraße (Grenze 3 min) | 0,1 min |
-| Zugmaschinen auf dem Abstellplatz | im Mittel 3,6 von 6 |
-| Zeit, in der ein Kran auf eine Zugmaschine wartete | keine gefunden |
-| Reach Stacker | wechseln je rund 68-mal am Tag den Block und arbeiten 28 bis 29 % der Zeit |
-| Rechenzeit je Spieltag (Grenze 200 ms) | 156 bis 162 ms |
-| Windows gegen Linux, beide auf AMD ([GitHub-Lauf](https://github.com/schlonhorizon/portsim/actions/runs/52467814919)) | gleich |
+| Zugmaschinen auf dem Abstellplatz (Etappe 3) | im Mittel 3,6 von 6 |
+| Zeit, in der ein Kran auf eine Zugmaschine wartete (Etappe 3) | keine gefunden |
+| Reach Stacker | wechseln je rund 69-mal am Tag den Block und arbeiten 28 % der Zeit |
+| Rechenzeit je Spieltag (Grenze 200 ms) | 149 bis 151 ms, bei belastetem Rechner bis 181 ms |
+| Windows gegen Linux, beide auf AMD, mit Etappe 3 ([GitHub-Lauf](https://github.com/schlonhorizon/portsim/actions/runs/52467814919)) | gleich |
 | Windows auf AMD gegen Linux auf Intel, noch mit der ersten Fassung ([GitHub-Lauf](https://github.com/schlonhorizon/portsim/actions/runs/52458779963)) | gleich |
 
 Bild und Bedienung prüft das fertige Spiel selbst, etwa vier Minuten lang, über echte Tasten und Klicks. Dabei misst es die Bildzeit und legt Bilder im angegebenen Ordner ab. Eigene Spielstände bleiben unberührt:
@@ -122,10 +134,10 @@ Mit `--teil=bedienung`, `reise`, `kette`, `ansichten` oder `bildzeit` läuft nur
 
 | Grenze | Wert | Am Tag, 2026-12-29 | In der Nacht, 2026-12-29 |
 |---|---|---|---|
-| Bildzeit im Mittel | 6 ms | 3,4 ms | 3,3 ms |
-| Langsamstes Prozent | 12 ms | 6,5 ms | 6,3 ms |
+| Bildzeit im Mittel | 6 ms | 4,2 ms | 4,1 ms |
+| Langsamstes Prozent | 12 ms | 8,8 ms | 9,2 ms |
 
-Gemessen mit einer RTX 4070 bei 2560 × 1440 während einer Kamerafahrt über den laufenden Hafen auf Stufe 4, mit Schiff am Kai. Auf GitHub läuft diese Prüfung nicht, dort gibt es keine Grafikkarte.
+Gemessen mit einer RTX 4070 bei 2560 × 1440 während einer Kamerafahrt über den laufenden Hafen auf Stufe 4, mit je einem Container- und einem Kiesschiff am Kai. Auf GitHub läuft diese Prüfung nicht, dort gibt es keine Grafikkarte.
 
 ## Herkunft
 

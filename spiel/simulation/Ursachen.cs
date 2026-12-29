@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace Portsim.Simulation;
 
 /// <summary>Alles im Hafen, was warten kann und sich anklicken lässt.</summary>
-public enum Sache { Nichts, Container, Fahrzeug, Schiff, Kran, Stapler }
+public enum Sache { Nichts, Container, Fahrzeug, Schiff, Kran, Stapler, Radlader, Halde }
 
 /// <summary>Ein Glied der Kette: Wer steht hier, und warum?</summary>
 public readonly record struct Glied(Sache Art, int Id, Grund Grund);
@@ -34,7 +34,9 @@ public static class Ursachen
                 Sache.Fahrzeug => Fahrzeug(h, id),
                 Sache.Schiff => Schiff(h, id),
                 Sache.Kran => Kran(h, h.Krane[id]),
-                _ => Stapler(h.Stapler[id]),
+                Sache.Stapler => Stapler(h.Stapler[id]),
+                Sache.Radlader => Radlader(h.Radlader[id]),
+                _ => Ende(Grund.Arbeitet), // eine Halde wartet auf niemanden
             };
             kette.Add(new Glied(art, id, grund));
             (art, id) = (naechster, nr);
@@ -52,6 +54,9 @@ public static class Ursachen
         if (s.WartetAuf != 0) return Weiter(s.Grund, s.WartetAuf);
         return Ende(s.Phase != Staplerphase.Bereit ? Grund.Arbeitet : s.Grund == Grund.Keiner ? Grund.KeineArbeit : s.Grund);
     }
+
+    private static (Grund, Sache, int) Radlader(Radlader r) =>
+        r.Grund == Grund.AufLkw ? (Grund.AufLkw, Sache.Fahrzeug, r.Fahrzeug) : Ende(r.Phase == Laderphase.Bereit ? Grund.KeineArbeit : Grund.Arbeitet);
 
     /// <summary>Wer sich um das Fahrzeug in der Haltebucht kümmert, schon jetzt oder als Nächstes.</summary>
     private static (Grund, Sache, int) Kuemmert(Hafen h, Fahrzeug f)
@@ -94,16 +99,22 @@ public static class Ursachen
                 return Erwartet(h, f.Kran) is { } s ? (Grund.AufSchiff, Sache.Schiff, s.Id) : Ende(Grund.AufSchiff);
             case Grund.AufStapler:
                 return Kuemmert(h, f);
+            case Grund.AufLader:
+                return (Grund.AufLader, Sache.Radlader, f.Block - h.Plan.Bloecke.Length);
             case Grund.KeineArbeit:
                 return Ende(Grund.KeineArbeit);
             case Grund.Abfertigung:
                 return Ende(Grund.Abfertigung);
             case Grund.AufEinlass:
-                var c = h.FindeContainer(Hafen.Bestellt(f))!;
-                if (c.Ort != Ort.Lager) return (Grund.AufStapler, Sache.Stapler, c.Halter); // wird gerade umgestapelt
+                int lager = f.Block; // beim Kipper steht die Halde schon fest
+                if (h.FindeContainer(Hafen.Bestellt(f)) is { } c)
+                {
+                    if (c.Ort != Ort.Lager) return (Grund.AufStapler, Sache.Stapler, c.Halter); // wird gerade umgestapelt
+                    lager = c.Halter;
+                }
                 Fahrzeug? drin = null; // wer am längsten vor dem Block steht
                 foreach (var g in h.Verkehr.Fahrzeuge)
-                    if (g.Aufgabe == Aufgabe.Holen && g.Block == c.Halter && (drin == null || (g.Seit > 0 && (drin.Seit == 0 || g.Seit < drin.Seit)))) drin = g;
+                    if (g.Aufgabe is Aufgabe.Holen or Aufgabe.Laden && g.Block == lager && (drin == null || (g.Seit > 0 && (drin.Seit == 0 || g.Seit < drin.Seit)))) drin = g;
                 return drin != null ? (Grund.AufEinlass, Sache.Fahrzeug, drin.Id) : Ende(Grund.Unterwegs);
             default:
                 return Ende(Grund.Unterwegs); // fährt im nächsten Augenblick an
@@ -126,7 +137,7 @@ public static class Ursachen
         {
             Schiff? bald = null; // das am Kai, das voraussichtlich zuerst fertig ist
             foreach (var g in h.Schiffe)
-                if (g.Platz >= 0 && g.Phase != Schiffsphase.Auslauf && (bald == null || g.Phase > bald.Phase || (g.Phase == bald.Phase && g.Ladung.Count < bald.Ladung.Count))) bald = g;
+                if (g.Platz >= 0 && h.Platz(g).Ware == h.Platz(s).Ware && g.Phase != Schiffsphase.Auslauf && (bald == null || g.Phase > bald.Phase || (g.Phase == bald.Phase && g.Ladung.Count < bald.Ladung.Count))) bald = g;
             if (bald != null) return (Grund.LiegeplatzBesetzt, Sache.Schiff, bald.Id);
         }
         return Ende(s.Phase is Schiffsphase.Festmachen or Schiffsphase.Losmachen ? Grund.Arbeitet : Grund.Unterwegs);

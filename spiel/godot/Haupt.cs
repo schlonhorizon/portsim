@@ -139,7 +139,7 @@ public partial class Haupt : Node3D
         _himmel.Sichtweite(Kamera.Abstand);
         _landschaft.Dunkelheit = _himmel.Dunkelheit;
         ulong bild = Time.GetTicksUsec();
-        _hafen.Zeige(takte > 0, _zeit.Anteil / 1000f, _himmel.Dunkelheit, Kamera.GlobalPosition, (float)delta);
+        _hafen.Zeige(takte > 0, _zeit.Anteil / 1000f, _himmel.Dunkelheit, Kamera.GlobalPosition, (float)delta, (float)delta * faktor);
         Folge();
         _messwerte.Hafenbild((Time.GetTicksUsec() - bild) / 1000.0);
         Oberflaeche.Zeige(Welt, _stufe, _messwerte.Anzeige, _echterFaktor, faktor);

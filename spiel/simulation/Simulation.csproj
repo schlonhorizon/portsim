@@ -20,5 +20,6 @@
     <DefineConstants Condition="'$(Probe)' == 'Grund'">$(DefineConstants);PROBE_GRUND</DefineConstants>
     <DefineConstants Condition="'$(Probe)' == 'Abstellen'">$(DefineConstants);PROBE_ABSTELLEN</DefineConstants>
     <DefineConstants Condition="'$(Probe)' == 'Planung'">$(DefineConstants);PROBE_PLANUNG</DefineConstants>
+    <DefineConstants Condition="'$(Probe)' == 'Schwund'">$(DefineConstants);PROBE_SCHWUND</DefineConstants>
   </PropertyGroup>
 </Project>

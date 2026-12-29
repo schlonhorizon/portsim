@@ -25,7 +25,8 @@ internal sealed class Bauer
         int u = t.Punkte.Count;
         t.Punkte.AddRange([a, b, c, d]);
         for (int i = 0; i < 4; i++) { t.Normalen.Add(normale); t.Farben.Add(farbe); }
-        bool drehen = (b - a).Cross(c - a).Dot(normale) > 0; // Godot zeichnet Vorderseiten im Uhrzeigersinn
+        // Godot zeichnet Vorderseiten im Uhrzeigersinn. Beide Dreiecke zählen, denn bei einem Kreisdeckel ist das erste nur ein Strich
+        bool drehen = ((b - a).Cross(c - a) + (c - a).Cross(d - a)).Dot(normale) > 0;
         t.Ecken.AddRange(drehen ? [u, u + 2, u + 1, u, u + 3, u + 2] : [u, u + 1, u + 2, u, u + 2, u + 3]);
     }
 
@@ -109,6 +110,26 @@ internal sealed class Bauer
                 Strebe(Ecke(f, f % 2 == 0 ? nr : nach), Ecke(f + 1, f % 2 == 0 ? nach : nr), dick * 0.55f, farbe);
             }
         }
+    }
+
+    /// <summary>Oberfläche eines Haufens in einem Kasten, Unterkante bei 0. Am Rand bleibt „rand“ von der Höhe stehen.</summary>
+    public static ArrayMesh Haufen(float breit, float lang, float hoch, float rand, Material stoff)
+    {
+        const int n = 12, m = 18;
+        var b = new Bauer();
+        Vector3 P(int i, int j)
+        {
+            float u = 2f * i / n - 1, v = 2f * j / m - 1, buckel = (1 - u * u) * (1 - v * v * v * v);
+            return new Vector3(u * breit / 2, hoch * (rand + (1 - rand) * buckel * (0.9f + 0.1f * Mathf.Sin(i * 2.1f + j * 1.7f))), v * lang / 2);
+        }
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < m; j++)
+            {
+                Vector3 p = P(i, j), q = P(i + 1, j), r = P(i + 1, j + 1), s = P(i, j + 1);
+                var norm = (r - p).Cross(s - q).Normalized();
+                b.Viereck(p, q, r, s, norm.Y < 0 ? -norm : norm, Colors.White);
+            }
+        return b.Netz(stoff);
     }
 
     public ArrayMesh Netz(Material koerper, Material? leuchte = null)

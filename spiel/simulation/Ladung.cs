@@ -1,7 +1,7 @@
 namespace Portsim.Simulation;
 
-/// <summary>Wo ein Container gerade ist. Jeder ist an genau einem Ort.</summary>
-public enum Ort { Schiff, Kran, Fahrzeug, Lager, Stapler }
+/// <summary>Wo Ladung gerade ist. Ein Container ist an genau einem Ort, Schüttgut verteilt sich auf mehrere. Neue Orte nur hinten anfügen.</summary>
+public enum Ort { Schiff, Kran, Fahrzeug, Lager, Stapler, Radlader, Weg }
 
 /// <summary>Die Stationen auf dem Weg durch den Hafen, in ihrer Reihenfolge.</summary>
 public enum Station { AnBord, AmHaken, AufZugmaschine, ImLager, AufLkw, Weg }
@@ -78,11 +78,15 @@ public enum Schiffsphase { Einlauf, Heran, Festmachen, Loeschen, Losmachen, Able
 
 public sealed class Schiff
 {
-    internal int _id, _name, _phase, _s, _tempo, _ms, _grund, _platz = -1, _wartetAuf;
+    internal int _id, _name, _phase, _s, _tempo, _ms, _grund, _platz = -1, _wartetAuf, _menge;
     internal readonly System.Collections.Generic.List<int> _ladung = new(); // der letzte wird zuerst gelöscht
 
     public int Id => _id;
+    /// <summary>Das wievielte Schiff seines Fahrplans.</summary>
     public int Name => _name;
+    /// <summary>Schüttgut an Bord in kg.</summary>
+    public int Menge => _menge;
+    public bool Leer => _ladung.Count == 0 && _menge == 0;
     public Schiffsphase Phase => (Schiffsphase)_phase;
     /// <summary>Stelle auf dem Ein- oder Auslauf.</summary>
     public int Stelle => _s;
@@ -107,6 +111,7 @@ public sealed class Schiff
         a.Wert(ref _grund);
         a.Wert(ref _platz);
         a.Wert(ref _wartetAuf);
+        a.Wert(ref _menge);
         a.Zahlen(_ladung);
     }
 }
@@ -125,7 +130,8 @@ public enum Kranphase { Bereit, SenkenSchiff, Greifen, HebenSchiff, ZumLand, Ueb
 /// <summary>Der Mobilkran. Jede Bewegung hat eine Dauer, die sich aus dem Weg des Hakens ergibt.</summary>
 public sealed class Kran
 {
-    internal int _nr, _phase, _ms, _dauer, _container, _bucht, _reihe, _lage, _grund, _fahrzeug;
+    internal int _nr, _phase, _ms, _dauer, _container, _menge, _hub, _grund, _fahrzeug;
+    internal int _sx, _sy, _sz, _lx, _ly, _lz; // zwischen diesen beiden Punkten arbeitet er gerade
     internal long _arbeit, _warten;
 
     public int Nr => _nr;
@@ -134,8 +140,12 @@ public sealed class Kran
     public int Ms => _ms;
     public int Dauer => _dauer;
     public int Container => _container;
-    /// <summary>Stellplatz auf dem Schiff, an dem er arbeitet.</summary>
-    public (int Bucht, int Reihe, int Lage) Stellplatz => (_bucht, _reihe, _lage);
+    /// <summary>Schüttgut im Greifer in kg.</summary>
+    public int Menge => _menge;
+    /// <summary>Wo er auf dem Schiff greift. Die Höhe gilt über Wasser, für die Unterkante der Last.</summary>
+    public (int X, int Y, int Hoehe) Schiffspunkt => (_sx, _sy, _sz);
+    /// <summary>Wo er an Land absetzt: auf ein Fahrzeug oder über der Halde.</summary>
+    public (int X, int Y, int Hoehe) Landpunkt => (_lx, _ly, _lz);
     public Grund Grund => (Grund)_grund;
     /// <summary>Takte mit Arbeit, und Takte, in denen er bei liegendem Schiff warten musste.</summary>
     public long Arbeit => _arbeit;
@@ -148,9 +158,14 @@ public sealed class Kran
         a.Wert(ref _ms);
         a.Wert(ref _dauer);
         a.Wert(ref _container);
-        a.Wert(ref _bucht);
-        a.Wert(ref _reihe);
-        a.Wert(ref _lage);
+        a.Wert(ref _menge);
+        a.Wert(ref _hub);
+        a.Wert(ref _sx);
+        a.Wert(ref _sy);
+        a.Wert(ref _sz);
+        a.Wert(ref _lx);
+        a.Wert(ref _ly);
+        a.Wert(ref _lz);
         a.Wert(ref _grund);
         a.Wert(ref _fahrzeug);
         a.Wert(ref _arbeit);
@@ -232,4 +247,4 @@ public sealed class Stapler
     }
 }
 
-public enum Aufgabe { Keine, ZumKran, ZumLager, ZumTor, AmTor, Holen, ZumRand, Abstellen }
+public enum Aufgabe { Keine, ZumKran, ZumLager, ZumTor, AmTor, Holen, ZumRand, Abstellen, Laden }

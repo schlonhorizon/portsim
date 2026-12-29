@@ -45,10 +45,11 @@ public partial class Landschaft : Node3D
         Baeume(karte);
         for (int i = 0; i < 6; i++)
         {
+            // Die Bojen stehen neben den Schiffswegen aus der Hafendatei: hinein bei 760 und 840 m, hinaus bei 1650 m.
             // Eine Rinne zum Einlaufen im Westen, eine zum Auslaufen im Osten. Von See kommend liegt Rot links, also im Westen
-            long x = i < 3 ? 900_000 : 1_400_000, y = 60_000 + i % 3 * 230_000;
-            Boje(karte, x - 70_000, y, true, i * 0.7f);
-            Boje(karte, x + 70_000, y, false, i * 0.7f + 0.3f);
+            long x = i < 3 ? 800_000 : 1_650_000, halb = i < 3 ? 110_000 : 70_000, y = 60_000 + i % 3 * 230_000;
+            Boje(karte, x - halb, y, true, i * 0.7f);
+            Boje(karte, x + halb, y, false, i * 0.7f + 0.3f);
         }
     }
 

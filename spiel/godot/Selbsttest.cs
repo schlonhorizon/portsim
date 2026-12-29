@@ -112,7 +112,7 @@ public partial class Selbsttest(Haupt haupt) : Node
         await Bild("02-ganz-weit");
         await Taste(Key.Home);
         await Sekunden(0.6);
-        Pruefe("Pos1 zeigt die Übersicht", Math.Abs(k.Abstand - 330) < 1);
+        Pruefe("Pos1 zeigt die Übersicht", Math.Abs(k.Abstand - Kamera.Uebersichtsabstand) < 1);
 
         // Speichern, etwas ändern, laden
         await Taste(Key.Space);
@@ -229,7 +229,7 @@ public partial class Selbsttest(Haupt haupt) : Node
 
         // Jede Sache über einen echten Klick auf ihre Stelle im Bild
         haupt.Stufe = 0;
-        foreach (var ziel in new[] { (Sache.Kran, 0), (Sache.Stapler, 0), (Sache.Fahrzeug, haupt.Welt.Hafen.Verkehr.Fahrzeuge[0].Id), (Sache.Container, haupt.Welt.Hafen.Container.First(c => c.Ort == Ort.Lager && haupt.Welt.Hafen.Hoehe(c.Halter, c.Bucht, c.Reihe) == c.Lage + 1).Id) })
+        foreach (var ziel in new[] { (Sache.Kran, 0), (Sache.Stapler, 0), (Sache.Radlader, 0), (Sache.Kran, 2), (Sache.Fahrzeug, haupt.Welt.Hafen.Verkehr.Fahrzeuge[0].Id), (Sache.Container, haupt.Welt.Hafen.Container.First(c => c.Ort == Ort.Lager && haupt.Welt.Hafen.Hoehe(c.Halter, c.Bucht, c.Reihe) == c.Lage + 1).Id) })
         {
             var ort = haupt.Orte()[ziel];
             haupt.Kamera.Stelle(ort with { Y = 4 }, 60, 20, ziel.Item1 == Sache.Container ? 75 : 50); // steil, damit kein höherer Stapel davorsteht
@@ -242,7 +242,23 @@ public partial class Selbsttest(Haupt haupt) : Node
                 await Bilder(2);
             }
             Pruefe($"Klick trifft {ziel.Item1}", haupt.Gewaehlt == ziel, $"{haupt.Gewaehlt}");
-            await Bild($"26-klick-{ziel.Item1.ToString().ToLowerInvariant()}");
+            await Bild($"26-klick-{ziel.Item1.ToString().ToLowerInvariant()}{(ziel == (Sache.Kran, 2) ? "-greifer" : "")}");
+        }
+        // Die Halde: mitten auf den Berg geklickt, an einer Stelle ohne Gerät
+        {
+            var p = haupt.Welt.Hafen.Plan.Halden[0];
+            var berg = haupt.Welt.Karte.Ort((p.X0 + p.X1) / 2, p.GratY, 6);
+            haupt.Kamera.Stelle(berg, 60, 160, 50);
+            haupt.Kamera.Sofort();
+            await Bilder(3);
+            var maus = haupt.Kamera.UnprojectPosition(berg) * GetWindow().ContentScaleFactor;
+            foreach (bool an in new[] { true, false })
+            {
+                Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = MouseButton.Left, Pressed = an, Position = maus, GlobalPosition = maus });
+                await Bilder(2);
+            }
+            Pruefe("Klick trifft Halde", haupt.Gewaehlt == (Sache.Halde, 0), $"{haupt.Gewaehlt}");
+            await Bild("26-klick-halde");
         }
         haupt.Waehle(default);
     }
@@ -285,9 +301,9 @@ public partial class Selbsttest(Haupt haupt) : Node
         haupt.Synchron = false;
         foreach (var (name, stunde) in new[] { ("am Tag", 12), ("in der Nacht", 23) })
         {
-            // Mit Schiff am Kai, damit alles zu sehen ist
+            // Mit beiden Frachten am Kai, damit alles zu sehen ist
             haupt.Vorspulen(1);
-            while (haupt.Welt.Uhr.Stunde != stunde || !haupt.Welt.Hafen!.Schiffe.Any(s => s.Phase == Schiffsphase.Loeschen && s.Ladung.Count > 15)) haupt.Vorspulen(400);
+            while (haupt.Welt.Uhr.Stunde != stunde || !haupt.Welt.Hafen!.Schiffe.Any(s => s.Phase == Schiffsphase.Loeschen && s.Ladung.Count > 15) || !haupt.Welt.Hafen.Schiffe.Any(s => s.Phase == Schiffsphase.Loeschen && s.Menge > 500_000)) haupt.Vorspulen(400);
             haupt.Stufe = 4;
             await Sekunden(2);
             var zeiten = new List<double>();
@@ -295,7 +311,7 @@ public partial class Selbsttest(Haupt haupt) : Node
             while (letzte - start < 12_000_000)
             {
                 float t = (letzte - start) / 12_000_000f;
-                haupt.Kamera.Stelle(new Vector3(155 + Mathf.Sin(t * Mathf.Tau) * 250, 0, 40 + Mathf.Cos(t * Mathf.Tau) * 120), Mathf.Lerp(1500, 25, Mathf.Sin(t * Mathf.Pi)), t * 360, 12 + 30 * (1 - Mathf.Sin(t * Mathf.Pi)));
+                haupt.Kamera.Stelle(new Vector3(205 + Mathf.Sin(t * Mathf.Tau) * 280, 0, 40 + Mathf.Cos(t * Mathf.Tau) * 120), Mathf.Lerp(1500, 25, Mathf.Sin(t * Mathf.Pi)), t * 360, 12 + 30 * (1 - Mathf.Sin(t * Mathf.Pi)));
                 haupt.Kamera.Sofort();
                 await Bilder(1);
                 ulong jetzt = Time.GetTicksUsec();
@@ -317,41 +333,69 @@ public partial class Selbsttest(Haupt haupt) : Node
         await Taste(Key.F3);
         haupt.Oberflaeche.HilfeOffen = false;
         // Bis zur gewünschten Stunde, und zwar mit Schiff am Kai und Arbeit am Kran
-        async Task Um(int stunde)
+        async Task Um(int stunde, bool kies)
         {
             var h = haupt.Welt.Hafen!;
+            if (kies) // Greifer über der Halde, Radlader am Kipper, das Schiff halb leer
+            {
+                while (haupt.Welt.Uhr.Stunde != stunde || !h.Schiffe.Any(s => s.Phase == Schiffsphase.Loeschen && s.Menge is > 700_000 and < 1_500_000) || h.Krane[2].Phase != Kranphase.Loesen || h.Radlader[0].Phase is Laderphase.Bereit) haupt.Vorspulen(1);
+                await Bilder(30);
+                return;
+            }
             while (haupt.Welt.Uhr.Stunde != stunde || !h.Schiffe.Any(s => s.Phase == Schiffsphase.Loeschen && s.Ladung.Count is > 8 and < 34) || h.Krane[0].Phase != Kranphase.ZumLand) haupt.Vorspulen(20);
             await Bilder(30);
         }
-        var ansichten = new List<(string Name, int Stunde, Vector3 Blick, float Abstand, float Gier, float Neigung, bool Raster)>
+        var ansichten = new List<(string Name, int Stunde, Vector3 Blick, float Abstand, float Gier, float Neigung, bool Raster, bool Kies)>
         {
-            ("10-uebersicht", 13, new(150, 0, 50), 330, 24, 26, false),
-            ("11-von-oben", 13, new(155, 0, 0), 520, 0, 85, false),
-            ("12-ganze-karte", 13, new(0, 0, 0), 2300, 0, 80, true),
-            ("13-kran", 13, new(155, 8, 118), 85, -40, 14, false),
-            ("14-block", 13, new(190, 0, 24), 70, 25, 20, false),
-            ("15-tor", 13, new(155, 0, -190), 45, 30, 16, false),
-            ("16-schiff-von-see", 13, new(155, 0, 139), 130, 20, 8, false),
-            ("18-abstellplatz", 13, new(25, 0, 74), 62, -30, 28, false),
-            ("19-quergang", 13, new(224, 0, 2), 80, 35, 30, false),
-            ("17-abend", 18, new(155, 0, 60), 300, 60, 10, false),
-            ("30-nacht-uebersicht", 23, new(150, 0, 50), 330, 24, 26, false),
-            ("31-nacht-kran", 23, new(155, 6, 118), 85, -40, 14, false),
-            ("32-nacht-block", 23, new(190, 0, 24), 70, 25, 20, false),
-            ("33-nacht-tor", 23, new(155, 0, -190), 60, 30, 16, false),
-            ("34-nacht-weit", 23, new(150, 0, 50), 1100, 10, 14, false),
-            ("35-nacht-von-oben", 23, new(155, 0, 0), 520, 0, 85, false),
+            ("10-uebersicht", 13, new(235, 0, 60), 430, 24, 26, false, false),
+            ("11-von-oben", 13, new(155, 0, 0), 520, 0, 85, false, false),
+            ("12-ganze-karte", 13, new(0, 0, 0), 2300, 0, 80, true, false),
+            ("13-kran", 13, new(155, 8, 118), 85, -40, 14, false, false),
+            ("14-block", 13, new(190, 0, 24), 70, 25, 20, false, false),
+            ("15-tor", 13, new(155, 0, -190), 45, 30, 16, false, false),
+            ("16-schiff-von-see", 13, new(155, 0, 139), 130, 20, 8, false, false),
+            ("18-abstellplatz", 13, new(25, 0, 74), 62, -30, 28, false, false),
+            ("19-quergang", 13, new(224, 0, 2), 80, 35, 30, false, false),
+            ("17-abend", 18, new(155, 0, 60), 300, 60, 10, false, false),
+            ("30-nacht-uebersicht", 23, new(235, 0, 60), 430, 24, 26, false, false),
+            ("31-nacht-kran", 23, new(155, 6, 118), 85, -40, 14, false, false),
+            ("32-nacht-block", 23, new(190, 0, 24), 70, 25, 20, false, false),
+            ("33-nacht-tor", 23, new(155, 0, -190), 60, 30, 16, false, false),
+            ("34-nacht-weit", 23, new(150, 0, 50), 1100, 10, 14, false, false),
+            ("35-nacht-von-oben", 23, new(155, 0, 0), 520, 0, 85, false, false),
+            ("50-kies-uebersicht", 13, new(385, 0, 75), 170, 20, 28, false, true),
+            ("51-kies-greifer", 13, new(390, 8, 95), 75, -50, 16, false, true),
+            ("52-kies-radlader", 13, new(390, 0, 60), 45, 150, 22, false, true),
+            ("53-kies-schiff", 13, new(390, 2, 135), 70, 25, 40, false, true),
+            ("54-kies-von-oben", 13, new(400, 0, 60), 260, 0, 85, false, true),
+            ("55-uebersicht-beide", 13, new(235, 0, 60), 430, 24, 26, false, true),
+            ("56-kies-nacht", 23, new(385, 0, 75), 170, 20, 28, false, true),
+            ("57-kies-nacht-radlader", 23, new(390, 0, 60), 45, 150, 22, false, true),
         };
         int letzteStunde = -1;
+        bool letzteFracht = false;
         foreach (var a in ansichten)
         {
-            if (a.Stunde != letzteStunde) await Um(a.Stunde);
-            letzteStunde = a.Stunde;
+            if (a.Stunde != letzteStunde || a.Kies != letzteFracht) await Um(a.Stunde, a.Kies);
+            (letzteStunde, letzteFracht) = (a.Stunde, a.Kies);
             haupt.Raster = a.Raster;
             k.Stelle(a.Blick, a.Abstand, a.Gier, a.Neigung);
             k.Sofort();
             await Bilder(40);
             await Bild(a.Name);
+            if (a.Name != "55-uebersicht-beide") continue;
+            // Dieselbe Lieferung, von vier Seiten angesehen
+            var h = haupt.Welt.Hafen!;
+            var kiesschiff = h.Schiffe.First(s => s.Phase == Schiffsphase.Loeschen && s.Menge > 0);
+            foreach (var (name, was) in new[] { ("58-auskunft-schiff", (Sache.Schiff, kiesschiff.Id)), ("59-auskunft-kipper", (Sache.Fahrzeug, h.Radlader[0].Fahrzeug)), ("60-auskunft-greifer", (Sache.Kran, 2)), ("61-auskunft-halde", (Sache.Halde, 0)) })
+            {
+                haupt.GeheZu(was);
+                k.Naehere(70);
+                await Sekunden(1.5);
+                Pruefe($"{name}: ausgewählt und im Blick", haupt.Gewaehlt == was && haupt.Folgt);
+                await Bild(name);
+            }
+            haupt.Waehle(default);
         }
     }
 }

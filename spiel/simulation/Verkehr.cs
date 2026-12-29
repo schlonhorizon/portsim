@@ -13,16 +13,20 @@ public enum Grund
     Keiner, Vordermann, Vorfahrt, KreuzungBesetzt, KeinPlatzDahinter,
     AufSchiff, AufKran, AufStapler, AufZugmaschine, AufEinlass, Abfertigung, LagerVoll, KeineArbeit, LiegeplatzBesetzt,
     FahrwasserBesetzt, AufLkw, AufTermin, Unterwegs, Arbeitet, Wartering, Staplerweg, KeinHalteplatz,
+    AufLader,
 }
 
 /// <summary>Die Maße einer Fahrzeugart in mm und mm/s.</summary>
-/// <param name="Mitte">Abstand vom vorderen Ende bis zur Mitte des Containers.</param>
-public readonly record struct Fahrzeugart(string Name, int Laenge, int Mitte, int Tempo, int Beschleunigung);
+/// <param name="Mitte">Abstand vom vorderen Ende bis zur Mitte der Ladung.</param>
+/// <param name="Eigen">Gehört dem Hafen und bleibt auf der Karte.</param>
+/// <param name="Laedt">Container oder der Name eines Schüttguts.</param>
+/// <param name="Nutzlast">In kg, nur bei Schüttgut.</param>
+public readonly record struct Fahrzeugart(string Name, int Laenge, int Mitte, int Tempo, int Beschleunigung, bool Eigen = false, string Laedt = "", int Nutzlast = 0);
 
 /// <summary>Ein Fahrzeug auf der Straße. Es belegt den Weg vom vorderen Ende bis zum Heck.</summary>
 public sealed class Fahrzeug
 {
-    internal int _id, _art, _tempo, _s, _ziel, _halt, _umweg = -1, _freigabe = -1, _grund, _wartetAuf, _aufgabe, _container, _block, _bestellt, _kran, _stapler = -1;
+    internal int _id, _art, _tempo, _s, _ziel, _halt, _umweg = -1, _freigabe = -1, _grund, _wartetAuf, _aufgabe, _container, _block, _bestellt, _kran, _stapler = -1, _menge, _nutzlast, _ausfahrt;
     internal long _seit, _umwegSperre;
     [NurHilfe] internal int _will; // Stück, für das es in diesem Takt die Freigabe möchte
     internal readonly List<int> _spuren = new(); // vorn das Stück mit dem vorderen Ende, dahinter alles bis zum Heck
@@ -43,6 +47,11 @@ public sealed class Fahrzeug
     public Aufgabe Aufgabe => (Aufgabe)_aufgabe;
     /// <summary>Nummer des geladenen Containers, 0 ist leer.</summary>
     public int Container => _container;
+    /// <summary>Geladenes Schüttgut in kg.</summary>
+    public int Menge => _menge;
+    /// <summary>So viel Schüttgut soll es laden, in kg.</summary>
+    public int Nutzlast => _nutzlast;
+    /// <summary>Das Lager, zu dem es gehört: ein Block, dahinter durchgezählt die Halden.</summary>
     public int Block => _block;
     /// <summary>Kran, zu dem eine leere Zugmaschine gehört.</summary>
     public int Kran => _kran;
@@ -67,9 +76,28 @@ public sealed class Fahrzeug
         a.Wert(ref _bestellt);
         a.Wert(ref _kran);
         a.Wert(ref _stapler);
+        a.Wert(ref _menge);
+        a.Wert(ref _nutzlast);
+        a.Wert(ref _ausfahrt);
         a.Wert(ref _seit);
         a.Wert(ref _umwegSperre);
         a.Zahlen(_spuren);
+    }
+}
+
+/// <summary>Eine Liste, die jeden Takt neu gefüllt wird. Leeren kostet nichts, weil der alte Inhalt einfach überschrieben wird.</summary>
+internal sealed class Taktliste<T>
+{
+    private T[] _inhalt = new T[4];
+    public int Count { get; private set; }
+    public Span<T> Alle => _inhalt.AsSpan(0, Count);
+    public Span<T>.Enumerator GetEnumerator() => Alle.GetEnumerator();
+    public void Clear() => Count = 0;
+
+    public void Add(T neu)
+    {
+        if (Count == _inhalt.Length) Array.Resize(ref _inhalt, Count * 2);
+        _inhalt[Count++] = neu;
     }
 }
 
@@ -93,8 +121,8 @@ public sealed class Verkehr
     private readonly List<int> _sperren = new(); // je vier Zahlen: Strecke, von, bis, Nummer des Reach Stackers, der dort quert
     private int _letzteId, _ohneAusweg;
 
-    [NurHilfe] private readonly List<(Fahrzeug F, int Von, int Bis, bool Fest)>[] _belegt; // Fest: Engstelle, die nicht mitfährt
-    [NurHilfe] private readonly List<Fahrzeug>[] _vorn;    // Fahrzeuge, deren vorderes Ende hier liegt
+    [NurHilfe] private readonly Taktliste<(Fahrzeug F, int Von, int Bis, bool Fest)>[] _belegt; // Fest: Engstelle, die nicht mitfährt
+    [NurHilfe] private readonly Taktliste<Fahrzeug>[] _vorn;    // Fahrzeuge, deren vorderes Ende hier liegt
     [NurHilfe] private readonly List<int> _benutzt = new(); // Strecken, auf denen im letzten Takt etwas eingetragen war
     [NurHilfe] private readonly Spur[] _strecken;
     [NurHilfe] private readonly List<Fahrzeug> _anwaerter = new();
@@ -106,12 +134,12 @@ public sealed class Verkehr
         _arten = arten;
         _ringe = new int[netz.Knoten.Count];
         _strecken = netz.Feld;
-        _belegt = new List<(Fahrzeug, int, int, bool)>[netz.Spuren.Count];
-        _vorn = new List<Fahrzeug>[netz.Spuren.Count];
+        _belegt = new Taktliste<(Fahrzeug, int, int, bool)>[netz.Spuren.Count];
+        _vorn = new Taktliste<Fahrzeug>[netz.Spuren.Count];
         for (int i = 0; i < _belegt.Length; i++)
         {
-            _belegt[i] = [];
-            _vorn[i] = [];
+            _belegt[i] = new();
+            _vorn[i] = new();
         }
     }
 
@@ -260,7 +288,7 @@ public sealed class Verkehr
             if (f._freigabe >= 0 && f._spuren[0] != f._freigabe) MerkeVor(f);
             _vorn[f._spuren[0]].Add(f);
         }
-        foreach (int i in _benutzt) if (_vorn[i].Count > 1) _vorn[i].Sort(static (a, b) => a._s != b._s ? b._s.CompareTo(a._s) : a._id.CompareTo(b._id));
+        foreach (int i in _benutzt) if (_vorn[i].Count > 1) _vorn[i].Alle.Sort(static (a, b) => a._s != b._s ? b._s.CompareTo(a._s) : a._id.CompareTo(b._id));
 
         Freigeben(takt);
 
@@ -302,6 +330,9 @@ public sealed class Verkehr
         int auf = 0;
         void Hindernis(long weg, int dazu, Grund g, int wer)
         {
+            // Dasselbe wie Sicher(weg) >= v, nur ohne die Wurzel zu ziehen: Die meisten Hindernisse sind weit genug weg
+            const long halb = Bremse / 2;
+            if (weg + dazu > 0 && v <= 100_000 && halb * halb + 2 * Bremse * (weg + dazu) >= (v + halb) * (v + halb)) return;
             int h = Sicher(weg + dazu);
             if (h >= v) return;
             v = h;
@@ -342,7 +373,8 @@ public sealed class Verkehr
                 break;
             }
             long grenze = _strecken[weiter].Tempo;
-            v = (int)Math.Min(v, Karte.Wurzel(grenze * grenze + 2 * 1_000 * Math.Max(0, ende - v / 2)));
+            long darf = grenze * grenze + 2 * 1_000 * Math.Max(0, ende - v / 2);
+            if ((long)v * v > darf) v = (int)Karte.Wurzel(darf);
             bisher = ende - neuAb;
             ab = neuAb;
             spur = weiter;
@@ -357,6 +389,7 @@ public sealed class Verkehr
         if (tempo > 0) f._seit = 0;
         else if (f._seit == 0) f._seit = takt;
         f._tempo = tempo;
+        if (tempo == 0) return; // wer steht, belegt dasselbe wie vorher
         int ab = f._s;
         f._s += tempo / 2;
         while (true)
@@ -550,7 +583,7 @@ public sealed class Verkehr
         return (Grund.Keiner, 0);
     }
 
-    private static int? Anderer(List<(Fahrzeug F, int Von, int Bis, bool Fest)> liste, Fahrzeug f)
+    private static int? Anderer(Taktliste<(Fahrzeug F, int Von, int Bis, bool Fest)> liste, Fahrzeug f)
     {
         foreach (var (g, _, _, _) in liste) if (g != f) return g._id;
         return null;

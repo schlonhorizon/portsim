@@ -28,6 +28,7 @@ probe Kreuzung "FEHLER (Nie zwei auf Wegen|Fahrzeuge berühren|Enges Netz: kein 
 probe Grund "FEHLER Jede (Wartezeit hat einen Grund|Kette führt bis zu einer Ursache)" & f=$!
 probe Planung "FEHLER Klug stapelt mindestens 30 % weniger um" & g=$!
 probe Abstellen "FEHLER Niemand wartet unter einem Kran ohne Schiff" & h=$!
-for p in $a $b $c $d $e $f $g $h; do wait "$p" || fehler=1; done
+probe Schwund "FEHLER (Schüttgut stimmt aufs Kilogramm|Die Simulation bricht ab)" & i=$!
+for p in $a $b $c $d $e $f $g $h $i; do wait "$p" || fehler=1; done
 [ $fehler -eq 0 ] && echo "ALLE PROBEN BESTANDEN"
 exit $fehler

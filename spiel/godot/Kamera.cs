@@ -33,7 +33,11 @@ public partial class Kamera : Camera3D
         Sofort();
     }
 
-    public void Uebersicht() => Stelle(new Vector3(150, 0, 50), 330, 24, 26);
+    public const float Uebersichtsabstand = 430;
+    public static readonly Vector3 Uebersichtsblick = new(235, 0, 60);
+
+    /// <summary>Beide Umschläge im Bild, links Container, rechts Kies.</summary>
+    public void Uebersicht() => Stelle(Uebersichtsblick, Uebersichtsabstand, 24, 26);
 
     /// <summary>Gier und Neigung in Grad. Gier 0 blickt nach Norden.</summary>
     public void Stelle(Vector3 blick, float abstand, float gier, float neigung)

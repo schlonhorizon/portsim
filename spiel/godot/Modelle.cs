@@ -69,6 +69,115 @@ internal static class Modelle
         foreach (float s in new[] { -1.2f, 1.2f }) b.Licht(new Vector3(s, 0.95f, mitte), new Vector3(0.04f, 0.08f, 0.14f), new Color(1f, 0.55f, 0.1f, 0.25f));
     }
 
+    /// <summary>Kippauflieger mit offener Mulde. Ursprung am Königszapfen, die Mitte der Ladung liegt „mitte“ dahinter.</summary>
+    public static void Kippmulde(Bauer b, float mitte, float achse)
+    {
+        Color alu = new(0.62f, 0.63f, 0.62f), rahmen = new(0.24f, 0.25f, 0.27f);
+        foreach (float s in new[] { -0.48f, 0.48f }) b.Kasten(s, 1.02f, mitte + 0.4f, 0.16f, 0.3f, Muldenlaenge + 0.6f, rahmen);
+        b.Kasten(0, Muldenboden - 0.06f, mitte, 2.5f, 0.12f, Muldenlaenge + 0.2f, alu);
+        const float wand = Muldenrand - Muldenboden;
+        foreach (float s in new[] { -1f, 1f })
+        {
+            b.Kasten(s * 1.22f, Muldenboden + wand / 2, mitte, 0.06f, wand, Muldenlaenge + 0.2f, alu);
+            b.Kasten(s * 1.25f, Muldenrand, mitte, 0.12f, 0.12f, Muldenlaenge + 0.2f, rahmen);
+            for (int i = 0; i <= 6; i++) b.Kasten(s * 1.265f, Muldenboden + wand / 2, mitte + (i / 6f - 0.5f) * Muldenlaenge, 0.05f, wand, 0.1f, rahmen);
+            for (int i = -1; i <= 1; i++) b.Rad(s * 0.98f, achse + i * 1.31f, 0.49f, 0.5f);
+            b.Kasten(s * 0.7f, 0.72f, 2.4f, 0.12f, 0.75f, 0.12f, Stahl);
+            b.Licht(new Vector3(s * 0.95f, 0.92f, mitte + Muldenlaenge / 2 + 0.72f), new Vector3(0.36f, 0.14f, 0.05f), Rueck);
+            b.Licht(new Vector3(s * 1.28f, 0.95f, mitte), new Vector3(0.04f, 0.08f, 0.14f), new Color(1f, 0.55f, 0.1f, 0.25f));
+            b.Kasten(0, Muldenboden + wand / 2, mitte + s * (Muldenlaenge / 2 + 0.07f), 2.5f, wand, 0.06f, alu);
+        }
+        b.Walze(new Vector3(0, 1.1f, mitte - Muldenlaenge / 2 - 0.3f), new Vector3(0, Muldenrand - 0.1f, mitte - Muldenlaenge / 2 - 0.3f), 0.14f, 0.14f, Stahl, 10);
+    }
+
+    public const float Muldenlaenge = 9.8f, Muldenboden = 1.3f, Muldenrand = 2.7f;
+
+    /// <summary>Radlader ohne Arm und Schaufel, Ursprung in der Mitte des Geräts, vorn ist -Z.</summary>
+    public static void Radlader(Bauer b)
+    {
+        Color gelb = new(0.86f, 0.62f, 0.12f), felge = new(0.80f, 0.60f, 0.16f);
+        b.Kasten(0, 1.75f, 3.0f, 2.3f, 1.4f, 3.0f, gelb);
+        b.Kasten(0, 1.25f, 4.35f, 2.9f, 1.0f, 0.5f, Dunkel);
+        b.Kasten(0, 1.8f, 4.52f, 1.7f, 0.9f, 0.06f, Dunkel);
+        b.Kasten(0, 1.35f, 0.6f, 1.3f, 0.8f, 2.6f, gelb);
+        b.Kasten(0, 1.55f, -1.2f, 1.25f, 1.7f, 1.7f, gelb);
+        b.Kasten(0, 2.65f, 0.85f, 1.65f, 1.75f, 1.6f, gelb);
+        b.Kasten(0, 2.85f, 0.03f, 1.5f, 1.3f, 0.06f, Glas);
+        b.Kasten(0, 3.6f, 0.85f, 1.8f, 0.12f, 1.8f, Weiss);
+        b.Walze(new Vector3(0.7f, 2.4f, 2.6f), new Vector3(0.7f, 3.3f, 2.6f), 0.1f, 0.09f, Stahl, 8);
+        foreach (float s in new[] { -1f, 1f })
+        {
+            b.Kasten(s * 0.84f, 2.85f, 0.8f, 0.05f, 1.2f, 1.3f, Glas);
+            b.Kasten(s * 1.3f, 1.7f, 2.1f, 0.7f, 0.1f, 2.0f, Dunkel);
+            b.Rad(s * 1.28f, -1.65f, 0.93f, 0.75f, felge);
+            b.Rad(s * 1.28f, 2.1f, 0.93f, 0.75f, felge);
+            b.Licht(new Vector3(s * 0.6f, 3.75f, 0f), new Vector3(0.3f, 0.18f, 0.08f), Kaltlicht);
+            b.Licht(new Vector3(s * 1.1f, 1.95f, 4.55f), new Vector3(0.26f, 0.16f, 0.05f), Rueck);
+        }
+        b.Licht(new Vector3(0, 3.78f, 1.5f), new Vector3(0.2f, 0.22f, 0.2f), Gelblicht);
+    }
+
+    /// <summary>Drehpunkt des Laderarms und seine Länge bis zum Bolzen der Schaufel.</summary>
+    public static readonly Vector3 Laderarm = new(0, 2.2f, -0.9f);
+    public const float Laderarmlaenge = 3.2f, Schaufeltiefe = 1.75f;
+
+    public static void LaderArm(Bauer b)
+    {
+        var gelb = new Color(0.86f, 0.62f, 0.12f);
+        foreach (float s in new[] { -0.62f, 0.62f }) b.Kasten(s, 0, -Laderarmlaenge / 2, 0.18f, 0.42f, Laderarmlaenge, gelb);
+        b.Kasten(0, 0, -Laderarmlaenge * 0.72f, 1.2f, 0.3f, 0.3f, gelb);
+        b.Kasten(0, 0.42f, -Laderarmlaenge * 0.55f, 0.2f, 0.2f, 2.0f, Stahl);
+    }
+
+    /// <summary>Schaufel, Ursprung am Bolzen hinten unten, die Schneide zeigt nach -Z.</summary>
+    public static void Schaufel(Bauer b)
+    {
+        Color blech = new(0.44f, 0.40f, 0.33f);
+        b.Kasten(0, -0.30f, -Schaufeltiefe / 2, 3.4f, 0.1f, Schaufeltiefe, blech);
+        b.Kasten(0, 0.42f, -0.12f, 3.4f, 1.5f, 0.1f, blech);
+        foreach (float s in new[] { -1.67f, 1.67f })
+        {
+            b.Kasten(s, 0.10f, -0.75f, 0.07f, 0.8f, 1.3f, blech);
+            b.Kasten(s, 0.72f, -0.45f, 0.07f, 0.6f, 0.7f, blech);
+        }
+        b.Kasten(0, -0.31f, -Schaufeltiefe, 3.4f, 0.06f, 0.2f, Stahl);
+    }
+
+    /// <summary>Rahmen und Seilscheiben des Greifers. Unterkante der geschlossenen Schalen bei 0, die Schalen hängen am Drehpunkt.</summary>
+    public static void Greiferkopf(Bauer b)
+    {
+        var gelb = new Color(0.80f, 0.56f, 0.12f);
+        b.Kasten(0, 4.05f, 0, 1.9f, 0.7f, 1.1f, gelb);
+        b.Kasten(0, Greiferachse + 0.1f, 0, 3.5f, 0.45f, 0.5f, Dunkel);
+        foreach (float x in new[] { -0.75f, 0.75f })
+            foreach (float z in new[] { -1f, 1f }) b.Strebe(new Vector3(x, 3.9f, z * 0.35f), new Vector3(x * 1.6f, Greiferachse + 0.15f, z * 0.2f), 0.16f, gelb);
+    }
+
+    public const float Greiferachse = 1.75f, Greiferbreite = 3.4f;
+
+    /// <summary>Eine Greiferschale: ein Viertelkreis nach -Z, Ursprung am Drehpunkt.</summary>
+    public static void Greiferschale(Bauer b)
+    {
+        Color blech = new(0.40f, 0.36f, 0.30f), innen = new(0.24f, 0.22f, 0.19f);
+        const float r = Greiferachse, h = Greiferbreite / 2;
+        const int n = 7;
+        Vector3 P(int i, float x) { float w = i * Mathf.Pi / 2 / n; return new Vector3(x, -r * Mathf.Cos(w), -r * Mathf.Sin(w)); }
+        for (int i = 0; i < n; i++)
+        {
+            Vector3 aussen = ((P(i, 0) + P(i + 1, 0)) / 2).Normalized();
+            b.Viereck(P(i, -h), P(i, h), P(i + 1, h), P(i + 1, -h), aussen, blech);
+            b.Viereck(P(i, -h) * 0.97f, P(i, h) * 0.97f, P(i + 1, h) * 0.97f, P(i + 1, -h) * 0.97f, -aussen, innen);
+            foreach (float s in new[] { -1f, 1f })
+            {
+                var m = new Vector3(s * h, 0, 0);
+                b.Viereck(m, m, P(i, s * h), P(i + 1, s * h), Vector3.Right * s, blech);
+                b.Viereck(m, m, P(i, s * h), P(i + 1, s * h), Vector3.Left * s, innen);
+            }
+        }
+        foreach (float s in new[] { -1f, 1f }) b.Kasten(s * h, 0, -r / 2, 0.14f, 0.2f, r, Stahl);
+        b.Kasten(0, -0.04f, -r, Greiferbreite, 0.2f, 0.12f, Stahl);
+    }
+
     /// <summary>Reach Stacker ohne Arm, Ursprung in der Mitte zwischen den Achsen.</summary>
     public static void Stapler(Bauer b)
     {
@@ -162,7 +271,8 @@ internal static class Modelle
     }
 
     /// <summary>Küstenfrachter, Mitte bei 0, Bug nach -Z, Wasserlinie bei 0.</summary>
-    public static void Schiff(Bauer b, float laenge, float breite, Color rumpf)
+    /// <param name="raum">Offener Laderaum für Schüttgut: Mitte (nach vorn), Länge, Breite und Boden. Ohne ihn liegen Lukendeckel an Deck.</param>
+    public static void Schiff(Bauer b, float laenge, float breite, Color rumpf, (float Mitte, float Laenge, float Breite, float Boden)? raum = null)
     {
         float l = laenge / 2, h = breite / 2;
         const int n = 40;
@@ -190,11 +300,39 @@ internal static class Modelle
                     if (norm.X * s < 0) norm = -norm;
                     b.Viereck(p, q, r, u, norm, k < 3 ? rost : k == 3 ? Weiss : rumpf);
                 }
-        for (int i = 0; i < n; i++) b.Viereck(P(i, 7, -1), P(i, 7, 1), P(i + 1, 7, 1), P(i + 1, 7, -1), Vector3.Up, new Color(0.38f, 0.22f, 0.18f));
+        var deck = new Color(0.38f, 0.22f, 0.18f);
+        for (int i = 0; i < n; i++)
+        {
+            float laengs = -l + laenge * (i + 0.5f) / n;
+            if (raum is not { } r || Mathf.Abs(laengs - r.Mitte) > r.Laenge / 2)
+            {
+                b.Viereck(P(i, 7, -1), P(i, 7, 1), P(i + 1, 7, 1), P(i + 1, 7, -1), Vector3.Up, deck);
+                continue;
+            }
+            foreach (float s in new[] { -1f, 1f })
+            {
+                Vector3 p = P(i, 7, s), q = P(i + 1, 7, s);
+                b.Viereck(p, q, q with { X = s * r.Breite / 2 }, p with { X = s * r.Breite / 2 }, Vector3.Up, deck);
+            }
+        }
         for (int k = 0; k < hoehen.Length; k++) b.Viereck(P(0, k, -1), P(0, k, 1), P(0, k + 1, 1), P(0, k + 1, -1), Vector3.Back, k < 3 ? rost : rumpf);
 
         // Luken, darauf stehen die Container
-        for (int i = 0; i < 5; i++) b.Kasten(0, 2.33f, -(-18.4f + i * 13.2f), breite - 3f, 0.5f, 12.6f, new Color(0.34f, 0.40f, 0.38f));
+        if (raum is { } o)
+        {
+            // Wände des Laderaums, oben als Lukensüll über das Deck gezogen
+            Color wand = new(0.36f, 0.30f, 0.25f), suell = new(0.34f, 0.40f, 0.38f);
+            b.Kasten(0, o.Boden - 0.05f, -o.Mitte, o.Breite, 0.1f, o.Laenge, wand);
+            float tief = 2.1f - o.Boden;
+            foreach (float s in new[] { -1f, 1f })
+            {
+                b.Kasten(s * (o.Breite / 2 + 0.06f), o.Boden + tief / 2, -o.Mitte, 0.12f, tief, o.Laenge, wand);
+                b.Kasten(0, o.Boden + tief / 2, -o.Mitte + s * (o.Laenge / 2 + 0.06f), o.Breite, tief, 0.12f, wand);
+                b.Kasten(s * (o.Breite / 2 + 0.1f), 2.9f, -o.Mitte, 0.2f, 1.6f, o.Laenge + 0.4f, suell);
+                b.Kasten(0, 2.9f, -o.Mitte + s * (o.Laenge / 2 + 0.1f), o.Breite + 0.4f, 1.6f, 0.2f, suell);
+            }
+        }
+        else for (int i = 0; i < 5; i++) b.Kasten(0, 2.33f, -(-18.4f + i * 13.2f), breite - 3f, 0.5f, 12.6f, new Color(0.34f, 0.40f, 0.38f));
         foreach (float s in new[] { -1f, 1f })
         {
             b.Strebe(new Vector3(s * (h - 0.15f), 3.1f, 27), new Vector3(s * (h - 0.15f), 3.1f, -l * 0.52f), 0.06f, Weiss);

@@ -103,7 +103,8 @@ public partial class Hafenbau : Node3D
         (float, Color)[] reifen = [(-1.9f, glatt), (-1.35f, spur), (-0.75f, spur), (-0.2f, glatt), (0.2f, glatt), (0.75f, spur), (1.35f, spur), (1.9f, glatt)];
         foreach (var f in _plan.Gelaende.Where(f => !f.Baggern))
         {
-            float x0 = f.X0 / 1000f + 1, x1 = f.X1 / 1000f - 1, y0 = _plan.KaiVon.Y / 1000f + 0.4f, y1 = f.Y1 / 1000f - 1;
+            // Grenzt links eine andere Fläche an, geht der Beton ohne Lücke weiter
+            float x0 = f.X0 / 1000f + (_plan.Gelaende.Any(g => !g.Baggern && g.X1 == f.X0) ? -1 : 1), x1 = f.X1 / 1000f - 1, y0 = _plan.KaiVon.Y / 1000f + 0.4f, y1 = f.Y1 / 1000f - 1;
             for (float y = y0; y < y1; y += 10)
                 Band(platte, [(x0, Mathf.Min(y + 5, (y + y1) / 2)), (x1, Mathf.Min(y + 5, (y + y1) / 2))], Voll(Mathf.Min(5, (y1 - y) / 2), glatt));
         }
@@ -154,7 +155,7 @@ public partial class Hafenbau : Node3D
             Band(spuren, weg, reifen);
         }
         // Haltebuchten liegen auf einem durchgehenden Streifen neben der Straße
-        foreach (var reihe in _plan.Haltebuchten.Concat(_plan.Krane.Select(k => new[] { k.Spur })))
+        foreach (var reihe in _plan.Haltebuchten.Concat(_plan.Halden.Select(h => h.Haltebuchten)).Concat(_plan.Krane.Where(k => k.Spur >= 0).Select(k => new[] { k.Spur })))
         {
             Spur erste = _plan.Netz.Spuren[reihe[0]], letzte = _plan.Netz.Spuren[reihe[^1]];
             var ((ax, ay), (cx, cy)) = (erste.Linie.Ort(erste.Neben!.EinBis), letzte.Linie.Ort(letzte.Neben!.FreiBis));
@@ -169,7 +170,7 @@ public partial class Hafenbau : Node3D
                     float x = b.BuchtX(i) / 1000f, y = b.ReiheY(r) / 1000f;
                     Rahmen(marke, x, y, 6.25f, 1.32f, 0.06f, weiss);
                 }
-        foreach (var k in _plan.Krane) Rahmen(marke, k.Uebergabe.X / 1000f, k.Uebergabe.Y / 1000f, 8.5f, 2.3f, 0.12f, gelb);
+        foreach (var k in _plan.Krane.Where(k => k.Spur >= 0)) Rahmen(marke, k.Uebergabe.X / 1000f, k.Uebergabe.Y / 1000f, 8.5f, 2.3f, 0.12f, gelb);
         // Quergänge der Reach Stacker, mit Lücken an den Lagerstraßen
         int gasseVon = _plan.Bloecke.Min(b => b.GasseY), gasseBis = _plan.Bloecke.Max(b => b.GasseY);
         foreach (int g in _plan.Staplergaenge)
@@ -237,7 +238,7 @@ public partial class Hafenbau : Node3D
         var netz = mast.Netz(lack, _leuchte);
         float mitte = _plan.Netz.Spuren[_plan.TorSpur].Linie.Ort(_plan.TorHalt).X / 1000f + Netz.Spurversatz / 1000f; // Mitte der Zufahrt
         // Am Kai stehen sie außerhalb der Reichweite der Ausleger
-        foreach (var (x, y) in new[] { (1027f, 889f), (1160f, 889f), (1293f, 889f), (1070f, 926f), (1237f, 926f), (1085f, 960f), (1165f, 960f), (1008f, 1029f), (1250f, 1029f), (1085f, 1101f), (1215f, 1101f) })
+        foreach (var (x, y) in new[] { (1027f, 889f), (1160f, 889f), (1293f, 889f), (1070f, 926f), (1237f, 926f), (1085f, 960f), (1165f, 960f), (1008f, 1029f), (1250f, 1029f), (1085f, 1101f), (1215f, 1101f), (1332f, 940f), (1448f, 940f) })
         {
             var o = Ort(x, y);
             AddChild(new MeshInstance3D { Mesh = netz, Position = o });
