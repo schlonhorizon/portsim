@@ -109,7 +109,8 @@ Dabei laufen 400 Spieltage auf leerem Gelände und 30 Spieltage mit Hafen, jewei
 | Zeit, in der ein Kran auf eine Zugmaschine wartete | keine gefunden |
 | Reach Stacker | wechseln je rund 68-mal am Tag den Block und arbeiten 28 bis 29 % der Zeit |
 | Rechenzeit je Spieltag (Grenze 200 ms) | 156 bis 162 ms |
-| Windows auf AMD gegen Linux auf Intel ([GitHub-Lauf](https://github.com/schlonhorizon/portsim/actions/runs/52458779963)) | gleich |
+| Windows gegen Linux, beide auf AMD ([GitHub-Lauf](https://github.com/schlonhorizon/portsim/actions/runs/52467814919)) | gleich |
+| Windows auf AMD gegen Linux auf Intel, noch mit der ersten Fassung ([GitHub-Lauf](https://github.com/schlonhorizon/portsim/actions/runs/52458779963)) | gleich |
 
 Bild und Bedienung prüft das fertige Spiel selbst, etwa vier Minuten lang, über echte Tasten und Klicks. Dabei misst es die Bildzeit und legt Bilder im angegebenen Ordner ab. Eigene Spielstände bleiben unberührt:
 
@@ -121,8 +122,8 @@ Mit `--teil=bedienung`, `reise`, `kette`, `ansichten` oder `bildzeit` läuft nur
 
 | Grenze | Wert | Am Tag, 2026-12-29 | In der Nacht, 2026-12-29 |
 |---|---|---|---|
-| Bildzeit im Mittel | 6 ms | 3,6 ms | 3,5 ms |
-| Langsamstes Prozent | 12 ms | 8,3 ms | 8,4 ms |
+| Bildzeit im Mittel | 6 ms | 3,4 ms | 3,3 ms |
+| Langsamstes Prozent | 12 ms | 6,5 ms | 6,3 ms |
 
 Gemessen mit einer RTX 4070 bei 2560 × 1440 während einer Kamerafahrt über den laufenden Hafen auf Stufe 4, mit Schiff am Kai. Auf GitHub läuft diese Prüfung nicht, dort gibt es keine Grafikkarte.
 
