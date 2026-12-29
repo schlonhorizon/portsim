@@ -1,17 +1,20 @@
 # Fundament auf Papier
 
-**Entwurf 1 · 2026-12-28 · 💬 Vorschlag von Claude.** Beschreibt, wie das Innere des Spiels aufgebaut ist, bevor Code entsteht. Grundlage sind Leons Entscheidungen im [Konzept](KONZEPT.md) und alle Härtefälle aus dem [Research](research/README.md).
+**Entwurf 2 · 2026-12-29 · 💬 Vorschlag von Claude.** Beschreibt, wie das Innere des Spiels aufgebaut ist, bevor Code entsteht. Grundlage sind Leons Entscheidungen im [Konzept](KONZEPT.md) und alle Härtefälle aus dem [Research](research/README.md).
 
 **Wozu?** Manche Dinge lassen sich später leicht ändern, z. B. Preise, Modelle oder die Zahl der Meilensteine. Andere stecken in jeder Ecke des Spiels. Dieses Dokument legt nur die zweite Sorte fest.
+
+**Neu in Entwurf 2:** die Ergebnisse der [drei technischen Tests](../prototypen/04-technische-tests/ERGEBNIS.md). Was daraus stammt, ist mit 🧪 markiert.
 
 ## 1. In Kürze
 
 - Alles im Hafen lässt sich mit **15 Bausteinen** beschreiben. Neue Hafenarten brauchen neue Einträge in Dateien, aber keine neuen Bausteine.
 - Geprüft wurde gegen **274 Härtefälle** aus 19 Research-Dokumenten. **262 sind abgedeckt, 12 bewusst weggelassen oder verschoben** (Abschnitt 5).
-- Dabei fielen **neun Stellen** auf, an denen das bisherige Konzept zu eng war (Abschnitt 4).
-- Papier beweist nichts über Tempo und Spielgefühl. Die drei Tests aus [R05](research/R05-technik.md) bleiben nötig.
+- Dabei fielen **neun Stellen** auf, an denen das bisherige Konzept zu eng war. Eine zehnte kommt aus den Tests (Abschnitt 4).
+- 🧪 **Die Technik trägt:** Zeichnen, Verkehr und gleiche Ergebnisse sind getestet und bestanden. Die 15 Bausteine bleiben, dazu kommen eine siebte Regel und genauere Vorgaben für Zeit, Gerät und Netze.
+- Spielgefühl und Planung im Hintergrund beweist erst die Demo.
 
-## 2. Sechs Regeln, die immer gelten
+## 2. Sieben Regeln, die immer gelten
 
 1. **Nichts verschwindet.** Jede Ladung, jedes Fahrzeug und jedes Schiff ist irgendwo, bis es den Hafen auf einem echten Weg verlässt.
 2. **Die Simulation weiß nichts vom Bild.** Kamera, Animation und Tempostufe ändern nie ein Ergebnis.
@@ -19,6 +22,10 @@
 4. **Eigenschaften statt Sonderfälle.** Das Spiel fragt nicht „Bist du ein Portalhubwagen?“, sondern „Kannst du heben, und wie viel?“.
 5. **Inhalte liegen in Dateien.** Waren, Schiffe, Geräte, Preise und Texte sind Einträge, kein Code. Das ist zugleich die Grundlage für den Workshop.
 6. **Jede Wartezeit hat einen Grund.** Das Spiel kann immer sagen, worauf etwas wartet.
+7. 🧪 **Gleicher Anfang und gleiche Befehle ergeben immer dasselbe,** auf jedem Rechner und jeder Tempostufe. Dafür gilt in der Simulation:
+   - **Nur ganze Zahlen:** Millimeter, Millisekunden, Cent. Eine automatische Prüfung bricht den Bau ab, sobald jemand Kommazahlen, fremden Zufall oder die Uhrzeit des Rechners einbaut.
+   - **Eigener Zufall:** Jedes Fahrzeug hat seinen eigenen Zufallsgenerator mit festem Startwert.
+   - **Eine einzige Liste des gesamten Zustands** für Prüfsumme, Speichern und Laden. Fehlt dort etwas, fällt es beim nächsten Vergleich auf. Die Prüfsumme gibt es je Bereich, z. B. Verkehr, Lager und Geld. Dann sieht man, wo eine Abweichung anfängt.
 
 ## 3. Die 15 Bausteine
 
@@ -26,6 +33,7 @@
 - Es gibt eine echte Zeit, gezählt in gleich langen Takten. Tempostufen ändern nur, wie viele Takte pro Sekunde laufen.
 - Der Kalender wird daraus berechnet. Zwei Einstellungen gehören dazu: der Abstand der Uhren (Start 1) und die Länge eines Monats (Start: ein Tag).
 - Jede Dauer sagt, zu welcher Uhr sie gehört.
+- 🧪 Ein Takt von einer halben Sekunde reicht für den Verkehr. Das Bild rechnet die Bewegung dazwischen aus.
 
 ### 2 Ware
 - Ein Eintrag im Warenkatalog, z. B. Weizen, 40-Fuß-Container, Neuwagen, Fahrgast.
@@ -49,6 +57,7 @@
 - Werkzeuge sind wechselbar, z. B. Greifer oder Magnet.
 - Leistung ergibt sich aus Gerät, Werkzeug, Ware und Füllstand. Leon hat eine konstante Entladegeschwindigkeit gewählt, deshalb bleibt der Füllstand zunächst ohne Wirkung.
 - Geräte gehören dem Hafen, einem Betrieb oder dem Schiff. Ein Schiff mit eigenem Kran braucht keinen am Kai.
+- 🧪 **Jedes Fahrzeug des Hafens hat einen festen Arbeitsbereich:** sein Terminal (von Leon angenommen 2026-12-27). Im Test suchten Fahrzeuge zuerst Ziele im ganzen Hafen. Volle Terminals wurden immer voller, nach etwa einem halben Tag brach der Verkehr ein. Hilft ein Fahrzeug woanders aus, kehrt es danach zurück.
 
 ### 6 Auftrag und Belegung
 - Ein Auftrag bringt einen Teil einer Sendung von einem Ort zum nächsten.
@@ -72,6 +81,13 @@
 - Es gibt drei Höhenlagen: unter der Erde, am Boden, auf Brücken.
 - **Verbünde** sind lösbare Verbindungen. Ein Zug besteht aus Lok und Wagen, jeder Wagen hat sein eigenes Ziel.
 - Geparkte Fahrzeuge sind Ladung im Lager und kosten keine Rechenzeit.
+- 🧪 **Straßenverkehr rechnet jedes Fahrzeug in jedem Takt** (Rechenart A im Test). Das ist einfach, zeigt echtes Bremsen und Anfahren und kostet bei 2.000 Fahrzeugen und Faktor 30 nur 0,22 % eines Kerns.
+- 🧪 **Niemand fährt in eine Kreuzung, hinter der kein Platz frei ist.** Fahrzeuge ordnen sich rechtzeitig vor dem Abbiegen ein.
+- 🧪 **Warteringe gehören dazu,** auch im gut gebauten Hafen: Im Test waren es bei 2.000 Fahrzeugen 21 bis 26 am Tag. Ein Ring heißt: A wartet auf B, B auf C, C auf A. Das Spiel geht so vor:
+  1. **Erkennen:** Es folgt der Kette, wer auf wen wartet.
+  2. **Umleiten:** Ein Fahrzeug nimmt einen anderen Weg zum selben Ziel.
+  3. **Wenden:** Hilft das nicht, dreht ein Fahrzeug um. Im absichtlich schlechten Netz war das nötig.
+  4. **Melden:** Entstehen an einer Stelle immer wieder Ringe, zeigt das Spiel den Ort als Schwachstelle im Layout.
 
 ### 10 Anlauf
 - Der Besuch eines Schiffs, Zugs oder Lkw. Er hat mehrere Stationen und Zustände, z. B. wartet, dreht, wird geprüft, lädt, ist fertig.
@@ -103,6 +119,7 @@
 
 ### 15 Messen und Erklären
 - Alles, was wartet, merkt sich Grund und Dauer. Das Spiel verfolgt die Kette bis zum Anfang: Der Kran wartet auf Fahrzeuge, die Fahrzeuge stehen im Stau am Tor.
+- 🧪 Schließt sich die Kette zum Kreis, ist es ein Wartering (Baustein 9).
 - Aus dieser einen Quelle speisen sich Engpassanzeige, Meldungen und Hafenfunk. Deshalb widersprechen sie sich nie.
 
 ## 4. Was sich gegenüber dem Konzept ändert
@@ -118,6 +135,7 @@
 | Nur Tiefe begrenzt den Kai | auch Traglast des Bodens | Schwerlast und Windkraft |
 | Terminal gehört dem Spieler oder verpachtet | Eigentümer, Betreiber, Auftraggeber und Zahler getrennt | Ansiedlung mit eigenem Kai oder über das Terminal |
 | Spieler baut sofort, Abriss nicht geregelt | Vormerken, leeren, abreißen | nichts darf verschwinden |
+| 🧪 Verkehr nur rechnen, wenn etwas passiert | jedes Fahrzeug in jedem Takt, die sparsame Art bleibt Reserve | einfacher, und auch 20.000 Fahrzeuge brauchen bei Faktor 30 nur rund 4,5 % eines Kerns |
 
 ## 5. Gegenprobe: 274 Härtefälle
 
@@ -169,8 +187,9 @@ Die Zahlen sind die Nummern im Abschnitt „Härtefälle“ des jeweiligen Dokum
 | Risiko | Warum | Gegenmittel |
 |---|---|---|
 | **Die Planung im Hintergrund** ist der schwierigste Teil: Welcher Container geht wann mit welchem Fahrzeug wohin? | Schlechte Planung sieht aus wie ein dummes Spiel | einfache, sichtbare Regeln zuerst. In der Demo als Erstes beurteilen |
-| **Verklemmung,** auf Gleisen schlimmer als auf Straßen | Niemand darf verschwinden | nichts belegen, was man nicht wieder verlassen kann. Dazu Test 4 aus R05 |
-| **Abweichende Ergebnisse im Koop** | nachträglich kaum zu reparieren | ganze Zahlen statt Kommazahlen, Test 3 aus R05 |
+| **Verklemmung,** auf Gleisen schlimmer als auf Straßen | Niemand darf verschwinden | nichts belegen, was man nicht wieder verlassen kann. 🧪 Für Straßen getestet: 30 Tage im schlechten Netz, kein Fahrzeug blieb dauerhaft stehen. **Für Gleise offen,** ein Zug kann nicht wenden |
+| **Abweichende Ergebnisse im Koop** | nachträglich kaum zu reparieren | Regel 7. 🧪 Über 30 Tage unter Windows und Linux gleich. Ungeprüft sind Befehle während des Laufs und ein gezielter Vergleich von AMD und Intel. Deshalb läuft der Vergleich ab der Demo regelmäßig mit |
+| 🧪 **Der Test war einfacher als das Spiel** | nur Verkehr, ohne Krane, Aufträge und Planung, in einem passend gebauten Netz | Rechenzeit in der Demo von Anfang an mitschreiben, je Bereich |
 | **Freie Formen** beim Bauen | viele Sonderfälle an Ecken | früh mit absichtlich schlimmen Formen testen |
 | **Zu allgemein gebaut** | Ein System, das alles kann, wird nie fertig | jeder Baustein bekommt zuerst nur, was die Demo braucht |
 
@@ -182,6 +201,12 @@ Die Zahlen sind die Nummern im Abschnitt „Härtefälle“ des jeweiligen Dokum
 
 Koop ist in der Demo nicht spielbar. Befehle und gleiche Ergebnisse gelten trotzdem ab der ersten Zeile.
 
+🧪 Ebenfalls ab der ersten Zeile: die Prüfung gegen Kommazahlen, die eine Zustandsliste und das Erkennen von Warteringen. Nachträglich ist das mühsam. Fürs Zeichnen gilt: Containerlager in Blöcke mit eigener Detailstufe teilen, jedes große Modell in drei Stufen bauen, lange Einzelbilder mitschreiben.
+
 ## 9. Offen
 
-1. **Drei technische Tests** vor der Demo, von Leon am 2026-12-28 freigegeben, siehe [TESTS.md](TESTS.md). Ihr Ergebnis kann dieses Dokument noch ändern.
+Erledigt: Die drei technischen Tests sind bestanden ([Ergebnis](../prototypen/04-technische-tests/ERGEBNIS.md)) und hier eingearbeitet.
+
+1. **Freigabe durch Leon.** Bis dahin ist dieses Dokument ein Vorschlag.
+2. **Räumfahrzeug:** Darf es einen Stau auflösen, wenn weder Umleiten noch Wenden hilft? 💬 Vorschlag: ja, als letzter Ausweg und sichtbar. Im Test wurde es nie gebraucht.
+3. **Mindestrechner:** Auf einem schwachen Rechner ist noch nichts gemessen.

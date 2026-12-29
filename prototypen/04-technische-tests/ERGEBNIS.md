@@ -48,7 +48,7 @@ AMD Ryzen 5 7600X, NVIDIA GeForce RTX 4070, 32 GB Arbeitsspeicher, Windows 11. J
 - **Die 6 Läufe:** Faktor 1, 5, 15 und 30, einmal ruckelnd mit wechselndem Faktor, einmal zweimal gespeichert, geladen und weitergerechnet. [Lauf auf GitHub](https://github.com/schlonhorizon/portsim/actions/runs/52423506407).
 - **Kommazahlen brechen den Bau ab.** Die Prüfung liest das übersetzte Programm und meldet auch fremden Zufall und Uhrzeit. Eine zur Probe eingebaute Kommazahl wurde gefunden.
 - **Gegenprobe:** Ein Fahrzeug um 1 mm verschoben, ein Zufallswert zu viel, ein vergessenes Feld im Spielstand: Alles fällt auf.
-- **Nicht geprüft:** Prozessoren mit ARM, Eingriffe des Spielers während des Laufs und Spielstände aus einer älteren Programmfassung.
+- **Nicht geprüft:** AMD gegen Intel (die Prozessoren bei GitHub wurden nicht festgehalten), Prozessoren mit ARM, Eingriffe des Spielers während des Laufs und Spielstände aus einer älteren Programmfassung.
 
 ## 3. Was überrascht hat
 
