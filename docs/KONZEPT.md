@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 24 · 2026-12-29 · Arbeitstitel
+Entwurf 25 · 2026-12-29 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -299,6 +299,7 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 
 - **Test 1 „Bild“ gilt als bestanden.** Der Vergleich in Unity entfällt. Messwerte, auch die erste Messung mit einem knapp verfehlten Grenzwert, stehen in [ERGEBNIS.md](../prototypen/04-technische-tests/ERGEBNIS.md).
 - **Engine: Godot 4 mit C#.** Alle drei technischen Tests sind bestanden, damit ist die Wahl endgültig.
+- **Fundament freigegeben.** [FUNDAMENT.md](FUNDAMENT.md), Fassung 2, gilt als Grundlage für die Demo. Wo es vom Konzept abweicht (dort Abschnitt 4), gilt das Fundament.
 
 ## 2. Worum es im Spiel geht
 
@@ -943,7 +944,7 @@ Die bisherigen Demos waren Wegwerfversuche im Browser. Die nächste steht zum er
 
 **Reihenfolge**
 
-1. **Fundament auf Papier:** Entwurf 2 mit den Testergebnissen liegt vor, Freigabe durch Leon steht aus, siehe [FUNDAMENT.md](FUNDAMENT.md).
+1. **Fundament auf Papier:** freigegeben am 2026-12-29, siehe [FUNDAMENT.md](FUNDAMENT.md).
 2. **Drei technische Tests** aus [R05](research/R05-technik.md): Bild, Verkehr, gleiche Ergebnisse auf jedem Rechner. Wegwerfcode, freigegeben am 2026-12-28, Auftrag in [TESTS.md](TESTS.md). Alle drei bestanden am 2026-12-29.
 3. **Demo.**
 

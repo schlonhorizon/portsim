@@ -1,10 +1,10 @@
 # Fundament auf Papier
 
-**Entwurf 2 · 2026-12-29 · 💬 Vorschlag von Claude.** Beschreibt, wie das Innere des Spiels aufgebaut ist, bevor Code entsteht. Grundlage sind Leons Entscheidungen im [Konzept](KONZEPT.md) und alle Härtefälle aus dem [Research](research/README.md).
+**Fassung 2 · von Leon freigegeben am 2026-12-29.** Entworfen von Claude. Was in Abschnitt 9 steht, ist weiter offen. Beschreibt, wie das Innere des Spiels aufgebaut ist, bevor Code entsteht. Grundlage sind Leons Entscheidungen im [Konzept](KONZEPT.md) und alle Härtefälle aus dem [Research](research/README.md).
 
 **Wozu?** Manche Dinge lassen sich später leicht ändern, z. B. Preise, Modelle oder die Zahl der Meilensteine. Andere stecken in jeder Ecke des Spiels. Dieses Dokument legt nur die zweite Sorte fest.
 
-**Neu in Entwurf 2:** die Ergebnisse der [drei technischen Tests](../prototypen/04-technische-tests/ERGEBNIS.md). Was daraus stammt, ist mit 🧪 markiert.
+**Neu in Fassung 2:** die Ergebnisse der [drei technischen Tests](../prototypen/04-technische-tests/ERGEBNIS.md). Was daraus stammt, ist mit 🧪 markiert.
 
 ## 1. In Kürze
 
@@ -207,6 +207,5 @@ Koop ist in der Demo nicht spielbar. Befehle und gleiche Ergebnisse gelten trotz
 
 Erledigt: Die drei technischen Tests sind bestanden ([Ergebnis](../prototypen/04-technische-tests/ERGEBNIS.md)) und hier eingearbeitet.
 
-1. **Freigabe durch Leon.** Bis dahin ist dieses Dokument ein Vorschlag.
-2. **Räumfahrzeug:** Darf es einen Stau auflösen, wenn weder Umleiten noch Wenden hilft? 💬 Vorschlag: ja, als letzter Ausweg und sichtbar. Im Test wurde es nie gebraucht.
-3. **Mindestrechner:** Auf einem schwachen Rechner ist noch nichts gemessen.
+1. **Räumfahrzeug:** Darf es einen Stau auflösen, wenn weder Umleiten noch Wenden hilft? 💬 Vorschlag: ja, als letzter Ausweg und sichtbar. Im Test wurde es nie gebraucht.
+2. **Mindestrechner:** Auf einem schwachen Rechner ist noch nichts gemessen.
