@@ -17,5 +17,7 @@
     <DefineConstants Condition="'$(Probe)' == 'Tempo'">$(DefineConstants);PROBE_TEMPO</DefineConstants>
     <DefineConstants Condition="'$(Probe)' == 'Verschwinden'">$(DefineConstants);PROBE_VERSCHWINDEN</DefineConstants>
     <DefineConstants Condition="'$(Probe)' == 'Kreuzung'">$(DefineConstants);PROBE_KREUZUNG</DefineConstants>
+    <DefineConstants Condition="'$(Probe)' == 'Grund'">$(DefineConstants);PROBE_GRUND</DefineConstants>
+    <DefineConstants Condition="'$(Probe)' == 'Planung'">$(DefineConstants);PROBE_PLANUNG</DefineConstants>
   </PropertyGroup>
 </Project>

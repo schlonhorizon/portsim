@@ -9,7 +9,7 @@ using Portsim.Simulation;
 namespace Portsim.Bild;
 
 /// <summary>
-/// Bedient das Spiel von selbst über echte Tasten und Mausklicks und macht Bilder. Start mit: PORTSIM.exe -- --test=Ordner [--teil=bedienung|ansichten|reise|bildzeit]
+/// Bedient das Spiel von selbst über echte Tasten und Mausklicks und macht Bilder. Start mit: PORTSIM.exe -- --test=Ordner [--teil=bedienung|ansichten|reise|kette|bildzeit]
 /// Alles landet in diesem Ordner, eigene Spielstände bleiben unberührt.
 /// </summary>
 public partial class Selbsttest(Haupt haupt) : Node
@@ -66,6 +66,7 @@ public partial class Selbsttest(Haupt haupt) : Node
             string? teil = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--teil="))?["--teil=".Length..];
             if (teil is null or "bedienung") await Bedienung();
             if (teil is null or "reise") await Reise();
+            if (teil is null or "kette") await Kette();
             if (teil is null or "ansichten") await Ansichten();
             if (teil is null or "bildzeit") await Bildzeit();
         }
@@ -164,7 +165,7 @@ public partial class Selbsttest(Haupt haupt) : Node
         Pruefe("N wählt den nächsten Container und folgt ihm", was.Art == Sache.Container && haupt.Folgt);
         if (was.Art != Sache.Container) return;
         haupt.Stufe = 0;
-        while (haupt.Welt.Hafen!.Kran.Phase is Kranphase.Bereit) for (int i = 0; i < 120; i++) haupt.Vorspulen(1);
+        while (haupt.Welt.Hafen!.FindeContainer(was.Id)!.Ort == Ort.Schiff && haupt.Welt.Hafen.FindeSchiff(haupt.Welt.Hafen.FindeContainer(was.Id)!.Halter)!.Phase != Schiffsphase.Loeschen) for (int i = 0; i < 120; i++) haupt.Vorspulen(1);
         await Sekunden(1.5);
         await Bild("20-reise-schiff");
 
@@ -246,6 +247,37 @@ public partial class Selbsttest(Haupt haupt) : Node
         haupt.Waehle(default);
     }
 
+    /// <summary>Sucht Wartende mit langer Kette, liest die Auskunft und klickt sich bis zur Ursache durch.</summary>
+    private async Task Kette()
+    {
+        haupt.Oberflaeche.HilfeOffen = false;
+        haupt.Stufe = 0;
+        var h = haupt.Welt.Hafen!;
+        foreach (var (name, art, mindestens, grund) in new[] { ("40-kette-lkw", Sache.Fahrzeug, 4, Grund.Keiner), ("41-kette-lang", Sache.Fahrzeug, 7, Grund.Vordermann), ("42-kette-kran", Sache.Kran, 2, Grund.AufZugmaschine), ("43-kette-schiff", Sache.Schiff, 2, Grund.FahrwasserBesetzt) })
+        {
+            List<Glied>? kette = null;
+            for (int i = 0; kette == null && i < 60_000; i++)
+            {
+                haupt.Vorspulen(41);
+                // Direkt in der Simulation suchen: Beim Vorspulen wird nichts gezeichnet
+                foreach (var g in art switch { Sache.Schiff => h.Schiffe.Select(s => (Art: art, s.Id)), Sache.Kran => h.Krane.Select(s => (Art: art, Id: s.Nr)), _ => h.Verkehr.Fahrzeuge.Select(f => (Art: art, f.Id)) })
+                    if (Ursachen.Kette(h, g.Art, g.Id) is { } k && k.Count >= mindestens && (grund == Grund.Keiner || k[0].Grund == grund)) { kette = k; break; }
+            }
+            if (kette == null) { Pruefe($"{name}: so eine Kette kommt vor", false); continue; }
+            var (erstes, letztes) = ((kette[0].Art, kette[0].Id), (kette[^1].Art, kette[^1].Id));
+            await Bilder(3);
+            haupt.GeheZu(erstes);
+            haupt.Kamera.Stelle(haupt.Orte()[erstes] with { Y = 4 }, 110, 20, 38);
+            haupt.Kamera.Sofort();
+            await Bild(name);
+            await Klick("▸ Ursache");
+            await Sekunden(2.5);
+            Pruefe($"{name}: Klick auf die Ursache springt hin", haupt.Gewaehlt == letztes && haupt.Folgt && haupt.Kamera.Punkt.DistanceTo(haupt.Orte()[letztes]) < 1, $"{haupt.Kamera.Punkt.DistanceTo(haupt.Orte()[letztes]):0.0} m daneben, " + string.Join(" > ", kette.Select(g => $"{g.Art} {g.Id} {g.Grund}")));
+            await Bild(name + "-ursache");
+        }
+        haupt.Waehle(default);
+    }
+
     /// <summary>Kamerafahrt über den laufenden Hafen auf höchster Stufe, bei Tag und bei Nacht, ohne Bildsynchronisation. Grenzen vor der Messung festgelegt.</summary>
     private async Task Bildzeit()
     {
@@ -288,7 +320,7 @@ public partial class Selbsttest(Haupt haupt) : Node
         async Task Um(int stunde)
         {
             var h = haupt.Welt.Hafen!;
-            while (haupt.Welt.Uhr.Stunde != stunde || !h.Schiffe.Any(s => s.Phase == Schiffsphase.Loeschen && s.Ladung.Count is > 8 and < 34) || h.Kran.Phase != Kranphase.ZumLand) haupt.Vorspulen(20);
+            while (haupt.Welt.Uhr.Stunde != stunde || !h.Schiffe.Any(s => s.Phase == Schiffsphase.Loeschen && s.Ladung.Count is > 8 and < 34) || h.Krane[0].Phase != Kranphase.ZumLand) haupt.Vorspulen(20);
             await Bilder(30);
         }
         var ansichten = new List<(string Name, int Stunde, Vector3 Blick, float Abstand, float Gier, float Neigung, bool Raster)>

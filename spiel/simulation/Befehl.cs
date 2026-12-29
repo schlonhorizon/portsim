@@ -6,6 +6,7 @@ public enum BefehlArt
     HafenBenennen = 1,
     UhrenabstandSetzen = 2,
     MonatslaengeSetzen = 3,
+    StapelregelSetzen = 4,
 }
 
 /// <summary>Jede Änderung am Hafen ist ein Befehl, egal ob von Spieler, Mitspieler oder Automatik.</summary>

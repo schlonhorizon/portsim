@@ -18,6 +18,9 @@ public partial class Oberflaeche : CanvasLayer
     private Label _titel = null!, _unter = null!, _lage = null!;
     private GridContainer _zeilen = null!;
     private Button _folgen = null!;
+    private VBoxContainer _kette = null!;
+    private readonly List<Button> _glieder = new();
+    private readonly List<(Sache Art, int Id)> _ziele = new();
     private Label _name = null!, _datum = null!, _uhrzeit = null!, _messung = null!, _langsam = null!;
     private VBoxContainer _meldungen = null!, _seite = null!;
     private Haupt _haupt = null!;
@@ -151,6 +154,22 @@ public partial class Oberflaeche : CanvasLayer
         var zu = new Button { Text = "Schließen", FocusMode = Control.FocusModeEnum.None, CustomMinimumSize = new Vector2(0, 38), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, TooltipText = "Esc" };
         zu.Pressed += () => _haupt.Waehle(default);
         reihe.AddChild(zu);
+        // Die Wartekette steht ganz unten: Wird sie länger oder kürzer, bleibt darüber alles an seinem Platz
+        _kette = new VBoxContainer();
+        _kette.AddThemeConstantOverride("separation", 4);
+        spalte.AddChild(_kette);
+        var kopf = new Label { Text = "Woran es liegt" };
+        kopf.AddThemeColorOverride("font_color", Leise);
+        _kette.AddChild(kopf);
+        for (int i = 0; i < Auskunft.Kettenzeilen; i++)
+        {
+            int nr = i;
+            var k = new Button { FocusMode = Control.FocusModeEnum.None, CustomMinimumSize = new Vector2(368, 56), Alignment = HorizontalAlignment.Left, ClipText = true };
+            k.Pressed += () => { if (_ziele[nr].Art != Sache.Nichts) _haupt.GeheZu(_ziele[nr]); };
+            _glieder.Add(k);
+            _ziele.Add(default);
+            _kette.AddChild(k);
+        }
     }
 
     internal void ZeigeAuskunft(Auskunft.Text? a, bool folgt, bool da)
@@ -174,6 +193,22 @@ public partial class Oberflaeche : CanvasLayer
             l.AddThemeColorOverride("font_color", jetzt ? Akzent : i % 2 == 0 ? Leise : Schrift);
         }
         _lage.Text = a.Lage;
+        _kette.Visible = a.Kette.Count > 0;
+        for (int i = 0; i < _glieder.Count; i++)
+        {
+            var k = _glieder[i];
+            k.Visible = i < a.Kette.Count;
+            if (!k.Visible) continue;
+            var (art, id, wer, was, ursache) = a.Kette[i];
+            _ziele[i] = (art, id);
+            k.Disabled = art == Sache.Nichts;
+            k.CustomMinimumSize = new Vector2(368, art == Sache.Nichts ? 34 : 56);
+            string text = art == Sache.Nichts ? wer : $"{(ursache ? "▸ Ursache: " : "")}{wer}\n{was}";
+            if (k.Text != text) k.Text = text;
+            k.TooltipText = art == Sache.Nichts ? "" : "Dorthin springen";
+            k.AddThemeColorOverride("font_color", ursache ? Akzent : Schrift);
+            k.AddThemeColorOverride("font_hover_color", ursache ? Akzent : Schrift);
+        }
         _folgen.SetPressedNoSignal(folgt);
         _folgen.Disabled = !da;
         _auskunft.Size = _auskunft.Size with { Y = 0 };
@@ -267,6 +302,8 @@ public partial class Oberflaeche : CanvasLayer
 
         Auswahl("Sonne und Kalender laufen", [("so schnell wie der Betrieb", 1), ("2-mal so schnell", 2), ("3-mal so schnell", 3)], uhr.Abstand, w => _haupt.Welt.Gib(new Befehl(BefehlArt.UhrenabstandSetzen, w)));
         Auswahl("Ein Monat dauert", [("1 Tag", 1), ("2 Tage", 2), ("3 Tage", 3), ("30 Tage", 30)], uhr.TageJeMonat, w => _haupt.Welt.Gib(new Befehl(BefehlArt.MonatslaengeSetzen, w)));
+        if (_haupt.Welt.Hafen is { } hafen)
+            Auswahl("Container stapeln", [("klug, nach Abholzeit", (int)Stapelregel.Klug), ("zum Vergleich: nächster freier Platz", (int)Stapelregel.NaechsterPlatz)], (int)hafen.Regel, w => _haupt.Welt.Gib(new Befehl(BefehlArt.StapelregelSetzen, w)));
         Schalter("Vollbild", _haupt.Vollbild, an => _haupt.Vollbild = an);
         Schalter("Bildsynchronisation", _haupt.Synchron, an => _haupt.Synchron = an);
         Knopf("Zurück", () => { Benenne(); Hauptseite(); });

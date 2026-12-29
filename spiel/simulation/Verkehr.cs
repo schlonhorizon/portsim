@@ -12,6 +12,7 @@ public enum Grund
 {
     Keiner, Vordermann, Vorfahrt, KreuzungBesetzt, KeinPlatzDahinter,
     AufSchiff, AufKran, AufStapler, AufZugmaschine, AufEinlass, Abfertigung, LagerVoll, KeineArbeit, LiegeplatzBesetzt,
+    FahrwasserBesetzt, AufLkw, AufTermin, Unterwegs, Arbeitet, Wartering,
 }
 
 /// <summary>Die Maße einer Fahrzeugart in mm und mm/s.</summary>
@@ -21,7 +22,7 @@ public readonly record struct Fahrzeugart(string Name, int Laenge, int Mitte, in
 /// <summary>Ein Fahrzeug auf der Straße. Es belegt den Weg vom vorderen Ende bis zum Heck.</summary>
 public sealed class Fahrzeug
 {
-    internal int _id, _art, _tempo, _s, _ziel, _halt, _umweg = -1, _freigabe = -1, _grund, _wartetAuf, _aufgabe, _container, _block, _bestellt;
+    internal int _id, _art, _tempo, _s, _ziel, _halt, _umweg = -1, _freigabe = -1, _grund, _wartetAuf, _aufgabe, _container, _block, _bestellt, _kran;
     internal long _seit, _umwegSperre;
     internal readonly List<int> _spuren = new(); // vorn das Stück mit dem vorderen Ende, dahinter alles bis zum Heck
 
@@ -42,6 +43,8 @@ public sealed class Fahrzeug
     /// <summary>Nummer des geladenen Containers, 0 ist leer.</summary>
     public int Container => _container;
     public int Block => _block;
+    /// <summary>Kran, zu dem eine leere Zugmaschine gehört.</summary>
+    public int Kran => _kran;
 
     internal void Zustand(Ablage a)
     {
@@ -59,6 +62,7 @@ public sealed class Fahrzeug
         a.Wert(ref _container);
         a.Wert(ref _block);
         a.Wert(ref _bestellt);
+        a.Wert(ref _kran);
         a.Wert(ref _seit);
         a.Wert(ref _umwegSperre);
         a.Zahlen(_spuren);
@@ -86,6 +90,8 @@ public sealed class Verkehr
 
     [NurHilfe] private readonly List<(Fahrzeug F, int Von)>[] _belegt;
     [NurHilfe] private readonly List<Fahrzeug>[] _vorn;    // Fahrzeuge, deren vorderes Ende hier liegt
+    [NurHilfe] private readonly List<int> _benutzt = new(); // Strecken, auf denen im letzten Takt etwas eingetragen war
+    [NurHilfe] private readonly Spur[] _strecken;
     [NurHilfe] private readonly List<Fahrzeug> _anwaerter = new();
     [NurHilfe] private int[] _neu = new int[32];
 
@@ -94,6 +100,7 @@ public sealed class Verkehr
         _netz = netz;
         _arten = arten;
         _ringe = new int[netz.Knoten.Count];
+        _strecken = netz.Feld;
         _belegt = new List<(Fahrzeug, int)>[netz.Spuren.Count];
         _vorn = new List<Fahrzeug>[netz.Spuren.Count];
         for (int i = 0; i < _belegt.Length; i++)
@@ -129,13 +136,14 @@ public sealed class Verkehr
         f._halt = halt;
         f._umweg = -1;
         f._seit = 0;
+        if (f._tempo == 0) f._freigabe = -1; // galt für den alten Weg
     }
 
     /// <summary>Setzt ein Fahrzeug mit dem vorderen Ende auf eine Strecke. Null, wenn dort kein Platz ist.</summary>
     internal Fahrzeug? Setze(int art, int spur, int stelle)
     {
         int l = _arten[art].Laenge;
-        if (stelle < l || stelle > _netz.Spuren[spur].Laenge) return null;
+        if (stelle < l || stelle > _strecken[spur].Laenge) return null;
         foreach (var g in _fahrzeuge)
             foreach (var (s, von, bis) in Teile(g))
                 if (s == spur && von < stelle + Luecke && bis > stelle - l - Luecke) return null;
@@ -159,7 +167,7 @@ public sealed class Verkehr
         int bis = f._s, rest = _arten[f._art].Laenge;
         for (int i = 0; i < f._spuren.Count && rest > 0; i++)
         {
-            if (i > 0) bis = _netz.Spuren[f._spuren[i]].Laenge; // liegt dahinter und ist bis zu seinem Ende belegt
+            if (i > 0) bis = _strecken[f._spuren[i]].Laenge; // liegt dahinter und ist bis zu seinem Ende belegt
             teile.Add((f._spuren[i], Math.Max(0, bis - rest), bis));
             rest -= bis;
         }
@@ -172,21 +180,25 @@ public sealed class Verkehr
 
     internal void Schritt(long takt)
     {
-        foreach (var b in _belegt) b.Clear();
-        foreach (var v in _vorn) v.Clear();
+        foreach (int i in _benutzt)
+        {
+            _belegt[i].Clear();
+            _vorn[i].Clear();
+        }
+        _benutzt.Clear();
         foreach (var f in _fahrzeuge)
         {
             int bis = f._s, rest = _arten[f._art].Laenge;
             for (int i = 0; i < f._spuren.Count && rest > 0; i++)
             {
-                if (i > 0) bis = _netz.Spuren[f._spuren[i]].Laenge;
-                _belegt[f._spuren[i]].Add((f, Math.Max(0, bis - rest)));
+                if (i > 0) bis = _strecken[f._spuren[i]].Laenge;
+                Trage(f._spuren[i], f, Math.Max(0, bis - rest));
                 rest -= bis;
             }
-            if (f._freigabe >= 0 && f._spuren[0] != f._freigabe) _belegt[f._freigabe].Add((f, int.MaxValue)); // vorgemerkt
+            if (f._freigabe >= 0 && f._spuren[0] != f._freigabe) Trage(f._freigabe, f, int.MaxValue); // vorgemerkt
             _vorn[f._spuren[0]].Add(f);
         }
-        foreach (var v in _vorn) if (v.Count > 1) v.Sort(static (a, b) => a._s != b._s ? b._s.CompareTo(a._s) : a._id.CompareTo(b._id));
+        foreach (int i in _benutzt) if (_vorn[i].Count > 1) _vorn[i].Sort(static (a, b) => a._s != b._s ? b._s.CompareTo(a._s) : a._id.CompareTo(b._id));
 
         Freigeben(takt);
 
@@ -195,6 +207,12 @@ public sealed class Verkehr
         for (int i = 0; i < _fahrzeuge.Count; i++) _neu[i] = Geschwindigkeit(_fahrzeuge[i]);
         for (int i = 0; i < _fahrzeuge.Count; i++) Bewege(_fahrzeuge[i], _neu[i], takt);
         if (takt % 20 == 0) LoeseRinge(takt);
+    }
+
+    private void Trage(int spur, Fahrzeug f, int von)
+    {
+        if (_belegt[spur].Count == 0) _benutzt.Add(spur);
+        _belegt[spur].Add((f, von));
     }
 
     /// <summary>Höchstes Tempo, bei dem man nach einer weiteren halben Sekunde noch vor dem Hindernis zum Stehen kommt.</summary>
@@ -210,7 +228,7 @@ public sealed class Verkehr
         if (Angekommen(f)) { f._wartetAuf = 0; return 0; } // den Grund kennt der Betrieb
         var art = _arten[f._art];
         int spur = f._spuren[0], s = f._s;
-        int v = Math.Min(f._tempo + art.Beschleunigung / 2, Math.Min(art.Tempo, _netz.Spuren[spur].Tempo));
+        int v = Math.Min(f._tempo + art.Beschleunigung / 2, Math.Min(art.Tempo, _strecken[spur].Tempo));
         var grund = Grund.Keiner;
         int auf = 0;
         void Hindernis(long weg, int dazu, Grund g, int wer)
@@ -235,17 +253,17 @@ public sealed class Verkehr
                 Hindernis(bisher + f._halt, 0, Grund.Keiner, 0);
                 break;
             }
-            long ende = bisher + _netz.Spuren[spur].Laenge;
+            long ende = bisher + _strecken[spur].Laenge;
             if (ende > sicht) break;
             int weiter = Weiter(f, spur);
             if (weiter < 0) { Hindernis(ende, 0, Grund.Keiner, 0); break; }
-            if (_netz.Spuren[weiter].Kreuzung >= 0 && f._freigabe != weiter)
+            if (_strecken[weiter].Kreuzung >= 0 && f._freigabe != weiter)
             {
                 // Grund und Gegenüber hat die Freigabe schon eingetragen
                 Hindernis(ende - 500, 0, f._grund is (int)Grund.Vorfahrt or (int)Grund.KreuzungBesetzt or (int)Grund.KeinPlatzDahinter ? (Grund)f._grund : Grund.KreuzungBesetzt, f._wartetAuf);
                 break;
             }
-            long grenze = _netz.Spuren[weiter].Tempo;
+            long grenze = _strecken[weiter].Tempo;
             v = (int)Math.Min(v, Karte.Wurzel(grenze * grenze + 2 * 1_000 * Math.Max(0, ende - v / 2)));
             bisher = ende;
             spur = weiter;
@@ -261,17 +279,17 @@ public sealed class Verkehr
         else if (f._seit == 0) f._seit = takt;
         f._tempo = tempo;
         f._s += tempo / 2;
-        while (f._s > _netz.Spuren[f._spuren[0]].Laenge)
+        while (f._s > _strecken[f._spuren[0]].Laenge)
         {
             int weiter = Weiter(f, f._spuren[0]);
-            if (weiter < 0) { f._s = _netz.Spuren[f._spuren[0]].Laenge; break; }
-            f._s -= _netz.Spuren[f._spuren[0]].Laenge;
+            if (weiter < 0) { f._s = _strecken[f._spuren[0]].Laenge; break; }
+            f._s -= _strecken[f._spuren[0]].Laenge;
             f._spuren.Insert(0, weiter);
             f._umweg = -1;
             if (f._freigabe == weiter) f._freigabe = -1; // ab jetzt belegt es die Kreuzung selbst
         }
         int rest = _arten[f._art].Laenge - f._s, i = 1;
-        while (rest > 0 && i < f._spuren.Count) rest -= _netz.Spuren[f._spuren[i++]].Laenge;
+        while (rest > 0 && i < f._spuren.Count) rest -= _strecken[f._spuren[i++]].Laenge;
         if (i < f._spuren.Count) f._spuren.RemoveRange(i, f._spuren.Count - i);
     }
 
@@ -281,7 +299,7 @@ public sealed class Verkehr
         foreach (var f in _fahrzeuge)
         {
             int spur = f._spuren[0];
-            var hier = _netz.Spuren[spur];
+            var hier = _strecken[spur];
             if (hier.Kreuzung >= 0 || f._freigabe >= 0 || HaeltHier(f, spur, f._s)) continue;
             long bremsweg = (long)f._tempo * f._tempo / (2 * Bremse) + f._tempo + 5_000;
             if (hier.Laenge - f._s > bremsweg || Weiter(f, spur) < 0) continue;
@@ -292,7 +310,7 @@ public sealed class Verkehr
             {
                 bool ga = Ungeduldig(a, takt), gb = Ungeduldig(b, takt);
                 if (ga != gb) return ga ? -1 : 1;
-                int ra = _netz.Spuren[a._spuren[0]].Rang, rb = _netz.Spuren[b._spuren[0]].Rang;
+                int ra = _strecken[a._spuren[0]].Rang, rb = _strecken[b._spuren[0]].Rang;
                 if (ra != rb) return rb.CompareTo(ra);
                 long wa = a._seit == 0 ? long.MaxValue : a._seit, wb = b._seit == 0 ? long.MaxValue : b._seit;
                 return wa != wb ? wa.CompareTo(wb) : a._id.CompareTo(b._id);
@@ -304,7 +322,7 @@ public sealed class Verkehr
             f._wartetAuf = wer;
             if (grund != Grund.Keiner) continue;
             f._freigabe = Weiter(f, f._spuren[0]);
-            _belegt[f._freigabe].Add((f, int.MaxValue));
+            Trage(f._freigabe, f, int.MaxValue);
         }
     }
 
@@ -318,7 +336,7 @@ public sealed class Verkehr
             if (g == f) break;
             if (g._freigabe < 0) return (Grund.Vordermann, g._id);
         }
-        var durch = _netz.Spuren[weg];
+        var durch = _strecken[weg];
 #if !PROBE_KREUZUNG
         foreach (int k in durch.Konflikte)
             if (_belegt[k].Count > 0 && Anderer(_belegt[k], f) is { } g) return (Grund.KreuzungBesetzt, g);
@@ -326,16 +344,16 @@ public sealed class Verkehr
         if (Platz(durch.Weiter[0], f) is { } voll) return (Grund.KeinPlatzDahinter, voll);
         if (Ungeduldig(f, takt)) return (Grund.Keiner, 0);
         // Wie lange brauche ich, bis ich ganz durch bin?
-        long strecke = _netz.Spuren[spur].Laenge - f._s + durch.Laenge + _arten[f._art].Laenge;
+        long strecke = _strecken[spur].Laenge - f._s + durch.Laenge + _arten[f._art].Laenge;
         long brauche = strecke * 1000 / Math.Max(f._tempo, 3_500) + 2_000;
         foreach (int k in durch.Konflikte)
         {
-            int her = _netz.Spuren[k].Von;
-            if (her == spur || !MussWarten(durch, _netz.Spuren[k])) continue;
+            int her = _strecken[k].Von;
+            if (her == spur || !MussWarten(durch, _strecken[k])) continue;
             foreach (var g in _vorn[her])
             {
                 if (g._tempo < 1_000 || HaeltHier(g, her, g._s) || Weiter(g, her) != k) continue;
-                if ((_netz.Spuren[her].Laenge - g._s) * 1000L / g._tempo < brauche) return (Grund.Vorfahrt, g._id);
+                if ((_strecken[her].Laenge - g._s) * 1000L / g._tempo < brauche) return (Grund.Vorfahrt, g._id);
             }
         }
         return (Grund.Keiner, 0);
@@ -367,20 +385,20 @@ public sealed class Verkehr
     /// </summary>
     private int? Platz(int strecke, Fahrzeug f)
     {
-        long frei = _netz.Spuren[strecke].Laenge;
+        long frei = _strecken[strecke].Laenge;
         int letzter = 0;
         foreach (var g in _vorn[strecke])
         {
             if (g == f || g._freigabe >= 0) continue; // wer schon weiterdarf, räumt die Strecke
-            long steht = Math.Min(frei, HaeltHier(g, strecke, g._s) ? g._halt : _netz.Spuren[strecke].Laenge);
+            long steht = Math.Min(frei, HaeltHier(g, strecke, g._s) ? g._halt : _strecken[strecke].Laenge);
             frei = Math.Max(g._s, steht) - _arten[g._art].Laenge - Luecke;
             letzter = g._id;
         }
         foreach (var g in _fahrzeuge) // unterwegs hierher
         {
             if (g == f) continue;
-            int durch = g._freigabe >= 0 ? g._freigabe : _netz.Spuren[g._spuren[0]].Kreuzung >= 0 ? g._spuren[0] : -1;
-            if (durch < 0 || _netz.Spuren[durch].Weiter[0] != strecke) continue;
+            int durch = g._freigabe >= 0 ? g._freigabe : _strecken[g._spuren[0]].Kreuzung >= 0 ? g._spuren[0] : -1;
+            if (durch < 0 || _strecken[durch].Weiter[0] != strecke) continue;
             frei -= _arten[g._art].Laenge + Luecke;
             letzter = g._id;
         }
@@ -415,13 +433,13 @@ public sealed class Verkehr
     private bool Weicht(Fahrzeug f, long takt)
     {
         int spur = f._spuren[0];
-        if (_netz.Spuren[spur].Kreuzung >= 0 || f._freigabe >= 0 || takt < f._umwegSperre || (Grund)f._grund == Grund.Vordermann) return false;
+        if (_strecken[spur].Kreuzung >= 0 || f._freigabe >= 0 || takt < f._umwegSperre || (Grund)f._grund == Grund.Vordermann) return false;
         int jetzt = Weiter(f, spur), beste = -1;
         long bestens = long.MaxValue;
-        foreach (int w in _netz.Spuren[spur].Weiter)
+        foreach (int w in _strecken[spur].Weiter)
         {
-            if (w == jetzt || _netz.Fahrzeit(w, f._ziel) == int.MaxValue || Platz(_netz.Spuren[w].Weiter[0], f) is not null) continue;
-            long kosten = _netz.Fahrzeit(w, f._ziel) + (_netz.Spuren[w].Wende ? 10_000_000L : 0);
+            if (w == jetzt || _netz.Fahrzeit(w, f._ziel) == int.MaxValue || Platz(_strecken[w].Weiter[0], f) is not null) continue;
+            long kosten = _netz.Fahrzeit(w, f._ziel) + (_strecken[w].Wende ? 10_000_000L : 0);
             if (kosten >= bestens) continue;
             bestens = kosten;
             beste = w;
@@ -429,7 +447,7 @@ public sealed class Verkehr
         if (beste < 0) return false;
         f._umweg = beste;
         f._umwegSperre = takt + 240;
-        _ringe[_netz.Spuren[beste].Kreuzung]++;
+        _ringe[_strecken[beste].Kreuzung]++;
         return true;
     }
 

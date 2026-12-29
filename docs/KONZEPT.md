@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 26 · 2026-12-29 · Arbeitstitel
+Entwurf 27 · 2026-12-29 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -309,6 +309,12 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 - **Etappe 1 gefällt:** Kamera, Wasser, Schatten, Himmel und die Farben von Morgen- und Abendröte. Es läuft flüssig.
 - **Die Nacht bleibt so dunkel, wie sie ist.** „Häfen schlafen nicht“: Hell wird es durch die Beleuchtung, und um die kümmert sich der Spieler auf seinem Gelände.
 - **Automatisch erzeugte Gebäude und Flächen bringen eigenes Licht mit,** besonders Industrieanlagen und Grundstücke, die man anderen Firmen überlässt.
+
+### Nach dem Probieren von Etappe 2, 2026-12-29 (Leon)
+
+**Entschieden**
+
+- **Das Tempo passt:** Stufen mit Faktor 1, 5, 15 und 30, dazu die Geschwindigkeit von Kran, Reach Stacker, Fahrzeugen und Schiffen.
 
 ## 2. Worum es im Spiel geht
 

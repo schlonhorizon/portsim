@@ -29,7 +29,7 @@ internal sealed class Haltung
     /// <summary>Je Stapler: Stand, Ausladung und Höhe der Unterkante des Containers über dem Boden.</summary>
     public (Stand Stand, float Aus, float Hoch)[] Stapler = [];
     /// <summary>Winkel (0 ist Osten, gegen den Uhrzeiger), Ausladung und Höhe der Unterkante des Containers über Wasser.</summary>
-    public (float Winkel, float Aus, float Hoch) Kran;
+    public (float Winkel, float Aus, float Hoch)[] Krane = [];
 
     private static Quaternion Blick(Vector3 richtung)
     {
@@ -54,7 +54,8 @@ internal sealed class Haltung
         var k = welt.Karte;
         foreach (var f in h.Verkehr.Fahrzeuge) Fahrzeuge[f.Id] = Fahrzeug(k, h, f);
         foreach (var s in h.Schiffe) Schiffe[s.Id] = Schiff(k, h, s);
-        Kran = Kranhaltung(h);
+        if (Krane.Length != h.Krane.Count) Krane = new (float, float, float)[h.Krane.Count];
+        for (int i = 0; i < Krane.Length; i++) Krane[i] = Kranhaltung(h, h.Krane[i], h.Plan.Krane[i]);
         if (Stapler.Length != h.Stapler.Count) Stapler = new (Stand, float, float)[h.Stapler.Count];
         for (int i = 0; i < Stapler.Length; i++) Stapler[i] = Staplerhaltung(k, h, h.Stapler[i]);
 
@@ -63,7 +64,7 @@ internal sealed class Haltung
             Kisten[c.Id] = c.Ort switch
             {
                 Ort.Schiff => AufSchiff(h, Schiffe[c.Halter], c),
-                Ort.Kran => AmHaken(k, h, Kran),
+                Ort.Kran => AmHaken(k, h.Plan.Krane[Kranvon(h, c.Id)], Krane[Kranvon(h, c.Id)]),
                 Ort.Fahrzeug => AufFahrzeug(h, h.Verkehr.Finde(c.Halter)!, Fahrzeuge[c.Halter].Anhaenger),
                 Ort.Lager => ImLager(k, h.Plan.Bloecke[c.Halter], c.Bucht, c.Reihe, c.Lage),
                 _ => AmGreifer(Stapler[c.Halter]),
@@ -80,6 +81,12 @@ internal sealed class Haltung
                     ? ImLager(k, h.Plan.Bloecke[s.Block], s.Setzt.Bucht, s.Setzt.Reihe, h.Hoehe(s.Block, s.Setzt.Bucht, s.Setzt.Reihe))
                     : AufFahrzeug(h, h.Verkehr.Finde(s.Fahrzeug)!, Fahrzeuge[s.Fahrzeug].Anhaenger);
         }
+    }
+
+    private static int Kranvon(Hafen h, int container)
+    {
+        foreach (var k in h.Krane) if (k.Container == container) return k.Nr;
+        return 0;
     }
 
     // ------------------------------------------------------------- Fahrzeuge
@@ -128,7 +135,7 @@ internal sealed class Haltung
 
     private static Stand Schiff(Karte k, Hafen h, Schiff s)
     {
-        var p = h.Plan;
+        var p = h.Plan.Krane[Math.Max(0, s.Platz)]; // ohne Liegeplatz ist es noch auf dem gemeinsamen Stück des Wegs
         var liegt = k.Ort(p.Liegeplatz.X, p.Liegeplatz.Y, 0);
         var ost = Blick(Vector3.Right);
         if (s.Phase is Schiffsphase.Einlauf or Schiffsphase.Auslauf)
@@ -159,16 +166,14 @@ internal sealed class Haltung
 
     // ------------------------------------------------------------------ Kran
 
-    private static (float, float, float) Kranhaltung(Hafen h)
+    private static (float, float, float) Kranhaltung(Hafen h, Kran kr, Kranplatz p)
     {
-        var kr = h.Kran;
-        var p = h.Plan;
         const float oben = Hafen.Hakenhoehe / 1000f - Hoch, fahrzeug = Boden + Kopf;
-        float dx = (p.KranUebergabe.X - p.Kran.X) / 1000f, dy = (p.KranUebergabe.Y - p.Kran.Y) / 1000f;
+        float dx = (p.Uebergabe.X - p.Ort.X) / 1000f, dy = (p.Uebergabe.Y - p.Ort.Y) / 1000f;
         var land = (W: Mathf.Atan2(dy, dx), R: Mathf.Sqrt(dx * dx + dy * dy));
         // Das Schiff liegt nach Osten, seine rechte Seite zeigt nach Süden
         var platz = Stellplatz(h, kr.Stellplatz.Bucht, kr.Stellplatz.Reihe, kr.Stellplatz.Lage);
-        float sx = (p.Liegeplatz.X - p.Kran.X) / 1000f - platz.Z, sy = (p.Liegeplatz.Y - p.Kran.Y) / 1000f - platz.X;
+        float sx = (p.Liegeplatz.X - p.Ort.X) / 1000f - platz.Z, sy = (p.Liegeplatz.Y - p.Ort.Y) / 1000f - platz.X;
         var schiff = (W: Mathf.Atan2(sy, sx), R: Mathf.Sqrt(sx * sx + sy * sy));
         float unten = platz.Y - Hoch / 2, t = kr.Dauer == 0 ? 1 : Sanft(0, 1, Mathf.Clamp((float)kr.Ms / kr.Dauer, 0, 1));
         (float, float, float) Schwenk(float s) => (Mathf.Lerp(land.W, schiff.W, s), Mathf.Lerp(land.R, schiff.R, s), oben);
@@ -186,9 +191,9 @@ internal sealed class Haltung
         };
     }
 
-    public static Stand AmHaken(Karte k, Hafen h, (float Winkel, float Aus, float Hoch) kran)
+    public static Stand AmHaken(Karte k, Kranplatz p, (float Winkel, float Aus, float Hoch) kran)
     {
-        var o = k.Ort(h.Plan.Kran.X, h.Plan.Kran.Y, 0);
+        var o = k.Ort(p.Ort.X, p.Ort.Y, 0);
         return new Stand(o + new Vector3(Mathf.Cos(kran.Winkel) * kran.Aus, kran.Hoch + Hoch / 2, -Mathf.Sin(kran.Winkel) * kran.Aus), Quaternion.Identity);
     }
 

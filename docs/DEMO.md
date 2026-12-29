@@ -104,4 +104,4 @@ Bahn, Skilltree, Koop, Einführung, Hafenfunk, fremde Betriebe, Docks, Kredite, 
 
 ## 7. Wie es losgeht
 
-**Stand 2026-12-29:** Etappe 1 ist gebaut und gefällt Leon (Anleitung: [spiel/README.md](../spiel/README.md)). Etappe 2 ist gebaut, auf Leons Wunsch schon mit Lichtmasten und Scheinwerfern. Die Prüfung über 30 Spieltage ist bestanden, Leons Urteil zum Tempo steht noch aus. Jede weitere Etappe startet, wenn Leon „weiter“ sagt. Welche gerade freigegeben ist, steht in `AGENTS.md`.
+**Stand 2026-12-29:** Etappe 1 ist gebaut und gefällt Leon (Anleitung: [spiel/README.md](../spiel/README.md)). Etappe 2 ist gebaut, auf Leons Wunsch schon mit Lichtmasten und Scheinwerfern. Die Prüfung über 30 Spieltage ist bestanden, und das Tempo passt (Leon, 2026-12-29). Etappe 3 ist gebaut: zwei Liegeplätze, vier Blöcke, ein Lager, das zu rund 80 % voll ist. Die kluge Planung stapelt je nach Lauf 68 bis 77 % weniger um als „nächster freier Platz“ (verlangt waren 30 %), und jede Wartezeit führt bis zu ihrer Ursache. Leons Urteil, ob der Hafen klug wirkt, steht noch aus. Jede weitere Etappe startet, wenn Leon „weiter“ sagt. Welche gerade freigegeben ist, steht in `AGENTS.md`.

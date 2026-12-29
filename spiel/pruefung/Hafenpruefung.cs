@@ -20,7 +20,7 @@ internal static class Hafenpruefung
         var plan = h.Plan;
 
         int zuFlach = 0;
-        foreach (var weg in new[] { plan.Einlauf, plan.Auslauf })
+        foreach (var weg in plan.Krane.SelectMany(k => new[] { k.Einlauf, k.Auslauf }))
             for (int s = 0; s < weg.Laenge; s += 5_000)
             {
                 var (x, y) = weg.Ort(s);
@@ -36,8 +36,10 @@ internal static class Hafenpruefung
         double summeWeg = 0;
         int raus = 0, meisteFahrzeuge = 0, meisteImLager = 0;
         string standort = "";
-        var uhr = Stopwatch.StartNew();
-        var pruefzeit = new Stopwatch();
+        var zuletztFrei = new Dictionary<int, long>(); // bis wann ein Fahrzeug zuletzt fuhr oder zu Recht auf ein Schiff wartete
+        var ursachen = new SortedDictionary<string, long>();
+        int laengsteKette = 0;
+        string beispiel = "";
         const long ende = 30L * 24 * Stunde;
         while (welt.Uhr.Takt < ende)
         {
@@ -45,8 +47,8 @@ internal static class Hafenpruefung
             catch (Exception e) when (e is InvalidOperationException or NullReferenceException) { Fehler("Die Simulation bricht ab", e.Message); break; }
             // Drei Tage lang genau hinsehen, danach in größeren Abständen mit ungerader Schrittweite
             if (welt.Uhr.Takt % (welt.Uhr.Takt < 3 * 24 * Stunde ? 3 : 61) != 0) continue;
-            pruefzeit.Start();
             Bestand(h, Fehler);
+            Schiffsabstand(h, Fehler);
             Strasse(h.Verkehr, Fehler);
             meisteFahrzeuge = Math.Max(meisteFahrzeuge, h.Verkehr.Fahrzeuge.Count);
             meisteImLager = Math.Max(meisteImLager, h.Container.Count(c => c.Ort == Ort.Lager));
@@ -54,12 +56,16 @@ internal static class Hafenpruefung
             {
                 if (f.Tempo > 0 || f.Seit == 0) continue;
                 if (f.Grund == Grund.Keiner && welt.Uhr.Takt - f.Seit > 4) Fehler("Jede Wartezeit hat einen Grund", $"Fahrzeug {f.Id}, Aufgabe {f.Aufgabe}");
-                bool amKran = f.Aufgabe == Aufgabe.ZumKran && f.Spuren[0] == plan.KranSpur; // dort warten sie auch ohne Schiff
-                if (amKran || welt.Uhr.Takt - f.Seit <= laengsterStand) continue;
-                laengsterStand = welt.Uhr.Takt - f.Seit;
+                if (Kette(Sache.Fahrzeug, f.Id) is { Art: Sache.Schiff } or { Grund: Grund.AufSchiff }) zuletztFrei[f.Id] = welt.Uhr.Takt; // ohne Schiff wartet eine Zugmaschine zu Recht
+                long steht = welt.Uhr.Takt - Math.Max(f.Seit, zuletztFrei.GetValueOrDefault(f.Id));
+                if (steht <= laengsterStand) continue;
+                laengsterStand = steht;
                 standort = $"{f.Aufgabe}, {f.Grund}";
             }
-            foreach (var c in h.Container) angekommen.TryAdd(c.Id, c.Erreicht(Station.AnBord));
+            foreach (var k in h.Krane) if (k.Phase is Kranphase.Bereit or Kranphase.UeberFahrzeug || k.Grund != Grund.Keiner) Kette(Sache.Kran, k.Nr);
+            foreach (var s in h.Schiffe) if (s.Grund != Grund.Keiner || s.Phase == Schiffsphase.Loeschen) Kette(Sache.Schiff, s.Id);
+            foreach (var c in h.Container) if (c.Ort != Ort.Lager || c.Bestellt) Kette(Sache.Container, c.Id);
+            foreach (var c in h.Container) angekommen.TryAdd(c.Id, Math.Max(0, c.Erreicht(Station.AnBord)));
             foreach (int id in angekommen.Keys.Where(i => h.FindeContainer(i) == null).ToArray())
             {
                 long weg = welt.Uhr.Takt - angekommen[id];
@@ -68,24 +74,114 @@ internal static class Hafenpruefung
                 raus++;
                 angekommen.Remove(id);
             }
-            pruefzeit.Stop();
         }
-        uhr.Stop();
-        double msJeTag = (uhr.Elapsed - pruefzeit.Elapsed).TotalMilliseconds / 30;
 
-        foreach (string was in new[] { "Die Simulation bricht ab", "Kein Container verschwindet oder verdoppelt sich", "Jeder Container ist genau dort, wo er sein soll", "Nur der oberste wird bewegt, keine Lücke im Stapel", "Fahrzeuge halten Abstand", "Fahrzeuge berühren sich auch nach Maßband nicht", "Nie zwei auf Wegen, die sich kreuzen", "Jede Wartezeit hat einen Grund" })
+        foreach (string was in new[] { "Die Simulation bricht ab", "Kein Container verschwindet oder verdoppelt sich", "Jeder Container ist genau dort, wo er sein soll", "Nur der oberste wird bewegt, keine Lücke im Stapel", "Fahrzeuge halten Abstand", "Fahrzeuge berühren sich auch nach Maßband nicht", "Nie zwei auf Wegen, die sich kreuzen", "Schiffe halten Abstand", "Jede Wartezeit hat einen Grund", "Jede Kette führt bis zu einer Ursache" })
             if (was != "Die Simulation bricht ab" || fehler.ContainsKey(was))
                 aus.Add((was, !fehler.ContainsKey(was), fehler.TryGetValue(was, out var f) ? $"{f.Zahl}-mal, zuerst {f.Erster}" : ""));
 
-        long zuAlt = angekommen.Values.Count(t => welt.Uhr.Takt - t > 24 * Stunde);
+        long zuAlt = angekommen.Values.Count(t => welt.Uhr.Takt - t > 30 * Stunde); // spätester Termin 26 h nach dem Erscheinen, dazu Abweichung, Anfahrt und Abfahrt
         aus.Add(("Jeder Container kommt an", h.Ausgeliefert > 3_000 && h.Ausgeliefert == raus && zuAlt == 0 && h.Angekommen == h.Ausgeliefert + h.Container.Count,
             $"{h.Angekommen} gebracht, {h.Ausgeliefert} abgeholt, {h.Container.Count} noch unterwegs, keiner länger als {(double)laengsterWeg / Stunde:0.0} h, im Mittel {summeWeg / Math.Max(1, raus) / Stunde:0.0} h"));
         aus.Add(("Niemand steht länger als 20 Minuten im Verkehr oder am Block", laengsterStand * Uhr.TaktMs / 60_000 < 20, $"{laengsterStand * Uhr.TaktMs / 60_000.0:0.0} min ({standort})"));
-        // Auf GitHub teilen sich fremde Aufträge den Prozessor, dort wird die Zeit nur mitgeschrieben
-        bool geteilt = Environment.GetEnvironmentVariable("GITHUB_ACTIONS") != null;
-        aus.Add((geteilt ? "Rechenzeit je Spieltag (nur mitgeschrieben)" : "Rechenzeit unter 200 ms je Spieltag", geteilt || msJeTag < 200, $"{msJeTag:0} ms, auf Stufe 4 {msJeTag / (86_400.0 / 30) / 10:0.000} % eines Kerns"));
-        aus.Add(("Schiffe legen wieder ab", h.Abgefertigt > 100, $"{h.Abgefertigt} Schiffe, Kran wartet {100.0 * h.Kran.Warten / (h.Kran.Warten + h.Kran.Arbeit):0} % der Liegezeit, {h.Stapler.Sum(s => s.Umgestapelt)}-mal umgestapelt, höchstens {meisteImLager} im Lager und {meisteFahrzeuge} Fahrzeuge, {h.Verkehr.Ringe.Sum()} Ringe"));
+        aus.Add(("Woran es am Ende liegt", ursachen.Count > 3, $"{string.Join(", ", ursachen.OrderByDescending(u => u.Value).Take(8).Select(u => $"{u.Key} {100.0 * u.Value / ursachen.Values.Sum():0.#} %"))}; längste Kette {laengsteKette}: {beispiel}"));
+        aus.Add(("Schiffe legen wieder ab", h.Abgefertigt > 100, $"{h.Abgefertigt} Schiffe, die Kräne warten {100.0 * h.Krane.Sum(k => k.Warten) / h.Krane.Sum(k => k.Warten + k.Arbeit):0} % der Liegezeit, {h.Umgestapelt}-mal umgestapelt, höchstens {meisteImLager} im Lager und {meisteFahrzeuge} Fahrzeuge, {h.Verkehr.Ringe.Sum()} Ringe"));
         return aus;
+
+        // Sein Container wurde eben fertig umgestapelt und am Block ist Platz: Dann fährt der Lkw im nächsten Takt los
+        bool DarfGleichRein(Fahrzeug f) => f.Grund == Grund.AufEinlass && h.FindeContainer(Hafen.Bestellt(f)) is { Ort: Ort.Lager } c
+            && h.Verkehr.Fahrzeuge.Count(g => g.Aufgabe == Aufgabe.Holen && g.Block == c.Halter) < plan.LkwJeBlock;
+
+        // Folgt der Wartekette und prüft, dass am Ende eine echte Ursache steht
+        Glied Kette(Sache art, int id)
+        {
+            var kette = Ursachen.Kette(h, art, id);
+            string Text() => string.Join(" > ", kette.Select(g => $"{g.Art} {g.Id} {g.Grund}"));
+            var ende = kette[^1];
+            if (!Ursachen.IstEnde(ende.Grund) || kette.SkipLast(1).Any(g => g.Grund == Grund.Keiner)) Fehler("Jede Kette führt bis zu einer Ursache", Text());
+            // „Unterwegs“ darf nur sein, wer auch wirklich fährt oder im nächsten Augenblick anfährt
+            if (ende is { Art: Sache.Fahrzeug, Grund: Grund.Unterwegs } && h.Verkehr.Finde(ende.Id) is { Tempo: 0, Seit: > 0 } f && welt.Uhr.Takt - f.Seit > 4 && !DarfGleichRein(f)) Fehler("Jede Kette führt bis zu einer Ursache", Text() + " steht aber");
+            string was = $"{ende.Art} {ende.Grund}";
+            ursachen[was] = ursachen.GetValueOrDefault(was) + 1;
+            if (kette.Count > laengsteKette) (laengsteKette, beispiel) = (kette.Count, Text());
+            return ende;
+        }
+    }
+
+    /// <summary>Rechenzeit eines Spieltags mit vollem Betrieb. Grenze aus Etappe 2, seitdem unverändert.</summary>
+    public static List<(string, bool, string)> Rechenzeit()
+    {
+        var welt = Programm.Neu();
+        const int tage = 8;
+        var uhr = new Stopwatch();
+        try
+        {
+            for (int i = 0; i < 12 * Stunde; i++) welt.Schritt(); // warmlaufen
+            uhr.Start();
+            for (int i = 0; i < tage * 24 * Stunde; i++) welt.Schritt();
+        }
+        catch (Exception e) when (e is InvalidOperationException or NullReferenceException) { return [("Rechenzeit lässt sich messen", false, e.Message)]; }
+        double ms = uhr.Elapsed.TotalMilliseconds / tage;
+        // Auf GitHub teilen sich fremde Aufträge den Prozessor, dort wird die Zeit nur mitgeschrieben. Auch die Proben laufen nebeneinander.
+        bool geteilt = Environment.GetEnvironmentVariable("GITHUB_ACTIONS") != null || Environment.GetEnvironmentVariable("PROBELAUF") != null;
+        return [(geteilt ? "Rechenzeit je Spieltag (nur mitgeschrieben)" : "Rechenzeit unter 200 ms je Spieltag", geteilt || ms < 200, $"{ms:0} ms, auf Stufe 4 {ms / (86_400.0 / 30) / 10:0.000} % eines Kerns")];
+    }
+
+    /// <summary>
+    /// Die kluge Regel gegen „nächster freier Platz“, mit denselben Schiffen und denselben Terminen. Verlangt sind 30 % weniger
+    /// (docs/DEMO.md), und zwar bei jedem Startwert. Eingestellt wurden die Gewichte mit 1 bis 8, geprüft wird mit anderen.
+    /// </summary>
+    public static List<(string, bool, string)> Regelvergleich()
+    {
+        const int tage = 15;
+        var werte = new int?[] { null, 11, 12, 13 };
+        var laeufe = werte.SelectMany(w => new[] { Stapelregel.NaechsterPlatz, Stapelregel.Klug }.Select(r => (w, r))).ToArray();
+        var ergebnis = new (long Um, long Raus)[laeufe.Length];
+        System.Threading.Tasks.Parallel.For(0, laeufe.Length, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Math.Clamp(Environment.ProcessorCount / 3, 1, 4) }, i =>
+        {
+            var welt = Programm.Neu(laeufe[i].w, laeufe[i].r);
+            try { for (int t = 0; t < tage * 24 * Stunde; t++) welt.Schritt(); }
+            catch (Exception e) when (e is InvalidOperationException or NullReferenceException) { return; } // null Container heißt durchgefallen
+            ergebnis[i] = (welt.Hafen!.Umgestapelt, welt.Hafen.Ausgeliefert);
+        });
+        var aus = new List<(string, bool, string)>();
+        for (int i = 0; i < werte.Length; i++)
+        {
+            var (einfach, klug) = (ergebnis[2 * i], ergebnis[2 * i + 1]);
+            double a = (double)einfach.Um / Math.Max(1, einfach.Raus), b = (double)klug.Um / Math.Max(1, klug.Raus), weniger = 100 * (1 - b / Math.Max(0.001, a));
+            aus.Add(($"Klug stapelt mindestens 30 % weniger um, {(werte[i] is { } w ? $"Startwert {w}" : "Demohafen")}", einfach.Raus > 5_000 && klug.Raus > 5_000 && weniger >= 30,
+                $"{weniger:0} % weniger, {einfach.Um} gegen {klug.Um} bei {klug.Raus} abgeholten in {tage} Tagen"));
+        }
+        return aus;
+    }
+
+    /// <summary>Punkte entlang der Mittellinie jedes Schiffs. Näher als 26 m (zwei halbe Breiten und 10 m Wasser) dürfen sie sich nie kommen.</summary>
+    private static void Schiffsabstand(Hafen h, Action<string, string> fehler)
+    {
+        var linien = h.Schiffe.Select(s => (s.Id, Punkte: Schiffspunkte(h, s))).ToArray();
+        for (int i = 0; i < linien.Length; i++)
+            for (int k = i + 1; k < linien.Length; k++)
+                if (linien[i].Punkte.Any(p => linien[k].Punkte.Any(q => (p.X - q.X) * (p.X - q.X) + (p.Y - q.Y) * (p.Y - q.Y) < 26.0 * 26.0)))
+                    fehler("Schiffe halten Abstand", $"{linien[i].Id} und {linien[k].Id}");
+    }
+
+    private static List<(double X, double Y)> Schiffspunkte(Hafen h, Schiff s)
+    {
+        var platz = h.Plan.Krane[Math.Max(0, s.Platz)]; // ohne Liegeplatz ist es noch auf dem gemeinsamen Stück
+        double x, y, dx = 1, dy = 0;
+        if (s.Phase is Schiffsphase.Einlauf or Schiffsphase.Auslauf)
+        {
+            var l = s.Phase == Schiffsphase.Einlauf ? platz.Einlauf : platz.Auslauf;
+            var (ox, oy) = l.Ort(s.Stelle);
+            var (rx, ry) = l.Richtung(s.Stelle);
+            (x, y, dx, dy) = (ox / 1000.0, oy / 1000.0, rx / 1000.0, ry / 1000.0);
+        }
+        else
+        {
+            double t = s.Phase switch { Schiffsphase.Heran => (double)s.Ms / h.SeitwaertsMs, Schiffsphase.Ablegen => 1 - (double)s.Ms / h.SeitwaertsMs, _ => 1 }, draussen = platz.Auslauf.Ort(0).Y;
+            (x, y) = (platz.Liegeplatz.X / 1000.0, (draussen + (platz.Liegeplatz.Y - draussen) * Math.Clamp(t, 0, 1)) / 1000.0);
+        }
+        return Enumerable.Range(-5, 11).Select(i => (x + dx * i * h.Plan.SchiffLaenge / 10_000.0, y + dy * i * h.Plan.SchiffLaenge / 10_000.0)).ToList();
     }
 
     private static void Bestand(Hafen h, Action<string, string> fehler)
@@ -99,13 +195,13 @@ internal static class Hafenpruefung
             // Jeder mögliche Halter wird gefragt, genau einer darf ihn haben
             int halter = 0;
             foreach (var s in h.Schiffe) halter += s.Ladung.Count(l => l == c.Id);
-            if (h.Kran.Container == c.Id) halter++;
+            halter += h.Krane.Count(k => k.Container == c.Id);
             halter += h.Verkehr.Fahrzeuge.Count(f => f.Container == c.Id);
             foreach (var s in h.Stapler) if (s.Container == c.Id && s.Phase is Staplerphase.FahrtVoll or Staplerphase.Absetzen && s.Container == c.Id) halter++;
             bool stimmt = c.Ort switch
             {
                 Ort.Schiff => h.FindeSchiff(c.Halter)?.Ladung.Contains(c.Id) == true,
-                Ort.Kran => h.Kran.Container == c.Id,
+                Ort.Kran => h.Krane.Any(k => k.Container == c.Id),
                 Ort.Fahrzeug => h.Verkehr.Finde(c.Halter)?.Container == c.Id,
                 Ort.Stapler => h.Stapler[c.Halter].Container == c.Id,
                 _ => h.ImStapel(c.Halter, c.Bucht, c.Reihe, c.Lage) == c.Id,

@@ -1,0 +1,135 @@
+using System.Collections.Generic;
+
+namespace Portsim.Simulation;
+
+/// <summary>Alles im Hafen, was warten kann und sich anklicken lässt.</summary>
+public enum Sache { Nichts, Container, Fahrzeug, Schiff, Kran, Stapler }
+
+/// <summary>Ein Glied der Kette: Wer steht hier, und warum?</summary>
+public readonly record struct Glied(Sache Art, int Id, Grund Grund);
+
+/// <summary>
+/// Verfolgt eine Wartezeit bis zu ihrer Ursache: Der Lkw wartet auf den Reach Stacker, der gerade für einen anderen arbeitet.
+/// Liest den Hafen nur. Das letzte Glied ist die Ursache, es wartet selbst auf niemanden mehr.
+/// </summary>
+public static class Ursachen
+{
+    /// <summary>Diese Gründe sind ein Ende. Alle anderen zeigen auf jemanden, der im Weg ist.</summary>
+    public static bool IstEnde(Grund g) => g is Grund.Unterwegs or Grund.Arbeitet or Grund.Abfertigung or Grund.AufSchiff or Grund.AufTermin or Grund.KeineArbeit or Grund.LagerVoll or Grund.Wartering;
+
+    public static List<Glied> Kette(Hafen h, Sache art, int id)
+    {
+        var kette = new List<Glied>();
+        while (art != Sache.Nichts)
+        {
+            foreach (var g in kette)
+                if (g.Art == art && g.Id == id)
+                {
+                    kette.Add(new Glied(art, id, Grund.Wartering)); // die Kette schließt sich
+                    return kette;
+                }
+            var (grund, naechster, nr) = art switch
+            {
+                Sache.Container => Container(h, id),
+                Sache.Fahrzeug => Fahrzeug(h, id),
+                Sache.Schiff => Schiff(h, id),
+                Sache.Kran => Kran(h, h.Krane[id]),
+                _ => (h.Stapler[id].Phase == Staplerphase.Bereit ? Grund.KeineArbeit : Grund.Arbeitet, Sache.Nichts, 0),
+            };
+            kette.Add(new Glied(art, id, grund));
+            (art, id) = (naechster, nr);
+        }
+        return kette;
+    }
+
+    private static (Grund, Sache, int) Ende(Grund g) => (g, Sache.Nichts, 0);
+
+    private static (Grund, Sache, int) Container(Hafen h, int id)
+    {
+        if (h.FindeContainer(id) is not { } c) return Ende(Grund.Unterwegs);
+        switch (c.Ort)
+        {
+            case Ort.Schiff:
+                return h.FindeSchiff(c.Halter)!.Phase == Schiffsphase.Loeschen ? (Grund.AufKran, Sache.Kran, h.FindeSchiff(c.Halter)!.Platz) : (Grund.AufSchiff, Sache.Schiff, c.Halter);
+            case Ort.Kran:
+                foreach (var k in h.Krane) if (k.Container == id) return (Grund.AufKran, Sache.Kran, k.Nr);
+                return Ende(Grund.Arbeitet);
+            case Ort.Fahrzeug:
+                return Fahrzeug(h, c.Halter);
+            case Ort.Stapler:
+                return Ende(Grund.Arbeitet);
+            default:
+                foreach (var f in h.Verkehr.Fahrzeuge) if (Hafen.Bestellt(f) == id) return (Grund.AufLkw, Sache.Fahrzeug, f.Id);
+                return Ende(Grund.AufTermin);
+        }
+    }
+
+    private static (Grund, Sache, int) Fahrzeug(Hafen h, int id)
+    {
+        var f = h.Verkehr.Finde(id);
+        if (f == null || f.Tempo > 0) return Ende(Grund.Unterwegs);
+        if (f.WartetAuf != 0) return (f.Grund, Sache.Fahrzeug, f.WartetAuf);
+        switch (f.Grund)
+        {
+            case Grund.AufKran:
+                return (Grund.AufKran, Sache.Kran, f.Kran);
+            case Grund.AufSchiff:
+                return Erwartet(h, f.Kran) is { } s ? (Grund.AufSchiff, Sache.Schiff, s.Id) : Ende(Grund.AufSchiff);
+            case Grund.AufStapler:
+                return (Grund.AufStapler, Sache.Stapler, f.Block);
+            case Grund.Abfertigung:
+                return Ende(Grund.Abfertigung);
+            case Grund.AufEinlass:
+                var c = h.FindeContainer(Hafen.Bestellt(f))!;
+                if (c.Ort != Ort.Lager) return (Grund.AufStapler, Sache.Stapler, c.Halter); // wird gerade umgestapelt
+                Fahrzeug? drin = null; // wer am längsten vor dem Block steht
+                foreach (var g in h.Verkehr.Fahrzeuge)
+                    if (g.Aufgabe == Aufgabe.Holen && g.Block == c.Halter && (drin == null || (g.Seit > 0 && (drin.Seit == 0 || g.Seit < drin.Seit)))) drin = g;
+                return drin != null ? (Grund.AufEinlass, Sache.Fahrzeug, drin.Id) : Ende(Grund.Unterwegs);
+            default:
+                return Ende(Grund.Unterwegs); // fährt im nächsten Augenblick an
+        }
+    }
+
+    /// <summary>Das Schiff, das als Nächstes an diesen Kran kommt.</summary>
+    private static Schiff? Erwartet(Hafen h, int kran)
+    {
+        foreach (var s in h.Schiffe) if (s.Platz == kran && s.Phase < Schiffsphase.Losmachen) return s;
+        return null;
+    }
+
+    private static (Grund, Sache, int) Schiff(Hafen h, int id)
+    {
+        if (h.FindeSchiff(id) is not { } s) return Ende(Grund.Unterwegs);
+        if (s.Phase == Schiffsphase.Loeschen) return (Grund.AufKran, Sache.Kran, s.Platz);
+        if (s.WartetAuf != 0) return (s.Grund, Sache.Schiff, s.WartetAuf);
+        if (s.Grund == Grund.LiegeplatzBesetzt)
+        {
+            Schiff? bald = null; // das am Kai, das voraussichtlich zuerst fertig ist
+            foreach (var g in h.Schiffe)
+                if (g.Platz >= 0 && g.Phase != Schiffsphase.Auslauf && (bald == null || g.Phase > bald.Phase || (g.Phase == bald.Phase && g.Ladung.Count < bald.Ladung.Count))) bald = g;
+            if (bald != null) return (Grund.LiegeplatzBesetzt, Sache.Schiff, bald.Id);
+        }
+        return Ende(s.Phase is Schiffsphase.Festmachen or Schiffsphase.Losmachen ? Grund.Arbeitet : Grund.Unterwegs);
+    }
+
+    private static (Grund, Sache, int) Kran(Hafen h, Kran k)
+    {
+        if (k.Grund == Grund.LagerVoll) return Ende(Grund.LagerVoll);
+        if (k.Phase == Kranphase.Bereit) return Erwartet(h, k.Nr) is { Phase: not Schiffsphase.Loeschen } s ? (Grund.AufSchiff, Sache.Schiff, s.Id) : Ende(Grund.AufSchiff);
+        if (k.Phase != Kranphase.UeberFahrzeug) return Ende(Grund.Arbeitet);
+        // Die nächste leere Zugmaschine. Ist keine zugeteilt, dann die, die am längsten noch beladen steht.
+        Fahrzeug? z = null;
+        long weit = long.MaxValue;
+        foreach (var f in h.Verkehr.Fahrzeuge)
+        {
+            if (f.Aufgabe != Aufgabe.ZumKran || f.Kran != k.Nr) continue;
+            long w = h.Verkehr.Netz.Fahrzeit(f.Spuren[0], h.Plan.Krane[k.Nr].Spur) - f.Stelle / 1000;
+            if (w < weit) (weit, z) = (w, f);
+        }
+        if (z == null)
+            foreach (var f in h.Verkehr.Fahrzeuge)
+                if (f.Aufgabe == Aufgabe.ZumLager && (z == null || (f.Seit > 0 && (z.Seit == 0 || f.Seit < z.Seit)))) z = f;
+        return z != null ? (Grund.AufZugmaschine, Sache.Fahrzeug, z.Id) : Ende(Grund.Unterwegs);
+    }
+}

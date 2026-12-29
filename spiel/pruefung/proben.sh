@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Prüft die Prüfungen: Baut absichtlich je einen Fehler ein. Jeder muss auffallen, und zwar aus dem richtigen Grund.
 set -u
+export PROBELAUF=1 # die Proben laufen nebeneinander, ihre Rechenzeit sagt nichts
 hier="$(cd "$(dirname "$0")/.." && pwd)"
 fehler=0
 probe() { # Name, erwarteter Text
@@ -24,6 +25,8 @@ probe Vergessen "FEHLER .*Speichern" & b=$!
 probe Tempo "FEHLER .*Stufe [34]: gleich wie Stufe 1" & c=$!
 probe Verschwinden "FEHLER (Kein Container verschwindet|Die Simulation bricht ab)" & d=$!
 probe Kreuzung "FEHLER (Nie zwei auf Wegen|Fahrzeuge berühren|Enges Netz: kein Zusammenstoß)" & e=$!
-for p in $a $b $c $d $e; do wait "$p" || fehler=1; done
+probe Grund "FEHLER Jede (Wartezeit hat einen Grund|Kette führt bis zu einer Ursache)" & f=$!
+probe Planung "FEHLER Klug stapelt mindestens 30 % weniger um" & g=$!
+for p in $a $b $c $d $e $f $g; do wait "$p" || fehler=1; done
 [ $fehler -eq 0 ] && echo "ALLE PROBEN BESTANDEN"
 exit $fehler

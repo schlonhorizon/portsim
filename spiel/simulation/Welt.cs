@@ -79,6 +79,11 @@ public sealed class Welt
                 if (!Uhr.MonatErlaubt(b.Wert)) return "Ein Monat hat 1 bis 31 Tage.";
                 Uhr.SetzeTageJeMonat(b.Wert);
                 return "";
+            case BefehlArt.StapelregelSetzen:
+                if (b.Wert is not ((int)Stapelregel.NaechsterPlatz or (int)Stapelregel.Klug)) return "Diese Stapelregel gibt es nicht.";
+                if (Hafen == null) return "Hier gibt es noch kein Lager.";
+                Hafen.SetzeRegel((Stapelregel)b.Wert);
+                return "";
             default:
                 return "Unbekannter Befehl.";
         }

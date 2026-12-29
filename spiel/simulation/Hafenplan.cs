@@ -25,6 +25,12 @@ public readonly record struct Block(string Name, int Spur, int Seite, int Fahrsp
     public int Plaetze => Buchten * Reihen * Lagen;
 }
 
+/// <summary>Ein Liegeplatz mit seinem Kran.</summary>
+/// <param name="Spur">Fahrspur, auf der die Zugmaschinen unter dem Kran halten.</param>
+/// <param name="Einlauf">Weg der Schiffsmitte von der offenen See bis neben den Liegeplatz.</param>
+/// <param name="Auslauf">Weg von dort wieder hinaus.</param>
+public sealed record Kranplatz((int X, int Y) Ort, int Spur, (int X, int Y) Uebergabe, (int X, int Y) Liegeplatz, Linie Einlauf, Linie Auslauf);
+
 /// <summary>Der fertige Hafen aus inhalte/haefen. Alles in mm, mm/s und ms. Steht während des Spiels fest.</summary>
 public sealed class Hafenplan
 {
@@ -37,27 +43,26 @@ public sealed class Hafenplan
     public (int X, int Y) KaiBis { get; private init; }
     public Netz Netz { get; private init; } = null!;
     public Fahrzeugart[] Arten { get; private init; } = [];
-    public int Zugmaschinen { get; private init; }
+    /// <summary>Wo die Zugmaschinen zu Beginn stehen.</summary>
+    public (int Spur, int Stelle)[] Zugmaschinen { get; private init; } = [];
+    public int Startwert { get; private init; }
+    public Stapelregel Regel { get; private init; }
+    /// <summary>So viele Container stehen zu Beginn schon im Lager.</summary>
+    public int Bestand { get; private init; }
 
     public int TorSpur { get; private init; }
     public int TorHalt { get; private init; }
     public int TorMs { get; private init; }
     public int LkwJeBlock { get; private init; }
 
-    public (int X, int Y) Kran { get; private init; }
-    public int KranSpur { get; private init; }
-    public (int X, int Y) KranUebergabe { get; private init; }
+    public Kranplatz[] Krane { get; private init; } = [];
 
     public Block[] Bloecke { get; private init; } = [];
     public int Reserve { get; private init; }
 
-    /// <summary>Weg der Schiffsmitte von der offenen See bis neben den Liegeplatz und von dort wieder hinaus.</summary>
-    public Linie Einlauf { get; private init; } = null!;
-    public Linie Auslauf { get; private init; } = null!;
     /// <summary>Ab dieser Stelle des Einlaufs gilt langsame Fahrt.</summary>
     public int LangsamAb { get; private init; }
     public int Warteplatz { get; private init; }
-    public (int X, int Y) Liegeplatz { get; private init; }
 
     public int SchiffLaenge { get; private init; }
     public int SchiffBreite { get; private init; }
@@ -73,14 +78,19 @@ public sealed class Hafenplan
     public int StreuungMs { get; private init; }
     public int ContainerVon { get; private init; }
     public int ContainerBis { get; private init; }
-    public int LagerVonMs { get; private init; }
-    public int LagerBisMs { get; private init; }
+    /// <summary>Zeit vom Erscheinen des Schiffs bis zum angemeldeten Abholtermin.</summary>
+    public int AbholungVonMs { get; private init; }
+    public int AbholungBisMs { get; private init; }
+    /// <summary>So viel früher oder später als angemeldet fährt der Lkw wirklich los.</summary>
+    public int AbweichungMs { get; private init; }
 
     /// <summary>Straßen ohne Weiterfahrt: Hier kommen Lkw auf die Karte und verlassen sie.</summary>
     public int[] Zufahrten { get; private init; } = [];
     public int[] Ausfahrten { get; private init; } = [];
 
-    public static Hafenplan Lies(string json)
+    /// <param name="startwert">Anderer Anfang für den Zufall, für Vergleiche.</param>
+    /// <param name="regel">Andere Stapelregel als in der Datei, für Vergleiche.</param>
+    public static Hafenplan Lies(string json, int? startwert = null, Stapelregel? regel = null)
     {
         using var d = JsonDocument.Parse(json);
         var w = d.RootElement;
@@ -116,23 +126,30 @@ public sealed class Hafenplan
 
         var kai = w.GetProperty("kai");
         var tor = w.GetProperty("tor");
-        var kran = w.GetProperty("kran");
         var weg = w.GetProperty("schiffsweg");
         var schiff = w.GetProperty("schiff");
         var plan = w.GetProperty("fahrplan");
-        var kranSpur = Spur(kran.GetProperty("strasse"));
 
         var start = Punkt(weg.GetProperty("start"));
-        var platz = Punkt(weg.GetProperty("liegeplatz"));
         int bogenY = Mm(weg.GetProperty("bogen_ab_y")), linieY = Mm(weg.GetProperty("liegelinie_y")), endeX = Mm(weg.GetProperty("ende_x"));
         int radius = linieY - bogenY;
         (int, int) nord = (0, 1000), ost = (1000, 0), sued = (0, -1000);
-        var ein = new List<(int, int)> { start };
-        ein.AddRange(Linie.Bogen((start.X, bogenY), nord, (start.X + radius, linieY), ost, radius * 552 / 1000, 32));
-        ein.Add((platz.X, linieY));
-        var aus = new List<(int, int)> { (platz.X, linieY) };
-        aus.AddRange(Linie.Bogen((endeX - radius, linieY), ost, (endeX, bogenY), sued, radius * 552 / 1000, 32));
-        aus.Add((endeX, start.Y));
+        var krane = new List<Kranplatz>();
+        foreach (var kran in w.GetProperty("krane").EnumerateArray())
+        {
+            var platz = Punkt(kran.GetProperty("liegeplatz"));
+            var spur = Spur(kran.GetProperty("strasse"));
+            if (platz.X < start.X + radius || platz.X > endeX - radius) throw new InvalidDataException("Liegeplatz liegt neben dem geraden Stück des Schiffswegs");
+            var ein = new List<(int, int)> { start };
+            ein.AddRange(Linie.Bogen((start.X, bogenY), nord, (start.X + radius, linieY), ost, radius * 552 / 1000, 32));
+            ein.Add((platz.X, linieY));
+            var aus = new List<(int, int)> { (platz.X, linieY) };
+            aus.AddRange(Linie.Bogen((endeX - radius, linieY), ost, (endeX, bogenY), sued, radius * 552 / 1000, 32));
+            aus.Add((endeX, start.Y));
+            krane.Add(new Kranplatz(Punkt(kran.GetProperty("ort")), spur.Id, (platz.X, spur.Linie.Ort(0).Y), platz, new Linie(ein), new Linie(aus)));
+        }
+        var zugmaschinen = new List<(int, int)>();
+        foreach (var z in w.GetProperty("zugmaschinen").EnumerateArray()) zugmaschinen.Add((Spur(z.GetProperty("strasse")).Id, Mm(z.GetProperty("stelle"))));
 
         var zu = new List<int>();
         var raus = new List<int>();
@@ -148,19 +165,22 @@ public sealed class Hafenplan
         return new Hafenplan
         {
             Gelaende = gelaende, KaiVon = Punkt(kai.GetProperty("von")), KaiBis = Punkt(kai.GetProperty("bis")),
-            Netz = netz, Arten = [.. arten], Zugmaschinen = w.GetProperty("zugmaschinen").GetInt32(),
+            Netz = netz, Arten = [.. arten], Zugmaschinen = [.. zugmaschinen], Bestand = w.GetProperty("bestand").GetInt32(),
+            Startwert = startwert ?? w.GetProperty("zufall").GetInt32(),
+            Regel = regel ?? (w.GetProperty("stapelregel").GetString() switch { "klug" => Stapelregel.Klug, "naechster_platz" => Stapelregel.NaechsterPlatz, var r => throw new InvalidDataException($"Unbekannte Stapelregel {r}") }),
             TorSpur = Spur(tor.GetProperty("strasse")).Id, TorHalt = Mm(tor.GetProperty("halt")), TorMs = tor.GetProperty("abfertigung_s").GetInt32() * 1000,
             LkwJeBlock = tor.GetProperty("lkw_je_block").GetInt32(),
-            Kran = Punkt(kran.GetProperty("ort")), KranSpur = kranSpur.Id, KranUebergabe = (Mm(kran.GetProperty("uebergabe_x")), kranSpur.Linie.Ort(0).Y),
+            Krane = [.. krane],
             Bloecke = [.. bloecke], Reserve = w.GetProperty("umstapelreserve").GetInt32(),
-            Einlauf = new Linie(ein), Auslauf = new Linie(aus), LangsamAb = bogenY - start.Y, Warteplatz = Mm(weg.GetProperty("warteplatz_y")) - start.Y, Liegeplatz = platz,
+            LangsamAb = bogenY - start.Y, Warteplatz = Mm(weg.GetProperty("warteplatz_y")) - start.Y,
             SchiffLaenge = Mm(schiff.GetProperty("laenge")), SchiffBreite = Mm(schiff.GetProperty("breite")), Tiefgang = Mm(schiff.GetProperty("tiefgang")),
             Schiffsnamen = [.. Namen(schiff.GetProperty("namen"))],
             SchiffBuchten = schiff.GetProperty("buchten").GetInt32(), SchiffReihen = schiff.GetProperty("reihen").GetInt32(), SchiffLagen = schiff.GetProperty("lagen").GetInt32(),
             SchiffErsteBucht = Mm(schiff.GetProperty("erste_bucht")), SchiffBuchtabstand = Mm(schiff.GetProperty("buchtabstand")),
-            FahrplanMs = plan.GetProperty("abstand_h").GetInt32() * 3_600_000, StreuungMs = plan.GetProperty("streuung_min").GetInt32() * 60_000,
+            FahrplanMs = plan.GetProperty("abstand_min").GetInt32() * 60_000, StreuungMs = plan.GetProperty("streuung_min").GetInt32() * 60_000,
             ContainerVon = plan.GetProperty("container_von").GetInt32(), ContainerBis = plan.GetProperty("container_bis").GetInt32(),
-            LagerVonMs = plan.GetProperty("lagerdauer_h_von").GetInt32() * 3_600_000, LagerBisMs = plan.GetProperty("lagerdauer_h_bis").GetInt32() * 3_600_000,
+            AbholungVonMs = plan.GetProperty("abholung_h_von").GetInt32() * 3_600_000, AbholungBisMs = plan.GetProperty("abholung_h_bis").GetInt32() * 3_600_000,
+            AbweichungMs = plan.GetProperty("abweichung_min").GetInt32() * 60_000,
             Zufahrten = [.. zu], Ausfahrten = [.. raus],
         };
     }

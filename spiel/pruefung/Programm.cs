@@ -54,7 +54,8 @@ internal static class Programm
     }
 
     private static string Inhalt(string datei) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "inhalte", datei));
-    internal static Hafenplan Plan() => Hafenplan.Lies(Inhalt("haefen/demo.json"));
+    internal static Hafenplan Plan(int? startwert = null, Stapelregel? regel = null) => Hafenplan.Lies(Inhalt("haefen/demo.json"), startwert, regel);
+    internal static Welt Neu(int? startwert, Stapelregel regel) => new(Einstellungen.Lies(Inhalt("einstellungen.json")), Karte.Lies(Inhalt("karten/demo.json")), Plan(startwert, regel));
     internal static Welt Neu(string karte = "demo") => new(Einstellungen.Lies(Inhalt("einstellungen.json")), Karte.Lies(Inhalt($"karten/{karte}.json")), Plan());
     private static Welt Leer(string karte = "demo") => new(Einstellungen.Lies(Inhalt("einstellungen.json")), Karte.Lies(Inhalt($"karten/{karte}.json")));
 
@@ -64,6 +65,8 @@ internal static class Programm
         (0, () => new Befehl(BefehlArt.HafenBenennen, text: "Probehafen")),
         (5 * 24 * TakteJeStunde + 17, () => new Befehl(BefehlArt.UhrenabstandSetzen, 3)),
         (5 * 24 * TakteJeStunde + 17, () => new Befehl(BefehlArt.UhrenabstandSetzen, 2)),
+        (12 * 24 * TakteJeStunde + 333, () => new Befehl(BefehlArt.StapelregelSetzen, (int)Stapelregel.NaechsterPlatz)),
+        (14 * 24 * TakteJeStunde, () => new Befehl(BefehlArt.StapelregelSetzen, (int)Stapelregel.Klug)),
         (40 * 24 * TakteJeStunde + 901, () => new Befehl(BefehlArt.MonatslaengeSetzen, 3)),
         (41 * 24 * TakteJeStunde, () => new Befehl(BefehlArt.UhrenabstandSetzen, 0)),
         (90 * 24 * TakteJeStunde + 5, () => new Befehl(BefehlArt.HafenBenennen, text: "Größerer Hafen", spieler: 2)),
@@ -138,8 +141,9 @@ internal static class Programm
         Kartenpruefung();
         Befehlspruefung();
         Dateipruefung();
+        foreach (var (was, gut, mehr) in Hafenpruefung.Rechenzeit()) Pruefe(was, gut, mehr); // allein, solange sonst nichts rechnet
         // Unabhängige Teile gleichzeitig, jeder sammelt seine Zeilen für sich
-        var teile = new Func<List<(string, bool, string)>>[] { Hafenpruefung.DreissigTage, Hafenpruefung.EngesNetz };
+        var teile = new Func<List<(string, bool, string)>>[] { Hafenpruefung.DreissigTage, Hafenpruefung.Regelvergleich, Hafenpruefung.EngesNetz };
         var fertig = teile.Select(t => Task.Run(t)).ToArray();
         Laeufe(ordner);
         foreach (var t in fertig) foreach (var (was, gut, mehr) in t.Result) Pruefe(was, gut, mehr);
@@ -174,9 +178,10 @@ internal static class Programm
         welt.Gib(new Befehl(BefehlArt.HafenBenennen, text: new string('x', 41)));
         welt.Gib(new Befehl(BefehlArt.UhrenabstandSetzen, 0));
         welt.Gib(new Befehl(BefehlArt.MonatslaengeSetzen, 32));
+        welt.Gib(new Befehl(BefehlArt.StapelregelSetzen, 7));
         welt.Gib(new Befehl((BefehlArt)999));
         welt.FuehreAus();
-        Pruefe("Ungültige Befehle ändern nichts und nennen einen Grund", antworten.Count == 5 && antworten.All(r => !r.Geklappt) && welt.Pruefe().Gesamt == vorher);
+        Pruefe("Ungültige Befehle ändern nichts und nennen einen Grund", antworten.Count == 6 && antworten.All(r => !r.Geklappt) && welt.Pruefe().Gesamt == vorher);
         welt.Gib(new Befehl(BefehlArt.HafenBenennen, text: " Neuhafen "));
         welt.FuehreAus();
         Pruefe("Befehle wirken auch in der Pause", welt.HafenName == "Neuhafen" && welt.Uhr.Takt == 0);

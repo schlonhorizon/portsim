@@ -7,9 +7,6 @@ using Container = Portsim.Simulation.Container;
 
 namespace Portsim.Bild;
 
-/// <summary>Was sich anklicken lässt.</summary>
-public enum Sache { Nichts, Container, Fahrzeug, Schiff, Kran, Stapler }
-
 /// <summary>Zeichnet alles, was sich im Hafen bewegt. Mischt dafür zwischen der Haltung vor und nach dem letzten Takt.</summary>
 public partial class Hafenbild : Node3D
 {
@@ -24,6 +21,7 @@ public partial class Hafenbild : Node3D
     private static readonly Color[] Rumpffarben = [new(0.13f, 0.24f, 0.38f), new(0.18f, 0.34f, 0.30f), new(0.42f, 0.18f, 0.14f)];
 
     private sealed record Wagen(Node3D Kopf, Node3D Anhaenger, SpotLight3D Licht);
+    private sealed record Kranbild(Node3D Oben, Node3D Arm, Node3D Rahmen, MeshInstance3D[] Seile, Node3D Leinen);
     private sealed record Geraet(Node3D Wagen, Node3D Aussen, Node3D Innen, Node3D Rahmen, SpotLight3D Licht);
 
     private readonly Dictionary<int, Wagen> _wagen = new();
@@ -33,8 +31,8 @@ public partial class Hafenbild : Node3D
     private readonly MultiMesh _container = new() { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, UseCustomData = true };
     private Haltung _vorher = new(), _jetzt = new();
     private Hafenbau? _bau;
-    private Node3D _kranOben = null!, _kranArm = null!, _kranRahmen = null!, _leinen = null!, _pfeil = null!;
-    private MeshInstance3D[] _seile = [];
+    private readonly List<Kranbild> _krane = new();
+    private Node3D _pfeil = null!;
     private readonly ShaderMaterial _lack = Hafenbau.Stoff("lack"), _leuchte = Hafenbau.Stoff("leuchte");
     private ArrayMesh _zugKopf = null!, _zugHinten = null!, _lkwHinten = null!, _schiffsnetz = null!;
     private ArrayMesh[] _lkwKopf = [], _rumpf = [];
@@ -63,17 +61,8 @@ public partial class Hafenbild : Node3D
         _rumpf = Rumpffarben.Select(f => Netz(b => Modelle.Schiff(b, h.Plan.SchiffLaenge / 1000f, h.Plan.SchiffBreite / 1000f, f))).ToArray();
         _schiffsnetz = Netz(Modelle.Greifrahmen);
 
-        var kran = new Node3D { Position = Haltung.Aussen(welt.Karte, h.Plan.Kran.X, h.Plan.Kran.Y) with { Y = Hafen.Kaihoehe / 1000f + 0.02f } };
-        AddChild(kran);
-        kran.AddChild(Teil(Netz(Modelle.KranUnten)));
-        kran.AddChild(_kranOben = Teil(Netz(Modelle.KranOben)));
-        _kranOben.AddChild(_kranArm = Teil(Netz(Modelle.KranAuslegerNetz)));
-        _kranArm.Position = new Vector3(0, Modelle.KranDrehpunkt, 0);
-        AddChild(_kranRahmen = Teil(_schiffsnetz));
-        _seile = Enumerable.Range(0, 3).Select(i => new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.07f, 0.07f, 1) }, MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.05f, 0.05f, 0.05f), Roughness = 0.8f } }).ToArray();
-        foreach (var s in _seile) AddChild(s);
-        // Ein Strahler am Turm auf die Übergabe, einer am Ausleger auf das Schiff
-        Lampe(_kranOben, new Vector3(0, 18.2f, -1.4f), -52, 70, 34, 22);
+        ArrayMesh kranUnten = Netz(Modelle.KranUnten), kranOben = Netz(Modelle.KranOben), kranArm = Netz(Modelle.KranAuslegerNetz);
+        foreach (var platz in h.Plan.Krane) _krane.Add(BaueKran(welt, h, platz, kranUnten, kranOben, kranArm));
 
         foreach (var _ in h.Stapler)
         {
@@ -84,17 +73,6 @@ public partial class Hafenbild : Node3D
             _stapler.Add(new Geraet(wagen, aussen, innen, rahmen, Lampe(wagen, new Vector3(0, 4.2f, -0.6f), -24, 40, 42, 9)));
         }
 
-        // Vier Leinen vom Schiff zu den Pollern
-        var l = new Bauer();
-        float halb = h.Plan.SchiffLaenge / 2000f, seite = h.Plan.SchiffBreite / 2000f;
-        Vector3 platz = welt.Karte.Ort(h.Plan.Liegeplatz.X, h.Plan.Liegeplatz.Y, 0), kai = welt.Karte.Ort(h.Plan.KaiVon.X, h.Plan.KaiVon.Y + 1400, Hafen.Kaihoehe / 1000f + 0.5f);
-        foreach (var (von, poller, hoch) in new[] { (halb - 7, 4.5f, 5.0f), (halb - 9, -13f, 4.6f), (-halb + 3, -4f, 3.2f), (-halb + 5, 14f, 3.2f) })
-        {
-            float ziel = kai.X + 7.5f + Mathf.Round((platz.X + von + poller - kai.X - 7.5f) / 15) * 15;
-            l.Strebe(new Vector3(platz.X + von, hoch, platz.Z - seite * (von > 0 ? 0.55f : 0.8f)), new Vector3(ziel, kai.Y, kai.Z), 0.08f, new Color(0.72f, 0.69f, 0.58f));
-        }
-        AddChild(_leinen = Teil(l.Netz(_lack)));
-
         // Zeiger über dem Angeklickten
         var pfeil = new Bauer();
         pfeil.Walze(Vector3.Zero, new Vector3(0, 1.5f, 0), 0f, 0.62f, new Color(0.95f, 0.72f, 0.24f), 4);
@@ -104,6 +82,35 @@ public partial class Hafenbild : Node3D
             CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Visible = false,
         });
         Springe(welt);
+    }
+
+    private Kranbild BaueKran(Welt welt, Hafen h, Kranplatz p, Mesh unten, Mesh oben, Mesh arm)
+    {
+        var fuss = new Node3D { Position = Haltung.Aussen(welt.Karte, p.Ort.X, p.Ort.Y) with { Y = Hafen.Kaihoehe / 1000f + 0.02f } };
+        AddChild(fuss);
+        fuss.AddChild(Teil(unten));
+        Node3D o = Teil(oben), a = Teil(arm), rahmen = Teil(_schiffsnetz);
+        fuss.AddChild(o);
+        o.AddChild(a);
+        a.Position = new Vector3(0, Modelle.KranDrehpunkt, 0);
+        AddChild(rahmen);
+        var seile = Enumerable.Range(0, 3).Select(i => new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.07f, 0.07f, 1) }, MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.05f, 0.05f, 0.05f), Roughness = 0.8f } }).ToArray();
+        foreach (var s in seile) AddChild(s);
+        // Ein Strahler am Turm auf die Übergabe, einer am Ausleger auf das Schiff
+        Lampe(o, new Vector3(0, 18.2f, -1.4f), -52, 70, 34, 22);
+
+        // Vier Leinen vom Schiff zu den Pollern
+        var l = new Bauer();
+        float halb = h.Plan.SchiffLaenge / 2000f, seite = h.Plan.SchiffBreite / 2000f;
+        Vector3 platz = welt.Karte.Ort(p.Liegeplatz.X, p.Liegeplatz.Y, 0), kai = welt.Karte.Ort(h.Plan.KaiVon.X, h.Plan.KaiVon.Y + 1400, Hafen.Kaihoehe / 1000f + 0.5f);
+        foreach (var (von, poller, hoch) in new[] { (halb - 7, 4.5f, 5.0f), (halb - 9, -13f, 4.6f), (-halb + 3, -4f, 3.2f), (-halb + 5, 14f, 3.2f) })
+        {
+            float ziel = kai.X + 7.5f + Mathf.Round((platz.X + von + poller - kai.X - 7.5f) / 15) * 15;
+            l.Strebe(new Vector3(platz.X + von, hoch, platz.Z - seite * (von > 0 ? 0.55f : 0.8f)), new Vector3(ziel, kai.Y, kai.Z), 0.08f, new Color(0.72f, 0.69f, 0.58f));
+        }
+        var leinen = Teil(l.Netz(_lack));
+        AddChild(leinen);
+        return new Kranbild(o, a, rahmen, seile, leinen);
     }
 
     private ArrayMesh Netz(Action<Bauer> bau)
@@ -157,7 +164,7 @@ public partial class Hafenbild : Node3D
         ZeigeContainer(h);
         ZeigeFahrzeuge(h);
         ZeigeSchiffe(h);
-        ZeigeKran(h);
+        for (int i = 0; i < _krane.Count; i++) ZeigeKran(h, i);
         for (int i = 0; i < _stapler.Count; i++) ZeigeStapler(i);
         int torSpur = h.Plan.TorSpur, halt = h.Plan.TorHalt;
         bool auf = h.Verkehr.Fahrzeuge.Any(f => f.Tempo > 0 && (f.Spuren[0] == torSpur && f.Stelle > halt + 50 && f.Stelle < halt + 19_000));
@@ -216,7 +223,7 @@ public partial class Hafenbild : Node3D
             _schiffe[id].QueueFree();
             _schiffe.Remove(id);
         }
-        bool fest = false;
+        foreach (var k in _krane) k.Leinen.Visible = false;
         foreach (var s in h.Schiffe)
         {
             if (!_schiffe.TryGetValue(s.Id, out var k))
@@ -226,26 +233,26 @@ public partial class Hafenbild : Node3D
                 Lampe(k, new Vector3(0, 15.5f, h.Plan.SchiffLaenge / 2000f - 17), -17, 85, 38, 9);
             }
             k.Transform = Mische(_vorher.Schiffe, s.Id, _jetzt.Schiffe[s.Id]).Lage;
-            fest |= s.Phase is Schiffsphase.Loeschen || s.Phase == Schiffsphase.Festmachen && s.Ms > 120_000 || s.Phase == Schiffsphase.Losmachen && s.Ms < 120_000;
+            if (s.Phase is Schiffsphase.Loeschen || s.Phase == Schiffsphase.Festmachen && s.Ms > 120_000 || s.Phase == Schiffsphase.Losmachen && s.Ms < 120_000) _krane[s.Platz].Leinen.Visible = true;
         }
-        _leinen.Visible = fest;
     }
 
-    private void ZeigeKran(Hafen h)
+    private void ZeigeKran(Hafen h, int nr)
     {
-        var (a, b) = (_vorher.Kran, _jetzt.Kran);
+        var bild = _krane[nr];
+        var (a, b) = (_vorher.Krane[nr], _jetzt.Krane[nr]);
         var k = (Winkel: Mathf.Lerp(a.Winkel, b.Winkel, _anteil), Aus: Mathf.Lerp(a.Aus, b.Aus, _anteil), Hoch: Mathf.Lerp(a.Hoch, b.Hoch, _anteil));
-        _kranOben.Rotation = new Vector3(0, k.Winkel - Mathf.Pi / 2, 0);
+        bild.Oben.Rotation = new Vector3(0, k.Winkel - Mathf.Pi / 2, 0);
         float neigung = Mathf.Acos(Mathf.Clamp(k.Aus / Modelle.KranAusleger, 0, 0.999f));
-        _kranArm.Rotation = new Vector3(neigung, 0, 0);
-        var last = Haltung.AmHaken(_welt.Karte, h, k);
+        bild.Arm.Rotation = new Vector3(neigung, 0, 0);
+        var last = Haltung.AmHaken(_welt.Karte, h.Plan.Krane[nr], k);
         var rahmen = last.Ort + Vector3.Up * (Container.Hoehe / 2000f);
-        _kranRahmen.Position = rahmen;
-        var spitze = _kranArm.GlobalTransform * new Vector3(0, -0.5f, -Modelle.KranAusleger);
-        var turm = _kranOben.GlobalTransform * new Vector3(0, 25.8f, 0.5f);
-        Spanne(_seile[0], spitze + Vector3.Right * 0.4f, rahmen + new Vector3(0.6f, 1.05f, 0));
-        Spanne(_seile[1], spitze + Vector3.Left * 0.4f, rahmen + new Vector3(-0.6f, 1.05f, 0));
-        Spanne(_seile[2], turm, _kranArm.GlobalTransform * new Vector3(0, 0.6f, -Modelle.KranAusleger * 0.72f));
+        bild.Rahmen.Position = rahmen;
+        var spitze = bild.Arm.GlobalTransform * new Vector3(0, -0.5f, -Modelle.KranAusleger);
+        var turm = bild.Oben.GlobalTransform * new Vector3(0, 25.8f, 0.5f);
+        Spanne(bild.Seile[0], spitze + Vector3.Right * 0.4f, rahmen + new Vector3(0.6f, 1.05f, 0));
+        Spanne(bild.Seile[1], spitze + Vector3.Left * 0.4f, rahmen + new Vector3(-0.6f, 1.05f, 0));
+        Spanne(bild.Seile[2], turm, bild.Arm.GlobalTransform * new Vector3(0, 0.6f, -Modelle.KranAusleger * 0.72f));
     }
 
     private static void Spanne(Node3D seil, Vector3 a, Vector3 b)
@@ -282,8 +289,8 @@ public partial class Hafenbild : Node3D
                 return (w.Kopf.Transform.TranslatedLocal(new Vector3(0, 1.9f, 1.2f)), new Vector3(1.3f, 1.9f, 2.7f));
             case Sache.Schiff when _schiffe.TryGetValue(was.Id, out var s):
                 return (s.Transform.TranslatedLocal(new Vector3(0, 4, 0)), new Vector3(_welt.Hafen!.Plan.SchiffBreite / 2000f, 5, _welt.Hafen.Plan.SchiffLaenge / 2000f));
-            case Sache.Kran:
-                return (_kranOben.GlobalTransform.TranslatedLocal(new Vector3(0, 11, 2)), new Vector3(3.5f, 13, 6));
+            case Sache.Kran when was.Id < _krane.Count:
+                return (_krane[was.Id].Oben.GlobalTransform.TranslatedLocal(new Vector3(0, 11, 2)), new Vector3(3.5f, 13, 6));
             case Sache.Stapler when was.Id < _stapler.Count:
                 return (_stapler[was.Id].Wagen.Transform.TranslatedLocal(new Vector3(0, 2.2f, 0.2f)), new Vector3(2.2f, 2.2f, 4.6f));
             default:
@@ -297,7 +304,7 @@ public partial class Hafenbild : Node3D
         foreach (var c in h.Container) yield return (Sache.Container, c.Id);
         foreach (var f in h.Verkehr.Fahrzeuge) yield return (Sache.Fahrzeug, f.Id);
         for (int i = 0; i < _stapler.Count; i++) yield return (Sache.Stapler, i);
-        yield return (Sache.Kran, 0);
+        for (int i = 0; i < _krane.Count; i++) yield return (Sache.Kran, i);
         foreach (var s in h.Schiffe) yield return (Sache.Schiff, s.Id);
     }
 

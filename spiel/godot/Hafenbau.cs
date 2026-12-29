@@ -147,8 +147,7 @@ public partial class Hafenbau : Node3D
                     float x = b.BuchtX(i) / 1000f, y = b.ReiheY(r) / 1000f;
                     Rahmen(marke, x, y, 6.25f, 1.32f, 0.06f, weiss);
                 }
-        var (kx, ky) = (_plan.KranUebergabe.X / 1000f, _plan.KranUebergabe.Y / 1000f);
-        Rahmen(marke, kx, ky, 8.5f, 2.3f, 0.12f, gelb);
+        foreach (var k in _plan.Krane) Rahmen(marke, k.Uebergabe.X / 1000f, k.Uebergabe.Y / 1000f, 8.5f, 2.3f, 0.12f, gelb);
         var tor = _plan.Netz.Spuren[_plan.TorSpur].Linie.Ort(_plan.TorHalt);
         Band(marke, [(tor.X / 1000f - 1.8f, tor.Y / 1000f - 0.5f), (tor.X / 1000f + 1.8f, tor.Y / 1000f - 0.5f)], Voll(0.25f, weiss));
 
@@ -188,9 +187,9 @@ public partial class Hafenbau : Node3D
         var mast = new Bauer();
         Modelle.Lichtmast(mast, hoch);
         var netz = mast.Netz(lack, _leuchte);
-        float mitte = _plan.Kran.X / 1000f;
-        // Am Kai stehen sie außerhalb der Reichweite des Auslegers
-        foreach (var (x, y) in new[] { (mitte - 68, 889f), (mitte + 68, 889f), (mitte - 100, 930f), (mitte, 930f), (mitte + 100, 930f), (mitte - 82, 1037f), (mitte, 1037f), (mitte + 82, 1037f) })
+        float mitte = _plan.Netz.Spuren[_plan.TorSpur].Linie.Ort(_plan.TorHalt).X / 1000f + Netz.Spurversatz / 1000f; // Mitte der Zufahrt
+        // Am Kai stehen sie außerhalb der Reichweite der Ausleger
+        foreach (var (x, y) in new[] { (1027f, 889f), (1160f, 889f), (1293f, 889f), (1070f, 926f), (1207f, 926f), (1108f, 962f), (1205f, 962f), (1055f, 1025f), (1255f, 1025f), (1095f, 1090f), (1210f, 1090f) })
         {
             var o = Ort(x, y);
             AddChild(new MeshInstance3D { Mesh = netz, Position = o });
@@ -220,7 +219,7 @@ public partial class Hafenbau : Node3D
             k.AddChild(l);
             Merke(l, 7);
         }
-        for (int i = 0; i < 6; i++) Laterne(mitte + 6.2f, 1088 + i * 38, 90);
+        for (int i = 0; i < 6; i++) Laterne(mitte + 6.2f, 1128 + i * 32, 90);
         foreach (float x in new[] { -160f, -100, -40, 40, 100, 160 }) Laterne(mitte + x, 1306.2f, 0);
 
         var tor = _plan.Netz.Spuren[_plan.TorSpur].Linie.Ort(_plan.TorHalt);
@@ -240,7 +239,7 @@ public partial class Hafenbau : Node3D
         haus.Kasten(Ort(mitte - 4.75f, tor.Y / 1000f - 1.6f, 0.6f), new Vector3(0.4f, 1.2f, 0.5f), new Color(0.80f, 0.60f, 0.12f));
 
         // Betriebsgebäude: zwei Geschosse, abends brennt in einigen Fenstern Licht
-        var h = Ort(mitte - 41, 1037);
+        var h = Ort(mitte - 41, 1124);
         Color putz = new(0.70f, 0.68f, 0.62f), dach = new(0.30f, 0.31f, 0.32f), glas = new(0.10f, 0.14f, 0.17f);
         haus.Kasten(h + Vector3.Up * 3.5f, new Vector3(34, 7, 11), putz);
         haus.Kasten(h + Vector3.Up * 7.15f, new Vector3(34.6f, 0.3f, 11.6f), dach);

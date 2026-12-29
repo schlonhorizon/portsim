@@ -222,6 +222,13 @@ public partial class Haupt : Node3D
         if (Kamera.Abstand > 150) Kamera.Naehere(90);
     }
 
+    /// <summary>Aus der Wartekette angeklickt: hinsehen und dabeibleiben.</summary>
+    public void GeheZu((Sache Art, int Id) was)
+    {
+        Waehle(was);
+        Folgt = true;
+    }
+
     private void Folge()
     {
         if (_folgt)

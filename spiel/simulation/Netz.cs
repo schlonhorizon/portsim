@@ -58,6 +58,7 @@ public sealed class Netz
     public IReadOnlyList<Knoten> Knoten => _knoten;
     public IReadOnlyList<Strasse> Strassen => _strassen;
     public IReadOnlyList<Spur> Spuren => _spuren;
+    internal Spur[] Feld => _spuren;
 
     public Netz(IReadOnlyList<Knoten> knoten, IReadOnlyList<Strasse> strassen)
     {

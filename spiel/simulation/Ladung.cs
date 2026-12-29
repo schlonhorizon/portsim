@@ -11,15 +11,15 @@ public sealed class Container
 {
     public const int Laenge = 12_192, Breite = 2_438, Hoehe = 2_591;
 
-    internal int _id, _farbe, _gewicht, _schiff, _ort, _halter, _bucht, _reihe, _lage, _lagerMs, _ausfahrt, _lkw, _umgestapelt;
-    internal long _abholung = -1;
+    internal int _id, _farbe, _gewicht, _schiff, _ort, _halter, _bucht, _reihe, _lage, _ausfahrt, _lkw, _umgestapelt;
+    internal long _termin, _abholung;
     private readonly long[] _stationen = [-1, -1, -1, -1, -1, -1];
 
     public int Id => _id;
     public int Farbe => _farbe;
     /// <summary>Gewicht in kg.</summary>
     public int Gewicht => _gewicht;
-    /// <summary>Nummer des Schiffs, das ihn gebracht hat.</summary>
+    /// <summary>Nummer des Schiffs, das ihn gebracht hat. 0, wenn er schon zu Beginn im Lager stand.</summary>
     public int Schiff => _schiff;
     public Ort Ort => (Ort)_ort;
     /// <summary>Nummer von Schiff, Fahrzeug, Block oder Stapler, je nach Ort.</summary>
@@ -27,8 +27,12 @@ public sealed class Container
     public int Bucht => _bucht;
     public int Reihe => _reihe;
     public int Lage => _lage;
-    /// <summary>Takt, ab dem ein Lkw losfährt, um ihn zu holen. -1, solange er nicht im Lager war.</summary>
+    /// <summary>Angemeldeter Takt der Abholung. Nur danach darf der Hafen planen.</summary>
+    public long Termin => _termin;
+    /// <summary>Takt, ab dem der Lkw wirklich losfährt. Das weiß der Hafen vorher nicht.</summary>
     public long Abholung => _abholung;
+    /// <summary>Der Lkw, der ihn holt, ist schon unterwegs.</summary>
+    public bool Bestellt => _lkw != 0;
     /// <summary>Straße, über die er die Karte verlässt.</summary>
     public int Ausfahrt => _ausfahrt;
     public int Umgestapelt => _umgestapelt;
@@ -61,7 +65,7 @@ public sealed class Container
         a.Wert(ref _bucht);
         a.Wert(ref _reihe);
         a.Wert(ref _lage);
-        a.Wert(ref _lagerMs);
+        a.Wert(ref _termin);
         a.Wert(ref _ausfahrt);
         a.Wert(ref _lkw);
         a.Wert(ref _umgestapelt);
@@ -74,7 +78,7 @@ public enum Schiffsphase { Einlauf, Heran, Festmachen, Loeschen, Losmachen, Able
 
 public sealed class Schiff
 {
-    internal int _id, _name, _phase, _s, _tempo, _ms, _grund;
+    internal int _id, _name, _phase, _s, _tempo, _ms, _grund, _platz = -1, _wartetAuf;
     internal readonly System.Collections.Generic.List<int> _ladung = new(); // der letzte wird zuerst gelöscht
 
     public int Id => _id;
@@ -86,6 +90,10 @@ public sealed class Schiff
     /// <summary>Wie lange die Phase schon dauert.</summary>
     public int Ms => _ms;
     public Grund Grund => (Grund)_grund;
+    /// <summary>Nummer des Liegeplatzes und seines Krans, -1, solange keiner frei war.</summary>
+    public int Platz => _platz;
+    /// <summary>Nummer des Schiffs, das im Weg ist, sonst 0.</summary>
+    public int WartetAuf => _wartetAuf;
     public System.Collections.Generic.IReadOnlyList<int> Ladung => _ladung;
 
     internal void Zustand(Ablage a)
@@ -97,8 +105,19 @@ public sealed class Schiff
         a.Wert(ref _tempo);
         a.Wert(ref _ms);
         a.Wert(ref _grund);
+        a.Wert(ref _platz);
+        a.Wert(ref _wartetAuf);
         a.Zahlen(_ladung);
     }
+}
+
+/// <summary>Wonach der Hafen einen Platz im Stapel aussucht.</summary>
+public enum Stapelregel
+{
+    /// <summary>Der nächste freie Platz, ohne an die Abholung zu denken. Der Maßstab, den die kluge Regel schlagen muss.</summary>
+    NaechsterPlatz,
+    /// <summary>Was früher abgeholt wird, kommt nach oben.</summary>
+    Klug,
 }
 
 public enum Kranphase { Bereit, SenkenSchiff, Greifen, HebenSchiff, ZumLand, UeberFahrzeug, SenkenLand, Loesen, HebenLand, ZumSchiff }
@@ -106,8 +125,10 @@ public enum Kranphase { Bereit, SenkenSchiff, Greifen, HebenSchiff, ZumLand, Ueb
 /// <summary>Der Mobilkran. Jede Bewegung hat eine Dauer, die sich aus dem Weg des Hakens ergibt.</summary>
 public sealed class Kran
 {
-    internal int _phase, _ms, _dauer, _container, _bucht, _reihe, _lage, _grund, _fahrzeug;
+    internal int _nr, _phase, _ms, _dauer, _container, _bucht, _reihe, _lage, _grund, _fahrzeug;
     internal long _arbeit, _warten;
+
+    public int Nr => _nr;
 
     public Kranphase Phase => (Kranphase)_phase;
     public int Ms => _ms;
@@ -122,6 +143,7 @@ public sealed class Kran
 
     internal void Zustand(Ablage a)
     {
+        a.Wert(ref _nr);
         a.Wert(ref _phase);
         a.Wert(ref _ms);
         a.Wert(ref _dauer);
