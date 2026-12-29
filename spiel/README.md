@@ -86,7 +86,7 @@ dotnet pruefung/bin/Release/net10.0/Pruefung.dll alles ergebnis   # alle Prüfun
 bash pruefung/proben.sh                                           # baut Fehler ein, die auffallen müssen
 ```
 
-Dabei laufen 400 Spieltage auf leerem Gelände und 30 Spieltage mit Hafen, jeweils auf allen Stufen, ruckelnd und mit Speichern und Laden. Ein Beobachter rechnet nach, dass jeder Container an genau einem Ort ist und ankommt und dass sich keine Fahrzeuge berühren. Er folgt außerdem jeder Wartekette bis zur Ursache. Beide Stapelregeln laufen mit denselben Schiffen und Terminen gegeneinander, mit vier Startwerten, die beim Einstellen der Regel nicht benutzt wurden. Ein absichtlich zu enges Straßennetz zeigt, dass sich Warteringe wieder auflösen.
+Dabei laufen 400 Spieltage auf leerem Gelände und 30 Spieltage mit Hafen, jeweils auf allen Stufen, ruckelnd und mit Speichern und Laden. Ein Beobachter rechnet nach, dass jeder Container an genau einem Ort ist und ankommt und dass sich keine Fahrzeuge berühren. Er folgt außerdem jeder Wartekette bis zur Ursache. Beide Stapelregeln laufen mit denselben Schiffen und Terminen gegeneinander, mit vier Startwerten. Eingestellt wurde die Regel mit anderen (1 bis 8). Ein absichtlich zu enges Straßennetz zeigt, dass sich Warteringe wieder auflösen.
 
 | 30 Spieltage mit Hafen, 2026-12-29 | Ergebnis |
 |---|---|
@@ -97,7 +97,7 @@ Dabei laufen 400 Spieltage auf leerem Gelände und 30 Spieltage mit Hafen, jewei
 | Lkw am Block | im Mittel 1,3 min, mit der einfachen Regel 3,5 min |
 | Längste Wartezeit eines Fahrzeugs (Grenze 20 min) | 19,6 min, in der Schlange am Kran |
 | Rechenzeit je Spieltag (Grenze 200 ms) | 123 bis 131 ms |
-| Windows auf AMD gegen Linux auf Intel ([GitHub-Lauf](https://github.com/schlonhorizon/portsim/actions/runs/52453518070)) | gleich |
+| Windows auf AMD gegen Linux auf Intel ([GitHub-Lauf](https://github.com/schlonhorizon/portsim/actions/runs/52458779963)) | gleich |
 
 Bild und Bedienung prüft das fertige Spiel selbst, etwa vier Minuten lang, über echte Tasten und Klicks. Dabei misst es die Bildzeit und legt Bilder im angegebenen Ordner ab. Eigene Spielstände bleiben unberührt:
 
