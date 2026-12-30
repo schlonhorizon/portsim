@@ -1,6 +1,6 @@
 # Aufträge vom 2026-12-30
 
-Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D sowie H bis L laufen in Claude Code, E bis G sowie M und N sind für ChatGPT und Antigravity. **Freigegeben ist jeder erst, wenn Leon ihn selbst startet.** Etappe 5 in `spiel/` wird nicht weitergebaut, bis Leon das Ergebnis von Auftrag A gesehen hat. Grund und Regeln stehen in [BAUEN.md](BAUEN.md).
+Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D, H bis L sowie O und P laufen in Claude Code, E bis G, M, N, Q und R sind für ChatGPT und Antigravity. **Freigegeben ist jeder erst, wenn Leon ihn selbst startet.** Etappe 5 in `spiel/` wird nicht weitergebaut, bis Leon das Ergebnis von Auftrag A gesehen hat. Grund und Regeln stehen in [BAUEN.md](BAUEN.md).
 
 | Auftrag | Ergebnis | Ordner |
 |---|---|---|
@@ -17,6 +17,10 @@ Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D sowie H bis L l
 | L Modelle, zweite Runde | Leons Mängel behoben, dazu der Portalhubwagen | `labor/modelle/` |
 | M Steckbriefe, zweite Runde (Antigravity) | Daten für vierzehn weitere Vorbilder der ersten Version | `labor/steckbriefe/` |
 | N Baumenü zum Anklicken (Codex) | Findet man sich in 117 Einträgen zurecht? Versteht man die Linien? | `labor/menue/` |
+| O Baulabor, dritte Runde | Bauen, das sich anfühlt wie in Cities: Skylines | `labor/bauen/` |
+| P Betriebskern | die Demo zum Zusammenspiel, noch ohne Spielgrafik | `labor/betrieb/` |
+| Q Modelle, dritte Runde (Codex) | vier weitere Modelle, das erste für die Demo | `labor/modelle-3/` |
+| R Steckbriefe, dritte Runde (Antigravity) | Bahnkran ergänzen, dazu Anlagen und Gebäude | `labor/steckbriefe/` |
 | G Reedereien (ChatGPT) | erfundene Firmen zur Auswahl | keiner, bleibt im Chat |
 
 ## Regeln für alle
@@ -247,6 +251,91 @@ Ergebnis in `labor/steckbriefe/ERGEBNIS-2.md`, höchstens eine Seite, Lücken ob
 **Aussehen:** ruhig, klar, gut lesbar, deutsche Texte in ganzen Wörtern. Es geht um Ordnung, nicht um das endgültige Design. Keine fremden Symbole, Schriften oder Bilder.
 
 **Abnahme:** im Browser bei 2560 × 1440 und 1920 × 1080 selbst durchklicken, jede Aufgabe in jeder Anordnung lösen, alle Einträge gegen BAUMENUE.md zählen. Am Ende `ERGEBNIS.md`, höchstens eine Seite, Mängel oben.
+
+## O Baulabor, dritte Runde
+
+**Ziel:** Es fühlt sich beim Bauen an wie in Cities: Skylines. Zuerst [BAUEN.md](BAUEN.md), Abschnitt 10 lesen, dann [R21](research/R21-baumodus.md) und [R22](research/R22-strassen.md). Wo R22 dem Abschnitt 10 widerspricht (W1, W18, W19), gilt Abschnitt 10. Ordner `labor/bauen/`, auf K aufbauen.
+
+**Du darfst mutig sein.** Gute Ideen baust du ein, ohne zu fragen. Bedingungen: Die Grundregeln 1 bis 5 aus BAUEN.md halten, jede eigene Idee steht im ERGEBNIS und lässt sich einzeln abschalten. Die mit 💡 markierten Punkte sind Vorschläge von Claude, die du anpassen darfst.
+
+**Reihenfolge.** Nach jedem Teil sichern und die startbare Fassung erneuern. Lieber Teil 1 bis 4 richtig gut als alles halb.
+
+1. **Straßen ziehen**
+   - Gerade (2 Klicks), Bogen (Anfang, Richtungspunkt, Ende), freie Kurve (jeder Klick baut weiter, glatt an das vorige Stück). Beim Bogen zeigt schon der zweite Klick die beiden Schenkel und den Winkel dazwischen.
+   - Rechtsklick nimmt einen Klick zurück, erst danach beendet er das Werkzeug.
+   - 💡 Schalter „parallel“ mit wählbarem Abstand, Straße nachträglich an Punkten verschieben, Pipette, Typ ändern durch Darüberziehen.
+2. **Einrasten und Hilfslinien**
+   - Kräftiges Einrasten auf 90, 45 und 15 Grad zur Straße, an der man beginnt, zum vorigen Stück, zum Kai und zu Lagerkanten. Ein sichtbarer Winkelbogen am Boden mit Zahl, dazu die Länge, beim Bogen der Halbmesser.
+   - **An jeder Kreuzung in der Vorschau steht der Winkel,** bei 90 Grad deutlich anders als bei 89.
+   - Hilfslinien: Verlängerung und Senkrechte vorhandener Straßen, Kai- und Lagerkanten, gleiche Flucht mit nahen Endpunkten. Rasterpunkte entlang der aktiven Linie in festen Schritten.
+   - Eine kleine Leiste schaltet jede Hilfe einzeln. Am Anfang sind alle an, eine Taste setzt sie kurz aus.
+   - **Der Fehler aus Etappe 5 darf nicht zurückkommen:** Liegt ein Ziel unter der Maus, bleibt es das Ziel. Die Winkelhilfe verschiebt den Punkt dann nur auf dieser Straße. Ist das Ende frei, darf sie es weiter bewegen, die Grenze von 3 m entfällt. Prüfung „Leuchten gleich Verbinden“ aus R22 mit mindestens 10.000 zufälligen Zügen.
+3. **Ruhe auf dem Bildschirm**
+   - Statt der Sätze ein kleines Symbol am Bauwerk. Der Satz erscheint beim Draufzeigen und in der Auswahl. Symbole überdecken sich nie, aus der Ferne werden sie zu einem mit Zahl.
+   - Während man zieht, sieht man nur, was zum aktuellen Zug gehört.
+   - 💡 Oben eine Zahl „4 Hinweise“, ein Klick springt von einem zum nächsten.
+4. **Containerlager und Straße als eine Einheit**
+   - Läuft eine Straße in eine Gasse, geht sie **ohne sichtbaren Bruch durch:** gleicher Belag, gleiche Randlinien, gleiche Mittelstriche, kein Trichter am Lagerrand. Verschiedene Breiten gleichen sich über eine längere Strecke auf der Straße aus. Eigener Boden liegt nur unter den Stellplätzen.
+   - Dasselbe an Parkplätzen.
+   - Beim Aufziehen rastet das Lager parallel zu Straße, Kai und Nachbarlager ein und zeigt Reihen und Stellplätze als Zahl. 💡 Nachträglich an den Kanten größer und kleiner ziehen, Reihen mit einer Taste um 90 Grad drehen, zwei Lager nebeneinander teilen sich eine Gasse.
+5. **Krane:** Kreis nach BAUEN.md, Abschnitt 10. Gezählt werden nur andere Krane, der Ausleger schwenkt über Container und Halden hinweg. Gelb ist ein Hinweis und trägt nach dem Bau kein Schild, denn an einem Schiff arbeiten oft mehrere Krane.
+6. **Kreuzungen aus der Mängelliste von K:** Münden zwei Arme spitz nebeneinander, bekommt der leere Asphalt eine Sperrfläche oder verschwindet. Einfahrten ohne Knick. Leons Bild mit vier Straßen auf engem Raum muss bestehen.
+7. **Taste „Fehler merken“:** speichert Bild, Bauzustand, die letzten 200 Befehle und einen Satz von Leon in einen Ordner neben dem Programm. Ein Startbefehl lädt genau diesen Zustand.
+8. 💡 **Wenn alles andere steht:** Containerlager als zwei Einträge, Reach Stacker und Portalhubwagen, mit den Maßen aus [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md), 2.1. Boden und Straßenbelag aus der Look-Probe, denn die Abnutzung gefiel Leon besonders. Kleine Rückmeldung beim Setzen, zum Beispiel ein kurzes Einsinken.
+
+**Mac-Fassung.** Leon ist ab dem 31.12. nur mit einem MacBook Air M4 unterwegs. Baue zusätzlich eine macOS-Fassung für Apple-Prozessoren, am besten in GitHub Actions auf einem macOS-Rechner, dort einmal starten lassen und als Artefakt ablegen. Rechnername und Pfade dürfen nicht darin stehen. Im ERGEBNIS steht Schritt für Schritt, wie Leon sie lädt und öffnet. Gelingt es nach drei Versuchen nicht, Ursache aufschreiben und weitermachen.
+
+**Abnahme.** Richtigkeit allein genügt diesmal nicht:
+
+- Alle Prüfungen aus K bleiben grün, null Nebenänderungen.
+- **Zwölf Abläufe als Bildfolge,** aufgenommen mit echten Mausbewegungen, zum Beispiel: Querstraße genau rechtwinklig anschließen, 90-Grad-Bogen, S-Kurve am Kai entlang, parallele Straße, Lager an eine Straße setzen und die Straße hindurchziehen. Je Ablauf stehen Klicks und Dauer dabei.
+- Zwei fremde Agenten ohne Code sehen die Bildfolgen und beantworten vor jedem Klick: Was passiert gleich? In welchem Winkel? Woran schließt es an? Können sie es nicht sagen, ist der Ablauf durchgefallen.
+- Eine Seite `labor/bauen/ablaeufe.html` spielt die Folgen ab, damit Leon sie unterwegs im Browser ansehen kann.
+
+## P Betriebskern
+
+**Ziel:** Der Teil der nächsten Demo, der rechnet: Krane, Lager, Fahrzeuge und Wege arbeiten nach [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md) und [VERFAHREN.md](VERFAHREN.md), Abschnitt 6. Noch keine Spielgrafik. Ordner `labor/betrieb/`. Vorher auch [FUNDAMENT.md](FUNDAMENT.md) lesen.
+
+- **Reines C# ohne Godot,** ganze Zahlen, alles über Befehle, Prüfsummen, gleiche Ergebnisse unter Windows und Linux.
+- **Fahren:** Verfahren 1 aus Auftrag H übernehmen (`labor/fahren/umbau/`), nicht neu erfinden.
+- **Bauzustand:** Auftrag O baut gleichzeitig `labor/bauen/` um. Dort nur lesen, nichts ändern. Eine schmale Schnittstelle festlegen, die beschreibt, was der Betrieb vom Bauen wissen muss: Terminal, Straßen, Lager mit Gassen und Stellplätzen, Halden, Kranplätze, Parkplätze. Daran wird später das Baulabor angeschlossen.
+
+**Umfang:**
+
+1. Ein Mobilkran für Container und einer für Kies, Schiffe, Kunden-Lkw
+2. Reach-Stacker-Lager mit Zugmaschinen, Portalhubwagen-Lager ohne
+3. Halde in Reichweite, Halde weiter weg mit Muldenkipper, direkt in den Lkw des Kunden, Radlader für die Abfahrt
+4. Wegwahl mit bevorzugt, erlaubt, gesperrt und einem Satz als Begründung
+5. Fahrzeugbedarf: was fehlt, ab wann es gemeldet wird, empfohlene Zahl. Danach die gemessene Wartezeit des Krans. Prüfen, ob die Empfehlung im Betrieb stimmt
+6. Lager räumen, ersetzen und abreißen: nur mit freiem Platz woanders. Dazu „Annahme stoppen“
+7. Jede Wartezeit hat einen Grund, den man abfragen kann
+8. Befehle für das Testwerkzeug aus ZUSAMMENSPIEL.md, Abschnitt 4
+
+**Zum Ansehen:** eine HTML-Datei, die ohne Internet und Installation läuft und den Betrieb von oben abspielt. Klick auf ein Gerät zeigt Auftrag, Weg und Wartegrund, die Linien aus 2.3 sind zu sehen. Leon schaut sie unterwegs auf dem MacBook an.
+
+**Abnahme:** Die vier Aufgaben aus ZUSAMMENSPIEL.md, Abschnitt 4 laufen als Szenarien durch. Dazu Härtefälle 1 bis 3 aus VERFAHREN.md, Abschnitt 7. 1.000 zufällige Häfen mit Umbauten: keine Ladung verschwindet, kein Zusammenstoß, niemand wartet ohne Grund, nichts bleibt für immer stehen. Zahlen kommen aus R02 und R19, geschätzte sind markiert.
+
+## Q Modelle, dritte Runde
+
+Vier Modelle im Aussehen aus Auftrag L. Eigener Ordner `labor/modelle-3/`. Werkzeuge, Bausteine und Materialien aus `labor/modelle/` übernehmen, dort aber nichts ändern. Standard und Dreieckszahlen in [MODELLE.md](MODELLE.md), Maße aus `labor/steckbriefe/`.
+
+1. **Kipplastzug** (`kipplastzug-schuettgut.json`), der Lkw des Kunden für Kies. Die nächste Demo braucht ihn zuerst. Mulde kippt, Zugmaschine lenkt, mit und ohne Ladung
+2. **Portalkran auf Reifen** (`portalkran-reifen.json`), Katze und Greifrahmen beweglich, Räder um 90 Grad drehbar
+3. **Mehrzweckfrachter** (`mehrzweckfrachter.json`), zwei Bordkrane, Luken einzeln offen und zu
+4. **Gabelstapler 3 t** (`gabelstapler-3t.json`) mit Fahrerplatz
+
+Nach jedem Modell sichern. **Abnahme:** drei Stufen je Modell als GLB, Prüfskript aus I und L bestanden, Bilder bei Tag und Nacht mit 1,80 m großer Figur daneben. Ein zweiter Agent vergleicht sie mit Fotos des Vorbilds und nennt die drei größten Unterschiede, die behebst du. Fremde Fotos nicht ins Repo, keine Herstellernamen oder Zeichen am Modell.
+
+## R Steckbriefe, dritte Runde
+
+Regeln und Format wie in Auftrag M. Je Vorbild eine neue Datei in `labor/steckbriefe/`, nach jedem sichern.
+
+1. **Bahnkran:** Der vorhandene Steckbrief hat nur sechs Werte. Ein anderes echtes Gerät suchen, zu dem es eine Maßzeichnung oder ein Datenblatt gibt, und als `bahnkran-2.json` anlegen
+2. **Für die erste Version:** Getreidesilo, Tank mit Auffangwanne, Förderband mit Stützen und Übergabeturm, Lkw-Tor mit Spuren und Dach, Stückguthalle mit Ladetoren, Tankwagen-Füllstelle, Trichter am Kai, Umspannwerk, Lichtmast, Betriebshof mit Werkstatt, Flüssiggutanleger mit Ladearmen
+
+Bei Anlagen und Gebäuden zusätzlich angeben: Grundfläche, freier Platz davor und daneben, wo Lkw oder Fahrzeuge anfahren, was sich bewegt, wovon es mehrere Größen gibt und was sich beim Wachsen wiederholt (zum Beispiel ein Hallenfeld). **Ein Steckbrief beschreibt eine einzige echte Anlage.** Gibt es keine Zahl, kommt sie in `fehlt`.
+
+Ergebnis in `labor/steckbriefe/ERGEBNIS-3.md`, höchstens eine Seite, Lücken oben.
 
 ## Hinweis zur Auswertung
 

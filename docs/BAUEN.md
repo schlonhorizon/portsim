@@ -1,6 +1,6 @@
 # Bauen: Regeln für den Baumodus
 
-**Entwurf 2 · 2026-12-30.** Abschnitt 1 und 9 sind Leons Feedback. Alles andere ist 💬 Vorschlag (Claude) und wird erst mit Leons Zustimmung zur Entscheidung. Das Baulabor ([NACHT.md](NACHT.md), Auftrag A) probiert die Regeln aus. [R21](research/AUFTRAEGE.md) und R22 prüfen sie an anderen Spielen.
+**Entwurf 3 · 2026-12-31.** Abschnitt 1, 9 und 10 sind Leons Feedback. Alles andere ist 💬 Vorschlag (Claude) und wird erst mit Leons Zustimmung zur Entscheidung. Das Baulabor ([NACHT.md](NACHT.md), Auftrag A) probiert die Regeln aus. [R21](research/AUFTRAEGE.md) und R22 prüfen sie an anderen Spielen.
 
 ## 1. Was an der dritten Fassung von Etappe 5 nicht stimmt (Leon, 2026-12-30)
 
@@ -42,7 +42,7 @@ Nachgesehen im Code und nachgestellt, Stand Commit `5086ae0`:
 5. **Verbunden wird, worauf der Spieler zeigt.** Der Punkt, an dem eine Straße anschließt, leuchtet vor dem Klick. Sonst schließt nichts an.
 6. **Setzen geht fast immer.** Abgelehnt wird nur, was körperlich nicht geht. Fehlt etwas für den Betrieb, wird trotzdem gebaut und das Bauwerk zeigt, was fehlt.
 7. **Eine Meldung nennt den Ort und die Abhilfe.** Die Stelle ist auf der Karte markiert.
-8. **Höchstens eine Hilfslinie je Richtung,** nur in der Nähe der Maus und nur, solange sie einrastet.
+8. **Hilfslinien sind immer da, wenn man etwas zieht** (geändert 2026-12-31, Leon will das Baugefühl von Cities: Skylines). Kräftig ist nur die Linie, an der die Maus gerade einrastet, die übrigen sind blass. Eine Hilfslinie wechselt nie die Straße, auf die der Spieler zeigt. Vorher galt: höchstens eine je Richtung.
 9. **Abreißen und Rückgängig stellen den Zustand davor genau wieder her.**
 
 ## 4. Das Terminal
@@ -115,3 +115,17 @@ Ob es Spaß macht, entscheidet nur Leon.
 **Wünsche zum Parkplatz:** Es muss erkennbar sein, wer dort steht. Straßen bleiben Straßen, wie in Cities: Skylines. Nur große Parkplätze haben eigene Ein- und Ausfahrten. Warteplätze für Zugmaschinen lassen sich freier anlegen als ein Rechteck.
 
 Die größeren Fragen zu Verfahren, Reichweite und Schienen stehen in [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md).
+
+## 10. Leons Urteil zur zweiten Runde (2026-12-31)
+
+**„Insgesamt wieder besser geworden, aber auch immer noch nicht wirklich gut.“** Straßen verbinden sich gut und lassen sich gut ziehen.
+
+| Leons Beobachtung | Ursache, im Code nachgesehen | Was gilt |
+|---|---|---|
+| Beim Bogen kommt erst eine Gerade, dann die Kurve | „Bogen“ führt die vorige Straße weiter. Das war als „fortlaufend“ gedacht. Der echte Bogen aus drei Klicks heißt im Labor „Freie Kurve“ | **Bogen:** Anfang, Richtungspunkt, Ende. **Freie Kurve:** jeder Klick baut weiter, bis man abbricht |
+| Keine Hilfe beim Ziehen, Winkel nicht zu sehen | Claude hatte das Einrasten nach Etappe 5 auf 2 Grad begrenzt und Hilfslinien fast abgeschaltet, damit sich nichts falsch verbindet. Das war zu vorsichtig | **Es muss sich beim Bauen genau wie Cities: Skylines anfühlen:** Rasterpunkte, Hilfslinien an vorhandenen Bauwerken, Winkel als Zahl, auch an jeder Kreuzung |
+| „Ich werde erschlagen mit Texten“ | Jedes Bauwerk trägt seinen Hinweis als ganzen Satz | mehr Infos beim Bauen, aber geordnet |
+| Das Containerlager sitzt wie eingeschoben zwischen zwei Straßenstücken | Lagergassen haben eigenen Belag, eigene Striche und einen Trichter als Übergang | Die Straße läuft als Ganzes durch, das Lager sitzt daran |
+| Der Kreis am Kran ist zu klein | Er zeigt 9 m um die Drehachse, der Ausleger reicht 54 und 40 m | Der Kreis zeigt den ganzen Platz, den der Kran zum freien Drehen braucht. Grün, wenn er frei ist, gelb, sobald ein Kran darin steht, rot nur beim Aufeinandersetzen |
+
+**Freie Hand (Leon):** Claude soll beim Bauen offensiver sein und gute Ideen aus der Recherche einfach einbauen. „Das Schlimmste, was ich sage, ist, wir machen es wieder raus.“ Neues wird im ERGEBNIS aufgezählt und lässt sich einzeln abschalten.
