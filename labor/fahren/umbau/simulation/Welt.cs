@@ -617,11 +617,13 @@ public sealed class Welt
         if (soll < 0 && alle.Count > 0) f.Soll = alle[soll = f.Zufall.Unter(alle.Count)].Werk.Nummer;
         // Nach drei Minuten ist jedes Lager recht
         int wieviele = Takt - f.WartetSeit > 360 ? alle.Count : Math.Min(1, alle.Count);
+        // Je Takt nur einige Ziele durchrechnen. Der Anfang wandert mit der Zeit, so kommt jedes einmal dran.
+        int genug = Felder.Aufwand + AufwandJeTakt, zuerst = (int)(Takt / 28 % Math.Max(1, wieviele));
         for (int i = 0; i < wieviele; i++)
         {
-            var lager = alle[(soll + i) % alle.Count].Plaetze;
+            var lager = alle[(soll + zuerst + i) % alle.Count].Plaetze;
             int ab = (f.Nummer + (int)(Takt / 4 % 7)) % lager.Count;
-            for (int k = 0; k < lager.Count; k++)
+            for (int k = 0; k < lager.Count && Felder.Aufwand < genug; k++)
             {
                 var p = lager[(ab + k) % lager.Count];
                 if (!p.Stoert.Trifft(Besetzt) && !Besetzt.Hat(p.Nummer) && StaplerKommtHin(p) && Losfahren(f, p)) return;
@@ -664,8 +666,8 @@ public sealed class Welt
             foreach (var g in Fahrzeuge) if (g.Art.Nummer == Fahrzeugart.Zug && Ort(g).Art == Platzart.Stellplatz) eigene++;
             if (frei <= reserve - eigene) return;
         }
-        int ab = (f.Nummer * 7 + (int)(Takt / 4 % 11)) % _stellplaetze.Count, versuche = 0;
-        for (int k = 0; k < _stellplaetze.Count && versuche < 6; k++)
+        int ab = (f.Nummer * 7 + (int)(Takt / 4 % 11)) % _stellplaetze.Count, versuche = 0, genug = Felder.Aufwand + AufwandJeTakt;
+        for (int k = 0; k < _stellplaetze.Count && versuche < 6 && Felder.Aufwand < genug; k++)
         {
             var p = _stellplaetze[(ab + k) % _stellplaetze.Count];
             if (Besetzt.Hat(p.Nummer) || _gesperrt.Hat(p.Nummer)) continue;

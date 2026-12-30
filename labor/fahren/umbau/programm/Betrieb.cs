@@ -50,7 +50,7 @@ internal sealed class Betrieb
     public Betrieb(Auftrag a, IHintergrund? hintergrund = null, ILaeufer? laeufer = null)
     {
         Auftrag = a;
-        Rechenuhr.Jetzt(); // eicht sich beim ersten Mal, das soll nicht mitzählen
+        System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(Rechenuhr).TypeHandle); // eicht sich hier, das soll nicht mitzählen
         var l = laeufer ?? new Mehrkern(a.Kerne);
         var f = Grundriss.Baue(a.Flaeche, _nummern, l);
         var (s, z, lk) = a.Flotte();

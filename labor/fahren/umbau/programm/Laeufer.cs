@@ -18,12 +18,19 @@ internal sealed class Mehrkern(int kerne) : ILaeufer
     public void Alle(int anzahl, Action<int, Werkbank> tu)
     {
         if (anzahl == 0) return;
-        Parallel.For(0, anzahl, new ParallelOptions { MaxDegreeOfParallelism = kerne }, () =>
+        // Jeder holt sich die nächste einzelne Aufgabe. In Paketen verteilt, warten am Ende alle auf den mit den langen Aufgaben.
+        int naechste = -1;
+        Parallel.For(0, Math.Min(kerne, anzahl), new ParallelOptions { MaxDegreeOfParallelism = kerne }, _ =>
         {
             // Die Simulation geht vor
-            if (Thread.CurrentThread.IsThreadPoolThread && Thread.CurrentThread.Priority == ThreadPriority.Normal) Thread.CurrentThread.Priority = ThreadPriority.BelowNormal;
-            return _frei.TryTake(out var b) ? b : new Werkbank();
-        }, (i, _, b) => { tu(i, b); return b; }, b => { _frei.Add(b); if (Thread.CurrentThread.Priority == ThreadPriority.BelowNormal) Thread.CurrentThread.Priority = ThreadPriority.Normal; });
+            var t = Thread.CurrentThread;
+            bool leiser = t.IsThreadPoolThread && t.Priority == ThreadPriority.Normal;
+            if (leiser) t.Priority = ThreadPriority.BelowNormal;
+            var b = _frei.TryTake(out var frei) ? frei : new Werkbank();
+            for (int i; (i = Interlocked.Increment(ref naechste)) < anzahl;) tu(i, b);
+            _frei.Add(b);
+            if (leiser) t.Priority = ThreadPriority.Normal;
+        });
     }
 }
 

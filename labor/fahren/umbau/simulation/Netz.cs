@@ -343,7 +343,7 @@ public sealed class Netz
         var anfahrt = a.Innen && a.Werk.Art == Werkart.Parkplatz && a.Zielplatz >= 0 || ziel.Platz >= 0 && f.Platz(ziel.Platz).Art == Platzart.Stellplatz ? Anfahrt.Schraeg : ziel.Spur ? Anfahrt.Spur : Anfahrt.Frei;
         // Zuerst um alle Plätze herum, sonst über sie hinweg: Dann müssen sie frei sein, wenn jemand vorbeiwill.
         // Stammplätze sind fast immer besetzt, über sie geht es nur, wenn gar nichts anderes bleibt.
-        int umsonst = 0;
+        int umsonst = 0, fehl = 0;
         Menge ausserHeimen = default;
         bool heime = false;
         foreach (var p in f.Alle) if (p.Art == Platzart.Staplerheim || p.Art == Platzart.Stellplatz && p.Nimmt(Fahrzeugart.Autonom)) heime = true; else ausserHeimen.Setze(p.Nummer);
@@ -376,8 +376,9 @@ public sealed class Netz
                 // Wird es durch den Abriss nicht kürzer, bleibt alles beim Alten
                 if (a.Bisher[i] is { } b && b.Regel.Stufe == stufe && su.Rest(lagen[q].X, lagen[q].Y, lagen[q].Richtung) >= b.Schaetzung - b.Schaetzung / 50 - 1000) { a.Ergebnis[i] = b; continue; }
                 // Kommt keiner von mehreren Seiten an, ist das Ziel zugebaut
-                var st = umsonst >= 3 || !su.Passt(a.Lagen[i].X, a.Lagen[i].Y, a.Lagen[i].Richtung, a.Lagen[i].Hinten) ? null : su.Von(a.Lagen[i], Grenze, umsonst > 0 ? 4000 : 14_000);
-                if (st == null) { offen[uebrig++] = i; if (su.Aufgegeben && umsonst >= 0) umsonst++; continue; }
+                var st = umsonst >= 3 || !su.Passt(a.Lagen[i].X, a.Lagen[i].Y, a.Lagen[i].Richtung, a.Lagen[i].Hinten) ? null : su.Von(a.Lagen[i], Grenze, umsonst > 0 || fehl >= 3 ? 4000 : 14_000);
+                // Nach drei Fehlschlägen weniger Geduld, auch wenn andere ankamen. Sonst hält ein halb zugebautes Ziel alles auf.
+                if (st == null) { offen[uebrig++] = i; if (su.Aufgegeben) fehl++; if (su.Aufgegeben && umsonst >= 0) umsonst++; continue; }
                 umsonst = -1000;
                 a.Ergebnis[i] = Fertig(f, art, a.Lagen[i], a.Ziel, st, a.Innen && a.Werk.Innen[a.Starts[i]].Rueckwaerts, regeln[q], bank, su.Rest(lagen[q].X, lagen[q].Y, lagen[q].Richtung));
             }

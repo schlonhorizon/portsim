@@ -221,7 +221,7 @@ public sealed class Felder
             _zeit = new int[platz * 2];
             _vor = new int[platz * 2];
         }
-        Aufwand += w.Zellen.Length + 4 * _lueckeVon.Count;
+        Aufwand += w.Zellen.Length;
         Array.Fill(_zeit, Nie, 0, platz);
         // So lange dauert der Rest mindestens. Wer damit schon zu spät käme, muss nicht weiter betrachtet werden.
         if (_rest.Length < n + 1) _rest = new int[2 * n + 1];
@@ -234,6 +234,8 @@ public sealed class Felder
         for (int s = 0; s < n; s++)
         {
             int kMax = w.Stufe[s], naechsteMax = w.Stufe[s + 1], lang = w.SchrittLaenge(s);
+            bool lebt = false;
+            Aufwand += 4 * (_erste[s + 1] - _erste[s]);
             for (int g = _erste[s]; g < _erste[s + 1]; g++)
             {
                 int ende = _lueckeBis[g];
@@ -241,6 +243,7 @@ public sealed class Felder
                 {
                     int hier = g * Stufen + k, t = _zeit[hier];
                     if (t == Nie || t + _rest[s] >= besser) continue;
+                    lebt = true;
                     for (int m = Math.Min(k + 1, naechsteMax); m >= Math.Max(0, k - 2); m--)
                     {
                         int dauer = Tempo.Zeit(k, m);
@@ -269,6 +272,8 @@ public sealed class Felder
                     }
                 }
             }
+            // Hier kommt niemand mehr rechtzeitig durch, der Rest des Weges ist egal
+            if (!lebt) { if (besser == Nie) Welt.Zaehler.KeinPlan++; return Nie; }
         }
         _letzter = -1;
         int beste = besser;
