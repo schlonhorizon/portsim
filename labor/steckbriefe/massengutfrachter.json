@@ -1,0 +1,226 @@
+{
+  "id": "massengutfrachter",
+  "art": "schiff",
+  "vorbild": "Tsuneishi Kamsarmax Massengutfrachter ohne Bordkrane (Typ 82.000 dwt, konkretes Einzelschiff: Twinkle Island, IMO 9512367, Baujahr 2012, Tsuneishi Shipbuilding Fukuyama)",
+  "masse": {
+    "laenge": {
+      "wert": 228.99,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367 (Twinkle Island, IMO 9512367: Length 228,99 m overall; Werftseite https://www.tsuneishi.co.jp/english/products/kamsarmax/ nennt gerundet 229 m)"
+    },
+    "laenge_lpp": {
+      "wert": 222.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367 (Moulded L × B × D = 222,00 × 32,26 × 20,05 m)"
+    },
+    "breite": {
+      "wert": 32.26,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367 (Breadth 32,26 m moulded; bestätigt durch https://www.tsuneishi.co.jp/english/products/kamsarmax/: 32.26 m)"
+    },
+    "seitenhoehe": {
+      "wert": 20.05,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367 (Depth 20,05 m moulded)"
+    },
+    "tiefgang_voll": {
+      "wert": 14.43,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367 (Summer Draught 14,43 m; Freibord 5.676 mm)"
+    },
+    "tiefgang_leer": {
+      "wert": 7.22,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "50 % des vollen Tiefgangs (14,43 m × 0,50 = 7,215 m ≈ 7,22 m) nach PIANC-Regelwerk für Massengutfrachter in Ballast aus R16 Abschnitt 1 & 3 (Q1)"
+    },
+    "hoehe_ueber_kiel": {
+      "wert": 50.8,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367 (Keel to mast end = 50,80 m; ergibt voll beladen ca. 36,37 m und in Ballast ca. 43,58 m Durchfahrtshöhe über Wasser)"
+    },
+    "freibord_voll": {
+      "wert": 5.676,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367 (Freeboard = 5.676 mm)"
+    },
+    "tragfaehigkeit_dwt": {
+      "wert": 82265,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367 (DWT 82.265 t; aktuelle Werft-Generation laut tsuneishi.co.jp 82.400 MT)"
+    },
+    "brz": {
+      "wert": 43013,
+      "einheit": "BRZ",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367 (GRT 43.013, NRT 27.239)"
+    },
+    "anzahl_laderaeume": {
+      "wert": 7,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367 (Number of holds: 7; 7 seitlich rollende Lukendeckel, kranlos)"
+    },
+    "laderaumvolumen_korn": {
+      "wert": 97381,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367 (Cargo hold capacity Grain = 97.381 m³)"
+    },
+    "motorleistung": {
+      "wert": 9710,
+      "einheit": "kW",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367 (MAN-B&W 6S60MC-C Zweitakt-6-Zylinder-Diesel, 9.710 kW bei 97,4 U/min)"
+    },
+    "tempo_max": {
+      "wert": 15.6,
+      "einheit": "kn",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367 (Speed max: 15,6 kn; im normalen Betrieb typisch ca. 10–14 kn laut R16)"
+    }
+  },
+  "silhouette": [
+    "Langer, vollkommen kranloser (gearless) Glattdeck-Rumpf (229 m × 32,26 m) ohne jegliche Deckskrane — nur freie Arbeitsfläche für landseitige Schiffsentlader und Belader",
+    "Sieben markante, hohe Süllränder mit zweiteiligen, seitlich nach Backbord und Steuerbord aufrollenden Lukendeckeln (Side-Rolling Hatch Covers) in durchgehender Reihe über fast drei Viertel der Schiffslänge",
+    "Kompaktes, weißes, 6- bis 7-stöckiges Achterschiff-Deckshaus ganz hinten mit seitlich weit auskragenden offenen Brückennocken, dahinter ein markanter, oft durch Scrubber verbreiterter Schornstein",
+    "Flaches Backdeck ganz vorn mit Windenhaus/Ankerwinden, kurzem Vormast am Bug und tief liegender Wasserlinie in Ballast (Wulstbug und roter Unterwasseranstrich dann großflächig sichtbar)",
+    "Typischer grüner Hubschrauber-Winch-Kreis (H-Markierung) auf dem mittleren Lukendeckel (Luke 4) sowie seitlich gestaute Fallreep-Treppen am Deckshaus"
+  ],
+  "bauteile": [
+    {
+      "name": "rumpf",
+      "beschreibung": "Vollwandiger Massengut-Stahlrumpf (228,99 m lang, 32,26 m breit, 20,05 m Seitenhöhe) mit stumpfem Wulstbug, langem parallelem Mittelschiff, kurzem Spiegelheck, verstärktem Doppelboden für schwere Erzladungen (Wechselladung in Räumen 1, 3, 5, 7) und Ankerklüsen beidseitig am Bug",
+      "beweglich": "nein",
+      "grenzen": "starr (Tiefgang im Spiel variabel zwischen 7,22 m leer und 14,43 m voll)"
+    },
+    {
+      "name": "laderaeume_und_lukensuelle",
+      "beschreibung": "Sieben durch Querschotte getrennte Schüttgut-Laderäume (gesamt 97.381 m³ Kornvolumen) mit hohen, über das Hauptdeck ragenden Lukensüllen, seitlichen Laufschienen für die Deckel sowie Außen-Zugangsluken und kurzen Steigleitern zwischen den Laderäumen",
+      "beweglich": "nein",
+      "grenzen": "starr (Schüttgutfüllung als eigenes variables Mesh pro Laderaum)"
+    },
+    {
+      "name": "seitlich_rollende_lukendeckel",
+      "beschreibung": "Sieben Paare zweiteiliger, kastenförmiger Stahl-Lukendeckel (Side-Rolling Hatch Covers), die hydraulisch angehoben und seitlich nach Backbord und Steuerbord auf die seitlichen Decksstreifen neben den Süllen gerollt werden; auf Luke 4 häufig mit grünem Hubschrauber-Markierungskreis",
+      "beweglich": "fahren je Luke paarweise nach Backbord und Steuerbord auf",
+      "grenzen": "geschlossen (Mitte) bis voll geöffnet (auf seitlichen Laufschienen bis Bordwand)"
+    },
+    {
+      "name": "deckshaus_und_bruecke",
+      "beschreibung": "Weißes Achterschiff-Deckshaus über dem Maschinenraum mit fünf bis sechs Wohndecks, durchgehender Kommandobrücke samt beidseitig bis zur Bordwand auskragenden Brückennocken, außenliegenden Stahltreppen an der Stirn- und Seitenwand, seitlichen Rettungstreppen/Fallreeps sowie Radar- und Signalmast auf dem Peildeck (Gesamthöhe ab Kiel 50,80 m)",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "schornstein_und_rettungsboote",
+      "beschreibung": "Markanter Schornstein mit Reedereizeichen hinter dem Deckshaus (bei Nachrüstung verbreiterter Scrubber-Turm) sowie zwei geschlossene, signalorangefarbene Rettungsboote in seitlichen Davits (oder ein Freifall-Rettungsboot am Heck) und ein kleiner Proviantkran (ca. 3–5 t) seitlich am Achterschiff hinter den Aufbauten",
+      "beweglich": "Proviantkran schwenkbar (im Spiel optional starr)",
+      "grenzen": "starr im Normalbetrieb"
+    },
+    {
+      "name": "propeller_und_ruder",
+      "beschreibung": "Ein einzelner Festpropeller (mit Tsuneishi-MT-FAST-Leitflossen davor) und dahinterliegendes Halbschweberuder am Achterschiff",
+      "beweglich": "Propeller dreht, Ruder schwenkt um Hochachse",
+      "grenzen": "Ruder ca. -35 bis +35 Grad"
+    },
+    {
+      "name": "beleuchtung_und_signalisierung",
+      "beschreibung": "Navigationslichter (Backbord rot und Steuerbord grün an den äußeren Enden der Brückennocken, vorderes Topplicht am Vormast ganz vorn am Bug, hinteres Topplicht am Hauptmast über der Brücke, weißes Hecklicht am Spiegel), dazu leistungsstarke Decks- und Arbeitsscheinwerfer an der Deckshaus-Vorderwand und am Vormast, die abends über die sieben Laderäume leuchten",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    }
+  ],
+  "pflichtpunkte": [
+    "wasserlinie_voll",
+    "wasserlinie_leer",
+    "laderaum_1_mitte",
+    "laderaum_2_mitte",
+    "laderaum_3_mitte",
+    "laderaum_4_mitte",
+    "laderaum_5_mitte",
+    "laderaum_6_mitte",
+    "laderaum_7_mitte",
+    "poller_bug_bb",
+    "poller_bug_stb",
+    "poller_heck_bb",
+    "poller_heck_stb",
+    "gangway_bb",
+    "gangway_stb",
+    "positionslicht_bb_rot",
+    "positionslicht_stb_gruen",
+    "topplicht_vorn",
+    "topplicht_hinten",
+    "hecklicht_weiss",
+    "arbeitsscheinwerfer_deckshaus_vorn"
+  ],
+  "farben": "Rumpf über Wasser meist Tiefschwarz (RAL 9005), Dunkelblau oder Dunkelrot (Reedereifarbe als eigene Fläche) mit weißem Schiffsnamen an Bug und Heck; Unterwasserschiff Oxidrot/Rotbraun (bei leerem Schiff deutlich sichtbar) mit grüner oder schwarzer Wasserpass-Linie; Hauptdeck und Lukendeckel typisch Oxidrot, Braunrot oder Dunkelgrün; Achterschiff-Deckshaus und Masten Weiß (RAL 9010); Rettungsboote Signalorange (RAL 2009); Hubschrauberkreis auf Luke 4 Grün mit gelbem „H“",
+  "varianten": [
+    "Aktuelle Tsuneishi Kamsarmax-Generation (82.400 dwt, 229,0 m × 32,26 m × 20,15 m Tiefe, 14,55 m Tiefgang, 98.000 m³ Kornvolumen, EEDI Phase 3)",
+    "Größere Capesize-Klasse (ca. 180.000 dwt, 292 m × 45 m × 18,2 m Tiefgang, 9 Laderäume, ebenfalls kranlos — für Erz- und Kohle-Großterminals)",
+    "Kleinere Supramax/Ultramax-Klasse mit eigenen Bordkranen (ca. 63.500 dwt, 200 m × 32,26 m, 5 Laderäume und 4 × 30-t-Deckskrane mit Greifern für Häfen ohne große Entlader)",
+    "Schüttgut-Beladungsvarianten im Spiel: offen mit Kohle (schwarz), Eisenerz (rostrot), Getreide (ocker/goldgelb) oder Bauxit (braunorange)"
+  ],
+  "ansichten": [
+    {
+      "blick": "schraeg_seite",
+      "link": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367"
+    },
+    {
+      "blick": "vogelperspektive_schwesterschiff_star_nasia",
+      "link": "https://www.starbulk.com/?module=fleet&action=generate_single_pdf_file&id=54"
+    },
+    {
+      "blick": "werftseite_kamsarmax",
+      "link": "https://www.tsuneishi.co.jp/english/products/kamsarmax/"
+    },
+    {
+      "blick": "fotosammlung_tsuneishi_kamsarmax",
+      "link": "https://commons.wikimedia.org/wiki/Category:Tsuneishi_Kamsarmax_bulk_carriers"
+    }
+  ],
+  "fehlt": [
+    "Exakte Einzelmaße der 7 Lukenöffnungen (Länge × Breite je Luke) sowie genaue Länge/Breite des Achterschiff-Deckshauses und Süllhöhe über Hauptdeck (in öffentlichen Schiffsregistern und Werft-Kurzblättern nicht veröffentlicht; typisch sind ca. 14–16 m Lukenbreite und ca. 16–20 m Lukenlänge je Raum, Luke 1 vorn schmaler)",
+    "Maßstäblicher Generalplan (Seitenriss und Draufsicht) der Twinkle Island ist nicht frei im Netz zugänglich"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 228.99 m, laenge_lpp = 222.0 m, breite = 32.26 m",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (Seite direkt geöffnet: Length 228,99 m overall, Moulded L × B × D = 222,00 × 32,26 × 20,05 m; Werftseite tsuneishi.co.jp bestätigt 229 m × 32,26 m)"
+    },
+    {
+      "wert": "seitenhoehe = 20.05 m, tiefgang_voll = 14.43 m, freibord_voll = 5.676 m",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (Seite direkt geöffnet: Depth 20,05 m moulded, Summer Draught 14,43 m, Freeboard 5.676 mm)"
+    },
+    {
+      "wert": "hoehe_ueber_kiel = 50.8 m",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (Seite direkt geöffnet: Keel to mast end 50,80 m)"
+    },
+    {
+      "wert": "tragfaehigkeit_dwt = 82265 t, brz = 43013, anzahl_laderaeume = 7",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (Seite direkt geöffnet: DWT 82.265 t, GRT 43.013, Number of holds 7)"
+    },
+    {
+      "wert": "laderaumvolumen_korn = 97381 m³, tempo_max = 15.6 kn, motorleistung = 9710 kW",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/general-cargo/12873-twinkle-island-imo-9512367",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (Seite direkt geöffnet: Grain 97.381 m³, Speed max 15,6 kn, MAN-B&W 6S60MC-C 9.710 kW)"
+    }
+  ]
+}
