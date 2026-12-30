@@ -72,7 +72,9 @@ public partial class Szene : Node3D
         Feeder = Exemplar.Stelle(Schiffe.Modell(Schiffe.Klein), this, new Vector3(-95, Mass.Wasser - Schiffe.Klein.T, 2.3f + Schiffe.Klein.B / 2));
         Riese = Exemplar.Stelle(Schiffe.Modell(Schiffe.Gross), this, new Vector3(277, Mass.Wasser - Schiffe.Gross.T, 2.5f + Schiffe.Gross.B / 2), 0, new Color(0.0f, 0.215f, 0.13f));
         // Unter der kleinen Brücke wird gerade gelöscht, die Reihen zum Kai hin sind schon leer
-        Schiffe.Belade(Schiffe.Klein, lager, Feeder.Transform, 7, (f, i) => f == 8 ? (i < 5 ? 1 : 4) : f == 7 ? 3 : f == 5 ? 2 : 9);
+        var haken = new Vector3(-97.5f, 0, 21.4f); // hier hängt das Geschirr des Mobilkrans
+        bool Frei(int f, int i) => Mathf.Abs(Feeder.Position.X + Schiffe.Klein.Felder[f] - haken.X) < 12 && Mathf.Abs(Feeder.Position.Z + (i - (Schiffe.Breit(Schiffe.Klein, f) - 1) / 2f) * 2.52f - haken.Z) < 7.5f;
+        Schiffe.Belade(Schiffe.Klein, lager, Feeder.Transform, 7, (f, i) => Frei(f, i) ? 2 : f == 8 ? (i < 5 ? 1 : 4) : f == 7 ? 3 : f == 5 ? 2 : 9);
         Schiffe.Belade(Schiffe.Gross, lager, Riese.Transform, 11, (_, _) => 9, z => z.NextDouble() < 0.55 ? 0 : Gestaltungen.Ziehe(z, false));
         Leinen(Feeder); Leinen(Riese);
         // Das Wasser soll keine Lampen spiegeln, die hinter einem Schiff stehen
@@ -108,7 +110,7 @@ public partial class Szene : Node3D
             w.Leitung(Enumerable.Range(0, 13).Select(i => { float t = i / 12f; return von.Lerp(nach, t) + Vector3.Down * (l * 0.035f * 4 * t * (1 - t)); }).ToList(), 0.05f, 5);
             using (w.Aus(Farben.Schwarz, Stoff.Lack, 0.6f)) { w.Rohr(nach + Vector3.Down * 0.45f, nach + Vector3.Up * 0.05f, 0.19f, 10); w.Rohr(nach + Vector3.Up * 0.05f, nach + Vector3.Up * 0.17f, 0.30f, 10); }
         }
-        AddChild(new MeshInstance3D { Mesh = w.Netz(Stoffe.Lack), VisibilityRangeEnd = 700 });
+        AddChild(new MeshInstance3D { Mesh = w.Netz(Stoffe.Lack), VisibilityRangeEnd = 700, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
     }
 
     private void Fahrzeuge(Containerlager lager)
@@ -203,19 +205,21 @@ public partial class Szene : Node3D
         // Masten: je drei breite Kegel
         foreach (var m in Masten)
             foreach (var (dx, dz) in new[] { (0f, 1f), (0.9f, -0.35f), (-0.9f, -0.35f) })
-                Strahler(m + new Vector3(dx, Zubehoer.MastHoehe - 0.9f, dz), m + new Vector3(dx * 17, 0, dz * 17), 75, 64, Farben.LichtWarm, 17, dz > 0.5f, weit: 0.5f, spiegel: 4.7f); // wenig Abfall: nahe Dächer brennen nicht aus
+                Strahler(m + new Vector3(dx, Zubehoer.MastHoehe - 0.9f, dz), m + new Vector3(dx * 17, 0, dz * 17), 75, 64, Farben.LichtWarm, 11.5f, true, weit: 0.42f, spiegel: 7); // wenig Abfall: nahe Dächer brennen nicht aus
         foreach (var k in Kraene) Kranlicht(k);
         foreach (var o in Umland.Masten) Lampe(new OmniLight3D { Position = o + Vector3.Up * 24, OmniRange = 62, OmniAttenuation = 0.8f, LightColor = Farben.LichtWarm, LightVolumetricFogEnergy = 0 }, 14);
         // Zugmaschine
         var zug = new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ);
-        foreach (int s in new[] { -1, 1 }) Strahler(zug + new Vector3(2.75f, 0.70f, s * 0.8f), zug + new Vector3(9, -0.4f, s * 1.3f), 34, 42, Farben.LichtKalt, 11, s > 0, dunst: 0.8f, weich: 0.45f);
+        foreach (int s in new[] { -1, 1 }) Strahler(zug + new Vector3(2.75f, 0.70f, s * 0.8f), zug + new Vector3(9, -0.4f, s * 1.3f), 34, 78, Farben.LichtKalt, 3.2f, s > 0, dunst: 0.5f, weit: 0.35f, weich: 0.30f);
         foreach (int s in new[] { -1, 1 }) Lampe(new OmniLight3D { Position = zug + new Vector3(-12.95f, 0.85f, s * 0.92f), OmniRange = 4, LightColor = Farben.LichtRot }, 0.9f);
         _rundum = new OmniLight3D { Position = zug + new Vector3(1.30f, 3.45f, -0.55f), OmniRange = 11, LightColor = Farben.LichtGelb, OmniAttenuation = 1.4f };
         AddChild(_rundum);
         if (Feeder != null) Schiffslicht(Feeder, Schiffe.Klein);
         if (Riese != null) Schiffslicht(Riese, Schiffe.Gross);
         // Fahrzeuge: je ein Kegel für beide Scheinwerfer
-        foreach (var e in _fahrend) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; Strahler(p + v * 0.2f, p + v * 8 + Vector3.Down * (p.Y + 0.6f), 32, 46, Farben.LichtKalt, 11, false, dunst: 0.3f, weich: 0.45f); }
+        // Vor jedem Kühler liegt etwas weiches Licht, sonst beginnt der Kegel wie abgeschnitten
+        foreach (var e in _fahrend.Append(_zug)) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; if (e == _zug) p = zug + new Vector3(2.75f, 0.7f, 0); Lampe(new OmniLight3D { Position = p + v * 2.6f + Vector3.Up * 0.5f, OmniRange = 8.5f, OmniAttenuation = 0.7f, LightColor = Farben.LichtKalt, LightVolumetricFogEnergy = 0, LightSpecular = 0.15f }, 0.75f); }
+        foreach (var e in _fahrend) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; Strahler(p + v * 0.2f, p + v * 8 + Vector3.Down * (p.Y + 0.6f), 32, 78, Farben.LichtKalt, 4.2f, false, dunst: 0.2f, weit: 0.35f, weich: 0.30f); }
         Lampe(new OmniLight3D { Position = new Vector3(-47.25f, 2.35f, -50.75f), OmniRange = 7, LightColor = Farben.LichtWarm }, 1.6f);
     }
 

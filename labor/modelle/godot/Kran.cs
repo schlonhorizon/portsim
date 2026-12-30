@@ -35,7 +35,7 @@ public partial class Kran : Node3D
         if (_seil == null) { var w = Bruecke.Seil(); w.Rohr(Vector3.Zero, Vector3.Up, 1, 5, deckel: false); _seil = w.Netz(Stoffe.Lack); }
         if (seile)
         {
-            MeshInstance3D Neu() { var s = new MeshInstance3D { Mesh = _seil, VisibilityRangeEnd = 600, GIMode = GeometryInstance3D.GIModeEnum.Disabled }; k.AddChild(s); return s; }
+            MeshInstance3D Neu() { var s = new MeshInstance3D { Mesh = _seil, VisibilityRangeEnd = 600, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, GIMode = GeometryInstance3D.GIModeEnum.Disabled }; k.AddChild(s); return s; }
             foreach (var _ in Bruecke.Hubseile(m)) k._hub.Add(Neu());
             foreach (var _ in Bruecke.Klappseile(m)) k._klapp.Add(Neu());
             foreach (var _ in Bruecke.LaufseilX) k._lauf.Add(Neu());

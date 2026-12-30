@@ -6,7 +6,7 @@ namespace Portsim.Modelle;
 /// <summary>Sonne, Mond, Himmel, Dunst und Belichtung. Alles folgt aus der Uhrzeit (Sonnenzeit, Mitte Mai, 53,5° Nord).</summary>
 public partial class Himmel : Node3D
 {
-    private DirectionalLight3D _sonne = null!, _mond = null!;
+    private DirectionalLight3D _sonne = null!, _mond = null!, _streu = null!;
     private ShaderMaterial _bild = null!;
     private Godot.Environment _umgebung = null!;
 
@@ -30,6 +30,9 @@ public partial class Himmel : Node3D
         _mond = new DirectionalLight3D { LightColor = new Color(0.60f, 0.72f, 1f), ShadowEnabled = false, SkyMode = DirectionalLight3D.SkyModeEnum.LightOnly };
         AddChild(_sonne);
         AddChild(_mond);
+        // Nachts wirft der Dunst über dem Hafen etwas Licht zurück, sonst sind abgewandte Seiten schwarz
+        _streu = new DirectionalLight3D { LightColor = new Color(1f, 0.84f, 0.68f), ShadowEnabled = false, LightSpecular = 0.1f, LightVolumetricFogEnergy = 0, SkyMode = DirectionalLight3D.SkyModeEnum.LightOnly };
+        AddChild(_streu); Richte(_streu, new Vector3(-0.40f, 0.42f, -0.80f).Normalized());
         _bild = new ShaderMaterial { Shader = GD.Load<Shader>("res://shader/himmel.gdshader") };
         _bild.SetShaderParameter("muster", muster);
         _umgebung = new Godot.Environment
@@ -83,6 +86,8 @@ public partial class Himmel : Node3D
         _sonne.LightColor = new Color(1, 0.955f, 0.885f).Lerp(new Color(1, 0.50f, 0.22f), warm * 0.85f);
         _mond.LightEnergy = 0.13f * Dunkelheit;
         _mond.Visible = Dunkelheit > 0.01f;
+        _streu.LightEnergy = 0.17f * Dunkelheit;
+        _streu.Visible = Dunkelheit > 0.01f;
 
         var zenit = new Color(0.052f, 0.076f, 0.150f).Lerp(new Color(0.200f, 0.400f, 0.680f), tag);
         var rand = new Color(0.100f, 0.112f, 0.150f).Lerp(new Color(0.700f, 0.800f, 0.885f), tag);

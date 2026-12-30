@@ -232,7 +232,7 @@ public static class Bruecke
                 {
                     float z = Mathf.Lerp(z0 + 0.1f, z1 - 0.1f, (float)i / n);
                     using (w.Aus(Farbig(z), Stoff.Lack, 0.3f)) w.Quader(s * b, s * (b + 0.09f), u + 0.12f, o, z - 0.03f, z + 0.03f, 0);
-                    if (nah) w.Prisma(new Vector2[] { new(s * b, u + 0.1f), new(s * (b + 0.55f), u + 0.1f), new(s * b, u + 0.75f) }, z + 0.8f, z + 0.84f, 0);
+                    if (nah) using (w.Aus(Farbig(z + 0.82f), Stoff.Lack, 0.3f)) w.Prisma(new Vector2[] { new(s * b, u + 0.1f), new(s * (b + 0.55f), u + 0.1f), new(s * b, u + 0.75f) }, z + 0.8f, z + 0.84f, 0);
                 }
                 if (!nah) continue;
                 float y = (u + o) / 2, bis = ausleger ? z1 - 15.6f : z1;
@@ -737,7 +737,16 @@ public static class Bruecke
             if (mittel) foreach (float x in new[] { -1.45f, -0.5f, 0.5f, 1.45f }) w.Quader(x - 0.1f, x + 0.1f, 0.98f, 1.32f, -0.7f, 0.7f, 0);
             foreach (int x in PM) foreach (int z in PM) w.Quader(x * 1.45f - 0.09f, x * 1.45f + 0.09f, 0.55f, 1.0f, z * 0.6f - 0.09f, z * 0.6f + 0.09f, 0);
         }
-        if (mittel) using (w.Aus(Dunkel, Stoff.Lack, 0.4f)) foreach (int x in PM) foreach (int z in PM) w.Rohr(new(x * 1.25f - 0.05f, 1.62f, z * 0.72f), new(x * 1.25f + 0.05f, 1.62f, z * 0.72f), 0.36f, nah ? 16 : 8);
+        if (mittel) foreach (int x in PM) foreach (int z in PM)
+        {
+            var o = new Vector3(x * 1.25f, 1.62f, z * 0.72f);
+            void Ring(float a, float b, float r, int n) => w.Rohr(o + Vector3.Right * a, o + Vector3.Right * b, r, n);
+            if (!nah) { using (w.Aus(Dunkel, Stoff.Lack, 0.4f)) Ring(-0.05f, 0.05f, 0.36f, 8); continue; }
+            using (w.Aus(new Color(0.34f, 0.35f, 0.36f), Stoff.Stahl, 0.5f)) { Ring(-0.055f, -0.028f, 0.36f, 18); Ring(-0.03f, 0.03f, 0.305f, 14); Ring(0.028f, 0.055f, 0.36f, 18); }
+            using (w.Aus(Farben.Gelb, Stoff.Lack, 0.4f)) Ring(-0.062f, 0.062f, 0.19f, 12); // Scheibe in Farbe, darin die Nabe
+            using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.3f)) Ring(-0.12f, 0.12f, 0.07f, 8);
+            foreach (int s in PM) w.Prisma(new Vector2[] { new(-0.24f, 1.20f), new(0.24f, 1.20f), new(0.09f, 1.72f), new(-0.09f, 1.72f) }, -0.012f, 0.012f, 0, new Transform3D(new Basis(Vector3.Up, Mathf.Pi / 2), new Vector3(o.X + s * 0.095f, 0, o.Z)));
+        }
         return w;
     }
 }

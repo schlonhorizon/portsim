@@ -135,7 +135,7 @@ public static class Mensch
             float d = Glatt(Ei(q, new(0, 0.40f, 0.004f), new(0.188f, 0.235f, 0.128f)), Ei(q, new(0, 0.06f, 0.010f), new(0.176f, 0.36f, 0.134f)), 0.12f);
             d = Glatt(d, MathF.Max((MathF.Sqrt(q.X * q.X / (0.198f * 0.198f) + q.Z * q.Z / (0.138f * 0.138f)) - 1) * 0.138f, MathF.Abs(q.Y + 0.05f) - 0.15f), 0.07f); // Schoß
             d = Glatt(d, Kegel(q, new(-0.155f, 0.525f, -0.012f), new(0.155f, 0.525f, -0.012f), 0.062f, 0.062f), 0.10f);
-            d = Glatt(d, Kegel(q, new(0, 0.52f, -0.012f), new(0, 0.605f, -0.006f), 0.080f, 0.066f), 0.05f);
+            d = Glatt(d, Kegel(q, new(0, 0.52f, -0.012f), new(0, 0.585f, -0.008f), 0.080f, 0.063f), 0.05f);
             return d;
         }
         float saum = h.Sitzt ? -0.02f : -0.13f;

@@ -15,7 +15,7 @@ public static class Sattelzug
     public const float Laenge = 15.94f, Breite = 2.96f, Kabine = 2.5f, Hoch = 3.504f, Vorderachse = 1.365f, Radstand = 3.5f, Versatz = 0.375f, Aufsattel = 1.13f, Bauhoehe = 0.13f, Zapfen = 0.954f, Aggregat = 8.115f;
     private const float Hinten = Vorderachse + Radstand, Kupplung = Hinten - Versatz, Start = Kupplung - Zapfen, Platte = Aufsattel + Bauhoehe, R = 0.53f, RA = 0.5f;
     private static float X(float v) => Laenge / 2 - v;
-    public static readonly Vector3 Sitz = new(X(1.38f), 1.95f, -0.62f);
+    public static readonly Vector3 Sitz = new(X(1.38f), 1.85f, -0.62f);
     public static Vector3 Ladepunkt => new(X(Start + 6.096f), Platte, 0);
 
     private static Modell? _m;
@@ -92,7 +92,7 @@ public static class Sattelzug
             // Innenraum
             using (w.Aus(Innen, Stoff.Matt, 0.1f))
             {
-                w.Quader(X(2.25f), X(0.2f), 1.40f, 1.46f, -1.18f, 1.18f, 0);
+                w.Quader(X(2.25f), X(0.2f), 1.30f, 1.36f, -1.18f, 1.18f, 0);
                 w.Quader(new Vector3(X(0.52f), 1.90f, 0), new Vector3(0.52f, 0.26f, 2.25f), nah ? 0.05f : 0);
                 w.Quader(X(2.25f), X(1.82f), 1.46f, 2.0f, -1.15f, 1.15f, 0); // Liege
                 w.Quader(Sitz + new Vector3(0.02f, -0.07f, 1.24f), new Vector3(0.5f, 0.13f, 0.5f), 0); w.Quader(Sitz + new Vector3(-0.3f, 0.32f, 1.24f), new Vector3(0.12f, 0.75f, 0.48f), 0);
@@ -105,9 +105,9 @@ public static class Sattelzug
             using (w.Bei(NachVorn(Vector3.Zero)))
             {
                 // Umriss in z und y, von vorn gesehen
-                w.Prisma(new Vector2[] { new(-0.52f, 0.47f), new(0.52f, 0.47f), new(0.60f, 1.02f), new(0.78f, 1.66f), new(-0.78f, 1.66f), new(-0.60f, 1.02f) }, X(0.08f), X(0.012f), mittel ? 0.012f : 0);
-                if (nah) using (w.Aus(new Color(0.66f, 0.67f, 0.68f), Stoff.Stahl, 0.2f)) { var u = new Vector2[] { new(-0.52f, 0.47f), new(-0.60f, 1.02f), new(-0.78f, 1.66f), new(0.78f, 1.66f), new(0.60f, 1.02f), new(0.52f, 0.47f) }; for (int i = 0; i < 5; i++) w.Traeger(new(u[i].X, u[i].Y, X(0.019f)), new(u[i + 1].X, u[i + 1].Y, X(0.019f)), 0.035f, 0.022f, 0); }
-                if (nah) for (int i = 0; i < 7; i++) { float y = 0.62f + i * 0.155f, h = y < 1.02f ? Mathf.Lerp(0.52f, 0.60f, (y - 0.47f) / 0.55f) : Mathf.Lerp(0.60f, 0.78f, (y - 1.02f) / 0.64f); using (w.Aus(new Color(0.30f, 0.31f, 0.32f), Stoff.Kunststoff, 0.3f)) w.Traeger(new(-h + 0.05f, y, X(0.016f)), new(h - 0.05f, y, X(0.016f)), 0.03f, 0.018f, 0); }
+                w.Prisma(new Vector2[] { new(-0.52f, 0.47f), new(0.52f, 0.47f), new(0.60f, 1.02f), new(0.78f, 1.66f), new(-0.78f, 1.66f), new(-0.60f, 1.02f) }, X(0.08f), X(0.024f), mittel ? 0.008f : 0);
+                if (nah) using (w.Aus(new Color(0.66f, 0.67f, 0.68f), Stoff.Stahl, 0.2f)) { var u = new Vector2[] { new(-0.52f, 0.47f), new(-0.60f, 1.02f), new(-0.78f, 1.66f), new(0.78f, 1.66f), new(0.60f, 1.02f), new(0.52f, 0.47f) }; for (int i = 0; i < 5; i++) w.Traeger(new(u[i].X, u[i].Y, X(0.024f)), new(u[i + 1].X, u[i + 1].Y, X(0.024f)), 0.022f, 0.022f, 0); }
+                if (nah) for (int i = 0; i < 7; i++) { float y = 0.62f + i * 0.155f, h = y < 1.02f ? Mathf.Lerp(0.52f, 0.60f, (y - 0.47f) / 0.55f) : Mathf.Lerp(0.60f, 0.78f, (y - 1.02f) / 0.64f); using (w.Aus(new Color(0.30f, 0.31f, 0.32f), Stoff.Kunststoff, 0.3f)) w.Traeger(new(-h + 0.05f, y, X(0.022f)), new(h - 0.05f, y, X(0.022f)), 0.03f, 0.018f, 0); }
             }
             if (mittel) { w.Traeger(new(X(0.16f), 3.03f, -1.02f), new(X(0.16f), 3.03f, 1.02f), 0.02f, 0.15f, 0, new Vector3(-0.75f, 1, 0).Normalized()); w.Quader(X(0.30f), X(0.16f), 0.36f, 0.42f, -1.0f, 1.0f, 0.01f); }
         }
@@ -135,7 +135,7 @@ public static class Sattelzug
         if (nah)
         {
             w.Schrift("NORDSPUR", NachVorn(new Vector3(X(0.030f), 1.84f, 0)), 0.13f, Farben.Weiss);
-            foreach (int s in PM) w.Schrift("NORDSPUR", Seite(new Vector3(X(1.02f), 1.87f, s * 1.2525f), s), 0.125f, Farben.Weiss);
+            foreach (int s in PM) w.Schrift("NORDSPUR", Seite(new Vector3(X(0.94f), 1.86f, s * 1.2525f), s), 0.085f, Farben.Weiss);
         }
         // ---- Dachspoiler
         using (w.Aus(lack, Stoff.Lack, 0.2f))

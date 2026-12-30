@@ -313,7 +313,7 @@ public static class Baumaschinen
         {
             float u = (float)i / nx, v = (float)k / nz * 2 - 1, x = Mathf.Lerp(1.22f, -4.3f, u), rand = Mathf.Lerp(2.88f, 2.52f, u);
             float haufen = 0.62f * (1 - v * v) * Mathf.Sin(Mathf.Pi * Mathf.Clamp(u * 1.02f, 0, 1));
-            float zufall = i is 0 || i == nx || k == 0 || k == nz ? 0 : 0.07f * Mathf.Sin(i * 2.3f + k * 1.7f) + 0.05f * Mathf.Sin(i * 5.1f - k * 3.3f);
+            float zufall = i is 0 || i == nx || k == 0 || k == nz ? 0 : 0.055f * Mathf.Sin(x * 3.1f + v * 2.2f) + 0.035f * Mathf.Sin(x * 5.2f - v * 5.0f);
             float ab = Mathf.SmoothStep(0.80f, 1.0f, u); // hinten läuft die Ladung zur Klappe hin aus
             p[i, k] = new Vector3(x, rand - 0.12f + haufen * 0.8f + zufall - ab * 0.55f, v * 1.39f);
         }

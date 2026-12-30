@@ -97,7 +97,7 @@ public static class Mobilkran
             foreach (int e in PM) foreach (int s in PM)
             {
                 // Schaltkästen, Batteriekasten und Leitungen auf den Laufflächen
-                using (w.Aus(new Color(0.55f, 0.57f, 0.58f), Stoff.Lack, 0.4f)) { w.Quader(e * 8.55f, e * 9.35f, 1.76f, 2.42f, s * 1.75f, s * 2.35f, 0.02f); w.Quader(e * 8.62f, e * 9.28f, 1.86f, 2.34f, s * 2.35f, s * 2.365f, 0); }
+                using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.4f)) { w.Quader(e * 8.45f, e * 9.45f, 1.76f, 2.36f, s * 1.75f, s * 2.35f, 0.02f); w.Quader(e * 8.41f, e * 9.49f, 2.36f, 2.40f, s * 1.71f, s * 2.39f, 0.01f); using (w.Aus(Farben.Schwarz, Stoff.Matt, 0.3f)) { w.Quader(e * 8.945f, e * 8.955f, 1.80f, 2.34f, s * 2.35f, s * 2.354f, 0); foreach (float d in new[] { -0.07f, 0.07f }) w.Quader(e * (8.95f + d) - 0.015f, e * (8.95f + d) + 0.015f, 1.98f, 2.14f, s * 2.35f, s * 2.375f, 0); for (int i = 0; i < 4; i++) w.Quader(e * 8.52f, e * 8.80f, 2.16f + i * 0.04f, 2.175f + i * 0.04f, s * 2.35f, s * 2.354f, 0); } }
                 using (w.Aus(Werkstueck.Wahl(2), Stoff.Lack, 0.4f)) w.Quader(e * 7.55f, e * 8.35f, 1.76f, 2.12f, s * 1.72f, s * 2.6f, 0.03f);
                 using (w.Aus(Farben.Schwarz, Stoff.Matt, 0.3f)) for (int i = 0; i < 3; i++) w.Rohr(new(e * 2.2f, 2.21f, s * (0.95f + i * 0.09f)), new(e * 8.0f, 2.08f, s * (0.95f + i * 0.09f)), 0.03f, 5, deckel: false);
                 using (w.Aus(Farben.Gelb, Stoff.Lack, 0.3f)) w.Gelaender(new Vector3[] { new(e * 7.4f, 1.76f, s * 3.18f), new(e * (l - 0.1f), 1.76f, s * 3.18f), new(e * (l - 0.1f), 1.76f, s * 1.6f) }, 1.05f, 1.4f, 0.022f, false, 5);
