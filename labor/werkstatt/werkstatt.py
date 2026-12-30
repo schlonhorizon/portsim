@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import sys
 import time
+from tempfile import TemporaryDirectory
 
 import bpy
 
@@ -37,15 +38,18 @@ def lesen(datei):
     return brief, masse
 
 
-def bauen(datei, verschleiss, bilder):
+def bauen(datei, verschleiss, bilder, nur_pruefen):
     start = time.perf_counter()
     brief, masse = lesen(datei)
     kennung = brief['id']
-    ziel = ORT/'modelle'/kennung
-    ziel.mkdir(parents=True, exist_ok=True)
     profil = brief.get('profil',kennung)
+    if 'reachstacker' in re.sub(r'[^a-z]','',profil.lower()):
+        profil = 'reach-stacker'
     if profil == 'sattelzug':
         funktion, klasse, palette = fahrzeuge.sattelzug, 'fahrzeug', PALETTE
+    elif profil == 'reach-stacker':
+        funktion, klasse = fahrzeuge.reach_stacker, 'fahrzeug'
+        palette = {**PALETTE,'Firmenfarbe':(.87,.41,.026)}
     elif profil == 'a-klasse':
         palette = {**schiffe.PALETTE,'Firmenfarbe':(.067,.119,.149),'Unterwasser':(.34,.051,.035)}
         funktion, klasse = schiffe.a_klasse, 'gross'
@@ -53,6 +57,23 @@ def bauen(datei, verschleiss, bilder):
         funktion, klasse, palette = schiffe.grossmotor, 'klein', schiffe.PALETTE
     else:
         raise ValueError(f"Unbekanntes Profil {profil}")
+    ziel = ORT/'modelle'/kennung
+    if nur_pruefen:
+        for i, stufe in enumerate(STUFEN):
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+            bau = Bau(stufe,palette,verschleiss)
+            funktion(bau,masse)
+            messung = messen(ziel/(stufe+'.glb'),brief,bau,i,klasse)
+            print(kennung,stufe,messung['dreiecke'],'Dreiecke geprüft')
+        return
+    ziel.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=ziel) as temp:
+        erzeugen(Path(temp),brief,masse,profil,funktion,klasse,palette,verschleiss,bilder,start)
+        for datei in Path(temp).iterdir():
+            datei.replace(ziel/datei.name)
+
+
+def erzeugen(ziel,brief,masse,profil,funktion,klasse,palette,verschleiss,bilder,start):
     bericht = dict(agent="OpenAI Codex", blender=bpy.app.version_string, profil=profil,
                    verschleiss=verschleiss, stufen={})
     for i, stufe in enumerate(STUFEN):
@@ -69,13 +90,18 @@ def bauen(datei, verschleiss, bilder):
             plan = dict(spalten=['feld','reihe','lage','x','y','z'],einheit='m',
                         tiefgang_leer=masse['leer'],tiefgang_voll=masse['tiefgang'],
                         plaetze=bau.plaetze)
+            pruefe(0 < masse['leer'] < masse['tiefgang'], "Ballasttiefgang")
+            pruefe(len({tuple(p[:3]) for p in bau.plaetze}) == len(bau.plaetze), "Doppelte Ladeplätze")
+            plan['anzahl'] = len(bau.plaetze)
+            plan['raster'] = "20 Fuß, Standardhöhe"
+            plan['unterdeck'] = False if klasse == 'gross' else True
             (ziel/'ladeplan.json').write_text(json.dumps(plan,separators=(',',':'))+'\n',encoding='utf-8')
         if i == 0 and bilder:
             import ansichten
             ansichten.blatt(ziel,brief,masse,bau)
     bericht['sekunden'] = round(time.perf_counter()-start,2)
     (ziel/'pruefung.json').write_text(json.dumps(bericht,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-    print(f"{kennung} geprüft in {bericht['sekunden']} s")
+    print(f"{brief['id']} geprüft in {bericht['sekunden']} s")
 
 
 if __name__ == '__main__':
@@ -83,7 +109,8 @@ if __name__ == '__main__':
     parser.add_argument("dateien",nargs='+',type=Path)
     parser.add_argument("--verschleiss",type=float,default=.3)
     parser.add_argument("--ohne-bilder",action='store_true')
+    parser.add_argument("--pruefen",action='store_true')
     args = parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     pruefe(0 <= args.verschleiss <= 1, "Verschleiß zwischen 0 und 1")
     for datei in args.dateien:
-        bauen(datei,args.verschleiss,not args.ohne_bilder)
+        bauen(datei,args.verschleiss,not args.ohne_bilder,args.pruefen)

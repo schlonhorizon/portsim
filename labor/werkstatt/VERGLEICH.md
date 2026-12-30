@@ -31,3 +31,15 @@ Ein zweiter Codex-Agent hat die Nahansichten mit den verlinkten Vorbildern vergl
 3. Die Diagonalstreben unter den Nocken endeten frei. Sie führen jetzt zum Brückenturm.
 4. Die Laschbrücken hatten einheitliche Höhe. Die schmaleren Gerüste haben jetzt zwei Laufstege, die breiteren drei. Der genaue Aufbau bleibt hinter den Containerstapeln im Foto verborgen.
 5. Der Übergang zum Spiegel war zu steil. Die Heckpartie steigt jetzt früher an. Die Form unter Wasser ist geschätzt.
+
+## Reach Stacker
+
+[Abnahmeblatt](modelle/reach-stacker-45t/abnahme.html) · [Liebherr LRS 545-31 Toplift](https://assets-cdn.liebherr.com/versions/dca8953f-f584-4344-bc63-6907b2aa3b45/original/)
+
+1. Die Hubzylinder lagen hinter der Kabine. Jetzt sitzen sie vor dem Fahrer und haben eigene Schwenk- und Hubteile.
+2. Die Kabine saß mittig im Arm. Sie ist jetzt seitlich versetzt und unter dem Arm bleibt ein Spalt. Der Versatz ist geschätzt.
+3. Der Greifrahmen war eine Platte. Jetzt hat er offene Träger, eine Aufhängung und markierte Enden. Leitungen fehlen.
+4. Das Gegengewicht verdeckte die Hinterräder. Die Keilform und der Radausschnitt geben die Lenkachse frei.
+5. Die Stufen wirkten freischwebend. Holme und Handläufe verbinden sie mit der Plattform.
+
+Die Arbeitsstellung zeigt den abgesenkten Arm mit kurzem Greifrahmen. Das Herstellerfoto zeigt den Arm angehoben.

@@ -80,7 +80,21 @@ def messen(datei, brief, bau, stufe, klasse):
     unten, oben = v.min(axis=0), v.max(axis=0)
     pruefe(abs(unten[2]) < .001, "Boden oder Kiel versetzt")
     masse = brief['masse']
-    for name, ist in zip(('laenge','breite','hoehe'), oben-unten):
+    # Der Greifrahmen ist breiter als die Fahrspur. Die Breite des Geräts
+    # wird zwischen den Außenflanken der Vorderräder gemessen.
+    gemessen = oben-unten
+    if 'spreader_breite_min' in masse:
+        pruefe(abs(gemessen[1]-masse['spreader_breite_min']['wert']) < .002, "Greifrahmenbreite")
+        gemessen[1] = np.ptp(v[v[:,2] < masse['spreader_hoehe_min']['wert'],1])
+        pruefe(abs(knoten['ladepunkt']['pos'][2]-masse['spreader_hoehe_min']['wert']) < .001, "Greifhöhe")
+        pruefe(abs(knoten['fahrersitz']['pos'][2]-masse['sitzhoehe_kabine']['wert']) < .001, "Sitzhöhe")
+        for achse,rad in (('vorn','rad_antrieb_links'),('hinten','lenkung_links')):
+            position = knoten[rad]['pos'][1]
+            if achse == 'vorn':
+                position = (position+knoten['rad_zwilling_links']['pos'][1])/2
+            pruefe(abs(2*position-masse['spurweite_'+achse]['wert']) < .001, f"Spurweite {achse}")
+        pruefe(abs(abs(knoten['lenkung_links']['pos'][0]-knoten['drehachse']['pos'][0])-masse['radstand']['wert']) < .001, "Radstand")
+    for name, ist in zip(('laenge','breite','hoehe'), gemessen):
         soll = masse[name]['wert']
         pruefe(abs(ist-soll) < .002, f"{name} {ist:.4f} statt {soll} ({unten}, {oben})")
     for name in brief['pflichtpunkte']:
@@ -97,7 +111,10 @@ def messen(datei, brief, bau, stufe, klasse):
             pruefe(name in bau.teile, f"Bauteil fehlt {name}")
     result = dict(dreiecke=tris, materialien=mat, bytes=datei.stat().st_size,
                   masse=np.round(oben-unten, 4).tolist(), knoten=knoten)
-    if 'wendekreis' in masse:
+    if 'spreader_breite_min' in masse:
+        result['fahrzeugbreite'] = round(float(gemessen[1]),4)
+        result['greifrahmenbreite'] = result['masse'][1]
+    if 'wendekreis' in masse and 'lenkwinkel' in masse:
         achse = knoten['drehachse']['pos'][0]
         rad = knoten['lenkung_links']['pos']
         spur = abs(rad[1])
@@ -107,6 +124,8 @@ def messen(datei, brief, bau, stufe, klasse):
         result['wendekreis'] = round(2*hypot(abstand, radius+spur+masse['reifenbreite']['wert']/2),3)
         result['lenkwinkel'] = [round(np.degrees(np.arctan(abstand/(radius+s*spur))),2) for s in (-1,1)]
         pruefe(abs(result['wendekreis']-masse['wendekreis']['wert']) < .005, "Wendekreis")
+    if 'wendekreis' in masse and 'lenkwinkel' not in masse:
+        raise ValueError("Für den Wendekreis fehlen Lenkwinkel und Reifengeometrie")
     if hasattr(bau,'sperren'):
         felder = []
         for name,(v_luke,_,_) in bau.netze.items():

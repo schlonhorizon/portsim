@@ -204,3 +204,115 @@ def sattelzug(b,m):
             b.kasten(ende-.016,s*1.15,.5,.031,.04,.12,GLAS)
             b.kasten(ende-1.37,s*.93,.57,.07,.5,.88)
     container(b,start+m['containerlaenge']/2,platte,m['containerlaenge'],m['containerbreite'],m['containerhoehe'])
+
+def reach_stacker(b,m):
+    """Arbeitsstellung mit eingefahrenem Greifrahmen, Hinterachslenkung."""
+    l, w, h = m['laenge'], m['breite'], m['hoehe']
+    radstand = m['radstand']
+    basis = m['laenge_chassis']
+    vorn = l-basis+(basis-radstand)*.52
+    hinten = vorn+radstand
+    r = m['reifendurchmesser']/2
+    spur = m['spurweite_vorn']/2
+    hinten_spur = m['spurweite_hinten']/2
+    t = (w-2*spur)/2
+    t_hinten = m['breite_hinten']-2*hinten_spur
+    rahmen = m['breite_hinten']
+    b.kasten(l-basis/2,0,m['bodenfreiheit']+.3,basis-.3,rahmen-.4,.6,STAHL)
+    b.kasten(l-basis/2-.62,0,1.3,basis-1.24,rahmen-.16,1.43,FARBE,.28 if b.mittel else 0)
+    b.profil([[(a,s,z) for a,s in ((x,-rahmen/2),(l,-rahmen/2),(l,rahmen/2),(x,rahmen/2))]
+              for x,z in ((l-2.27,1.79),(l-1.82,3.095))],FARBE)
+    b.kasten(l-1.18,0,2.18,2.22,rahmen-.17,1.07,FARBE)
+    b.punkt('drehachse',(vorn,0,r))
+    achse(b,'antrieb_',vorn,spur+t/2,r,t-(.13 if b.nah else .016 if b.mittel else 0))
+    achse(b,'zwilling_',vorn,spur-t/2,r,t-.04)
+    achse(b,'',hinten,hinten_spur,r,t_hinten-(.13 if b.nah else .016 if b.mittel else 0),lenkbar=True)
+    b.punkt('kupplung',(l,0,1.12))
+    b.punkt('kupplung_abschlepp_hinten',(l,0,1.12))
+    b.punkt('fahrersitz',(vorn+1.6,.59,m['sitzhoehe_kabine']))
+    b.punkt('arbeitsscheinwerfer_kabine',(vorn+.66,.59,3.98))
+    b.punkt('rundumlicht',(vorn+2.32,1,4.2))
+    b.pfosten(vorn+2.32,1,3.985,.22,.102,GLAS)
+    b.kasten(vorn+.68,.59,3.98,.2,.33,.2,GLAS)
+    b.kasten(l-.08,0,1.12,.16,.28,.22,STAHL)
+    for s,seite in ((1,'links'),(-1,'rechts')):
+        b.punkt('lampe_vorn_'+seite,(l-basis,s*1.35,1.42))
+        b.punkt('lampe_hinten_'+seite,(l,s*1.35,2.31))
+        b.kasten(l-basis+.08,s*1.35,1.42,.16,.28,.21,GLAS)
+        b.kasten(l-.08,s*1.35,2.31,.16,.28,.21,GLAS)
+        if b.mittel:
+            b.kasten(vorn+1.8,s*1.54,1.67,1.73,.46,.17,STAHL)
+            b.kasten(hinten,s*1.27,2.02,1.82,.33,.2,STAHL)
+            b.kasten(hinten-1.65,s*1.39,2.45,1.81,.18,.7,STAHL)
+            b.kasten(vorn,s*1.66,1.94,1.93,.62,.13,STAHL)
+            if b.nah:
+                for i in range(6):
+                    b.kasten(vorn+1.6,s*1.65,.42+i*.24,.44,.49,.08,STAHL)
+                for i in range(8):
+                    b.kasten(hinten-2.42+i*.21,s*1.46,2.45,.07,.05,.64,GLAS)
+                for i in range(13):
+                    a, c = i*tau/26, (i+1)*tau/26
+                    p = lambda q:(vorn+(r+.14)*cos(q),s*spur,r+(r+.14)*sin(q))
+                    b.stab(p(a),p(c),.073,STAHL)
+    b.kasten(vorn+1.6,.59,2.25,1.86,1.64,.58,FARBE,.16 if b.mittel else 0)
+    b.profil([[(a,s,z) for a,s in ((x,-.21),(vorn+2.52,-.21),(vorn+2.52,1.39),(x,1.39))]
+              for x,z in ((vorn+.58,2.53),(vorn+.88,3.92))],GLAS)
+    b.kasten(vorn+1.6,.59,3.94,1.98,1.69,.09,FARBE)
+    if b.mittel:
+        for i in (-1,1):
+            for j in (-1,1):
+                b.kasten(vorn+1.6+i*.82,.59+j*.76,3.2,.11,.14,1.45,STAHL)
+    x = hinten-.44
+    z = h-.53
+    b.kasten(x,0,3.51,1.21,1.91,2.07,FARBE)
+    b.teil('arm',(x,0,z))
+    b.profil([[(a,y,t) for y,t in ((-.64,low),(.64,low),(.64,high),(-.64,high))]
+              for a,low,high in ((vorn-.2,h-1.47,h-.38),(vorn+.52,h-.91,h),
+                                 (x-.4,h-.94,h),(x+.37,h-1.27,h-.23))],STAHL)
+    b.teil('teleskop',(vorn,0,z),'arm')
+    b.kasten((vorn+1.3)/2,0,z-.53,vorn-1.3+.38,1,.75,FARBE)
+    b.punkt('arbeitsscheinwerfer_ausleger',(1.18,0,z-.45))
+    b.kasten(1.18,0,z-.45,.26,.38,.32,GLAS)
+    if b.mittel:
+        for s,seite in ((1,'links'),(-1,'rechts')):
+            b.stab((x,s*.81,z),(x,s*1.08,z),.38,GLAS,12)
+            a = (vorn-.83,s*.87,1.88)
+            mitte = (vorn-.12,s*.85,3.12)
+            b.teil('zylinder_'+seite,a)
+            b.stab(a,mitte,.19,STAHL)
+            b.teil('kolben_'+seite,mitte,'zylinder_'+seite)
+            b.stab(mitte,(vorn+.61,s*.54,z-.4),.111,GLAS)
+            if b.nah:
+                b.aktuell = 'Grund'
+                for pos in (vorn+.79,vorn+2.58):
+                    b.pfosten(pos,s*1.72,1.74,1.03,.04,STAHL)
+                b.stab((vorn+.79,s*1.72,2.77),(vorn+2.58,s*1.72,2.77),.041,STAHL)
+                for i in range(5):
+                    b.kasten(l-.022,s*(.29+i*.19),2.77,.044,.096,.29,STAHL)
+                b.kasten(vorn+2.66,s*1.23,1.83,.21,.15,.25,GLAS)
+                for pos in (vorn+1.41,vorn+1.79):
+                    b.kasten(pos,s*1.59,1.09,.06,.08,1.42,STAHL)
+    b.teil('pendel',(1.3,0,z-.46),'teleskop')
+    b.teil('greifrahmen',(1.3,0,z-.46),'pendel')
+    unten = m['spreader_hoehe_min']
+    w = m['spreader_breite_min']
+    b.kasten(1.3,0,(z-.46+unten+.4)/2,.61,.8,z-.86-unten,STAHL)
+    for s in (-1,1):
+        b.kasten(1.3+s*.86,0,unten+.4,.49,w-.2,.46,STAHL)
+        if b.mittel:
+            b.stab((1.3,s*.35,z-.59),(1.3,s*1.74,unten+.56),.087,STAHL)
+            b.kasten(1.3,s*.53,unten+.4,1.51,.23,.43,STAHL)
+    b.kasten(1.3,0,unten+.41,1.35,.96,.46,STAHL)
+    b.punkt('ladepunkt',(1.3,0,unten))
+    for s,seite in ((1,'links'),(-1,'rechts')):
+        b.teil('auszug_'+seite,(1.3,s*w/2,unten+.4),'greifrahmen')
+        b.kasten(1.3,s*(w/2-.16),unten+.4,2.6,.32,.49,FARBE)
+        if b.nah:
+            for i in range(5):
+                b.kasten(.012,s*(w/2-.035-i*.054),unten+.4,.024,.024,.41,STAHL)
+        if b.mittel:
+            for j in (-1,1):
+                b.pfosten(1.3+j*1.13,s*(w/2-.16),unten,.2,.11,STAHL)
+                if b.nah:
+                    b.kasten(1.3+j*1.15,s*(w/2-.16),unten+.23,.27,.25,.18,GLAS)
+    b.aktuell = 'Grund'

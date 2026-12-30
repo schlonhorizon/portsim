@@ -83,7 +83,11 @@ def blatt(ziel,brief,m,bau):
 def seite(ziel,brief,m):
     titel = escape(brief['id'].replace('-',' ').title())
     masse = ' × '.join(str(m[k]).replace('.',',') for k in ('laenge','breite','hoehe'))
+    if 'spreader_breite_min' in m:
+        masse += ' · Greifrahmen ' + str(m['spreader_breite_min']).replace('.',',')
     links = {a['blick']:a['link'] for a in brief['ansichten']}
+    if 'draufsicht' in links:
+        links['oben'] = links['draufsicht']
     bilder = []
     for name,(_,_,_,label) in ANSICHTEN.items():
         link = links.get(name)
