@@ -1,6 +1,6 @@
 # Aufträge vom 2026-12-30
 
-Vier Aufträge, die gleichzeitig und ohne Rückfragen laufen. **Freigegeben ist jeder erst, wenn Leon ihn selbst startet.** Etappe 5 in `spiel/` wird nicht weitergebaut, bis Leon das Ergebnis von Auftrag A gesehen hat. Grund und Regeln stehen in [BAUEN.md](BAUEN.md).
+Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D laufen in Claude Code, E bis G sind für ChatGPT und Antigravity. **Freigegeben ist jeder erst, wenn Leon ihn selbst startet.** Etappe 5 in `spiel/` wird nicht weitergebaut, bis Leon das Ergebnis von Auftrag A gesehen hat. Grund und Regeln stehen in [BAUEN.md](BAUEN.md).
 
 | Auftrag | Ergebnis | Ordner |
 |---|---|---|
@@ -8,11 +8,14 @@ Vier Aufträge, die gleichzeitig und ohne Rückfragen laufen. **Freigegeben ist 
 | B Fahrversuch | Können viele Fahrzeuge frei über eine Fläche fahren? | `labor/fahren/` |
 | C Research | R18 und R21 bis R24 | `docs/research/` |
 | D Look-Probe | eine Ecke Hafen, so gut wie möglich | `labor/look/` |
+| E Modellwerkstatt (Codex) | der Ablauf aus MODELLE.md als Werkzeug, erprobt an drei Modellen | `labor/werkstatt/` |
+| F Steckbriefe (Antigravity) | Daten für zwölf Vorbilder und eine Flottenliste | `labor/steckbriefe/` |
+| G Reedereien (ChatGPT) | erfundene Firmen zur Auswahl | keiner, bleibt im Chat |
 
-## Regeln für alle vier
+## Regeln für alle
 
 1. **Eigener Klon.** Mehrere Sitzungen laufen gleichzeitig. Jede arbeitet in einem frischen Klon neben dem bestehenden, zum Beispiel `G:\Coding Workspace\Portsim\klon-a`. Der vorhandene Ordner `repo` und der Ordner `Ideen` bleiben unverändert.
-2. **Nur im eigenen Ordner schreiben,** nichts in `spiel/`, `docs/KONZEPT.md` oder in den Ordnern der anderen Aufträge.
+2. **Nur im eigenen Ordner schreiben** (bei Auftrag C ist das `docs/research/`), nichts in `spiel/`, `docs/KONZEPT.md` oder in den Ordnern der anderen Aufträge.
 3. **Keine Rückfragen.** Leon schläft. Bei Unklarheit die Lösung wählen, die BAUEN.md am nächsten kommt, und sie unter „Selbst entschieden“ notieren.
 4. **Oft sichern:** nach jedem Teil, der läuft, `git pull --rebase`, committen, pushen, direkt auf `main`. Bricht eine Sitzung ab, geht dann nichts verloren.
 5. **Nicht um ein Problem herumflicken.** Scheitert derselbe Punkt dreimal, aufhören, die Ursache aufschreiben und mit dem nächsten Teil weitermachen.
@@ -79,3 +82,37 @@ Eine einzige Ecke, 150 × 100 m, frei umschaubar bei Tag, Abend und Nacht: Kaima
 - Aufschreiben, wie lange ein Modell dauert, was gut ging und wo eigene Erzeugung an Grenzen stößt. Danach lässt sich entscheiden, ob Modelle so oder über einen anderen Ablauf entstehen.
 
 Es ist eine Probe, noch keine Festlegung auf einen Stil.
+
+## E Modellwerkstatt
+
+**Ziel:** Ein Agent bekommt einen Satz und liefert ein geprüftes Modell. Grundlage ist [MODELLE.md](MODELLE.md).
+
+- **Werkzeug:** Blender ohne Oberfläche, gesteuert mit Python. Fehlt es, die offizielle tragbare Fassung von blender.org nach `G:\Coding Workspace\Portsim\werkzeuge` laden.
+- **Zu bauen:** Bausteine für Fahrzeuge und Schiffe, das Prüfskript, die Vergleichsbilder und das Abnahmeblatt.
+- **Erproben, in dieser Reihenfolge:**
+  1. europäischer Sattelzug mit Containerauflieger und einem 40-Fuß-Container
+  2. Großmotorgüterschiff, 110 m
+  3. Evergreen A-Klasse, 400 m, nach der Form des Vorbilds, mit neutraler Farbe und ohne Namen
+- Zu diesen drei schreibt E die Steckbriefe selbst. Sind Steckbriefe aus Auftrag F da, danach den Reach Stacker bauen, ohne den Ablauf anzupassen. **Das ist der eigentliche Test.**
+- **Am Ende** eine Anleitung `ANLEITUNG.md`, mit der jeder Agent das nächste Modell bauen kann, dazu eine Kurzfassung als Startbefehl für Fahrzeuge und eine für Schiffe.
+- Die Schiffsstudie unter `Ideen` darf zum Vergleich gelesen, aber nicht verändert oder ins Repo kopiert werden.
+- **Ehrlich festhalten:** Zeit je Modell, was gut wurde, was von Hand oder mit anderen Mitteln besser ginge.
+
+## F Steckbriefe
+
+**Ziel:** Daten, aus denen sich Modelle bauen lassen. Format und Regeln stehen in [MODELLE.md](MODELLE.md), Abschnitt 5. Gebaut wird hier nichts.
+
+- **Zuerst** der Reach Stacker, denn Auftrag E wartet darauf. Dann sofort sichern.
+- **Fahrzeuge und Geräte:** Zugmaschine mit Containeranhänger, Radlader, Kipper für Schüttgut, Portalhubwagen, Leercontainerstapler, Umschlagbagger, Containerbrücke in zwei Größen (Feeder und größte Klasse).
+- **Schiffe:** Hafenschlepper, Containerfeeder, Autotransporter.
+- **Flottenliste Evergreen:** alle Schiffsklassen mit Zahl, Länge, Breite, Kapazität und Baujahren, dazu die Formmerkmale, an denen man sie unterscheidet. Als Vorlage für weitere Reedereien.
+- Vorhandene Werte aus R02, R16 und R19 übernehmen und die Quelle dort nachschlagen. Neu gesucht wird, was zum Bauen fehlt: Radstände, Kabinenlage, Armlängen, Decksaufteilung, Höhen einzelner Teile.
+- **Lieber eine Lücke als eine erfundene Zahl.** Am Ende bei jedem Steckbrief die fünf wichtigsten Werte noch einmal in der Quelle öffnen.
+
+## G Reedereien
+
+Die Bestellung steht vollständig im Startbefehl, den Leon bekommt. Rollen und Farben kommen aus R16, Abschnitt 9. Leon wählt aus, erst danach kommt etwas ins Repo.
+
+## Hinweis zur Auswertung
+
+Die Rechenzeiten aus Auftrag B entstehen, während andere Aufträge auf demselben Rechner laufen. Vor einer Entscheidung noch einmal in Ruhe messen.

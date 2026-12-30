@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 34 · 2026-12-30 · Arbeitstitel
+Entwurf 35 · 2026-12-30 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -421,6 +421,14 @@ Leons Fragen zu den Abläufen in echten Häfen sind in [R19](research/R19-fuhrpa
 - **Neu anfangen ist erlaubt,** auch die Demo ganz zu verwerfen (Idee, noch nicht entschieden).
 - **Mehr Research** zu Spielmechaniken: wie der Baumodus funktioniert, wie sich Objekte beim Bauen verhalten, Straßen wie in Cities: Skylines.
 - **Das Baumenü wird groß.** Schon die Auswahl an Straßen soll groß sein, dazu Gebäude in Stufen und Containerbrücken in vielen Größen.
+
+### Modelle und Reedereien, 2026-12-30 (Leon)
+
+- **An den Abläufen für Modelle wird jetzt schon gearbeitet,** mit ChatGPT und Antigravity. Bestellt wird mit einem Satz, der Agent sucht Vorbilder und Maße selbst.
+- **Fahrzeuge und Schiffe dürfen getrennte Abläufe haben.**
+- **Bekannte Schiffe nach echtem Vorbild,** gefahren von einer erfundenen Reederei, die man halbwegs wiedererkennt, samt passenden Containern. Kleine Reedereien dürfen ganz erfunden sein.
+
+Einzelheiten stehen in [MODELLE.md](MODELLE.md).
 
 ## 2. Worum es im Spiel geht
 
@@ -1031,6 +1039,8 @@ Uhr, Sonne, Krane und Fahrzeuge bleiben synchron, wie bisher geplant. Nur der Ka
 **Verworfen (Leon, 2026-12-27):** Zeitraffer mit Verkehrsfluss statt einzelner Fahrzeuge, und Springen zum nächsten Ereignis, weil es im Spiel um viel mehr geht als um Ereignisse. Beides waren Vorschläge von Claude.
 
 ## 10. Schiffs-Skill
+
+**Weitergeführt in [MODELLE.md](MODELLE.md)** (2026-12-30): ein Ablauf für Fahrzeuge und einer für Schiffe, dazu Leons Vorgaben und ein Modellstandard als Vorschlag.
 
 1. **Eingabe:** Bilder, Schiffstyp, Länge, Breite, Tiefgang.
 2. **Steckbrief:** Der Skill beschreibt das Schiff als Datei: Rumpfform, Aufbauten, Luken, Kräne, Farben.
