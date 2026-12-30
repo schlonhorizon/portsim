@@ -46,5 +46,110 @@ public static class Aufnahmen
         GD.Print("Bilder fertig");
     }
 
-    public static Task Miss(Haupt h, string datei) => Task.CompletedTask;
+    private static readonly (string, Vector3, float, float, float)[] Fern =
+    {
+        ("platz", new(0, 0, -90), 420, 32, 26),
+        ("alles", new(0, 0, -150), 900, 20, 35),
+        ("gasse", new(120, 3, -120), 60, 80, 8),
+    };
+
+    /// <summary>--messen=Datei [--zeit=..] [--container=20000] [--flug]: Bildzeiten ohne Bildsperre je Blick, danach ein Flug mit Bildsperre.</summary>
+    public static async Task Miss(Haupt h, string datei)
+    {
+        var uhr = System.Diagnostics.Stopwatch.StartNew();
+        var aus = new System.Text.StringBuilder();
+        void Zeile(string t) { aus.AppendLine(t); GD.Print(t); }
+        var feld = h.GetViewport().GetViewportRid();
+        RenderingServer.ViewportSetMeasureRenderTime(feld, true);
+        Zeile($"{h.GetWindow().Size.X}x{h.GetWindow().Size.Y}, Container {h.Szene.Container}, {RenderingServer.GetVideoAdapterName()}, Bildspeicher {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.VideoMemUsed) / 1048576} MB");
+        Zeile("Zeit;Blick;Bilder/s;Mittel ms;langsamstes % ms;GPU ms (Hauptbild);Zeichenaufrufe;Dreiecke Mio");
+        var blicke = Haupt.Blicke.ToList();
+        if (Haupt.Wert("container") != null) blicke = blicke.Take(4).Concat(Fern.Select(f => (f.Item1, f.Item2, f.Item3, f.Item4, f.Item5))).ToList();
+        async Task<System.Collections.Generic.List<double>> Bildzeiten(double sekunden, Action<double>? je = null)
+        {
+            var liste = new System.Collections.Generic.List<double>();
+            double start = uhr.Elapsed.TotalMilliseconds, vor = start;
+            while (vor - start < sekunden * 1000)
+            {
+                await h.ToSignal(h.GetTree(), SceneTree.SignalName.ProcessFrame);
+                double jetzt = uhr.Elapsed.TotalMilliseconds;
+                liste.Add(jetzt - vor);
+                vor = jetzt;
+                je?.Invoke((jetzt - start) / 1000);
+            }
+            return liste;
+        }
+        string[] zeiten = (Haupt.Wert("zeit") ?? "tag,abend,nacht").Split(',');
+        double Stunde(string z) => z == "tag" ? Haupt.Tag : z == "abend" ? Haupt.Abend : Haupt.Nacht;
+        if (Haupt.Wert("flug") == null)
+        {
+            DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
+            Engine.MaxFps = 0;
+            foreach (string z in zeiten)
+            {
+                h.Zeit(Stunde(z), true);
+                await Bildzeiten(1);
+                foreach (var b in blicke)
+                {
+                    h.Kamera.Stelle(b.Item2, b.Item3, b.Item4, b.Item5, true);
+                    await Bildzeiten(0.6);
+                    double gpu = 0; int n = 0;
+                    var t = await Bildzeiten(1.8, _ => { gpu += RenderingServer.ViewportGetMeasuredRenderTimeGpu(feld); n++; });
+                    t.Sort();
+                    var langsam = t.Skip((int)(t.Count * 0.99)).ToList();
+                    Zeile($"{z};{b.Item1};{1000 / t.Average():0};{t.Average():0.00};{langsam.Average():0.00};{gpu / n:0.00};{RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)};{RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalPrimitivesInFrame) / 1e6:0.00}");
+                }
+            }
+        }
+        else
+        {
+            DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Enabled);
+            foreach (string z in zeiten)
+            {
+                h.Zeit(Stunde(z), true);
+                h.Kamera.Stelle(blicke[0].Item2, blicke[0].Item3, 0, 20, true);
+                await Bildzeiten(1.5);
+                // Einmal herum, dabei von 130 m auf 12 m heran und zurück
+                var t = await Bildzeiten(14, s =>
+                {
+                    float w = (float)(s / 14), nah = Mathf.Sin(w * Mathf.Pi);
+                    h.Kamera.Stelle(new Vector3(6, 8, -24).Lerp(new Vector3(-12.5f, 2, -15.2f), nah), Mathf.Lerp(130, 12, nah), w * 360, Mathf.Lerp(22, 10, nah), true);
+                });
+                t.RemoveAt(0);
+                Zeile($"Flug {z}: {t.Count} Bilder in 14 s, Mittel {t.Average():0.00} ms, längstes {t.Max():0.0} ms, über 20 ms: {t.Count(x => x > 20)}, über 34 ms: {t.Count(x => x > 34)}");
+            }
+        }
+        if (datei != "") File.WriteAllText(datei, aus.ToString());
+    }
+
+    /// <summary>--tasten: schickt echte Eingaben und meldet, was sich dadurch ändert.</summary>
+    public static async Task Tasten(Haupt h)
+    {
+        async Task Taste(Key k, double warte = 1.5)
+        {
+            foreach (bool unten in new[] { true, false }) { Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = k, Keycode = k, Pressed = unten }); await Bilder(h, 2); }
+            await h.ToSignal(h.GetTree().CreateTimer(warte), SceneTreeTimer.SignalName.Timeout);
+            GD.Print($"{k}: Stunde {h.Stunde:0.00}, Ausleger {(h.Szene.Kran.Oben ? "hoch" : "flach")}, Kamera {h.Kamera.GlobalPosition:0.0}");
+        }
+        GD.Print($"Anfang: Stunde {h.Stunde:0.00}, Kamera {h.Kamera.GlobalPosition:0.0}");
+        foreach (var k in new[] { Key.Key2, Key.Key3, Key.Key1 }) await Taste(k, 3);
+        foreach (var k in new[] { Key.T, Key.T, Key.B, Key.B, Key.Tab, Key.Tab, Key.Home, Key.F1, Key.F3 }) await Taste(k);
+        var mitte = h.GetViewport().GetVisibleRect().Size / 2;
+        async Task Maus(string was, MouseButton knopf, Vector2 weg)
+        {
+            Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = knopf, Pressed = true, Position = mitte, GlobalPosition = mitte });
+            for (int i = 0; i < 10; i++) { await Bilder(h, 1); Input.ParseInputEvent(new InputEventMouseMotion { Relative = weg / 10, Position = mitte + weg * i / 10, GlobalPosition = mitte + weg * i / 10, ButtonMask = knopf is MouseButton.Left ? MouseButtonMask.Left : knopf is MouseButton.Right ? MouseButtonMask.Right : knopf is MouseButton.Middle ? MouseButtonMask.Middle : 0 }); }
+            Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = knopf, Pressed = false, Position = mitte + weg, GlobalPosition = mitte + weg });
+            await h.ToSignal(h.GetTree().CreateTimer(1), SceneTreeTimer.SignalName.Timeout);
+            GD.Print($"{was}: Kamera {h.Kamera.GlobalPosition:0.0}");
+        }
+        await Maus("Rad hoch", MouseButton.WheelUp, Vector2.Zero);
+        await Maus("Links ziehen", MouseButton.Left, new Vector2(200, 60));
+        await Maus("Rechts ziehen", MouseButton.Right, new Vector2(200, 60));
+        await Maus("Mitte ziehen", MouseButton.Middle, new Vector2(200, 60));
+        Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = Key.W, Keycode = Key.W, Pressed = true });
+        await h.ToSignal(h.GetTree().CreateTimer(1), SceneTreeTimer.SignalName.Timeout);
+        Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = Key.W, Keycode = Key.W, Pressed = false });
+        GD.Print($"W eine Sekunde: Kamera {h.Kamera.GlobalPosition:0.0}");
+    }
 }

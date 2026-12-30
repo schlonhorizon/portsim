@@ -62,6 +62,7 @@ public partial class Szene : Node3D
 
     private Containerlager _lager = null!;
 
+    public int Container => _lager.Anzahl;
     public Kran Kran { get; private set; } = null!;
     public void AuslegerUm() => Kran.Klappe();
 

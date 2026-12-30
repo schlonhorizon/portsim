@@ -66,9 +66,11 @@ public partial class Haupt : Node3D
             Zeit(Tag, true);
             Blicke_(0, true);
             GD.Print($"Bereit nach {uhr.ElapsedMilliseconds} ms");
+            if (Wert("oben") != null) Szene.Kran.Klappe(true);
             _fertig = true;
             _anzeige.Bereit();
             if (Wert("bilder") is { } ordner) { await Aufnahmen.Mache(this, ordner); GetTree().Quit(); }
+            else if (Wert("tasten") != null) { await Aufnahmen.Tasten(this); GetTree().Quit(); }
             else if (Wert("messen") is { } datei) { await Aufnahmen.Miss(this, datei); GetTree().Quit(); }
         }
         catch (Exception e)
@@ -77,6 +79,8 @@ public partial class Haupt : Node3D
             GetTree().Quit(1);
         }
     }
+
+    public double Stunde => _stunde;
 
     public void Zeit(double stunde, bool sofort)
     {

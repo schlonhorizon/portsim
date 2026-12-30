@@ -16,7 +16,9 @@ public partial class Umland : Node3D
     {
         var zufall = new Random(77);
         float Z(float a, float b) => a + (b - a) * (float)zufall.NextDouble();
+        if (int.TryParse(Haupt.Wert("container"), out int ziel)) Grossplatz(lager, ziel, zufall);
         // Weitere Blöcke am selben Kai
+        else
         foreach (var (x0, z0, buchten, reihen) in new[] { (92f, -52f, 9, 6), (92f, -84f, 9, 6), (-8f, -92f, 6, 6), (92f, -116f, 9, 6), (-215f, -52f, 9, 6), (-215f, -84f, 9, 6), (-90f, -92f, 5, 6), (235f, -52f, 9, 6), (235f, -84f, 9, 6), (-360f, -60f, 8, 6) })
             for (int b = 0; b < buchten; b++)
             {
@@ -51,9 +53,10 @@ public partial class Umland : Node3D
         var mast = Zubehoer.Mast(2).Netz(Stoffe.Lack);
         foreach (var o in Masten) AddChild(Fern(mast, o));
         // Hallen und Bäume hinter dem Terminal
+        if (Haupt.Wert("container") == null)
         foreach (var (x, z, l, b, h, f) in new[] { (-60f, -196f, 110f, 42f, 11f, new Color(0.60f, 0.62f, 0.62f)), (90f, -204f, 130f, 46f, 12f, new Color(0.52f, 0.58f, 0.62f)), (240f, -192f, 90f, 40f, 9f, new Color(0.64f, 0.58f, 0.50f)), (-230f, -200f, 120f, 44f, 12f, new Color(0.58f, 0.56f, 0.52f)) })
             AddChild(Fern(Zubehoer.Halle(l, b, h, f).Netz(Stoffe.Lack), new Vector3(x, 0, z)));
-        Baeume(260, () => new Vector3(Z(-640, 640), 0, Z(-300, -245)), zufall);
+        if (Haupt.Wert("container") == null) Baeume(260, () => new Vector3(Z(-640, 640), 0, Z(-300, -245)), zufall);
         // Das andere Ufer
         const float ufer = 560;
         var land = new PlaneMesh { Size = new Vector2(5000, 1200), Material = new StandardMaterial3D { AlbedoColor = new Color(0.21f, 0.23f, 0.16f), Roughness = 1 } };
@@ -67,6 +70,22 @@ public partial class Umland : Node3D
         foreach (float x in new[] { -420f, -40f, 30f, 520f }) AddChild(Fern(Zubehoer.Halle(80, 36, 14, new Color(0.55f, 0.56f, 0.56f)).Netz(Stoffe.Lack), new Vector3(x, -1.2f, ufer + 70), 180));
         for (int i = 0; i < 9; i++) AddChild(Fern(mast, new Vector3(-420 + i * 105, -1.2f, ufer + 45)));
         Baeume(420, () => new Vector3(Z(-1300, 1300), -1.2f, ufer + Z(120, 260)), zufall);
+    }
+
+    /// <summary>Nur für die Messung: ein voller Terminalplatz, 1,2 km lang, Blöcke 28 Buchten × 6 Reihen, drei bis fünf hoch.</summary>
+    private static void Grossplatz(Containerlager lager, int ziel, Random zufall)
+    {
+        for (int zeile = 0; lager.Anzahl < ziel; zeile++)
+            foreach (float x0 in new[] { -178f, 215f, -571f })
+                for (int b = 0; b < 28; b++)
+                    for (int r = 0; r < 6; r++)
+                    {
+                        var ort = new Vector3(x0 + b * 12.75f, 0, -50.5f - zeile * 27 - r * 2.6f);
+                        if (ort.X is > -62 and < 78 && ort.Z > -76) continue; // die ausgearbeitete Ecke
+                        int hoch = zufall.Next(3, 6);
+                        for (int l = 0; l < hoch && lager.Anzahl < ziel; l++, ort.Y += Containermodell.Hoch)
+                            lager.Setze(Containerlager.Typ.Hoch40, new Transform3D(Basis.Identity, ort), zufall.Next(0, 8), (float)zufall.NextDouble());
+                    }
     }
 
     private void Baeume(int zahl, Func<Vector3> ort, Random zufall)

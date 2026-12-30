@@ -1,0 +1,23 @@
+2560x1440, Container 20000, NVIDIA GeForce RTX 4070, Bildspeicher 535 MB
+Zeit;Blick;Bilder/s;Mittel ms;langsamstes % ms;GPU ms (Hauptbild);Zeichenaufrufe;Dreiecke Mio
+tag;uebersicht;185;5.41;6.09;4.40;1018;1.62
+tag;kai;193;5.19;6.21;4.15;1027;2.41
+tag;zugmaschine;157;6.36;7.30;5.22;953;3.25
+tag;stapel;136;7.36;9.20;6.07;891;4.45
+tag;platz;247;4.05;6.06;3.19;893;1.12
+tag;alles;275;3.64;6.83;2.74;1044;1.00
+tag;gasse;92;10.82;11.34;9.13;1220;7.33
+abend;uebersicht;133;7.53;9.37;6.22;1911;6.19
+abend;kai;123;8.14;8.85;6.56;1917;7.07
+abend;zugmaschine;97;10.26;13.72;8.53;1790;7.96
+abend;stapel;100;10.00;10.79;8.16;1434;8.98
+abend;platz;195;5.13;5.71;4.14;1728;5.58
+abend;alles;233;4.29;4.82;3.39;1263;5.04
+abend;gasse;86;11.58;12.38;9.68;2011;11.09
+nacht;uebersicht;169;5.92;6.42;5.01;815;4.73
+nacht;kai;170;5.89;6.69;4.98;748;4.85
+nacht;zugmaschine;134;7.48;7.94;6.52;718;5.09
+nacht;stapel;141;7.07;7.58;6.07;573;5.32
+nacht;platz;210;4.75;10.01;3.79;1030;4.98
+nacht;alles;239;4.19;7.34;3.25;1263;5.04
+nacht;gasse;121;8.25;9.01;7.17;870;6.02

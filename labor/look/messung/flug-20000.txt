@@ -1,0 +1,5 @@
+2560x1440, Container 20000, NVIDIA GeForce RTX 4070, Bildspeicher 535 MB
+Zeit;Blick;Bilder/s;Mittel ms;langsamstes % ms;GPU ms (Hauptbild);Zeichenaufrufe;Dreiecke Mio
+Flug tag: 839 Bilder in 14 s, Mittel 16.68 ms, längstes 24.1 ms, über 20 ms: 8, über 34 ms: 0
+Flug abend: 839 Bilder in 14 s, Mittel 16.68 ms, längstes 20.1 ms, über 20 ms: 2, über 34 ms: 0
+Flug nacht: 839 Bilder in 14 s, Mittel 16.68 ms, längstes 20.2 ms, über 20 ms: 2, über 34 ms: 0

@@ -25,7 +25,7 @@ public partial class Himmel : Node3D
         {
             ShadowEnabled = true, DirectionalShadowMode = DirectionalLight3D.ShadowMode.Parallel4Splits, DirectionalShadowMaxDistance = 320,
             DirectionalShadowSplit1 = 0.07f, DirectionalShadowSplit2 = 0.18f, DirectionalShadowSplit3 = 0.45f,
-            DirectionalShadowBlendSplits = true, LightAngularDistance = 0.53f, ShadowBias = 0.03f, ShadowNormalBias = 1.0f, ShadowBlur = 1.0f,
+            DirectionalShadowBlendSplits = true, LightAngularDistance = 0.53f, LightVolumetricFogEnergy = 0.12f, ShadowBias = 0.03f, ShadowNormalBias = 1.0f, ShadowBlur = 1.0f,
         };
         _mond = new DirectionalLight3D { LightColor = new Color(0.60f, 0.72f, 1f), ShadowEnabled = false, SkyMode = DirectionalLight3D.SkyModeEnum.LightOnly };
         AddChild(_sonne);
@@ -44,7 +44,7 @@ public partial class Himmel : Node3D
             SsaoEnabled = true, SsaoRadius = 1.6f, SsaoIntensity = 2.2f, SsaoPower = 1.5f, SsaoLightAffect = 0.08f,
             SsrEnabled = true, SsrMaxSteps = 48, SsrFadeIn = 0.1f, SsrFadeOut = 2, SsrDepthTolerance = 0.4f,
             SdfgiEnabled = true, SdfgiCascades = 4, SdfgiMinCellSize = 0.35f, SdfgiUseOcclusion = true, SdfgiReadSkyLight = true, SdfgiBounceFeedback = 0.4f, SdfgiEnergy = 1.0f,
-            VolumetricFogEnabled = false, VolumetricFogDensity = 0.0016f, VolumetricFogAlbedo = new Color(0.9f, 0.93f, 1f), VolumetricFogLength = 160, VolumetricFogDetailSpread = 1.6f, VolumetricFogAmbientInject = 0, VolumetricFogSkyAffect = 0, VolumetricFogAnisotropy = 0.35f, VolumetricFogTemporalReprojectionEnabled = true,
+            VolumetricFogEnabled = false, VolumetricFogDensity = 0.0016f, VolumetricFogAlbedo = new Color(0.9f, 0.93f, 1f), VolumetricFogLength = 160, VolumetricFogDetailSpread = 1.6f, VolumetricFogAmbientInject = 0, VolumetricFogGIInject = 0, VolumetricFogSkyAffect = 0, VolumetricFogAnisotropy = 0.35f, VolumetricFogTemporalReprojectionEnabled = true,
             AdjustmentEnabled = true, AdjustmentContrast = 1.16f, AdjustmentSaturation = 1.10f,
         };
         AddChild(new WorldEnvironment { Environment = _umgebung });
@@ -100,7 +100,7 @@ public partial class Himmel : Node3D
         _bild.SetShaderParameter("nacht", Dunkelheit);
         _bild.SetShaderParameter("bedeckung", 0.50f);
 
-        _umgebung.TonemapExposure = 1.06f + 0.75f * glut + 0.45f * Dunkelheit;
+        _umgebung.TonemapExposure = 1.06f + 0.62f * glut + 0.45f * Dunkelheit;
         _umgebung.AmbientLightEnergy = 1;
         _umgebung.VolumetricFogEnabled = Lampen > 0.3f;
         var nebel = rand.Lerp(rot, glut * 0.25f);

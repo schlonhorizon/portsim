@@ -116,8 +116,10 @@ public static class Bruecke
         w.Schrift("3", new Transform3D(her, new Vector3(0, SockelU + 0.80f, -HalbSpur - 0.684f)), 1.05f, Farben.Schwarz);
         if (mittel)
         {
-            w.Schrift("41 t UNTER SPREADER", new Transform3D(hin, new Vector3(-4.6f, SockelU + 0.80f, HalbSpur + 0.655f)), 0.30f, Farben.Weiss);
-            w.Schrift("41 t UNTER SPREADER", new Transform3D(her, new Vector3(-4.6f, SockelU + 0.80f, -HalbSpur - 0.655f)), 0.30f, Farben.Weiss);
+            // Glattes Blech vor den Rippen, sonst verschwinden Buchstaben dahinter
+            foreach (int sz in new[] { -1, 1 }) { float m = sz * 4.6f; w.Quader(-m - 2.35f, -m + 2.35f, SockelU + 0.52f, SockelU + 1.08f, sz * (HalbSpur + 0.66f), sz * (HalbSpur + 0.69f), 0.005f); }
+            w.Schrift("41 t UNTER SPREADER", new Transform3D(hin, new Vector3(-4.6f, SockelU + 0.80f, HalbSpur + 0.694f)), 0.30f, Farben.Weiss);
+            w.Schrift("41 t UNTER SPREADER", new Transform3D(her, new Vector3(4.6f, SockelU + 0.80f, -HalbSpur - 0.694f)), 0.30f, Farben.Weiss);
         }
         foreach (int sx in new[] { -1, 1 })
             foreach (float z in new[] { -9f, 0f, 9f }) w.Scheinwerfer(new Vector3(sx * (HalbRad - 0.65f), PortalU - 0.1f, z), new Vector3(-sx * 0.35f, -1, 0), 0.5f, 0.35f, Farben.LichtKalt, 1);

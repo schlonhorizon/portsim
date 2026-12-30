@@ -135,9 +135,9 @@ public static class Containermodell
         foreach (int s in new[] { -1, 1 })
         {
             // Türblatt: Rahmen und drei flach eingedrückte Felder
-            using (w.Aus(Farben.Schwarz, Stoff.Gummi, 0.2f)) w.Quader(x - 0.075f, x - 0.048f, u - 0.01f, o + 0.01f, s * 0.004f, s * (breite + 0.012f), 0);
+            using (w.Aus(Farben.Schwarz, Stoff.Gummi, 0.2f)) w.Quader(x - 0.080f, x - 0.062f, u - 0.01f, o + 0.01f, s * 0.004f, s * (breite + 0.012f), 0);
             float a = 0.012f, b = breite - 0.004f;
-            void Feld(float z0, float z1, float y0, float y1, float tiefe) => w.Quader(x - 0.06f, x - 0.028f - tiefe, y0, y1, s * z0, s * z1, 0.004f);
+            void Feld(float z0, float z1, float y0, float y1, float tiefe) => w.Quader(x - 0.07f, x - 0.028f - tiefe, y0, y1, s * z0, s * z1, 0.004f);
             Feld(a, b, u, u + 0.12f, 0); Feld(a, b, o - 0.12f, o, 0);
             Feld(a, a + 0.09f, u + 0.12f, o - 0.12f, 0); Feld(b - 0.09f, b, u + 0.12f, o - 0.12f, 0);
             Feld(a + 0.09f, b - 0.09f, u + 0.12f, o - 0.12f, 0.022f);
@@ -232,6 +232,8 @@ public static class Reedereien
                     float h = r.Name.Length > 8 ? 0.95f : 1.18f;
                     float bb = breit.GetStringSize(r.Name, HorizontalAlignment.Left, -1, Mathf.RoundToInt(h * m / 0.715f)).X / m;
                     float x0 = 1.9f + (nr % 3) * 0.4f;
+                    // Lange Namen kleiner und weiter links, damit sie aufs Blech passen
+                    if (x0 + 1.05f + bb > 11.4f) { x0 = 1.1f; float eng = Mathf.Min(1, (11.4f - x0 - 1.05f) / bb); h *= eng; bb *= eng; }
                     Zeichen(c, nr, new Vector2(x0 * m, 1.42f * m), 0.62f * m);
                     Text(c, breit, r.Name, (x0 + 1.05f) * m, (1.42f - h / 2) * m, h * m);
                     if (nr == 1) c.DrawRect(new Rect2((x0 + 1.05f) * m, 2.18f * m, bb * m, 0.07f * m), Colors.White);
