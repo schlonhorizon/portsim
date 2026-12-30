@@ -33,7 +33,7 @@ Vor dem Bauen läuft die Prüfung. Findet sie eine Abweichung, wird nichts gebau
 | T, G, L, B | von oben, Raster, Tageszeit, Beispielcontainer |
 | F1, F11 | Hilfe, Vollbild |
 
-Was blau erscheint, steht nach dem Klick genau so da. Gelb heißt: Es wird gebaut, aber dem Bauwerk fehlt etwas, und es zeigt, was. Rot heißt: Es geht körperlich nicht, der Grund steht am Zeiger.
+Was blau erscheint, steht nach dem Klick genau so da. Gelb heißt: Es wird gebaut, aber dem Bauwerk fehlt etwas, und es zeigt, was. Rot heißt: Es geht körperlich nicht, der Grund steht am Zeiger. Beim Abreißen ist rot, was der Klick wegnimmt.
 
 ## Aufbau
 
@@ -80,6 +80,8 @@ Wo `docs/BAUEN.md` nichts sagt, habe ich gewählt, was ihm am nächsten kommt. D
 - Ein Abschnitt ist mindestens 5 m lang, Ecken dürfen bis 90 Grad knicken. Schmale Finger und Schlitze einer Mauer werden abgelehnt.
 - An den Enden hält eine Flügelwand den Boden, daneben läuft eine Steinschüttung ins Naturufer aus.
 - Ein Schiff braucht 100 m gerade Kante. An kürzeren Abschnitten steht „kein Schiff“, Krane dürfen trotzdem dorthin.
+- Die Beschriftung eines Abschnitts liegt im Streifen zwischen Kante und Kran, in einer Lücke zwischen zwei Pollern. So steht kein Kran darauf.
+- Vorschau beim Abreißen: Was wegfällt, bleibt stehen und ist rot getönt, samt Kran, Haufen und Containern. Alles andere zeigt sich schon wie nach dem Klick, auch der Boden mit Ufer und Böschung. Die Tönung einer Terminalfläche liegt unter der Straße und dem Lager, die darauf stehen bleiben.
 - Der Boden hinter der Mauer, das Becken davor und die Böschung daneben gehören zur Mauer und sind dort anzuklicken, solange nichts anderes darauf liegt. Ebenso die Böschung einer Terminalfläche.
 - Eine Kaimauer lässt sich abreißen, auch wenn eine Terminalfläche dahinter liegt. Abgelehnt wird es nur, wenn danach ein Lager, eine Halde, ein Parkplatz oder eine Straße nicht mehr auf ebenem Boden stünde. Krane gehen mit der Mauer.
 
@@ -98,6 +100,8 @@ Wo `docs/BAUEN.md` nichts sagt, habe ich gewählt, was ihm am nächsten kommt. D
 - Straßen, die am Anschluss fast aufeinanderliegen oder längs auf einer anderen liegen, ohne anzuschließen, werden abgelehnt.
 - Eine Kreuzung ist ein eigenes Ding: die Fläche, an der drei oder mehr Stücke enden. Man kann sie anklicken. Reißt man sie ab, gehen alle Stücke mit, die an ihr enden. Die Vorschau zeigt das in Rot.
 - Eine Straße, die an beiden Enden offen ist, wird gebaut und trägt das Schild „Kein Anschluss“. Die Vorschau ist dann gelb.
+- Die Art einer Straße ändert man in der Tafel der gewählten Straße. Steht die Maus auf einem der Knöpfe, zeigt die Straße blau, wie sie nach dem Klick aussieht.
+- Reißt man ein Stück ab, das an einer Kreuzung endet, ist die Kreuzung hell markiert, und am Zeiger steht, ob sie kleiner wird oder entfällt.
 - Angeschlossen wird, wenn der Zeiger auf der Fahrbahn steht oder höchstens 12 Bildpunkte daneben, nie mehr als 4 m. Der Befehl trägt den Ort, der Kern schließt nach der Lage an.
 
 **Aus R21 und R22 übernommen**

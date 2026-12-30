@@ -17,7 +17,7 @@ Jede Szene hat einen Namen, die Bilder dazu heißen `<Szene>-…`:
 | `-diff-ad` | dasselbe zwischen vorher und nach Rückgängig |
 
 Die Bilder von oben sind ohne Oberfläche und ohne Zeiger aufgenommen, das Wasser steht dabei still.
-Wie viele Bildpunkte sich geändert haben, steht in `differenzen.txt`. Weitere Bilder einer Szene sind unten genannt.
+Wie viele Bildpunkte sich geändert haben, steht in `differenzen.txt`. Gezählt wird genau. Gezeichnet ist jeder geänderte Bildpunkt als rosa Fleck von 5 × 5 Bildpunkten, damit auch ein einzelner zu sehen ist. Weitere Bilder einer Szene sind unten genannt.
 
 Der Hafen, in dem die meisten Szenen spielen: eine Kaimauer mit Knick (Abschnitt 1a schräg, 1b gerade), dahinter eine Terminalfläche mit einer eigenen Straße, im Norden eine Landstraße.
 Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-a` bis `-d`.
@@ -25,6 +25,7 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 ## Was man zum Lesen der Bilder wissen muss
 
 - **Farben der Vorschau.** Blau: wird so gebaut. Gelb: wird gebaut, aber dem Bauwerk fehlt etwas. Rot: geht nicht, oder wird abgerissen.
+- **Vorschau beim Abreißen.** Was der Klick wegnimmt, bleibt stehen und ist rot getönt, samt Kran, Haufen und Containern. Straßen und Kreuzungen sind als rote Fläche markiert. Alles andere steht schon so da wie nach dem Klick: Der Boden zeigt das Ufer oder die Böschung, die danach dort ist, und eine Kreuzung hat schon ihre neue Form. Die rote Fläche vor und hinter einer Mauer ist das Becken und der aufgefüllte Boden, die mit ihr verschwinden.
 - **Gelbe Schilder mit Ausrufezeichen** schweben über einem Bauwerk und sagen, was ihm fehlt. Sie gehören zum Bauwerk und erscheinen deshalb auch in den Vergleichsbildern von oben, in fester Größe.
 - **Die beiden Straßen des Hafens** sind mit keiner anderen verbunden und tragen deshalb von Anfang an das Schild „Kein Anschluss“.
 - **Ring am Straßenende.** Gefüllt und leuchtend: Hier schließt die Straße an. Leer: Das Ende bleibt offen.
@@ -53,7 +54,7 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 | `kreuzen` | Eine Straße quer über die Landstraße ziehen. Am Treffpunkt entsteht eine Kreuzung. |
 | `anschliessen` | Eine Straße an die Landstraße anschließen. Der Anschlusspunkt leuchtet vor dem Klick. |
 | `mitte` | Das mittlere von drei Straßenstücken abreißen. Die beiden anderen bleiben. |
-| `typ` | Die Art einer Straße ändern, aus zwei Spuren werden vier. `-b` zeigt die Auswahl mit den Knöpfen. |
+| `typ` | Die Art einer Straße ändern, aus zwei Spuren werden vier. `-auswahl` zeigt die gewählte Straße mit den Knöpfen. `-b` ist die Vorschau: Die Maus steht auf dem Knopf „Vier Spuren“ (im Skript nachgestellt, deshalb ohne Zeiger am Knopf), die Straße zeigt blau, wie sie danach aussieht. |
 | `daneben` | Eine Straße knapp vor der Landstraße enden lassen. `-offen`: Der Zeiger steht daneben, das Ende bleibt offen. `-trifft`: Der Zeiger steht auf der Landstraße, der Anschlusspunkt leuchtet. Gebaut wird die Straße mit offenem Ende, die Landstraße bleibt unberührt. |
 | `bogen` | Eine Straße im Bogen aus dem Ende der Landstraße weiterführen. |
 | `bogen-kurve` | Eine freie Kurve mit Leitpunkt von der Landstraße weg ziehen. |
@@ -66,7 +67,8 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 
 | Szene | Was der Spieler tut und was gelten soll |
 |---|---|
-| `kai-ecken` | Eine Kaimauer mit zwei Ecken ziehen: ein Bauwerk mit den Abschnitten 1a, 1b, 1c. Weitere Bilder: `-vom-wasser`, `-knick`, `-krane` (je ein Kran an 1a und am kurzen 1b). |
+| `kai-ecken` | Eine Kaimauer mit zwei Ecken ziehen: ein Bauwerk mit den Abschnitten 1a, 1b, 1c. Weitere Bilder: `-vom-wasser`, `-knick`, `-krane` (je ein Kran an 1a, am kurzen 1b und an 1c), `-1a` und `-1c` (Beschriftung der Abschnitte aus der Nähe). |
+| `kai-ablehnung` | Eine Kaimauer mit zu spitzer Ecke und ein Kran auf besetztem Platz werden abgelehnt. `-b` zeigt die rote Vorschau der Ecke, `-ecke` die Meldung nach dem Klick. Danach wird die Mauer mit flacher Ecke gebaut und ein Mobilkran gesetzt. `-kran-vorschau` und `-kran` zeigen den abgelehnten zweiten Kran vor und nach dem Klick. `-c` zeigt, was gebaut wurde: Mauer und ein Kran. |
 | `kai-abreissen` | Eine Kaimauer bauen und wieder abreißen. `-b` zeigt die gebaute Mauer vor dem Abreißen. Das Ufer ist danach wie vorher. |
 | `ohne-anschluss` | Ein Greiferkran an einem Abschnitt, der für ein Schiff zu kurz ist, ein Lager ohne Terminalfläche, eine Straße ohne Anschluss. Alles wird gebaut, und das Bauwerk zeigt, was fehlt. Weitere Bilder: `-kran`, `-lager`, `-strasse`. |
 | `wasser` | Eine Straße ins Wasser ziehen. Das wird abgelehnt. `-c-meldung` zeigt Meldung und Markierung direkt nach dem Klick. |
@@ -94,4 +96,4 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 
 | Szene | Was der Spieler tut und was gelten soll |
 |---|---|
-| `echte-maus-…` | Dieselben Schritte mit echten Maus- und Tastenereignissen statt Skriptaufrufen: Straße, Lager und Kran bauen, abreißen, auswählen. Zeigt, dass der Weg vom Fenster bis zum Werkzeug geht. |
+| `echte-maus-…` | Dieselben Schritte mit echten Maus- und Tastenereignissen statt Skriptaufrufen: Straße, Lager und Kran bauen, abreißen, auswählen. Zuletzt die Art einer Straße ändern: `-6-typ-vorschau` mit der Maus auf dem Knopf „Vier Spuren“ (der Zeiger im Bild steht noch an der alten Stelle), `-7-typ` nach dem Klick. Zeigt, dass der Weg vom Fenster bis zum Werkzeug geht. |

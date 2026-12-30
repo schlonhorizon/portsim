@@ -66,15 +66,55 @@ Nicht geändert, mit Grund:
 | Leerer Streifen am Rand von Lager oder Parkplatz | Reihen haben eine feste Breite, der Rest bleibt frei |
 | Fahrzeuge, Stau, Halten am Kran | gehört nicht zu Auftrag A |
 
-### Zweite Runde: abgebrochen
+### Zweite Runde: drei neue Abnehmer, 35 Szenen, 231 Bilder
 
-Nach den Änderungen sind alle Bilder neu aufgenommen (231 Bilder, 35 Szenen). Drei neue Abnehmer mit demselben Auftrag wurden gestartet.
-**Zwei davon (Straßen, Lager) brachen am Ausgabenlimit des Kontos ab, bevor sie ein Urteil abgaben. Das Urteil des dritten (Kaimauer) lag bei Redaktionsschluss nicht vor.**
-Die zweite Runde ist damit nicht gelaufen. Die behobenen Mängel sind nur von mir selbst an den neuen Bildern geprüft, nicht von einem fremden Blick.
+Der erste Anlauf brach am Ausgabenlimit des Kontos ab. Nach dem Zurücksetzen lief die Runde vollständig, mit drei neuen Abnehmern und demselben Auftrag.
 
-Was die neuen Bilder zeigen, soweit ich sie selbst angesehen habe: `differenzen.txt` nennt für jede echte Szene nach Rückgängig 0 Bildpunkte, für `lager-ost` 1.336. `auswahl-kreuzung` zeigt die gewählte Kreuzung mit Tafel, `ohne-anschluss-strasse` das Schild an der Straße, `ueberbauen-b` die Meldung mit Abhilfe, `knoten-biegen-c` die Kreuzung am gebogenen Arm ohne Versatz.
+**Beide falschen Szenen wurden wieder gefunden** (`strasse-nord`, `lager-ost`). In jeder echten Szene war der Vergleich nach Rückgängig leer.
 
-Nachholen: drei Abnehmer mit dem Auftrag aus der ersten Runde auf die Szenen in `bilder/LIES-MICH.md` ansetzen. Sie dürfen nur `docs/BAUEN.md`, `LIES-MICH.md`, `differenzen.txt` und die Bilder lesen.
+| Abnehmer | Szenen | bestanden | mit Mängeln | nicht bestanden |
+|---|---|---|---|---|
+| Straßen | 13 | 5 | 7 | `strasse-nord` (mit Absicht falsch) |
+| Lager | 10 | 2 | 7 | `lager-ost` (mit Absicht falsch) |
+| Kaimauer | 12 | 7 | 4 | `abreissen`, nur Regel 4 im Terminal-Schritt |
+
+Die drei Punkte, an denen die erste Runde scheiterte, haben bestanden: `ohne-anschluss` (Regel 6), `auswahl` mit der Kreuzung (Regel 3), `ueberbauen` (Regel 7).
+
+Die eine echte Szene, die nicht bestand, und was ich danach geändert habe:
+
+| Szene | Regel | Befund | Was ich geändert habe |
+|---|---|---|---|
+| `abreissen` | 4 | In der Abrissvorschau der Terminalfläche war auch die Straße darauf rot, sie bleibt aber stehen | Das Rot liegt jetzt unter allem, was auf der Fläche stehen bleibt |
+
+Weitere Befunde und was daraus wurde:
+
+| Befund | Stand |
+|---|---|
+| Die Art einer Straße ändern hatte keine Vorschau | behoben: Steht die Maus auf dem Knopf, zeigt die Straße blau, wie sie danach aussieht (`typ-b`) |
+| Stück an einer Kreuzung abreißen: Die Kreuzung ändert sich mit, die Vorschau zeigte das nicht | behoben: Die Kreuzung ist hell markiert, am Zeiger steht, ob sie kleiner wird oder entfällt |
+| Kran steht auf der Beschriftung des Abschnitts, ein Poller mitten in der Schrift | behoben: Die Schrift liegt im Streifen vor dem Kran, zwischen zwei Pollern |
+| Vierspurige Straße: Leitstriche und Randlinie setzten aus der Ferne aus | gemildert: achtfache Kantenglättung. Von nah waren sie immer da |
+| Einzelne geänderte Bildpunkte gingen im Vergleichsbild unter, `differenzen.txt` nannte einen größeren Bereich als zu sehen war | behoben: Jeder geänderte Bildpunkt ist als Fleck von 5 × 5 gezeichnet |
+| „Knoten“ statt „Kreuzung“ beim Verschieben | behoben |
+| Zeilenumbruch zwischen Zahl und Einheit in der Meldung | behoben |
+| Klick aufs Becken nicht belegt, Kranvorschau außerhalb des Bildes, Vergleich bei `lager-schraeg` zu eng | Ausschnitte neu gesetzt |
+| Fehlende Fälle: Ablehnung bei Kaimauer und Kran, Kran an Abschnitt 1c | neue Szene `kai-ablehnung`, `kai-ecken` erweitert |
+
+Nicht geändert, mit Grund:
+
+| Befund | Warum es bleibt |
+|---|---|
+| Nach dem Abriss einer Mauer bekommt die Terminalfläche dahinter eine Böschung, die Vorschau zeigt nur, was wegfällt | Die Fläche bleibt, ihr Rand muss ohne Mauer gehalten werden. Die Vorschau zeigt das nicht. Mangel, siehe ERGEBNIS |
+| Hinter der Auffüllung einer Mauer ist alter Strand zu sehen | Aufgefüllt wird 40 m weit. Dahinter beginnt Natur, bis eine Terminalfläche gebaut wird |
+| Rot liegt am Boden: Haldenkörper, Kran und Steinschüttung sind nicht selbst gefärbt | Der Grundriss ist markiert, der Hinweis nennt die Krane. Mangel im Aussehen |
+| Haltelinien der anderen Arme rücken, wenn eine Kreuzung größer oder kleiner wird | wie in der ersten Runde: Die Stücke bleiben, die Kreuzungsfläche ändert sich |
+| Am fernen Ende der angeschlossenen Landstraße ändern sich einzelne Bildpunkte | Die Landstraße wird in zwei Stücke geteilt und neu gezeichnet. Sie ist die Straße, an die angeschlossen wird |
+| Schilder benachbarter Straßen überlappen, die Meldungsleiste verdeckt in manchen Ausschnitten ein Schild | Mangel im Aussehen. Die Leiste verschwindet nach sechs Sekunden |
+| Abgelehntes Überbauen färbt das Lager im Weg orange-rot | Es zeigt, was im Weg ist. Abreißen ist ein eigenes Werkzeug |
+| Kran in der Vorschau beim Versetzen nicht blau, nur seine Standfläche | Mangel im Aussehen |
+| Zu kleines Lager wird abgelehnt | In die Fläche passt keine einzige Reihe. Das zählt hier als körperlich unmöglich, die Meldung nennt das fehlende Maß (R21) |
+| Schrift am Boden klein, leerer Streifen im Parkplatz, große Kreuzungen, gelbe Lastaufnahme über dem Wasser | wie in der ersten Runde |
+| Fehlende Fälle: Halde und Parkplatz schräg, verschoben, vergrößert. Kran von 1a nach 1b. Verschieben auf ein Hindernis. Zwei Hilfslinien zugleich. Einbahn | nicht aufgenommen. Die Prüfung im Kern deckt Verschieben und Vergrößern ab, Bilder dazu fehlen |
 
 ## 3. Leons vier Szenen
 

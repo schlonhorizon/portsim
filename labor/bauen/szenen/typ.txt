@@ -10,7 +10,10 @@ nah 800 700 170 0 55
 halte a
 werkzeug auswahl
 klick 900 700
+bild typ-auswahl
+typvorschau vier
 bild typ-b
+typvorschau aus
 umbauen vier
 halte c
 rueckgaengig

@@ -229,7 +229,8 @@ public partial class Oberflaeche : CanvasLayer
 
     public void Melde(string text, bool rot)
     {
-        _meldung.Text = text;
+        // Zahl und Einheit bleiben in einer Zeile
+        _meldung.Text = System.Text.RegularExpressions.Regex.Replace(text, @"(\d) (m|ha|Spuren)\b", "$1\u00a0$2");
         _meldung.AddThemeColorOverride("font_color", rot ? Rot : Hell);
         _meldungRahmen.Visible = text.Length > 0;
         _meldungRahmen.Size = Vector2.Zero;
@@ -336,6 +337,9 @@ public partial class Oberflaeche : CanvasLayer
             {
                 var knopf = Knopf(name, () => Werkzeug.AendereTyp(id, typ), "Diese Straße umbauen");
                 Markiere(knopf, s.Typ == typ);
+                // Schon beim Zeigen auf den Knopf ist zu sehen, wie die Straße danach aussieht
+                knopf.MouseEntered += () => Werkzeug.TypVorschau = typ;
+                knopf.MouseExited += () => { if (Werkzeug.TypVorschau == typ) Werkzeug.TypVorschau = null; };
                 zeile.AddChild(knopf);
             }
             _auskunftInhalt.AddChild(zeile);

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Globalization;
 using System.IO;
 using Godot;
@@ -93,17 +94,25 @@ public partial class Skript : Node
         int breit = Math.Min(a.GetWidth(), b.GetWidth()), hoch = Math.Min(a.GetHeight(), b.GetHeight()), anders = 0;
         var bild = Image.CreateEmpty(breit, hoch, false, Image.Format.Rgb8);
         int x0 = breit, y0 = hoch, x1 = -1, y1 = -1;
+        var geaendert = new List<(int X, int Y)>();
         for (int y = 0; y < hoch; y++)
             for (int x = 0; x < breit; x++)
             {
                 Color p = a.GetPixel(x, y), q = b.GetPixel(x, y);
                 bool ungleich = Mathf.Abs(p.R - q.R) + Mathf.Abs(p.G - q.G) + Mathf.Abs(p.B - q.B) > 0.03f;
                 float grau = 0.25f + 0.45f * q.Luminance;
-                bild.SetPixel(x, y, ungleich ? new Color(1, 0.05f, 0.75f) : new Color(grau, grau, grau));
+                bild.SetPixel(x, y, new Color(grau, grau, grau));
                 if (!ungleich) continue;
                 anders++;
+                geaendert.Add((x, y));
                 x0 = Math.Min(x0, x); y0 = Math.Min(y0, y); x1 = Math.Max(x1, x); y1 = Math.Max(y1, y);
             }
+        // Jeder geänderte Bildpunkt wird als Fleck von 5 × 5 gezeichnet. Ein einzelner ginge beim Speichern als JPG unter
+        var rosa = new Color(1, 0.05f, 0.75f);
+        foreach (var (x, y) in geaendert)
+            for (int v = Math.Max(0, y - 2); v <= Math.Min(hoch - 1, y + 2); v++)
+                for (int u = Math.Max(0, x - 2); u <= Math.Min(breit - 1, x + 2); u++)
+                    bild.SetPixel(u, v, rosa);
         bild.SaveJpg(Path.Combine(_ordner, name + ".jpg"), 0.9f);
         GD.Print(anders == 0 ? $"Differenz {name}: 0 Bildpunkte" : $"Differenz {name}: {anders} Bildpunkte, zwischen ({x0},{y0}) und ({x1},{y1})");
     }
@@ -161,6 +170,17 @@ public partial class Skript : Node
                 // Dieselben Ereignisse, die eine echte Maus und Tastatur schicken: durch die Oberfläche bis zum Werkzeug
                 werkzeug.Echt();
                 // Ereignisse kommen in Bildpunkten des Fensters an, die Kamera rechnet in Einheiten der Oberfläche
+                if (w[1] == "knopf")
+                {
+                    // Die Maus auf einen Knopf der Oberfläche stellen, gefunden an seiner Aufschrift (Unterstrich statt Leerzeichen)
+                    string aufschrift = w[2].Replace('_', ' ');
+                    var knopf = GetTree().Root.FindChildren("*", "Button", true, false).OfType<Button>().FirstOrDefault(b => b.Text == aufschrift && b.IsVisibleInTree())
+                        ?? throw new ArgumentException("kein Knopf mit dieser Aufschrift");
+                    _echt = GetViewport().GetFinalTransform() * knopf.GetGlobalRect().GetCenter();
+                    Input.ParseInputEvent(new InputEventMouseMotion { Position = _echt, GlobalPosition = _echt });
+                    _warten = 4;
+                    return false;
+                }
                 if (w.Length >= 4) _echt = GetViewport().GetFinalTransform() * _haupt.Kamera.UnprojectPosition(Stelle(w[2], w[3]));
                 void Maus(MouseButton taste, bool unten) => Input.ParseInputEvent(new InputEventMouseButton
                     { Position = _echt, GlobalPosition = _echt, ButtonIndex = taste, Pressed = unten, ButtonMask = unten ? (taste == MouseButton.Left ? MouseButtonMask.Left : MouseButtonMask.Right) : 0 });
@@ -174,12 +194,15 @@ public partial class Skript : Node
                         Input.ParseInputEvent(new InputEventKey { Keycode = taste, PhysicalKeycode = taste, Pressed = true });
                         Input.ParseInputEvent(new InputEventKey { Keycode = taste, PhysicalKeycode = taste, Pressed = false });
                         break;
-                    default: throw new ArgumentException("echt maus|klick|rechts|taste");
+                    default: throw new ArgumentException("echt maus|klick|rechts|taste|knopf");
                 }
                 _warten = 4;
                 return false;
             }
             case "still": _haupt.Grund.Still = w[1] == "an"; return true;
+            case "typvorschau":
+                werkzeug.TypVorschau = w[1] switch { "einbahn" => Strassentyp.Einbahn, "vier" => Strassentyp.VierSpuren, "zwei" => Strassentyp.ZweiSpuren, _ => null };
+                return true;
             case "umbauen":
                 werkzeug.AendereTyp(werkzeug.Gewaehlt, w[1] switch { "einbahn" => Strassentyp.Einbahn, "vier" => Strassentyp.VierSpuren, _ => Strassentyp.ZweiSpuren });
                 return true;

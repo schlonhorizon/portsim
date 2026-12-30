@@ -28,6 +28,12 @@ public partial class Werkzeug : Node3D
     public bool Frei { get; set; }
     /// <summary>Das angeklickte Bauwerk oder 0.</summary>
     public int Gewaehlt { get; private set; }
+
+    /// <summary>Die Art, auf deren Knopf in der Tafel die Maus gerade steht. Die gewählte Straße zeigt dann, wie sie danach aussieht.</summary>
+    public Strassentyp? TypVorschau { get => _typVorschau; set { if (_typVorschau != value) { _typVorschau = value; _typVorschauFuer = Gewaehlt; _schmutzig = true; } } }
+    private Strassentyp? _typVorschau;
+    // Die Vorschau gilt nur für die Straße, die gewählt war, als die Maus auf den Knopf kam
+    private int _typVorschauFuer;
     /// <summary>Was das Werkzeug als Nächstes erwartet.</summary>
     public string Anleitung { get; private set; } = "";
     /// <summary>Der Text am Zeiger: was entsteht, oder warum es nicht geht.</summary>
@@ -81,6 +87,8 @@ public partial class Werkzeug : Node3D
         ("wahl", new Color(1f, 1f, 1f, 0.92f), 8, false),
         ("zeigen", new Color(1f, 1f, 1f, 0.14f), 6, false),
         ("weg", new Color(1f, 0.16f, 0.10f, 0.50f), 7, false),
+        // Für Boden, der verschwindet: liegt unter allem, was darauf steht und bleibt
+        ("wegunten", new Color(1f, 0.16f, 0.10f, 0.50f), 1.5f, false),
         ("schlecht", new Color(1f, 0.20f, 0.12f, 0.50f), 7, false),
         ("schuld", new Color(1f, 0.55f, 0.05f, 0.50f), 7, false),
         ("linie", new Color(1f, 1f, 1f, 0.75f), 8, false),
@@ -327,14 +335,14 @@ public partial class Werkzeug : Node3D
         if (!_bodenGezeigt && _ruhe > 0.12 && _plan is { Geht: true } plan && Bodenbereich(plan) is { IstLeer: false } bereich)
         {
             _haupt.Grund.Vorschau(plan.Danach!.Boden(Karte), bereich);
-            _haupt.Werke.Vorschau(plan, bereich);
+            _haupt.Werke.Vorschau(plan, bereich, plan.Befehl.Art == BefehlArt.Abreissen);
             _bodenGezeigt = true;
         }
     }
 
     private Rahmen Bodenbereich(Plan plan)
     {
-        if (plan.Befehl.Art is not (BefehlArt.KaiBauen or BefehlArt.TerminalBauen or BefehlArt.Verschieben)) return Rahmen.Leer;
+        if (plan.Befehl.Art is not (BefehlArt.KaiBauen or BefehlArt.TerminalBauen or BefehlArt.Verschieben or BefehlArt.Abreissen)) return Rahmen.Leer;
         var bereich = Rahmen.Leer;
         foreach (int id in plan.Neu.Concat(plan.Geaendert)) if (plan.Danach!.Finde(id) is Kai or Terminal) bereich = bereich.Mit(plan.Danach.Boden(Karte).Einfluss(id));
         foreach (int id in plan.Weg.Concat(plan.Geaendert)) if (plan.Davor.Finde(id) is Kai or Terminal) bereich = bereich.Mit(plan.Davor.Boden(Karte).Einfluss(id));
@@ -747,7 +755,7 @@ public partial class Werkzeug : Node3D
                 {
                     case Knoten k:
                         _ziel = Raste(_roh, null, null, false, false);
-                        Anleitung = "Klick setzt den Knoten. Die Straßen daran folgen.";
+                        Anleitung = z.AnKnoten(k.Id).Count >= 3 ? "Klick setzt die Kreuzung. Die Straßen daran folgen." : "Klick setzt das Straßenende. Die Straße folgt.";
                         if (_ziel != k.Ort) _befehl = Befehl.Knoten(k.Id, _ziel);
                         break;
                     case Stueck s:
@@ -796,7 +804,7 @@ public partial class Werkzeug : Node3D
                 break;
 
             case Werkzeugart.Abreissen:
-                Anleitung = "Klick reißt ab, was rot markiert ist. Jedes Straßenstück einzeln, eine Kreuzung mit allem, was an ihr endet.";
+                Anleitung = "Klick reißt ab, was rot markiert ist. Jedes Straßenstück einzeln, eine Kreuzung mit allem, was an ihr endet. Der Boden zeigt sich so, wie er danach ist.";
                 if (Unter(z, _roh) is var id and not 0) _befehl = Befehl.Abreissen(id);
                 break;
         }
@@ -847,6 +855,7 @@ public partial class Werkzeug : Node3D
         ZeigertextRot = false;
         ZeigertextGelb = false;
         if (_bodenGezeigt) { _haupt.Grund.Vorschau(null, Rahmen.Leer); _bodenGezeigt = false; }
+        _haupt.Werke.Toene(null);
         _ruhe = 0;
         var z = Bau.Jetzt;
         float mass = Mathf.Clamp(_haupt.Kamera.Abstand / 70f, 0.5f, 10f);
@@ -857,6 +866,24 @@ public partial class Werkzeug : Node3D
         if (zeigt) Stelle(versuch, ref versuchBreite, ref versuchZu);
         else { Anleitung = ""; _befehl = null; }
 
+        // Die Maus steht auf einem Knopf „Einbahn“, „Zwei Spuren“ oder „Vier Spuren“: Die Straße zeigt, was der Klick aus ihr macht
+        bool typSchau = false;
+        if (TypVorschau is { } neuerTyp && Art == Werkzeugart.Auswahl && _typVorschauFuer == Gewaehlt && z.Finde(Gewaehlt) is Stueck umzubauen && umzubauen.Typ != neuerTyp)
+        {
+            var umbau = Bau.Plane(Befehl.Typ(Gewaehlt, neuerTyp));
+            if (umbau.Geht)
+            {
+                _haupt.Werke.Vorschau(umbau);
+                _haupt.Werke.Umriss(N("neu"), umbau.Danach!, umbau.Danach!.Finde(Gewaehlt)!, Colors.White);
+                typSchau = true;
+            }
+            else
+            {
+                _haupt.Werke.Umriss(N("schlecht"), z, umzubauen, Colors.White);
+                if (umbau.Ort is { } umbauOrt) Marke(umbauOrt, mass);
+            }
+        }
+
         if (_befehl != null && zeigt)
         {
             _plan = Bau.Plane(_befehl);
@@ -865,16 +892,33 @@ public partial class Werkzeug : Node3D
                 // Rot ist genau das, was der Klick wegnimmt
                 if (_plan.Geht)
                 {
+                    // Was bleibt, steht da wie nach dem Klick. Was wegfällt, bleibt stehen und ist rot
+                    _haupt.Werke.Vorschau(_plan, null, true);
+                    _haupt.Werke.Toene(_plan.Weg.Where(id => z.Finde(id) is not (Stueck or Knoten)));
                     foreach (int id in _plan.Weg)
                     {
                         if (z.Finde(id) is not { } w || (w is Knoten && id != _plan.Befehl.Wert)) continue;
-                        _haupt.Werke.Umriss(N("weg"), z, w, Colors.White);
+                        // Straßen und Kreuzungen sind flach: rot ist ihre Fläche. Alles andere ist selbst rot getönt, mit Haufen, Containern und Kran
+                        if (w is Stueck or Knoten) _haupt.Werke.Umriss(N("weg"), z, w, Colors.White);
                         // Mit der Mauer gehen der Boden dahinter und das Becken davor
-                        if (w is Kai mauer) _haupt.Werke.KaiWeg(N("weg"), z, mauer);
+                        if (w is Kai mauer) _haupt.Werke.KaiWeg(N("wegunten"), z, mauer);
                     }
                     Zeigertext = z.Name(_plan.Befehl.Wert) + " abreißen" + (_plan.Hinweis.Length > 0 ? ", " + _plan.Hinweis : "");
+                    // Endet das Stück an einer Kreuzung, ändert die sich mit: Sie ist hell markiert, und der Hinweis sagt, was aus ihr wird
+                    if (z.Finde(_plan.Befehl.Wert) is Stueck stueck)
+                        foreach (int ende in new[] { stueck.Von, stueck.Nach }.Distinct())
+                        {
+                            int arme = z.AnKnoten(ende).Count;
+                            if (arme < 3 || !z.Knoten.TryGetValue(ende, out var kreuzung)) continue;
+                            _haupt.Werke.Umriss(N("zeigen"), z, kreuzung, Colors.White);
+                            Zeigertext += arme == 3 ? "\nDie Kreuzung entfällt, die Straße läuft dort durch." : "\nDie Kreuzung wird kleiner.";
+                        }
                 }
-                else if (z.Finde(_plan.Befehl.Wert) is { } w) _haupt.Werke.Umriss(N("schuld"), z, w, Colors.White);
+                else
+                {
+                    _haupt.Werke.Vorschau(null);
+                    if (z.Finde(_plan.Befehl.Wert) is { } w) _haupt.Werke.Umriss(N("schuld"), z, w, Colors.White);
+                }
             }
             else if (_plan.Geht)
             {
@@ -918,7 +962,7 @@ public partial class Werkzeug : Node3D
         }
         else
         {
-            _haupt.Werke.Vorschau(null);
+            if (!typSchau) _haupt.Werke.Vorschau(null);
             // Noch kein Befehl: die Linie bis zum Zeiger zeigt, wo es hingeht
             if (versuch.Count >= 2 && zeigt) Strich(N("linie"), versuch, 0.35f * mass, versuchZu);
         }
@@ -933,7 +977,7 @@ public partial class Werkzeug : Node3D
                 _haupt.Werke.Umrandung(N("wahl"), z, w, 0.35f * Mathf.Max(1, mass));
                 Zeigertext = w switch
                 {
-                    Knoten => "Knoten verschieben",
+                    Knoten => z.AnKnoten(greifbar).Count >= 3 ? "Kreuzung verschieben" : "Straßenende verschieben",
                     Stueck => "Straße biegen",
                     Kran => z.Name(greifbar) + " versetzen",
                     Rechteck r when Kantengriff(r, _roh) is { Laenge: true } or { Tiefe: true } => z.Name(greifbar) + " an dieser Kante größer oder kleiner ziehen",
@@ -958,7 +1002,7 @@ public partial class Werkzeug : Node3D
             foreach (var h in _hilfslinien.Take(2)) Strich(N("linie"), [h.Von, h.Nach], 0.12f * mass);
             if (_flucht && !ZeigertextRot) Zeigertext += (Zeigertext.Length > 0 ? " · " : "") + "in Flucht mit dem Anfang";
         }
-        if (Gewaehlt != 0 && z.Finde(Gewaehlt) is { } gewaehlt) _haupt.Werke.Umrandung(N("wahl"), z, gewaehlt, 0.35f * Mathf.Max(1, mass));
+        if (Gewaehlt != 0 && !typSchau && z.Finde(Gewaehlt) is { } gewaehlt) _haupt.Werke.Umrandung(N("wahl"), z, gewaehlt, 0.35f * Mathf.Max(1, mass));
         if (_stoerung is { } s) Marke(s.Ort, mass);
 
         foreach (var (name, bild) in _bilder) bild.Mesh = _netze.TryGetValue(name, out var netz) ? netz.Baue(bild.MaterialOverride) : null;

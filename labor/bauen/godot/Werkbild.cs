@@ -108,7 +108,8 @@ public partial class Werkbild : Node3D
     /// Zeigt, was ein Plan bewirken würde: Das Neue und Geänderte steht da wie nach dem Klick, das Alte ist solange ausgeblendet.
     /// Es sind dieselben Bilder wie nach dem Bau. Mit null ist wieder der echte Stand zu sehen.
     /// </summary>
-    public void Vorschau(Plan? plan, Rahmen? boden = null)
+    /// <param name="abriss">Beim Abreißen bleibt stehen, was wegfällt: Es wird rot getönt, nicht ausgeblendet.</param>
+    public void Vorschau(Plan? plan, Rahmen? boden = null, bool abriss = false)
     {
         if (_schau != null) { RemoveChild(_schau); _schau.QueueFree(); _schau = null; }
         foreach (var v in _versteckt) v.Visible = true;
@@ -117,10 +118,44 @@ public partial class Werkbild : Node3D
         AddChild(_schau = new Node3D());
         foreach (int id in Betroffen(plan.Davor, plan.Danach, boden ?? Rahmen.Leer))
         {
-            if (_bilder.TryGetValue(id, out var alt)) { alt.Visible = false; _versteckt.Add(alt); }
             var w = plan.Danach.Finde(id);
+            if (w == null && abriss) continue;
+            if (_bilder.TryGetValue(id, out var alt)) { alt.Visible = false; _versteckt.Add(alt); }
             var bild = w == null ? null : Baue(plan.Danach, w, true);
             if (bild != null) _schau.AddChild(bild);
+        }
+    }
+
+    private readonly List<MeshInstance3D> _getoent = new();
+    private readonly Dictionary<int, ShaderMaterial> _toene = new();
+
+    /// <summary>
+    /// Tönt die Bilder dieser Bauwerke rot, mit allem, was dazugehört: Haufen, Container, Kran, Mauer.
+    /// Mit null ist die Tönung wieder weg. Die Tönung liegt knapp über der Schicht, zu der die Fläche gehört, und damit unter allem, was darauf steht.
+    /// </summary>
+    public void Toene(IEnumerable<int>? werke)
+    {
+        foreach (var m in _getoent) if (IsInstanceValid(m)) m.MaterialOverlay = null;
+        _getoent.Clear();
+        if (werke == null) return;
+        foreach (int id in werke)
+        {
+            if (!_bilder.TryGetValue(id, out var bild)) continue;
+            foreach (var m in bild.FindChildren("*", "MeshInstance3D", true, false).OfType<MeshInstance3D>())
+            {
+                // Flächen am Boden liegen in Schichten übereinander. Die Tönung nimmt die Schicht ihrer Fläche, ein Körper hat keine
+                float lage = m.Mesh?.SurfaceGetMaterial(0) is ShaderMaterial flach ? flach.GetShaderParameter("lage").AsSingle() + 0.3f : 0;
+                int schluessel = Mathf.RoundToInt(lage * 10);
+                if (!_toene.TryGetValue(schluessel, out var ton))
+                {
+                    ton = new ShaderMaterial { Shader = GD.Load<Shader>("res://shader/vorschau.gdshader") };
+                    ton.SetShaderParameter("farbe", new Color(1f, 0.16f, 0.10f, 0.50f));
+                    ton.SetShaderParameter("lage", lage);
+                    _toene[schluessel] = ton;
+                }
+                m.MaterialOverlay = ton;
+                _getoent.Add(m);
+            }
         }
     }
 
@@ -561,10 +596,15 @@ public partial class Werkbild : Node3D
             foreach (var a in Inhalt.Abschnitte(kai))
             {
                 if (a.Laenge < 6_000) continue;
-                Vector2 land = new Vector2(a.Land.X, a.Land.Y).Normalized(), mitte = F(a.Bei(a.Laenge / 2)) + land * 2.3f;
+                // Die Schrift liegt im freien Streifen zwischen dem gelben Strich (bis 1 m) und dem Kran (ab 2 m hinter der Kante), in einer Lücke zwischen zwei Pollern
+                Vector2 land = new Vector2(a.Land.X, a.Land.Y).Normalized(), mitte;
+                // Bei ungerader Zahl sitzt ein Poller genau in der Mitte. Dann rückt die Schrift in die Lücke daneben
+                int poller = Mathf.Max(1, Mathf.RoundToInt(a.Laenge / 18_000f));
+                int feld = a.Laenge / poller;
+                mitte = F(a.Bei(a.Laenge / 2 - (poller > 1 && poller % 2 == 1 ? feld / 2 : 0))) + land * 1.5f;
                 // Kommt kein Schiff hin, steht das am Abschnitt. Die Schrift bleibt auf dem Abschnitt, notfalls kleiner
                 string text = $"{a.Name}  ·  {Inhalt.Meter(a.Laenge)} m" + (a.Schiff ? "" : "  ·  kein Schiff");
-                float hoch = Mathf.Min(1.6f, a.Laenge / 1000f / (text.Length * 0.62f));
+                float hoch = Mathf.Min(0.9f, (poller > 1 ? feld - 1_200 : a.Laenge) / 1000f / (text.Length * 0.62f));
                 bild.AddChild(Bodenschrift(text, Eben(mitte, oben), land, hoch, new Color(0.10f, 0.10f, 0.10f)));
             }
             var fehlt = Regeln.Maengel(_karte, z, kai.Id);

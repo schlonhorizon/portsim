@@ -21,8 +21,10 @@ klick 700 700
 bild auswahl-kreuzung
 klick 900 322
 bild auswahl-kaimauer
-klick 900 290
+kamera 880 380 330 0 55
+klick 880 300
 bild auswahl-becken
+kamera 870 470 470 0 64
 klick 790 450
 bild auswahl-terminal
 klick 920 480

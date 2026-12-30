@@ -1,0 +1,27 @@
+# Regel 7 an Kaimauer und Kran: Eine zu spitze Ecke und ein Kran auf besetztem Platz werden abgelehnt. Die Meldung nennt Ort und Abhilfe, die Stelle ist markiert
+still an
+neu
+szene kai-ablehnung
+weit 900 400 520 0 89
+nah 900 340 230 0 45
+halte a
+werkzeug kai
+klick 740 365
+klick 900 310
+maus 790 318
+vorschau
+klick 790 318
+bild kai-ablehnung-ecke
+klick 1040 310
+fertig
+werkzeug mobilkran
+klick 820 338
+werkzeug greiferkran
+maus 823 337
+bild kai-ablehnung-kran-vorschau
+klick 823 337
+bild kai-ablehnung-kran
+halte c
+rueckgaengig
+rueckgaengig
+halte d

@@ -18,9 +18,12 @@ echt maus 1010 440
 bild echte-maus-2-lager-vorschau
 echt klick
 echt taste Key9
+kamera 900 420 420 0 55
 echt maus 1010 302
 bild echte-maus-3-kran-vorschau
 echt klick
+bild echte-maus-3-kran
+kamera 860 560 420 0 55
 echt taste X
 echt maus 900 700
 bild echte-maus-4-abreissen-vorschau
@@ -29,3 +32,10 @@ echt taste Escape
 echt maus 900 480
 echt klick
 bild echte-maus-5-auswahl
+echt maus 620 664
+echt klick
+echt knopf Vier_Spuren
+bild echte-maus-6-typ-vorschau
+echt klick
+echt maus 900 480
+bild echte-maus-7-typ

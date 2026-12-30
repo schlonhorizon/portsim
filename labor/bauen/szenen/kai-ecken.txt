@@ -22,10 +22,17 @@ werkzeug mobilkran
 klick 930 312
 werkzeug greiferkran
 klick 820 340
+werkzeug mobilkran
+klick 1030 345
 werkzeug auswahl
 zeiger weg
-kamera 900 340 150 0 45
+kamera 910 345 190 0 50
 bild kai-ecken-krane
+kamera 1040 350 90 0 55
+bild kai-ecken-1c
+kamera 800 345 90 0 55
+bild kai-ecken-1a
+rueckgaengig
 rueckgaengig
 rueckgaengig
 rueckgaengig
