@@ -213,7 +213,7 @@ Zusammengefasst aus R16, Abschnitte 2 und 10. Dort stehen auch Zwischengrößen,
 | Lautstärke des Portalhubwagens | 64 bis 66 dB(A) in R19, 104 bis 115 dB(A) bei [Q61] | kein Widerspruch. Das eine ist der Pegel an einem Ort, das andere die Leistung an der Quelle (Abschnitt 8) | mittlere Lautstärke, siehe Abschnitt 8 |
 | Hybrid ist leiser | R19 sagt ja, bei Portalhubwagen. In Duisburg war ein hybrider Reach Stacker bei der Vorbeifahrt sogar rund 2 dB lauter, vermutlich weil er dabei beschleunigte [Q60] | Der Klang ändert sich, die Lautstärke nicht verlässlich | anderer Motorklang, gleiche Lautstärke |
 | Länge der neuen Hamburger Löschboote | höchstens 32 m in der Ausschreibung, 35 m in der Schiffsliste, beides in R10 | Die Liste beschreibt vermutlich das gebaute Schiff° | 35 m |
-| Gewicht einer Containerbrücke | 1.600 bis 1.650 t in R02, 2.480 t bei der HHLA 2019 [Q1], 1.200 t in Oakland 2002 [Q5] | Die Brücken wurden größer. 80 m Ausleger wiegen mehr als 60 m° | R23, Abschnitt 4: vier Größen von 600 bis 2.480 t |
+| Gewicht einer Containerbrücke | 1.600 bis 1.650 t in R02, 2.480 t bei der HHLA 2019 [Q1], 1.200 t in Oakland 2002 [Q5] | Die Brücken wurden größer. 80 m Ausleger wiegen mehr als 60 m° | R23, Abschnitt 4: drei Größen von 600 bis 1.700 t, mit doppeltem Hub 2.480 t |
 | Personal beim Festmachen | vier Leute in R12 | Hafenmagazin: ein bis vier je Schiff, bis acht bei Tankern [Q54] | zwei sichtbare Leute je Schiffsende |
 
 ## 4. Grenzfälle

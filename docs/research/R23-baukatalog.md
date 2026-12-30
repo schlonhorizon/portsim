@@ -524,6 +524,49 @@ Auswahl: Jede der fünf Ketten Container, Schüttgut, Stückgut, Flüssiggut und
 | Brücken und Rampen für Straßen | R22 | Straßenstücke |
 | Klappbrücke | beide, B116 | R22 §8.3 führt sie als Straßenart „später“, hier steht sie auch für die Bahn. 💬 Ein Bauwerk, eine Karte, der Weg darauf ist Straße oder Gleis |
 
+### Abgleich mit dem fertigen R18 (Hauptsitzung, 2026-12-30)
+
+[R18](R18-gesamtkatalog.md) lag beim Schreiben noch nicht vor. Jetzt sind beide Listen gegeneinander gehalten: **keine Lücke in den Nummern (B01 bis B118, F01 bis F112), kein Gerät in beiden Listen, alle Verweise aus R18 treffen das gemeinte Bauwerk.** Beim Landstrom gibt es eine Überschneidung, sie ist geklärt.
+
+| Punkt | Ergebnis |
+|---|---|
+| Landstrom | Gebaut und bezahlt wird nur B18. Das Fahrzeug F56 ist ein Modell dazu, keine Karte und kein Kauf |
+| Schienendrehkran B22 und Hafenmobilkran F10 | zwei Einträge, ein Oberbau. Ein Modell mit zwei Unterbauten genügt |
+| Schwimmendes LNG-Terminal B57 | Rumpf vom Gastanker F100 |
+| Dockkran, Travellift, Transportwagen am Lift | Teil von B10 und B11, kommen mit, keine Karte |
+| Rangierroboter, Verschiebewagen in Hallen | Teil von B46 und B73, kommen mit, keine Karte |
+| Hubinsel, Baumaschinen F64 bis F70 | nur Bauanimation, nie im Menü |
+
+**Welches Bauwerk braucht welches Gerät?** `💬 Vorschlag`, aus beiden Katalogen zusammengestellt. Fehlt das Gerät, wird trotzdem gebaut, und das Bauwerk zeigt, was fehlt (BAUEN, Regel 6).
+
+| Bauwerk | Gerät aus R18 |
+|---|---|
+| Kaimauer B01, Anleger B05 | Festmacher F50 oder F73. Schlepper F71 bei großen Schiffen |
+| Containerbrücke B20 | Zugmaschine mit Anhänger F01 und F02, oder Portalhubwagen F05, oder autonome Fahrzeuge F08 |
+| Containerlager B30 | je nach System Reach Stacker F04, Portalhubwagen F05 oder Reifenportalkran F07 |
+| Lagerkran B31, automatisches Lager B32 | Zugmaschinen F01 und F02 bei B31, autonome Fahrzeuge F08 oder Portalhubwagen F05 bei B32 |
+| Leercontainerlager B34 | Leercontainerstapler F06 |
+| Halde B38 | Radlader F11, Kipper F13 oder Sattelkipper F31 |
+| Stückguthalle B67, Freilager B69 | Gabelstapler F15 und F16, Schwerlaststapler F17 |
+| Schrottplatz B71 | Umschlagbagger F12 |
+| Fährrampe B08, Aufliegerplatz B62 | RoRo-Zugmaschine F20, Rolltrailer F21 |
+| Autohof B58 | Neuwagen F24 und Kleinbus F23 |
+| Gleis B75 bis Bahnkran B78 | Loks F37 bis F40, Wagen F41 bis F49 |
+| Lkw-Tor B86, Füllstellen B47 und B55 | Kunden-Lkw F29 bis F34, kauft der Spieler nicht |
+| Feuerwache B93, Hafenpolizei B94, Lotsenhaus B95 | F57 bis F60 und F85, F62 und F87, F74 |
+
+**In früheren Dokumenten genannt, in keinem der beiden Kataloge:**
+
+| Stück | Aus | 💬 Wohin damit |
+|---|---|---|
+| Lukendeckel | R02 §14 | gehören zum Schiff, brauchen beim Löschen aber Ablageplatz am Kai. Platz unter dem Rückausleger von B20 vorsehen |
+| Autokran, Raupenkran | R08 §2 | mietet man für einzelne Schwerlasten. Später als Besuch, kein eigenes Gerät |
+| Oberleitung | R13 §4, R14 §4 | Ausstattung der Gleisgruppe B77, nur Aussehen |
+| Stellwerk | R13 §9, R14 §4 | Entwurf unter B114, ohne Wirkung |
+| Ölsperre | R17 | gehört zum Einsatz von Löschboot und Reinigungsboot, kein Bauwerk |
+
+Durchsucht wurden R01 bis R17 und R19 nach 145 Stichwörtern. Das ist gründlich, aber kein Beweis, dass nichts fehlt.
+
 ## 11. Widersprüche und wie ich sie auflöse
 
 | Widerspruch | Auflösung |
