@@ -122,7 +122,7 @@ Gebaut wird sie auf dem Baulabor nach Auftrag K.
 
 ### Testwerkzeug (Leon, 2026-12-30: direkt einplanen)
 
-Leon will in der Demo Dinge besser testen können. 💬 Umfang, eine Taste öffnet und schließt es:
+Leon will in der Demo Dinge besser testen können. Umfang (angenommen 2026-12-30), eine Taste öffnet und schließt es:
 
 | Teil | Was es kann |
 |---|---|
