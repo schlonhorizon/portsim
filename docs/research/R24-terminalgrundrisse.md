@@ -14,7 +14,7 @@ Stand 2026-12-30, fertig mit Gegenprobe · Bearbeitet von Claude (Claude Code) �
 
 - **Leons Aussage stimmt für kleine Terminals mit Reach Stackern und stimmt für große nur zur Hälfte.** Wie frei gefahren wird, hängt am Lagersystem und nicht an der Größe allein (Abschnitt 5).
 - **„Halten, wo umgeladen wird, ohne gebaute Bucht“** trägt für Reach Stacker, Reifenportalkran, Portalkran am Binnenkai und unter jeder Containerbrücke. Bei Portalhubwagen und automatischen Blöcken gibt es dagegen feste, markierte Übergabeplätze, in die der Lkw rückwärts fährt [Q4, Q8].
-- **Fremde Lkw sind der eigentliche Unterschied.** Geräte des Terminals nutzen breite Flächen. Lkw von draußen bekommen in den drei Hamburger Terminals nur einen schmalen Teil auf der Landseite [Q4].
+- **Fremde Lkw sind der eigentliche Unterschied.** Geräte des Terminals nutzen breite Flächen. Lkw von draußen bekommen in den drei Hamburger Terminals ihre Übergabe nur auf der Landseite und fahren nie durch die Stapel [Q4].
 - **BAUEN.md, Abschnitt 4, trägt,** wenn das Lager außer den Gassen auch seinen Übergabeplatz mitbringt und die Gassen eine Fahrtrichtung haben können. Eine gebaute Straße ist dafür nicht nötig.
 - **Maße, die man sich merken kann:** 25 bis 30 m Kaistreifen beim kleinen Terminal, rund 60 m beim mittleren, 145 bis 165 m beim automatischen. Gassen 16 m für Reach Stacker, 20 m für Portalhubwagen. Blöcke 110 bis 260 m lang.
 - **Das Lager füllt nur ein Drittel bis die Hälfte der Tiefe** (gemessen, Abschnitt 3). Alles andere ist Kai, Fahrweg und Bahn. Wer das Lager bis an den Kai zieht, nimmt den Brücken ihre Zufahrt.
@@ -101,7 +101,7 @@ Ableitung: ein Schnitt quer zum Kai durch die Mitte des Terminals, die gemessene
 
 - **Empfohlen ist Einbahn.** Die Internationale Arbeitsorganisation (ILO) schreibt das für Straßen im Hafen und für Wege im Lager vor, „soweit praktisch möglich“ (sinngemäß [Q8, Kap. 3 Abs. 60 und 274]). Wo es nicht geht, sollen die Richtungen getrennt sein.
 - **Altenwerder hält sich daran:** ein Ring vor den 26 Blöcken, getrennt durch acht lange Mittelinseln [Q4].
-- **Burchardkai nicht:** Vor den Blöcken liegt eine breite Fläche mit Verkehr in beiden Richtungen. Am Ende sitzt ein kleiner Kreisel zum Wenden [Q4].
+- **Burchardkai nicht:** Vor den Blöcken liegt eine breite Fläche mit Verkehr in beiden Richtungen. Am Ende sitzt ein kleiner Kreisel zum Wenden. Der Plan zeigt zusätzlich einen Weg entlang der Kaikante, sagt aber nicht, wer ihn benutzt [Q4].
 - **Rijeka** gibt Lkw mit Reifenportalkran feste Richtungen vor. Gegen die Richtung darf nur, wer zwei 20-Fuß-Container hat und sich für den zweiten umdrehen muss [Q16].
 
 ### Wenden, Überholen, Warten
@@ -232,9 +232,9 @@ Schleppkurven gerechnet mit Außenradien aus R19, Abschnitt 4.1: Portalhubwagen 
 Eine Bucht misst 12,9 m, eine Reihe 2,8 m. Westliche Durchfahrt 22 m, östliche zwischen Block und schrägem Rand 22 bis 27 m. 348 Stellplätze (TEU), bei drei Lagen und 70 % Füllung rund 730 TEU Bestand.
 
 ```text
-  124 .....BB.WWW...........................
-  118 .....BB.WWW.DDDDDDDDDDDDDDD.PPPPPPPP...
-  113 .....BB.WWW.DDDDDDDDDDDDDDD.PPPPPPPP...
+  124 .....oo.WWW...........................
+  118 .....oo.WWW.DDDDDDDDDDDDDDD.PPPPPPPP...
+  113 .....oo.WWW.DDDDDDDDDDDDDDD.PPPPPPPP...
   107 ........................................
   102 ........................................
    96 .........................................
@@ -257,7 +257,7 @@ Eine Bucht misst 12,9 m, eine Reihe 2,8 m. Westliche Durchfahrt 22 m, östliche 
     3 kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk..
 ```
 
-`A` bis `D` Blöcke, `B` oben links Büro, `W` Werkstatt, `P` Abstellfläche.
+`A` bis `D` Blöcke, `o` Büro, `W` Werkstatt, `P` Abstellfläche.
 
 **Verkehr:** Lkw fahren am Westrand nach Süden, in eine Gasse, um das schräge Ende und durch die nächste Gasse zurück. Der Kai gehört Kran und Reach Stacker. **Eingebauter Engpass:** Solange in einer Gasse umgeladen wird, kommt niemand vorbei (16,3 m statt 19 bis 20 m).
 
@@ -293,8 +293,8 @@ Der Kran hat damit 23,6 m Spurweite, eine Größe aus R19, Abschnitt 4. Ladespur
 ```text
   325 ...........................................................................
   315 .........................PPPPPPPPPPPPPPPPPPPPPPP...........................
-  305 ....BBBBBBB..WWWWWWWWW...PPPPPPPPPPPPPPPPPPPPPPP..............LLLLLLLLLLL..
-  295 ....BBBBBBB..WWWWWWWWW...PPPPPPPPPPPPPPPPPPPPPPP.......TTTTT..LLLLLLLLLLL..
+  305 ....ooooooo..WWWWWWWWW...PPPPPPPPPPPPPPPPPPPPPPP..............LLLLLLLLLLL..
+  295 ....ooooooo..WWWWWWWWW...PPPPPPPPPPPPPPPPPPPPPPP.......TTTTT..LLLLLLLLLLL..
   285 .............WWWWWWWWW...PPPPPPPPPPPPPPPPPPPPPPP..............LLLLLLLLLLL..
   275 .........................PPPPPPPPPPPPPPPPPPPPPPP..............LLLLLLLLLLL..
   265 ...........................................................................
@@ -326,7 +326,7 @@ Der Kran hat damit 23,6 m Spurweite, eine Größe aus R19, Abschnitt 4. Ladespur
     5 kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
 ```
 
-`1` bis `6` Stapel, der Raum dazwischen sind Ladespur, Radstreifen und Überholspur.
+`1` bis `6` Stapel, `o` Büro, `W` Werkstatt, `P` Anhänger, `T` Tor, `L` Warteplatz. Der Raum dazwischen sind Ladespur, Radstreifen und Überholspur.
 
 **Verkehr:** Lkw vom Tor in die Ostgasse, durch eine Ladespur, zurück über die Westgasse. Zugmaschinen fahren vom Kai in denselben Ring, nur von der anderen Seite. **Eingebauter Engpass:** Lkw und Zugmaschinen treffen sich in der Ladespur, und bei einem einzigen Kran je Reihe wartet eine Seite.
 
@@ -366,7 +366,7 @@ Umrechnen: x = 540 + 0,9511 x′ + 0,3090 y′ und y = −0,3090 x′ + 0,9511 y
 ```text
   549 ....................................................................................
   531 ===================================================.................................
-  513 ===================================================..........BBBBBBBB.WWWWWW........
+  513 ===================================================..........oooooooo.WWWWWW........
   495 ===================================================..................................
   477 ........................................................................T...LLLLLL...
   459 ........................................................................T...LLLLLL...
@@ -403,7 +403,7 @@ Umrechnen: x = 540 + 0,9511 x′ + 0,3090 y′ und y = −0,3090 x′ + 0,9511 y
   -99 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ```
 
-`#` Stapel mit Kranbahn `|`, `u` Übergabe an autonome Fahrzeuge, `l` Übergabe an Lkw, `S` Portalhubwagenfeld, `=` Bahnhof, `T` Tor, `L` Vorstau, `B` Büro, `W` Werkstatt. Mittelinseln und Zaun sind schmaler als ein Zeichen.
+`#` Stapel mit Kranbahn `|`, `u` Übergabe an autonome Fahrzeuge, `l` Übergabe an Lkw, `S` Portalhubwagenfeld, `=` Bahnhof, `T` Tor, `L` Vorstau, `o` Büro, `W` Werkstatt. Mittelinseln und Zaun sind schmaler als ein Zeichen.
 
 **Verkehr:** Lkw fahren vom Tor auf der Nordseite des Rings nach Westen, wenden durch eine Lücke, kommen vor den Blöcken nach Osten und setzen rückwärts ein. Für die Portalhubwagen biegen sie gleich hinter dem Tor nach Süden ab. **Eingebauter Engpass:** Vor dem Tor treffen beide Ströme aufeinander.
 
@@ -495,7 +495,7 @@ Am 2026-12-30 noch einmal neu geladen und an der Stelle nachgelesen:
 |---|---|---|---|
 | 1 | Lkw aus dem Lager heraushalten, dafür Übergabeplätze. Wege im Lager möglichst Einbahn | [ILO, Kap. 3 Abs. 274, 276](https://maritime.public.lu/dam-assets/texte/mlc/ILO-safety-in-ports.pdf) | stimmt |
 | 2 | Übergabeplätze mindestens 6 m Mitte zu Mitte, Portalhubwagen von hinten, Fahrer steht draußen | ILO, Kap. 3 Abs. 289, Kap. 6 Abs. 99, 100 | stimmt. Dass der Fahrer aussteigt, kam erst bei der Gegenprobe dazu |
-| 3 | Lkw in Hamburg nur auf der Landseite, in Altenwerder Einbahnring, am Burchardkai beide Richtungen | [HHLA, Roadway Plans](https://hhla.de/en/customers/truck-info/roadway-plans) | stimmt, Pläne von 2025 und 2026 |
+| 3 | Lkw-Übergabe in Hamburg nur auf der Landseite, in Altenwerder Einbahnring, am Burchardkai beide Richtungen | [HHLA, Roadway Plans](https://hhla.de/en/customers/truck-info/roadway-plans) | stimmt, Pläne von 2025 und 2026. **Ergänzt:** Der Burchardkai zeigt außerdem einen Weg entlang der Kaikante |
 | 4 | Arbeitsgasse Reach Stacker 16,3 m, Fahrgasse Portalhubwagen 20 m, Lkw-Spur im Kran 4,35 m | [Koster, TU Delft](https://repository.tudelft.nl/file/File_0e90b552-76fb-435b-9c13-cf3732d0c734) | stimmt |
 | 5 | Drei Spuren unter der Brücke 16 m, vier 20 m. Anteile 15, 70, 15 % | [Quist u. a., TU Delft](https://repository.tudelft.nl/file/File_90562838-5070-4867-8f51-6ab497a9c777) | stimmt |
 | 6 | Zweite Gasse verkürzt die Umlaufzeit | [Thessaloniki, TU Delft](https://repository.tudelft.nl/file/File_9e6cd9dc-6f38-46f1-82e1-42bbbc07723d) | **korrigiert:** 38 % gelten nur für einen der beiden Liegeplätze, für den anderen 8 % |
