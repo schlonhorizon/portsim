@@ -35,7 +35,7 @@ void fragment() {
 	b += vec2(versatz.x, -versatz.y) * vec2(0.40, 0.85) * mix(1.0, 0.45, smoothstep(20.0, 300.0, weit));
 	vec3 bild = textureLod(spiegel, clamp(b, vec2(0.002), vec2(0.998)), 0.0).rgb;
 	float hoehe = texture(wellen_a, p / 43.0 + vec2(0.012, 0.008) * t).b;
-	vec3 koerper = mix(vec3(0.010, 0.017, 0.016), vec3(0.021, 0.034, 0.029), clamp(hoehe + 1.2 * dot(s, vec2(0.6, 0.8)), 0.0, 1.0));
+	vec3 koerper = mix(vec3(0.0085, 0.0115, 0.0100), vec3(0.0185, 0.0240, 0.0200), clamp(hoehe + 1.2 * dot(s, vec2(0.6, 0.8)), 0.0, 1.0));
 	// An der Mauer schwappt es ein wenig
 	float saum = 1.0 - smoothstep(0.02, 0.30 + 0.22 * hoehe, ort.z - 0.05 + 0.25 * (texture(wellen_b, p / 5.0 + 0.03 * t).b - 0.5));
 	koerper = mix(koerper, vec3(0.10, 0.11, 0.10), saum * 0.45 * step(-90.0, ort.x));

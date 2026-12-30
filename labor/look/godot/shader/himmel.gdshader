@@ -26,7 +26,7 @@ void sky() {
 	vec3 d = EYEDIR;
 	float h = max(d.y, 0.0);
 	vec2 rd = normalize(d.xz + vec2(1e-4)), rs = normalize(sonne.xz + vec2(1e-4));
-	float zur_sonne = dot(rd, rs) * 0.5 + 0.5;
+	float zur_sonne = clamp(dot(rd, rs) * 0.5 + 0.5, 0.0, 1.0);
 	float mu = max(dot(d, sonne), 0.0);
 	vec3 c = mix(rand, zenit, pow(h, 0.45));
 	// Abendband zur Sonne hin, blasses Rosa gegenüber
@@ -39,7 +39,7 @@ void sky() {
 			vec3 m = fract(d * 260.0) - 0.5;
 			c += vec3(0.8, 0.88, 1.0) * step(0.9975, s) * smoothstep(0.42, 0.05, length(m)) * 0.55 * nacht * smoothstep(0.05, 0.4, h) * fract(s * 7919.0);
 		}
-		c += vec3(0.050, 0.034, 0.020) * nacht * exp(-h * 9.0) * mix(0.35, 1.0, clamp(-rd.y * 0.5 + 0.5, 0.0, 1.0));
+		c += vec3(0.026, 0.021, 0.017) * nacht * exp(-h * 9.0) * mix(0.35, 1.0, clamp(-rd.y * 0.5 + 0.5, 0.0, 1.0));
 	}
 	// Wolken
 	if (d.y > 0.004) {

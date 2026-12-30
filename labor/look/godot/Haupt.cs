@@ -94,7 +94,7 @@ public partial class Haupt : Node3D
     private void Setze()
     {
         Himmel.Stelle(_stunde, Spiegel.Umgebung);
-        Szene.Lichter(Himmel.Dunkelheit);
+        Szene.Lichter(Himmel.Lampen, Himmel.Dunkelheit);
         Stoffe.Wasser.SetShaderParameter("himmelslicht", Himmel.Himmelslicht);
     }
 

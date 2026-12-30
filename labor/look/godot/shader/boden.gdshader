@@ -85,6 +85,9 @@ void fragment() {
 	rau = mix(rau, 0.04, pfuetze);
 	n *= 1.0 - pfuetze;
 
+	float wiese = smoothstep(-222.0, -228.0, p.y + 9.0 * (m2.g - 0.5));
+	farbe = mix(farbe, mix(vec3(0.050, 0.062, 0.026), vec3(0.098, 0.100, 0.046), m.g), wiese);
+	rau = mix(rau, 0.95, wiese);
 	n *= 1.0 - smoothstep(20.0, 90.0, weit);
 	n += (vec2(m.b, m2.g) - 0.5) * 0.02 * (1.0 - pfuetze); // leicht uneben
 	NORMAL = normalize((VIEW_MATRIX * vec4(normalize(vec3(n.x, 1.0, n.y)), 0.0)).xyz);
