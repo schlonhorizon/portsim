@@ -1,0 +1,193 @@
+{
+  "id": "portalkran-schienen",
+  "art": "geraet",
+  "vorbild": "Konecranes ARMG / ASC (Portalkran auf Schienen, Ausführung Global Terminal Bayonne, 9 Reihen, 1-über-5)",
+  "masse": {
+    "laenge": {
+      "wert": 17.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bigliftshipping.com/projects/latest-projects/kone-armg-cranes (Verlademaße der 20 baugleichen Konecranes-ARMG für Global Terminal: 32 × 17 × 26 m; 17 m Länge in Kranfahrtrichtung über Fahrwerke/Puffer)"
+    },
+    "breite": {
+      "wert": 32.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bigliftshipping.com/projects/latest-projects/kone-armg-cranes (Verlademaße: 32 × 17 × 26 m; 32 m Gesamtbreite quer über den 9-reihigen Containerblock ohne Kragarme)"
+    },
+    "hoehe": {
+      "wert": 26.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bigliftshipping.com/projects/latest-projects/kone-armg-cranes (Verlademaße: 32 × 17 × 26 m; 26 m Gesamthöhe)"
+    },
+    "gewicht_gesamt": {
+      "wert": 190,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.bigliftshipping.com/projects/latest-projects/kone-armg-cranes (All 20 ASCs are identical; they weigh 190 mt)"
+    },
+    "tragkraft": {
+      "wert": 40,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/press-releases/konecranes-to-deliver-20-automated-stacking-cranes-to-global-terminal-in-usa (lifting capacity of 40 tons unter Spreader)"
+    },
+    "stapelbreite_reihen": {
+      "wert": 9,
+      "einheit": "Containerreihen",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/press-releases/konecranes-to-deliver-20-automated-stacking-cranes-to-global-terminal-in-usa (stack one over five containers high and nine wide)"
+    },
+    "stapelhoehe_lagen": {
+      "wert": 5,
+      "einheit": "Containerlagen",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/press-releases/konecranes-to-deliver-20-automated-stacking-cranes-to-global-terminal-in-usa (one over five containers high: 5 Lagen Stapel + 1 Überhebelage)"
+    },
+    "hubhoehe_1_ueber_5": {
+      "wert": 19.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Hersteller-Standardhubhöhe für 1-über-5 bei Konecranes RMG (Max. 19.000 mm für 1-over-5) laut https://www.konecranes.com/system/files/2024-03/7520_konecranes_rmg_tech_document_newbrand_v2.pdf (S. 5)"
+    },
+    "alc_feinpositionierung": {
+      "wert": 0.25,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/system/files/2024-03/7520_konecranes_rmg_tech_document_newbrand_v2.pdf (S. 3: Konecranes Active Load Control Ø 500 mm = ±250 mm Horizontal-Feinpositionierung; ALC für GCT-Bayonne-Krane in Pressemeldung bestätigt)"
+    },
+    "alc_schraegstellung": {
+      "wert": 5,
+      "einheit": "Grad",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/system/files/2024-03/7520_konecranes_rmg_tech_document_newbrand_v2.pdf (S. 3: Skew ±5 Grad über Active Load Control)"
+    }
+  },
+  "silhouette": [
+    "Breites, klares Doppel-Kastenträger-Portal auf zwei schmalen A-förmigen Stützenpaaren über 9 Containerreihen ohne seitliche Kragarme (32 m breit, 26 m hoch, 17 m lang)",
+    "Geschlossenes, quaderförmiges E-Haus (Schaltschrank- und Transformatorraum) oben auf dem Doppel-Kastenträger nahe einer Portalseite",
+    "Durchgehender, mehrstöckiger Zickzack-Treppenturm mit Zwischenpodesten außen an einer Portalstütze bis zum oberen Brücken-Laufsteg",
+    "Schwere Schienenfahrwerke mit roten Bogies, Endpuffern, Sturmankern und großer runder Hochspannungs-Kabeltrommel am Fuß einer Portalseite",
+    "Kompakte Maschinen-Laufkatze mit 8-Seil-Führung (Active Load Control) zwischen/auf den beiden Brückenträgern und Teleskopspreader darunter"
+  ],
+  "bauteile": [
+    {
+      "name": "portalrahmen_und_brueckentraeger",
+      "beschreibung": "Verwindungssteifer Doppel-Kastenträger über 32 m Gesamtbreite auf zwei A-förmigen Portalstützen-Paaren mit unteren Querträgern (17 m Länge in Fahrtrichtung). Durchgehender Wartungs-Laufsteg mit beidseitigem Geländer oben entlang der gesamten Brücke. Schienenprofil MRS87A oder A100",
+      "beweglich": "fährt elektrisch auf den beiden parallelen Kranschienen den Lagerblock entlang",
+      "grenzen": "gesamte Kranbahnlänge (typisch 250–400 m), Baureihen-Fahrtempo 120–150 m/min (7,2–9,0 km/h)"
+    },
+    {
+      "name": "schienenfahrwerke_und_kabeltrommel",
+      "beschreibung": "Vier Eck-Schienenfahrwerke (Bogies) mit angetriebenen Stahlrädern, horizontalen Führungsrollen, hydraulischen/Polyurethan-Endpuffern, Sturmverriegelungen, Anti-Kollisions-Laserscannern (Kran-zu-Kran) und 4 Fahrwerkskameras. Unten am Querträger der einen Portalseite sitzt eine große motorgetriebene Mittelspannungs-Kabeltrommel samt Kabelführung in den Schienenkanal. Gelbe Warn-Blitzleuchten und Anfahrwarner an den Fahrwerken",
+      "beweglich": "Stahlräder drehen auf den Kranschienen, Kabeltrommel wickelt synchron auf/ab",
+      "grenzen": "geführt auf fester Kranbahn, Endpuffer-Stopp"
+    },
+    {
+      "name": "e_haus_schaltanlage_und_trafo",
+      "beschreibung": "Kombinierter Schaltschrank- und Transformatorraum (E-Room & Transformer Room) in einem gemeinsamen, geschlossenen Container-Gehäuse oben auf dem Brückenträger nahe der treppenseitigen Portalstütze, direkt über den oberen Laufsteg begehbar",
+      "beweglich": "starr auf dem Brückenträger",
+      "grenzen": "starr"
+    },
+    {
+      "name": "treppenturm_und_podeste",
+      "beschreibung": "Außenliegender Treppenturm mit mehreren Zickzack-Treppenläufen, Zwischenpodesten und feuerverzinkten Geländern an der Außenseite der einen Portalstütze vom unteren Querträger bis oben auf die Brückenebene. Oben durchgehender Gitterrost-Laufsteg über die gesamte Spannweite zum E-Haus und zum Wartungspodest der Laufkatze",
+      "beweglich": "starr am Portalrahmen",
+      "grenzen": "starr"
+    },
+    {
+      "name": "laufkatze_und_optionale_kabine",
+      "beschreibung": "Verfahrbare Laufkatze auf dem Doppel-Kastenträger mit elektrischem Hubwerk und Konecranes Active Load Control (ALC) für Pendeldämpfung und ±250 mm Feinpositionierung. Die GCT-Bayonne-Ausführung arbeitet automatisch/ferngesteuert ohne bemannte Kabine (Remote Operating Station); bei der bemannten RMG-Variante hängt eine nach vorn auskragende, voll verglaste Fahrerkabine unter der Laufkatze",
+      "beweglich": "fährt quer über den Brückenträger",
+      "grenzen": "über alle 9 Containerreihen, Baureihen-Katztempo 120–150 m/min"
+    },
+    {
+      "name": "spreader_und_headblock",
+      "beschreibung": "Teleskopierbarer Container-Spreader (20/40/45 Fuß, 40 t Nutzlast) an Headblock mit 8-Seil-Führung, Flippern und 4 fest eingebauten Kameras zur Fernüberwachung",
+      "beweglich": "hebt/senkt vertikal, teleskopiert, Feinpositionierung ±250 mm und Schrägstellung ±5 Grad über ALC",
+      "grenzen": "1-über-5 (ca. 19,0 m Hubhöhe), Baureihen-Hubtempo 30–45 m/min beladen / 60–90 m/min leer"
+    },
+    {
+      "name": "beleuchtung_und_scheinwerfer",
+      "beschreibung": "Reihe nach unten gerichteter LED-Flutlichter unter beiden Brückenträgern über den Containerreihen, Arbeitsscheinwerfer an der Laufkatze/Spreader-Zone, Positions-/Warnleuchten an den Portalbeinen und Schienenfahrwerken sowie rote Hindernisfeuer oben auf dem Portal",
+      "beweglich": "Brückenleuchten starr, Katzleuchten fahren mit der Laufkatze",
+      "grenzen": "starr am Portal bzw. an der Laufkatze"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt",
+    "fahrersitz_optional_kabine",
+    "scheinwerfer_traeger_1",
+    "scheinwerfer_traeger_2",
+    "scheinwerfer_traeger_3",
+    "scheinwerfer_traeger_4",
+    "scheinwerfer_katze",
+    "warnleuchte_fahrwerk_vl",
+    "warnleuchte_fahrwerk_vr",
+    "warnleuchte_fahrwerk_hl",
+    "warnleuchte_fahrwerk_hr",
+    "hindernisfeuer_oben",
+    "kabelanschluss_trommel",
+    "einstieg_treppe"
+  ],
+  "farben": "Betreiberabhängig (Portalstützen und Brückenträger in wählbarer Hauptfarbe, z. B. Blau, Anthrazitgrau, Grün oder Rot; E-Haus, Laufkatze, Fahrwerke und Spreader in Zweitfarbe wie Rot, Weiß oder Gelb); Treppen und Laufstege feuerverzinkt silbergrau; Endpuffer und Spreader-Ecken schwarz-gelb gestreift",
+  "varianten": [
+    "Bemannte Lager-RMG-Ausführung derselben Konecranes-Plattform mit unter der Laufkatze hängender Fahrerkabine und optionaler 310°-Drehlaufkatze",
+    "Ausführung mit ein- oder beidseitigen Kragarmen bis je 18 m für seitliche Lkw- oder Gleisspuren (Spannweite baureihenweit bis 48 m)",
+    "Schwerlast-/Twin-Lift-Ausführung bis 65 t Traglast und Stapelhöhe 1-über-3 (ca. 13 m) oder 1-über-6 (ca. 21 m)",
+    "Überfahrbares Doppelkran-System im selben Block nach Vorbild HHLA Burchardkai (zwei unterschiedliche Spurweiten 31,7 m und 40,1 m)"
+  ],
+  "ansichten": [
+    {
+      "blick": "schraeg_seite_front_und_nachtfoto",
+      "link": "https://www.konecranes.com/system/files/2024-03/7520_konecranes_rmg_tech_document_newbrand_v2.pdf"
+    },
+    {
+      "blick": "projektmeldung_gct_bayonne",
+      "link": "https://www.konecranes.com/press-releases/konecranes-to-deliver-20-automated-stacking-cranes-to-global-terminal-in-usa"
+    },
+    {
+      "blick": "verladung_komplettkran",
+      "link": "https://www.bigliftshipping.com/projects/latest-projects/kone-armg-cranes"
+    }
+  ],
+  "fehlt": [
+    "Exakte Schienenspurweite (Mitte-Mitte Schiene) der GCT-Bayonne-Krane separat von der 32,0-m-Gesamtbreite (erwartbar ca. 28–30 m bei 9 Reihen)",
+    "Exakte Radzahl je Ecke, Raddurchmesser und Radlasten des GCT-Bayonne-Auftrags (Hersteller-Datenblatt nennt nur die Baureihen-Daten ohne Einzel-Radlasttabelle)",
+    "Exakte projektbezogene Hub-, Katz- und Fahrgeschwindigkeiten der GCT-Bayonne-Krane (Konecranes-RMG-Plattform nennt 30–45 / 60–90 m/min Hub und 120–150 m/min Katze/Fahren)",
+    "Exakte Außenmaße des E-Hauses (Schaltschrank-/Traforaum) und Querschnitte der Kastenstützen"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "breite = 32.0 m, laenge = 17.0 m, hoehe = 26.0 m, gewicht_gesamt = 190 t",
+      "quelle": "https://www.bigliftshipping.com/projects/latest-projects/kone-armg-cranes",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (Projektseite direkt geöffnet: 'All 20 ASCs are identical; they weigh 190 mt and measure 32 x 17 x 26 m')"
+    },
+    {
+      "wert": "tragkraft = 40 t, stapelbreite_reihen = 9, stapelhoehe_lagen = 5 (1-über-5)",
+      "quelle": "https://www.konecranes.com/press-releases/konecranes-to-deliver-20-automated-stacking-cranes-to-global-terminal-in-usa",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (Konecranes-Pressemeldung direkt geöffnet: 'lifting capacity of 40 tons, stack one over five containers high and nine wide')"
+    },
+    {
+      "wert": "hubhoehe_1_ueber_5 = 19.0 m (Konecranes RMG-Plattform)",
+      "quelle": "https://www.konecranes.com/system/files/2024-03/7520_konecranes_rmg_tech_document_newbrand_v2.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 5 direkt geöffnet: Max. 19 000 mm für 1-OVER-5)"
+    },
+    {
+      "wert": "alc_feinpositionierung = ±0.25 m (Ø 500 mm), alc_schraegstellung = ±5 Grad",
+      "quelle": "https://www.konecranes.com/system/files/2024-03/7520_konecranes_rmg_tech_document_newbrand_v2.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 3 direkt geöffnet: Ø 500 mm / 5 Grad)"
+    },
+    {
+      "wert": "Lage von E-Haus (oben auf Brückenträger), Treppenturm (außen an Portalstütze), Kabeltrommel (unten am Querträger) und Scheinwerfern",
+      "quelle": "https://www.konecranes.com/system/files/2024-03/7520_konecranes_rmg_tech_document_newbrand_v2.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2, 4, 6 & 8 direkt visuell geprüft)"
+    }
+  ]
+}
