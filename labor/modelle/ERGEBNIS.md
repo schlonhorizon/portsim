@@ -18,7 +18,7 @@ Auftrag I aus [docs/NACHT.md](../../docs/NACHT.md), fertig am 2026-12-30. Alle s
 
 22 Modelle mit je drei Stufen als GLB, dazu 18 Container-Gestaltungen. Alle 22 bestehen das Prüfskript in Blender: Maße, Drehpunkte, Pflichtpunkte, Dreiecke, unter 5 MB. Farben sind je Modell einstellbar, Schriftzüge liegen auf einer eigenen Ebene. Der Boden hat einen Regler für das Alter.
 
-**Bilder**, je Tag und Nacht, nah und aus Spielhöhe: Brücke [40 t](bilder/bruecke-40.jpg), [55 t](bilder/bruecke-55.jpg), [70 t](bilder/bruecke-70.jpg), [Container](bilder/container.jpg), [Menschen](bilder/mensch.jpg), [Reach Stacker](bilder/reachstacker.jpg), [Zugmaschine](bilder/zugmaschine.jpg), [Sattelzug](bilder/sattelzug.jpg), [Mobilkran](bilder/mobilkran.jpg), [Radlader](bilder/radlader.jpg), [Kipper](bilder/kipper.jpg), [Feeder](bilder/feeder.jpg), [A-Klasse](bilder/aklasse.jpg).
+**Bilder**, je Tag und Nacht, nah und aus Spielhöhe: Brücke mit [40 m](bilder/bruecke-40.jpg), [55 m](bilder/bruecke-55.jpg) und [70 m](bilder/bruecke-70.jpg) Auslage, [Container](bilder/container.jpg), [Menschen](bilder/mensch.jpg), [Reach Stacker](bilder/reachstacker.jpg), [Zugmaschine](bilder/zugmaschine.jpg), [Sattelzug](bilder/sattelzug.jpg), [Mobilkran](bilder/mobilkran.jpg), [Radlader](bilder/radlader.jpg), [Kipper](bilder/kipper.jpg), [Feeder](bilder/feeder.jpg), [A-Klasse](bilder/aklasse.jpg).
 
 **Abnahme durch einen zweiten Agenten**, dreimal nachgebessert: erst 5 von 13 „bleibt“, dann 10, dann 11, am Ende alle 13. Verlauf in [ABNAHME.md](ABNAHME.md).
 
