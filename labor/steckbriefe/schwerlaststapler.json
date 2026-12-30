@@ -1,0 +1,264 @@
+{
+  "id": "schwerlaststapler",
+  "art": "fahrzeug",
+  "vorbild": "Kalmar DCG300-12LB (Schwerlast-Gegengewichtsstapler, 30 t Tragkraft bei 1.200 mm Lastschwerpunkt)",
+  "masse": {
+    "laenge": {
+      "wert": 9.325,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Chassis-Länge ohne Gabel L (6.925 mm) plus Standard-Gabellänge l (2.400 mm) = 9.325 mm aus https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB)"
+    },
+    "laenge_ohne_gabel": {
+      "wert": 6.925,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Length, without forks L = 6925 mm)"
+    },
+    "breite": {
+      "wert": 3.43,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Width B = 3430 mm)"
+    },
+    "hoehe": {
+      "wert": 4.52,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Standard duplex mast height min. H3 = 4520 mm)"
+    },
+    "hoehe_kabine": {
+      "wert": 3.415,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Height, basic machine H6 = 3415 mm)"
+    },
+    "masthoehe_max": {
+      "wert": 7.02,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Mast height max. H5 = 7020 mm beim 5-m-Duplex-Standardmast)"
+    },
+    "hubhoehe": {
+      "wert": 5.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Standard duplex mast lifting height H4 = 5000 mm)"
+    },
+    "sitzhoehe": {
+      "wert": 2.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Seat height H8 = 2300 mm)"
+    },
+    "radstand": {
+      "wert": 4.75,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Wheelbase L3 = 4750 mm)"
+    },
+    "lastabstand": {
+      "wert": 1.125,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Distance centre of front axle to front face of fork arm L2 = 1125 mm)"
+    },
+    "spurweite_vorn": {
+      "wert": 2.54,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Track c-c front = 2540 mm)"
+    },
+    "spurweite_hinten": {
+      "wert": 2.44,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Track c-c rear = 2440 mm)"
+    },
+    "bodenfreiheit": {
+      "wert": 0.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Ground clearance min. = 300 mm)"
+    },
+    "wenderadius_aussen": {
+      "wert": 6.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Turning radius outer R1 = 6600 mm)"
+    },
+    "wenderadius_innen": {
+      "wert": 0.95,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Turning radius inner R2 = 950 mm)"
+    },
+    "gangbreite_90_grad": {
+      "wert": 10.325,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Min. aisle width for 90° stacking with forks A1 = 10325 mm)"
+    },
+    "gabelzinken_laenge": {
+      "wert": 2.4,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Length of fork arm l = 2400 mm; Breite b = 300 mm, Stärke a = 110 mm)"
+    },
+    "gabelabstand_max": {
+      "wert": 2.75,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Width across fork arms max.–min. V = 2750–1550 mm)"
+    },
+    "gewicht_leer": {
+      "wert": 39.5,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Service weight = 39500 kg)"
+    },
+    "tragkraft": {
+      "wert": 30.0,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Rated lifting capacity = 30000 kg bei L4 = 1200 mm Lastschwerpunkt)"
+    },
+    "kraftstofftank": {
+      "wert": 450,
+      "einheit": "l",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 7, Spalte DCG300LB: Fuel volume = 450 l, Hydrauliköltank 330 l)"
+    },
+    "tempo_leer": {
+      "wert": 27,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 8, Spalte DCG300-12LB: Travelling speed unloaded = 27 km/h vorwärts und rückwärts)"
+    },
+    "tempo_beladen": {
+      "wert": 25,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 8, Spalte DCG300-12LB: Travelling speed at rated load = 25 km/h)"
+    },
+    "hubgeschwindigkeit_leer": {
+      "wert": 0.35,
+      "einheit": "m/s",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf (S. 8, Spalte DCG300-12LB: Lifting speed unloaded = 0,35 m/s, at 80 % rated load = 0,25 m/s)"
+    }
+  },
+  "silhouette": [
+    "Massiger, tiefer Stahlrahmen (6,925 m ohne Gabel, 3,43 m breit) mit schwerem, leicht abgeschrägtem Heck-Gegengewicht und geripptem Lufteinlassgitter oben",
+    "Sehr große, breite Zwillings-Luftreifen vorn (4 × 16.00x25) und zwei gleich hohe, gelenkte Einzelreifen hinten (2 × 16.00x25) bei 4,75 m Radstand",
+    "Hoch sitzende, rundum verglaste EGO-Fahrerkabine (3,415 m Dachhöhe, 2,30 m Sitzhöhe) mit stark gewölbter Panorama-Frontscheibe und seitlicher Trittstufen-Plattform",
+    "Massiver, senkrechter Zweifach-Hubmast (4,52 m eingefahren, 7,02 m ausgefahren) vorn direkt vor der Antriebsachse mit tief liegenden Neigezylindern",
+    "Schwerer Gabelträger mit zwei gewaltigen 2,40-m-Stahlgabelzinken (300 × 110 mm) – alternativ mit massivem Stahl-Tragedorn (Coil Ram) für Stahlrollen"
+  ],
+  "bauteile": [
+    {
+      "name": "rahmen_und_gegengewicht",
+      "beschreibung": "Schwerer geschweißter Kastenrahmen (6,925 m lang, 3,43 m breit, 0,30 m Bodenfreiheit) mit massivem Heck-Gegengewicht, 450-l-Kraftstofftank und 330-l-Hydrauliktank seitlich im Rahmen. Zwischen Vorder- und Hinterrad sitzt eine Trittstufen-Plattform mit Handlauf zum Einstieg in die Kabine; links hinter der Kabine steigt das schwarze Auspuffrohr vertikal hoch; auf dem hinteren Gegengewicht sitzen zwei integrierte Rückleuchten-Blöcke und zwei Hebeösen",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "vorderachse_zwillingsraeder",
+      "beschreibung": "Schwere AxleTech-Antriebsachse vorn (Spurweite 2,54 m) mit 4 großen Luftreifen 16.00x25 in Zwillingsanordnung und nassen Scheibenbremsen; breite schwarze Kotflügelabdeckungen tragen vorn die Hauptscheinwerfer und Blinker",
+      "beweglich": "dreht um Querachse (Fahrt)",
+      "grenzen": "endlos, bis 27 km/h leer / 25 km/h beladen"
+    },
+    {
+      "name": "hinterachse_lenkraeder",
+      "beschreibung": "Hydraulische Lenkachse hinten im Radstand 4,75 m (Spurweite 2,44 m) mit 2 einzelnen Luftreifen 16.00x25",
+      "beweglich": "dreht um Querachse und lenkt um Hochachse",
+      "grenzen": "Lenkeinschlag für 0,95 m Innen- und 6,60 m Außenwenderadius"
+    },
+    {
+      "name": "ego_fahrerkabine",
+      "beschreibung": "Rundum verglaste, zur Wartung seitlich kippbare EGO-Kabine (Dachhöhe 3,415 m, Sitzhöhe 2,30 m) mit gewölbter Frontscheibe, großen Außenspiegeln und seitlicher Einstiegstür links. Am vorderen und hinteren Dachrand sitzen je zwei LED-Arbeitsscheinwerfer, auf der hinteren linken Dachecke eine orange Rundumleuchte",
+      "beweglich": "im Fahrbetrieb starr (nur für Werkstatt seitlich kippbar bis 3,80 m Höhe)",
+      "grenzen": "starr im Betrieb"
+    },
+    {
+      "name": "hubmast_duplex",
+      "beschreibung": "Schwerer Zweifach-Freisicht-Hubmast (4,52 m eingefahren, 7,02 m ausgefahren, 5,00 m Hub) direkt vor der Vorderachse mit tief angeordneten Neigezylindern (LB = Low Built)",
+      "beweglich": "neigt vor/zurück, Innenmast fährt vertikal aus",
+      "grenzen": "Neigung 5 Grad vor / 10 Grad zurück, Hub 5,00 m"
+    },
+    {
+      "name": "gabeltraeger_und_anbaugeraet",
+      "beschreibung": "Hydraulisch verstellbarer Gabelträger mit Seitenschieber (±0,30 m bei 2,15 m Zinkenabstand) und zwei 2,40 m langen, 0,30 m breiten und 0,11 m starken Gabelzinken (Verstellbereich 1,55–2,75 m). Alternativ austauschbar gegen einen Tragedorn (Coil Ram) für Stahlrollen",
+      "beweglich": "hebt/senkt am Mast, Gabelzinken verfahren seitlich und in der Breite",
+      "grenzen": "Hub 0 bis 5,00 m, Zinkenabstand 1,55 bis 2,75 m, Seitenschub ±0,30 m"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt",
+    "fahrersitz",
+    "scheinwerfer_vorn_links",
+    "scheinwerfer_vorn_rechts",
+    "arbeitsscheinwerfer_dach_vorn_links",
+    "arbeitsscheinwerfer_dach_vorn_rechts",
+    "arbeitsscheinwerfer_dach_hinten_links",
+    "arbeitsscheinwerfer_dach_hinten_rechts",
+    "ruecklicht_links",
+    "ruecklicht_rechts",
+    "rundumlicht_dach",
+    "kupplung_abschlepp_hinten"
+  ],
+  "farben": "Betreiber-/Hersteller-Hauptfarbe für Chassis und Heck-Gegengewicht frei wählbar (Vorbild Signalrot mit silber-weißen Schräg-Warnstreifen am Heck, häufig auch Gelb oder Blau); Hubmast, Gabelträger, Zinken, Kotflügel, Kabinenrahmen, Auspuff und Felgen schwarz/anthrazit; Reifen schwarz",
+  "varianten": [
+    "Ausführung mit Stahl-Tragedorn (Coil Ram) statt Gabelzinken für Stahlrollen (Coils) im Stückgut- und Stahlhafen (im Datenblatt S. 9 abgebildet)",
+    "Ausführung mit eng zusammenfahrbaren Stahlgabeln („Kissing Forks“) für Brammen und Blechpakete (S. 9)",
+    "Kleinere und größere Geschwister derselben Baureihe: DCG180-12LB (18 t, 6,09 × 3,05 m, 28,5 t) bis DCG330-12LB (33 t, baugleiche Maße 6,925 × 3,43 m, 41,5 t Eigengewicht)",
+    "Elektrische Schwerlaststapler gleicher Klasse (Kalmar ECG180–330) mit identischer Silhouette"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite_front_heck_draufsicht_und_masszeichnung",
+      "link": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf"
+    },
+    {
+      "blick": "fotosammlung_kalmar_stapler",
+      "link": "https://commons.wikimedia.org/wiki/Category:Kalmar_forklifts"
+    }
+  ],
+  "fehlt": [
+    "Exakter Reifendurchmesser in mm für die Bereifung 16.00x25 (im Datenblatt nur Zoll-Nennmaß 16.00x25 angegeben; typisch ca. 1,47–1,50 m Außendurchmesser je nach Profil)",
+    "Exakte Außenmaße der EGO-Kabine (Länge und Breite; nur Gesamthöhe H6 = 3,415 m und Sitzhöhe H8 = 2,30 m belegt)",
+    "Exakte Länge und Durchmesser des optionalen Coil-Tragedorns (nur auf S. 9 abgebildet, nicht bemaßt)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge_ohne_gabel = 6.925 m (mit 2.4-m-Gabeln = 9.325 m), breite = 3.43 m, hoehe = 4.52 m (Kabine 3.415 m)",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 7 Spalte DCG300LB direkt geöffnet: L = 6925 mm, l = 2400 mm, B = 3430 mm, H3 = 4520 mm, H6 = 3415 mm)"
+    },
+    {
+      "wert": "radstand = 4.75 m, spurweite_vorn = 2.54 m, spurweite_hinten = 2.44 m, wenderadius_aussen = 6.6 m",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 7 Spalte DCG300LB direkt geöffnet: L3 = 4750 mm, S = 2540–2440 mm, R1 = 6600 mm, R2 = 950 mm)"
+    },
+    {
+      "wert": "tragkraft = 30.0 t (L4 = 1200 mm), gewicht_leer = 39.5 t, hubhoehe = 5.0 m (H5 = 7.02 m)",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 7 Spalte DCG300LB direkt geöffnet: 30000 kg, 39500 kg, H4 = 5000 mm, H5 = 7020 mm)"
+    },
+    {
+      "wert": "reifen = 16.00x25 (4* vorn, 2 hinten), gabelzinken = 300 x 110 x 2400 mm, bodenfreiheit = 0.3 m",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 7 Spalte DCG300LB direkt geöffnet)"
+    },
+    {
+      "wert": "tempo_leer = 27 km/h, tempo_beladen = 25 km/h, hubgeschwindigkeit_leer = 0.35 m/s, schallleistung = 110 dB(A)",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files/Brochure_Kalmar_DCG330.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 8 Spalte DCG300-12LB direkt geöffnet)"
+    }
+  ]
+}
