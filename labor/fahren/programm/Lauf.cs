@@ -35,7 +35,8 @@ internal sealed class Statistik
     public long Unterwegs, WartetPlatz, WartetStapler, WartetKran;
     public string WoUnterwegs = "", WoPlatz = "", WoStapler = "";
     public long Messungen, Da, Bewegt, UnterwegsSteht, UnterwegsAlle;
-    public long[] UeberFuenf = new long[3];
+    /// <summary>Wie oft jemand länger als 30 Minuten stand: unterwegs, vor Weg oder Platz, beim Reach Stacker, beim Kran.</summary>
+    public long[] Ueber30 = new long[4];
 
     public void Nimm(Welt w)
     {
@@ -51,6 +52,8 @@ internal sealed class Statistik
             // Losgeschickt, aber noch keinen Meter gefahren: Das zählt noch zu dem, worauf es vorher wartete
             var ort = w.Flaeche.Plaetze[f.Faehrt ? f.Von : f.Ort].Art;
             bool nochNicht = f.Faehrt && f.Schritt == 0 && f.Mm == 0;
+            int art = f.Faehrt && !nochNicht ? 0 : f.Phase == Phase.AmLager ? 2 : f.Phase is Phase.AmKran || f.Phase == Phase.WillZumKran && ort is Platzart.Stellplatz or Platzart.Kranschlange ? 3 : 1;
+            if (steht is >= 3600 and < 3610) Ueber30[art]++;
             if (f.Faehrt && !nochNicht) { if (steht > Unterwegs) (Unterwegs, WoUnterwegs) = (steht, wo); }
             else if (f.Phase == Phase.AmLager) { if (steht > WartetStapler) (WartetStapler, WoStapler) = (steht, wo); }
             else if (f.Phase is Phase.AmKran or Phase.WillZumKran && ort is Platzart.Stellplatz or Platzart.Kranschlange) WartetKran = Math.Max(WartetKran, steht);
@@ -79,6 +82,7 @@ internal static class Laeufer
             if (pruefen) p.Takt();
             if (w.Takt % 10 == 0) s.Nimm(w);
             if (w.Takt % 7200 == 0) kette.Wert((long)w.Summe());
+            if (a.Stunden >= 72 && w.Takt % Welt.TakteJeTag == 0) Console.WriteLine($"Tag {w.Takt / Welt.TakteJeTag}: {kette.Ergebnis:x16}, Umschläge {w.Zaehler.Umschlag}, Zusammenstöße {p.Zusammenstoesse}, längster Stillstand {Statistik.Min(Math.Max(Math.Max(s.Unterwegs, s.WartetPlatz), Math.Max(s.WartetStapler, s.WartetKran)))}, {uhr.Elapsed.TotalSeconds:0} s");
             jeTakt?.Invoke(w);
         }
         return new Ergebnis(a, s, p, w, w.Summe(), kette.Ergebnis, uhr.Elapsed.TotalSeconds);
@@ -98,6 +102,7 @@ internal static class Laeufer
                auf der Fläche {s.Da / m:0} (Reach Stacker {st}, Zugmaschinen {zu}, Lkw {lk}), davon fahren {s.Bewegt / m:0.0}, unterwegs angehalten {s.UnterwegsSteht / m:0.0}
                Umschläge je Stunde {z.Umschlag / stunden:0}, Fahrten je Stunde {z.Fahrten / stunden:0}
                längster Stillstand: unterwegs {Statistik.Min(s.Unterwegs)}, wartet auf Weg oder Platz {Statistik.Min(s.WartetPlatz)}, auf Reach Stacker {Statistik.Min(s.WartetStapler)}, auf Kran {Statistik.Min(s.WartetKran)}
+                 länger als 30 min standen: unterwegs {s.Ueber30[0]}, vor Weg oder Platz {s.Ueber30[1]}, bei Reach Stacker {s.Ueber30[2]}, bei Kran {s.Ueber30[3]}
                  unterwegs: {s.WoUnterwegs} | Platz: {s.WoPlatz} | Stapler: {s.WoStapler}
                Zusammenstöße {p.Zusammenstoesse}, mit Hindernis {p.Hindernis}, Sprünge {p.Spruenge}, zu schnell {p.ZuSchnell}, aufgetaucht {p.Aufgetaucht}, verschwunden {p.Verschwunden}, geprüfte Lagen {p.Geprueft:N0}
                kein Zeitplan {z.KeinPlan}, ausgewichen {z.Ausgewichen}, zurückgesetzt {z.Zurueckgesetzt}, Ringe {z.Ringe}, umsonst gewartet {z.Umsonst}, vom Hof gefahren ohne Platz {z.Aufgegeben}, eigene Wege {z.Eigene}, Wege im Speicher {w.Wege.Anzahl}

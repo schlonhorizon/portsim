@@ -320,8 +320,7 @@ public sealed class Wegsuche
         var stuecke = new List<Stueck>();
         for (int k = besterKnoten; _vor[k] >= 0; k = _vor[k]) stuecke.Add(Bewegung(a, _art[k]));
         stuecke.Reverse();
-        stuecke.AddRange(besterSchluss);
-        return stuecke;
+        return Glaette(a, von, stuecke, besterSchluss, variante);
     }
 
     private void Neu(int x, int y, int r, int h, int g, int vor, int art, int rest)
@@ -456,7 +455,17 @@ public sealed class Wegsuche
 
     private int Pruefe(Fahrzeugart a, int k, List<Stueck> stuecke, int hoechstens)
     {
-        int x = _x[k], y = _y[k], r = _r[k], h = _h[k], kosten = _art[k] >= 5 ? 5000 : 0;
+        int x = _x[k], y = _y[k], r = _r[k], h = _h[k];
+        int kosten = Pruefe(a, ref x, ref y, ref r, ref h, stuecke, hoechstens);
+        if (kosten == int.MaxValue) return kosten;
+        if (_art[k] >= 5) kosten += 5000;
+        return a.Zuglaenge == 0 || Math.Abs(Zahl.Diff(r, h)) <= Schief ? kosten : int.MaxValue;
+    }
+
+    /// <summary>Fährt die Stücke ab und zählt die Kosten zusammen. Unendlich, wenn etwas im Weg ist.</summary>
+    private int Pruefe(Fahrzeugart a, ref int x, ref int y, ref int r, ref int h, List<Stueck> stuecke, int hoechstens)
+    {
+        int kosten = 0;
         // Zuerst grob: Steht der Zug an den Enden der Stücke in einem Hindernis, ist die Kurve gleich erledigt
         int vx = x, vy = y, vr = r;
         foreach (var st in stuecke)
@@ -484,6 +493,75 @@ public sealed class Wegsuche
                 if (kosten >= hoechstens) return int.MaxValue;
             }
         }
-        return a.Zuglaenge == 0 || Math.Abs(Zahl.Diff(r, h)) <= Schief ? kosten : int.MaxValue;
+        return kosten;
+    }
+
+    // ---------------------------------------------------------------- Ruhig fahren statt schlängeln
+
+    private readonly List<Stueck> _versuch = [], _beste = [];
+
+    /// <summary>
+    /// Die Suche lenkt in kleinen Schritten und schlängelt dabei. Wo eine einfache Kurve dieselbe Strecke genauso gut schafft, ersetzt sie die vielen Stücke.
+    /// Die Zwischenpunkte bleiben, nur der Anhänger läuft etwas anders nach. Passt es damit irgendwo nicht mehr, bleibt der alte Weg.
+    /// </summary>
+    private List<Stueck> Glaette(Fahrzeugart a, in Lage von, List<Stueck> vorn, List<Stueck> schluss, int variante)
+    {
+        var alt = new List<Stueck>(vorn);
+        alt.AddRange(schluss);
+        int n = vorn.Count;
+        var punkte = new (int X, int Y, int R)[n + 1];
+        var bisher = new int[n + 1];
+        int x = von.X, y = von.Y, r = von.Richtung, h = von.Hinten;
+        punkte[0] = (x, y, r);
+        for (int i = 0; i < n; i++)
+        {
+            (x, y, r, h) = Weiter(a, x, y, r, h, vorn[i]);
+            punkte[i + 1] = (x, y, r);
+            // Jeder Wechsel des Einschlags zählt etwas, sonst lohnt sich das Glätten nie
+            bisher[i + 1] = bisher[i] + Kosten(Grob(x, y), r, vorn[i], variante) + (i > 0 && vorn[i].Drehung != vorn[i - 1].Drehung ? 400 : 0);
+        }
+        var neu = new List<Stueck>();
+        h = von.Hinten;
+        for (int i = 0; i < n;)
+        {
+            (x, y, r) = punkte[i];
+            int weiter = -1, nachH = h;
+            for (int j = Math.Min(n, i + 44); j >= i + 3 && weiter < 0; j -= j - i > 16 ? 4 : 2)
+            {
+                bool rueckwaerts = false;
+                for (int q = i; q < j; q++) rueckwaerts |= vorn[q].Zurueck;
+                if (rueckwaerts) continue;
+                int beste = bisher[j] - bisher[i];
+                for (int radius = a.Weit * 2; radius >= a.Weit; radius -= a.Weit)
+                    for (int wort = 0; wort < 4; wort++)
+                    {
+                        if (!Kurve(x, y, r, punkte[j].X, punkte[j].Y, punkte[j].R, radius, wort, _versuch)) continue;
+                        int lang = 0;
+                        foreach (var st in _versuch) lang += st.Laenge;
+                        if (lang > (j - i) * Laenge * 11 / 10) continue;
+                        int xx = x, yy = y, rr = r, hh = h, kosten = Pruefe(a, ref xx, ref yy, ref rr, ref hh, _versuch, beste);
+                        if (kosten >= beste) continue;
+                        (beste, weiter, nachH) = (kosten, j, hh);
+                        _beste.Clear();
+                        _beste.AddRange(_versuch);
+                    }
+            }
+            if (weiter > 0)
+            {
+                neu.AddRange(_beste);
+                h = nachH;
+                i = weiter;
+                continue;
+            }
+            var (nx, ny, nr, nh) = Weiter(a, x, y, r, h, vorn[i]);
+            if (!Passt(a, nx, ny, nr, nh)) return alt;
+            neu.Add(vorn[i]);
+            h = nh;
+            i++;
+        }
+        (x, y, r) = punkte[n];
+        if (Pruefe(a, ref x, ref y, ref r, ref h, schluss, int.MaxValue) == int.MaxValue || a.Zuglaenge > 0 && Math.Abs(Zahl.Diff(r, h)) > Schief) return alt;
+        neu.AddRange(schluss);
+        return neu.Count == 0 ? alt : neu;
     }
 }

@@ -186,6 +186,17 @@ public sealed class Welt
     public Kran[] Krane { get; }
     public Zaehler Zaehler { get; } = new();
     public long Takt { get; private set; }
+    private long _naechsteEinzelsuche;
+
+    /// <summary>Eigene Wege zu suchen ist teuer und klappt selten. Deshalb erst nach vier Minuten, immer seltener, und nie zwei kurz nacheinander.</summary>
+    public bool DarfSuchen(Fahrzeug f)
+    {
+        long wartet = Takt - f.WartetSeit;
+        if (f.Grund != 1 || wartet < 480 || Takt < f.EigenerUm || Takt < _naechsteEinzelsuche) return false;
+        f.EigenerUm = Takt + Math.Clamp(wartet / 2, 480, 2400);
+        _naechsteEinzelsuche = Takt + 60;
+        return true;
+    }
     /// <summary>Plätze, auf denen jemand steht oder auf die jemand zufährt.</summary>
     public Menge Besetzt;
     /// <summary>Wer steht auf dem Platz oder fährt darauf zu? -1 heißt niemand.</summary>
@@ -619,6 +630,7 @@ public sealed class Welt
         p.Wert(Takt);
         p.Wert(_zufall.Stand);
         p.Wert(_naechste);
+        p.Wert(_naechsteEinzelsuche);
         p.Wert(_draussenVoll * 1000 + _draussenLeer);
         foreach (var k in Krane) p.Wert(k.Bedient);
         foreach (var f in Fahrzeuge)

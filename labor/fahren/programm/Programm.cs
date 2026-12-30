@@ -60,6 +60,7 @@ internal static class Programm
                 }
                 return 0;
             }
+            case "film": Film.Drehe(Lies([a[0], a[1], a[2], a[3], "0", .. a.Skip(7)], 1), int.Parse(a[4]), int.Parse(a[5]), a[6]); return 0;
             case "lauf": Console.WriteLine(Laeufer.Bericht(Laeufer.Laufe(Lies(a, 1)))); return 0;
             default: Console.WriteLine("Aufruf: siehe ERGEBNIS.md"); return 2;
         }

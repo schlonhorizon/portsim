@@ -366,16 +366,29 @@ public sealed class Flaeche
             int e = (int)((ac + sn) * (Zelle / 2) >> Zahl.Bits) + 1;
             int s0 = Math.Max(0, (cx - bx + Rand) / Zelle), s1 = Math.Min(Spalten - 1, (cx + bx + Rand) / Zelle);
             int z0 = Math.Max(0, (cy - by + Rand) / Zelle), z1 = Math.Min(Zeilen - 1, (cy + by + Rand) / Zelle);
+            // Je Zeile gleich ausrechnen, von welcher bis zu welcher Spalte das Rechteck reicht
+            long u1 = -((long)(hl + e) << Zahl.Bits), g1 = (hl + e + 1L << Zahl.Bits) - 1, u2 = -((long)(hb + e) << Zahl.Bits), g2 = (hb + e + 1L << Zahl.Bits) - 1;
             for (int z = z0; z <= z1; z++)
             {
-                long dy = z * Zelle + Zelle / 2 - Rand - cy;
-                for (int q = s0; q <= s1; q++)
-                {
-                    long dx = q * Zelle + Zelle / 2 - Rand - cx;
-                    if (Math.Abs((dx * c + dy * s) >> Zahl.Bits) <= hl + e && Math.Abs((dy * c - dx * s) >> Zahl.Bits) <= hb + e) ziel.Add(z * Spalten + q);
-                }
+                long dy = z * Zelle + Zelle / 2 - Rand - cy, von = s0 * Zelle + Zelle / 2 - Rand - cx, bis = s1 * Zelle + Zelle / 2 - Rand - cx;
+                Enger(c, dy * s, u1, g1, ref von, ref bis);
+                Enger(-s, dy * c, u2, g2, ref von, ref bis);
+                if (von > bis) continue;
+                int q0 = (int)((von + cx + Rand - Zelle / 2 + Zelle - 1) / Zelle), q1 = (int)((bis + cx + Rand - Zelle / 2) / Zelle);
+                for (int q = q0; q <= q1; q++) ziel.Add(z * Spalten + q);
             }
         }
+    }
+
+    /// <summary>Engt x so ein, dass a · x + b zwischen u und g liegt.</summary>
+    private static void Enger(long a, long b, long u, long g, ref long von, ref long bis)
+    {
+        if (a == 0) { if (b < u || b > g) bis = von - 1; return; }
+        if (a < 0) (a, b, u, g) = (-a, -b, -g, -u);
+        von = Math.Max(von, Auf(u - b, a));
+        bis = Math.Min(bis, -Auf(b - g, a));
+
+        static long Auf(long x, long y) => x >= 0 ? (x + y - 1) / y : -(-x / y);
     }
 
     public static readonly (int X, int Y)[] Achtel = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)];

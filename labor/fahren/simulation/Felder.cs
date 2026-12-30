@@ -111,10 +111,9 @@ public sealed class Felder : Verfahren
             (ankunft, bester) = (an, w);
             Merke(f, w);
         }
-        if (bester == null && f.Grund == 1 && Welt.Takt - f.WartetSeit > 120 && Welt.Takt >= f.EigenerUm)
+        if (bester == null && Welt.DarfSuchen(f))
         {
             // Die bekannten Wege sind versperrt: einen eigenen suchen, um die herum, die gerade im Weg stehen
-            f.EigenerUm = Welt.Takt + Math.Clamp((Welt.Takt - f.WartetSeit) / 2, 120, 1200);
             var w = Welt.Wege.Eigener(f.Art, f.Lage, f.Ort, ziel.Nummer, Welt.Besetzt, 12_000);
             if (w != null && !w.Beruehrt.Trifft(Welt.Besetzt) && Sicher(f, ziel))
             {

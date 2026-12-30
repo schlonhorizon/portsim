@@ -122,9 +122,8 @@ public sealed class Ausweichen(Welt welt) : Verfahren(welt)
             if (r.Beruehrt.Trifft(Welt.Besetzt)) { f.Grund = 1; f.GrundPlatz = r.Beruehrt.Gemeinsam(Welt.Besetzt); continue; }
             w = Welt.Wege.Voll(f.Art, f.Ort, ziel.Nummer, r);
         }
-        if (w == null && f.Grund == 1 && Welt.Takt - f.WartetSeit > 120 && Welt.Takt >= f.EigenerUm)
+        if (w == null && Welt.DarfSuchen(f))
         {
-            f.EigenerUm = Welt.Takt + Math.Clamp((Welt.Takt - f.WartetSeit) / 2, 120, 1200);
             w = Welt.Wege.Eigener(f.Art, f.Lage, f.Ort, ziel.Nummer, Welt.Besetzt, 12_000);
             if (w != null && w.Beruehrt.Trifft(Welt.Besetzt)) w = null;
             if (w != null) Welt.Zaehler.Eigene++;
