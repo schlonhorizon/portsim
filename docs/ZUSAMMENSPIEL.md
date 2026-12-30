@@ -1,6 +1,6 @@
 # Zusammenspiel: Wie Verfahren, Flächen, Krane und Fahrzeuge ineinandergreifen
 
-**Entwurf 1 · 2026-12-30.** Anlass ist Leons Feedback zum Baulabor. Abschnitt 1 ist von Leon, Abschnitt 2 bis 4 sind 💬 Vorschläge (Claude). Auftrag J ([NACHT.md](NACHT.md)) prüft sie an allen Frachtarten.
+**Entwurf 2 · 2026-12-30.** Anlass ist Leons Feedback zum Baulabor. Abschnitt 1 ist von Leon. In Abschnitt 2 bis 4 steht dabei, was er entschieden hat, alles andere ist 💬 Vorschlag (Claude). Auftrag J ([NACHT.md](NACHT.md)) prüft sie an allen Frachtarten.
 
 ## 1. Die offene Frage (Leon, 2026-12-30)
 
@@ -11,21 +11,33 @@
 - **Schüttgut** kennt noch ganz andere Wege: Schnecken, Förderbänder, Sauger, Radlader zwischen Halde und Entladung.
 - **Oberfläche und Bausystematik hängen davon ab, wie das Spiel später funktioniert.** Darüber wird erst gesprochen, dann gebaut. Es bleibt ein laufender Prozess.
 
-## 2. 💬 Fünf Bausteine statt vieler Sonderfälle
+### Entschieden (Leon, 2026-12-30, zweite Runde)
 
-### 2.1 Das Verfahren wählt man an der Fläche
-Schon angenommen (Leon, 2026-12-27, [KONZEPT.md](KONZEPT.md), Abschnitt 4): Das Lagersystem hängt an der Zone, daraus folgen die Fahrzeuge. Neu ist nur, wie es beim Bauen aussieht: **ein** Eintrag „Containerlager“, darüber eine Leiste mit den Systemen. Was noch nicht erforscht ist, steht grau daneben und nennt den Weg dorthin.
+- **Jedes Lagersystem ist ein eigener Eintrag im Baumenü,** erreichbar über Tab und Untertab. Man entscheidet sich einmal, beim Auswählen, und bezahlt an einer Stelle. Das Umschalten am fertigen Lager als zweiter Bezahlpunkt entfällt. Leon will es so testen.
+- **Der Kran zeigt seine Reichweite.**
+- **Linien zeigen, wer mit wem arbeitet.** „Das finde ich fantastisch.“
+- **Keine Platzvorschläge** vom Spiel. Reichweite und Linien reichen.
+- **Kranschienen als eigenes Bauteil** sind in Ordnung. Es darf aber nie passieren, dass jemand Schienen legt und danach merkt, dass der Kran nicht passt.
+- **Die nächste Demo testet nur das Zusammenspiel:** zwei Lagersysteme für Container, zwei Wege für Kies. Kernfragen: Wie wählt das Spiel zwischen zwei Wegen, welchen Einfluss hat der Spieler, und wie klar ist ihm das? Demos, die nur einen Aspekt testen, sind ausdrücklich erwünscht.
+- **Eine Übersicht des Baumenüs wird nebenbei gepflegt,** rein als Struktur: Was steht am Ende wo?
 
-| System | Was sich im Lager ändert | Wo der Lkw be- und entladen wird |
-|---|---|---|
-| Reach Stacker | breite Gassen, 16 m | in der Gasse |
-| Portalhubwagen | schmale Lücken neben jeder Reihe | feste Plätze an einer Seite |
-| Portalkran auf Reifen oder Schienen | dichter Block, der Kran spannt darüber. Breite in festen Schritten | Spur unter oder neben dem Kran |
-| Automatischer Block | fester Block mit Zaun | nur an den beiden Enden |
+**Offene Fragen von Leon:** Wann sagt das Spiel, dass Reach Stacker, Zugmaschinen oder Portalhubwagen fehlen? Woher weiß man, wie viele man braucht? Antworten als Vorschlag in 2.6.
 
-Gezogen wird immer gleich. Ein Lager lässt sich später umrüsten: Umriss und Name bleiben, die Aufteilung ändert sich, vorher wird es geleert.
+## 2. Fünf Bausteine statt vieler Sonderfälle
 
-### 2.2 Reichweite statt Vorschrift
+### 2.1 Das Verfahren wählt man im Baumenü (entschieden)
+Lager → Container → Reach-Stacker-Lager, Portalhubwagen-Lager, Portalkran-Lager, automatisches Lager. Was noch nicht erforscht ist, steht grau daneben.
+
+| System | Was im Lager anders ist | Wo der Lkw be- und entladen wird | Im Preis enthalten |
+|---|---|---|---|
+| Reach Stacker | breite Gassen, 16 m | in der Gasse | nur die Fläche |
+| Portalhubwagen | schmale Lücken neben jeder Reihe | feste Plätze an einer Seite | nur die Fläche |
+| Portalkran | dichter Block, der Kran spannt darüber. Breite in festen Schritten | Spur unter oder neben dem Kran | Fläche und erster Kran, weitere kauft man am Lager dazu |
+| Automatischer Block | fester Block mit Zaun | nur an den beiden Enden | Fläche und alle Krane |
+
+💬 **Umrüsten heißt darüberbauen.** Zieht man ein anderes Lager über ein bestehendes, bietet die Vorschau „Ersetzen“ an, mit dem neuen Preis. Umriss und Name bleiben, vorher wird geleert. Es gibt also weiter nur einen Ort zum Auswählen.
+
+### 2.2 Reichweite statt Vorschrift (entschieden)
 Jeder Kran zeigt beim Setzen, **wie weit er reicht**. Daraus folgt, was möglich ist:
 
 | Lage der Halde | Was passiert |
@@ -36,18 +48,40 @@ Jeder Kran zeigt beim Setzen, **wie weit er reicht**. Daraus folgt, was möglich
 
 Alle drei sind erlaubt. Die Halde ist ein Puffer und keine Pflicht.
 
-### 2.3 Verbindungen sieht man
-Beim Setzen und beim Anklicken zeigen Linien, wer mit wem arbeitet: „Greiferkran 1 → Halde 1: direkt“ oder „Halde 2: per Lkw, 140 m“. Fehlt ein Glied der Kette, steht es dort. Das ersetzt Verbote beim Bauen.
+### 2.3 Verbindungen sieht man (entschieden) und kann sie steuern (💬)
+Beim Setzen und beim Anklicken zeigen Linien, wer mit wem arbeitet: „Greiferkran 1 → Halde 1: direkt“ oder „Halde 2: per Lkw, 140 m“. Fehlt ein Glied der Kette, steht es dort.
+
+💬 **Die Linie ist zugleich der Schalter.** Sind mehrere Wege möglich, wählt das Spiel selbst: zuerst direkt in ein wartendes Fahrzeug, dann in das nächste Lager mit Platz, dann in ein weiter entferntes. Ein Klick auf die Linie ändert das: **bevorzugt, erlaubt oder gesperrt.** Wer nichts anklickt, bekommt trotzdem einen Hafen, der läuft.
 
 ### 2.4 Anschlüsse
 Alles mit eigenen Fahrwegen hat sichtbare Ein- und Ausfahrten: Lagergassen, Parkplätze, Tore, Ladestreifen. Eine Straße rastet dort ein und geht ohne Kante über. Ohne Straße fährt man über die Terminalfläche.
 
-### 2.5 Kranbahn
-Schienen sind ein eigenes Bauteil, das man an einem geraden Kaistück entlangzieht. Beim ersten Schienenkran entsteht die passende Bahn mit, danach lässt sie sich verlängern.
+### 2.5 Kranbahn: Der Kran bringt seine Schiene mit (💬)
+Damit nie die falsche Spurweite liegt, wählt man **zuerst den Kran**:
 
-- **Die Spurweite kommt vom Krantyp:** 12 m für Drehkrane, 30 m für Containerbrücken ([R23](research/R23-baukatalog.md)). Mehr Auswahl würde nur dazu führen, dass Krane nicht passen.
-- **Die Fahrspuren gehören zur Bahn, nicht zum Kran.** Der Kran fährt daran entlang, die Spuren müssen also auf ganzer Länge da sein.
-- Freie Krane auf Reifen brauchen keine Bahn.
+1. Krane → auf Schienen → Containerbrücke wählen und am Kai entlangziehen. Dabei entsteht die Bahn in der richtigen Spurweite, und der erste Kran steht darauf. An der Maus steht der Preis für beides, getrennt aufgeführt.
+2. Weitere Krane derselben Spur setzt man mit einem Klick auf die Bahn. Passende Bahnen leuchten, unpassende bleiben dunkel und nennen den Grund.
+3. Verlängert wird die Bahn, indem man an ihrem Ende zieht. Man kann sie anklicken und abreißen wie alles andere.
+
+Schienen ohne Kran stehen nicht im Menü. Die Fahrspuren unter dem Kran gehören zur Bahn, weil der Kran daran entlangfährt. Zwei Spurweiten reichen: 12 m für Drehkrane, 30 m für Containerbrücken ([R23](research/R23-baukatalog.md)). Freie Krane auf Reifen brauchen keine Bahn.
+
+### 2.6 Fahrzeuge: Der Bedarf entsteht aus der Kette (💬)
+
+**Wann meldet das Spiel etwas?** Sobald ein Glied der Kette fehlt, vorher nicht.
+
+| Du baust | Das Spiel meldet |
+|---|---|
+| ein leeres Terminal | nichts |
+| ein Reach-Stacker-Lager | „Braucht Reach Stacker“ am Lager |
+| dazu einen Kran | an der Linie zwischen Kran und Lager: „Braucht Zugmaschinen“ |
+| stattdessen ein Portalhubwagen-Lager | „Braucht Portalhubwagen“. Zugmaschinen fallen weg, der Portalhubwagen fährt selbst zum Kran |
+| ein Portalkran-Lager | nur Zugmaschinen, der Lagerkran ist schon da |
+
+**Wie viele?** Die Meldung nennt eine empfohlene Zahl, zum Beispiel „Reach Stacker 0 von 2, Zugmaschinen 0 von 4“, mit einem Knopf zum Kaufen direkt daneben. Sie rechnet mit Zahl der Krane und Länge des Wegs. Kaufen darf man mehr oder weniger.
+
+**Und später?** Läuft der Betrieb, zählt nur noch, was wirklich passiert: „Kran 1 wartet 18 % der Zeit auf Fahrzeuge“ (schon im [KONZEPT](KONZEPT.md), Abschnitt 4). Stehen Fahrzeuge meistens herum, sagt das Spiel auch das.
+
+**Vor dem Bauen** steht im Menüeintrag schon, was dazugehört: „Braucht Portalhubwagen, etwa 3 je Kran“. So ist der wahre Preis vor der Entscheidung sichtbar.
 
 ## 3. 💬 Beispiele
 
@@ -61,6 +95,15 @@ Schienen sind ein eigenes Bauteil, das man an einem geraden Kaistück entlangzie
 
 Jede Kette besteht aus denselben fünf Bausteinen. Gibt es eine, die nicht hineinpasst, stimmt der Entwurf noch nicht.
 
-## 4. 💬 Was in die nächste Demo gehört
+## 4. Die nächste Demo: nur das Zusammenspiel (Umfang von Leon angenommen 2026-12-30)
 
-**Wenig Inhalt, aber das ganze System.** Zwei Lagersysteme für Container (Reach Stacker und Portalhubwagen) und zwei Wege für Kies (Halde in Reichweite, Halde weiter weg). Daran zeigt sich, ob Wählen, Umrüsten, Reichweite und Verbindungen verständlich sind. Alles Weitere sind danach neue Einträge, kein neues System.
+**Zwei Lagersysteme** (Reach Stacker und Portalhubwagen), **zwei Wege für Kies** (Halde in Reichweite, Halde weiter weg oder direkt in den Lkw). Kein Geldspiel, kein Aufstieg, einfache Modelle.
+
+💬 **Woran man merkt, ob es klappt.** Leon probiert vier Dinge ohne Anleitung:
+
+1. Kran und Lager bauen, herausfinden, was fehlt, und es kaufen.
+2. Ein Reach-Stacker-Lager durch ein Portalhubwagen-Lager ersetzen.
+3. Kies erst direkt auf die Halde, dann auf eine zweite weiter hinten, und vorhersagen, welchen Weg das Spiel nimmt.
+4. Den Weg über die Linie ändern.
+
+Gebaut wird sie auf dem Baulabor nach Auftrag K, sobald der Verfahrenskatalog aus Auftrag J da ist.

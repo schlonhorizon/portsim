@@ -12,14 +12,14 @@ Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D sowie H bis K l
 | F Steckbriefe (Antigravity) | Daten für zwölf Vorbilder und eine Flottenliste | `labor/steckbriefe/` |
 | H Wege nach einem Umbau | freies Fahren schnell genug für den laufenden Betrieb | `labor/fahren/` |
 | I Modelle im Look der Probe | Ablauf aus E mit dem Aussehen aus D | `labor/modelle/` |
-| J Verfahrenskatalog | alle Frachtketten in einem gemeinsamen System | `docs/VERFAHREN.md` |
+| J Verfahrenskatalog | alle Frachtketten in einem gemeinsamen System | `docs/VERFAHREN.md`, `docs/BAUMENUE.md` |
 | K Baulabor, zweite Runde | Leons Mängel behoben | `labor/bauen/` |
 | G Reedereien (ChatGPT) | erfundene Firmen zur Auswahl | keiner, bleibt im Chat |
 
 ## Regeln für alle
 
 1. **Eigener Klon.** Mehrere Sitzungen laufen gleichzeitig. Jede arbeitet in einem frischen Klon neben dem bestehenden, zum Beispiel `G:\Coding Workspace\Portsim\klon-a`. Der vorhandene Ordner `repo` und der Ordner `Ideen` bleiben unverändert.
-2. **Nur im eigenen Ordner schreiben** (bei C ist das `docs/research/`, bei J nur `docs/VERFAHREN.md`), nichts in `spiel/`, `docs/KONZEPT.md` oder in den Ordnern der anderen Aufträge.
+2. **Nur im eigenen Ordner schreiben** (bei C ist das `docs/research/`, bei J sind es nur `docs/VERFAHREN.md` und `docs/BAUMENUE.md`), nichts in `spiel/`, `docs/KONZEPT.md` oder in den Ordnern der anderen Aufträge.
 3. **Keine Rückfragen.** Leon schläft. Bei Unklarheit die Lösung wählen, die BAUEN.md am nächsten kommt, und sie unter „Selbst entschieden“ notieren.
 4. **Oft sichern:** nach jedem Teil, der läuft, `git pull --rebase`, committen, pushen, direkt auf `main`. Bricht eine Sitzung ab, geht dann nichts verloren.
 5. **Nicht um ein Problem herumflicken.** Scheitert derselbe Punkt dreimal, aufhören, die Ursache aufschreiben und mit dem nächsten Teil weitermachen.
@@ -160,13 +160,15 @@ Für den letzten Punkt darf die fertige Vorlage aus B nach `.github/workflows/` 
 
 ## J Verfahrenskatalog
 
-**Frage:** Passen alle Arten, Fracht durch einen Hafen zu bringen, in die fünf Bausteine aus [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md)? Kein Code. Ergebnis: `docs/VERFAHREN.md`, höchstens zehn Seiten, dazu Änderungsvorschläge für ZUSAMMENSPIEL.md am Ende des Dokuments.
+**Frage:** Passen alle Arten, Fracht durch einen Hafen zu bringen, in die Bausteine aus [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md)? Kein Code. Ergebnis sind zwei Dokumente: `docs/VERFAHREN.md`, höchstens zehn Seiten, mit Änderungsvorschlägen für ZUSAMMENSPIEL.md am Ende, und `docs/BAUMENUE.md` als Übersicht, die danach laufend gepflegt wird. Was in ZUSAMMENSPIEL.md als entschieden markiert ist, gilt.
 
 - **Grundlage** sind R01 bis R24. Neu gesucht wird nur, was für eine Kette fehlt.
 - **Alle Frachtarten:** Container, trockenes Schüttgut, Flüssiges und Gas, Autos und rollende Ladung, Stückgut, Schwerlast, Schrott, Passagiere. Je Art jede sinnvolle Kette vom Schiff bis zur Abfahrt und zurück.
 - **Je Kette:** Gerät am Kai, Weg, Lager, Abfahrt. Was wählt der Spieler, was folgt daraus? Was muss er beim Bauen sehen? Womit fängt er an, was kommt über den Skilltree, was lässt sich umrüsten?
 - **Wo ein Baustein nicht reicht,** das klar sagen und die kleinste Ergänzung vorschlagen.
-- **Baumenü:** Wie viele Einträge und Systeme ergibt das je Knopf? Bleibt es unter den Grenzen aus R21, Abschnitt 11?
+- **Fahrzeugbedarf (Leon fragt danach):** Je Kette, welche Fahrzeuge fehlen können, ab welchem Bauschritt das Spiel es meldet und mit welcher Faustregel es die empfohlene Zahl berechnet. Regeln aus ZUSAMMENSPIEL.md, 2.6 prüfen, Zahlen aus R02 und R19. Lücken offen nennen.
+- **Welcher Weg wird genommen,** wenn mehrere möglich sind? Die Reihenfolge aus 2.3 an jeder Frachtart prüfen und sagen, wo der Spieler eingreifen muss.
+- **Baumenü als reine Struktur (Leon):** jeder Eintrag aus R18, R22 und R23 an seinem Platz: Tab, Untertab, Eintrag. Jedes Lagersystem ist ein eigener Eintrag. Je Eintrag eine Zeile mit Art des Setzens, was er braucht und wann er frei wird. Dazu eine Zählung je Untertab und der Vergleich mit den Grenzen aus R21, Abschnitt 11. Markieren, was zur nächsten Demo, zur ersten Version und zu später gehört. Fahrzeuge kauft man am Terminal, sie stehen getrennt.
 - **Fünf Härtefälle durchspielen,** darunter ein Lager im Betrieb umrüsten, zwei Krane mit einer gemeinsamen Halde und Radlader, die Straßenverkehr kreuzen.
 - **Am Ende eine Seite für Leon:** die Entscheidungen, die nur er treffen kann, höchstens sieben, jede mit Empfehlung.
 

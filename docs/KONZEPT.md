@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 37 · 2026-12-30 · Arbeitstitel
+Entwurf 38 · 2026-12-30 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -443,6 +443,14 @@ Einzelheiten stehen in [MODELLE.md](MODELLE.md).
 - **Erst über das Zusammenspiel reden, dann weiterbauen:** Verfahren, Lagersysteme, Reichweiten, Schienen, siehe [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md).
 - **Immer mitdenken, wohin sich alles entwickelt** und wie die vielen Möglichkeiten am Ende hineinpassen.
 
+### Zusammenspiel, 2026-12-30 (Leon)
+
+- **Lagersysteme stehen einzeln im Baumenü,** über Tabs und Untertabs. Eine Entscheidung, ein Preis.
+- **Reichweite der Krane und Verbindungslinien** sind angenommen, Platzvorschläge nicht.
+- **Die nächste Demo testet nur das Zusammenspiel.** Demos für einzelne Aspekte sind erwünscht.
+
+Alles Weitere in [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md).
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.
@@ -603,7 +611,7 @@ Der Unterschied liegt also vor allem in der Fläche, weniger im Tempo.
 
 **So wird es gesteuert** (Punkt 1 bis 3 von Leon am 2026-12-27 angenommen, der Rest Vorschlag)**:**
 
-1. **Das Lagersystem wählt man an der Zone.** Damit steht fest, welche Fahrzeuge dort arbeiten. Gassen und Markierungen passen sich an.
+1. **Das Lagersystem wählt man im Baumenü, jedes ist ein eigener Eintrag** (Leon, 2026-12-30, vorher: Auswahl an der Zone). Damit steht fest, welche Fahrzeuge dort arbeiten. Einzelheiten in [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md).
 2. **Fahrzeuge gehören zu einem Terminal,** nicht zu einer einzelnen Aufgabe. Wer was fährt, regelt das Spiel. Ein Schalter erlaubt, dass sie nebenan aushelfen.
 3. **Ein Betriebshof ist ihr Zuhause.** Dort parken, tanken und laden sie und werden gewartet. Er ist ein platzierbarer Ort, an dem man seinen Fuhrpark stehen sieht.
 4. **Eine Zahl je Terminal zeigt, ob es reicht:** „Containerbrücken warten 18 % der Zeit.“ Daneben steht, was fehlt.
