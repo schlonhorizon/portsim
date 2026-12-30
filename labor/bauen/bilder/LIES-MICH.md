@@ -1,0 +1,72 @@
+# Bilder für die Abnahme
+
+Alle Bilder stammen aus dem laufenden Baulabor. `bilder.ps1` nimmt sie nach den Skripten in `szenen/` neu auf.
+Beurteilt werden sie nur anhand von `docs/BAUEN.md`.
+
+## Wie die Bilder heißen
+
+Jede Szene hat einen Namen, die Bilder dazu heißen `<Szene>-…`:
+
+| Endung | Was zu sehen ist |
+|---|---|
+| `-a` | vorher, aus der Nähe |
+| `-b` | die Vorschau vor dem Klick, mit Mauszeiger |
+| `-c` | nach dem Klick, Werkzeug weggelegt |
+| `-d` | nach Rückgängig |
+| `-diff-ac` | der ganze Hafen senkrecht von oben: grau ist, was zwischen vorher und nachher gleich blieb, grell rosa jeder Bildpunkt, der sich geändert hat |
+| `-diff-ad` | dasselbe zwischen vorher und nach Rückgängig |
+
+Die Bilder von oben sind ohne Oberfläche und ohne Zeiger aufgenommen, das Wasser steht dabei still.
+Wie viele Bildpunkte sich geändert haben, steht in `differenzen.txt`. Weitere Bilder einer Szene sind unten genannt.
+
+Der Hafen, in dem die meisten Szenen spielen: eine Kaimauer mit Knick (Abschnitt 1a schräg, 1b gerade), dahinter eine Terminalfläche mit einer eigenen Straße, im Norden eine Landstraße.
+
+## Die Szenen
+
+### Leons vier Szenen
+
+| Szene | Was der Spieler tut und was gelten soll |
+|---|---|
+| `leon1` | Eine schräge Straße von links ins Terminal ziehen. Es entsteht nur diese Straße, Lager, Kran und Terminal bleiben, wie sie sind. |
+| `leon2` | Ein Containerlager neben eine Straße setzen. Die Straße bleibt, wie sie ist, das Lager bringt seine Gassen selbst mit. |
+| `leon3` | Einen Greiferkran an die geknickte Mauer stellen, auf Abschnitt 1b. |
+| `leon4` | Eine schräge Kaimauer am Naturufer ziehen. Weitere Bilder: `-ende-west`, `-ende-ost`, `-vom-wasser`. |
+
+### Straßen
+
+| Szene | Was der Spieler tut und was gelten soll |
+|---|---|
+| `vorbei` | Eine Straße dicht an der Landstraße vorbeiziehen. Sie schließt nicht an, weil der Spieler nicht auf die Landstraße zeigt. |
+| `kreuzen` | Eine Straße quer über die Landstraße ziehen. Am Treffpunkt entsteht eine Kreuzung. |
+| `anschliessen` | Eine Straße an die Landstraße anschließen. Der Anschlusspunkt leuchtet vor dem Klick. |
+| `mitte` | Das mittlere von drei Straßenstücken abreißen. Die beiden anderen bleiben. |
+| `typ` | Die Art einer Straße ändern, aus zwei Spuren werden vier. `-b` zeigt die Auswahl mit den Knöpfen. |
+| `bogen` | Eine Straße im Bogen weiterführen. Weitere Bilder: `-kurve-vorschau`, `-kurve-fertig` für die freie Kurve. |
+| `knoten` | Eine Kreuzung verschieben, die Straßen daran gehen mit. Weitere Bilder: `-griff`, `-biegen-vorschau`, `-biegen-fertig` für ein gebogenes Stück. |
+| `hilfslinie` | `-rastet`: Der Zeiger rastet im rechten Winkel ein, die Hilfslinie ist da. `-frei`: Der Zeiger steht daneben, keine Hilfslinie. Gebaut wird nichts. |
+| `strasse-nord` | Eine Straße nördlich der Landstraße ziehen. Es entsteht nur diese Straße. |
+
+### Kaimauer, Terminal, Krane
+
+| Szene | Was der Spieler tut und was gelten soll |
+|---|---|
+| `kai-ecken` | Eine Kaimauer mit zwei Ecken ziehen: ein Bauwerk mit den Abschnitten 1a, 1b, 1c. Weitere Bilder: `-vom-wasser`, `-knick`, `-krane` (je ein Kran an 1a und am kurzen 1b). |
+| `kai-abreissen` | Eine Kaimauer bauen und wieder abreißen. `-b` zeigt die gebaute Mauer vor dem Abreißen. Das Ufer ist danach wie vorher. |
+| `ohne-anschluss` | Ein Greiferkran an einem Abschnitt, der für ein Schiff zu kurz ist, ein Lager ohne Terminalfläche, eine Straße ohne Anschluss. Alles wird gebaut, und das Bauwerk zeigt, was fehlt. Weitere Bilder: `-kran`, `-lager`. |
+| `wasser` | Eine Straße ins Wasser ziehen. Das wird abgelehnt. `-c-meldung` zeigt Meldung und Markierung direkt nach dem Klick. |
+| `auswahl` | Alles Sichtbare anklicken: `-strasse`, `-kreuzung`, `-kaimauer`, `-terminal`, `-lager`, `-kran`. Danach abreißen: `-abreissen-kran`, `-abreissen-lager`, `-abreissen-kaimauer` zeigen jeweils die Vorschau, `-abreissen-kaimauer-danach` das Ergebnis. |
+| `zehn` | Zehn Dinge bauen, dann zehnmal Rückgängig. |
+| `nullprobe` | Nichts tun und zweimal aufnehmen. |
+| `teil1-…` | Die leere Karte: Übersicht, schräges Ufer, nah am Wasser, Draufsicht mit Raster, Abend. |
+
+### Lager, Halde, Parkplatz
+
+| Szene | Was der Spieler tut und was gelten soll |
+|---|---|
+| `lager-schraeg` | Ein Containerlager im Winkel von 30 Grad an eine schräge Terminalkante setzen. Weiteres Bild: `-nah`. |
+| `lager-klein` | Ein Containerlager aufziehen, das zu klein ist. Das wird abgelehnt. `-c-meldung` zeigt Meldung und Markierung direkt nach dem Klick. |
+| `lager-laenger` | Ein Containerlager nachträglich verlängern. `-griff` zeigt die gefasste Kante. Was steht, bleibt stehen. |
+| `halde-parkplatz` | Eine Halde und einen Parkplatz auf die Terminalfläche setzen. `-b` ist die Vorschau der Halde, `-b2` die des Parkplatzes. |
+| `ueberbauen` | Eine Halde über ein Lager ziehen. Das wird abgelehnt. `-c-meldung` zeigt Meldung und Markierung direkt nach dem Klick. |
+| `verschieben` | Ein Lager verschieben und drehen. Weitere Bilder: `-kran-vorschau`, `-kran-fertig` für einen versetzten Kran. |
+| `lager-ost` | Ein Containerlager im Osten der Terminalfläche bauen, dann Rückgängig. Danach steht alles wie vorher. |

@@ -14,6 +14,7 @@ namespace Portsim.Labor.Bild;
 /// maus X Y · zeiger weg · klick [X Y] · fertig · zurueck · taste NAME · rueckgaengig · wiederholen · umbauen ART · abreissen ·
 /// bild NAME · still an|aus · merke NAME · differenz A B NAME · warte BILDER · ende · lade DATEI ·
 /// szene NAME · nah X Y ABSTAND GIER NEIGUNG · weit X Y ABSTAND GIER NEIGUNG · halte a|c|d · vorschau
+/// echt maus X Y · echt klick · echt rechts · echt taste NAME: echte Maus- und Tastenereignisse statt direkter Aufrufe
 /// „halte“ legt das Werkzeug weg und nimmt die Szene zweimal auf: von oben ohne Oberfläche für den Vergleich, aus der Nähe als Bild.
 /// „merke“ hält das Bild ohne Oberfläche fest, „differenz“ legt ein Bild ab, in dem jeder veränderte Bildpunkt grell ist, und nennt ihre Zahl.
 /// </summary>
@@ -22,6 +23,7 @@ public partial class Skript : Node
     private readonly Haupt _haupt;
     private readonly List<string> _zeilen;
     private string _szene = "", _nah = "", _weit = "";
+    private Vector2 _echt;
     private readonly string _ordner, _datei;
     private int _zeile, _warten = 20;
     private string? _bild, _merke;
@@ -154,6 +156,29 @@ public partial class Skript : Node
             case "option": werkzeug.Option(w[1], w[2]); return true;
             case "maus": werkzeug.Zeige(Stelle(w[1], w[2])); return true;
             case "zeiger": werkzeug.ZeigerWeg(); return true;
+            case "echt":
+            {
+                // Dieselben Ereignisse, die eine echte Maus und Tastatur schicken: durch die Oberfläche bis zum Werkzeug
+                werkzeug.Echt();
+                // Ereignisse kommen in Bildpunkten des Fensters an, die Kamera rechnet in Einheiten der Oberfläche
+                if (w.Length >= 4) _echt = GetViewport().GetFinalTransform() * _haupt.Kamera.UnprojectPosition(Stelle(w[2], w[3]));
+                void Maus(MouseButton taste, bool unten) => Input.ParseInputEvent(new InputEventMouseButton
+                    { Position = _echt, GlobalPosition = _echt, ButtonIndex = taste, Pressed = unten, ButtonMask = unten ? (taste == MouseButton.Left ? MouseButtonMask.Left : MouseButtonMask.Right) : 0 });
+                switch (w[1])
+                {
+                    case "maus": Input.ParseInputEvent(new InputEventMouseMotion { Position = _echt, GlobalPosition = _echt }); break;
+                    case "klick": Maus(MouseButton.Left, true); Maus(MouseButton.Left, false); break;
+                    case "rechts": Maus(MouseButton.Right, true); Maus(MouseButton.Right, false); break;
+                    case "taste":
+                        var taste = Enum.Parse<Key>(w[2], true);
+                        Input.ParseInputEvent(new InputEventKey { Keycode = taste, PhysicalKeycode = taste, Pressed = true });
+                        Input.ParseInputEvent(new InputEventKey { Keycode = taste, PhysicalKeycode = taste, Pressed = false });
+                        break;
+                    default: throw new ArgumentException("echt maus|klick|rechts|taste");
+                }
+                _warten = 4;
+                return false;
+            }
             case "still": _haupt.Grund.Still = w[1] == "an"; return true;
             case "umbauen":
                 werkzeug.AendereTyp(werkzeug.Gewaehlt, w[1] switch { "einbahn" => Strassentyp.Einbahn, "vier" => Strassentyp.VierSpuren, _ => Strassentyp.ZweiSpuren });

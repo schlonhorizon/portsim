@@ -146,6 +146,9 @@ public partial class Werkzeug : Node3D
         _ruhe = 0;
     }
 
+    /// <summary>Ab jetzt gilt wieder die echte Maus. Für Skripte, die Mausereignisse durch denselben Weg schicken wie ein Spieler.</summary>
+    public void Echt() => _skript = false;
+
     /// <summary>Der Zeiger ist nicht über der Karte. Für Bilder ohne Vorschau.</summary>
     public void ZeigerWeg()
     {

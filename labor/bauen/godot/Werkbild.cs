@@ -577,15 +577,25 @@ public partial class Werkbild : Node3D
             Feld(farbe, u1 - dick, v0 + dick, u1, v1 - dick, c);
         }
 
-        Feld(boden, 0, 0, L, T, r.Art == Rechteckart.Halde ? Beton.Darkened(0.25f) : PlatzGrau);
+        // Der Boden in Streifen, Gassen etwas heller. Nichts liegt doppelt übereinander, sonst flimmert es aus der Ferne
+        Color grund = r.Art == Rechteckart.Halde ? Beton.Darkened(0.25f) : PlatzGrau;
+        float bisher = 0;
+        if (r.Art == Rechteckart.Containerlager)
+            foreach (var g in teile.Gassen.OrderBy(g => g.V0))
+            {
+                float v0 = g.V0 / 1000f, v1 = Mathf.Min(T, g.V1 / 1000f);
+                if (v0 > bisher) Feld(boden, 0, bisher, L, v0, grund);
+                Feld(boden, 0, v0, L, v1, PlatzGrau.Lightened(0.06f));
+                bisher = v1;
+            }
+        if (bisher < T) Feld(boden, 0, bisher, L, T, grund);
         Rand(0, 0, L, T, 0.25f, r.Art == Rechteckart.Parkplatz ? Weiss : Gelb);
         switch (r.Art)
         {
             case Rechteckart.Containerlager:
                 foreach (var g in teile.Gassen)
                 {
-                    // Gasse: etwas heller, mit Mittelstrich
-                    Feld(boden, 0.25f, g.V0 / 1000f, L - 0.25f, g.V1 / 1000f, PlatzGrau.Lightened(0.06f));
+                    // Gasse: mit Mittelstrich
                     float m = (g.V0 + g.V1) / 2000f;
                     for (float u = 6; u + 3 < L - 6; u += 9) Feld(farbe, u, m - 0.08f, u + 3, m + 0.08f, Weiss);
                 }

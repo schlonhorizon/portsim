@@ -1,0 +1,31 @@
+# Echte Maus- und Tastenereignisse statt direkter Aufrufe: Straße, Lager und Kran bauen, abreißen, auswählen.
+# Prüft den Weg, den ein Spieler nimmt: Fenster, Oberfläche, Strahl vom Zeiger auf den Boden, Werkzeug.
+lade hafen
+kamera 860 560 420 0 55
+echt taste Key2
+echt maus 600 640
+echt klick
+echt maus 700 760
+bild echte-maus-1-strasse-vorschau
+echt klick
+echt rechts
+echt taste Key5
+echt maus 830 525
+echt klick
+echt maus 1010 525
+echt klick
+echt maus 1010 440
+bild echte-maus-2-lager-vorschau
+echt klick
+echt taste Key9
+echt maus 1010 302
+bild echte-maus-3-kran-vorschau
+echt klick
+echt taste X
+echt maus 900 700
+bild echte-maus-4-abreissen-vorschau
+echt klick
+echt taste Escape
+echt maus 900 480
+echt klick
+bild echte-maus-5-auswahl

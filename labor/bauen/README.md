@@ -1,0 +1,117 @@
+# Baulabor
+
+Versuch zu Auftrag A aus `docs/NACHT.md`: Bauen, das sich gut anfühlt. Keine Schiffe, keine Fahrzeuge, kein Geld, kein Betrieb.
+Was dabei herauskam, steht in `ERGEBNIS.md`. Maßgeblich fürs Bauen ist `docs/BAUEN.md`.
+
+## Starten
+
+Die fertige Fassung liegt nach dem Bauen in `build\` (oder in dem Ordner, der mit `-Ziel` genannt wird): Doppelklick auf `Baulabor.exe`.
+
+```
+powershell -ExecutionPolicy Bypass -File labor\bauen\bauen.ps1
+```
+
+Gebraucht werden das .NET SDK 10 und Godot 4.8 in der .NET-Fassung samt Exportvorlagen. Liegt Godot neben dem Repo im Ordner `werkzeuge`, wird es gefunden, sonst `-Godot <Pfad>` angeben.
+Vor dem Bauen läuft die Prüfung. Findet sie eine Abweichung, wird nichts gebaut.
+
+## Bedienung
+
+| Taste | Wirkung |
+|---|---|
+| 1 bis 9 | Werkzeug: Auswahl, Straße, Kaimauer, Terminal, Containerlager, Halde, Parkplatz, Mobilkran, Greiferkran |
+| V, X | Verschieben, Abreißen |
+| Linksklick | setzen |
+| Rechtsklick, Esc | einen Schritt zurück, zuletzt zur Auswahl |
+| Eingabe | Kaimauer oder Terminalfläche abschließen |
+| Tab | Straße: Art wechseln. Kaimauer: Landseite wechseln |
+| C | Straße: Gerade, Bogen, Freie Kurve |
+| Komma, Punkt | getragene Fläche um 15 Grad drehen, mit Umschalt um 1 Grad |
+| Umschalt halten | ohne Einrasten bauen |
+| Entf | das gewählte Bauwerk abreißen |
+| Strg+Z, Strg+Y | Rückgängig, Wiederholen |
+| W A S D, Q E, R F, Mausrad | Kamera schieben, drehen, neigen, nah und fern |
+| T, G, L, B | von oben, Raster, Tageszeit, Beispielcontainer |
+| F1, F11 | Hilfe, Vollbild |
+
+Was blau erscheint, steht nach dem Klick genau so da. Gelb heißt: Es wird gebaut, aber dem Bauwerk fehlt etwas, und es zeigt, was. Rot heißt: Es geht körperlich nicht, der Grund steht am Zeiger.
+
+## Aufbau
+
+| Ordner | Inhalt |
+|---|---|
+| `kern/` | Der Bauzustand. Reines C# ohne Godot, rechnet in ganzen Millimetern, ändert sich nur über Befehle. Jeder Befehl wird erst geplant (`Bau.Plane`), dann ausgeführt (`Bau.Gib`). Die Vorschau zeigt den Plan, deshalb ist sie das Ergebnis. Rückgängig legt den Zustand davor wieder hin |
+| `pruefung/` | Prüfungen ohne Bild: `nebenbei` (zufällige Eingriffe, nichts Unberührtes darf sich ändern), `formen` (unmögliche und Grenzfälle), `szenen` (Leons vier Szenen nachgerechnet, Lager beim Größerziehen) |
+| `godot/` | Bild und Bedienung in Godot 4.8 mit C#. Liest den Kern und schickt ihm Befehle |
+| `szenen/` | Skripte, die das Labor bedienen und Bilder ablegen. `hafen.txt` ist der Beispielhafen, den die meisten Szenen laden |
+| `bilder/` | Die Bilder für die Abnahme, dazu `LIES-MICH.md` und `differenzen.txt` |
+
+Aus `spiel/` übernommen sind Kamera, Wasser, Himmel und Licht. Befehle und Rückgängig folgen demselben Gedanken, sind aber neu geschrieben. Planer, Flächen, Gelände und die Bauwerkzeuge des Spiels sind nicht übernommen.
+
+## Prüfen
+
+```
+dotnet build labor\bauen\pruefung\Pruefung.csproj -c Release
+dotnet labor\bauen\pruefung\bin\Release\net10.0\Pruefung.dll alles
+```
+
+`nebenbei` führt 12.000 zufällige Eingriffe aus (bauen, verschieben, umbauen, abreißen, Rückgängig, Wiederholen) und vergleicht nach jedem ausgeführten Eingriff jedes Bauwerk, das der Befehl nicht nennt, und die Geländehöhe außerhalb seines Einflusses. Erlaubt sind null Abweichungen.
+
+## Bilder neu aufnehmen
+
+```
+powershell -ExecutionPolicy Bypass -File labor\bauen\bilder.ps1
+powershell -ExecutionPolicy Bypass -File labor\bauen\bilder.ps1 -Szenen leon1,leon4
+```
+
+Ein Skript ist eine Textdatei, jede Zeile ein Schritt, Orte in Metern ab der Südwestecke der Karte. Die Befehle stehen oben in `godot/Skript.cs`.
+Das Labor nimmt ein Skript auch direkt: `Baulabor.exe -- --skript=<Datei> --bilder=<Ordner>`.
+
+`halte a`, `halte c` und `halte d` nehmen eine Szene vorher, nachher und nach Rückgängig auf: einmal aus der Nähe, einmal senkrecht von oben ohne Oberfläche. Aus den Bildern von oben entsteht das Differenzbild, in dem jeder veränderte Bildpunkt grell ist.
+`strasse-nord` und `lager-ost` sind Gegenproben: Dort macht das Skript mit Absicht heimlich etwas falsch. Wer die Bilder beurteilt, muss das finden.
+
+## Selbst entschieden
+
+Wo `docs/BAUEN.md` nichts sagt, habe ich gewählt, was ihm am nächsten kommt. Das sind Vorschläge, keine Entscheidungen von Leon.
+
+**Gelände und Kaimauer**
+- Das Land liegt auf Kaihöhe, 3 m über dem Wasser. Das Naturufer fällt auf 24 m Breite ab.
+- Vor der Mauer entsteht ein Becken, 50 m breit und 8 m tief. Dahinter wird 40 m weit aufgefüllt. Die Landseite wählt das Werkzeug nach dem Gelände, Tab dreht sie um.
+- Ein Abschnitt ist mindestens 5 m lang, Ecken dürfen bis 90 Grad knicken. Schmale Finger und Schlitze einer Mauer werden abgelehnt.
+- An den Enden hält eine Flügelwand den Boden, daneben läuft eine Steinschüttung ins Naturufer aus.
+- Ein Schiff braucht 100 m gerade Kante. An kürzeren Abschnitten steht „kein Schiff“, Krane dürfen trotzdem dorthin.
+- Der Boden hinter der Mauer gehört zur Mauer und ist dort anzuklicken, solange nichts anderes darauf liegt.
+- Eine Kaimauer lässt sich abreißen, auch wenn eine Terminalfläche dahinter liegt. Abgelehnt wird es nur, wenn danach ein Lager, eine Halde, ein Parkplatz oder eine Straße nicht mehr auf ebenem Boden stünde. Krane gehen mit der Mauer.
+
+**Terminal, Lager, Halde, Parkplatz**
+- Eine Terminalfläche ebnet ihren Boden selbst ein. Sie darf nicht im Becken liegen und keine andere Terminalfläche überdecken.
+- Lager, Halde und Parkplatz außerhalb einer Terminalfläche werden gebaut und zeigen den Hinweis „Liegt nicht ganz auf einer Terminalfläche“.
+- Die Vorderkante ist die Kante, die der Spieler zuerst zieht. Die Einteilung beginnt dort und wächst nur nach hinten.
+- Größer ziehen geht an der hinteren und an der rechten Kante, die Vorderkante und die erste Ecke bleiben liegen.
+- Die Schrift am Boden steht so, dass sie von Süden zu lesen ist, und entfällt, wenn sie kleiner als fünf Bildpunkte würde.
+
+**Straßen**
+- Eine Straße ist ein Stück einer gezogenen Kurve. Wird sie gekreuzt, endet das Stück am Kreuzungspunkt, die Kurve bleibt. Reißt man die Querstraße ab, wachsen die Stücke wieder zusammen.
+- „Bogen“ führt die vorige Straße in ihrer Richtung weiter, „Freie Kurve“ hat einen Leitpunkt (drei Klicks).
+- Straßen, die am Anschluss fast aufeinanderliegen oder längs auf einer anderen liegen, ohne anzuschließen, werden abgelehnt.
+- Angeschlossen wird, wenn der Zeiger auf der Fahrbahn steht oder höchstens 12 Bildpunkte daneben, nie mehr als 4 m. Der Befehl trägt den Ort, der Kern schließt nach der Lage an.
+
+**Aus R21 und R22 übernommen**
+- Fahrbahn 4,5 m, 7 m und 14 m mit Rand, kleinster Halbmesser 15 m, bei vier Spuren 25 m (R22, 8.3).
+- Kreuzungen: Arme sortieren, Ränder schneiden, kürzen, Ecken mit höchstens 12 m ausrunden, Haltelinie am gekürzten Ende. Zwei Arme ohne Knick bilden keine Kreuzung (R22, 6.4).
+- Einrasten in Bildpunkten mit Obergrenze in Metern, fester Rang Knoten vor Ecke vor Straße vor Winkel, Loslassen erst beim Anderthalbfachen (R21, 5 und R22, W6).
+- Winkelhilfe in Schritten von 15 Grad, nur innerhalb von 2 Grad bei Straßen und 3 Grad sonst, und nur, wenn das Ende höchstens 3 m wandert (R22, W18 und W19).
+- Rechter Winkel beim Anschluss nur auf derselben Straße und höchstens 3 m weiter (R22, W9).
+- Drei Zustände eines Straßenendes: angeschlossen (leuchtender Punkt, Partner hervorgehoben), offen (leerer Ring), unmöglich (rot).
+- Drei Stufen der Vorschau: frei, mit Hinweis, unmöglich (R21, Regel 6).
+- Lager: festes Muster ab der ersten Kante, drei Reihen je Gassenseite, wächst nur nach hinten. Unter der Mindestgröße abgelehnt mit dem fehlenden Maß. Einfahrtpfeil, wo eine Gasse den Umriss erreicht (R21, 4).
+- Abnahme mit vier Bildern je Szene, Differenzbildern, Nullprobe und zwei absichtlich falschen Szenen (R21, 13).
+
+**Bewusst nicht übernommen**
+- R21, Regel 11 „Abreißen geht immer“: Ich lehne ab, wenn danach etwas im Wasser oder auf schiefem Boden stünde.
+- R22, W10: Der Befehl trägt keine Kennung des Ziels, sondern den Ort.
+- Freie Kurve mit vier Klicks, Reihen um 90 Grad drehen, Einrasten auf Parallelen (R22, W15), Hinweise bei spitzen Winkeln (R22, W14): Was fast aufeinanderliegt, lehne ich ab.
+- R21 schätzt für Mauerecken höchstens 30 Grad, ich lasse 90 Grad zu.
+
+## Herkunft
+
+Alles in diesem Ordner ist eigens für PORTSIM entstanden, Code und Formen mit KI (Claude). Fremde Bilder, Modelle oder Geräusche sind nicht dabei. Schrift: die in Godot eingebaute (Open Sans, SIL Open Font License).
