@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Der Bauzustand: reines C# ohne Godot, nur ganze Zahlen (Millimeter) -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Portsim.Labor.Bauen</RootNamespace>
+    <AssemblyName>Portsim.Labor.Bauen</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <PathMap>$(MSBuildProjectDirectory)=/kern</PathMap>
+  </PropertyGroup>
+</Project>
