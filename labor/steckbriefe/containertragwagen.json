@@ -1,0 +1,202 @@
+{
+  "id": "containertragwagen",
+  "art": "fahrzeug",
+  "vorbild": "Ermewa Sggrss 80' (sechsachsiger Gelenk-Containertragwagen auf drei Drehgestellen, 4 TEU)",
+  "masse": {
+    "laenge": {
+      "wert": 26.39,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 2 Maßzeichnung: Länge über Puffer = 26.390 mm; S. 1 Tabelle gerundet 26,4 m)"
+    },
+    "rahmenlaenge": {
+      "wert": 25.15,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 2 Maßzeichnung: Länge über Kopfstücke ohne Puffer = 25.150 mm; Pufferüberstand je 620 mm)"
+    },
+    "ladelaenge_je_haelfte": {
+      "wert": 12.22,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 2 Draufsicht: 2 × 12.220 mm mit 710 mm Mittelspalt am Gelenk; S. 1 Tabelle: 2 × 12,20 m)"
+    },
+    "breite": {
+      "wert": 2.39,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 2 Draufsicht: Gesamtbreite über Rahmen/Langträger = 2.390 mm; Pufferabstand 1.750 mm)"
+    },
+    "hoehe": {
+      "wert": 1.15,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 1 Tabelle: Ladehöhe über Schienenoberkante = 1.150 mm; S. 2 Zeichnung unbeladen max. 1.170 mm)"
+    },
+    "pufferhoehe": {
+      "wert": 1.03,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 2 Seitenansicht: Pufferhöhe über Schiene = 1.030 mm)"
+    },
+    "drehzapfenabstand": {
+      "wert": 10.395,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 2 Seitenansicht: 2 × 10.395 mm zwischen äußerem Drehgestell und mittlerem Jakobsdrehgestell)"
+    },
+    "drehgestell_achsstand": {
+      "wert": 1.8,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 2 Seitenansicht: Achsstand im Drehgestell = 1.800 mm)"
+    },
+    "raddurchmesser": {
+      "wert": 0.92,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 2 Seitenansicht: Raddurchmesser Ø 920 mm)"
+    },
+    "spurweite": {
+      "wert": 1.435,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Europäische Regelspur 1.435 mm gemäß TSI WAG / UIC / TEN GE auf S. 1 von https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf"
+    },
+    "achsen_anzahl": {
+      "wert": 6,
+      "einheit": "Achsen",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 1: Sggrss 80' – 6 axles, zwei Plattformen auf 3 Drehgestellen)"
+    },
+    "gewicht_leer": {
+      "wert": 26.6,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 1 Tabelle: Eigengewicht ±26,6 t)"
+    },
+    "zuladung_max": {
+      "wert": 108.8,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 1 & 2 Lastgrenzraster: Streckenklasse D bei S = 100 km/h: 108,8 t; bei ss = 120 km/h: 93,8 t)"
+    },
+    "gesamtgewicht_max": {
+      "wert": 135.0,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 1 Tabelle: zul. Gesamtgewicht 135 t = 6 × 22,5 t Achslast)"
+    },
+    "kapazitaet_teu": {
+      "wert": 4,
+      "einheit": "TEU",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 1 & 3 Ladeplan: 4 × 20', 2 × 40' oder 2 × 30' Container/Wechselbrücken)"
+    },
+    "bogenradius_einzelwagen_min": {
+      "wert": 75,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 1 Tabelle: Minimaler Kurvenradius für Einzelwagen beladen = 75 m)"
+    },
+    "bogenradius_zugverband_min": {
+      "wert": 150,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf (S. 1 Tabelle: Minimaler Kurvenradius für gekuppelte Wagen im Zug = 150 m)"
+    }
+  },
+  "silhouette": [
+    "Sehr langer, extrem flacher, offener Stahl-Skelettrahmen (26,39 m lang, nur 1,15 m Ladehöhe) ohne Seitenwände und ohne durchgehenden Boden",
+    "Zwei symmetrische 40-Fuß-Ladehälften (je 12,22 m), mittig über ein zentrales Gelenk auf einem gemeinsamen mittleren Drehgestell (Jakobsdrehgestell) verbunden",
+    "Drei niedrige zweiachsige Güterwagen-Drehgestelle (Bauart Y25, je 1,80 m Achsstand, 0,92 m Raddurchmesser): je eins an den Wagenenden und eins genau in der Mitte",
+    "Sichtbare Langträger mit seitlich angesetzten gelben/schwarzen klappbaren Container-Aufsetzzapfen (8 feste, 12 klappbare Zapfen), Handbremsrad/Umstellhebeln und kleinen weißen Beschriftungstafeln",
+    "Hoch stehende Rangier-Haltegriffe, Rangiertritte, Puffer und Schraubenkupplung an beiden flachen Kopfstücken"
+  ],
+  "bauteile": [
+    {
+      "name": "wagenhaelfte_a_und_b",
+      "beschreibung": "Zwei spiegelbildliche, offene Stahl-Flachrahmen (je 12,22 m Ladelänge, 2,39 m Breite, 1,15 m Ladehöhe) aus zwei äußeren Langträgern mit Quertraversen, Druckluft-Bremsanlage darunter und 20 Container-Aufsetzzapfen (8 feste, 12 klappbare) für 20'-, 30'- und 40'-Container. An beiden äußeren Kopfstücken sitzen UIC-Puffer (1,03 m Höhe, 1,75 m Abstand), Zughaken (150 t), Rangiertritte und senkrechte Rangierer-Haltestangen",
+      "beweglich": "die beiden Wagenhälften knicken im zentralen Gelenk über dem Mitteldrehgestell zueinander ab",
+      "grenzen": "Kurvenradius bis 75 m (Einzelwagen) / 150 m (Zugverband)"
+    },
+    {
+      "name": "drehgestelle_y25_drei_stueck",
+      "beschreibung": "Drei zweiachsige Standard-Güterwagendrehgestelle (zwei äußere im Abstand 2,18 m vom Kopfstück und ein zentrales Gelenk-/Jakobsdrehgestell genau zwischen beiden Hälften, Drehzapfenabstand je 10,395 m, Achsstand 1,80 m, Raddurchmesser 0,92 m, Normalspur 1,435 m)",
+      "beweglich": "Drehgestelle drehen um ihre Hochachse, alle 6 Radsätze drehen um die Querachse",
+      "grenzen": "geführt auf Normalspur 1,435 m, Tempo bis 100 km/h (S) / 120 km/h (ss)"
+    },
+    {
+      "name": "containerzapfen_klappbar",
+      "beschreibung": "8 feste und 12 klappbare Container-Aufsetzzapfen (Spigots) entlang der Außenlangträger, die je nach Kombination (4 × 20', 2 × 40', 2 × 30') auf- oder umgeklappt werden",
+      "beweglich": "klappen um 90 Grad auf/zu (im Spiel optional statisch nach Beladung)",
+      "grenzen": "0 oder 90 Grad"
+    }
+  ],
+  "pflichtpunkte": [
+    "kupplung_vorn",
+    "kupplung_hinten",
+    "drehpunkt_gelenk_mitte",
+    "ladeplatz_20ft_1",
+    "ladeplatz_20ft_2",
+    "ladeplatz_20ft_3",
+    "ladeplatz_20ft_4",
+    "ladeplatz_40ft_a",
+    "ladeplatz_40ft_b",
+    "schlusssignal_halter_vorn",
+    "schlusssignal_halter_hinten"
+  ],
+  "farben": "Typisch Anthrazitgrau, Schwarz, Oxidbraun oder Dunkelblau (je nach Vermieter: Ermewa meist Schwarz/Anthrazit oder Dunkelblau, VTG/Wascosa auch Oxidbraun, Grün oder Orange); klappbare Containerzapfen und Umstellhebel häufig gelb/rot abgesetzt; weiße UIC-Anschriften und gelbe Lastgrenzraster am Langträger",
+  "varianten": [
+    "Einteiliger 80-Fuß-Tragwagen Sggns (25,9 m lang, vierachsig ohne Mittelgelenk, geringere Nutzlast für leichtere Container)",
+    "90-Fuß-Gelenktragwagen Sggmrs (etwas länger, auch für 45-Fuß-Container und 13,6-m-Wechselbrücken, bis 106 t Nutzlast)",
+    "Sechsachsiger Taschenwagen Sdggmrss (33,9–34,0 m lang, mit tiefen Radtaschen auf 0,27 m Höhe für kranbare Sattelauflieger)",
+    "Beladungszustände im Spiel (getrennte Ladung): leer, 2 × 40', 4 × 20', 1 × 40' + 2 × 20' oder teilbeladen"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite_draufsicht_masszeichnung_und_ladeplan",
+      "link": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf"
+    },
+    {
+      "blick": "fotosammlung_sggrss",
+      "link": "https://commons.wikimedia.org/wiki/Category:UIC_class_Sggrss_railway_wagons"
+    }
+  ],
+  "fehlt": [
+    "Exakte Gesamthöhe bis Oberkante der senkrechten Rangierer-Haltestangen an den Kopfstücken (in der Maßzeichnung S. 2 nicht bemaßt; Ladehöhe 1,15–1,17 m ist belegt)",
+    "Exakte Profilhöhe der Außenlangträger in Wagenmitte (Fischbauch-Profil optisch auf S. 2 sichtbar, aber nicht in mm bemaßt)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 26.39 m (Rahmen 25.15 m), ladelaenge = 2 x 12.22 m, breite = 2.39 m",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2 Maßzeichnung direkt geöffnet: 26390 mm, 25150 mm, 2 × 12220 mm, 2390 mm)"
+    },
+    {
+      "wert": "ladehoehe = 1.15 m (max. 1.17 m), pufferhoehe = 1.03 m",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 1 & 2 direkt geöffnet: 1150 mm / 1170 mm max / 1030 mm)"
+    },
+    {
+      "wert": "drehzapfenabstand = 10.395 m, drehgestell_achsstand = 1.8 m, raddurchmesser = 0.92 m",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2 Maßzeichnung direkt geöffnet: 10395 mm, 1800 mm, Ø 920 mm)"
+    },
+    {
+      "wert": "gewicht_leer = 26.6 t, zuladung_max = 108.8 t (S), gesamtgewicht_max = 135 t",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 1 & 2 direkt geöffnet)"
+    },
+    {
+      "wert": "bogenradius = 75 m (einzeln) / 150 m (Zugverband), 8 feste + 12 klappbare Containerzapfen",
+      "quelle": "https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 1 & 2 direkt geöffnet)"
+    }
+  ]
+}
