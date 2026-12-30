@@ -44,6 +44,9 @@ public partial class Werkbild : Node3D
     {
         _haupt = haupt;
         _karte = haupt.Karte;
+        // Alle Zeichen der Bodenschrift einmal vorab, tief unter der Karte. Sonst wächst der Zeichenvorrat der Schrift mit jedem neuen Wort,
+        // und aus der Ferne sieht ein Buchstabe danach einen Bildpunkt anders aus: Rückgängig wäre im Bild nicht mehr genau
+        AddChild(Bodenschrift("ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜabcdefghijklmnopqrstuvwxyzäöüß0123456789 ·×,.-–()²:!", new Vector3(0, -500, 0), Vector2.Down, 1f, Colors.White));
     }
 
     public void SchalteContainer()
@@ -390,6 +393,8 @@ public partial class Werkbild : Node3D
                 {
                     float w0 = Mathf.Max(anfang, wp), w1 = Mathf.Min(anfang + strich, wq);
                     if (w1 - w0 < 0.01f) continue;
+                    // Schneidet das Ende des Stücks einen Strich auf weniger als die Hälfte, entfällt er: Vor einer Kreuzung liegt kein Krümel
+                    if (Mathf.Min(anfang + strich, verlauf[^1].Weg) - Mathf.Max(anfang, verlauf[0].Weg) < strich / 2) continue;
                     float t0 = (w0 - wp) / (wq - wp), t1 = (w1 - wp) / (wq - wp);
                     Vector2 o0 = p.Lerp(q, t0), o1 = p.Lerp(q, t1), l0 = Links(rp.Lerp(rq, t0).Normalized()), l1 = Links(rp.Lerp(rq, t1).Normalized());
                     netz.Viereck(Auf(boden, o0 + l0 * von), Auf(boden, o0 + l0 * bis), Auf(boden, o1 + l1 * bis), Auf(boden, o1 + l1 * von), farbe, Vector3.Up);
@@ -426,8 +431,12 @@ public partial class Werkbild : Node3D
                 fein.Add((verlauf[i].Ort.Lerp(verlauf[i + 1].Ort, t / 3f), verlauf[i].Richtung.Lerp(verlauf[i + 1].Richtung, t / 3f).Normalized(), Mathf.Lerp(verlauf[i].Weg, verlauf[i + 1].Weg, t / 3f)));
         fein.Add(verlauf[^1]);
         float rand = Stueck.Rand(s.Typ) / 1000f;
-        Band(farbe, boden, verlauf, halb - rand - 0.15f, halb - rand, Weiss);
-        Band(farbe, boden, verlauf, -halb + rand, -halb + rand + 0.15f, Weiss);
+        // Bleibt zwischen zwei Kreuzungen nur ein Stummel, hat er keine eigenen Randlinien: Sie wären Krümel im Belag
+        if (verlauf[^1].Weg - verlauf[0].Weg >= 2.5f)
+        {
+            Band(farbe, boden, verlauf, halb - rand - 0.15f, halb - rand, Weiss);
+            Band(farbe, boden, verlauf, -halb + rand, -halb + rand + 0.15f, Weiss);
+        }
         // Zwischen zwei Kreuzungen, die zu einer Form gehören, liegt nur Belag: keine Mittelstriche, keine Pfeile, keine Haltelinien
         bool innen = z.Form.IstInnen(s);
         switch (innen ? 0 : s.Typ)

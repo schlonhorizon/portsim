@@ -20,9 +20,9 @@ klick 780 520
 klick 820 520
 klick 820 460
 werkzeug parkplatz
-klick 780 440
-klick 820 440
-klick 820 400
+klick 1060 590
+klick 1160 590
+klick 1160 650
 werkzeug mobilkran
 klick 860 335
 werkzeug greiferkran
