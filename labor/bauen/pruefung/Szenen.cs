@@ -161,7 +161,7 @@ internal static class Szenen
             Soll(teile.Mangel.Length == 0 && teile.Reihen >= 6 && teile.Gassen.Count >= 2, $"Szene 2: Das Lager hat sich nicht mit Reihen gefüllt ({teile.Kurz})");
             // Alles, was das Lager mitbringt, liegt innerhalb seiner Umrisse
             bool innen = teile.Gassen.All(g => g.V0 >= 0 && g.V1 <= lager.Tiefe) && teile.Bloecke.All(b => b.V0 >= Inhalt.Lagerrand / 2 && b.V0 + b.Reihen * teile.SchrittV <= lager.Tiefe)
-                && teile.U0 >= Inhalt.Lagerkopf / 2 && teile.U0 + teile.Plaetze * teile.SchrittU <= lager.Laenge;
+                && teile.U0 >= Inhalt.Lagerrand && teile.U0 + teile.Plaetze * teile.SchrittU <= lager.Laenge;
             Soll(innen, "Szene 2: Reihen oder Gassen ragen über die Umrisse des Lagers");
             Soll(Regeln.Maengel(karte, bau.Jetzt, lager.Id).Count == 0, "Szene 2: Dem Lager fehlt etwas, obwohl es auf dem Terminal liegt");
             // Dasselbe Lager woanders hat dieselbe Einteilung: Sie hängt nicht an der Umgebung
@@ -234,7 +234,34 @@ internal static class Szenen
             Soll(gleich, "Szene 4: Nach dem Abreißen ist das Ufer nicht wie vorher");
         }
 
-        Console.WriteLine($"szenen: Leons vier Szenen nachgerechnet, {_fehler} Fehler");
+        // Ein Lager, das größer gezogen wird: Was steht, bleibt stehen, Neues kommt hinten dazu (R21, Regel 21)
+        foreach (var art in new[] { Rechteckart.Containerlager, Rechteckart.Parkplatz })
+        {
+            List<int> Reihen(Einteilung e) => e.Bloecke.SelectMany(b => Enumerable.Range(0, b.Reihen).Select(i => b.V0 + i * e.SchrittV)).ToList();
+            var davor = new List<int>();
+            int u0 = -1, plaetze = 0;
+            for (int tiefe = 10_000; tiefe <= 260_000; tiefe += 250)
+            {
+                var teile = Inhalt.Teile(art, 120_000, tiefe);
+                var reihen = Reihen(teile);
+                Soll(reihen.Count >= davor.Count && davor.SequenceEqual(reihen.Take(davor.Count)), $"{art} mit {tiefe} mm Tiefe: Reihen sind gesprungen");
+                Soll(teile.Bloecke.All(b => b.V0 + b.Reihen * teile.SchrittV <= tiefe) && teile.Gassen.All(g => g.V0 >= 0 && g.V1 <= tiefe), $"{art} mit {tiefe} mm Tiefe: etwas ragt hinaus");
+                // Jede Reihe liegt höchstens drei Reihen von einer Gasse des Lagers entfernt
+                if (art == Rechteckart.Containerlager)
+                    Soll(reihen.All(v => teile.Gassen.Any(g => (v >= g.V1 ? v - g.V1 : g.V0 - v - teile.PlatzV) < Inhalt.ReihenJeSeite * teile.SchrittV)), $"Lager mit {tiefe} mm Tiefe: eine Reihe ist von keiner Gasse aus erreichbar");
+                davor = reihen;
+            }
+            for (int laenge = 5_000; laenge <= 300_000; laenge += 250)
+            {
+                var teile = Inhalt.Teile(art, laenge, 60_000);
+                if (teile.Plaetze == 0) continue;
+                Soll(u0 < 0 || (teile.U0 == u0 && teile.Plaetze >= plaetze), $"{art} mit {laenge} mm Länge: Plätze sind gesprungen");
+                Soll(teile.U0 + teile.Plaetze * teile.SchrittU - (teile.SchrittU - teile.PlatzU) <= laenge, $"{art} mit {laenge} mm Länge: ein Platz ragt hinaus");
+                u0 = teile.U0;
+                plaetze = teile.Plaetze;
+            }
+        }
+        Console.WriteLine($"szenen: Leons vier Szenen nachgerechnet, Lager beim Größerziehen geprüft, {_fehler} Fehler");
         return _fehler;
     }
 }

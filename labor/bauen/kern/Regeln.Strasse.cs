@@ -19,7 +19,7 @@ public static partial class Regeln
         if (form.Von.Bis(form.Nach) < 2_000) return l.Nein("Die Straße ist kürzer als 2 m. Zieh sie etwas weiter.", form.Nach);
         int halb = Stueck.Breite(typ) / 2;
         var pts = Abtasten(form, 1_000, 3000);
-        if (!FormGeht(l, form, halb, pts)) return null;
+        if (!FormGeht(l, form, typ, pts)) return null;
         int n = pts.Length - 1;
 
         Halt anfang = Andocken(z, form.Von, 0), ende = Andocken(z, form.Nach, Bogen.Ganz);
@@ -154,8 +154,8 @@ public static partial class Regeln
         return pts;
     }
 
-    /// <summary>Liegt die Linie auf der Karte, und ist keine Kurve enger, als die Straße breit ist?</summary>
-    private static bool FormGeht(Lauf l, Bogen form, int halb, P[] pts)
+    /// <summary>Liegt die Linie auf der Karte, und ist keine Kurve enger als der kleinste Halbmesser der Straßenart?</summary>
+    private static bool FormGeht(Lauf l, Bogen form, Strassentyp typ, P[] pts)
     {
         foreach (P p in pts)
             if (!l.Karte.Innen(p)) { l.Nein("Hier endet die Karte.", p); return false; }
@@ -168,7 +168,11 @@ public static partial class Regeln
             if (kreuz == 0) continue;
             // Radius des Kreises durch drei Punkte
             Int128 radius = (Int128)a.Bis(b) * b.Bis(c) * a.Bis(c) / (2 * kreuz);
-            if (radius < halb + 1_000) { l.Nein($"Die Kurve ist hier zu eng für diese Straße. Zieh den Bogen weiter.", b); return false; }
+            if (radius < Stueck.Radius(typ))
+            {
+                l.Nein($"Die Kurve ist hier enger als {Stueck.Radius(typ) / 1000} m, hat nur {Inhalt.Meter((long)radius)} m Halbmesser. Zieh den Bogen weiter.", b);
+                return false;
+            }
         }
         return true;
     }
@@ -302,7 +306,7 @@ public static partial class Regeln
         var neu = s with { Typ = typ };
         var z2 = z.Mit(neu);
         var pts = Abtasten(neu.Form.Ausschnitt(neu.T0, neu.T1), 1_000, 3000);
-        if (!FormGeht(l, neu.Form.Ausschnitt(neu.T0, neu.T1), neu.Halbe, pts)) return null;
+        if (!FormGeht(l, neu.Form.Ausschnitt(neu.T0, neu.T1), neu.Typ, pts)) return null;
         if (!Koerperfrei(l, z2, [id]) || !Ueberlagert(l, z2, [id])) return null;
         z2 = Aufraeumen(z2, s.Von);
         z2 = Aufraeumen(z2, s.Nach);
@@ -335,7 +339,7 @@ public static partial class Regeln
             if (a.Bis(b) < 2_000 && !(von && nach)) return l.Nein("Die Straße würde kürzer als 2 m. Reiß sie stattdessen ab.", ort, s.Id);
             z2 = z2.Mit(new Stueck(s.Id, s.Von, s.Nach, s.Typ, z2.NaechsteKurve, form, 0, Bogen.Ganz));
             neue.Add(s.Id);
-            if (!FormGeht(l, form, s.Halbe, Abtasten(form, 1_000, 3000))) return null;
+            if (!FormGeht(l, form, s.Typ, Abtasten(form, 1_000, 3000))) return null;
         }
         if (!l.Karte.Innen(ort)) return l.Nein("Hier endet die Karte.", ort);
         foreach (int n in neue)
@@ -354,7 +358,7 @@ public static partial class Regeln
         // Liegt der Leitpunkt fast auf der Verbindung, ist die Straße wieder gerade
         if (Zahl.AbstandZurStrecke(von, nach, leitpunkt) < 300) form = Bogen.Strecke(von, nach);
         var z2 = z.Mit(new Stueck(s.Id, s.Von, s.Nach, s.Typ, z.NaechsteKurve, form, 0, Bogen.Ganz));
-        if (!FormGeht(l, form, s.Halbe, Abtasten(form, 1_000, 3000))) return null;
+        if (!FormGeht(l, form, s.Typ, Abtasten(form, 1_000, 3000))) return null;
         if (!Standfest(l, z2, z2.Stuecke[id], true)) return null;
         if (!Koerperfrei(l, z2, [id]) || !Ueberlagert(l, z2, [id])) return null;
         l.Hinweis = $"{Inhalt.Meter(Inhalt.Laenge(z2.Stuecke[id], z2))} m";

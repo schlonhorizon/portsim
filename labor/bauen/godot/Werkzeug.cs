@@ -33,6 +33,8 @@ public partial class Werkzeug : Node3D
     /// <summary>Der Text am Zeiger: was entsteht, oder warum es nicht geht.</summary>
     public string Zeigertext { get; private set; } = "";
     public bool ZeigertextRot { get; private set; }
+    /// <summary>Es wird gebaut, aber dem Bauwerk fehlt etwas für den Betrieb.</summary>
+    public bool ZeigertextGelb { get; private set; }
     /// <summary>Wo der Zeiger auf der Karte steht.</summary>
     public Vector3 Zeigerort { get; private set; }
     public bool ZeigerAufKarte { get; private set; }
@@ -46,7 +48,9 @@ public partial class Werkzeug : Node3D
     private bool _skript, _schmutzig = true;
     private P _roh, _ziel;
     private P? _fang;
-    private (P Von, P Nach)? _hilfslinie;
+    /// <summary>Höchstens zwei: eine für die Richtung, eine quer dazu für die Länge.</summary>
+    private readonly List<(P Von, P Nach)> _hilfslinien = new();
+    private bool _flucht;
 
     // Zustand des Werkzeugs
     private readonly List<P> _punkte = new();
@@ -55,6 +59,8 @@ public partial class Werkzeug : Node3D
     private int _traegt;
     private P _griff;
     private int _drehung;
+    /// <summary>Beim Aufnehmen einer Fläche: Ist sie an einer hinteren Kante gefasst, wird sie dort größer oder kleiner gezogen.</summary>
+    private bool _ziehtLaenge, _ziehtTiefe;
     private Befehl? _befehl;
     private Plan? _plan;
     private (P Ort, double Bis)? _stoerung;
@@ -69,10 +75,11 @@ public partial class Werkzeug : Node3D
     private static readonly (string Name, Color Farbe, float Lage, bool Durch)[] Stile =
     [
         ("neu", new Color(0.35f, 0.78f, 1f, 0.26f), 6, false),
+        ("hinweis", new Color(1f, 0.80f, 0.15f, 0.30f), 6, false),
         ("fuellung", new Color(0.95f, 0.85f, 0.55f, 0.18f), 5, false),
         ("becken", new Color(0.15f, 0.45f, 0.85f, 0.20f), 5, false),
-        ("wahl", new Color(1f, 1f, 1f, 0.30f), 6, false),
-        ("zeigen", new Color(1f, 1f, 1f, 0.16f), 6, false),
+        ("wahl", new Color(1f, 1f, 1f, 0.92f), 8, false),
+        ("zeigen", new Color(1f, 1f, 1f, 0.14f), 6, false),
         ("weg", new Color(1f, 0.16f, 0.10f, 0.50f), 7, false),
         ("schlecht", new Color(1f, 0.20f, 0.12f, 0.50f), 7, false),
         ("schuld", new Color(1f, 0.55f, 0.05f, 0.50f), 7, false),
@@ -137,6 +144,14 @@ public partial class Werkzeug : Node3D
         _roh = Lage.Mm(welt);
         _schmutzig = true;
         _ruhe = 0;
+    }
+
+    /// <summary>Der Zeiger ist nicht über der Karte. Für Bilder ohne Vorschau.</summary>
+    public void ZeigerWeg()
+    {
+        _skript = true;
+        ZeigerAufKarte = false;
+        _schmutzig = true;
     }
 
     public void Waehle(int id)
@@ -328,36 +343,60 @@ public partial class Werkzeug : Node3D
     // ------------------------------------------------------------------ Einrasten
 
     private bool OhneRaster => Frei || (!_skript && Input.IsKeyPressed(Key.Shift));
-    /// <summary>Wie nah der Zeiger sein muss, damit er einrastet. Von weit oben mehr, damit man trifft.</summary>
-    private int Fangweite => (int)Mathf.Clamp(_haupt.Kamera.Abstand * 14, 1_500, 9_000);
+
+    /// <summary>Wie viele Meter ein Bildpunkt am Blickpunkt der Kamera breit ist.</summary>
+    private float JePixel => 2 * _haupt.Kamera.Abstand * Mathf.Tan(Mathf.DegToRad(_haupt.Kamera.Fov / 2)) / Mathf.Max(1, GetViewport().GetVisibleRect().Size.Y);
+
+    /// <summary>
+    /// Fangabstand in Millimetern: so viele Bildpunkte um den Zeiger, aber nie mehr als die Grenze in Metern.
+    /// Weit herausgezoomt wird das Fangen deshalb nicht grober (R21, Abschnitt 5, und R22, W6).
+    /// </summary>
+    private int Fang(float pixel, int hoechstens) => (int)Mathf.Clamp(pixel * JePixel * 1000, 1_000, hoechstens);
+
+    /// <summary>Fangabstand für Ecken, Kanten und Krane: 12 Bildpunkte, höchstens 8 m.</summary>
+    private int Fangweite => Fang(12, 8_000);
 
     private static Vector2 D(P p) => new(p.X, p.Y);
     private static P Mm(Vector2 v) => new(Mathf.RoundToInt(v.X), Mathf.RoundToInt(v.Y));
 
+    /// <summary>Woran der Zeiger zuletzt eingerastet war. Losgelassen wird erst beim Anderthalbfachen des Fangabstands, damit nichts flackert.</summary>
+    private P? _gehalten;
+    private int Abstand(P kandidat, P roh) => kandidat == _gehalten ? kandidat.Bis(roh) * 2 / 3 : kandidat.Bis(roh);
+
     /// <summary>
-    /// Macht aus der Zeigerstelle die Stelle, die gilt. Rastet der Reihe nach ein: an einem Knoten, an einer Ecke, auf einer Straße,
-    /// in einem runden Winkel zur Bezugsrichtung. Höchstens eine Hilfslinie entsteht, und nur, solange der Winkel einrastet.
+    /// Macht aus der Zeigerstelle die Stelle, die gilt. Fester Rang: Knoten, Ecke, Kante oder Straße, dann Winkel und Länge.
+    /// Es gewinnt die höchste Stufe im Fangabstand, nicht der nächste Treffer. Gemessen wird immer vom echten Zeiger.
+    /// Winkel und Länge wechseln nie das Ziel: Ist eine Straße getroffen, bleibt es diese Straße.
     /// </summary>
-    private P Raste(P roh, P? von, Vector2? richtung, bool strassen, bool ecken)
+    /// <param name="grad">Wie nah am glatten Winkel die Richtung einrastet. Bei Straßen 2 Grad, sonst 3.</param>
+    private P Raste(P roh, P? von, Vector2? richtung, bool strassen, bool ecken, float grad = 3)
     {
         _fang = null;
-        _hilfslinie = null;
-        if (OhneRaster) return roh;
+        _hilfslinien.Clear();
+        _flucht = false;
+        P ziel = Suche(roh, von, richtung, strassen, ecken, grad);
+        _gehalten = _fang;
+        return ziel;
+    }
+
+    private P Suche(P roh, P? von, Vector2? richtung, bool strassen, bool ecken, float grad)
+    {
         var z = Bau.Jetzt;
-        int weite = Fangweite;
-        if (strassen)
+        if (strassen && !Frei)
         {
+            // Ein Knoten ist getroffen ab 16 Bildpunkten, nie mehr als 6 m
             Knoten? naechster = null;
-            int bester = weite;
+            int bester = Math.Max(1_500, Fang(16, 6_000));
             foreach (var k in z.Knoten.Values)
-                if (k.Ort.Bis(roh) < bester) { bester = k.Ort.Bis(roh); naechster = k; }
+                if (Abstand(k.Ort, roh) < bester) { bester = Abstand(k.Ort, roh); naechster = k; }
             if (naechster != null) { _fang = naechster.Ort; return naechster.Ort; }
         }
-        if (ecken)
+        if (ecken && !OhneRaster)
         {
+            int weite = Fangweite;
             P? ecke = null;
             int bester = weite;
-            void Pruefe(P p) { if (p.Bis(roh) < bester) { bester = p.Bis(roh); ecke = p; } }
+            void Pruefe(P p) { if (Abstand(p, roh) < bester) { bester = Abstand(p, roh); ecke = p; } }
             foreach (var kai in z.Kais.Values) foreach (var p in kai.Punkte) Pruefe(p);
             foreach (var t in z.Terminals.Values) foreach (var p in t.Punkte) Pruefe(p);
             foreach (var r in z.Rechtecke.Values) foreach (var p in r.Ecken) Pruefe(p);
@@ -374,48 +413,71 @@ public partial class Werkzeug : Node3D
             foreach (var t in z.Terminals.Values) for (int i = 0; i < t.Punkte.Length; i++) Kante(t.Punkte[i], t.Punkte[(i + 1) % t.Punkte.Length]);
             if (ecke is { } k2) { _fang = k2; return k2; }
         }
-        if (strassen)
+        if (strassen && !Frei)
         {
-            Stueck? stueck = null;
+            // Eine Straße ist getroffen, wenn der Zeiger auf ihrer Fahrbahn steht oder höchstens 12 Bildpunkte daneben, nie mehr als 4 m
+            int neben = Fang(12, 4_000);
+            Stueck? stueck = null, zweites = null;
             P auf = default;
-            int bester = int.MaxValue;
+            int bester = int.MaxValue, zweitbester = int.MaxValue;
             foreach (var s in z.Stuecke.Values)
             {
-                if (!Rahmen.Um(Inhalt.Linie(s, z)).Weiter(s.Halbe + weite).Enthaelt(roh)) continue;
+                if (!Rahmen.Um(Inhalt.Linie(s, z)).Weiter(s.Halbe + neben).Enthaelt(roh)) continue;
                 P q = Inhalt.Naechster(s, z, roh, out _, out int d);
-                if (d <= s.Halbe + weite / 3 && d < bester) { bester = d; stueck = s; auf = q; }
+                int daneben = Math.Max(0, d - s.Halbe);
+                if (daneben > neben) continue;
+                // Steht der Zeiger auf einer Fahrbahn, gewinnt sie. Sonst die nähere
+                int rang = daneben == 0 ? d - 1_000_000 : daneben;
+                if (rang < bester) { zweitbester = bester; zweites = stueck; bester = rang; stueck = s; auf = q; }
+                else if (rang < zweitbester) { zweitbester = rang; zweites = s; }
             }
+            // Zwei Straßen fast gleich weit weg, der Zeiger auf keiner: Dann rastet nichts ein, bis er näher an einer ist
+            if (stueck != null && zweites != null && bester >= 0 && zweitbester - bester < 1_000 && zweites.Von != stueck.Von && zweites.Nach != stueck.Nach && zweites.Von != stueck.Nach && zweites.Nach != stueck.Von)
+                stueck = null;
             if (stueck != null)
             {
-                // Kommt die neue Straße fast im rechten Winkel an, dann genau im rechten Winkel
-                if (von is { } start && stueck.Form.Gerade)
+                // Kommt die neue Straße fast im rechten Winkel an, dann genau im rechten Winkel, aber nur auf derselben Straße und höchstens 3 m weiter
+                if (!OhneRaster && von is { } start && stueck.Form.Gerade)
                 {
                     P a = z.Knoten[stueck.Von].Ort, b = z.Knoten[stueck.Nach].Ort;
                     P lot = Zahl.AufStrecke(a, b, start, out int anteil);
-                    if (anteil is > 0 and < 65536 && lot.Bis(auf) < weite) auf = lot;
+                    if (anteil is > 0 and < 65536 && lot.Bis(auf) < 3_000) { auf = lot; _hilfslinien.Add((start, lot)); }
                 }
                 _fang = auf;
                 return auf;
             }
         }
+        if (OhneRaster) return roh;
         if (von is { } v && v != roh)
         {
             Vector2 weg = D(roh) - D(v);
             float lang = weg.Length();
             if (richtung is { } r)
             {
-                float winkel = r.AngleTo(weg), stufe = Mathf.Round(winkel / (Mathf.Pi / 12)) * (Mathf.Pi / 12);
-                if (Mathf.Abs(winkel - stufe) < Mathf.DegToRad(4))
+                // Glatte Winkel in Schritten von 15 Grad. Die Hilfe greift nur knapp, und nur, wenn das Ende dadurch höchstens 3 m wandert
+                float winkel = r.AngleTo(weg), stufe = Mathf.Round(winkel / (Mathf.Pi / 12)) * (Mathf.Pi / 12), neben = Mathf.Abs(winkel - stufe);
+                if (neben < Mathf.DegToRad(grad) && lang * Mathf.Sin(neben) <= 3_000)
                 {
                     Vector2 gerade = r.Rotated(stufe).Normalized();
                     float l = Mathf.Max(1000, Mathf.Round(lang / 1000) * 1000);
+                    // Flucht mit dem eigenen Anfang: Der Punkt rastet dort ein, wo die Linie quer zum Anfang zurückführt
+                    if (_punkte.Count >= 2 && _punkte[0] != v)
+                    {
+                        float flucht = (D(_punkte[0]) - D(v)).Dot(gerade);
+                        if (flucht > 2_000 && Mathf.Abs(flucht - lang) < Fangweite)
+                        {
+                            l = flucht;
+                            _flucht = true;
+                            _hilfslinien.Add((_punkte[0], Mm(D(v) + gerade * l)));
+                        }
+                    }
                     P ziel = Mm(D(v) + gerade * l);
-                    // Die Hilfslinie nur nahe am Zeiger
-                    _hilfslinie = (Mm(D(v) + gerade * Mathf.Max(0, l - 30_000)), Mm(D(v) + gerade * (l + 30_000)));
+                    // Die Hilfslinie läuft nur vom Zeiger bis zu dem Punkt, von dem sie kommt
+                    _hilfslinien.Insert(0, (v, ziel));
                     return ziel;
                 }
             }
-            return Mm(D(v) + weg / lang * (Mathf.Round(lang / 500) * 500));
+            return Mm(D(v) + weg / lang * Mathf.Max(1000, Mathf.Round(lang / 1000) * 1000));
         }
         return new P((int)Math.Round(roh.X / 100.0) * 100, (int)Math.Round(roh.Y / 100.0) * 100);
     }
@@ -524,6 +586,21 @@ public partial class Werkzeug : Node3D
         return platz;
     }
 
+    /// <summary>Eine Stelle im eigenen Maß des Rechtecks: u entlang der Vorderkante, v in die Tiefe, beide ab der ersten Ecke.</summary>
+    private static (int U, int V) Eigen(Rechteck r, P p)
+    {
+        P ab = p - r.Ort(0, 0);
+        return ((int)(ab.Mal(r.Richtung) / Rechteck.Eins), (int)(ab.Mal(r.Richtung.Links) / Rechteck.Eins));
+    }
+
+    /// <summary>Wo eine Fläche gefasst ist: an der hinteren Längskante, an der hinteren Querkante oder mittendrin.</summary>
+    private (bool Laenge, bool Tiefe) Kantengriff(Rechteck r, P p)
+    {
+        var (u, v) = Eigen(r, p);
+        int rand = Math.Min(Math.Max(3_000, Fangweite), Math.Min(r.Laenge, r.Tiefe) / 3);
+        return (u > r.Laenge - rand, v > r.Tiefe - rand);
+    }
+
     private static P Gedreht(P richtung, int grad)
     {
         var r = new Vector2(richtung.X, richtung.Y).Rotated(Mathf.DegToRad(grad));
@@ -550,7 +627,7 @@ public partial class Werkzeug : Node3D
                     break;
                 }
                 bool leit = Form == Strassenform.Kurve && _punkte.Count == 1;
-                _ziel = Raste(_roh, leit || Form == Strassenform.Gerade ? _punkte[^1] : null, Form == Strassenform.Bogen ? null : _bezug, !leit, false);
+                _ziel = Raste(_roh, leit || Form == Strassenform.Gerade ? _punkte[^1] : null, Form == Strassenform.Bogen ? null : _bezug, !leit, false, 2);
                 if (leit)
                 {
                     Anleitung = "Klick setzt den Leitpunkt: Dorthin biegt sich die Kurve.";
@@ -574,7 +651,7 @@ public partial class Werkzeug : Node3D
                 if (_punkte.Count == 0) { Anleitung = "Klick setzt den Anfang der Kaimauer."; break; }
                 bool schluss = _punkte.Count >= 2 && _roh.Bis(_punkte[^1]) < Fangweite;
                 var punkte = schluss ? _punkte.ToList() : _punkte.Append(_ziel).ToList();
-                if (schluss) { _ziel = _punkte[^1]; _fang = _ziel; _hilfslinie = null; }
+                if (schluss) { _ziel = _punkte[^1]; _fang = _ziel; _hilfslinien.Clear(); }
                 Anleitung = _punkte.Count == 1
                     ? "Klick setzt das Ende des ersten Abschnitts. Tab wechselt die Landseite."
                     : "Klick setzt eine weitere Ecke. Klick auf den letzten Punkt oder Eingabe baut die Mauer. Tab wechselt die Landseite.";
@@ -593,7 +670,7 @@ public partial class Werkzeug : Node3D
                 _ziel = Raste(_roh, _punkte.Count > 0 ? _punkte[^1] : null, richtung, false, true);
                 bool schluss = _punkte.Count >= 3 && (_ziel == _punkte[0] || _roh.Bis(_punkte[^1]) < Fangweite);
                 var punkte = schluss ? _punkte.ToList() : _punkte.Append(_ziel).ToList();
-                if (schluss && _ziel != _punkte[0]) { _ziel = _punkte[^1]; _fang = _ziel; _hilfslinie = null; }
+                if (schluss && _ziel != _punkte[0]) { _ziel = _punkte[^1]; _fang = _ziel; _hilfslinien.Clear(); }
                 Anleitung = _punkte.Count switch
                 {
                     0 => "Klick setzt die erste Ecke der Terminalfläche.",
@@ -681,6 +758,18 @@ public partial class Werkzeug : Node3D
                         _befehl = Befehl.Biegen(s.Id, Mm(mitte + (D(_roh) - mitte) * 2));
                         break;
                     }
+                    case Rechteck r when _ziehtLaenge || _ziehtTiefe:
+                    {
+                        // Die Vorderkante und die erste Ecke bleiben liegen. Reihen kommen hinten dazu, was steht, bleibt stehen
+                        var (u, v) = Eigen(r, _roh);
+                        int laenge = _ziehtLaenge ? Math.Max(4_000, OhneRaster ? u : (int)Math.Round(u / 500.0) * 500) : r.Laenge;
+                        int tiefe = _ziehtTiefe ? Math.Max(4_000, OhneRaster ? v : (int)Math.Round(v / 500.0) * 500) : r.Tiefe;
+                        P ecke = r.Ort(0, 0), laengs = r.Richtung, quer = r.Richtung.Links;
+                        P mitte = ecke + laengs.Bruch(laenge / 2, Rechteck.Eins) + quer.Bruch(tiefe / 2, Rechteck.Eins);
+                        Anleitung = "Klick setzt die Kante. Die Vorderkante bleibt liegen, was steht, bleibt stehen.";
+                        if (laenge != r.Laenge || tiefe != r.Tiefe) _befehl = Befehl.Legen(r.Id, mitte, r.Richtung, laenge, tiefe);
+                        break;
+                    }
                     case Rechteck r:
                     {
                         P um = _roh - _griff;
@@ -753,9 +842,11 @@ public partial class Werkzeug : Node3D
         _netze.Clear();
         _plan = null;
         _fang = null;
-        _hilfslinie = null;
+        _hilfslinien.Clear();
+        _flucht = false;
         Zeigertext = "";
         ZeigertextRot = false;
+        ZeigertextGelb = false;
         if (_bodenGezeigt) { _haupt.Grund.Vorschau(null, Rahmen.Leer); _bodenGezeigt = false; }
         _ruhe = 0;
         var z = Bau.Jetzt;
@@ -763,11 +854,11 @@ public partial class Werkzeug : Node3D
         var versuch = new List<P>();
         float versuchBreite = 1;
         bool versuchZu = false;
-        bool zeigt = ZeigerAufKarte && !Abgelenkt;
-        if (zeigt || _skript) Stelle(versuch, ref versuchBreite, ref versuchZu);
-        else Anleitung = "";
+        bool zeigt = _skript ? ZeigerAufKarte : ZeigerAufKarte && !Abgelenkt;
+        if (zeigt) Stelle(versuch, ref versuchBreite, ref versuchZu);
+        else { Anleitung = ""; _befehl = null; }
 
-        if (_befehl != null && (zeigt || _skript))
+        if (_befehl != null && zeigt)
         {
             _plan = Bau.Plane(_befehl);
             if (Art == Werkzeugart.Abreissen)
@@ -784,20 +875,29 @@ public partial class Werkzeug : Node3D
             {
                 var danach = _plan.Danach!;
                 _haupt.Werke.Vorschau(_plan);
+                // Drei Stufen (R21, Regel 6): frei ist blau, mit Hinweis gelb, unmöglich rot
+                ZeigertextGelb = _plan.Neu.Concat(_plan.Geaendert).Any(id => Regeln.Maengel(Karte, danach, id).Count > 0);
+                var alteKurven = z.Stuecke.Values.Select(s => s.Kurve).ToHashSet();
                 foreach (int id in _plan.Neu.Concat(_plan.Geaendert))
                 {
                     var w = danach.Finde(id)!;
-                    if (w is Knoten) continue;
-                    _haupt.Werke.Umriss(N("neu"), danach, w, Colors.White);
+                    // Eingefärbt ist nur, was neu entsteht. Ein Stück, das nur geteilt wird, bleibt, wie es aussieht
+                    if (w is Knoten || (w is Stueck teil && alteKurven.Contains(teil.Kurve) && _plan.Befehl.Art == BefehlArt.StrasseBauen)) continue;
+                    _haupt.Werke.Umriss(N(ZeigertextGelb ? "hinweis" : "neu"), danach, w, Colors.White);
                     if (w is Kai kai) _haupt.Werke.Bodenflaechen(N("fuellung"), N("becken"), kai);
                 }
-                // Wo das Neue anschließt, leuchtet es vor dem Klick
+                // Wo das Neue anschließt, leuchtet es vor dem Klick, und die getroffene Straße ist hervorgehoben
                 foreach (var p in _plan.Anschluesse)
                 {
                     Ring(N("fang"), p, 2.6f * Mathf.Max(1, mass), 1.7f * Mathf.Max(1, mass));
                     Ring(N("fang"), p, 0.7f * Mathf.Max(1, mass));
+                    if (z.Finde(Regeln.Treffer(z, p)) is Stueck partner) _haupt.Werke.Umriss(N("zeigen"), z, partner, Colors.White);
                 }
-                Zeigertext = _plan.Hinweis;
+                // Ein Straßenende ohne Anschluss bleibt offen: ein Ring ohne Füllung
+                if (_plan.Befehl.Art == BefehlArt.StrasseBauen)
+                    foreach (var ende in new[] { _punkte[0], _ziel })
+                        if (!_plan.Anschluesse.Any(p => p.Bis(ende) < 3_000)) Ring(N("punkt"), ende, 1.9f * Mathf.Max(1, mass), 1.45f * Mathf.Max(1, mass));
+                Zeigertext = _plan.Hinweis + Winkeltext();
             }
             if (!_plan.Geht)
             {
@@ -816,31 +916,56 @@ public partial class Werkzeug : Node3D
             if (versuch.Count >= 2 && zeigt) Strich(N("linie"), versuch, 0.35f * mass, versuchZu);
         }
 
-        if (zeigt || _skript)
+        if (zeigt)
         {
             // Was der Zeiger gerade trifft
             if (Art is Werkzeugart.Auswahl && Regeln.Treffer(z, _roh) is var unter and not 0 && unter != Gewaehlt) _haupt.Werke.Umriss(N("zeigen"), z, z.Finde(unter)!, Colors.White);
             if (Art is Werkzeugart.Verschieben && _traegt == 0 && Regeln.Treffer(z, _roh, true) is var greifbar and not 0)
             {
                 var w = z.Finde(greifbar)!;
-                _haupt.Werke.Umriss(N("wahl"), z, w, Colors.White);
-                Zeigertext = w switch { Knoten => "Knoten verschieben", Stueck => "Straße biegen", Kran => z.Name(greifbar) + " versetzen", _ => z.Name(greifbar) + " verschieben" };
+                _haupt.Werke.Umrandung(N("wahl"), z, w, 0.35f * Mathf.Max(1, mass));
+                Zeigertext = w switch
+                {
+                    Knoten => "Knoten verschieben",
+                    Stueck => "Straße biegen",
+                    Kran => z.Name(greifbar) + " versetzen",
+                    Rechteck r when Kantengriff(r, _roh) is { Laenge: true } or { Tiefe: true } => z.Name(greifbar) + " an dieser Kante größer oder kleiner ziehen",
+                    _ => z.Name(greifbar) + " verschieben",
+                };
             }
             // Gesetzte Punkte und die Stelle, die gilt
             foreach (var p in _punkte) Ring(N("punkt"), p, 0.55f * mass);
-            if (_fang is { } f && (_plan == null || !_plan.Anschluesse.Contains(f)))
+            if (_fang is { } f && (_plan == null || !_plan.Anschluesse.Any(p => p.Bis(f) < 3_000)))
             {
                 Ring(N("fang"), f, 1.5f * mass, 1.0f * mass);
                 Ring(N("fang"), f, 0.4f * mass);
+                if (Art == Werkzeugart.Strasse && _plan == null && z.Finde(Regeln.Treffer(z, f)) is Stueck partner)
+                {
+                    _haupt.Werke.Umriss(N("zeigen"), z, partner, Colors.White);
+                    if (Zeigertext.Length == 0) Zeigertext = "schließt hier an";
+                }
             }
-            else if (Art is not (Werkzeugart.Auswahl or Werkzeugart.Abreissen or Werkzeugart.Verschieben or Werkzeugart.Mobilkran or Werkzeugart.Greiferkran) && _fang == null)
+            else if (Art == Werkzeugart.Strasse && _plan == null && _fang == null) Ring(N("punkt"), _ziel, 1.9f * Mathf.Max(1, mass), 1.45f * Mathf.Max(1, mass));
+            else if (Art is not (Werkzeugart.Auswahl or Werkzeugart.Strasse or Werkzeugart.Abreissen or Werkzeugart.Verschieben or Werkzeugart.Mobilkran or Werkzeugart.Greiferkran) && _fang == null)
                 Ring(N("punkt"), _ziel, 0.35f * mass);
-            if (_hilfslinie is { } h) Strich(N("linie"), [h.Von, h.Nach], 0.12f * mass);
+            foreach (var h in _hilfslinien.Take(2)) Strich(N("linie"), [h.Von, h.Nach], 0.12f * mass);
+            if (_flucht && !ZeigertextRot) Zeigertext += (Zeigertext.Length > 0 ? " · " : "") + "in Flucht mit dem Anfang";
         }
-        if (Gewaehlt != 0 && z.Finde(Gewaehlt) is { } gewaehlt) _haupt.Werke.Umriss(N("wahl"), z, gewaehlt, Colors.White);
+        if (Gewaehlt != 0 && z.Finde(Gewaehlt) is { } gewaehlt) _haupt.Werke.Umrandung(N("wahl"), z, gewaehlt, 0.35f * Mathf.Max(1, mass));
         if (_stoerung is { } s) Marke(s.Ort, mass);
 
         foreach (var (name, bild) in _bilder) bild.Mesh = _netze.TryGetValue(name, out var netz) ? netz.Baue(bild.MaterialOverride) : null;
+    }
+
+    /// <summary>Der Winkel der neuen Straße zu der, an der sie beginnt. Glatt heißt genau: „90°“ steht nur da, wenn es stimmt.</summary>
+    private string Winkeltext()
+    {
+        if (Art != Werkzeugart.Strasse || _bezug is not { } bezug || _punkte.Count == 0 || Strassenbogen(_punkte[0], _ziel) is not { } form) return "";
+        var r = form.Richtung(0);
+        float grad = Mathf.Abs(Mathf.RadToDeg(bezug.AngleTo(new Vector2(r.X, r.Y))));
+        if (grad > 90) grad = 180 - grad;
+        float rund = Mathf.Round(grad);
+        return Mathf.Abs(grad - rund) < 0.02f ? $" · {rund:0}°" : $" · {grad:0.0}°".Replace('.', ',');
     }
 
     /// <summary>Die Stelle, an der es klemmt: ein roter Ring mit Kreuz.</summary>
@@ -942,6 +1067,7 @@ public partial class Werkzeug : Node3D
                     _traegt = Regeln.Treffer(z, _roh, true);
                     _griff = _roh;
                     _drehung = 0;
+                    (_ziehtLaenge, _ziehtTiefe) = z.Finde(_traegt) is Rechteck gefasst ? Kantengriff(gefasst, _roh) : (false, false);
                 }
                 else if (_befehl == null) _traegt = 0;
                 else if (Gib()) _traegt = 0;

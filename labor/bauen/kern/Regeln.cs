@@ -253,9 +253,11 @@ public static partial class Regeln
         if (r.Laenge < 4_000 || r.Tiefe < 4_000) return l.Nein("Das ist kleiner als 4 × 4 m. Zieh die Fläche weiter auf.", r.Mitte);
         if (r.Laenge > 600_000 || r.Tiefe > 600_000) return l.Nein("Eine Fläche ist höchstens 600 m lang und tief.", r.Mitte);
         if (!AufDerKarte(l, r.Ecken)) return null;
+        // Unter der Mindestgröße entsteht nichts, und die Meldung nennt das fehlende Maß (R21, Abschnitt 4)
+        var teile = Inhalt.Teile(r);
+        if (teile.Mangel.Length > 0) return l.Nein(teile.Mangel + " Zieh die Fläche weiter auf.", r.Mitte);
         var z2 = z.Mit(r);
         if (!Standfest(l, z2, r, true) || !Koerperfrei(l, z2, [r.Id])) return null;
-        var teile = Inhalt.Teile(r);
         l.Hinweis = $"{Inhalt.Meter(r.Laenge)} × {Inhalt.Meter(r.Tiefe)} m · {teile.Kurz}";
         var fehlt = Maengel(l.Karte, z2, r.Id);
         if (fehlt.Count > 0) l.Hinweis += "\nWird gebaut, aber: " + string.Join(" ", fehlt);

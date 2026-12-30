@@ -41,7 +41,7 @@ public sealed class Einteilung
 /// <summary>Alles, was sich aus einem Bauwerk allein ableiten lässt.</summary>
 public static class Inhalt
 {
-    public const int ContainerLang = 12_192, ContainerBreit = 2_438, Gasse = 14_000, Lagerrand = 1_000, Lagerkopf = 5_000;
+    public const int ContainerLang = 12_192, ContainerBreit = 2_438, Gasse = 14_000, Lagerrand = 500;
     public const int ParkLang = 17_000, ParkBreit = 4_000;
     public const int Haldenwand = 600, Ladezone = 10_000;
 
@@ -187,94 +187,93 @@ public static class Inhalt
         return (mm < 0 ? "-" : "") + (zehntel / 10) + (zehntel % 10 != 0 ? "," + zehntel % 10 : "");
     }
 
+    /// <summary>Reihen, die ein Reach Stacker von einer Gasse aus erreicht (R21, Abschnitt 4, und R02).</summary>
+    public const int ReihenJeSeite = 3;
+
     /// <summary>
-    /// Reihen von 40-Fuß-Plätzen längs, dazwischen Gassen für Reach Stacker. Am Rand stehen höchstens zwei Reihen an einer Gasse,
-    /// innen vier zwischen zwei Gassen: Ein Reach Stacker greift nur über eine Reihe hinweg.
+    /// Reihen von 40-Fuß-Plätzen parallel zur Vorderkante. Der Aufbau ist immer gleich und beginnt an der Vorderkante:
+    /// Gasse, drei Reihen, drei Reihen, Gasse, drei Reihen und so weiter. Jede Reihe steht höchstens drei Reihen von einer Gasse entfernt.
+    /// Wird das Lager tiefer oder länger, kommt hinten etwas dazu. Was steht, bleibt stehen (R21, Abschnitt 4).
     /// </summary>
     private static Einteilung Lager(int laenge, int tiefe)
     {
         const int schrittU = ContainerLang + 400, schrittV = ContainerBreit + 300;
-        int plaetze = Math.Max(0, (laenge - 2 * Lagerkopf + 400) / schrittU);
-        int besteReihen = 0, besteGassen = 0;
-        for (int gassen = 1; gassen <= 60; gassen++)
+        int plaetze = Math.Max(0, (laenge - 2 * Lagerrand + 400) / schrittU);
+        int v = Lagerrand, ende = tiefe - Lagerrand, reihen = 0;
+        var bloecke = new List<Block>();
+        var gassen = new List<Streifen>();
+        if (ende - v >= Gasse + ContainerBreit && plaetze > 0)
         {
-            int platz = tiefe - 2 * Lagerrand - gassen * Gasse;
-            if (platz < schrittV) break;
-            int reihen = Math.Min(4 * gassen, platz / schrittV);
-            if (reihen > besteReihen) { besteReihen = reihen; besteGassen = gassen; }
+            gassen.Add(new Streifen(v, v + Gasse));
+            v += Gasse;
+            while (true)
+            {
+                // Vorn drei Reihen an der Gasse davor. Mehr nur, wenn dahinter noch eine Gasse Platz hat
+                int vorn = Math.Min(ReihenJeSeite, (ende - v + 300) / schrittV), hinten = 0;
+                if (vorn == 0) break;
+                if (vorn == ReihenJeSeite)
+                    for (hinten = ReihenJeSeite; hinten > 0 && v + (vorn + hinten) * schrittV + Gasse > ende; hinten--) { }
+                bloecke.Add(new Block(Buchstabe(bloecke.Count).ToUpperInvariant(), v, vorn + hinten));
+                reihen += vorn + hinten;
+                v += (vorn + hinten) * schrittV;
+                if (hinten == 0) break;
+                gassen.Add(new Streifen(v, v + Gasse));
+                v += Gasse;
+                // Der nächste Block beginnt erst, wenn dieser voll ist. Sonst müsste er später nach hinten rücken
+                if (hinten < ReihenJeSeite) break;
+            }
         }
-        if (besteReihen == 0 || plaetze == 0)
+        if (reihen == 0)
         {
-            int fehltTiefe = 2 * Lagerrand + Gasse + schrittV - tiefe, fehltLaenge = 2 * Lagerkopf + ContainerLang - laenge;
+            int fehltTiefe = 2 * Lagerrand + Gasse + ContainerBreit - tiefe, fehltLaenge = 2 * Lagerrand + ContainerLang - laenge;
             string was = fehltTiefe > 0 ? $"Zu schmal für eine Reihe mit Gasse: Es fehlen {Meter(fehltTiefe)} m Tiefe." : $"Zu kurz für einen Container: Es fehlen {Meter(fehltLaenge)} m Länge.";
             return new Einteilung { Mangel = was, Kurz = "kein Platz für Container" };
         }
-        // Reihen reihum auf die Blöcke verteilen: außen bis zwei, innen bis vier
-        var jeBlock = new int[besteGassen + 1];
-        for (int rest = besteReihen, i = 0; rest > 0; i = (i + 1) % jeBlock.Length)
-        {
-            int voll = i == 0 || i == besteGassen ? 2 : 4;
-            if (jeBlock[i] < voll) { jeBlock[i]++; rest--; }
-        }
-        int belegt = besteGassen * Gasse + besteReihen * schrittV - 300;
-        int v = (tiefe - belegt) / 2;
-        var bloecke = new List<Block>();
-        var gassenListe = new List<Streifen>();
-        for (int i = 0; i <= besteGassen; i++)
-        {
-            if (jeBlock[i] > 0) bloecke.Add(new Block(((char)('A' + bloecke.Count % 26)).ToString(), v, jeBlock[i]));
-            v += jeBlock[i] * schrittV;
-            if (i == besteGassen) break;
-            gassenListe.Add(new Streifen(v - 150, v + Gasse - 150));
-            v += Gasse;
-        }
         return new Einteilung
         {
-            Bloecke = bloecke, Gassen = gassenListe, Plaetze = plaetze, Reihen = besteReihen,
-            U0 = (laenge - plaetze * schrittU + 400) / 2, PlatzU = ContainerLang, PlatzV = ContainerBreit, SchrittU = schrittU, SchrittV = schrittV,
-            Kurz = $"{besteReihen} {(besteReihen == 1 ? "Reihe" : "Reihen")} × {plaetze} {(plaetze == 1 ? "Platz" : "Plätze")}, {besteGassen} {(besteGassen == 1 ? "Gasse" : "Gassen")}",
+            Bloecke = bloecke, Gassen = gassen, Plaetze = plaetze, Reihen = reihen,
+            U0 = Lagerrand, PlatzU = ContainerLang, PlatzV = ContainerBreit, SchrittU = schrittU, SchrittV = schrittV,
+            Kurz = $"{bloecke.Count} {(bloecke.Count == 1 ? "Block" : "Blöcke")} · {reihen * plaetze} {(reihen * plaetze == 1 ? "Platz" : "Plätze")}",
         };
     }
 
-    /// <summary>Stellplätze für Zugmaschinen mit Auflieger, quer zur Gasse. An jeder Gasse liegt links und rechts eine Reihe.</summary>
+    /// <summary>
+    /// Stellplätze für Zugmaschinen mit Auflieger, quer zur Gasse. Derselbe feste Aufbau ab der Vorderkante:
+    /// Gasse, Reihe, Reihe, Gasse, Reihe, Reihe. Jede Reihe liegt an einer Gasse.
+    /// </summary>
     private static Einteilung Parkplatz(int laenge, int tiefe)
     {
         int plaetze = Math.Max(0, (laenge - 2 * Lagerrand) / ParkBreit);
-        int besteReihen = 0, besteGassen = 0;
-        for (int gassen = 1; gassen <= 30; gassen++)
+        int v = Lagerrand, ende = tiefe - Lagerrand;
+        var bloecke = new List<Block>();
+        var gassen = new List<Streifen>();
+        if (ende - v >= Gasse + ParkLang && plaetze > 0)
         {
-            int platz = tiefe - 2 * Lagerrand - gassen * Gasse;
-            if (platz < ParkLang) break;
-            int reihen = Math.Min(2 * gassen, platz / ParkLang);
-            if (reihen > besteReihen) { besteReihen = reihen; besteGassen = gassen; }
+            gassen.Add(new Streifen(v, v + Gasse));
+            v += Gasse;
+            while (ende - v >= ParkLang)
+            {
+                bloecke.Add(new Block($"P{bloecke.Count + 1}", v, 1));
+                v += ParkLang;
+                // Die nächste Reihe braucht eine eigene Gasse dahinter
+                if (ende - v < ParkLang + Gasse) break;
+                bloecke.Add(new Block($"P{bloecke.Count + 1}", v, 1));
+                v += ParkLang;
+                gassen.Add(new Streifen(v, v + Gasse));
+                v += Gasse;
+            }
         }
-        if (besteReihen == 0 || plaetze == 0)
+        if (bloecke.Count == 0)
         {
             int fehltTiefe = 2 * Lagerrand + Gasse + ParkLang - tiefe, fehltLaenge = 2 * Lagerrand + ParkBreit - laenge;
             string was = fehltTiefe > 0 ? $"Zu schmal für eine Reihe Stellplätze mit Gasse: Es fehlen {Meter(fehltTiefe)} m Tiefe." : $"Zu kurz für einen Stellplatz: Es fehlen {Meter(fehltLaenge)} m Länge.";
             return new Einteilung { Mangel = was, Kurz = "kein Platz für Stellplätze" };
         }
-        int belegt = besteGassen * Gasse + besteReihen * ParkLang;
-        int v = (tiefe - belegt) / 2;
-        var bloecke = new List<Block>();
-        var gassenListe = new List<Streifen>();
-        int rest = besteReihen;
-        for (int i = 0; i < besteGassen; i++)
-        {
-            // Sind es weniger Reihen als Gassenseiten, bleibt bei den letzten Gassen eine Seite frei
-            int hier = Math.Min(2, rest - (besteGassen - 1 - i));
-            rest -= hier;
-            bloecke.Add(new Block($"P{bloecke.Count + 1}", v, 1));
-            v += ParkLang;
-            gassenListe.Add(new Streifen(v, v + Gasse));
-            v += Gasse;
-            if (hier == 2) { bloecke.Add(new Block($"P{bloecke.Count + 1}", v, 1)); v += ParkLang; }
-        }
         return new Einteilung
         {
-            Bloecke = bloecke, Gassen = gassenListe, Plaetze = plaetze, Reihen = besteReihen,
-            U0 = (laenge - plaetze * ParkBreit) / 2, PlatzU = ParkBreit, PlatzV = ParkLang, SchrittU = ParkBreit, SchrittV = ParkLang,
-            Kurz = $"{besteReihen * plaetze} Stellplätze in {besteReihen} {(besteReihen == 1 ? "Reihe" : "Reihen")}",
+            Bloecke = bloecke, Gassen = gassen, Plaetze = plaetze, Reihen = bloecke.Count,
+            U0 = Lagerrand, PlatzU = ParkBreit, PlatzV = ParkLang, SchrittU = ParkBreit, SchrittV = ParkLang,
+            Kurz = $"{bloecke.Count * plaetze} Stellplätze in {bloecke.Count} {(bloecke.Count == 1 ? "Reihe" : "Reihen")}",
         };
     }
 

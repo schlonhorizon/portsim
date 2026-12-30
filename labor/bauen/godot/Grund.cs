@@ -103,9 +103,12 @@ public partial class Grund : Node3D
         BaueFlaechen();
     }
 
+    /// <summary>Wellen anhalten. Für Bilder, die Punkt für Punkt verglichen werden.</summary>
+    public bool Still { get; set; }
+
     public override void _Process(double delta)
     {
-        _zeit += (float)delta;
+        if (!Still) _zeit += (float)delta;
         _wasser?.SetShaderParameter("zeit", _zeit);
     }
 

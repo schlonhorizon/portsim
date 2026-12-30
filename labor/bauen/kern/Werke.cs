@@ -74,7 +74,11 @@ public sealed record Stueck(int Id, int Von, int Nach, Strassentyp Typ, int Kurv
 {
     public int Halbe => Breite(Typ) / 2;
 
-    public static int Breite(Strassentyp typ) => typ switch { Strassentyp.Einbahn => 5_000, Strassentyp.ZweiSpuren => 8_000, _ => 15_500 };
+    /// <summary>Befestigte Breite mit Rand. Fahrbahn 4,5 m, 7 m und 14 m, dazu je Seite 0,4 m oder 0,8 m Rand (R22, Abschnitt 8.3).</summary>
+    public static int Breite(Strassentyp typ) => typ switch { Strassentyp.Einbahn => 5_300, Strassentyp.ZweiSpuren => 8_600, _ => 15_600 };
+    public static int Rand(Strassentyp typ) => typ == Strassentyp.Einbahn ? 400 : 800;
+    /// <summary>Kleinster Halbmesser der Mittellinie (R22, Abschnitt 8.3).</summary>
+    public static int Radius(Strassentyp typ) => typ == Strassentyp.VierSpuren ? 25_000 : 15_000;
     public static string Name(Strassentyp typ) => typ switch { Strassentyp.Einbahn => "Einbahnstraße", Strassentyp.ZweiSpuren => "Straße mit zwei Spuren", _ => "Straße mit vier Spuren" };
 }
 

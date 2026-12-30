@@ -221,6 +221,9 @@ public partial class Oberflaeche : CanvasLayer
         }
     }
 
+    /// <summary>Alles ausblenden, für Bilder, die nur die Karte zeigen.</summary>
+    public bool Sichtbar { get => _wurzel.Visible; set => _wurzel.Visible = value; }
+
     public void Melde(string text, bool rot)
     {
         _meldung.Text = text;
@@ -291,7 +294,7 @@ public partial class Oberflaeche : CanvasLayer
                 _amZeiger.CustomMinimumSize = new Vector2(Mathf.Min(360, 30 + Werkzeug.Zeigertext.Split('\n').Max(z => z.Length) * 8.2f), 0);
                 _amZeigerRahmen.ResetSize();
             }
-            _amZeiger.AddThemeColorOverride("font_color", Werkzeug.ZeigertextRot ? Rot : Hell);
+            _amZeiger.AddThemeColorOverride("font_color", Werkzeug.ZeigertextRot ? Rot : Werkzeug.ZeigertextGelb ? Gelb : Hell);
             Vector2 g = _amZeigerRahmen.Size, ort = maus + new Vector2(22, 26);
             if (ort.X + g.X > groesse.X - 10) ort.X = maus.X - g.X - 16;
             if (ort.Y + g.Y > groesse.Y - 120) ort.Y = maus.Y - g.Y - 14;

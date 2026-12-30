@@ -191,16 +191,21 @@ public partial class Werkbild : Node3D
 
     private readonly record struct Arm(Stueck Stueck, Vector2 Richtung, float Halb, float Lang);
 
-    /// <summary>Wie weit jeder Arm an diesem Knoten zurückgeschnitten wird und welche Fläche die Kreuzung dazwischen füllt.</summary>
+    /// <summary>
+    /// Wie weit jeder Arm an diesem Knoten zurückgeschnitten wird und welche Fläche die Kreuzung dazwischen füllt.
+    /// Verfahren aus R22, Abschnitt 6.4: Arme sortieren, Ränder der Nachbarn schneiden, bis hinter den Schnitt kürzen, Ecken ausrunden.
+    /// Der Eckradius ist 12 m, verbraucht aber höchstens 18 m Straße, in spitzen Ecken wird er kleiner.
+    /// Die Form hängt nur an den eigenen Stücken des Knotens, nie am Nachbarknoten.
+    /// </summary>
     private static (Dictionary<int, float> Schnitt, List<Vector2> Flaeche) Kreuzungsform(Zustand z, Knoten k)
     {
         Vector2 mitte = F(k.Ort);
         var arme = new List<Arm>();
         foreach (var s in z.AnKnoten(k.Id))
         {
-            var weg = Inhalt.Weg(s, k.Id);
-            arme.Add(new Arm(s, new Vector2(weg.X, weg.Y).Normalized(), s.Halbe / 1000f, Inhalt.Laenge(s, z) / 1000f));
-            if (s.Von == s.Nach) { var zurueck = -s.Form.Richtung(s.T1); arme.Add(new Arm(s, new Vector2(zurueck.X, zurueck.Y).Normalized(), s.Halbe / 1000f, Inhalt.Laenge(s, z) / 1000f)); }
+            float lang = Inhalt.Laenge(s, z) / 1000f;
+            if (s.Von == k.Id) { var weg = s.Form.Richtung(s.T0); arme.Add(new Arm(s, new Vector2(weg.X, weg.Y).Normalized(), s.Halbe / 1000f, lang)); }
+            if (s.Nach == k.Id) { var weg = -s.Form.Richtung(s.T1); arme.Add(new Arm(s, new Vector2(weg.X, weg.Y).Normalized(), s.Halbe / 1000f, lang)); }
         }
         var schnitt = new Dictionary<int, float>();
         var flaeche = new List<Vector2>();
@@ -209,60 +214,69 @@ public partial class Werkbild : Node3D
         arme.Sort((a, b) => a.Richtung.Angle().CompareTo(b.Richtung.Angle()));
         int n = arme.Count;
         var ecke = new Vector2?[n];
-        var weit = new float[n];
+        float[] weit = new float[n], rundA = new float[n], rundB = new float[n];
         for (int i = 0; i < n; i++)
         {
-            // Die linke Kante dieses Arms trifft die rechte Kante des nächsten, gegen den Uhrzeigersinn
-            Arm a = arme[i], b = arme[(i + 1) % n];
-            Vector2 la = mitte + Links(a.Richtung) * a.Halb, rb = mitte - Links(b.Richtung) * b.Halb;
-            float nenner = a.Richtung.Cross(b.Richtung);
+            // Der linke Rand dieses Arms trifft den rechten Rand des nächsten, gegen den Uhrzeigersinn
+            int j = (i + 1) % n;
+            Arm a = arme[i], b = arme[j];
             float winkel = a.Richtung.AngleTo(b.Richtung);
             if (winkel <= 0) winkel += Mathf.Tau;
-            if (n == 2 && i == 1 && false) continue;
-            if (winkel >= Mathf.Pi - 0.02f || Mathf.Abs(nenner) < 0.02f) continue; // außen an einem Knick: keine Ecke, dort rundet ein Bogen ab
+            if (n == 2 && Mathf.Abs(winkel - Mathf.Pi) < 0.02f)
+            {
+                // Zwei Arme ohne Knick: Die Fahrbahn läuft durch. Bei verschiedener Breite ein kurzer Übergang
+                weit[i] = weit[j] = Mathf.Abs(a.Halb - b.Halb) * 3;
+                continue;
+            }
+            if (winkel >= Mathf.Pi - 0.02f) continue; // außen an einem Knick: keine Ecke, dort rundet ein Bogen ab
+            Vector2 la = mitte + Links(a.Richtung) * a.Halb, rb = mitte - Links(b.Richtung) * b.Halb;
+            float nenner = a.Richtung.Cross(b.Richtung);
             float ta = (rb - la).Cross(b.Richtung) / nenner, tb = (rb - la).Cross(a.Richtung) / nenner;
             if (ta <= 0 || tb <= 0) continue;
             ecke[i] = la + a.Richtung * ta;
-            float rund = n >= 3 ? 1.5f : 0.3f;
+            float radius = Mathf.Min(12, 18 * Mathf.Tan(winkel / 2)), rund = n >= 3 ? radius / Mathf.Tan(winkel / 2) : 0.5f;
+            rundA[i] = ta + rund;
+            rundB[i] = tb + rund;
             weit[i] = Mathf.Max(weit[i], ta + rund);
-            weit[(i + 1) % n] = Mathf.Max(weit[(i + 1) % n], tb + rund);
+            weit[j] = Mathf.Max(weit[j], tb + rund);
         }
-        for (int i = 0; i < n; i++)
-        {
-            weit[i] = Mathf.Min(weit[i], Mathf.Min(45, arme[i].Lang * 0.45f));
-            schnitt[arme[i].Stueck.Id] = Mathf.Max(schnitt[arme[i].Stueck.Id], 0) ;
-        }
-        // Je Stück gilt der Rückschnitt an diesem Knoten. Eine Schleife hat zwei Arme am selben Knoten, sie bekommt den größeren.
+        // Reicht ein Stück nicht für die volle Ausrundung, wird sie hier kleiner. Das Stück selbst bleibt, wie es ist
+        for (int i = 0; i < n; i++) weit[i] = Mathf.Min(weit[i], arme[i].Lang * 0.48f);
         foreach (var gruppe in Enumerable.Range(0, n).GroupBy(i => arme[i].Stueck.Id)) schnitt[gruppe.Key] = gruppe.Max(i => weit[i]);
         for (int i = 0; i < n; i++)
         {
-            Arm a = arme[i], b = arme[(i + 1) % n];
-            Vector2 ra = mitte - Links(a.Richtung) * a.Halb + a.Richtung * weit[i], la = mitte + Links(a.Richtung) * a.Halb + a.Richtung * weit[i];
-            Vector2 rb = mitte - Links(b.Richtung) * b.Halb + b.Richtung * weit[(i + 1) % n];
+            int j = (i + 1) % n;
+            Arm a = arme[i], b = arme[j];
+            Vector2 la0 = mitte + Links(a.Richtung) * a.Halb, rb0 = mitte - Links(b.Richtung) * b.Halb;
+            Vector2 ra = mitte - Links(a.Richtung) * a.Halb + a.Richtung * weit[i], la = la0 + a.Richtung * weit[i], rb = rb0 + b.Richtung * weit[j];
             flaeche.Add(ra);
             flaeche.Add(la);
             if (ecke[i] is { } e)
             {
-                // abgerundete Ecke: von der linken Kante über die Ecke zur rechten Kante des Nachbarn
-                for (int k2 = 1; k2 < 6; k2++)
+                // Ausgerundete Ecke: vom Rand dieses Arms über die Ecke zum Rand des Nachbarn
+                Vector2 von = la0 + a.Richtung * Mathf.Min(weit[i], rundA[i]), nach = rb0 + b.Richtung * Mathf.Min(weit[j], rundB[i]);
+                for (int t = 0; t <= 8; t++)
                 {
-                    float t = k2 / 6f;
-                    flaeche.Add(la.Lerp(e, t).Lerp(e.Lerp(rb, t), t));
+                    float f = t / 8f;
+                    flaeche.Add(von.Lerp(e, f).Lerp(e.Lerp(nach, f), f));
                 }
             }
             else
             {
-                // Außenseite eines Knicks: ein Bogen um den Knoten
-                float w0 = (la - mitte).Angle(), w1 = (rb - mitte).Angle();
-                if (w1 < w0) w1 += Mathf.Tau;
-                float r0 = (la - mitte).Length(), r1 = (rb - mitte).Length();
-                int schritte = Mathf.Clamp(Mathf.CeilToInt((w1 - w0) / 0.25f), 1, 24);
-                if (w1 - w0 < Mathf.Pi * 1.9f)
-                    for (int k2 = 1; k2 < schritte; k2++)
-                    {
-                        float t = k2 / (float)schritte;
-                        flaeche.Add(mitte + Vector2.FromAngle(Mathf.Lerp(w0, w1, t)) * Mathf.Lerp(r0, r1, t));
-                    }
+                // Außenseite eines Knicks: an beiden Rändern zurück bis auf Höhe des Knotens, dazwischen ein Bogen mit der halben Breite.
+                // Laufen die beiden Arme gerade durch, ist das eine gerade Kante.
+                float w0 = Links(a.Richtung).Angle(), w1 = (-Links(b.Richtung)).Angle();
+                if (w1 < w0 - 0.001f) w1 += Mathf.Tau;
+                // Fast gerade durch: Die Ränder laufen von einem Arm schräg zum anderen, ohne Stufe
+                if (w1 - w0 < 0.05f || w1 - w0 > Mathf.Tau - 0.05f) continue;
+                flaeche.Add(la0);
+                int schritte = Mathf.Clamp(Mathf.CeilToInt((w1 - w0) / 0.2f), 1, 32);
+                for (int t = 1; t < schritte; t++)
+                {
+                    float f = t / (float)schritte;
+                    flaeche.Add(mitte + Vector2.FromAngle(Mathf.Lerp(w0, w1, f)) * Mathf.Lerp(a.Halb, b.Halb, f));
+                }
+                flaeche.Add(rb0);
             }
         }
         return (schnitt, flaeche);
@@ -294,6 +308,8 @@ public partial class Werkbild : Node3D
         for (int i = 0; i + 1 < linie.Count; i++) gesamt += linie[i].DistanceTo(linie[i + 1]);
         float von = vorn, bis = gesamt - hinten, weg = 0;
         if (bis - von < 0.05f) return verlauf;
+        // Der Weg zählt ab dem Anfang der gezogenen Straße, nicht ab dem Stück. Wird sie geteilt, bleiben Striche und Pfeile, wo sie sind
+        float basis = s.T0 == 0 ? 0 : s.Form.Ausschnitt(0, s.T0).Laenge / 1000f;
         for (int i = 0; i + 1 < linie.Count; i++)
         {
             float lang = linie[i].DistanceTo(linie[i + 1]);
@@ -306,7 +322,7 @@ public partial class Werkbild : Node3D
                 for (int t = verlauf.Count == 0 ? 0 : 1; t <= teile; t++)
                 {
                     float hier = Mathf.Lerp(a, b, t / (float)teile);
-                    verlauf.Add((linie[i] + richtung * (hier - weg), richtung, hier - von));
+                    verlauf.Add((linie[i] + richtung * (hier - weg), richtung, basis + hier));
                 }
             }
             weg += lang;
@@ -355,8 +371,9 @@ public partial class Werkbild : Node3D
             for (int t = 0; t < 3; t++)
                 fein.Add((verlauf[i].Ort.Lerp(verlauf[i + 1].Ort, t / 3f), verlauf[i].Richtung.Lerp(verlauf[i + 1].Richtung, t / 3f).Normalized(), Mathf.Lerp(verlauf[i].Weg, verlauf[i + 1].Weg, t / 3f)));
         fein.Add(verlauf[^1]);
-        Band(farbe, boden, verlauf, halb - 0.45f, halb - 0.30f, Weiss);
-        Band(farbe, boden, verlauf, -halb + 0.30f, -halb + 0.45f, Weiss);
+        float rand = Stueck.Rand(s.Typ) / 1000f;
+        Band(farbe, boden, verlauf, halb - rand - 0.15f, halb - rand, Weiss);
+        Band(farbe, boden, verlauf, -halb + rand, -halb + rand + 0.15f, Weiss);
         switch (s.Typ)
         {
             case Strassentyp.ZweiSpuren:
@@ -365,29 +382,38 @@ public partial class Werkbild : Node3D
             case Strassentyp.VierSpuren:
                 Band(farbe, boden, verlauf, 0.10f, 0.25f, Weiss);
                 Band(farbe, boden, verlauf, -0.25f, -0.10f, Weiss);
-                Band(farbe, boden, fein, 3.65f, 3.80f, Weiss, 3, 6);
-                Band(farbe, boden, fein, -3.80f, -3.65f, Weiss, 3, 6);
+                Band(farbe, boden, fein, 3.425f, 3.575f, Weiss, 3, 6);
+                Band(farbe, boden, fein, -3.575f, -3.425f, Weiss, 3, 6);
                 break;
             case Strassentyp.Einbahn:
-                // Pfeile in Fahrtrichtung, vom Anfang zum Ende des Stücks
-                float lang = verlauf[^1].Weg;
-                int pfeile = Mathf.Max(1, Mathf.FloorToInt(lang / 28));
-                for (int i = 0; i < pfeile; i++)
+                // Pfeile in Fahrtrichtung, alle 28 m
+                for (float ziel = Mathf.Ceil((verlauf[0].Weg - 11) / 28) * 28 + 14; ziel < verlauf[^1].Weg - 3; ziel += 28)
                 {
-                    float ziel = lang * (i + 0.5f) / pfeile;
                     var stelle = verlauf.MinBy(v => Mathf.Abs(v.Weg - ziel));
-                    Vector2 r = stelle.Richtung, l = Links(r), o = stelle.Ort;
+                    Vector2 r = stelle.Richtung, l = Links(r), o = stelle.Ort + stelle.Richtung * (ziel - stelle.Weg);
                     farbe.Viereck(Auf(boden, o - r * 2 - l * 0.12f), Auf(boden, o - r * 2 + l * 0.12f), Auf(boden, o + r * 0.6f + l * 0.12f), Auf(boden, o + r * 0.6f - l * 0.12f), Weiss, Vector3.Up);
                     farbe.Dreieck(Auf(boden, o + r * 0.6f - l * 0.5f), Auf(boden, o + r * 0.6f + l * 0.5f), Auf(boden, o + r * 2f), Weiss, Vector3.Up);
                 }
                 break;
         }
-        // Ein offenes Ende bleibt offen: nur ein Querstrich
-        foreach (var (knoten, ende) in new[] { (s.Von, verlauf[0]), (s.Nach, verlauf[^1]) })
+        foreach (var (knoten, ende, amAnfang) in new[] { (s.Von, verlauf[0], true), (s.Nach, verlauf[^1], false) })
         {
-            if (z.AnKnoten(knoten).Count != 1) continue;
-            Vector2 r = knoten == s.Von ? ende.Richtung : -ende.Richtung, l = Links(r), o = ende.Ort;
-            farbe.Viereck(Auf(boden, o - l * (halb - 0.3f)), Auf(boden, o + l * (halb - 0.3f)), Auf(boden, o + l * (halb - 0.3f) + r * 0.3f), Auf(boden, o - l * (halb - 0.3f) + r * 0.3f), Weiss, Vector3.Up);
+            int arme = z.AnKnoten(knoten).Count;
+            Vector2 r = amAnfang ? ende.Richtung : -ende.Richtung, l = Links(ende.Richtung), o = ende.Ort;
+            float innen = halb - rand;
+            if (arme == 1)
+            {
+                // Ein offenes Ende bleibt offen: nur ein Querstrich
+                farbe.Viereck(Auf(boden, o - l * innen), Auf(boden, o + l * innen), Auf(boden, o + l * innen + r * 0.3f), Auf(boden, o - l * innen + r * 0.3f), Weiss, Vector3.Up);
+            }
+            else if (arme >= 3)
+            {
+                // Haltelinie am gekürzten Ende, auf der Seite, die auf die Kreuzung zufährt
+                bool einbahn = s.Typ == Strassentyp.Einbahn;
+                if (einbahn && amAnfang) continue;
+                float von = einbahn ? -innen : amAnfang ? 0.15f : -innen, bis = einbahn ? innen : amAnfang ? innen : -0.15f;
+                farbe.Viereck(Auf(boden, o + l * von + r * 0.3f), Auf(boden, o + l * bis + r * 0.3f), Auf(boden, o + l * bis + r * 0.8f), Auf(boden, o + l * von + r * 0.8f), Weiss, Vector3.Up);
+            }
         }
         return Knoten3D((belag, Asphalt.Value), (farbe, Farbe.Value));
     }
@@ -557,7 +583,7 @@ public partial class Werkbild : Node3D
                     // Gasse: etwas heller, mit Mittelstrich
                     Feld(boden, 0.25f, g.V0 / 1000f, L - 0.25f, g.V1 / 1000f, PlatzGrau.Lightened(0.06f));
                     float m = (g.V0 + g.V1) / 2000f;
-                    for (float u = 2; u + 3 < L; u += 9) Feld(farbe, u, m - 0.08f, u + 3, m + 0.08f, Weiss);
+                    for (float u = 6; u + 3 < L - 6; u += 9) Feld(farbe, u, m - 0.08f, u + 3, m + 0.08f, Weiss);
                 }
                 foreach (var b in teile.Bloecke)
                     for (int reihe = 0; reihe < b.Reihen; reihe++)
@@ -581,7 +607,7 @@ public partial class Werkbild : Node3D
                 foreach (var g in teile.Gassen)
                 {
                     float m = (g.V0 + g.V1) / 2000f;
-                    for (float u = 2; u + 3 < L; u += 9) Feld(farbe, u, m - 0.08f, u + 3, m + 0.08f, Weiss);
+                    for (float u = 6; u + 3 < L - 6; u += 9) Feld(farbe, u, m - 0.08f, u + 3, m + 0.08f, Weiss);
                 }
                 foreach (var b in teile.Bloecke)
                     for (int platz = 0; platz <= teile.Plaetze; platz++)
@@ -616,22 +642,32 @@ public partial class Werkbild : Node3D
                 }
                 break;
         }
+        if (r.Art != Rechteckart.Halde)
+            foreach (var g in teile.Gassen)
+            {
+                // Einfahrt: Wo eine Gasse den Umriss erreicht, liegt ein Pfeil am Boden. Mehr entsteht nicht
+                float m = (g.V0 + g.V1) / 2000f;
+                farbe.Dreieck(O(0.6f, m - 1.6f), O(0.6f, m + 1.6f), O(3.4f, m), Weiss, Vector3.Up);
+                farbe.Dreieck(O(L - 0.6f, m - 1.6f), O(L - 0.6f, m + 1.6f), O(L - 3.4f, m), Weiss, Vector3.Up);
+            }
         var bild = Knoten3D((boden, Platz.Value), (farbe, Farbe.Value), (fest, Fest.Value));
         if (schrift)
         {
-            // Alle Schrift liegt innerhalb der Umrisse: der Name im Kopf des Lagers, die Blockbuchstaben vor ihren Reihen
+            // Alle Schrift liegt innerhalb der Umrisse, am Rand der Vorderkante. Passt sie nicht, wird sie kleiner, dann entfällt sie (R21, Abschnitt 4)
             var hell = new Color(0.86f, 0.86f, 0.82f);
-            if (r.Art == Rechteckart.Containerlager && teile.Mangel.Length == 0)
-            {
-                foreach (var b in teile.Bloecke)
+            string name = z.Name(r.Id);
+            float hoch = Mathf.Min(1.7f, (L - 3) / (name.Length * 0.62f));
+            float vorn = r.Art == Rechteckart.Halde ? Inhalt.Ladezone / 2000f : 2.0f;
+            // Die Schrift steht so, dass sie von Süden aus zu lesen ist, wie die Kamera beim Start schaut
+            var lesbar = quer.Y < -0.01f ? -quer : quer;
+            if (hoch >= 0.5f) bild.AddChild(Bodenschrift(name, O(1.5f + name.Length * 0.31f * hoch, Mathf.Min(vorn, T / 2)), lesbar, hoch, hell));
+            if (r.Art == Rechteckart.Containerlager && L > 30)
+                for (int i = 0; i < teile.Bloecke.Count; i++)
                 {
-                    float v = (b.V0 + b.Reihen * teile.SchrittV / 2f) / 1000f;
-                    bild.AddChild(Bodenschrift(b.Name, O(Mathf.Min(2.6f, teile.U0 / 1000f / 2), v), -laengs, Mathf.Min(2.4f, b.Reihen * 2.2f), hell));
+                    // Der Buchstabe liegt in der Gasse vor dem Block
+                    var b = teile.Bloecke[i];
+                    bild.AddChild(Bodenschrift(b.Name, O(L - 3f, b.V0 / 1000f - 2f), lesbar, 1.6f, hell));
                 }
-                if (teile.Gassen.Count > 0)
-                    bild.AddChild(Bodenschrift(z.Name(r.Id), O(Mathf.Min(L / 2, 16), (teile.Gassen[0].V0 + teile.Gassen[0].V1) / 2000f + 3.2f), quer, 1.8f, hell));
-            }
-            else bild.AddChild(Bodenschrift(z.Name(r.Id), O(L / 2, r.Art == Rechteckart.Halde && teile.Mangel.Length == 0 ? Inhalt.Ladezone / 2000f : Mathf.Min(T / 2, teile.Gassen.Count > 0 ? (teile.Gassen[0].V0 + teile.Gassen[0].V1) / 2000f + 3.2f : T / 2)), quer, Mathf.Min(1.8f, T / 4), hell));
             var fehlt = Regeln.Maengel(_karte, z, r.Id);
             if (fehlt.Count > 0) bild.AddChild(Schild(string.Join("\n", fehlt), O(L / 2, T / 2, 10)));
         }
@@ -746,6 +782,49 @@ public partial class Werkbild : Node3D
                 var f = Inhalt.Kranflaeche(Inhalt.Abschnitte(mauer)[kran.Abschnitt], kran.Stelle).Select(F).ToList();
                 netz.Viereck(Eben(f[0], Lage.Kai), Eben(f[1], Lage.Kai), Eben(f[2], Lage.Kai), Eben(f[3], Lage.Kai), farbe, Vector3.Up);
                 break;
+        }
+    }
+
+    /// <summary>Nur der Rand des Grundrisses, als Band nach innen. Für Auswahl und Zeigen: Das Bauwerk bleibt zu sehen, wie es ist.</summary>
+    public void Umrandung(Netz netz, Zustand z, IWerk w, float breite)
+    {
+        var boden = z.Boden(_karte);
+        List<Vector2> ecken;
+        switch (w)
+        {
+            case Stueck s:
+                var verlauf = Verlauf(z, s, 0, 0);
+                if (verlauf.Count < 2) return;
+                float halb = s.Halbe / 1000f;
+                Band(netz, boden, verlauf, halb - breite, halb, Colors.White);
+                Band(netz, boden, verlauf, -halb, -halb + breite, Colors.White);
+                foreach (var (ende, r) in new[] { (verlauf[0], verlauf[0].Richtung), (verlauf[^1], -verlauf[^1].Richtung) })
+                {
+                    Vector2 l = Links(r) * halb;
+                    netz.Viereck(Auf(boden, ende.Ort - l), Auf(boden, ende.Ort + l), Auf(boden, ende.Ort + l + r * breite), Auf(boden, ende.Ort - l + r * breite), Colors.White, Vector3.Up);
+                }
+                return;
+            case Knoten k:
+                Scheibe(netz, Auf(boden, F(k.Ort)), 2.2f + breite, Colors.White, 2.2f);
+                return;
+            case Kai kai:
+                ecken = Versetzt(kai, -0.6f);
+                ecken.AddRange(Enumerable.Reverse(Versetzt(kai, 3.2f)));
+                break;
+            case Terminal t: ecken = t.Punkte.Select(F).ToList(); break;
+            case Rechteck r: ecken = r.Ecken.Select(F).ToList(); break;
+            case Kran kran when z.Kais.TryGetValue(kran.Kai, out var mauer) && kran.Abschnitt < mauer.Punkte.Length - 1:
+                ecken = Inhalt.Kranflaeche(Inhalt.Abschnitte(mauer)[kran.Abschnitt], kran.Stelle).Select(F).ToList();
+                break;
+            default: return;
+        }
+        float hoehe = Lage.Kai + (w is Kai ? 0.32f : 0);
+        for (int i = 0; i < ecken.Count; i++)
+        {
+            Vector2 a = ecken[i], b = ecken[(i + 1) % ecken.Count];
+            if (a.DistanceTo(b) < 0.01f) continue;
+            Vector2 quer = Links((b - a).Normalized()) * breite / 2;
+            netz.Viereck(Eben(a - quer, hoehe), Eben(a + quer, hoehe), Eben(b + quer, hoehe), Eben(b - quer, hoehe), Colors.White, Vector3.Up);
         }
     }
 
