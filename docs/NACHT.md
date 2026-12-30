@@ -1,6 +1,6 @@
 # Aufträge vom 2026-12-30
 
-Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D sowie H und I laufen in Claude Code, E bis G sind für ChatGPT und Antigravity. **Freigegeben ist jeder erst, wenn Leon ihn selbst startet.** Etappe 5 in `spiel/` wird nicht weitergebaut, bis Leon das Ergebnis von Auftrag A gesehen hat. Grund und Regeln stehen in [BAUEN.md](BAUEN.md).
+Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D sowie H bis K laufen in Claude Code, E bis G sind für ChatGPT und Antigravity. **Freigegeben ist jeder erst, wenn Leon ihn selbst startet.** Etappe 5 in `spiel/` wird nicht weitergebaut, bis Leon das Ergebnis von Auftrag A gesehen hat. Grund und Regeln stehen in [BAUEN.md](BAUEN.md).
 
 | Auftrag | Ergebnis | Ordner |
 |---|---|---|
@@ -12,12 +12,14 @@ Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D sowie H und I l
 | F Steckbriefe (Antigravity) | Daten für zwölf Vorbilder und eine Flottenliste | `labor/steckbriefe/` |
 | H Wege nach einem Umbau | freies Fahren schnell genug für den laufenden Betrieb | `labor/fahren/` |
 | I Modelle im Look der Probe | Ablauf aus E mit dem Aussehen aus D | `labor/modelle/` |
+| J Verfahrenskatalog | alle Frachtketten in einem gemeinsamen System | `docs/VERFAHREN.md` |
+| K Baulabor, zweite Runde | Leons Mängel behoben | `labor/bauen/` |
 | G Reedereien (ChatGPT) | erfundene Firmen zur Auswahl | keiner, bleibt im Chat |
 
 ## Regeln für alle
 
 1. **Eigener Klon.** Mehrere Sitzungen laufen gleichzeitig. Jede arbeitet in einem frischen Klon neben dem bestehenden, zum Beispiel `G:\Coding Workspace\Portsim\klon-a`. Der vorhandene Ordner `repo` und der Ordner `Ideen` bleiben unverändert.
-2. **Nur im eigenen Ordner schreiben** (bei Auftrag C ist das `docs/research/`), nichts in `spiel/`, `docs/KONZEPT.md` oder in den Ordnern der anderen Aufträge.
+2. **Nur im eigenen Ordner schreiben** (bei C ist das `docs/research/`, bei J nur `docs/VERFAHREN.md`), nichts in `spiel/`, `docs/KONZEPT.md` oder in den Ordnern der anderen Aufträge.
 3. **Keine Rückfragen.** Leon schläft. Bei Unklarheit die Lösung wählen, die BAUEN.md am nächsten kommt, und sie unter „Selbst entschieden“ notieren.
 4. **Oft sichern:** nach jedem Teil, der läuft, `git pull --rebase`, committen, pushen, direkt auf `main`. Bricht eine Sitzung ab, geht dann nichts verloren.
 5. **Nicht um ein Problem herumflicken.** Scheitert derselbe Punkt dreimal, aufhören, die Ursache aufschreiben und mit dem nächsten Teil weitermachen.
@@ -155,6 +157,31 @@ Für den letzten Punkt darf die fertige Vorlage aus B nach `.github/workflows/` 
 - **Abnahme:** jedes Modell in der Szene aus D bei Tag und Nacht, daneben ein Mensch, aus der Nähe und aus Spielhöhe. Ein zweiter Agent nennt die fünf größten Schwächen, höchstens dreimal nachbessern.
 - **Lieber die ersten Punkte richtig gut als alle halb.**
 - **Fertige Fassung** zum Ansehen nach `G:\Coding Workspace\Portsim\labor-modelle\`, startbar per Doppelklick.
+
+## J Verfahrenskatalog
+
+**Frage:** Passen alle Arten, Fracht durch einen Hafen zu bringen, in die fünf Bausteine aus [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md)? Kein Code. Ergebnis: `docs/VERFAHREN.md`, höchstens zehn Seiten, dazu Änderungsvorschläge für ZUSAMMENSPIEL.md am Ende des Dokuments.
+
+- **Grundlage** sind R01 bis R24. Neu gesucht wird nur, was für eine Kette fehlt.
+- **Alle Frachtarten:** Container, trockenes Schüttgut, Flüssiges und Gas, Autos und rollende Ladung, Stückgut, Schwerlast, Schrott, Passagiere. Je Art jede sinnvolle Kette vom Schiff bis zur Abfahrt und zurück.
+- **Je Kette:** Gerät am Kai, Weg, Lager, Abfahrt. Was wählt der Spieler, was folgt daraus? Was muss er beim Bauen sehen? Womit fängt er an, was kommt über den Skilltree, was lässt sich umrüsten?
+- **Wo ein Baustein nicht reicht,** das klar sagen und die kleinste Ergänzung vorschlagen.
+- **Baumenü:** Wie viele Einträge und Systeme ergibt das je Knopf? Bleibt es unter den Grenzen aus R21, Abschnitt 11?
+- **Fünf Härtefälle durchspielen,** darunter ein Lager im Betrieb umrüsten, zwei Krane mit einer gemeinsamen Halde und Radlader, die Straßenverkehr kreuzen.
+- **Am Ende eine Seite für Leon:** die Entscheidungen, die nur er treffen kann, höchstens sieben, jede mit Empfehlung.
+
+## K Baulabor, zweite Runde
+
+Leons Mängel aus [BAUEN.md](BAUEN.md), Abschnitt 9, beheben. Ordner `labor/bauen/`, auf A aufbauen. Weiter ohne Betrieb. Lagersysteme und Kranbahn gehören **nicht** dazu, darüber spricht Leon noch.
+
+1. **Abriss-Vorschau:** Rot ist nur, was nach dem Klick wirklich fehlt. Die Prüfung vergleicht Flächen, nicht Nummern, und läuft über tausende zufällige Netze.
+2. **Kreuzungen:** Dicht beieinander liegende werden zu einer gemeinsamen Form. Haltelinien nur dort, wo gewartet wird. Randlinien der durchgehenden Straße laufen weiter. Eckradius je Straßenart, so klein, wie es ein Sattelzug zulässt.
+3. **Anschlüsse:** Lagergassen und Parkplätze haben sichtbare Ein- und Ausfahrten. Straßen rasten dort ein und gehen ohne Kante über, auch schräg.
+4. **Parkplätze neu,** jeweils mit wählbarem Zweck (Zugmaschinen, wartende Lkw, Autos), der auch am Boden steht: Stellplätze an einer Straße entlangziehen, freie Abstellfläche mit beliebigen Ecken, großer Parkplatz mit wählbaren Einfahrten.
+5. **Küste neben dem Kai:** Der Strand läuft glatt an die Mauer, ohne Einschnitt, auf beiden Seiten und an schrägen Mauern.
+6. **Wenderadius der Krane** nach Abschnitt 9, dazu die Reichweite als zweite, dünnere Linie.
+
+**Abnahme** wie in BAUEN.md, Abschnitt 8. Dazu Leons fünf Situationen nachstellen: Straße neben einer Kreuzung abreißen, eine Kreuzung abreißen, Straße an einen Parkplatz, Straße an eine Lagergasse, vier Straßen auf engem Raum. **Vor der Bildabnahme selbst nach Fehlern suchen,** wie jemand, der das Spiel zum ersten Mal öffnet: überall hinklicken, nicht nur in den vorbereiteten Szenen.
 
 ## Hinweis zur Auswertung
 

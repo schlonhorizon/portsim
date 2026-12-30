@@ -1,6 +1,6 @@
 # Bauen: Regeln für den Baumodus
 
-**Entwurf 1 · 2026-12-30.** Abschnitt 1 ist Leons Feedback. Alles andere ist 💬 Vorschlag (Claude) und wird erst mit Leons Zustimmung zur Entscheidung. Das Baulabor ([NACHT.md](NACHT.md), Auftrag A) probiert die Regeln aus. [R21](research/AUFTRAEGE.md) und R22 prüfen sie an anderen Spielen.
+**Entwurf 2 · 2026-12-30.** Abschnitt 1 und 9 sind Leons Feedback. Alles andere ist 💬 Vorschlag (Claude) und wird erst mit Leons Zustimmung zur Entscheidung. Das Baulabor ([NACHT.md](NACHT.md), Auftrag A) probiert die Regeln aus. [R21](research/AUFTRAEGE.md) und R22 prüfen sie an anderen Spielen.
 
 ## 1. Was an der dritten Fassung von Etappe 5 nicht stimmt (Leon, 2026-12-30)
 
@@ -89,3 +89,29 @@ Grüne Tests allein genügen nicht mehr. Ein Baumodus ist fertig, wenn alle drei
 3. **Leons Szenen:** eine schräge Straße links ins Terminal ziehen, ein Containerlager neben eine Straße setzen, einen Greiferkran an eine geknickte Mauer stellen, eine schräge Kaimauer am Naturufer ziehen.
 
 Ob es Spaß macht, entscheidet nur Leon.
+
+## 9. Leons Urteil zum Baulabor (2026-12-30)
+
+**Deutlich besser als vorher, aber noch nicht ideal.**
+
+**Entschieden**
+
+- **Freies Fahren im Terminal passt, bevorzugt wird aber immer der geregelte Weg,** also Straßen und Spuren. Abgewichen wird, wo es ein vernünftiger Mensch täte: abkürzen, überholen, um ein Hindernis herum. Niemand wartet hinter einem stehenden Lkw, wenn daneben Platz ist.
+- **Krane rasten am Kai ein** und gehören nirgendwo anders hin. Verschieben bleibt.
+- **Wenderadius der Krane sichtbar:** ein Kreis, grün, solange sich nichts überschneidet, gelb bei Überschneidung. Rot nur, wo der Platz wirklich belegt ist.
+- **Eine Kreuzung mit ihren Straßenstücken abzureißen ist in Ordnung.**
+- **Lager aufziehen** mit einer Linie und dann nach hinten: die Richtung stimmt.
+
+**Muss sich ändern**
+
+| Mangel | Ursache, im Code nachgesehen |
+|---|---|
+| Beim Abreißen wird eine zweite, unbeteiligte Straße rot | Fällt eine Kreuzung weg, werden die zwei übrigen Stücke zu einem zusammengelegt. Eins davon verliert seine Nummer und gilt deshalb als abgerissen. Abgerissen wird es nicht, nur falsch gefärbt. Die Prüfungen verglichen Nummern statt Straßen |
+| Komische Einschnitte in die Küste neben dem Kai | Das Becken vor der Mauer wird mit einer Schräge ausgehoben, die seitlich in den Strand schneidet |
+| Kreuzungen sind große leere Asphaltflächen, Markierungen ergeben keinen Sinn | Jede Kreuzung rechnet für sich mit 12 m Eckradius. Liegen zwei dicht beieinander, bleibt dazwischen kaum Straße |
+| Straßen lassen sich nicht mit Lagergassen und Parkplätzen verbinden | Beide haben eigene Fahrwege ohne Anschlusspunkte |
+| Parkplatz: unklar, wofür, und zu starr | Er ist ein festes Rechteck ohne Zweck |
+
+**Wünsche zum Parkplatz:** Es muss erkennbar sein, wer dort steht. Straßen bleiben Straßen, wie in Cities: Skylines. Nur große Parkplätze haben eigene Ein- und Ausfahrten. Warteplätze für Zugmaschinen lassen sich freier anlegen als ein Rechteck.
+
+Die größeren Fragen zu Verfahren, Reichweite und Schienen stehen in [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md).

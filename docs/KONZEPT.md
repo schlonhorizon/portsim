@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 36 · 2026-12-30 · Arbeitstitel
+Entwurf 37 · 2026-12-30 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -435,6 +435,13 @@ Einzelheiten stehen in [MODELLE.md](MODELLE.md).
 - **Der Look ist als Richtung angenommen,** bei Tag, Abend und Nacht. Verbesserungen und neue Ideen stehen in [LOOK.md](LOOK.md).
 - **Neue Straßen sind glatt,** Gebrauchsspuren kommen mit der Zeit.
 - **Wer ein Fahrzeug fährt, ist zu sehen.**
+
+### Baulabor, 2026-12-30 (Leon)
+
+- **Besser als die Demo davor, noch nicht ideal.** Mängel und Entscheidungen stehen in [BAUEN.md](BAUEN.md), Abschnitt 9.
+- **Fahrzeuge bevorzugen den geregelten Weg** und weichen mit Menschenverstand davon ab.
+- **Erst über das Zusammenspiel reden, dann weiterbauen:** Verfahren, Lagersysteme, Reichweiten, Schienen, siehe [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md).
+- **Immer mitdenken, wohin sich alles entwickelt** und wie die vielen Möglichkeiten am Ende hineinpassen.
 
 ## 2. Worum es im Spiel geht
 
