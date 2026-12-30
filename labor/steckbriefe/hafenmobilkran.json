@@ -1,0 +1,316 @@
+{
+  "id": "hafenmobilkran",
+  "art": "geraet",
+  "vorbild": "Liebherr LHM 550 Litronic (Hafenmobilkran der großen Klasse, 154 t, Schwerlast-Grundausführung)",
+  "masse": {
+    "laenge": {
+      "wert": 20.7,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 8: Overall length of undercarriage 20,7 m); bestätigt in https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5)"
+    },
+    "breite": {
+      "wert": 6.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 8 & 10: Overall width of undercarriage without supporting pads 6,5 m); bestätigt in https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5)"
+    },
+    "breite_abgestuetzt_eingeschwenkt": {
+      "wert": 10.2,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5: Overall width with supporting pads and swung in outriggers 10,2 m)"
+    },
+    "breite_abgestuetzt_ausgefahren": {
+      "wert": 15.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5: Overall width in traveling position and deployed outriggers 15,3 m; entspricht 13,5 m Stützbasis + 1,8 m Plattenbreite)"
+    },
+    "hoehe": {
+      "wert": 35.9,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 2 & 8: Overall height top of tower 35,9 m in Schwerlastausführung); bestätigt in https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5)"
+    },
+    "stuetzbasis_laenge": {
+      "wert": 13.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 8 & 10: Standard supporting base 13,5 m × 13,5 m)"
+    },
+    "stuetzbasis_breite": {
+      "wert": 13.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 8 & 10: Standard supporting base 13,5 m × 13,5 m)"
+    },
+    "stuetzplatte_laenge": {
+      "wert": 5.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 8 & 10: Standard pad dimension 4 × 5,5 m × 1,8 m = 9,9 m²)"
+    },
+    "stuetzplatte_breite": {
+      "wert": 1.8,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 8 & 10: Standard pad dimension 4 × 5,5 m × 1,8 m = 9,9 m²)"
+    },
+    "ausleger_drehpunkt_hoehe": {
+      "wert": 17.8,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 2 & 8: Height of boom fulcrum 17,8 m); bestätigt in https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5)"
+    },
+    "ausleger_laenge": {
+      "wert": 55.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5: Length of boom, centre sheaves 55,0 m)"
+    },
+    "kabinenhoehe_augenhoehe": {
+      "wert": 24.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 2 & 8: Tower cabin height eye level 24,3 m); bestätigt in https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5)"
+    },
+    "heckschwenkradius": {
+      "wert": 7.4,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5: Tail swing radius 7,4 m)"
+    },
+    "ausladung_min": {
+      "wert": 11.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 3 & 8: Min. to max. outreach 11–54 m)"
+    },
+    "ausladung_max": {
+      "wert": 54.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 3 & 8: Min. to max. outreach 11–54 m)"
+    },
+    "hubhoehe_min_ausladung": {
+      "wert": 45.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 8: Above quay at minimum radius 45,0 m)"
+    },
+    "hubhoehe_max_ausladung": {
+      "wert": 31.4,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 8: Above quay at maximum radius 31,4 m; Rev. 2017/06 nennt 31,5 m)"
+    },
+    "hubtiefe_unter_kai": {
+      "wert": 15.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 8: Below quay level approx. 15,0 m)"
+    },
+    "radsaetze_anzahl": {
+      "wert": 20,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 8: Number of axle sets standard 20, optional 24); https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5–6: 20 axle sets = 10 axle lines, 6 driven, alle lenkbar)"
+    },
+    "achslinien_anzahl": {
+      "wert": 10,
+      "einheit": "Stück",
+      "art": "abgeleitet",
+      "quelle": "20 Radsätze ÷ 2 Radsätze je Achslinie = 10 Achslinien laut https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5–6: '2 axle sets = 1 axle line', Draufsicht S. 10 in LHM-550-Broschüre)"
+    },
+    "reifen_anzahl_gesamt": {
+      "wert": 80,
+      "einheit": "Stück",
+      "art": "abgeleitet",
+      "quelle": "20 Radsätze × 4 Reifen je Radsatz = 80 Reifen laut https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5: Number of axle sets 20, No. of tyres 4 per axle set)"
+    },
+    "reifenbreite": {
+      "wert": 0.285,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5: Tyres 285/70 R 19,5 make Continental; Nennbreite 285 mm)"
+    },
+    "reifendurchmesser": {
+      "wert": 0.894,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Rechnerischer Außendurchmesser aus belegter Reifengröße 285/70 R 19,5 (S. 5 in Technical-data-LHM-550.pdf): 19,5 × 25,4 mm + 2 × (285 mm × 0,70) = 495,3 mm + 399,0 mm = 894,3 mm"
+    },
+    "wenderadius_innen": {
+      "wert": 0.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5: Turning radius incl. supporting pads inner 0 m – Drehen auf der Stelle möglich)"
+    },
+    "wenderadius_aussen": {
+      "wert": 13.8,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf (S. 5: Turning radius incl. supporting pads outer 13,8 m)"
+    },
+    "tragkraft_max": {
+      "wert": 154,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 1, 3 & 8: Maximum lifting capacity 154 t am Seil bei 11–18 m Ausladung, 40,9 t bei 54 m)"
+    },
+    "gewicht_gesamt": {
+      "wert": 444,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 8: Total weight of crane in heavy lift version with Pactronic approx. 444 t; Rev. 2017/06 ohne Pactronic: 438 t)"
+    },
+    "tempo_fahren": {
+      "wert": 5.0,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 8: Travelling 0–5 km/h)"
+    },
+    "drehgeschwindigkeit": {
+      "wert": 1.6,
+      "einheit": "U/min",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 8: Slewing 0–1,6 rpm)"
+    },
+    "hubgeschwindigkeit_max": {
+      "wert": 120,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original (S. 8: Hoisting / lowering 0–120 m/min am leeren Haken; mit 154 t: 14 m/min laut Technical-data-LHM-550.pdf S. 4)"
+    }
+  },
+  "silhouette": [
+    "Hoher, runder Stahlturm (35,9 m Gesamthöhe) mittig über einem geschlossenen, quaderförmigen Maschinenhaus auf dem Drehkranz",
+    "Langer, schräger Rohr-Gitterausleger (55,0 m), der weit oben am Turm (17,8 m Anlenkpunkt) gelagert ist und über Abspannseile zur Turmspitze geführt wird",
+    "Langes, flaches Fahrgestell (20,7 m) auf 10 engen Achslinien (20 Einzel-Radsätze mit insgesamt 80 kleinen Lkw-Reifen 285/70 R 19,5)",
+    "Vier X-förmig (kreuzförmig) abgespreizte Stützträger mit großen rechteckigen Stützplatten (5,5 × 1,8 m) auf 13,5 × 13,5 m Stützbasis",
+    "Weit oben an der Vorderseite des Turms vorspringende, rundum verglaste Turmkabine (24,3 m Augenhöhe) mit umlaufendem Gitterrost-Podest und durchgehendem Treppen-/Leiteraufstieg an der Turmrückseite"
+  ],
+  "bauteile": [
+    {
+      "name": "unterwagen_und_radsaetze",
+      "beschreibung": "20,7 m langer, 6,5 m breiter Stahl-Unterwagen mit kreuzförmigem Mittelteil und 20 hydraulisch gefederten, einzeln gelagerten Radsätzen (10 Achslinien zu je 2 Radsätzen links/rechts, je 4 Reifen 285/70 R 19,5 = 80 Reifen, 6 Radsätze angetrieben). Am vorderen Ende des Unterwagens sitzt eine feste Zugangstreppe mit Geländer zur Drehbühne; bei der Elektro-Version sitzt am Heck des Unterwagens eine große Kabeltrommel. Zwei gelbe Fahr-Warnleuchten sitzen am Unterwagen",
+      "beweglich": "alle 20 Radsätze lenken einzeln (auch 90°-Querfahrt und Drehen auf der Stelle mit 0 m Innenradius) und die Räder drehen",
+      "grenzen": "Lenkwinkel bis 90 Grad je Radsatz, max. Fahrtempo 5 km/h"
+    },
+    {
+      "name": "abstuenzung_x_stuetzen",
+      "beschreibung": "Vier kreuzförmig (X-förmig) am Unterwagen angeordnete Stützträger mit hydraulischen Hubzylindern und je einer rechteckigen Stützplatte (5,5 × 1,8 m = 9,9 m²). Stützbasis ausgefahren 13,5 × 13,5 m (Gesamtbreite 15,3 m), eingeschwenkt 10,2 m",
+      "beweglich": "Stützträger schwenken ein/aus und Stützzylinder drücken die Platten auf den Kai",
+      "grenzen": "eingeschwenkt 10,2 m bis abgestützt 15,3 m Breite"
+    },
+    {
+      "name": "maschinenhaus_schaltanlage_und_kuehler",
+      "beschreibung": "Auf dem Drehkranz (Heckschwenkradius 7,4 m) sitzendes, rundum verkleidetes Maschinenhaus mit 12-Zylinder-Dieselmotor (750 kW, 13.000-l-Tank) und/oder Elektromotoren sowie Hubwinde. Der beheizte Schaltschrankraum mit Schleifringkörper liegt innen im hinteren/mittleren Bereich des Maschinenhauses. Zwei kastenförmige, hellgraue Kühlergehäuse (Hydrauliköl- und Motorkühler) sitzen außen oben auf dem vorderen Dach des Maschinenhauses. Optional sitzt an der vorderen Stirnseite des Maschinenhauses eine verglaste Fahrkabine für das Verfahren",
+      "beweglich": "dreht mit dem gesamten Oberwagen um die Hochachse",
+      "grenzen": "endlos 360 Grad, bis 1,6 U/min"
+    },
+    {
+      "name": "turm_treppen_und_podeste",
+      "beschreibung": "Schlanker, leicht konischer Stahlrohrturm bis 35,9 m Gesamthöhe (Turmspitze mit Seilrollenkopf). Zugang über eine Außentreppe am Heck des Maschinenhauses auf das umwehrte Maschinenhausdach, von dort führt eine durchgehende, von einem Rückenschutz umgebene Steigleiter bzw. Treppe an der Rückseite des Turms hoch bis zum umlaufenden Gitterrost-Podest an der Turmkabine (~22–24 m Höhe) sowie weiter bis zum oberen Wartungspodest an der Turmspitze (35,9 m). Alle Leitern, Treppen und Podeste sind feuerverzinkt mit Geländern; Stufen zur Turmkabine tragen 24-V-Notbeleuchtung",
+      "beweglich": "dreht fest mit dem Oberwagen",
+      "grenzen": "starr am Oberwagen"
+    },
+    {
+      "name": "turmkabine",
+      "beschreibung": "Nach vorn auskragende, rundum stark verglaste Krankabine (ca. 70 % Sicherheitsglas inkl. Bodenfenster) an der Vorderseite des Turms auf 24,3 m Augenhöhe (bei Container-Ausführung 29,1 m), knapp oberhalb des Ausleger-Anlenkpunkts (17,8 m), seitlich am Gitterausleger vorbeiblickend. Zugänglich über das umlaufende Turmpodest",
+      "beweglich": "dreht fest mit dem Turm",
+      "grenzen": "starr am Turm"
+    },
+    {
+      "name": "gitterausleger_und_wippwerk",
+      "beschreibung": "55,0 m langer Rohr-Gittermastausleger, am Turm in 17,8 m Höhe angelenkt, mit hydraulischem Wippzylinder an der Turmvorderseite unterhalb des Auslegers und Halte-/Abspannseilen von der Turmspitze (35,9 m) zum Auslegerkopf (Rollendurchmesser 1,304 m). Am Ausleger sitzen drei 450-W-LED-Arbeitsscheinwerfer, am Turm zwei weitere 450-W-LED-Scheinwerfer, sowie zwei rote Hindernisfeuer an den höchsten Punkten (Turmspitze und Auslegerspitze)",
+      "beweglich": "wippt um das Gelenk am Turm",
+      "grenzen": "Ausladung 11,0 bis 54,0 m (Hubhöhe über Kai 45,0 m bis 31,4 m)"
+    },
+    {
+      "name": "hubwerk_und_lastaufnahmemittel",
+      "beschreibung": "Zwei Hubseile (54 mm Durchmesser) über den Auslegerkopf zu Drehwerk (Rotator, 4,0 t) und Schwerlasthaken (bis 154 t am Seil / 150 t am Haken), alternativ automatischer Container-Teleskopspreader (9,0 t Eigengewicht, 41 t Nutzlast) oder Vierseil-/Motorgreifer",
+      "beweglich": "hebt und senkt vertikal, Rotator dreht Last um Hochachse",
+      "grenzen": "Hubhöhe +45,0 m bis −15,0 m unter Kai, Rotator 360 Grad"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt",
+    "fahrersitz_turmkabine",
+    "fahrersitz_fahrkabine_unten",
+    "scheinwerfer_ausleger_1",
+    "scheinwerfer_ausleger_2",
+    "scheinwerfer_ausleger_3",
+    "scheinwerfer_turm_links",
+    "scheinwerfer_turm_rechts",
+    "hindernisfeuer_turmspitze",
+    "hindernisfeuer_auslegerspitze",
+    "warnleuchte_unterwagen_vorn",
+    "warnleuchte_unterwagen_hinten",
+    "kabelanschluss_heck",
+    "stuetzpunkt_vorn_links",
+    "stuetzpunkt_vorn_rechts",
+    "stuetzpunkt_hinten_links",
+    "stuetzpunkt_hinten_rechts"
+  ],
+  "farben": "Herstellerstandard laut Technical Data S. 10: Unterwagen, Stützen, Stahlbau der Drehbühne, Gegengewicht und Turm dunkelgrau (RAL 7043 Verkehrsgrau B); Maschinenhaus-Verkleidung Liebherr-Gelb (RAL 1006–1007, als wählbare Betreiber-Hauptfarbe anlegbar); Gitterausleger und Kühlergehäuse hellgrau (RAL 7047 Telegrau 4); Turmkabine grauweiß (RAL 9002); Treppen, Leitern und Podeste feuerverzinkt silbergrau; Hakenflasche/Warnbereiche rot oder schwarz-gelb",
+  "varianten": [
+    "Container-Ausführung LHM 550 mit 4,8-m-Turmverlängerung (Turmspitze 40,7 m, Ausleger-Drehpunkt 22,6 m, Augenhöhe Turmkabine 29,1 m, ca. 454 t, 41 t unter Single-Spreader / 50 t unter Twin-Spreader, bis 18 Reihen / New Panamax)",
+    "Schüttgut-Ausführung LHM 550 mit 48-m-Ausleger und 124-t-Winde (Turmspitze 33,7 m, 18 Standard-Radsätze, ca. 400 t, 4-Seil-Greifer bis 75 t / Motorgreifer bis 90 t, bis 1.500–2.000 t/h)",
+    "Sonder-Unterwagen mit 24 Radsätzen (12 Achslinien, 96 Reifen) für Kais mit geringerer Flächenlast",
+    "Gleicher Oberwagen auf Schienenportal (LPS 550), festem Sockel (LFS 550) oder gummibereiftem Portal (LPM 550)"
+  ],
+  "ansichten": [
+    {
+      "blick": "schraeg_detail_broschuere",
+      "link": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original"
+    },
+    {
+      "blick": "seite_und_draufsicht_unterwagen",
+      "link": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original"
+    },
+    {
+      "blick": "foto_schraeg_seite",
+      "link": "https://commons.wikimedia.org/wiki/File:Liebherr_LHM_550_Mobile_Harbour_Crane_with_floating_dock_Yargan_in_the_background,_Henderson,_Western_Australia,_January_2023.jpg"
+    }
+  ],
+  "fehlt": [
+    "Exakter Achsabstand zwischen den 10 einzelnen Achslinien in Millimetern (im Datenblatt nur Unterwagenlänge 20,7 m und schematische Draufsicht S. 10, nicht einzeln bemaßt)",
+    "Exakte Außenmaße des Maschinenhauses (Länge, Breite, Höhe; nur Heckschwenkradius 7,4 m belegt) und Durchmesser des zylindrischen Turms unten/oben",
+    "Exakte Außenmaße der Turmkabine und des umlaufenden Turmpodests (nur Augenhöhe 24,3 m bzw. 29,1 m belegt)",
+    "Exakte Einbaupositionen der drei Ausleger-Scheinwerfer in Metern ab Auslegerfuß (Anzahl und Position '3 am Ausleger, 2 am Turm' belegt, Metermaße fehlen)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 20.7 m, breite = 6.5 m (abgestützt 15.3 m, Stützbasis 13.5 x 13.5 m)",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 8 & 10 direkt geöffnet; zusätzlich in Technical-data-LHM-550.pdf S. 5 bestätigt)"
+    },
+    {
+      "wert": "hoehe = 35.9 m (Turmspitze), ausleger_drehpunkt_hoehe = 17.8 m, kabinenhoehe_augenhoehe = 24.3 m",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/815d8698-1490-4ef0-bb96-a54323c9efa0/Original",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2 & 8 direkt geöffnet: 35,9 m / 17,8 m / 24,3 m)"
+    },
+    {
+      "wert": "radsaetze_anzahl = 20 (10 Achslinien, 6 angetrieben, alle lenkbar), 4 Reifen je Radsatz (285/70 R 19,5)",
+      "quelle": "https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 5 & 6 direkt geöffnet: 20 axle sets, 6 driven, all steerable, 4 tyres per axle set, 285/70 R 19,5 Continental)"
+    },
+    {
+      "wert": "ausladung_min = 11.0 m, ausladung_max = 54.0 m, ausleger_laenge = 55.0 m, tragkraft_max = 154 t",
+      "quelle": "https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 3 & 5 direkt geöffnet; 11–54 m und 154 t auch in LHM-550-Broschüre 2025 S. 3 & 8 bestätigt)"
+    },
+    {
+      "wert": "scheinwerfer: 3 LED (450 W) am Ausleger, 2 LED (450 W) am Turm, 2 Hindernisfeuer, 2 Warnleuchten am Unterwagen",
+      "quelle": "https://karmsundhavn.no/wp-content/uploads/2019/12/Technical-data-LHM-550.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 8 Abschnitt 1.9 Lighting direkt geöffnet)"
+    }
+  ]
+}
