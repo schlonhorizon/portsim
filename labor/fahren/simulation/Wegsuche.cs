@@ -35,11 +35,15 @@ public sealed class Wegsuche
     // Gilt für die laufende Suche: um alle Halteplätze herum, außer um diese
     private bool _umPlaetze;
     private Menge _ohne;
+    private bool _durchGassen;
     private int _dicht1, _dicht2;
 
-    private static Menge Ohne(Fahrzeugart a, Halteplatz p)
+    private Menge Ohne(Halteplatz p)
     {
         var m = p.Konflikt;
+        // In der eigenen Gasse darf man an Arbeitsplätzen vorbei, durch fremde fährt niemand hindurch
+        if (p.Art is Platzart.Lager or Platzart.Stapler) m.Vereinige(_f.Gassen[p.Gehoert]);
+        if (_durchGassen) m.Vereinige(_f.AlleGassen);
         if (p.Art != Platzart.Ausfahrt) m.Setze(p.Nummer);
         return m;
     }
@@ -109,14 +113,14 @@ public sealed class Wegsuche
     /// <summary>Wie weit ist es von jeder Stellung bis zum Ziel, in Dezimetern samt Aufschlägen? Rückwärts vom Ziel aus gerechnet.</summary>
     private ushort[] Feld(Fahrzeugart a, Halteplatz ziel, bool umPlaetze)
     {
-        int schluessel = (ziel.Nummer * Fahrzeugart.Anzahl + a.Nummer) * 2 + (umPlaetze ? 1 : 0);
+        int schluessel = (ziel.Nummer * Fahrzeugart.Anzahl + a.Nummer) * 3 + (umPlaetze ? _durchGassen ? 2 : 1 : 0);
         if (_felder.TryGetValue(schluessel, out var fertig)) return fertig;
         Felder++;
         int mindestens = a.Nummer == Fahrzeugart.Stapler ? 2700 : 2000, s2 = Spalten2, z2 = Zeilen2;
         var d = new ushort[s2 * z2 * 16];
         Array.Fill(d, Nie);
         var l = ziel.Lage(a);
-        var ohne = Ohne(a, ziel);
+        var ohne = Ohne(ziel);
         if (a.Rueckwaerts && ziel.Partner >= 0) ohne.Setze(ziel.Partner);
         int offen = 0;
         // Schräg auf den Parkplatz braucht ein Zug länger, bis der Anhänger gerade steht
@@ -229,14 +233,14 @@ public sealed class Wegsuche
     /// <param name="start">Platz, von dem es losgeht, oder -1.</param>
     /// <param name="besetzt">Statt um alle nur um diese Plätze herum.</param>
     /// <param name="umPlaetze">Um alle Halteplätze herum, auch um leere?</param>
-    public List<Stueck>? Suche(Fahrzeugart a, in Lage von, int start, Halteplatz nach, int variante, bool umPlaetze, int grenze = GrenzeKnoten, Menge? besetzt = null)
+    public List<Stueck>? Suche(Fahrzeugart a, in Lage von, int start, Halteplatz nach, int variante, bool umPlaetze, int grenze = GrenzeKnoten, Menge? besetzt = null, bool durchGassen = false)
     {
         Suchen++;
-        _umPlaetze = umPlaetze;
+        (_umPlaetze, _durchGassen) = (umPlaetze, durchGassen);
         // Plätze, die mit Anfang oder Ziel nie zugleich besetzt sind, stören nicht. 
         // Dicht vor dem Lkw, den er bedient, darf der Reach Stacker stehen, aber ihn nicht streifen.
-        _ohne = Ohne(a, nach);
-        if (start >= 0) _ohne.Vereinige(Ohne(a, _f.Plaetze[start]));
+        _ohne = Ohne(nach);
+        if (start >= 0) _ohne.Vereinige(Ohne(_f.Plaetze[start]));
         if (besetzt is Menge b)
         {
             // Nur um die herum, die wirklich besetzt sind

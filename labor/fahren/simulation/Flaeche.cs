@@ -65,6 +65,9 @@ public sealed class Flaeche
     /// <summary>Nur zum Zeichnen: Umrisse der Lager und Straßen nach draußen.</summary>
     public List<Rechteck> Umrisse { get; } = [];
     public List<Halteplatz> Plaetze { get; } = [];
+    /// <summary>Arbeitsplätze der Reach Stacker je Lager und alle zusammen, dazu ihre Stammplätze.</summary>
+    public List<Menge> Gassen { get; } = [];
+    public Menge AlleGassen, Heime;
     public int Krane { get; private set; }
     public int Lager { get; private set; }
 
@@ -78,10 +81,10 @@ public sealed class Flaeche
     /// <summary>Hier gilt langsam: Gassen, Krane, Stellplätze.</summary>
     public bool[] Langsam { get; private set; } = [];
     /// <summary>
-    /// Je Zelle die vier nächsten Halteplätze mit Abstand, ohne die Arbeitsplätze der Reach Stacker. Wer unterwegs ist, fährt um alle Plätze herum,
+    /// Je Zelle die sechs nächsten Halteplätze mit Abstand. Wer unterwegs ist, fährt um alle Plätze herum,
     /// auch um leere: Dann ist es egal, ob später jemand darauf steht. Nur der eigene Start und das eigene Ziel zählen nicht.
     /// </summary>
-    private const int Nahe = 4;
+    private const int Nahe = 6;
     private short[] _nah = [], _wer = [];
 
     /// <summary>Ist ein fremder Halteplatz näher als erlaubt?</summary>
@@ -106,7 +109,17 @@ public sealed class Flaeche
     private Rechteck[] _umrisse = [];
 
     /// <summary>Welcher Platz ist hier so nah, dass man ihn beim Darüberfahren berührt? -1 heißt keiner.</summary>
-    public int PlatzBei(int zelle, int naeher) => _nah[zelle * Nahe] < naeher ? _wer[zelle * Nahe] : -1;
+    public int PlatzBei(int zelle, int naeher)
+    {
+        // Arbeitsplätze der Reach Stacker nur, wenn sonst nichts da ist: Sie liegen in den Gassen und zählen für die, die dort zu tun haben, nicht
+        int gefunden = -1;
+        for (int i = zelle * Nahe; i < (zelle + 1) * Nahe && _nah[i] < naeher; i++)
+        {
+            if (Plaetze[_wer[i]].Art != Platzart.Stapler) return _wer[i];
+            if (gefunden < 0) gefunden = _wer[i];
+        }
+        return gefunden;
+    }
 
     /// <summary>Welche Plätze liegen auf der Zelle? Verweis in Zellplaetze, -1 heißt keiner.</summary>
     private int[] _platzkopf = [];
@@ -270,6 +283,16 @@ public sealed class Flaeche
             foreach (var q in Plaetze)
                 if (p != q && p.Art == Platzart.Lager && q.Art == Platzart.Lager && (Plaetze[p.Partner].Konflikt.Hat(q.Nummer) || Plaetze[q.Partner].Konflikt.Hat(p.Nummer))) p.Stoert.Setze(q.Nummer);
         NahePlaetze();
+        for (int i = 0; i < Lager; i++) Gassen.Add(new Menge());
+        foreach (var p in Plaetze)
+        {
+            if (p.Art == Platzart.Staplerheim) Heime.Setze(p.Nummer);
+            if (p.Art != Platzart.Stapler) continue;
+            var m = Gassen[p.Gehoert];
+            m.Setze(p.Nummer);
+            Gassen[p.Gehoert] = m;
+            AlleGassen.Setze(p.Nummer);
+        }
         Aufschlaege();
     }
 
@@ -283,7 +306,7 @@ public sealed class Flaeche
         foreach (var p in Plaetze)
         {
             var r = _umrisse[p.Nummer] = Umriss(p);
-            if (p.Art is Platzart.Stapler or Platzart.Ausfahrt) continue;
+            if (p.Art == Platzart.Ausfahrt) continue;
             int s0 = Math.Max(0, (p.X + Rand - 21_000) / Zelle), s1 = Math.Min(Spalten - 1, (p.X + Rand + 21_000) / Zelle);
             int z0 = Math.Max(0, (p.Y + Rand - 21_000) / Zelle), z1 = Math.Min(Zeilen - 1, (p.Y + Rand + 21_000) / Zelle);
             for (int z = z0; z <= z1; z++)

@@ -426,31 +426,40 @@ public sealed class Welt
 
     /// <summary>
     /// Kommt jemand zehn Minuten nicht weg, weil ihm andere immer wieder zuvorkommen, darf niemand mehr auf Plätze fahren, die er braucht.
-    /// Das gilt immer nur für einen, den mit der längsten Wartezeit.
+    /// Das gilt immer nur für einen. Zuerst sind die dran, die selbst im Weg stehen. Alle 15 Minuten wandert das Vorrecht weiter.
     /// </summary>
     private void Vorrang()
     {
         _vorrang = -1;
-        foreach (var f in _reihe)
+        for (int stufe = 0; stufe < 2; stufe++)
         {
-            if (Takt - f.WartetSeit < 1200) return;
-            int nach = -1;
-            if (f.Phase == Phase.WillHinaus || f.Phase is Phase.WillInsLager or Phase.WillZumKran && Flaeche.Plaetze[f.Ort].Art is Platzart.Lager or Platzart.Kran) nach = _ausfahrten[f.Nummer % _ausfahrten.Count].Nummer;
-            else if (f.Phase == Phase.WillZumKran && f.Soll >= 0)
+            int wieviele = 0;
+            foreach (var f in _reihe) if (Will(f, stufe)) wieviele++;
+            if (wieviele == 0) continue;
+            int dran = (int)(Takt / 1800 % wieviele);
+            foreach (var f in _reihe)
             {
-                // In der Schlange geht es von selbst voran
-                if (Flaeche.Plaetze[f.Ort].Art == Platzart.Kranschlange) continue;
-                foreach (var p in Flaeche.Plaetze) if (nach < 0 && p.Art == Platzart.Kranschlange && p.Gehoert == f.Soll) nach = p.Nummer;
+                if (!Will(f, stufe) || dran-- > 0) continue;
+                int nach = f.Heim;
+                if (stufe == 0) { if (nach < 0) nach = _ausfahrten[f.Nummer % _ausfahrten.Count].Nummer; }
+                else if (f.Phase == Phase.WillZumKran)
+                {
+                    foreach (var p in Flaeche.Plaetze) if (nach < 0 && p.Art == Platzart.Kranschlange && p.Gehoert == f.Soll) nach = p.Nummer;
+                }
+                else if (_lager[f.Soll] is { Count: > 0 } lager) nach = lager[f.Nummer % lager.Count].Nummer;
+                if (nach < 0) return;
+                _vorrang = f.Nummer;
+                _freihalten = Wege.Hole(f.Art, f.Ort, nach, 0)?.Beruehrt ?? default;
+                return;
             }
-            else if (f.Phase == Phase.WillInsLager)
-            {
-                var lager = _lager[f.Soll];
-                if (lager.Count > 0) nach = lager[f.Nummer % lager.Count].Nummer;
-            }
-            if (nach < 0) continue;
-            _vorrang = f.Nummer;
-            _freihalten = Wege.Hole(f.Art, f.Ort, nach, 0)?.Beruehrt ?? default;
-            return;
+        }
+
+        bool Will(Fahrzeug f, int stufe)
+        {
+            if (Takt - f.WartetSeit < 1200) return false;
+            var hier = Flaeche.Plaetze[f.Ort].Art;
+            if (stufe == 0) return hier is Platzart.Lager or Platzart.Kran && f.Phase is Phase.WillHinaus or Phase.WillInsLager or Phase.WillZumKran || hier == Platzart.Stapler && f.Phase == Phase.Bereit;
+            return hier == Platzart.Stellplatz && f.Soll >= 0 && f.Phase is Phase.WillInsLager or Phase.WillZumKran;
         }
     }
 
@@ -470,6 +479,8 @@ public sealed class Welt
         if (hier.Art == Platzart.Kranschlange) return;
         foreach (var p in Flaeche.Plaetze) if (p.Art == Platzart.Kranschlange && p.Gehoert == f.Soll && Losfahren(f, p)) return;
         if (hier.Art != Platzart.Stellplatz) Parke(f, 0);
+        // Kommt es dort zehn Minuten nicht hin, versucht es den nächsten Kran
+        if (!f.Faehrt && Takt - f.WartetSeit > 1200 && Takt / 4 % 60 == f.Nummer % 60) f.Soll = (f.Soll + 1) % Krane.Length;
     }
 
     private void InsLager(Fahrzeug f, Halteplatz hier)
@@ -678,11 +689,14 @@ public sealed class Wege(Flaeche f)
     /// <summary>Für vorgerechnete Wege.</summary>
     public void Lege(int schluessel, Route? r) => _routen[schluessel] = r;
 
-    /// <summary>Am besten um alle Plätze herum. Ist es dafür zu eng, führt der Weg über Plätze, die dann frei sein müssen.</summary>
+    /// <summary>Am besten um alle Plätze und fremden Gassen herum, sonst durch eine Gasse, sonst auch über Plätze, die dann frei sein müssen.</summary>
     public Route? Rechne(Fahrzeugart a, int von, int nach, int variante)
     {
         var ab = f.Plaetze[von].Lage(a);
-        var st = Suche.Suche(a, ab, von, f.Plaetze[nach], variante, true, 30_000) ?? Suche.Suche(a, ab, von, f.Plaetze[nach], variante, false);
+        var ziel = f.Plaetze[nach];
+        var st = Suche.Suche(a, ab, von, ziel, variante, true, 30_000)
+            ?? Suche.Suche(a, ab, von, ziel, variante, true, 30_000, null, true)
+            ?? Suche.Suche(a, ab, von, ziel, variante, false, 60_000, f.Heime);
         if (st == null) return null;
         var w = _bauer.Baue(a, ab, f.Plaetze[nach].Lage(a), st);
         return new Route { Schluessel = Schluessel(a.Nummer, von, nach, variante), Stuecke = st.ToArray(), Beruehrt = w.Beruehrt, Freifahrt = w.Freifahrt };
