@@ -1,0 +1,212 @@
+{
+  "id": "containerfeeder",
+  "art": "schiff",
+  "vorbild": "Sietas Typ 178 (Open-Top-Containerfeeder / Ostseemax, ca. 1.421 TEU)",
+  "masse": {
+    "laenge": {
+      "wert": 168.11,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178 (Daten nach Bureau Veritas / The German Merchant Fleet: Luea = 168,11 m)"
+    },
+    "laenge_lpp": {
+      "wert": 155.4,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178 (Lpp = 155,40 m)"
+    },
+    "breite": {
+      "wert": 26.8,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178 (Registrierte Breite = 26,80 m)"
+    },
+    "seitenhoehe": {
+      "wert": 14.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178 (Seitenhoehe bis Hauptdeck = 14,00 m)"
+    },
+    "tiefgang_voll": {
+      "wert": 9.61,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178 (Maximaler Tiefgang = 9,61 m)"
+    },
+    "tiefgang_leer": {
+      "wert": 7.69,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "80 % des vollen Tiefgangs (9,61 m x 0,80 = 7,69 m) nach PIANC-Regelwerk fuer Containerschiffe in R16 Abschnitt 3 (Q1)"
+    },
+    "luke_1_laenge": {
+      "wert": 12.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178 (Laderaum 1 geschlossen mit Klapplukendeckel: 12,60 m x 16,20 m)"
+    },
+    "luke_1_breite": {
+      "wert": 16.2,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178 (Laderaum 1: 12,60 m x 16,20 m)"
+    },
+    "laderaum_2_laenge": {
+      "wert": 27.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178 (Offener Laderaum 2: 27,30 m x 23,08 m, zwei Containerbuchten)"
+    },
+    "laderaum_3_und_4_laenge": {
+      "wert": 28.7,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178 (Offene Laderaueme 3 und 4 je 28,70 m x 23,08 m, je zwei Containerbuchten)"
+    },
+    "laderaum_breite": {
+      "wert": 23.08,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178 (Offene Laderaueme 2 bis 4: Breite 23,08 m fuer 9 Containerreihen nebeneinander)"
+    },
+    "kapazitaet_teu": {
+      "wert": 1421,
+      "einheit": "TEU",
+      "art": "belegt",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178 (1421 TEU nominal: 40 TEU geschlossen, 1093 TEU offen, 288 TEU an Deck; 300 Kuehlanschluesse)"
+    },
+    "tragfaehigkeit_dwt": {
+      "wert": 17861,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178 (17.861 bis 17.894 dwt, 17.488 BRZ)"
+    },
+    "tempo_max": {
+      "wert": 19.7,
+      "einheit": "kn",
+      "art": "belegt",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178 (19,7 kn = 36 km/h, 11.200 kW)"
+    }
+  },
+  "silhouette": [
+    "Kompaktes, gedrungenes Seeschiff (168 m lang) mit sehr weit hinten stehendem, schlankem und hohem Deckshaus samt geschlossener, in die Bruecke integrierter Nock",
+    "Hochgezogene Bordwand (Open-Top-Bauweise) ueber den Laderauemen 2 bis 4 mit sichtbaren vertikalen Zellfuehrungsschienen fuer Container ohne Lukendeckel",
+    "Hoher, geschlossener Wellenbrecher und kurzes Backdeck vorn vor Laderaum 1 (einziger geschlossener Laderaum mit Lukendeckel)",
+    "Typischer kurzer Schornstein und Freifall-Rettungsboot am steil abfallenden Spiegelheck direkt hinter dem Deckshaus",
+    "Ausgepraegter Wulstbug unter der Wasserlinie (bei leerem Tiefgang teilweise sichtbar) und 10 Containerreihen an Deck (9 im Laderaum)"
+  ],
+  "bauteile": [
+    {
+      "name": "rumpf",
+      "beschreibung": "Eisverstaerkter Stahlrumpf (Eisklasse E4) mit Wulstbug, Spiegelheck, Backdeck mit Wellenbrecher vorn und hoher Seitenwand (14,00 m Seitenhoehe, 26,80 m Breite)",
+      "beweglich": "nein",
+      "grenzen": "starr (Tiefgang aendert sich im Spiel mit Ladung von 7,69 m auf 9,61 m)"
+    },
+    {
+      "name": "laderaum_1_klapplukendeckel",
+      "beschreibung": "Vorderer geschlossener Laderaum (12,60 m x 16,20 m, 40 TEU) mit hydraulischen Falt-/Klapplukendeckeln",
+      "beweglich": "klappt zum Oeffnen nach vorn/hinten auf",
+      "grenzen": "geschlossen (0 Grad) bis geoeffnet (ca. 90 Grad)"
+    },
+    {
+      "name": "laderaeume_2_bis_4_open_top",
+      "beschreibung": "Drei oben offene (hatchless) Container-Laderaeume (27,30 m + 28,70 m + 28,70 m lang, 23,08 m breit) mit durchgehenden Stahl-Zellfuehrungen (Cell Guides) fuer 9 Reihen und Kuehlcontainer-Steckplaetzen",
+      "beweglich": "nein",
+      "grenzen": "starr, Ladung getrennt"
+    },
+    {
+      "name": "deckshaus_und_bruecke",
+      "beschreibung": "Hohes, schmales Achterschiff-Deckshaus ueber dem Maschinenraum mit voll integrierter, durchgehend geschlossener Brueckennock ueber die volle Schiffsbreite, Aussentreppen, Radar-/Signalmast",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "schornstein_und_rettungsboot",
+      "beschreibung": "Schornsteingehaeuse (oft nachtraeglich fuer Scrubber leicht verbreitert) und Freifall-Rettungsboot mit Ablaufbahn am Heck",
+      "beweglich": "nein (im Normalbetrieb)",
+      "grenzen": "starr"
+    },
+    {
+      "name": "propeller_und_ruder",
+      "beschreibung": "Ein einzelner Verstellpropeller mit dahinterliegendem Ruderblatt sowie Bugstrahlruder fuer Hafenmanoever",
+      "beweglich": "Propeller dreht, Ruder schwenkt um Hochachse",
+      "grenzen": "Ruder ca. -35 bis +35 Grad"
+    }
+  ],
+  "pflichtpunkte": [
+    "wasserlinie_voll",
+    "wasserlinie_leer",
+    "ladeplatz_bay_1_geschlossen",
+    "ladeplatz_bay_2_3_offen",
+    "ladeplatz_bay_4_5_offen",
+    "ladeplatz_bay_6_7_offen",
+    "poller_bug_bb",
+    "poller_bug_stb",
+    "poller_heck_bb",
+    "poller_heck_stb",
+    "gangway_bb",
+    "gangway_stb",
+    "positionslicht_bb_rot",
+    "positionslicht_stb_gruen",
+    "topplicht_vorn",
+    "topplicht_hinten",
+    "hecklicht_weiss"
+  ],
+  "farben": "Rumpf ueber Wasser meist Dunkelblau, Gruen, Rot oder Schwarz (Reedereifarbe als eigene Flaeche), Unterwasserschiff Oxidrot/Rotbraun; Deckshaus und Bruecke Weiss; Innenwaende der Laderaeume und Zellfuehrungen Grau oder Oxidrot; Freifall-Rettungsboot Signalorange",
+  "varianten": [
+    "Kleinerer Schwestertyp Sietas Typ 168 (134,44 m x 22,50 m x 8,70 m, 862 TEU, 52 gebaute Einheiten — haeufigster Europa-Feeder)",
+    "Geschlossener Standard-Feeder gleicher Groesse (mit Ponton-Lukendeckeln statt Open-Top und optional 2-3 seitlichen Bordkranen fuer Haefen ohne Bruecken)",
+    "Moderner Methanol-Feeder mit Bruecke ganz vorn (Typ Eco Maestro, 148 m x 25 m, 1.170 TEU, aus R16 Nr. 7)"
+  ],
+  "ansichten": [
+    {
+      "blick": "schraeg_seite",
+      "link": "https://de.wikipedia.org/wiki/Sietas_Typ_178"
+    },
+    {
+      "blick": "heck",
+      "link": "https://de.wikipedia.org/wiki/Sietas_Typ_178"
+    },
+    {
+      "blick": "fotosammlung_schwestertyp",
+      "link": "https://commons.wikimedia.org/wiki/Category:Sietas_type_168"
+    }
+  ],
+  "fehlt": [
+    "Exakte Gesamthoehe Kiel bis Mastspitze (Air Draft) fuer den Sietas Typ 178 (R16 Abschnitt 3 nennt fuer die Feeder-Klasse 41-43 m ueber Wasser, Schwestertyp 168 liegt bei ca. 40,45 m ab Kiel)",
+    "Exakte Laenge, Breite und Deckszahl des Achterschiff-Deckshauses sowie genaue Position der vier Laderaueme in Metern ab Heck/Bug",
+    "Massstaeblicher Generalplan (Seite, Front, Draufsicht) nicht frei im Netz verfuegbar"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 168.11 m (Lpp 155.4 m)",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (Seite direkt geoeffnet: 168,11 m Luea / 155,40 m Lpp)"
+    },
+    {
+      "wert": "breite = 26.8 m",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (Seite direkt geoeffnet: 26,80 m)"
+    },
+    {
+      "wert": "seitenhoehe = 14.0 m, tiefgang_voll = 9.61 m",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (Seite direkt geoeffnet: Seitenhoehe 14,00 m, Tiefgang max. 9,61 m)"
+    },
+    {
+      "wert": "kapazitaet_teu = 1421 TEU (300 Kuehlanschluesse), tragfaehigkeit = 17861 dwt",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (Seite direkt geoeffnet)"
+    },
+    {
+      "wert": "laderaum_2 = 27.3 m x 23.08 m, laderaum_3_4 = 28.7 m x 23.08 m, tempo = 19.7 kn",
+      "quelle": "https://de.wikipedia.org/wiki/Sietas_Typ_178",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (Seite direkt geoeffnet)"
+    }
+  ]
+}

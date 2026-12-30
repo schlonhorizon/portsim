@@ -1,0 +1,181 @@
+{
+  "id": "hafenschlepper",
+  "art": "schiff",
+  "vorbild": "Damen ASD Tug 2811 (Azimuth Stern Drive Hafenschlepper, 60 t Pfahlzug)",
+  "masse": {
+    "laenge": {
+      "wert": 28.57,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf (S. 1: Length overall 28.57 m)"
+    },
+    "breite": {
+      "wert": 11.43,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf (S. 1: Beam overall 11.43 m)"
+    },
+    "seitenhoehe": {
+      "wert": 4.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf (S. 1: Depth at sides 4.60 m)"
+    },
+    "tiefgang": {
+      "wert": 4.65,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf (S. 1: Draught aft 4.65 m inkl. Ruderpropeller-Duesen)"
+    },
+    "propellerdurchmesser": {
+      "wert": 2.4,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf (S. 1: 2x Rolls Royce US 205S Azimuth thrusters, Propeller diameter 2400 mm)"
+    },
+    "verdraengung": {
+      "wert": 550,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf (S. 1: Displacement approx. 550 t, Gross tonnage 299 GT)"
+    },
+    "pfahlzug_voraus": {
+      "wert": 60.0,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf (S. 1: Bollard pull ahead 60.0 t, astern 55.0 t)"
+    },
+    "tempo_voraus": {
+      "wert": 13.0,
+      "einheit": "kn",
+      "art": "belegt",
+      "quelle": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf (S. 1: Speed ahead 13.0 kn = ca. 24,1 km/h, astern 12.5 kn)"
+    }
+  },
+  "silhouette": [
+    "Kurzer, extrem breiter und gedrungener Stahlrumpf (Verhaeltnis Laenge zu Breite 2,5:1) mit stark ansteigendem Vorschiff (Backdeck) und dickem Gummifender-Wulst am Bug",
+    "Rundum mit grossen, leicht nach aussen geneigten Scheiben verglastes 360-Grad-Ruderhaus in Schiffsmitte fuer uneingeschraenkte Sicht beim Schieben und Ziehen",
+    "Zwei schlanke, eng hinter dem Ruderhaus sitzende Abgasschornsteine (statt eines breiten zentralen Schornsteins) fuer freie Sicht aufs Achterdeck",
+    "Hoher, schlanker Radar- und Signalmast direkt ueber dem Ruderhaus (fuer Schlepplichter-Kette) mit seitlichen Loeschmonitoren optional",
+    "Offenes, niedriges Achter-Arbeitsdeck mit dicker umlaufender Gummifender-Leiste, Schleppwinde/Haken und massivem Bug-Schleppwindenstand vorn"
+  ],
+  "bauteile": [
+    {
+      "name": "rumpf_und_fender",
+      "beschreibung": "Massiver Stahlrumpf (28,57 m x 11,43 m, Seitenhoehe 4,60 m, Tiefgang 4,65 m) mit hohem Schanzkleid vorn, niedrigem Achterdeck, D-Fendern seitlich, zylindrischen Eckfendern hinten und schwerem W-Block- und Zylinder-Bugfender",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "azimuth_antriebe_2x",
+      "beschreibung": "Zwei um 360 Grad drehbare Schottel-/Azimuth-Ruderpropeller mit Kortduesen am Heck (Propellerdurchmesser 2,40 m) und ausgepraegter Bug-Skeg-Flosse",
+      "beweglich": "Propeller drehen, gesamte Duesen schwenken um Hochachse",
+      "grenzen": "360 Grad endlos"
+    },
+    {
+      "name": "deckshaus_und_bruecke",
+      "beschreibung": "Kompaktes Unterkunfts-Deckshaus (fuer 8 Personen) mit darueber sitzendem, rundum 360-Grad-verglastem Steuerhaus und zwei schlanken seitlichen Abgaspfosten dahinter",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "radarmast",
+      "beschreibung": "Hoher, schlanker Gitter-/Rohrmast auf dem Brueckendach mit Radarscanner, Positions-/Schlepplichtern, Suchscheinwerfer und Antennen (optional klappbar)",
+      "beweglich": "optional klappbar fuer niedrige Bruecken",
+      "grenzen": "0 bis 90 Grad (falls klappbar)"
+    },
+    {
+      "name": "bug_schleppwinde",
+      "beschreibung": "Schwere hydraulische Doppeltrommel-Schleppwinde auf dem Vorschiff (39 t Zugkraft, 150 t Haltekraft) mit grosser Bug-Kluese (Staple)",
+      "beweglich": "Trommeln drehen beim Leinenholen/-fieren",
+      "grenzen": "endlos"
+    },
+    {
+      "name": "heck_schleppwinde_und_haken",
+      "beschreibung": "Optionale Achter-Schleppwinde, 65-t-Schlepphaken (Mampaey), Verholspille und optionaler hydraulischer Knickarm-Deckskran sowie Feuerloeschmonitore (FiFi 1)",
+      "beweglich": "Schlepphaken schwenkt im Bogen, Loeschmonitore schwenken horizontal und vertikal",
+      "grenzen": "Haken ca. +/-90 Grad"
+    }
+  ],
+  "pflichtpunkte": [
+    "wasserlinie_normal",
+    "schlepppunkt_bug",
+    "schlepppunkt_heck",
+    "poller_bug_bb",
+    "poller_bug_stb",
+    "poller_heck_bb",
+    "poller_heck_stb",
+    "positionslicht_bb_rot",
+    "positionslicht_stb_gruen",
+    "topplicht_mast",
+    "schlepplicht_mast_1",
+    "schlepplicht_mast_2",
+    "hecklicht_weiss",
+    "suchscheinwerfer_bruecke"
+  ],
+  "farben": "Rumpf haeufig Schwarz, Dunkelblau, Rot oder Gruen mit breitem schwarzem Gummifender-Band und rotbraunem Unterwasserschiff; Deckshaus und Bruecke meist Weiss oder Hellgrau; Schornsteine in Reedereifarbe; Arbeitsdeck rutschfest Grau oder Gruen",
+  "varianten": [
+    "ASD Tug 2813 (27,59 m x 12,93 m, 85 t Pfahlzug, breiterer Rumpf fuer 400-m-Grossschiffe)",
+    "ASD Tug 2810 (Vorgaenger, 28,67 m x 10,43 m, 60 t Pfahlzug, ueber 200 gebaute Einheiten weltweit)",
+    "Feuerloesch-Ausruestung (FiFi 1) mit zwei grossen Wasserwerfern am Mast/Brueckendach",
+    "Vollelektrischer Hafenschlepper (Damen RSD-E Tug 2513) gleicher Groessenordnung ohne Abgasrauch"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite",
+      "link": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf"
+    },
+    {
+      "blick": "front",
+      "link": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf"
+    },
+    {
+      "blick": "draufsicht",
+      "link": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf"
+    },
+    {
+      "blick": "schraeg",
+      "link": "https://www.damen.com/vessels/tugs/asd-tugs/asd-tug-2811"
+    },
+    {
+      "blick": "fotosammlung",
+      "link": "https://commons.wikimedia.org/wiki/Category:Damen_Shipyards_Group"
+    }
+  ],
+  "fehlt": [
+    "Exakte Gesamthoehe (Kiel bis Mastspitze / Brueckendachhoehe ueber Kiel) als Zahlenwert im Damen-Datenblatt (aus dem massstaeblichen Generalplan S. 2 aber proportional ablesbar: Brueckendach ca. 10,5-11 m ab Kiel, Mastspitze ca. 16-17 m ab Kiel)",
+    "Exakte Tiefgangsdifferenz zwischen leer und voll betankt (Schlepper aendert Tiefgang im Hafenbetrieb kaum)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 28.57 m",
+      "quelle": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (Damen PDF S. 1 direkt geoeffnet: Length overall 28.57 m)"
+    },
+    {
+      "wert": "breite = 11.43 m",
+      "quelle": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (Damen PDF S. 1 direkt geoeffnet: Beam overall 11.43 m)"
+    },
+    {
+      "wert": "seitenhoehe = 4.6 m, tiefgang = 4.65 m",
+      "quelle": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (Damen PDF S. 1 direkt geoeffnet: Depth at sides 4.60 m, Draught aft 4.65 m)"
+    },
+    {
+      "wert": "pfahlzug_voraus = 60.0 t (astern 55.0 t), propellerdurchmesser = 2.4 m",
+      "quelle": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (Damen PDF S. 1 direkt geoeffnet)"
+    },
+    {
+      "wert": "tempo_voraus = 13.0 kn, verdraengung = 550 t",
+      "quelle": "https://medialibrary.damen.com/m/30d0cbcb260b6e57/original/product-sheet-asd-tug-2811.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (Damen PDF S. 1 direkt geoeffnet)"
+    }
+  ]
+}

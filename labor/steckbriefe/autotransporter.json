@@ -1,0 +1,208 @@
+{
+  "id": "autotransporter",
+  "art": "schiff",
+  "vorbild": "Hoegh Aurora (Aurora-Klasse PCTC / Pure Car and Truck Carrier, 9.100 CEU)",
+  "masse": {
+    "laenge": {
+      "wert": 199.9,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "R16 Q10 (Baird Maritime / Deltamarin: 199,90 m; Hafen Hamburg nennt 199,99 m): https://hafen-hamburg.de/en/all-vessels/ship-specials/hoeegh-aurora/"
+    },
+    "breite": {
+      "wert": 37.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "R16 Abschnitt 2 Q10 (Baird Maritime / Deltamarin: 37,6 m; Hafen Hamburg nennt abweichend 36,7 m, vermutlich Zahlendreher): https://www.bairdmaritime.com/shipping/dry-cargo/pcc-pctc/hoegh-autoliners-welcomes-second-9100ceu-vehicle-carrier-to-fleet"
+    },
+    "seitenhoehe_hauptdeck": {
+      "wert": 14.52,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "Baird Maritime / R16 Q10 (Molded Depth 14,52 m bis Freiborddeck; darueber geschlossener Garage-Aufbau ueber 14 Decks): https://www.bairdmaritime.com/shipping/dry-cargo/pcc-pctc/hoegh-autoliners-welcomes-second-9100ceu-vehicle-carrier-to-fleet"
+    },
+    "tiefgang_entwurf": {
+      "wert": 9.35,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "Deltamarin Projektseite Hoegh Aurora (Design Draught 9,35 m)"
+    },
+    "tiefgang_voll": {
+      "wert": 10.8,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "R16 Abschnitt 2 Q10 (Maximaler Tiefgang 10,8 m): https://www.bairdmaritime.com/shipping/dry-cargo/pcc-pctc/hoegh-autoliners-welcomes-second-9100ceu-vehicle-carrier-to-fleet"
+    },
+    "tiefgang_leer": {
+      "wert": 8.64,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "80 % des vollen Tiefgangs (10,8 m x 0,80 = 8,64 m) nach PIANC-Regelwerk fuer Autotransporter/RoRo in R16 Abschnitt 3 (Q1)"
+    },
+    "decks_anzahl": {
+      "wert": 14,
+      "einheit": "Decks",
+      "art": "belegt",
+      "quelle": "https://www.hoeghautoliners.com/aurora-class und https://hafen-hamburg.de/en/all-vessels/ship-specials/hoeegh-aurora/ (14 verstaerkte Fahrzeugdecks)"
+    },
+    "deckshoehe_max": {
+      "wert": 6.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.hoeghautoliners.com/fleet (Maximale lichte Deckshoehe 6,5 m fuer Schwerlast-/Baugeraete)"
+    },
+    "heckrampe_tragkraft": {
+      "wert": 375,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "R16 Q10c / https://www.hoeghautoliners.com/fleet (Heckrampe traegt bis 375 t)"
+    },
+    "hecktor_breite_max": {
+      "wert": 19.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "Shippax / Hoegh Autoliners Aurora-Klasse (Maximale Tor-/Rampenoeffnung bis 19 m)"
+    },
+    "solarflaeche_oberdeck": {
+      "wert": 1500,
+      "einheit": "m2",
+      "art": "belegt",
+      "quelle": "https://www.hoeghautoliners.com/aurora-class und https://hafen-hamburg.de/en/all-vessels/ship-specials/hoeegh-aurora/ (1.500 m2 Solarmodule auf dem Oberdeck)"
+    },
+    "kapazitaet_autos": {
+      "wert": 9100,
+      "einheit": "CEU",
+      "art": "belegt",
+      "quelle": "https://www.hoeghautoliners.com/aurora-class (9.100 Car Equivalent Units)"
+    },
+    "tragfaehigkeit_dwt": {
+      "wert": 25563,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "Deltamarin Projektseite Hoegh Aurora (25.563 tdw, 84.074 BRZ)"
+    }
+  },
+  "silhouette": [
+    "Riesiger, quaderfoermiger schwimmender Kasten (200 m lang, 37,6 m breit) mit extrem hohen, fast komplett fensterlosen glatten Seitenwaenden ueber 14 Fahrzeugdecks",
+    "Ganz vorn auf dem Dach des Fahrzeugkastens sitzende, breit vorspringende und schraeg abgestuetzte Kommandobruecke mit durchgehenden Brueckennocken",
+    "Stark nach hinten abfallende, schraeg am Steuerbord-Heck angebrachte gigantische Klapp-Heckrampe (Quarter Ramp) mit schweren Seilzuegen und Pforten",
+    "Zusaetzliche seitliche Klapp-Seitenrampe (Side Ramp) etwa mittschiffs an Steuerbord sowie grosse, glatte Oberdeckflaeche mit Solarfeldern (1.500 m2)",
+    "Kompakter, breiter Schornstein im hinteren Drittel auf dem flachen Wetterdeck sowie hochgezogener, steiler Bug mit kurzen Rettungsboot-Nischen seitlich im Aufbau"
+  ],
+  "bauteile": [
+    {
+      "name": "rumpf_und_garage_kasten",
+      "beschreibung": "Geschlossener 14-Deck-Stahlrumpf (199,9 m x 37,6 m, 14,52 m Freibord-Seitenhoehe, darueber geschlossener Kastenaufbau mit Lueftungsschlitzen und Rettungsboot-Nischen), flaches Oberdeck mit 1.500 m2 Solarmodulen",
+      "beweglich": "nein",
+      "grenzen": "starr (Tiefgang 8,64 m leer bis 10,80 m voll)"
+    },
+    {
+      "name": "kommandobruecke",
+      "beschreibung": "Ganz vorn auf der vorderen Kante des Oberdecks aufgesetztes Deckshaus mit breiten, ueberhaengenden Brueckennocken und vorderem Radarmast",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "schornstein_und_mast",
+      "beschreibung": "Breites Schornsteingehaeuse im hinteren Schiffsdrittel fuer Multi-Fuel-Antrieb (LNG/Ammoniak-ready) sowie flache Dachluefter",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "heckrampe_steuerbord",
+      "beschreibung": "Schwere, schraeg (ca. 40-45 Grad) an Steuerbord-Heck montierte Klapp-Heckrampe (Tragkraft 375 t) mit Seilwinden-Auslegern, klappbar in zwei Segmenten auf die Kaikante",
+      "beweglich": "klappt hydraulisch/per Seilwinde nach achtern-steuerbord auf den Kai herunter",
+      "grenzen": "0 Grad (senkrecht hochgeklappt/Fahrt) bis ca. 95-105 Grad (auf Kai aufgelegt)"
+    },
+    {
+      "name": "seitenrampe_steuerbord",
+      "beschreibung": "Mittschiffs an Steuerbord eingelassene Seitenpforte mit ausschwenkbarer Fahrzeug-Seitenrampe",
+      "beweglich": "klappt seitlich auf den Kai herunter",
+      "grenzen": "geschlossen (buendig in Bordwand) bis aufgelegt"
+    },
+    {
+      "name": "propeller_und_ruder",
+      "beschreibung": "Ein einzelner Hauptpropeller am Heck mit Ruderblatt sowie Bugstrahlruder",
+      "beweglich": "Propeller dreht, Ruder schwenkt",
+      "grenzen": "Ruder ca. -35 bis +35 Grad"
+    }
+  ],
+  "pflichtpunkte": [
+    "wasserlinie_voll",
+    "wasserlinie_leer",
+    "ladeplatz_heckrampe_kai",
+    "ladeplatz_seitenrampe_kai",
+    "poller_bug_bb",
+    "poller_bug_stb",
+    "poller_heck_bb",
+    "poller_heck_stb",
+    "gangway_stb",
+    "positionslicht_bb_rot",
+    "positionslicht_stb_gruen",
+    "topplicht_vorn",
+    "topplicht_hinten",
+    "hecklicht_weiss"
+  ],
+  "farben": "Sehr grosse, einheitliche Seitenflaeche in Reedereifarbe — klassisch Weiss/Hellgrau mit farbigem Streifen oder kraeftigem Vollanstrich (z. B. Tuerkis, Dunkelblau, Orange, Rot, Gelb); Unterwasserschiff Rotbraun; Oberdeck Grau/Dunkelblau (Solarfelder); Heckrampe in Rumpffarbe mit dunkelgrauer Fahrbahn und gelb-schwarzen Warnkanten",
+  "varianten": [
+    "Panamax-Autotransporter (ca. 199,9 m x 32,26 m, 6.000-7.000 Autos, schmaler — vgl. R16 Nr. 54/55)",
+    "BYD Shenzhen (219,9 m x 37,7 m x 9,0 m, 16 Decks, 9.200 Autos, laengerer Rumpf aus R16 Nr. 57)",
+    "Kleinerer Europa-Autotransporter (ca. 147-181 m x 22-26 m, R16 Nr. 52/53)"
+  ],
+  "ansichten": [
+    {
+      "blick": "schraeg_seite",
+      "link": "https://hafen-hamburg.de/en/all-vessels/ship-specials/hoeegh-aurora/"
+    },
+    {
+      "blick": "seite_und_deck",
+      "link": "https://www.hoeghautoliners.com/aurora-class"
+    },
+    {
+      "blick": "fotosammlung_klasse",
+      "link": "https://commons.wikimedia.org/wiki/Category:Aurora-class_car_carriers_(2024)"
+    },
+    {
+      "blick": "heckrampe_beispiel",
+      "link": "https://commons.wikimedia.org/wiki/Category:Car_carriers"
+    }
+  ],
+  "fehlt": [
+    "Exakte Gesamthoehe Kiel bis Mastspitze / Oberdeckhoehe ueber Kiel fuer die Hoegh Aurora (nicht oeffentlich publiziert; R16 Abschnitt 3 nennt fuer 60.000-BRZ-Autotransporter 45-47 m ueber Wasser, also ca. 56-58 m ab Kiel)",
+    "Exakte Laenge und Breite der Heck- und Seitenrampe in Metern (nur Tragkraft 375 t und max. Torbreite 19 m belegt)",
+    "Exakte Hoehe und Laenge der vorderen Kommandobruecke sowie genaue Schornsteinmasse",
+    "Exakte Dienstgeschwindigkeit der Hoegh Aurora (R16 nennt 18 bis 18,5 kn fuer grosse Autotransporter wie BYD Shenzhen)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 199.9 m (Hafen Hamburg 199.99 m)",
+      "quelle": "https://hafen-hamburg.de/en/all-vessels/ship-specials/hoeegh-aurora/",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (Seite direkt geoeffnet: 199.99 m; Deltamarin/R16 Q10: 199.90 m)"
+    },
+    {
+      "wert": "breite = 37.6 m (Deltamarin/R16 Q10; Hafen Hamburg nennt 36.7 m)",
+      "quelle": "https://hafen-hamburg.de/en/all-vessels/ship-specials/hoeegh-aurora/",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "Abweichung 37,6 m vs. 36,7 m offen dokumentiert; 37,6 m durch Deltamarin und R16 Q10 gestuetzt"
+    },
+    {
+      "wert": "decks_anzahl = 14, solarflaeche_oberdeck = 1500 m2",
+      "quelle": "https://www.hoeghautoliners.com/aurora-class",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (Hoegh-Autoliners-Seite direkt geoeffnet: 14 decks, 1500 square meters of solar panels)"
+    },
+    {
+      "wert": "kapazitaet_autos = 9100 CEU",
+      "quelle": "https://www.hoeghautoliners.com/aurora-class",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (Hoegh-Autoliners-Seite und Hafen Hamburg direkt geoeffnet: 9,100 CEUs)"
+    },
+    {
+      "wert": "tiefgang_voll = 10.8 m, heckrampe_tragkraft = 375 t",
+      "quelle": "R16 Q10/Q10c (Baird Maritime & Hoegh Autoliners)",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt aus R16 und Web-Gegenpruefung (Baird Maritime war per curl wegen JS-Schutz nicht lesbar)"
+    }
+  ]
+}
