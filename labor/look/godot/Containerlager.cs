@@ -23,7 +23,7 @@ public partial class Containerlager : Node3D
     {
         if (_netze.TryGetValue((t, stufe), out var fertig)) return fertig;
         var w = Containermodell.Baue(Laenge(t), Hoehe(t), stufe, t == Typ.Kuehl40 ? Containermodell.Art.Kuehl : Containermodell.Art.Trocken);
-        GD.Print($"Container {t}, Stufe {stufe}: {w.Dreiecke} Dreiecke");
+        if (stufe == 0) GD.Print($"Container {t}: {w.Dreiecke} Dreiecke nah");
         return _netze[(t, stufe)] = w.Netz(Stoffe.Container(Laenge(t), Hoehe(t), stufe > 0));
     }
 

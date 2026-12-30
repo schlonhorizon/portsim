@@ -46,6 +46,9 @@ public partial class Szene : Node3D
         foreach (float x in new[] { -60f, -20, 20, 60 }) Stelle(fender, new Vector3(x, 0, 0));
         Stufen(k => Zugmaschine.Baue(k), new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ), "Zugmaschine");
         Stufen(k => Zugmaschine.Anhaenger(k), new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ), "Anhänger");
+        Kran = new Kran { Position = new Vector3(Mass.KranX, 0, (Mass.SchieneWasser + Mass.SchieneLand) / 2) };
+        AddChild(Kran);
+        Kran.Baue(this);
         _lager = new Containerlager();
         AddChild(_lager);
         Stapel.Fuelle(_lager);
@@ -54,7 +57,8 @@ public partial class Szene : Node3D
 
     private Containerlager _lager = null!;
 
-    public void AuslegerUm() { }
+    public Kran Kran { get; private set; } = null!;
+    public void AuslegerUm() => Kran.Klappe();
 
     public void Lampe(Light3D licht, float kraft, Node3D? an = null)
     {

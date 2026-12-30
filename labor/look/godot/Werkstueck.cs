@@ -220,6 +220,13 @@ public sealed class Werkstueck
         }
     }
 
+    /// <summary>Flacher Ring um die z-Achse, zum Beispiel aufgewickeltes Kabel.</summary>
+    public void Drehteil2(Vector3 mitte, float innen, float aussen, float halb, int seiten)
+    {
+        using var _ = Bei(new Transform3D(new Basis(Vector3.Right, Mathf.Pi / 2), mitte));
+        Drehteil(new Vector2[] { new(innen, -halb), new(aussen, -halb), new(aussen, halb), new(innen, halb), new(innen, -halb) }, seiten, 20);
+    }
+
     /// <summary>Fläche aus einem Umriss in x und y, entlang z ausgezogen, mit Fase an beiden Stirnseiten.</summary>
     public void Prisma(Vector2[] umriss, float z0, float z1, float fase = 0.01f)
     {

@@ -130,7 +130,7 @@ void fragment() {
 		float an = smoothstep(0.25, 0.6, nacht);
 		if (extra < 0.02) an = 0.25 + 0.75 * smoothstep(0.80, 0.95, sin(TIME * 5.2 + lokal.x)); // Rundumlicht, läuft immer
 		licht = farbe * (extra < 0.02 ? 14.0 : 22.0 * extra) * an;
-		farbe = mix(vec3(0.55), farbe, 0.35);
+		farbe = mix(vec3(0.45), farbe, 0.72);
 		rau = 0.12;
 	} else {
 		if (stoff == 6) { // Warnstreifen
