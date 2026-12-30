@@ -141,11 +141,19 @@ Für den letzten Punkt darf die fertige Vorlage aus B nach `.github/workflows/` 
 **Ziel:** Die ersten Modelle, die im Spiel bleiben könnten. Auftrag E hat einen geprüften Ablauf, die Modelle sehen aber schlicht aus. Auftrag D sieht gut aus, hat aber keine Steckbriefe und keine Prüfung. **Beides zusammenführen.** Ordner: `labor/modelle/`.
 
 - **Aus E:** Steckbrief, Prüfskript, Drehpunkte, Pflichtpunkte, Abnahmeblatt. **Aus D:** Oberflächen, Abnutzung, Licht, die Szene als Hintergrund.
-- **Reihenfolge:** Reach Stacker, Zugmaschine mit Anhänger, Sattelzug, Hafenmobilkran, Containerbrücken mit 40, 55 und 70 m Ausladung aus gemeinsamen Bausteinen, Radlader, Kipper, Containerfeeder, Evergreen A-Klasse ohne Namen.
+- **Zuerst [LOOK.md](LOOK.md) lesen.** Dort steht Leons Urteil zur Probe. Abschnitt 2 ist die Mängelliste für diesen Auftrag.
+- **Reihenfolge:**
+  1. **Containerbrücke** in drei Größen (40, 55 und 70 m nach R23, Abschnitt 4), die sich auf den ersten Blick unterscheiden. Klappstreben, die nirgends durchgehen, dazu die Drahtseile zum Hochziehen. Das Stromkabel läuft in die Rinne. Vorher Bilder echter Brücken beim Hochklappen ansehen
+  2. **Container:** mindestens zwölf Gestaltungen mit eigenen Schriften, Größen und Lagen, viele nur mit kleiner oder ohne Schrift. Farben und Namen aus `G:\Coding Workspace\Portsim\Ideen\Reedereien` (nur lesen). Fest stehen STILLGREEN, TWO, MVQ und MÆRSEN ([MODELLE.md](MODELLE.md)), offene Namen weglassen. Zeichen und Schriftzüge selbst entwerfen, keine echten nachbilden
+  3. **Menschen:** ein Grundmodell mit runderen Formen, einigen Haltungen, Kleidung und Helm in wechselnden Farben. Einer sitzt in jeder fahrenden Kabine
+  4. **Spiegelungen im Wasser:** kräftiger und ohne Flackern. Nachweis: Kamera in kleinen Schritten drehen, die Lichter dürfen nicht springen
+  5. **Boden mit Alter:** ein Regler von neu bis alt
+  6. Reach Stacker, Zugmaschine mit Anhänger, Sattelzug, Hafenmobilkran
+  7. Radlader, Kipper, Containerfeeder, Evergreen A-Klasse ohne Namen
 - Vorhandene Steckbriefe aus `labor/steckbriefe/` nutzen, fehlende selbst schreiben.
-- Grundfarbe jedes Modells ist einstellbar, Schriftzüge liegen getrennt. Container bleiben ohne echte Namen.
+- Grundfarbe jedes Modells ist einstellbar, Schriftzüge liegen getrennt.
 - **Abnahme:** jedes Modell in der Szene aus D bei Tag und Nacht, daneben ein Mensch, aus der Nähe und aus Spielhöhe. Ein zweiter Agent nennt die fünf größten Schwächen, höchstens dreimal nachbessern.
-- **Lieber fünf gute Modelle als elf halbe.**
+- **Lieber die ersten Punkte richtig gut als alle halb.**
 - **Fertige Fassung** zum Ansehen nach `G:\Coding Workspace\Portsim\labor-modelle\`, startbar per Doppelklick.
 
 ## Hinweis zur Auswertung

@@ -26,7 +26,7 @@ Stand 18 Uhr, gelesen und an den Bildern geprüft von Claude im Projektchat. **L
 | A [Baulabor](../labor/bauen/ERGEBNIS.md) | Alle Teile gebaut. In Leons vier Szenen entsteht nur, was gebaut wird, und Rückgängig stellt alles wieder her. Die zweite Abnahme läuft noch |
 | B [Fahrversuch](../labor/fahren/ERGEBNIS.md) | Freies Fahren klappt mit bis zu 100 Fahrzeugen je Fläche. Offen: Nach einem Umbau dauert das Vorrechnen der Wege rund 150 s |
 | C [Research](research/ERGEBNIS.md) | R18 und R21 bis R24 fertig, fünf Fragen für Leon in [FRAGEN.md](research/FRAGEN.md) |
-| D [Look-Probe](../labor/look/ERGEBNIS.md) | Eine Hafenecke bei Tag, Abend und Nacht, auch mit 20.000 Containern über 60 Bilder je Sekunde auf Leons Rechner |
+| D [Look-Probe](../labor/look/ERGEBNIS.md) | Eine Hafenecke bei Tag, Abend und Nacht, auch mit 20.000 Containern über 60 Bilder je Sekunde auf Leons Rechner. **Leon: „gefällt mir sehr, sehr gut“**, Einzelheiten in [LOOK.md](LOOK.md) |
 | E [Modellwerkstatt](../labor/werkstatt/ERGEBNIS.md) | Ablauf funktioniert, vier Modelle. Sie sehen schlichter aus als die aus D |
 | F Steckbriefe | erst einer von zwölf, Antigravity wartete auf eine Freigabe |
 | G Reedereien | 36 Reedereien mit Namen, Farben und Bildern, liegen bei Leon und warten auf seine Auswahl |

@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 35 · 2026-12-30 · Arbeitstitel
+Entwurf 36 · 2026-12-30 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -429,6 +429,12 @@ Leons Fragen zu den Abläufen in echten Häfen sind in [R19](research/R19-fuhrpa
 - **Bekannte Schiffe nach echtem Vorbild,** gefahren von einer Reederei mit dem Farbschema des Vorbilds und leicht veräppeltem Namen, samt passenden Containern (entschieden). Kleine Reedereien dürfen ganz erfunden sein.
 
 Einzelheiten stehen in [MODELLE.md](MODELLE.md).
+
+### Look-Probe, 2026-12-30 (Leon)
+
+- **Der Look ist als Richtung angenommen,** bei Tag, Abend und Nacht. Verbesserungen und neue Ideen stehen in [LOOK.md](LOOK.md).
+- **Neue Straßen sind glatt,** Gebrauchsspuren kommen mit der Zeit.
+- **Wer ein Fahrzeug fährt, ist zu sehen.**
 
 ## 2. Worum es im Spiel geht
 
