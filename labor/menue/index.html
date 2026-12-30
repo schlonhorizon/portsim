@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portsim · Baumenü und Verbindungen</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193741;--sea:#07685e;--paper:#f5f6f1;--edge:#c9d4d1;--pale:#dceee8}
+body{margin:0;color:var(--ink);font:16px/1.35 system-ui,sans-serif;background:#d6dfdb}
+button,input,select{font:inherit;color:inherit}
+button,select,input[type=search]{border:1px solid var(--edge);background:white;border-radius:7px;padding:9px 14px}
+button,select,input[type=range]{cursor:pointer}
+button:hover,select:hover{border-color:var(--sea);background:var(--pale)}
+button.on,button.primary{color:white;background:var(--sea);border-color:var(--sea)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e6a530;outline-offset:1px}
+header,.bar,nav,.task{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{background:#153740;color:white;padding:13px 2vw}
+header b{font-size:21px;letter-spacing:2px;margin-right:24px}
+header button{background:transparent;border-color:#58747a}
+header button:hover,header button.on{background:#dceee8;color:var(--ink)}
+.right{margin-left:auto}
+#view{height:100dvh;display:flex;flex-direction:column}
+#field{position:relative;flex:1;min-height:0;overflow:auto}
+#port{position:absolute;width:100%;height:100%;inset:0}
+#menu{position:absolute;background:var(--paper);box-shadow:0 3px 22px #19374035;padding:18px 2vw;overflow:auto}
+.bottom{inset:auto 0 0;max-height:86%}
+.side{inset:0 auto 0 0;width:min(530px,100%);padding:20px!important}
+.overview{inset:4% 12%;border-radius:14px}
+.bar{margin-bottom:14px}
+.bar input{flex:1;min-width:190px}
+.bar label{display:flex;gap:8px;align-items:center}
+.side .bar label,.side .bar input{width:100%}
+nav{margin:10px 0}
+nav button{flex:auto}
+.sub button{background:transparent;border-color:transparent}
+.sub button.on{background:var(--pale);color:var(--sea);border-color:#9ac8bb;font-weight:650}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.card{position:relative;text-align:left;display:flex;flex-direction:column;align-items:start;gap:6px;padding:13px;overflow-wrap:anywhere}
+.card .title{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:650}
+.card canvas{width:40px;height:40px;flex:none}
+.card span,small{font-size:14px}
+.card .price{margin-top:auto;color:#536969}
+.card.lock{background:#e5e8e7;color:#526061}
+.card.lock:hover,.card.chosen{box-shadow:inset 0 0 0 2px var(--sea)}
+.card.lock .price{font-weight:600}
+.side .cards{grid-template-columns:1fr;margin:10px 0}
+.side .card{padding-left:70px}
+.side canvas{position:absolute;left:15px;top:15px}
+.side .group{display:block;width:100%;text-align:left;margin:6px 0}
+.side .subgroup{margin-left:20px;width:calc(100% - 20px)}
+.index{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.index section{border:1px solid var(--edge);padding:16px;background:white;border-radius:10px}
+.index h3{margin:0 0 10px}
+.index button{display:block;text-align:left;width:100%;margin:5px 0;border:0;background:#eef3f1}
+.index button:hover{background:#c9e6de}
+.overview .cards{grid-template-columns:repeat(4,1fr)}
+.task{padding:14px 2vw;background:#ffedc7;gap:18px}
+.task strong{font-size:19px}
+#note{position:absolute;top:18px;right:2vw;background:white;padding:12px 18px;border-radius:8px;max-width:46%;box-shadow:0 2px 12px #16363a22}
+#note:empty,[hidden]{display:none!important}
+dialog{border:none;border-radius:14px;color:var(--ink);padding:30px;width:min(970px,96%);max-height:90vh}
+dialog::backdrop{background:#122d39a1}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+td,th{text-align:left;padding:9px;border-bottom:1px solid var(--edge)}
+@media(max-width:1450px){.cards,.overview .cards{grid-template-columns:repeat(4,1fr)}.overview{inset:3% 6%}}
+@media(max-width:960px){.cards,.overview .cards,.index{grid-template-columns:repeat(2,1fr)}.overview{inset:1%}}
+@media(max-width:540px){.cards,.overview .cards,.index{grid-template-columns:1fr}}
+</style>
+<div id="view">
+<header><b>PORTSIM</b><button id="build" class="on">Baumenü</button><button id="links">Verbindungen</button>
+<div class="right" id="layouts"></div><button id="start">Aufgaben starten</button></header>
+<div id="task" class="task" hidden></div>
+<main id="field">
+<canvas id="port" aria-label="Hafenbecken mit Kai, Kränen und Containerlagern"></canvas>
+<div id="note" role="status"></div>
+<section id="menu">
+<div class="bar">
+<label>Umfang <select id="scope"><option>Nur Demo</option><option>Erste Version</option><option selected>Alles</option></select></label>
+<label>Freigabe <select id="level"><option>Start</option><option>Alles freigeschaltet</option></select></label>
+<input id="search" type="search" placeholder="Suchen, zum Beispiel RTG oder Kieshaufen" aria-label="Bauteil suchen">
+<span id="count"></span>
+</div>
+<div id="catalog"></div>
+</section>
+</main>
+</div>
+<dialog id="report"></dialog>
+<script>
+"use strict";
+const categories = ["Ufer und Wasser","Krane","Lager","Straßen","Bahn","Leitungen und Strom","Gebäude","Gestaltung","Betriebe und Großes"];
+const entries = [
+  [0,"Kai und Ufer","B01","Kaimauer, 5 Tiefen am Werkzeug","Linie","Ufer oder Wasser","Start","D"],
+  [0,"Kai und Ufer","B03","Pier","Linie","Wasser auf beiden Seiten","Start","S"],
+  [0,"Kai und Ufer","B02","Böschung","Linie","Ufer","Start","S"],
+  [0,"Kai und Ufer","B04","Dalben","einzeln","Wassertiefe","Start","S"],
+  [0,"Anleger","B07","Schwimmsteg","einzeln","2 bis 3 m Tiefe","Start","S"],
+  [0,"Anleger","B05","Flüssiggutanleger, 3 Größen","einzeln","Tiefe, Rohr zum Tank","M2","1"],
+  [0,"Anleger","B08","Fährrampe","einzeln","Kaiecke oder Dalben, Aufstellspuren, Straße","M3","S"],
+  [0,"Anleger","B06","Außenanleger","einzeln","über 20 m Tiefe, langes Rohr","M6","S"],
+  [0,"Becken und Gelände","N01","Becken vertiefen, Solltiefe wählen","aufziehen","Wasser","Start","1"],
+  [0,"Becken und Gelände","N02","Land formen: aufschütten, abtragen","aufziehen","–","Start","1"],
+  [0,"Becken und Gelände","B12","Schleuse, 2 Größen","einzeln","Tide oder Fluss","M6","S"],
+  [0,"Becken und Gelände","B13","Wellenbrecher","Linie","offene See","M6","S"],
+  [0,"Werft","B10","Dock, 5 Größen","einzeln","Tiefe, Schwimmdock 18 bis 20 m","M4","S"],
+  [0,"Werft","B11","Schiffslift","einzeln","Fläche mit Schienen dahinter","Skill 2","S"],
+  [1,"Auf Reifen oder fest","F10","Hafenmobilkran, mit Haken, Greifer oder Containerrahmen","einzeln","Kai","Start","D"],
+  [1,"Auf Reifen oder fest","B27","Trichter am Kai","einzeln","Kran mit Greifer","Start","1"],
+  [1,"Auf Reifen oder fest","F12","Umschlagbagger","einzeln","Kai oder Schrottplatz","Start","S"],
+  [1,"Auf Reifen oder fest","F112","Fahrbarer Schneckenentlader","einzeln","Kai, Band oder Lkw","M3","S"],
+  [1,"Auf Reifen oder fest","B25","Getreideheber","einzeln","Silo in der Nähe","M3","S"],
+  [1,"Auf Schienen","B22","Schienendrehkran, Bahn 12 m","am Kai entlangziehen, weitere einzeln","gerader Kai","Start","1"],
+  [1,"Auf Schienen","B20","Containerbrücke, 3 Größen, Bahn 30 m","am Kai entlangziehen, weitere einzeln","gerader Kai ab Tiefe 2, 3 oder 4","Skill 1","1"],
+  [1,"Auf Schienen","B24","Geschlossener Entlader, 2 Größen","am Kai entlangziehen, weitere einzeln","Kai ab Tiefe 2, Band oder Silo","Skill 1","S"],
+  [1,"Auf Schienen","B26","Schiffsbelader, 2 Größen","am Kai entlangziehen, weitere einzeln","Kai oder Dalben, Band","M4","S"],
+  [1,"Auf Schienen","B23","Greiferbrücke, Bahn 30 m","am Kai entlangziehen, weitere einzeln","Kai ab Tiefe 4, Band","M6","S"],
+  [2,"Fläche und Fuhrpark","N03","Terminalfläche","aufziehen","Land, meist hinter dem Kai","Start","D"],
+  [2,"Fläche und Fuhrpark","N04","Abstellfläche für Geräte, beliebige Ecken","aufziehen","Terminalfläche","Start","D"],
+  [2,"Fläche und Fuhrpark","B83","Betriebshof","aufziehen","Straße","M1","1"],
+  [2,"Container","B30a","Reach-Stacker-Lager","aufziehen","Reach Stacker, meist Zugmaschinen","Start","D"],
+  [2,"Container","B30b","Portalhubwagen-Lager","aufziehen","Portalhubwagen","Skill 1","D"],
+  [2,"Container","B30c","Portalkran-Lager auf Reifen","aufziehen, Breite in Schritten","Zugmaschinen, erster Kran im Preis","Skill 2","1"],
+  [2,"Container","B31","Portalkran-Lager auf Schienen","aufziehen, Breite in Schritten","Zugmaschinen, erster Kran im Preis","Skill 2","1"],
+  [2,"Container","B34","Leercontainerlager","aufziehen","Leercontainerstapler","M2","1"],
+  [2,"Container","B32","Automatisches Lager","aufziehen, feste Blöcke","Umspannwerk, fahrerlose Fahrzeuge oder Portalhubwagen","Skill 4","S"],
+  [2,"Container","B33","Hochregallager","aufziehen, feste Blöcke","Umspannwerk mit 3 freien Anschlüssen","Skill 8","S"],
+  [2,"Schüttgut","B38","Halde mit Radlader","aufziehen","Radlader für die Abfahrt","Start","D"],
+  [2,"Schüttgut","B41","Silo","Linie","Band oder Heber","M3","1"],
+  [2,"Schüttgut","B40","Schüttguthalle, staubdicht mit Skill 2","aufziehen","Straße oder Band, Radlader","M3","S"],
+  [2,"Schüttgut","B39","Halde mit Kombigerät","aufziehen, ab 200 m Länge","Band","Skill 2","S"],
+  [2,"Schüttgut","B42","Rundlager mit Kuppel","einzeln","Band","M6","S"],
+  [2,"Stückgut","B69","Freilager, verstärkt ab M4","aufziehen","Terminalfläche, Stapler","Start","1"],
+  [2,"Stückgut","B67","Stückguthalle mit Staplern","aufziehen","Ladetore, Straße, Stapler","Start","1"],
+  [2,"Stückgut","B37","Packhalle","aufziehen","Ladetore, Straße, Stapler","M3","S"],
+  [2,"Stückgut","B70","Kühlhalle","aufziehen","Umspannwerk, Straße, Stapler","M4","S"],
+  [2,"Stückgut","B71","Schrottplatz","aufziehen","Umschlagbagger","M4","S"],
+  [2,"Stückgut","B73","Halle ohne Stapler","aufziehen","Umspannwerk","Skill 4","S"],
+  [2,"Flüssiges und Gas","B48","Tank, Volumen am Werkzeug","einzeln","Rohr","M2","1"],
+  [2,"Flüssiges und Gas","B50","Drucktank","einzeln","Rohr, Abstand","M4","S"],
+  [2,"Flüssiges und Gas","B49","Tiefkalttank","einzeln","Rohr, 200 m Abstand, Ammoniak 500 m","M6","S"],
+  [2,"Autos und Fähren","B63","Aufstellspuren","aufziehen","Fährrampe, Tor","M3","S"],
+  [2,"Autos und Fähren","B62","Aufliegerplatz","aufziehen","Fährrampe, Straße, RoRo-Zugmaschinen","M3","S"],
+  [2,"Autos und Fähren","B58","Autohof","aufziehen","Straße, freie 40 × 40 m am Heck des Schiffs","M4","S"],
+  [2,"Autos und Fähren","B59","Parkregal für Autos","einzeln","Autohof","Skill 1","S"],
+  [2,"Autos und Fähren","B60","Automatisches Autolager","einzeln","Umspannwerk","Skill 8","S"],
+  [3,"Fahrbahnen","S02","Zwei Spuren, 7 m","Linie","–","Start","D"],
+  [3,"Fahrbahnen","S03","Vier Spuren, 14 m","Linie","–","Start","D"],
+  [3,"Fahrbahnen","S01","Einbahn, 4,5 m","Linie","–","Start","D"],
+  [3,"Fahrbahnen","S06","Einbahn mit zwei Spuren, 7 m","Linie","–","Start","1"],
+  [3,"Fahrbahnen","S04","Betriebsstraße, 5,5 m","Linie","–","Start","1"],
+  [3,"Fahrbahnen","S05","Schotterweg, 4,5 m","Linie","–","Start","1"],
+  [3,"Fahrbahnen","S07","Schwerlaststraße, 9 m, für Reach Stacker nur im Terminal","Linie","–","Start","1"],
+  [3,"Fahrbahnen","S10","Rad- und Fußweg, 3 m","Linie","–","Start","1"],
+  [3,"Fahrbahnen","S17","Vier Spuren mit Mittelstreifen","Linie","–","Start","S"],
+  [3,"Fahrbahnen","S18","Zubringer zur Autobahn","Linie","Kartenrand","Start","S"],
+  [3,"Fahrbahnen","S23","Umfahrt zwischen Terminals","Linie","zwei Terminals","Start","S"],
+  [3,"Fahrbahnen","S22","Gleis in der Straße","Linie","Gleis","M3","S"],
+  [3,"Ordnen und Queren","S24","Fahrspur malen","Linie","Terminalfläche","Start","1"],
+  [3,"Ordnen und Queren","S14","Wendeplatz, 26 m","einzeln","Straßenende","Start","1"],
+  [3,"Ordnen und Queren","S25","Leitwände","Linie","–","Start","S"],
+  [3,"Ordnen und Queren","B116","Klapp- und Hubbrücke (in R22: Klappbrücke, S21)","Linie","Straße oder Gleis","M6","S"],
+  [3,"Tor und Parken","B86","Lkw-Tor, 1 bis 16 Spuren","einzeln","Straße","Start","1"],
+  [3,"Tor und Parken","N05","Stellplätze an der Straße, Zweck wählbar","Linie","Straße","Start","D"],
+  [3,"Tor und Parken","B88, B113","Großer Parkplatz, Zweck Lkw oder Pkw, Einfahrten wählbar","aufziehen","Straße","Pkw Start, Lkw M2","D"],
+  [3,"Tor und Parken","B66","Parkhaus","einzeln","Straße","M4","S"],
+  [4,"Gleise","B75","Gleis","Linie","Anschluss am Kartenrand","M3","1"],
+  [4,"Gleise","B77","Gleisgruppe, Zweck wählbar","aufziehen","Gleis","M3","1"],
+  [4,"Gleise","B82","Lokabstellung mit Werkstatt","einzeln","Gleis","M3","S"],
+  [4,"Züge beladen","B78","Bahnkran","über Ladegleise ziehen, weitere einzeln","Ladegleise","M3","1"],
+  [4,"Züge beladen","B81","Kopframpe","einzeln","Gleisende, Fläche","M3","S"],
+  [4,"Züge beladen","B46","Zugentlader","einzeln","Gleis, Band","M4","S"],
+  [4,"Züge beladen","B45","Zugbelader","einzeln","Gleis, Band oder Silo","Skill 2","S"],
+  [4,"Züge beladen","B56","Kesselwagen-Füllstation","einzeln","zwei Gleise zu 470 m, Rohr","Skill 2","S"],
+  [5,"Bänder und Rohre","B43","Förderband","Linie","Anfang und Ende","Start","1"],
+  [5,"Bänder und Rohre","B52","Rohrleitung, 3 Stärken, auch unter der Erde","Linie","Anfang und Ende","M2","1"],
+  [5,"Bänder und Rohre","B55","Tankwagen-Füllstelle, 2 bis 8 Spuren","einzeln","Straße, Rohr","M2","1"],
+  [5,"Bänder und Rohre","B44","Rohrband","Linie","Anfang und Ende","Skill 2","S"],
+  [5,"Strom","B97","Umspannwerk","einzeln","Straße","M3","1"],
+  [5,"Strom","B98","Windrad","einzeln","Umspannwerk, 300 m Abstand","Skill 2","S"],
+  [5,"Strom","B100","Wasserstoffwerk","einzeln","Umspannwerk, Tank","Skill 4","S"],
+  [6,"Hafenbetrieb","B89","Verwaltung","einzeln","Straße","Start","S"],
+  [6,"Hafenbetrieb","B90","Sozialgebäude","einzeln","–","Start","S"],
+  [6,"Hafenbetrieb","B91","Hafenleitstelle","einzeln","Umspannwerk","Skill 2","S"],
+  [6,"Hafenbetrieb","B102","Drohnenbox","einzeln","Strom","Skill 2","S"],
+  [6,"Hafenbetrieb","B95","Lotsenhaus mit Radarturm","einzeln","Ufer","M6","S"],
+  [6,"Hafenbetrieb","B96","Schulungshalle","einzeln","Straße","M6","S"],
+  [6,"Behörden und Schutz","B93","Feuerwache","einzeln","Straße, für das Boot Wasser","M5","S"],
+  [6,"Behörden und Schutz","B92","Zollhof","einzeln","Straße, nahe am Tor","M5","S"],
+  [6,"Behörden und Schutz","B94","Hafenpolizei","einzeln","Straße","M5","S"],
+  [6,"Abfertigen und Bearbeiten","B64","Passagierterminal, 3 Größen","einzeln","Kai, Straße","M4","S"],
+  [6,"Abfertigen und Bearbeiten","B61","Technikzentrum für Neuwagen","einzeln","Autohof","M4","S"],
+  [6,"Abfertigen und Bearbeiten","B72","Schredder und Schere","einzeln","Schrottplatz, Umspannwerk","Skill 4","S"],
+  [7,"Zaun und Licht","B106","Zaun, Mauer, Leitplanke, Geländer","Linie","–","Start","1"],
+  [7,"Zaun und Licht","B108","Lichtmast","einzeln","–","Start","1"],
+  [7,"Zaun und Licht","B109","Laterne und Strahler für Plätze und Gebäude","einzeln","–","Start","S"],
+  [7,"Zaun und Licht","B107","Schranke und Pförtner, nur Schmuck","einzeln","Straße","Start","S"],
+  [7,"Grün","B110","Bäume, Hecken, Rasen","einzeln oder Pinsel","–","Start","1"],
+  [7,"Grün","B103","Naturfläche","aufziehen","–","Start","S"],
+  [7,"Schmuck","B111","Schilder und Fahnen","einzeln","–","Start","S"],
+  [7,"Schmuck","B112","Kleinteile","einzeln oder Pinsel","–","Start","S"],
+  [7,"Schmuck","B114","Alte Schuppen und Gleise","einzeln","–","Start","S"],
+  [7,"Schmuck","B115","Aussichtspunkt","einzeln","Fußweg","Start","S"],
+  [8,"Betriebe","B104","Betriebsgrundstück, Branche wählen","aufziehen","Straße, oft Kai, Bahn oder Rohr","M4, schwere Industrie M6","1"],
+  [8,"Betriebe","B105","Fischereihafen","aufziehen","Kai mit Tiefe 1","M4","S"],
+  [8,"Betriebe","B19","Yachthafen","aufziehen","2 bis 3 m Tiefe, ruhiges Wasser","M4","S"],
+  [8,"Großes","B74","Halle über dem Liegeplatz","einzeln","Kai","Skill 4","S"],
+  [8,"Großes","B57","Gasterminal: Erdgas schwimmend oder CO₂","einzeln","Flüssiggutanleger","je Skill 4","S"],
+  [8,"Großes","B117","Wahrzeichen","einzeln","je nach Bau","ab M7","S"],
+  [8,"Großes","B118","Großprojekt, auch die Eisenbahnfähre","einzeln","je nach Bau","ab M7","S"]
+].map(([cat,sub,id,name,method,needs,gate,stage])=>({cat,sub,id,name,method,needs,gate,stage}));
+
+const aliases = {
+ B30b:"Straddle Carrier Portalhubwagen Van Carrier", B30c:"RTG Rubber Tyred Gantry Gummireifen",
+ B31:"RMG Rail Mounted Gantry", B30a:"Reachstacker Containerstapler",
+ B38:"Kieshaufen Kies Schotter Sand Kohle Schüttgut", B39:"Kieshaufen Schüttgut",
+ F10:"Mobilkran Greiferkran Kran", B20:"STS Schiffskran", B43:"Transportband Fördergurt",
+ B86:"Gate Einfahrt Lastwagen", B75:"Schiene Eisenbahn", B48:"Öl Flüssigkeit",
+ B106:"Absperrung", B108:"Flutlicht Beleuchtung", B01:"Kaje Hafenmauer Quay",
+ N03:"Hoffläche Pflaster", B88:"Parkplatz", "B88, B113":"Parkplatz Lkw Pkw",
+ S02:"Straße zweispurig", S03:"Straße vierspurig", S01:"Einbahnstraße"
+};
+const layouts = ["Bodenleiste","Seitenleiste","Übersicht"];
+const tasks = [
+ ["B30b","Bau ein Lager, in dem Portalhubwagen arbeiten."],
+ ["B38","Lege einen Kieshaufen an, von dem ein Radlader abholt."],
+ ["B20","Wähle die Brücke für Container am Schiff mit 30 Metern Spurweite."],
+ ["B86","Wähle die Einfahrt, an der Lastwagen abgefertigt werden."],
+ ["B75","Verlege ein einzelnes Gleis vom Kartenrand."],
+ ["B43","Befördere Schüttgut auf einem offenen Band."],
+ ["B108","Beleuchte den Hof mit einem Lichtmast."],
+ ["B01","Wähle die Mauer am Kai, deren Tiefe du einstellen kannst."],
+ ["B93","Finde die Wache für den Brandschutz."],
+ ["B105","Richte einen Hafen für Fischer ein."]
+];
+const $ = id => document.getElementById(id);
+const find = id => entries.find(e=>e.id===id);
+const unique = list => [...new Set(list)];
+const normalize = s => s.toLowerCase().replaceAll("ß","ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+let layout=0, cat=0, sub="", picked="", test=null;
+const active = (yes) => yes ? "on" : "";
+function button(label,key,value,style=""){
+ return `<button data-${key}="${value}" class="${style}">${label}</button>`;
+}
+function icon(canvas,e){
+ const c=canvas.getContext("2d");
+ c.strokeStyle="#245462"; c.lineWidth=2; c.lineJoin="round";
+ const line=(...p)=>{c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.stroke()};
+ const box=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h);c.strokeRect(x,y,w,h)};
+ const gold="#e9b55b", blue="#9ac8c7", gray="#c3d0cc";
+ switch(e.cat){
+ case 0:
+  for(let y of [23,31,39])line(2,y,9,y-3,16,y,23,y-3,30,y,38,y-3);
+  box(4,7,32,9,gray);break;
+ case 1:
+  box(9,14,6,20,gold);line(3,35,22,35);line(4,16,34,5,14,22);line(34,5,34,23,30,26,34,29);break;
+ case 2:
+  if(e.sub==="Schüttgut"){line(2,34,12,22,18,11,26,20,37,34,2,34);line(9,32,16,25,24,31)}
+  else if(e.sub==="Flüssiges und Gas"){box(8,10,24,23,blue);line(8,10,20,4,32,10)}
+  else{box(4,21,32,13,blue);box(4,7,25,13,gold);for(let x of [10,16,22])line(x,9,x,18)}
+  break;
+ case 3:case 4:
+  line(7,3,7,37);line(33,3,33,37);
+  for(let y=4;y<38;y+=8)e.cat===4?line(2,y,38,y):line(20,y,20,y+4);break;
+ case 5:
+  if(e.sub==="Strom")line(23,3,9,23,20,23,16,37,32,16,21,16,23,3);
+  else{box(3,14,34,12,gray);line(9,10,9,30);line(30,10,30,30)}break;
+ case 7:
+  line(20,36,20,23);c.beginPath();c.arc(20,14,11,0,Math.PI*2);c.fillStyle=blue;c.fill();c.stroke();break;
+ default:
+  box(5,15,30,21,gray);line(2,16,20,4,38,16);box(15,23,10,13,gold);
+ }
+}
+function card(e){
+ const locked=$("level").selectedIndex===0 && !e.gate.startsWith("Start");
+ const gate=e.gate.replace(/M(\d)/g,"Meilenstein $1").replace("je Skill","jeweils Skill");
+ const extra=({B59:"Autohof ab Meilenstein 4",B24:"Band oder Silo, Silo ab Meilenstein 3",B45:"Gleis ab Meilenstein 3",B56:"Gleis ab Meilenstein 3",B98:"Umspannwerk ab Meilenstein 3",B91:"Umspannwerk ab Meilenstein 3"})[e.id];
+ return `<button class="card ${locked?"lock":""} ${picked===e.id?"chosen":""}" data-id="${e.id}">
+ <span class="title"><canvas width="40" height="40"></canvas>${e.name}</span>
+ <span>Bedarf · ${e.needs==="–"?"Keine Voraussetzung":e.needs}</span>
+ <span>Setzen · ${e.method}</span>
+ <span class="price">${locked?(e.id==="B88, B113"?"Pkw frei · Lkw ab Meilenstein 2":"Gesperrt · "+gate):"Preis · —"}${locked&&extra?" · "+extra:""}</span></button>`;
+}
+function render(){
+ $("menu").className=["bottom","side","overview"][layout];
+ $("layouts").innerHTML=layouts.map((name,i)=>button(name,"layout",i,active(layout===i))).join("");
+ const visible=entries.filter(e=>["D","D1","D1S"][$("scope").selectedIndex].includes(e.stage));
+ const query=normalize($("search").value.trim());
+ const cats=unique(visible.map(e=>e.cat));
+ const groups=i=>unique(visible.filter(e=>e.cat===i).map(e=>e.sub));
+ const cards=list=>'<div class="cards">'+list.map(card).join("")+'</div>';
+ const groupList=g=>visible.filter(e=>e.sub===g);
+ const groupButton=(g,style="")=>button(g+" · "+groupList(g).length,"sub",g,style);
+ let html;
+ $("count").textContent=visible.length+" Einträge";
+ if(query){
+  const hits=visible.filter(e=>{
+   const words=normalize([e.id,e.name,e.sub,categories[e.cat],e.needs,aliases[e.id]].join(" "));
+   return query.split(/\s+/).every(word=>words.includes(word));
+  });
+  $("count").textContent=hits.length+" von "+visible.length;
+  html=hits.length?cards(hits):"<p>Keine Treffer in diesem Umfang.</p>";
+ }else if(layout===2 && !sub){
+  html='<div class="index">'+cats.map(i=>'<section><h3>'+categories[i]+'</h3>'+groups(i).map(g=>groupButton(g)).join("")+'</section>').join("")+'</div>';
+ }else if(layout===1){
+  html=cats.map(i=>{
+   let content=button(categories[i],"cat",i,"group "+active(i===cat));
+   if(i===cat)content+=groups(i).map(g=>groupButton(g,"group subgroup "+active(g===sub))+(g===sub?cards(groupList(g)):"")).join("");
+   return content;
+  }).join("");
+ }else{
+  if(layout===0){
+   if(!cats.includes(cat))cat=cats[0];
+   if(!groups(cat).includes(sub))sub=groups(cat)[0];
+   html='<nav>'+cats.map(i=>button(categories[i],"cat",i,active(i===cat))).join("")+'</nav>';
+   html+='<nav class="sub">'+groups(cat).map(g=>groupButton(g,active(g===sub))).join("")+'</nav>';
+  }else html=button("Zur Übersicht","back",1)+" <strong>"+categories[cat]+" · "+sub+"</strong><br><br>";
+  html+=cards(groupList(sub));
+ }
+ $("catalog").innerHTML=html;
+ $("catalog").querySelectorAll(".card").forEach(b=>icon(b.querySelector("canvas"),find(b.dataset.id)));
+ $("menu").scrollTop=0;
+}
+function reset(){
+ cat=layout===0?0:-1;sub="";picked="";$("search").value="";$("note").textContent="";
+ render();
+}
+function navigate(b){
+ const d=b.dataset;
+ if(d.cat!==undefined){
+  cat=Number(d.cat);sub="";
+  if(test&&cat!==target().cat)test.wrong.push(categories[cat]);
+ }else if(d.sub){
+  sub=d.sub;cat=entries.find(e=>e.sub===sub).cat;
+  if(test&&sub!==target().sub)test.wrong.push(sub);
+ }else if(d.back)sub="";
+ else if(d.id){
+  const entry=find(d.id);
+  if(test){
+   if(d.id===target().id){finish();return}
+   test.misses.push(entry.name);
+   $("task").querySelector("span").textContent="Das ist "+entry.name+". Versuch es noch einmal.";
+   return;
+  }
+  picked=d.id;
+  const locked=b.classList.contains("lock");
+  $("note").textContent=entry.name+" · "+(locked?b.querySelector(".price").textContent:"Ausgewählt. "+entry.method);
+  document.querySelectorAll(".chosen").forEach(el=>el.classList.remove("chosen"));
+  b.classList.add("chosen");
+  return;
+ }
+ render();
+}
+$("catalog").onclick=e=>{const b=e.target.closest("button");if(b)navigate(b)};
+$("layouts").onclick=e=>{if(e.target.dataset.layout!==undefined){layout=Number(e.target.dataset.layout);reset()}};
+$("scope").onchange=reset;
+$("level").onchange=render;
+$("search").oninput=render;
+$("search").onkeydown=e=>{if(e.key==="Enter")$("catalog").querySelector(".card")?.click()};
+function target(){return find(tasks[Math.floor(test.results.length/3)][0])}
+function begin(){
+ const n=test.results.length;
+ layout=(n+Math.floor(n/3))%3;
+ reset();
+ test.clicks=0;test.wrong=[];test.misses=[];
+ $("task").innerHTML=`<b>Aufgabe ${Math.floor(n/3)+1} von 10 · ${layouts[layout]}</b><strong>${tasks[Math.floor(n/3)][1]}</strong><span></span>`;
+ test.since=performance.now();
+}
+function finish(){
+ const seconds=(performance.now()-test.since)/1000;
+ test.results.push({layout,name:target().name,seconds,clicks:test.clicks,wrong:test.wrong,misses:test.misses});
+ test.since=null;
+ if(test.results.length===30){results();return}
+ $("task").innerHTML=`<b>${test.results.at(-1).name} gefunden</b> ${seconds.toFixed(1)} Sekunden · ${test.clicks} Klicks · ${test.wrong.length} falsche Tabs <button class="primary" id="next">Weiter</button>`;
+ $("next").onclick=begin;
+}
+function results(){
+ const sum=(rows,key)=>rows.reduce((total,row)=>total+row[key],0);
+ const totals=layouts.map((name,i)=>{
+  const rows=test.results.filter(r=>r.layout===i);
+  return {name,time:sum(rows,"seconds"),clicks:sum(rows,"clicks"),wrong:rows.flatMap(r=>r.wrong).length};
+ }).sort((a,b)=>a.time-b.time);
+ const list=test.results.filter(r=>r.wrong.length||r.misses.length);
+ $("report").innerHTML=`<h2>Ergebnis nach 30 Suchen</h2>
+ <p>Am schnellsten war ${totals[0].name} mit ${totals[0].time.toFixed(1)} Sekunden für zehn Aufgaben.</p>
+ <table><tr><th>Anordnung</th><th>Sekunden</th><th>Klicks</th><th>Falsche Tabs</th></tr>
+ ${totals.map(t=>`<tr><td>${t.name}</td><td>${t.time.toFixed(1)}</td><td>${t.clicks}</td><td>${t.wrong}</td></tr>`).join("")}</table>
+ <h3>Wo du falsch gesucht hast</h3>
+ ${list.length?list.map(r=>`<p><b>${r.name} · ${layouts[r.layout]}</b><br>${[...r.wrong,...r.misses].join(" · ")}</p>`).join(""):"Alle Ziele direkt gefunden."}
+ <form method="dialog"><button>Schließen</button></form>`;
+ stop();$("report").showModal();
+}
+function stop(){
+ test=null; $("task").hidden=true;
+ $("start").textContent="Aufgaben starten";
+ for(const id of ["scope","level","links"])$(id).disabled=false;
+ $("layouts").hidden=false;
+ reset();
+}
+$("start").onclick=()=>{
+ if(test){stop();return}
+ test={results:[]};
+ $("scope").selectedIndex=2;$("level").selectedIndex=1;
+ for(const id of ["scope","level","links"])$(id).disabled=true;
+ $("layouts").hidden=true;$("task").hidden=false;
+ $("start").textContent="Abbrechen";
+ begin();
+};
+$("menu").addEventListener("click",e=>{
+ if(!test)return;
+ if(test.since===null){e.stopPropagation();return}
+ if(e.target.closest("button,input"))test.clicks++;
+},true);
+
+function drawPort(){
+ const canvas=$("port"),c=canvas.getContext("2d");
+ canvas.width=canvas.clientWidth;canvas.height=canvas.clientHeight;
+ const w=canvas.width,h=canvas.height;
+ c.scale(w/1800,h/900);
+ const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+ const line=(x,y,a,b,color,width=2)=>{c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke()};
+ rect(0,0,1800,900,"#a9cacf");
+ rect(0,0,1800,465,"#d1d7d1");
+ rect(0,451,1800,14,"#7f9292");
+ for(let i=0;i<1800;i+=75)line(i,0,i,450,"#c4ceca",1);
+ for(let i=0;i<450;i+=75)line(0,i,1800,i,"#c4ceca",1);
+ for(let i=0;i<450;i++){
+  const x=i*173%1800,y=470+i*67%430;
+  line(x,y,x+12+i%51,y,"#bed8d9",2);
+ }
+ rect(0,42,1800,58,"#a9b5b3");
+ for(let i=0;i<1800;i+=62)rect(i,69,32,3,"#f1efe4");
+ for(let x of [65,590,1150]){
+  for(let row=0;row<4;row++)for(let col=0;col<6;col++){
+   const a=x+col*70,b=140+row*40;
+   rect(a+3,b+5,64,22,"#0002");
+   rect(a,b,64,22,["#78959c","#af8066","#819e91","#c4ac75"][(col+2*row+x)%4]);
+   for(let j=5;j<60;j+=6)rect(a+j,b,2,22,"#ffffff24");
+  }
+ }
+ for(let x of [300,860,1420]){
+  rect(x-65,330,130,15,"#a5b1b0");
+  for(let y of [345,430])rect(x-42,y,84,12,"#64777a");
+  for(let a of [-42,30])rect(x+a,345,12,100,"#627478");
+  rect(x-12,311,24,258,"#d6a64c");
+  rect(x-30,375,60,55,"#e7c576");
+  rect(x-15,390,30,26,"#4c6870");
+  line(x,311,x,569,"#9f7230",3);
+ }
+ c.beginPath();c.moveTo(140,506);c.lineTo(1120,506);c.lineTo(1230,575);c.lineTo(1120,644);c.lineTo(140,644);c.closePath();c.fillStyle="#54717c";c.fill();
+ rect(170,516,140,117,"#f1eee4");
+ for(let col=0;col<11;col++)for(let row=0;row<4;row++)rect(335+col*69,519+row*30,62,24,["#a4b8ac","#b78b6f","#82969d"][(row+col)%3]);
+}
+new ResizeObserver(drawPort).observe($("field"));
+function showLinks(show){
+ $("menu").hidden=show;$("layouts").hidden=show;$("start").hidden=show;
+ $("build").className=active(!show);$("links").className=active(show);
+ $("note").hidden=show;
+}
+$("links").onclick=()=>showLinks(true);
+$("build").onclick=()=>showLinks(false);
+render();
+</script>
+</html>
