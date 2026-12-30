@@ -1,0 +1,258 @@
+{
+  "id": "mehrzweckfrachter",
+  "art": "schiff",
+  "vorbild": "BBC-12K-500A Mehrzweck-Schwergutfrachter mit Bordkranen (12.400 dwt, konkretes Einzelschiff: Miena Desgagnes, IMO 9700380, Baujahr 2017, 2 × 250 t Liebherr-Bordkrane)",
+  "masse": {
+    "laenge": {
+      "wert": 147.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 1: Length o.a. = 147.00 m)"
+    },
+    "laenge_lpp": {
+      "wert": 140.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 1: Length between pp. = 140.00 m)"
+    },
+    "breite": {
+      "wert": 22.8,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 1: Breadth moulded = 22.80 m)"
+    },
+    "seitenhoehe": {
+      "wert": 11.55,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 1: Depth to main deck = 11.55 m)"
+    },
+    "tiefgang_voll": {
+      "wert": 8.18,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 1: Max. draft summer = 8.18 m)"
+    },
+    "tiefgang_leer": {
+      "wert": 4.91,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "60 % des vollen Tiefgangs (8,18 m × 0,60 = 4,908 m ≈ 4,91 m) als typischer Ballast-Tiefgang für Mehrzweck-/Stückgutfrachter zwischen Tanker/Massengut (50 %) und Containerschiff (80 %) nach R16 Abschnitt 1 & 3 (Q1)"
+    },
+    "hoehe_ueber_kiel": {
+      "wert": 40.78,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 1: Height above keel = 40.78 m)"
+    },
+    "tragfaehigkeit_dwt": {
+      "wert": 12400,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 1: Deadweight summer = 12,400 mt; entspricht exakt R16 Abschnitt 2 Q17)"
+    },
+    "brz": {
+      "wert": 11503,
+      "einheit": "BRZ",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 1: GT / NT = 11,503 / 4,474)"
+    },
+    "laderaumvolumen": {
+      "wert": 17600,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 1: Cargo hold capacity = 17,600 cbm; Deckfläche unter Deck 2.940 m², an Deck 1.796 m²)"
+    },
+    "laderaum_1_laenge": {
+      "wert": 12.8,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 2: Hold #1 = 12,8 m × 12,6 m, Höhe 11,5 m; Luke 13,5 m × 13,2 m)"
+    },
+    "laderaum_2_laenge": {
+      "wert": 76.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 2: Hold #2 = 76,5 m × 17,6 m, Höhe 11,7 m; Luke 79,3 m × 18,2 m)"
+    },
+    "laderaum_2_breite": {
+      "wert": 17.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 2: Hold #2 = 76,5 m × 17,6 m)"
+    },
+    "kran_traglast_einzeln": {
+      "wert": 250,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 1–2: 2 × 250 mt Liebherr-Krane an Backbord; 500 t im Tandemhub)"
+    },
+    "kran_ausladung_max": {
+      "wert": 36.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 2: LIEB 45 t / 5,10–36,5 m; 125 t bis 33,0 m; 200 t bis 20,0 m; 250 t bis 18,0 m)"
+    },
+    "kran_abstand": {
+      "wert": 36.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 2: distance in-between cranes = 36,0 m)"
+    },
+    "kran_hubhoehe_max": {
+      "wert": 35.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 2: Querschnitt 35,0 m Hakenhöhe bei 10 m Ausladung; 31,9 m bei 250 t)"
+    },
+    "kapazitaet_teu": {
+      "wert": 842,
+      "einheit": "TEU",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 1: Nominal capacity 842 TEU, 541 TEU bei 14 t, 50 Reefer-Steckplätze)"
+    },
+    "bugstrahlruder": {
+      "wert": 600,
+      "einheit": "kW",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 1: Bow Thruster 600 kW)"
+    },
+    "tempo_max": {
+      "wert": 15.0,
+      "einheit": "kn",
+      "art": "belegt",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf (S. 1: Max. speed 15.00 knots)"
+    }
+  },
+  "silhouette": [
+    "Zwei sehr markante, hohe gelbe Liebherr-Schwergut-Bordkrane (2 × 250 t) asymmetrisch an der Backbordseite (36,0 m Abstand), deren Ausleger in Ruhestellung auf Stützböcken nach vorn bzw. mittschiffs ruhen",
+    "Extrem langer, durchgehender Hauptladeraum (Laderaum 2 = 76,5 m lang, 79,3 m Luke) über den größten Teil des Schiffes für Projektladung (Windkraft-Flügel, Transformatoren, Stahlrohre) oder bis zu 842 TEU Container",
+    "Hoch aufragendes, schmales weißes Achterschiff-Deckshaus mit verglaster, durchgehender Kommandobrücke, außenliegenden Treppen und signalorangefarbenem Freifall-Rettungsboot am Spiegelheck",
+    "Hoher, geschlossener Wellenbrecher und kurzes Backdeck ganz vorn vor dem kleineren Laderaum 1 (12,8 m lang) sowie Eisverstärkung (Eisklasse E3/1A) mit markantem Wulstbug",
+    "Hohe Lukensülle mit gemischten Falt- und Ponton-Lukendeckeln, sodass an Deck eine durchgehende, ebene Schwerlast-Deckfläche von 1.796 m² entsteht"
+  ],
+  "bauteile": [
+    {
+      "name": "rumpf",
+      "beschreibung": "Eisverstärkter Stahlrumpf (147,00 m lang, 22,80 m breit, 11,55 m Seitenhöhe, Eisklasse E3/1A) mit Wulstbug, Spiegelheck, Backdeck mit geschlossenem Wellenbrecher vorn und verstärkter Backbord-Sektion unter den beiden Kransäulen",
+      "beweglich": "nein",
+      "grenzen": "starr (Tiefgang im Spiel variabel zwischen 4,91 m leer und 8,18 m voll)"
+    },
+    {
+      "name": "laderaeume_und_zwischendeck",
+      "beschreibung": "Zwei kastenförmige (box-shaped) Laderäume: Laderaum 1 vorn (12,8 × 12,6 × 11,5 m) und riesiger Laderaum 2 (76,5 × 17,6 × 11,7 m) mit schwer belastbarem Tanktop (20–25 t/m²) und herausnehmbaren Zwischendeck-Pontons (Tweendeck, in Hold 2 auf 5,5 m oder 7,1 m Höhe einsetzbar)",
+      "beweglich": "Zwischendeck-Pontons optional einsetzbar oder gestaut",
+      "grenzen": "starr im Normalbetrieb, Ladung getrennt"
+    },
+    {
+      "name": "lukendeckel_falt_und_ponton",
+      "beschreibung": "Laderaum 1 mit hydraulischen Faltdeckeln (13,5 × 13,2 m, 4 t/m²); Laderaum 2 mit dreigeteilter Luke (gesamt 79,3 × 18,2 m): vorn 24,9 m Faltdeckel (4 t/m²), mittig 26,1 m schwere heraushebbare Pontondeckel (8 t/m²), achtern 28,3 m Faltdeckel (4 t/m²)",
+      "beweglich": "Faltdeckel klappen nach vorn/hinten zusammen, mittlere Pontondeckel werden per Bordkran abgehoben",
+      "grenzen": "geschlossen (0 Grad) bis geöffnet (Faltdeckel ca. 90 Grad gestaut)"
+    },
+    {
+      "name": "bordkrane_backbord_2x250t",
+      "beschreibung": "Zwei seitlich an Backbord montierte Liebherr-Schwergutkrane im Abstand von 36,0 m (je 250 t bis 18 m, 45 t bis 36,5 m Ausladung; 500 t Tandemhub mit Traverse), bestehend aus zylindrischem Kransockel, drehbarem Turm mit oben seitlich angebauter verglaster Krankanzel (Zugang über Innenleiter im Sockel und kleine Außenplattform), Wipp-Kastenausleger und schwerem Doppelhaken-Geschirr; Arbeitsscheinwerfer an Auslegerunterseite und Kranturm",
+      "beweglich": "drehen endlos um Hochachse (360°), Ausleger wippen um Querachse, Haken heben und senken vertikal",
+      "grenzen": "Ausladung 3,8 bis 36,5 m (über Backbord 10,9 m, über Steuerbord 13,0 m über Bordwand), Hakenhöhe bis 35,0 m über Hauptdeck"
+    },
+    {
+      "name": "deckshaus_bruecke_und_schornstein",
+      "beschreibung": "Weißes, 6- bis 7-geschossiges Achterschiff-Deckshaus direkt hinter Laderaum 2 mit durchgehender, weit auskragender Kommandobrücke, außenliegenden Stahltreppen, schlankem Schornstein auf der Rückseite, Signal-/Radarmast auf dem Peildeck (40,78 m über Kiel) sowie einem signalorangefarbenen Freifall-Rettungsboot auf schräger Ablaufbahn am Spiegelheck",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "propeller_ruder_und_bugstrahlruder",
+      "beschreibung": "Ein einzelner Festpropeller mit Ruderblatt am Heck sowie ein 600-kW-Querstrahlruder (Bugstrahlruder) im Vorschiff für eigenständige Hafenmanöver",
+      "beweglich": "Propeller dreht, Ruder schwenkt um Hochachse",
+      "grenzen": "Ruder ca. -35 bis +35 Grad"
+    },
+    {
+      "name": "beleuchtung_und_signalisierung",
+      "beschreibung": "Navigationslichter (Backbord rot und Steuerbord grün an den Brückennocken, Topplichter an Vormast und Hauptmast, weißes Hecklicht), starke Decksflutlichter an der Deckshaus-Vorderwand, am Vormast sowie an beiden Liebherr-Krantürmen und Auslegern zur Ausleuchtung von Laderaum und Kai bei Nachtumschlag",
+      "beweglich": "Kranausleger-Scheinwerfer bewegen sich mit den Kranen mit",
+      "grenzen": "starr am jeweiligen Bauteil"
+    }
+  ],
+  "pflichtpunkte": [
+    "wasserlinie_voll",
+    "wasserlinie_leer",
+    "laderaum_1_mitte",
+    "laderaum_2_mitte",
+    "decksladung_flaeche",
+    "kran_1_sockel_bb",
+    "kran_1_haken",
+    "kran_1_kanzel",
+    "kran_2_sockel_bb",
+    "kran_2_haken",
+    "kran_2_kanzel",
+    "poller_bug_bb",
+    "poller_bug_stb",
+    "poller_heck_bb",
+    "poller_heck_stb",
+    "gangway_bb",
+    "gangway_stb",
+    "positionslicht_bb_rot",
+    "positionslicht_stb_gruen",
+    "topplicht_vorn",
+    "topplicht_hinten",
+    "hecklicht_weiss"
+  ],
+  "farben": "Rumpf über Wasser typisch Reedereiblau (BBC-Chartering Mittel-/Dunkelblau mit weißer Aufschrift), Dunkelgrün oder Grau als eigene Farbfläche; Unterwasserschiff Oxidrot/Rotbraun; Lukendeckel und Hauptdeck Dunkelrot/Braunrot oder Mittelgrau; die beiden Liebherr-Bordkrane auffällig Signal-/Rapsgelb (RAL 1021) oder Weiß; Deckshaus und Masten Weiß (RAL 9010); Freifall-Rettungsboot am Heck Signalorange (RAL 2009)",
+  "varianten": [
+    "Kleinerer Stückgut-/Küstenfrachter ohne Bordkrane (z. B. Damen Combi Freighter 3850, 89,7 × 12,5 × 5,48 m, 3.800 dwt, ein Laderaum — aus R16)",
+    "Größerer Schwergutfrachter (z. B. BBC-14K-800A / SAL Typ 183, ca. 153 × 23 m, 2 × 400 t bis 2 × 1.000 t Bordkrane für Schwerlast-Kraftwerksteile)",
+    "Decksladungs-Varianten im Spiel: gemischte ISO-Container (bis 842 TEU), Windkraftanlagen-Türme und Rotorblätter, Stahlcoils/Rohre oder Großmaschinen/Yachten an Deck"
+  ],
+  "ansichten": [
+    {
+      "blick": "schraeg_seite_foto",
+      "link": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf"
+    },
+    {
+      "blick": "generalplan_seite_draufsicht_querschnitt",
+      "link": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf"
+    },
+    {
+      "blick": "fotosammlung_bbc_flotte",
+      "link": "https://commons.wikimedia.org/wiki/Category:BBC_Chartering"
+    }
+  ],
+  "fehlt": [
+    "Exakte Länge und Höhe des Achterschiff-Deckshauses sowie genaue Sockelhöhe der beiden Liebherr-Bordkrane (sind im maßstäblichen Seitenriss auf S. 2 des PDFs grafisch exakt sichtbar und ablesbar, aber nicht als Zahlenwert bemaßt)",
+    "Exakte Hauptmaschinenleistung (kW) steht nicht im BBC-Chartering-Datenblatt (nur Geschwindigkeit 15,0 kn und 600 kW Bugstrahlruder)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 147.0 m (Lpp 140.0 m), breite = 22.8 m, seitenhoehe = 11.55 m",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 1 direkt geöffnet: Length o.a. 147.00 m, Lpp 140.00 m, Breadth 22.80 m, Depth 11.55 m)"
+    },
+    {
+      "wert": "tiefgang_voll = 8.18 m, hoehe_ueber_kiel = 40.78 m, tragfaehigkeit_dwt = 12400 t",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 1 direkt geöffnet: Max. draft 8.18 m, Height above keel 40.78 m, Deadweight 12,400 mt)"
+    },
+    {
+      "wert": "kran_traglast_einzeln = 250 t (2 × 250 t Backbord), kran_abstand = 36.0 m, kran_ausladung_max = 36.5 m",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 1–2 direkt geöffnet: Liebherr portside 2 × 250 mt, 36,0 m distance in-between cranes, 45 t bis 36,5 m)"
+    },
+    {
+      "wert": "laderaum_1_laenge = 12.8 m, laderaum_2_laenge = 76.5 m, laderaum_2_breite = 17.6 m",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2 direkt geöffnet: Hold #1 12,8 × 12,6 m, Hold #2 76,5 × 17,6 m)"
+    },
+    {
+      "wert": "kapazitaet_teu = 842 TEU, laderaumvolumen = 17600 m³, tempo_max = 15.0 kn",
+      "quelle": "https://www.bbc-chartering.com/assets/media/vessels/BBC-12K-500A-BBC-St.Petersburg-type.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 1 direkt geöffnet: 842 TEU, 17,600 cbm, 15.00 knots)"
+    }
+  ]
+}
