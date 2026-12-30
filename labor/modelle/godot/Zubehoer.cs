@@ -30,6 +30,7 @@ public static class Zubehoer
                 for (int i = 0; i < 4; i++) { float a = i * Mathf.Pi / 2; w.Rohr(new(0, MastHoehe - 0.6f, 0), new(Mathf.Cos(a) * 1.15f, MastHoehe - 0.6f, Mathf.Sin(a) * 1.15f), 0.03f, 6); }
             }
         }
+        if (!nah) using (w.Aus(Farben.Stahl, Stoff.Stahl, 0.3f)) { w.Leitung(Enumerable.Range(0, 9).Select(i => new Vector3(Mathf.Cos(i * Mathf.Tau / 8) * 1.15f, MastHoehe - 0.6f, Mathf.Sin(i * Mathf.Tau / 8) * 1.15f)).ToList(), 0.07f, 3); w.Rohr(new(-1.15f, MastHoehe - 0.6f, 0), new(1.15f, MastHoehe - 0.6f, 0), 0.05f, 3); w.Rohr(new(0, MastHoehe - 0.6f, -1.15f), new(0, MastHoehe - 0.6f, 1.15f), 0.05f, 3); }
         using (w.Aus(Farben.StahlDunkel, Stoff.Matt)) if (nah) w.Quader(0.24f, 0.36f, 1.0f, 1.9f, -0.13f, 0.13f, 0.01f);
         int fluter = stufe == 2 ? 3 : 8;
         for (int i = 0; i < fluter; i++)

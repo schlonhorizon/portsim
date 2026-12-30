@@ -213,6 +213,14 @@ public static class Mobilkran
                 else { w.Quader(1.55f, 3.9f, y + 1.4f, y + 3.88f, -0.85f, 0.85f, 0); }
             }
             using (w.Aus(dunkel, Stoff.Lack, 0.3f)) w.Quader(1.4f, 3.3f, 25.05f, 25.40f, -3.3f, -0.9f, 0.03f);
+            // Fenster und Tür hinten und an den Seiten, Sonnenblende
+            if (mittel) using (w.Aus(new Color(0.05f, 0.06f, 0.07f), Stoff.Lack, 0.1f, 0.99f))
+            {
+                foreach (int s in PM) w.Quader(1.80f, 2.75f, 26.35f, 27.45f, -2.55f + s * 0.845f, -2.55f + s * 0.865f, 0);
+                w.Quader(1.53f, 1.56f, 26.35f, 27.40f, -3.15f, -1.95f, 0);
+                w.Quader(3.70f, 4.35f, 27.82f, 27.88f, -3.35f, -1.75f, 0);
+            }
+            if (nah) using (w.Aus(Farben.Gelb, Stoff.Lack, 0.3f)) w.Gelaender(new Vector3[] { new(3.25f, 25.40f, -3.45f), new(1.45f, 25.40f, -3.45f) }, 1.0f, 0.9f, 0.022f, false, 4);
             if (nah) Bruecke.Fahrersitz(w, Sitz, Vector3.Right, true);
         });
         if (mittel) foreach (float z in new[] { -0.75f, 0.75f }) w.Scheinwerfer(new Vector3(TurmX + 1.35f, 23.2f, z), new Vector3(1, -0.9f, 0), 0.5f, 0.4f, Farben.LichtKalt, 1);
@@ -246,7 +254,8 @@ public static class Mobilkran
                 if (nah) { foreach (int q in PM) { w.Rohr(E(u0, -1, q), E(u0, 1, q), r * 0.9f, 5, deckel: false); w.Rohr(E(u0, q, -1), E(u0, q, 1), r * 0.9f, 5, deckel: false); } }
             }
         });
-        // Fuß: Verbindung der Gabel, Anschluss des Wippzylinders
+        // Fuß: Verbindung der Gabel, Anschluss des Wippzylinders, die Wangen sind aus Blech
+        if (mittel) foreach (int b in PM) w.Prisma(new Vector2[] { new(-0.15f, -0.20f), new(3.9f, -0.80f), new(4.5f, -0.30f), new(4.5f, 0.30f), new(3.9f, 0.80f), new(-0.15f, 0.20f) }, b * 1.25f - 0.05f, b * 1.25f + 0.05f, 0);
         w.Rohr(E(5.5f, 1, -1), E(5.5f, 1, 1), 0.11f, nah ? 8 : 3); w.Rohr(E(5.5f, -1, -1), E(5.5f, -1, 1), 0.11f, nah ? 8 : 3);
         foreach (int s in PM) if (mittel) { w.Rohr(new(0, 0, s * 1.02f), new(0, 0, s * 1.48f), 0.34f, nah ? 16 : 6); w.Traeger(new(Lang * 0.27f, -1.1f, s * 1.1f), new(Lang * 0.27f + 0.05f, -1.55f, s * 0.4f), 0.5f, 0.12f, 0.01f, Vector3.Right); }
         // Laufsteg im Ausleger

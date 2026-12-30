@@ -113,6 +113,15 @@ public partial class Szene : Node3D
         }
         var k = e.Modell.Umriss(1);
         AddChild(new Decal { TextureAlbedo = _weich, Size = new Vector3(k.Size.X * 1.02f, 0.5f, k.Size.Z * 1.12f), AlbedoMix = 0.72f, Transform = new Transform3D(e.GlobalTransform.Basis, e.GlobalTransform * new Vector3(k.GetCenter().X, 0.1f, k.GetCenter().Z)), UpperFade = 0.01f, LowerFade = 0.01f, NormalFade = 0.6f, DistanceFadeEnabled = true, DistanceFadeBegin = 260, DistanceFadeLength = 40, CullMask = 1 });
+        // Dicht unter jedem Rad ist es am dunkelsten, sonst scheint das Gerät zu schweben
+        foreach (var (name, teil) in e.Teile)
+        {
+            if (!name.StartsWith("rad") || e.Modell.Teile.First(q => q.Name == name) is not { } q || e.Modell.Stueck(q, 1) is not { } bau) continue;
+            var a = Vector3.One * float.MaxValue; var b = -a;
+            foreach (Blatt bl in Enum.GetValues<Blatt>()) foreach (int ecke in bau.Daten(bl).Ecken) { a = a.Min(bau.Daten(bl).Punkte[ecke]); b = b.Max(bau.Daten(bl).Punkte[ecke]); }
+            var ort = teil.GlobalTransform * ((a + b) / 2);
+            AddChild(new Decal { TextureAlbedo = _weich, Size = new Vector3((b.X - a.X) * 0.72f, 0.4f, (b.Z - a.Z) * 1.35f), AlbedoMix = 0.85f, Transform = new Transform3D(e.GlobalTransform.Basis, new Vector3(ort.X, 0.1f, ort.Z)), UpperFade = 0.01f, LowerFade = 0.01f, NormalFade = 0.6f, DistanceFadeEnabled = true, DistanceFadeBegin = 90, DistanceFadeLength = 30 });
+        }
     }
 
     private void Leinen(Exemplar schiff)
@@ -257,7 +266,7 @@ public partial class Szene : Node3D
     {
         var l = new SpotLight3D
         {
-            SpotRange = reichweite, SpotAngle = winkel, SpotAttenuation = weit, SpotAngleAttenuation = 0.12f, LightProjector = Fleck, LightColor = farbe, ShadowEnabled = true, LightVolumetricFogEnergy = dunst, LightSize = 0.25f,
+            SpotRange = reichweite, SpotAngle = winkel, SpotAttenuation = weit, SpotAngleAttenuation = 0.12f, LightProjector = Fleck, LightColor = farbe, ShadowEnabled = true, LightVolumetricFogEnergy = dunst, LightSize = 0, ShadowBlur = 1.6f,
             ShadowBias = 0.04f, ShadowNormalBias = 1.2f, DistanceFadeEnabled = false, LightBakeMode = Light3D.BakeMode.Disabled,
         };
         l.LookAtFromPosition(ort, nach, Mathf.Abs((nach - ort).Normalized().Y) > 0.99f ? Vector3.Forward : Vector3.Up);
@@ -314,7 +323,7 @@ public partial class Szene : Node3D
         foreach (int s in new[] { -1, 1 })
             foreach (float z in new[] { -8f, 7f }) Strahler(new(s * 8.0f, m.PortalU - 0.4f, z), new(s * 2.5f, 0, z * 0.9f), 32 * f, 60, Farben.LichtKalt, 13 * f * f, k);
         for (float z = 10; z < m.Ausleger - 4; z += 20) Strahler(new(0, m.TraegerU - m.GelenkY - 0.5f, z), new(0, -40, z + 1), 66 * h, 44, Farben.LichtKalt, 30 * h * h, k.Ausleger);
-        Strahler(new(0, -0.6f, 1.6f), new(0, -36, 0), 50 * h, 26, Farben.LichtKalt, 34 * h * h, k.Katze, 1.2f);
+        Strahler(new(0, -0.6f, 1.6f), new(0, -36, 0), 50 * h, 26, Farben.LichtKalt, 34 * h * h, k.Katze, 0.4f);
         Strahler(new(0, m.Kopf + 1.2f, -Kranmass.HalbSpur - 3f), new(0, m.SpitzeY, 10), 60, 40, Farben.LichtWarm, 55, k);
         foreach (int s in new[] { -1, 1 }) Strahler(new(s * 7.5f, m.PortalO + 0.6f, 10), new(s * 9.0f, m.Kopf, 15), 44, 38, Farben.LichtWarm, 18, k, 0.2f);
         // Licht am Laufsteg des Auslegers und unter dem Träger, damit der Ausleger nachts Form behält

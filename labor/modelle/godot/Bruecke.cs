@@ -201,8 +201,8 @@ public static class Bruecke
         if (mittel)
         {
             if (nah) { string last = m.Art == Bauart.Fachwerk ? "40 t UNTER SPREADER" : m.Art == Bauart.Doppelkasten ? "50 t UNTER SPREADER" : "65 t UNTER SPREADER";
-            w.Schrift(last, new Transform3D(hin, new Vector3(-4.6f, sm, sz0 + 0.006f)), 0.34f, Werkstueck.Wahl(2));
-            w.Schrift(last, new Transform3D(her, new Vector3(4.6f, sm, -sz0 - 0.006f)), 0.34f, Werkstueck.Wahl(2)); }
+            w.Schrift(last, new Transform3D(hin, new Vector3(-4.25f, sm, sz0 + 0.006f)), 0.29f, Werkstueck.Wahl(2));
+            w.Schrift(last, new Transform3D(her, new Vector3(4.25f, sm, -sz0 - 0.006f)), 0.29f, Werkstueck.Wahl(2)); }
         }
         foreach (int sx in PM)
             foreach (float z in new[] { -9f, 0f, 9f }) if (nah || mittel && z == 0) w.Scheinwerfer(new Vector3(sx * (R - bx * 0.45f), m.PortalU - 0.1f, z), new Vector3(-sx * 0.35f, -1, 0), 0.5f, 0.35f, Farben.LichtKalt, 1);
@@ -336,8 +336,8 @@ public static class Bruecke
             // Laufrad mit Spurkränzen, steht auf der Schiene
             using (w.Aus(new Color(0.55f, 0.53f, 0.50f), Stoff.Stahl, 0.2f))
                 using (w.Bei(new Transform3D(new Basis(Vector3.Right, Mathf.Pi / 2), new Vector3(x, r, 0))))
-                    w.Drehteil(nah ? new Vector2[] { new(0.05f, -0.1f), new(r, -0.1f), new(r, 0.1f), new(0.05f, 0.1f) } : new Vector2[] { new(r, -0.1f), new(r, 0.1f) }, nah ? 16 : 8, 30);
-            if (nah) using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.5f)) foreach (int z in PM) w.Rohr(new(x, r, z * 0.23f), new(x, r, z * 0.30f), 0.15f, 8);
+                    w.Drehteil(nah ? new Vector2[] { new(0.05f, -0.1f), new(r, -0.1f), new(r, 0.1f), new(r * 0.80f, 0.1f), new(r * 0.70f, 0.045f), new(0.05f, 0.045f) } : new Vector2[] { new(r, -0.1f), new(r, 0.1f) }, nah ? 16 : 8, 30);
+            if (nah) using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.5f)) foreach (int z in PM) w.Rohr(new(x, r, z * 0.23f), new(x, r, z * 0.30f), 0.14f, 10);
             if (i % 2 == 0 || !nah) continue;
             using (w.Aus(new Color(0.20f, 0.33f, 0.45f), Stoff.Lack, 0.6f)) // Fahrmotor außen
             {
@@ -451,7 +451,7 @@ public static class Bruecke
         {
             float y = u + 0.72f + (o - u - 0.72f) * 0.5f;
             using (w.Aus(Haus, Stoff.Lack, 0.2f)) w.Quader(s * (x + 0.03f), s * (x + 0.055f), y - fh * 0.8f, y + fh * 0.8f, mz - fl / 2, mz + fl / 2, 0);
-            w.Schrift("OSTKAI", new Transform3D(new Basis(Vector3.Up, s * Mathf.Pi / 2), new Vector3(s * (x + 0.06f), y, mz - (m.Art == Bauart.Einkasten ? 0 : 0.8f))), fh * 0.92f, Lack);
+            w.Schrift("OSTKAI", new Transform3D(new Basis(Vector3.Up, s * Mathf.Pi / 2), new Vector3(s * (x + 0.06f), y, mz - (m.Art == Bauart.Einkasten ? 0 : 0.8f))), fh * (m.Art == Bauart.Doppelkasten ? 0.70f : 0.92f), Lack);
         }
         if (nah) w.Miss("Hausteile", () => Kranteile.Haus_(w, x, u, o, z0, z1));
         // Umlauf, Dachgeländer, Wartungskran, Lüfter
@@ -687,9 +687,29 @@ public static class Bruecke
                 w.Platte(new(x, ky + 0.10f, z0 + 0.7f), new(x, ky + 0.10f, z1 - 0.90f), new(x, ky + 0.90f, z1 - 0.08f), new(x, ky + 0.90f, z0 + 0.7f), mitte);
             }
         }
+        // Tür und Fenster hinten, dunkle Dichtungen um die Scheiben
+        using (w.Aus(new Color(0.05f, 0.06f, 0.07f), Stoff.Lack, 0.1f, 0.99f))
+        {
+            w.Quader(kx - 0.05f, kx + 0.78f, ky + 1.15f, ky + 2.15f, z0 - 0.012f, z0, 0);
+            if (nah) w.Quader(kx - 0.72f, kx - 0.22f, ky + 1.15f, ky + 2.05f, z0 - 0.022f, z0, 0);
+            foreach (int s in PM) w.Quader(kx + s * kb, kx + s * (kb + 0.012f), ky + 1.0f, ky + 2.2f, z0 + 0.10f, z0 + 0.60f, 0);
+            if (nah) foreach (int s in PM) foreach (float q in new[] { ky + 0.955f, ky + 2.32f }) w.Quader(kx + s * (kb - 0.005f), kx + s * (kb + 0.008f), q - 0.02f, q + 0.02f, z0 + 0.6f, z1 - 0.05f, 0);
+        }
+        if (nah) using (w.Aus(Farben.StahlDunkel, Stoff.Matt, 0.3f, 0.99f)) { foreach (float q in new[] { -0.80f, -0.14f }) w.Quader(kx + q - 0.012f, kx + q + 0.012f, ky + 0.1f, ky + 2.2f, z0 - 0.02f, z0, 0); w.Quader(kx - 0.80f, kx - 0.14f, ky + 2.19f, ky + 2.215f, z0 - 0.02f, z0, 0); w.Rohr(new(kx - 0.24f, ky + 0.85f, z0 - 0.06f), new(kx - 0.24f, ky + 1.10f, z0 - 0.06f), 0.018f, 5); }
         if (nah)
         {
             Fahrersitz(w, new Vector3(kx, ky + 0.60f, -4.62f), Vector3.Back, nah);
+            // Leitungsbündel vom Rahmen zur Kabine, mit Schellen, dazu Klemmkasten und Klimagerät
+            float bx = kx + kb + 0.10f, dach = ky + 2.45f;
+            for (int k = 0; k < 6; k++) using (w.Aus(k == 4 ? Farben.Rahmen : new Color(0.03f, 0.03f, 0.032f), Stoff.Gummi, 0.2f))
+            {
+                float o = k % 3 * 0.055f, t = k / 3 * 0.06f, tief = 0.42f + 0.04f * k;
+                var a = new Vector3(bx + o, -0.12f, -4.05f - t); var b = new Vector3(bx + o, dach - 0.35f, z0 + 0.42f + t);
+                w.Leitung(Enumerable.Range(0, 13).Select(j => { float u = j / 12f; return a.Lerp(b, u) + Vector3.Down * tief * 4 * u * (1 - u); }).ToList(), 0.022f, 5);
+            }
+            w.Quader(new Vector3(bx + 0.02f, dach - 0.50f, z0 + 0.45f), new Vector3(0.24f, 0.50f, 0.40f), 0.02f);
+            using (w.Aus(Farben.Stahl, Stoff.Lack, 0.35f)) w.Quader(new Vector3(kx - 0.25f, dach + 0.17f, z0 + 0.75f), new Vector3(1.1f, 0.34f, 0.80f), 0.03f);
+            using (w.Aus(Dunkel, Stoff.Matt, 0.4f)) for (int k = 0; k < 5; k++) w.Quader(new Vector3(kx - 0.25f, dach + 0.07f + k * 0.05f, z0 + 0.345f), new Vector3(0.9f, 0.02f, 0.02f), 0);
             w.Rost(new(kx - kb - 0.45f, ky + 0.05f, z0), new(kx - kb - 0.45f, ky + 0.05f, z1 - 0.9f), 0.85f, Gelb);
             using (w.Aus(Gelb, Stoff.Lack, 0.3f)) { w.Gelaender(new Vector3[] { new(kx - kb - 0.05f, ky + 0.05f, z0), new(kx - kb - 0.86f, ky + 0.05f, z0), new(kx - kb - 0.86f, ky + 0.05f, z1 - 0.9f) }, seiten: 4); if (nah) w.Leiter(new Vector3(kx - kb - 0.45f, ky + 0.05f, z0 + 0.05f), 3.4f, Vector3.Forward); }
         }

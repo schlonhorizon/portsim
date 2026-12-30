@@ -15,7 +15,7 @@ Ein scharfes Foto eines Fahrwerks war dort nicht zu finden. Die Teile am Fahrwer
 |---|---|---|---|
 | Klein, 40 m, Fachwerk (E, B) | Schriftzug am Obergurt, Kabeltrommel, Girlande mit vielen Bögen, Knotenbleche an jedem Diagonalstab, Hängelampen, Treppenturm | Schriftzug, Traglast, Girlande, Knotenbleche an den Beinen, Lampen, Luken | alles gebaut |
 | Mittel, 55 m, Doppelkasten (B, D) | „40/44LT“ mitten auf dem Riegel, Glockenlampen paarweise darunter, dicke Rohre mit Knotenblechen, Girlande mit orangen Laufwagen, weißes Maschinenhaus mit runden Hauben, Geräte auf dem Dach, Schmutzläufer unter jeder Kante | Schilder, Lampen, Rundnähte und Bleche an den Rohren, Girlande, Hauben, Klimageräte, Läufer | alles gebaut, Läufer im Shader |
-| Groß, 70 m, Einkasten (A, C) | Blechstöße als feine Linien, Hebeösen in Reihen auf den Beinen, Nummer auf weißer Tafel, Fluter an Konsolen unter dem Ausleger, Lack an der Sonnenseite heller, Leitungsbündel zur Kabine | Stöße, Ösen, große Nummer, Fluterreihen, Ausbleichen | alles gebaut, Stöße und Ausbleichen im Shader. Das Leitungsbündel zur Kabine fehlt weiter |
+| Groß, 70 m, Einkasten (A, C) | Blechstöße als feine Linien, Hebeösen in Reihen auf den Beinen, Nummer auf weißer Tafel, Fluter an Konsolen unter dem Ausleger, Lack an der Sonnenseite heller, Leitungsbündel zur Kabine | Stöße, Ösen, große Nummer, Fluterreihen, Ausbleichen | alles gebaut, Stöße und Ausbleichen im Shader |
 | Hafenmobilkran (F, G) | Bühne um den Turmkopf, Schriftzug senkrecht am Turm, Flansche mit Schrauben, Warnstreifen am Gegengewicht, Leiter die ganze Rückseite hinauf, große Stützteller | Bühne, Schriftzug, Schrauben, Kabelbahn, Leiter ganz oben, Traglast, Schläuche zu den Stützen | alles gebaut |
 
 ## Wie der Zustand funktioniert

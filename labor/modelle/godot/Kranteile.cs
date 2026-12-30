@@ -260,7 +260,7 @@ public static class Kranteile
                 // Sturmverankerung: Spannstange vom Sockel zum Bodenanker, daneben der Bolzen zum Arretieren
                 float x = sx * (R - bx - 3.1f), z = sz * (H + bz * 0.36f + 0.12f);
                 w.Quader(x - 0.20f, x + 0.20f, y - 0.05f, y + 0.55f, sz * (H + bz * 0.36f - 0.02f), sz * (H + bz * 0.36f + 0.22f), 0.01f);
-                using (w.Aus(Farben.Stahl, Stoff.Stahl, 0.5f)) { w.Rohr(new(x, 0.75f, z), new(x, y, z), 0.035f, 8); w.Rohr(new(x, y * 0.42f, z), new(x, y * 0.62f, z), 0.075f, 8); }
+                using (w.Aus(Farben.Stahl, Stoff.Stahl, 0.5f)) { w.Rohr(new(x, 0.03f, z), new(x, y, z), 0.035f, 8); w.Rohr(new(x, y * 0.42f, z), new(x, y * 0.62f, z), 0.075f, 8); }
                 using (w.Aus(Gelb, Stoff.Warnstreifen, 0.5f)) w.Quader(x + sx * 0.8f - 0.16f, x + sx * 0.8f + 0.16f, y - 0.75f, y + 0.02f, z - 0.10f, z + 0.10f, 0.01f);
                 using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.5f)) w.Rohr(new(x + sx * 0.8f, y - 1.15f, z), new(x + sx * 0.8f, y - 0.7f, z), 0.07f, 10);
                 // Leitungen zu den Fahrmotoren

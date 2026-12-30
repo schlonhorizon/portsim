@@ -115,7 +115,7 @@ public partial class Haupt : Node3D
 
     /// <summary>Zustand der Krane, 0 frisch lackiert bis 1 ausgeblichen und rostig.</summary>
     public float Kranalter { get => _kranalter; set { _kranalter = Mathf.Clamp(value, 0, 1); RenderingServer.GlobalShaderParameterSet("kranalter", _kranalter); } }
-    private float _kranalter = 0.35f;
+    private float _kranalter = 0.5f;
 
     public double Stunde => _stunde;
 

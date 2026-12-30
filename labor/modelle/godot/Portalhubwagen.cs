@@ -84,12 +84,26 @@ public static class Portalhubwagen
                 // Warnstreifen unten an den Beinen, zum Fahrweg hin
                 using (w.Aus(Gelb, Stoff.Warnstreifen, 0.5f)) w.Quader(e * (Bein + 0.30f), e * (Bein + 0.318f), TraegerO + 0.25f, TraegerO + 2.35f, s * (Innen_ + 0.06f), s * (Aussen - 0.10f), 0);
             }
-            // Diagonalen über Kreuz, dünn
-            float dr = 0.062f, za = s * (Mitte + 0.03f);
-            int nr = nah ? 12 : mittel ? 5 : 4;
-            float halb = hoch == 4 ? (TraegerO + o) / 2 : 0;
-            if (halb > 0) { w.Quader(-Bein + 0.2f, Bein - 0.2f, halb - 0.10f, halb + 0.10f, s * (Mitte - 0.10f), s * (Mitte + 0.10f), f); foreach (var (u, p) in new[] { (TraegerO + 0.1f, halb - 0.1f), (halb + 0.1f, o) }) Kreuz(w, u, p, za, dr, nr, nah); }
-            else Kreuz(w, TraegerO + 0.1f, o, za, dr, nr, nah);
+            // Die Seiten sind offen, wie bei den echten. Steif wird der Rahmen durch Vouten an Fuß und Kopf der Beine
+            foreach (int e in PM)
+            {
+                w.Prisma(new Vector2[] { new(e * (Bein - 0.29f), TraegerO - 0.01f), new(e * (Bein - 1.15f), TraegerO - 0.01f), new(e * (Bein - 0.29f), TraegerO + 1.5f) }, s * Mitte - 0.17f, s * Mitte + 0.17f, 0);
+                if (mittel) w.Prisma(new Vector2[] { new(e * (Bein - 0.29f), o + 0.01f), new(e * (Bein - 0.85f), o + 0.01f), new(e * (Bein - 0.29f), o - 0.80f) }, s * Mitte - 0.14f, s * Mitte + 0.14f, 0);
+                // Gestreiftes Eckblech, reicht bis kurz über den Boden
+                using (w.Aus(Gelb, Stoff.Warnstreifen, 0.7f)) w.Quader(e * (L - 0.05f), e * L, 0.42f, TraegerU + 0.17f, s * (Innen_ + 0.02f), s * (Aussen - 0.04f), 0);
+                if (mittel) w.Quader(e * (L - 0.30f), e * (L - 0.05f), TraegerU - 0.16f, TraegerU + 0.17f, s * (Innen_ + 0.05f), s * (Aussen - 0.08f), 0);
+                if (!nah) continue;
+                // Schläuche und Kabel laufen außen am Bein hoch
+                using (w.Aus(new Color(0.03f, 0.03f, 0.032f), Stoff.Gummi, 0.3f)) for (int q = 0; q < 3; q++) w.Rohr(new(e * (Bein - 0.33f), TraegerO + 0.2f, s * (Mitte + 0.05f + q * 0.05f)), new(e * (Bein - 0.33f), o, s * (Mitte + 0.05f + q * 0.05f)), 0.020f, 5, deckel: false);
+                using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.4f)) for (float y = TraegerO + 1.7f; y < o - 0.9f; y += 1.6f) w.Quader(e * (Bein - 0.36f), e * (Bein - 0.29f), y - 0.03f, y + 0.03f, s * (Mitte + 0.10f) - 0.10f, s * (Mitte + 0.10f) + 0.10f, 0);
+            }
+            // Leitungen und Pumpen auf dem Fahrwerksträger, davor ein Geländer
+            if (mittel) using (w.Aus(Farben.Gelb, Stoff.Lack, 0.4f)) w.Gelaender(new Vector3[] { new(-Bein + 1.3f, TraegerO, s * (Aussen - 0.12f)), new(Bein - 1.3f, TraegerO, s * (Aussen - 0.12f)) }, 0.95f, 1.1f, 0.02f, false, nah ? 5 : 3);
+            if (nah)
+            {
+                using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.6f)) { w.Rohr(new(-1.0f, TraegerO + 0.24f, s * (Mitte - 0.08f)), new(-0.35f, TraegerO + 0.24f, s * (Mitte - 0.08f)), 0.19f, 12, fase: 0.02f); w.Rohr(new(-0.35f, TraegerO + 0.24f, s * (Mitte - 0.08f)), new(-0.05f, TraegerO + 0.24f, s * (Mitte - 0.08f)), 0.12f, 10); w.Rohr(new(0.75f, TraegerO, s * (Mitte - 0.05f)), new(0.75f, TraegerO + 0.62f, s * (Mitte - 0.05f)), 0.16f, 12, fase: 0.03f); }
+                using (w.Aus(new Color(0.03f, 0.03f, 0.032f), Stoff.Gummi, 0.4f)) for (int q = 0; q < 3; q++) w.Leitung(new Vector3[] { new(-0.05f, TraegerO + 0.24f, s * (Mitte - 0.14f + q * 0.06f)), new(0.35f, TraegerO + 0.42f - q * 0.05f, s * (Mitte - 0.10f + q * 0.05f)), new(0.75f, TraegerO + 0.55f - q * 0.08f, s * (Mitte - 0.05f)), new(1.3f, TraegerO + 0.10f + q * 0.05f, s * (Mitte - 0.10f + q * 0.05f)), new(Bein - 0.36f, TraegerO + 0.12f + q * 0.05f, s * (Mitte + 0.05f + q * 0.05f)) }, 0.022f, 5);
+            }
             // Oberer Längsträger
             w.Quader(-L + 1.25f, L - 1.25f, o, d - 0.02f, s * (Innen_ + 0.02f), s * (Aussen - 0.12f), f);
         }
@@ -123,15 +137,6 @@ public static class Portalhubwagen
         return w;
     }
 
-    private static void Kreuz(Werkstueck w, float u, float o, float z, float r, int n, bool nah)
-    {
-        w.Rohr(new(-Bein + 0.28f, u + 0.12f, z - 0.05f), new(Bein - 0.28f, o - 0.12f, z - 0.05f), r, n, deckel: false);
-        w.Rohr(new(-Bein + 0.28f, o - 0.12f, z + 0.05f), new(Bein - 0.28f, u + 0.12f, z + 0.05f), r, n, deckel: false);
-        if (!nah) return;
-        w.Rohr(new(0, (u + o) / 2, z - 0.13f), new(0, (u + o) / 2, z + 0.13f), 0.17f, 14);
-        foreach (int e in PM) foreach (int h in PM) { var p = new Vector3(e * (Bein - 0.28f), h > 0 ? o - 0.12f : u + 0.12f, z); var q = (new Vector3(0, (u + o) / 2, z) - p).Normalized(); w.Traeger(p - q * 0.05f, p + q * 0.55f, 0.03f, 0.30f, 0, Vector3.Back.Cross(q)); }
-    }
-
     /// <summary>Radgabel, dreht beim Lenken mit. Der Arm sitzt innen, außen bleibt das Rad frei.</summary>
     private static Werkstueck Gabel(int stufe, int s)
     {
@@ -139,6 +144,14 @@ public static class Portalhubwagen
         if (stufe == 2) return w;
         w.Quader(-0.24f, 0.24f, 0.785f, 0.83f, -0.30f, 0.27f, 0);
         w.Prisma(new Vector2[] { new(-0.24f, 0.83f), new(0.24f, 0.83f), new(0.13f, -0.14f), new(-0.13f, -0.14f) }, s > 0 ? -0.315f : 0.255f, s > 0 ? -0.255f : 0.315f, 0);
+        // Radkasten: ein Bogen dicht über dem Reifen
+        int felder = stufe == 0 ? 7 : 4;
+        for (int i = 0; i < felder; i++)
+        {
+            float a0 = Mathf.DegToRad(Mathf.Lerp(20, 160, (float)i / felder)), a1 = Mathf.DegToRad(Mathf.Lerp(20, 160, (i + 1f) / felder)), rr = R + 0.055f;
+            w.Traeger(new(Mathf.Cos(a0) * rr, Mathf.Sin(a0) * rr, 0), new(Mathf.Cos(a1) * rr, Mathf.Sin(a1) * rr, 0), 0.56f, 0.02f, 0, new Vector3(Mathf.Cos((a0 + a1) / 2), Mathf.Sin((a0 + a1) / 2), 0));
+        }
+        if (stufe == 0) using (w.Aus(Farben.Schwarz, Stoff.Gummi, 0.8f)) foreach (int e in PM) { float a = Mathf.DegToRad(e > 0 ? 20 : 160); w.Quader(Mathf.Cos(a) * (R + 0.055f) - 0.01f, Mathf.Cos(a) * (R + 0.055f) + 0.01f, Mathf.Sin(a) * R - 0.34f, Mathf.Sin(a) * R + 0.03f, -0.26f, 0.26f, 0); }
         if (stufe == 0) using (w.Aus(Farben.StahlDunkel, Stoff.Lack, 0.8f, 0.99f)) { w.Rohr(new(0, 0, s * -0.325f), new(0, 0, s * -0.20f), 0.17f, 14); w.Traeger(new(0.30f, 0.62f, s * -0.28f), new(0.08f, 0.05f, s * -0.28f), 0.05f, 0.07f, 0); }
         return w;
     }
