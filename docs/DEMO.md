@@ -52,6 +52,8 @@ Die Demo soll vier Fragen beantworten:
 - **Fertig, wenn:** die Menge aufs Kilogramm stimmt und kein neuer Baustein nötig war. Braucht es doch einen, ist das Fundament zu eng, und das wird zuerst geklärt.
 
 ### 5 Selbst bauen
+**Angehalten am 2026-12-30** nach drei Fassungen. Gründe und neue Regeln stehen in [BAUEN.md](BAUEN.md), der nächste Schritt in [NACHT.md](NACHT.md).
+
 - **Gebaut wird:** Straßen, Tore, Kaimauer, Terminal mit Teilflächen, Geräte, Lichtmasten. Alles darf schräg stehen, dazu Raster, Winkel und Einrasten. Rückgängig machen. Abriss mit Vormerken und Leeren.
 - **Leon probiert:** auf leerer Fläche einen Hafen bauen, der läuft, und ihn danach umbauen.
 - **Fertig, wenn:** absichtlich schlimme Formen das Spiel nicht aus dem Tritt bringen und jeder Eingriff unter 100 ms bleibt, während Verkehr läuft.

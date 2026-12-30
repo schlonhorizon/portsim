@@ -29,7 +29,7 @@ Ideen, die Leon in Claude Code erwähnt, werden nur notiert und nicht gleich geb
 | 2 Der erste Container | Schiff, Mobilkran, Zugmaschine, Reach Stacker, Lkw, Verkehr, Licht bei Nacht | Tempo passt |
 | 3 Kluge Planung | zwei Liegeplätze, vier Blöcke, Stapeln nach Abholzeit, Wartegründe bis zur Ursache | erst drei Mängel, nach der Überarbeitung „erstmal klug“ |
 | 4 Kies | dritter Liegeplatz mit Greifer, Halde, Radlader und Kippern, läuft neben den Containern | passt |
-| 5 Selbst bauen | Straßen, Kaimauer, Terminal, Lager, Geräte, Tore und Licht selbst setzen, umbauen und abreißen, während der Hafen läuft | zweite Fassung: ein eigener Hafen kam nicht zustande (2026-12-30). Die dritte ist gebaut, sein Urteil steht aus |
+| 5 Selbst bauen | Straßen, Kaimauer, Terminal, Lager, Geräte, Tore und Licht selbst setzen, umbauen und abreißen, während der Hafen läuft | zweite Fassung: ein eigener Hafen kam nicht zustande (2026-12-30). Dritte Fassung: „Man kann sie so einfach nicht spielen“ (2026-12-30). Angehalten, siehe [BAUEN.md](BAUEN.md) |
 
 ### Etappe 5, dritte Fassung
 

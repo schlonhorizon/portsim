@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 33 · 2026-12-30 · Arbeitstitel
+Entwurf 34 · 2026-12-30 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -414,6 +414,14 @@ Leons Fragen zu den Abläufen in echten Häfen sind in [R19](research/R19-fuhrpa
 - **Fahrzeuge kauft man im Menü des Terminals.**
 - **Kies geht auch direkt in den Kipper,** die Halde wird zum Puffer. Container gehen vorerst immer über das Lager.
 
+### Nach dem Probieren der dritten Fassung von Etappe 5, 2026-12-30 (Leon)
+
+- **„Man kann sie so einfach nicht spielen.“** Straßen erscheinen ungefragt im Terminal, ändern sich weit weg vom Eingriff und lassen sich nicht abreißen. Die einzelnen Mängel und ihre Ursachen stehen in [BAUEN.md](BAUEN.md).
+- **Die Planung ist auf einem guten Weg, die Umsetzung nicht.** Nach der Menge an Research hat Leon mehr erwartet.
+- **Neu anfangen ist erlaubt,** auch die Demo ganz zu verwerfen (Idee, noch nicht entschieden).
+- **Mehr Research** zu Spielmechaniken: wie der Baumodus funktioniert, wie sich Objekte beim Bauen verhalten, Straßen wie in Cities: Skylines.
+- **Das Baumenü wird groß.** Schon die Auswahl an Straßen soll groß sein, dazu Gebäude in Stufen und Containerbrücken in vielen Größen.
+
 ## 2. Worum es im Spiel geht
 
 **Ein Satz:** Du baust einen Hafen, und dein Layout entscheidet, ob er läuft.
@@ -443,6 +451,8 @@ Schritt 5 ist der Haken: Was für 110 m gereicht hat, ist bei 135 m zu kurz, und
 Diese Knappheit muss von Anfang an spürbar sein. Ohne sie wäre es nur ein Baukasten.
 
 ## 3. Bauen
+
+**Regeln für den Baumodus** stehen seit 2026-12-30 als 💬 Vorschlag in [BAUEN.md](BAUEN.md). Wo dieser Abschnitt Fahrwege „automatisch entstehen“ lässt, gilt der Vorschlag dort.
 
 - **Frei platzieren mit Einrasten.** Gebäude und Kräne rasten an Kaikanten, Straßen und Nachbarn ein, das lässt sich abschalten. Straßen und Gleise werden als Kurven gezogen.
 - **Zonen** bekommen Ladungsart und Regeln (Containerstapel, Schüttgut, Autos, Tanks). Stapel, Fahrgassen und Markierungen entstehen automatisch. Einzelheiten unter „Zonen und Terminals“.

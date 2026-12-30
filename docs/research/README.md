@@ -34,12 +34,18 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R18 | Gesamtkatalog: Fahrzeuge, Geräte, Geräusche | 4 | offen | |
 | R19 | Fuhrpark: Fahrzeuge und Lagergeräte | 1 | fertig, kleine Lücken in Abschnitt 16 | [R19-fuhrpark.md](R19-fuhrpark.md) |
 | R20 | Oberfläche, Zonenwerkzeuge und Texte in anderen Spielen | 1 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R20-oberflaeche-zonen-texte.md](R20-oberflaeche-zonen-texte.md) |
+| R21 | Baumodus: Wie sich Bauen gut anfühlt | 5 | offen | |
+| R22 | Straßen: Werkzeug, Netz und Katalog | 5 | offen | |
+| R23 | Baukatalog: alles, was man bauen kann | 5 | offen | |
+| R24 | Grundrisse echter Containerterminals | 5 | offen | |
 
 **Webkontingent:** Jede Antwort darf nur eine begrenzte Zahl von Seiten abrufen. Ist es aufgebraucht, reicht eine neue Nachricht im selben Chat („Mach mit dem zweiten Durchgang weiter“), dann gibt es ein frisches.
 
 **Ergebnis des Probelaufs (2026-12-27):** R01 bis R03 sind brauchbar und tief genug, eine Nachrecherche ist nicht nötig. Gegenproben sind teils unvollständig, das steht jeweils im Dokument. Die offenen Punkte sind auf andere Aufträge verteilt oder bewusst weggelassen, siehe AUFTRAEGE.md, „Aus dem Probelauf“. Neu sind Regel 12 und Auftrag R19.
 
-**Als Nächstes (2026-12-28):** Bis auf R18 ist alles fertig. R18 (Gesamtkatalog) fasst zusammen und kann jederzeit laufen, gebraucht wird er erst für die Modelle. Offene Fragen an Leon stehen in [FRAGEN.md](FRAGEN.md).
+**Als Nächstes (2026-12-30):** R21 bis R24 rund ums Bauen, dazu R18. Alle fünf laufen zusammen in einer Sitzung, siehe [NACHT.md](../NACHT.md), Auftrag C.
+
+**Stand 2026-12-28:** Bis auf R18 ist alles fertig. R18 (Gesamtkatalog) fasst zusammen und kann jederzeit laufen, gebraucht wird er erst für die Modelle. Offene Fragen an Leon stehen in [FRAGEN.md](FRAGEN.md).
 
 **Ursprüngliche Reihenfolge:** Zuerst R01, R02 und R03 als Probelauf. Danach prüfen, ob Tiefe und Gliederung stimmen, und die Regeln wenn nötig anpassen. Erst dann der Rest. R04 und R05 sind unabhängig und können jederzeit laufen. R18 fasst zusammen und kommt zuletzt.
 

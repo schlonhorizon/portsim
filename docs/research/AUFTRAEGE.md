@@ -236,3 +236,55 @@ Stand 2026-12-27, Vorschlag von Claude nach Leons Hinweis, dass R03 schon zu tie
 - Reihenfolge für den Modellbau nach Häufigkeit und Sichtbarkeit.
 - Je Gerät Geräusche: Motor, Warnton, Hydraulik, Aufsetzen, Hupe, Funk. Dazu Klangbild je Bereich, bei Tag und Nacht.
 - Freie Klangquellen mit Lizenz und was man selbst aufnehmen müsste.
+
+**Ergänzung zu R18 (2026-12-30):** R18 nennt alles, was selbst fährt oder schwimmt, auch Hafenmobilkran, Portalhubwagen und Reifenportalkran. Was fest steht oder auf Schienen läuft, gehört in R23.
+
+## Welle 5: Bauen (2026-12-30)
+
+Anlass ist die dritte Fassung von Etappe 5. Zuerst [BAUEN.md](../BAUEN.md) lesen, die Regeln dort sind Vorschläge und sollen geprüft werden.
+
+### R21 Baumodus: Wie sich Bauen gut anfühlt
+**Frage:** Wie verhalten sich Bauwerke beim Setzen, Ändern und Abreißen in guten Aufbauspielen, und was macht Spieler dabei wütend?
+- **Spiele:** Cities: Skylines 1 und 2, Anno 1800 und 117, Planet Zoo und Planet Coaster 2, Transport Fever 2 und 3, Workers & Resources, Factorio, Satisfactory, Manor Lords, Two Point Museum. Dazu die Hafenspiele Portscape und Port Control.
+- **Ablauf je Spiel:** auswählen, Vorschau, einrasten, drehen, setzen, ändern, verschieben, abreißen, rückgängig. Wie viele Klicks, was steht an der Maus?
+- **Was ändert sich beim Setzen an Nachbarn,** und was nie? Wer besitzt automatisch Erzeugtes, und lässt es sich abreißen?
+- **Aufgezogene Flächen mit Innenleben:** Parkplätze, Industriegebiete, Felder, Lagerhöfe. Wie entstehen Gassen, was passiert bei schrägen und zu kleinen Flächen?
+- **Ablehnen oder bauen lassen?** Welche Spiele lassen Fehler zu und zeigen sie danach? Was sagen Spieler dazu?
+- **Hilfslinien:** wie viele, wann, wie stark, und ab wann sie stören.
+- **Bauwerke an der Uferkante:** Wie schneiden Spiele das Gelände, wo klappt es nicht?
+- **Baumenü:** Gruppen, Stufen, Größen und Varianten eines Bauwerks. Wie viele Einträge sind ohne Suchen erträglich?
+- **Zu prüfen:** jede Grundregel aus BAUEN.md, Abschnitt 3, mit Beispiel und Gegenbeispiel.
+- **Nicht hier:** Straßen (R22), Oberfläche allgemein (R20).
+- **Ergebnis:** je Regel bestätigt, geändert oder verworfen, dazu fehlende Regeln und eine Prüfliste, mit der ein Agent einen Baumodus an Bildern beurteilen kann.
+
+### R22 Straßen: Werkzeug, Netz und Katalog
+**Frage:** Wie baut man Straßen, die sich so gut ziehen lassen wie in Cities: Skylines, und welche braucht ein Hafen?
+- **Werkzeug:** gerade, Bogen, freie Kurve, fortlaufend, parallel, Ersetzen und Aufwerten. Einrasten an Punkt, Linie, Winkel, Länge. Verhalten bei sehr spitzen Winkeln, sehr kurzen Stücken und dicht nebeneinander liegenden Straßen.
+- **Netz:** Knoten und Stücke. Was passiert beim Kreuzen, Teilen, Abreißen und Zusammenfügen? Welche Nachbarn ändern sich dabei und welche nicht?
+- **Kreuzungen:** wie ihre Form entsteht, Abbiegespuren, Ampeln, Kreisverkehr. Was Mods wie Node Controller, Move It, Traffic Manager und Road Builder ergänzen und was das über Lücken im Grundspiel sagt.
+- **Technik dahinter:** öffentlich dokumentierte Verfahren für Kurven, Versatz, Kreuzungsflächen und Geländeanpassung. Freie Beispiele mit Lizenz.
+- **Katalog für den Hafen:** alle Straßenarten von der schmalen Betriebsstraße bis zur vierspurigen Zufahrt, Einbahn, Schwerlast, Bahnübergang, Brücke, Rampe, Tunnel, Rad- und Fußweg. Je Art Breite, Radien, Tempo, Belag, Ränder, Laternen, Kosten im Verhältnis. Maße aus R13 nutzen.
+- **Straßen im Terminal:** Was ist dort in echt gebaut, was nur aufgemalt, was gar nicht vorhanden?
+- **Ergebnis:** Regeln für das Werkzeug, eine Tabelle aller Straßenarten in drei Ausbaustufen (Demo, erste Version, später) und eine Liste schwieriger Fälle zum Testen.
+
+### R23 Baukatalog: Alles, was man bauen kann
+**Frage:** Was steht am Ende im Baumenü, in welchen Größen und Stufen?
+- Grundlage sind R01 bis R17. Nur Lücken neu recherchieren.
+- **Alles, was fest steht oder auf Schienen läuft:** Kaimauern, Anleger, Dalben, Containerbrücken, Portalkrane, Lagersysteme, Silos, Tanks, Hallen, Bänder, Tore, Betriebshof, Werkstatt, Verwaltung, Bahn, Docks, Versorgung, Sicherheit, Licht, Zäune, Deko.
+- **Containerbrücken genau (Leon wichtig):** vom kleinen Feederkran bis zur größten Brücke. Je Größe Ausleger, Spurweite, Höhe, Schiffsbreite, Leistung, Gewicht, nötige Kaimauer. Ebenso Portalkrane im Lager.
+- Je Eintrag: Zweck, Maße, Größen oder Varianten, was es braucht (Kai, Straße, Strom, Tiefe), was es bewirkt, Kosten im Verhältnis, Quelle im Research.
+- **Einteilen:** aufziehen, einzeln setzen, als Linie ziehen, Zubehör an etwas anderem.
+- **Stufen sinnvoll machen:** Wo ist eine zweite Größe eine echte Entscheidung, wo nur Füllstoff? Offen aussprechen.
+- **Baumenü:** Vorschlag für Gruppen und Reihenfolge, Zuordnung zu Meilenstein, Skilltree oder von Anfang an, passend zu KONZEPT.md, Abschnitt 5.
+- **Nicht hier:** alles, was selbst fährt oder schwimmt (R18), Straßen (R22).
+- **Ergebnis:** Gesamttabelle und die 30 wichtigsten Einträge für die erste Version.
+
+### R24 Grundrisse echter Containerterminals
+**Frage:** Wie sind kleine, mittlere und große Terminals aufgeteilt, und wie fahren die Fahrzeuge darin?
+- Zwei kleine, zwei mittlere und zwei große Terminals mit verschiedenen Lagersystemen, auch schräge oder verwinkelte.
+- **Maße:** Kai bis erste Stapelreihe, Fahrstreifen unter und hinter den Kranen, Gassen, Blocklänge, Weg zum Tor, Abstellflächen. Anteil von Lager, Verkehr und Rest.
+- **Verkehr:** Einbahn oder beide Richtungen, aufgemalte Spuren, freie Fahrt, Wendestellen, Trennung von Lkw und Terminalfahrzeugen, Überholen, Warten.
+- **Zu prüfen:** Innerhalb eines Terminals fahren Fahrzeuge weitgehend frei über die Fläche (Leon). Eine Zugmaschine hält dort, wo umgeladen wird, ohne gebaute Bucht.
+- **Typische Planungsfehler** und woran man sie im Betrieb merkt.
+- Vorhandenes aus R02 und R19 nutzen. Keine fremden Luftbilder ins Repo, nur Links und eigene schematische Skizzen.
+- **Ergebnis:** Faustregeln in Metern fürs Spiel, höchstens eine Seite, und drei Grundrisse, die sich als Testhafen nachbauen lassen.
