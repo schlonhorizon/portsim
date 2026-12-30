@@ -1,0 +1,5 @@
+bin/
+obj/
+ausgabe/
+sub_tmp.py
+__pycache__/
