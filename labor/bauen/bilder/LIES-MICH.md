@@ -25,7 +25,7 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 ## Was man zum Lesen der Bilder wissen muss
 
 - **Farben der Vorschau.** Blau: wird so gebaut. Gelb: wird gebaut, aber dem Bauwerk fehlt etwas. Rot: geht nicht, oder wird abgerissen.
-- **Hell aufgehellt** ist, was der Eingriff mit verändert, ohne dass es neu ist oder wegfällt: die Straße, an die angeschlossen wird, oder die Kreuzung, die beim Abriss eines Stücks kleiner wird.
+- **Weiß umrandet** ist beim Bauen die Straße, an die angeschlossen wird. Beim Abreißen gibt es das nicht: Was bleibt, steht in der Vorschau schon so da wie nach dem Klick, und am Zeiger steht, was aus einer Kreuzung wird („Die Kreuzung entfällt, die Straße läuft dort durch“).
 - **Vorschau beim Abreißen.** Bei Straßen und Kreuzungen ist rot genau der Belag, der nach dem Klick fehlt, nicht mehr und nicht weniger. Alles andere steht schon so da wie nach dem Klick: Eine Kreuzung hat ihre neue Form, ein Nachbarstück seine neue Länge, der Boden zeigt Ufer und Böschung von danach. Was sonst wegfällt (Lager, Halde, Parkplatz, Mauer, Terminal, Kran), bleibt stehen und ist rot getönt. Die rote Fläche vor und hinter einer Mauer ist das Becken und der aufgefüllte Boden, die mit ihr verschwinden. Wer `-b` (Vorschau) neben `-c` (nach dem Klick) legt, muss dort Gras sehen, wo es rot war, und nirgends sonst etwas anderes.
 - **Gelbe Schilder mit Ausrufezeichen** schweben über einem Bauwerk und sagen, was ihm fehlt. Sie gehören zum Bauwerk und erscheinen deshalb auch in den Vergleichsbildern von oben, in fester Größe.
 - **Die beiden Straßen des Hafens** sind mit keiner anderen verbunden und tragen deshalb von Anfang an das Schild „Kein Anschluss“.
@@ -34,11 +34,11 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 - **Die Leiste oben in der Mitte** zeigt die letzte Meldung, bis die nächste kommt.
 - **Container im Lager** sind Beispiele zur Ansicht. Ein Lager, dem etwas fehlt, bleibt leer.
 - **Becken, Böschung und Steinschüttung** neben einer Kaimauer oder Terminalfläche gehören zu diesem Bauwerk. Ein Klick darauf fasst das Bauwerk.
-- **Eine Kreuzung** ist die Fläche, an der drei oder mehr Stücke enden. Ein Stück reicht von Kreuzung zu Kreuzung. Liegen zwei Kreuzungen dicht beieinander, bilden sie eine gemeinsame Form ohne Engstelle dazwischen. Eine **Haltelinie** (dicker Querstrich) liegt nur an Armen, an denen gewartet wird. Die **Randlinie der durchgehenden Straße** läuft gestrichelt über die Einmündung weiter. Die Ecken sind je nach Straßenart verschieden rund.
+- **Eine Kreuzung** ist die Fläche, an der drei oder mehr Stücke enden. Ein Stück reicht von Kreuzung zu Kreuzung. Liegen zwei Kreuzungen dicht beieinander, bilden sie eine gemeinsame Form ohne Engstelle dazwischen. Jede Form hat genau eine **durchgehende Straße**: die breiteste, bei gleicher Breite die ältere. Knickt sie an der Kreuzung um mehr als 30 Grad ab, gilt sie nicht mehr als durchgehend. Ihre Mittelstriche laufen durch die Kreuzung, ihre **Randlinie** läuft gestrichelt vor jeder Einmündung weiter. An allen anderen Armen wird gewartet, sie haben eine **Haltelinie** (dicker Querstrich). Die kurzen Stücke im Inneren einer gemeinsamen Form sind Kreuzungsfläche ohne eigene Markierung, in der Bau-Vorschau sind sie nicht blau. Die Ecken sind je nach Straßenart verschieden rund.
 - **Einfahrten.** Jede Gasse eines Containerlagers endet an beiden Seiten in einer Einfahrt, ein großer Parkplatz hat die Einfahrten, die der Spieler setzt. Zu sehen sind sie an der Lücke im Rand, zwei weißen Pfosten und zwei Pfeilen (hinein, hinaus). Beim Straßenbau leuchtet die Einfahrt, auf die der Zeiger zeigt, und am Zeiger steht, wo die Straße anschließt.
-- **Parken.** Drei Arten: Parkstreifen an einer Straße entlang, freie Abstellfläche mit beliebigen Ecken, großer Parkplatz mit Einfahrten. Jede hat einen Zweck, der am Boden steht: `ZUGMASCHINEN`, `LKW WARTEN`, `PKW`.
-- **Ringe am Kran.** Der dicke Kreis ist der Wendekreis: grün, solange nichts hineinragt, gelb, sobald sich etwas überschneidet. Was hineinragt, ist dann gelb umrandet. Der dünne helle Kreis ist die Reichweite. Rot wird kein Ring: Rot ist nur der Standplatz, wenn er schon belegt ist.
-- **Wand am Beckenrand.** Neben dem Becken bleibt der Strand, wie er war. Wo er höher steht als die Sohle, hält eine Wand den Boden. Ihre Oberkante folgt dem Gelände und läuft unter Wasser aus.
+- **Parken.** Drei Arten: Parkstreifen an einer Straße entlang, freie Abstellfläche mit beliebigen Ecken, großer Parkplatz mit Einfahrten. Jede hat einen Zweck, der am Boden steht: `ZUGMASCHINEN`, `LKW WARTEN`, `PKW`. Das Werkzeug heißt in der Leiste „7 Parken“, die Art (auch „Einfahrt“) wählt man in der Zeile darüber. Fehlt die Zufahrt, wird trotzdem gebaut, und ein Schild sagt, was fehlt. Die Vergleichsbilder von oben zeigen bei den Parkszenen den Ausschnitt um die Baustelle, nicht den ganzen Hafen.
+- **Ringe am Kran.** Der dicke Kreis ist der Wendekreis: grün, solange nichts hineinragt, gelb, sobald sich etwas überschneidet. Ragt ein anderer Kran hinein, ist auch dessen Wendekreis gelb. Stehen zwei Krane einander im Weg, trägt einer das Schild, und es nennt beide beim Namen. Der dünne helle Kreis ist die Reichweite. Rot wird kein Ring: Rot ist nur der Standplatz, wenn er schon belegt ist.
+- **Wand am Beckenrand.** Am Ende einer Mauer, das an Land liegt, bleibt der Strand, wie er war. Wo er höher steht als die Sohle, hält eine Wand den Boden. Ihre Oberkante folgt dem Gelände und läuft unter Wasser aus. Endet eine Mauer im Wasser, liegt um ihr Ende eine Steinschüttung, die über die Kaikante hinausragt.
 
 ## Die Szenen
 
@@ -56,15 +56,16 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 | Szene | Was der Spieler tut und was gelten soll |
 |---|---|
 | `abriss-neben` | Eine Straße neben einer Kreuzung abreißen. Rot ist nur ihr Belag und das Stück der Kreuzung, das mit ihr entfällt. Die Kreuzung daneben bleibt, wie sie ist. |
+| `abriss-einmuendung` | Eine Seitenstraße abreißen, die in die Landstraße mündet. Die Kreuzung fällt weg, die zwei Stücke der Landstraße werden wieder eins und eines verliert dabei seine Nummer. Rot ist nur die Seitenstraße mit ihrer Trompete, die Landstraße bleibt. Weiteres Bild: `-oben`. |
 | `abriss-zwischen` | Das kurze Stück zwischen zwei Kreuzungen abreißen, die eine gemeinsame Form haben. |
 | `abriss-arm` | Einen Arm abreißen, an dem gewartet wird. Die Landstraße läuft danach durch. |
 | `abriss-kreuzung` | Eine Kreuzung abreißen. Mit ihr fallen die Stücke, die an ihr enden. Die Nachbarkreuzung behält ihre übrigen Arme. |
-| `parkplatz-einfahrt` | Eine Einfahrt an den Rand eines großen Parkplatzes setzen. |
+| `parkplatz-einfahrt` | Eine Einfahrt an den Rand eines großen Parkplatzes setzen. Solange keine Straße an ihr endet, sagt das Schild, was fehlt. |
 | `parkplatz-strasse` | Eine Straße von der Einfahrt des Parkplatzes zur Landstraße ziehen. `-zeigen`: Die Einfahrt leuchtet vor dem Klick. Die Straße geht ohne Kante in den Parkplatz über. |
 | `parkplatz-schraeg` | Dasselbe schräg. Weiteres Bild: `-oben`. |
 | `lagergasse` | Eine Straße an eine Lagergasse anschließen. `-zeigen`: Die Einfahrt leuchtet vor dem Klick. |
 | `lagergasse-schraeg` | Dasselbe schräg. Weiteres Bild: `-oben`. |
-| `vier-strassen` | Vier Straßen auf engem Raum: zwei Querstraßen 26 m auseinander und eine schräge durch beide Kreuzungen. Es entsteht eine gemeinsame Form. Weiteres Bild: `-oben`. |
+| `vier-strassen` | Vier Straßen auf engem Raum: zwei Querstraßen 26 m auseinander über die Landstraße, dazu eine schräge, die zwischen den beiden Kreuzungen alle drei Straßen schneidet. `-a` zeigt den Zustand vor allen drei Straßen, `-b` die Vorschau der schrägen. Es entsteht eine gemeinsame Form: Die Landstraße geht durch, an den sechs anderen Armen wird gewartet. Weiteres Bild: `-oben`. |
 
 ### Kreuzungen, Parken, Krane, Küste (zweite Runde)
 
@@ -76,14 +77,14 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 | `parkstreifen-bogen` | Ein Streifen an einer gebogenen Straße. Er folgt dem Bogen. |
 | `abstellflaeche` | Eine freie Abstellfläche mit vier schiefen Ecken für Zugmaschinen. `-wahl`: angeklickt, mit den Knöpfen für den Zweck. `-autos`: umgewidmet für Autos. |
 | `parkplatz-gross` | Ein großer Parkplatz für wartende Lkw. Ohne Einfahrt wird er gebaut und zeigt, was fehlt (`-c`). `-einfahrt-vorschau`, `-einfahrten` (zwei gesetzt), `-einfahrt-weg` (Vorschau beim Wegnehmen), `-wahl`, `-autos` (umgewidmet). |
-| `kran-ringe` | `-b`: Mobilkran vor dem Klick, Wendekreis grün, Reichweite dünn. `-eng`: Ein Greiferkran dicht daneben, beide Wendekreise gelb, gebaut wird trotzdem. `-belegt` und `-belegt-meldung`: Der Standplatz ist belegt, das wird abgelehnt. `-wahl`: der angeklickte Kran mit seinen Ringen. `-oben`: beide von oben. |
+| `kran-ringe` | `-b`: Mobilkran vor dem Klick, Wendekreis grün, Reichweite dünn. `-eng`: Ein Greiferkran dicht daneben, beide Wendekreise gelb, gebaut wird trotzdem. `-belegt` und `-belegt-meldung`: Der Standplatz ist belegt, das wird abgelehnt. `-c` zeigt beide Krane mit dem gemeinsamen Schild, die Leiste oben noch die Ablehnung des dritten. `-wahl`: der angeklickte Kran mit seinen Ringen. `-oben`: beide von oben. |
 | `kueste-gerade` | Eine Kaimauer fast längs zum Ufer. Der Strand läuft an beiden Enden glatt an die Mauer. Weitere Bilder: `-west`, `-ost`, `-west-oben`, `-ost-oben`. |
 | `kueste-schraeg` | Eine Mauer schräg zum Ufer, ein Ende an Land, eines im Wasser. Weitere Bilder wie oben. |
 | `kueste-knick` | Eine Mauer mit Knick. Weitere Bilder: `-west`, `-ost`. |
 | `einfahrt-lager-weg` | Ein Lager abreißen, an dessen Gasse eine Straße anschließt. Die Straße bleibt und zeigt, dass ihr der Anschluss fehlt. |
 | `einfahrt-strasse-weg` | Die Straße an der Lagergasse abreißen. Rot ist nur ihr Belag samt Übergang. |
 | `einfahrt-umwidmen` | Den Parkplatz für Autos umwidmen, während eine Straße an seiner Einfahrt endet. Die Einfahrt wird schmaler, die Straße bleibt. |
-| `einfahrt-besetzt` | Eine Einfahrt wegnehmen, an der eine Straße endet. Das wird abgelehnt. `-meldung` zeigt Ort und Abhilfe. |
+| `einfahrt-besetzt` | Eine Einfahrt wegnehmen, an der eine Straße endet. Das wird abgelehnt, damit die Straße nicht ins Leere führt (selbst entschieden, steht so nicht in BAUEN.md). `-meldung` zeigt Ort und Abhilfe. |
 
 ### Straßen
 
@@ -92,7 +93,7 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 | `vorbei` | Eine Straße dicht an der Landstraße vorbeiziehen. Sie schließt nicht an, weil der Spieler nicht auf die Landstraße zeigt. |
 | `kreuzen` | Eine Straße quer über die Landstraße ziehen. Am Treffpunkt entsteht eine Kreuzung. |
 | `anschliessen` | Eine Straße an die Landstraße anschließen. Der Anschlusspunkt leuchtet vor dem Klick. |
-| `mitte` | Das mittlere von drei Straßenstücken abreißen. Die beiden anderen bleiben. |
+| `mitte` | Zwei Querstraßen teilen die Landstraße in drei Stücke. Das mittlere wird abgerissen. Die beiden äußeren und die Querstraßen bleiben, aus den beiden Kreuzungen werden Einmündungen mit drei Armen. |
 | `typ` | Die Art einer Straße ändern, aus zwei Spuren werden vier. `-auswahl` zeigt die gewählte Straße mit den Knöpfen. `-b` ist die Vorschau: Die Maus steht auf dem Knopf „Vier Spuren“ (im Skript nachgestellt, deshalb ohne Zeiger am Knopf), die Straße zeigt blau, wie sie danach aussieht. |
 | `daneben` | Eine Straße knapp vor der Landstraße enden lassen. `-offen`: Der Zeiger steht daneben, das Ende bleibt offen. `-trifft`: Der Zeiger steht auf der Landstraße, der Anschlusspunkt leuchtet. Gebaut wird die Straße mit offenem Ende, die Landstraße bleibt unberührt. |
 | `bogen` | Eine Straße im Bogen aus dem Ende der Landstraße weiterführen. |
@@ -108,7 +109,7 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 |---|---|
 | `kai-ecken` | Eine Kaimauer mit zwei Ecken ziehen: ein Bauwerk mit den Abschnitten 1a, 1b, 1c. Weitere Bilder: `-vom-wasser`, `-knick`, `-krane` (je ein Kran an 1a, am kurzen 1b und an 1c), `-1a` und `-1c` (Beschriftung der Abschnitte aus der Nähe). |
 | `kai-ablehnung` | Eine Kaimauer mit zu spitzer Ecke und ein Kran auf besetztem Platz werden abgelehnt. `-b` zeigt die rote Vorschau der Ecke, `-ecke` die Meldung nach dem Klick. Danach wird die Mauer mit flacher Ecke gebaut und ein Mobilkran gesetzt. `-kran-vorschau` und `-kran` zeigen den abgelehnten zweiten Kran vor und nach dem Klick. `-c` zeigt, was gebaut wurde: Mauer und ein Kran. |
-| `kai-abreissen` | Eine Kaimauer bauen und wieder abreißen. `-b` zeigt die gebaute Mauer vor dem Abreißen. Das Ufer ist danach wie vorher. |
+| `kai-abreissen` | Eine Kaimauer bauen und wieder abreißen. `-b` ist die Vorschau des Abrisses: Rot ist die Mauer mit Becken, aufgefülltem Boden und der Steinschüttung an ihren Enden. Das Ufer ist danach wie vorher (`-a` gegen `-c`). |
 | `ohne-anschluss` | Ein Greiferkran an einem Abschnitt, der für ein Schiff zu kurz ist, ein Lager ohne Terminalfläche, eine Straße ohne Anschluss. Alles wird gebaut, und das Bauwerk zeigt, was fehlt. Weitere Bilder: `-kran`, `-lager`, `-strasse`. |
 | `wasser` | Eine Straße ins Wasser ziehen. Das wird abgelehnt. `-c-meldung` zeigt Meldung und Markierung direkt nach dem Klick. |
 | `auswahl` | Alles Sichtbare anklicken: `-strasse`, `-kreuzung`, `-kaimauer`, `-becken` (das Becken gehört zur Mauer), `-terminal`, `-lager`, `-kran`. Danach abreißen: `-abreissen-kran`, `-abreissen-lager`, `-abreissen-kaimauer`, `-abreissen-kreuzung` zeigen jeweils die Vorschau. `-abreissen-kaimauer-danach` und `-terminal-kante` zeigen, was nach dem Abriss der Mauer bleibt: Die Terminalfläche hält ihren Boden selbst, am Rand liegt eine Steinschüttung. Mit der Kreuzung gehen alle vier Stücke, die an ihr enden. |
@@ -135,4 +136,4 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 
 | Szene | Was der Spieler tut und was gelten soll |
 |---|---|
-| `echte-maus-…` | Dieselben Schritte mit echten Maus- und Tastenereignissen statt Skriptaufrufen: Straße, Lager und Kran bauen, abreißen, auswählen. Zuletzt die Art einer Straße ändern: `-6-typ-vorschau` mit der Maus auf dem Knopf „Vier Spuren“ (der Zeiger im Bild steht noch an der alten Stelle), `-7-typ` nach dem Klick. Zeigt, dass der Weg vom Fenster bis zum Werkzeug geht. |
+| `echte-maus-…` | Dieselben Schritte mit echten Maus- und Tastenereignissen statt Skriptaufrufen: Straße, Lager und Kran bauen, abreißen, auswählen. Zuletzt die Art einer Straße ändern: `-6-typ-vorschau` mit der Maus auf dem Knopf „Vier Spuren“, `-7-typ` nach dem Klick, die Maus wieder auf dem Lager. Zeigt, dass der Weg vom Fenster bis zum Werkzeug geht. |

@@ -434,7 +434,7 @@ public sealed class Netzform
         foreach (int k in verbund)
             foreach (var arm in Roh(k).Arme)
                 if (verbund.Count == 1 || !IstInnen(arm.Stueck)) aussen.Add((k, arm));
-        (int Breite, int Linie, double Gerade, int Alter) bestes = default;
+        (int Breite, int Alter, int Linie, double Gerade) bestes = default;
         int ai = -1, bi = -1;
         for (int i = 0; i < aussen.Count; i++)
             for (int j = i + 1; j < aussen.Count; j++)
@@ -453,7 +453,9 @@ public sealed class Netzform
                     if (weg.Mal(a.Richtung) > 0 || Math.Abs(weg.Kreuz(a.Richtung)) > Math.Max(a.Halb, b.Halb)) continue;
                 }
                 var wert = (Math.Min(a.Halb, b.Halb) > 0 ? (int)Math.Round(Math.Min(a.Halb, b.Halb) * 1000) : 0,
-                    eine ? 1 : 0, Math.Round(gerade, 4), -Math.Min(a.Stueck.Kurve, b.Stueck.Kurve));
+                    // Die ältere Straße behält die Vorfahrt: Eine neue Querstraße nimmt sie ihr nicht, und einen Arm zu biegen dreht sie nicht um.
+                    // Ein gebogenes Stück zählt als neu gezogen, deshalb gilt das ältere der beiden Stücke
+                    -Math.Min(a.Stueck.Kurve, b.Stueck.Kurve), eine ? 1 : 0, Math.Round(gerade, 4));
                 if (ai >= 0 && wert.CompareTo(bestes) <= 0) continue;
                 bestes = wert; ai = i; bi = j;
             }
