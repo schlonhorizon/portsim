@@ -1,0 +1,241 @@
+{
+  "id": "umschlagbagger",
+  "art": "geraet",
+  "vorbild": "Sennebogen 875 G Hybrid Mobile (Unterwagen MS210, 2-m-Pylon, Ausruestung B26 Port, Skylift G1100 Portcab)",
+  "masse": {
+    "laenge_unterwagen": {
+      "wert": 10.465,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 31: Dimensions Mobile MS210 = 10465 mm)"
+    },
+    "breite_unterwagen": {
+      "wert": 4.45,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 24 & S. 31: Undercarriage width ueber Raeder = 4450 mm; mit hochgeklappten Stuetzen 5350 mm)"
+    },
+    "breite_abgestuetzt": {
+      "wert": 8.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 31: Gesamtbreite mit ausgefahrenen Abstuetztellern = 8300 mm, Mittenabstand 7000 mm, Tellerdurchmesser 1300 mm)"
+    },
+    "breite_oberwagen": {
+      "wert": 3.75,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 31: Oberwagen-Gehaeuse 3750 mm, mit Galerie 4530 mm, inkl. seitlich versetzter Kabine 6370 mm)"
+    },
+    "heckradius": {
+      "wert": 5.28,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 31: Heckradius 5280 mm, mit Galerie 5590 mm)"
+    },
+    "hoehe_unterwagen": {
+      "wert": 2.24,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 31: Oberkante Mobil-Unterwagen 2240 mm)"
+    },
+    "pylon_hoehe": {
+      "wert": 2.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 12 & S. 31: Pylon 2000 mm; Oberkante Drehkranz/Plattform 4480 mm)"
+    },
+    "hoehe_oberwagen": {
+      "wert": 7.44,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 31: Oberkante Maschinenhaus ueber Boden = 7440 mm)"
+    },
+    "hoehe_kabine_max": {
+      "wert": 10.265,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 31: Dachoberkante Skylift G1100 Portcab auf MS210 = 10265 mm; Einstiegsposition unten 3435 mm; Vorbau bis 7880 mm ab Drehmitte)"
+    },
+    "ausleger_laenge": {
+      "wert": 14.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 28: B26 Port Bananenausleger 14,5 m)"
+    },
+    "stiel_laenge": {
+      "wert": 13.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 28: B26 Port Greiferstiel 13,5 m)"
+    },
+    "reichweite_max": {
+      "wert": 28.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 28: Arbeitsdiagramm B26 Port bis ca. 28 m Reichweite, Greifertiefe bis -14 m; bis 32 m mit K32 Port S. 24 & 27)"
+    },
+    "arbeitshoehe_max": {
+      "wert": 28.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 28: Arbeitsdiagramm B26 Port bis 28 m Hoehe)"
+    },
+    "wenderadius_aussen": {
+      "wert": 12.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 31: Wendekreis-Zeichnung MS210 ueber Raeder R12600 mm, ueber Stuetzen R13910 mm, innen R6740/R7320 mm)"
+    },
+    "gewicht_betrieb": {
+      "wert": 180,
+      "einheit": "t",
+      "art": "abgeleitet",
+      "quelle": "Mittelwert aus Herstellerangabe 165 bis 195 t je nach Unterwagen und Ausruestung: https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 24)"
+    },
+    "tragkraft_greifer": {
+      "wert": 13.0,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 28: B26 Port Lastdiagramm 13 t bei 24 m Ausladung, 20 t bei 18 m, 26 t bei 12 m)"
+    },
+    "tempo_mobil": {
+      "wert": 6,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 24: Travel speed 0-6 km/h mobile)"
+    },
+    "schwenkgeschwindigkeit": {
+      "wert": 4.3,
+      "einheit": "U/min",
+      "art": "belegt",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf (S. 23: Slewing speed 0-4,3 min^-1)"
+    }
+  },
+  "silhouette": [
+    "Langer, hochaufragender vierachsiger Mobil-Unterwagen (10,47 m lang, 16 Vollgummireifen) mit vier klappbaren Hydraulik-Abstuetzpratzen und rot-weissen Warnstreifen",
+    "Massiver, runder Stahl-Pylon (2 m hoch) zwischen Unterwagen und hochsitzendem 360-Grad-Oberwagen samt umlaufender Gelaender-Galerie",
+    "Hochgefahrene, weit nach vorn ragende Hafen-Panoramakabine (Portcab) auf eigenem schraegem Skylift-Parallelogramm-Hubarm",
+    "Sehr langer, gebogener Hafen-Ausleger (Bananenausleger 14,5 m) plus schlanker Greiferstiel (13,5 m) mit drei grossen Hub-/Green-Hybrid-Zylindern",
+    "Frei pendelnder Zweischalen-Schuettgutgreifer (oder Mehrschalengreifer fuer Schrott) an der Stielspitze"
+  ],
+  "bauteile": [
+    {
+      "name": "unterwagen_ms210",
+      "beschreibung": "Schwerer Mobil-Unterwagen (10,465 m x 4,45 m, Hoehe 2,24 m) mit vier gelenkten Planetenachsen (16 Vollgummireifen 14.00-24), 2-m-Pylon in der Mitte und Aufstiegsleitern",
+      "beweglich": "Raeder drehen und lenken (Allradlenkung, 0-6 km/h)",
+      "grenzen": "Wenderadius aussen 12,6 m (Raeder)"
+    },
+    {
+      "name": "abstuetzung_4fach",
+      "beschreibung": "Vier hydraulisch ausschwenkbare Abstuetzarme an den Ecken des Unterwagens mit 1,30-m-Stuetztellern (Abstuetzbreite 8,30 m)",
+      "beweglich": "klappen/fahren aus und senken sich auf den Kai ab",
+      "grenzen": "Breite 5,35 m eingefahren bis 8,30 m abgestuetzt"
+    },
+    {
+      "name": "oberwagen",
+      "beschreibung": "Um 360 Grad drehbares Maschinenhaus (Breite 3,75 m, Heckradius 5,28 m, Dachhoehe 7,44 m) mit umlaufendem Wartungssteg und Gelaender, Diesel- oder Elektroantrieb und Green-Hybrid-Stickstoffspeichern im Heck",
+      "beweglich": "dreht endlos um Hochachse auf dem Drehkranz",
+      "grenzen": "360 Grad endlos, bis 4,3 U/min"
+    },
+    {
+      "name": "kabinenverstellung_portcab",
+      "beschreibung": "Hydraulische Skylift-G1100-Hubvorrichtung links am Oberwagen mit grosser verglaster Portcab-Kabine (Bodenfenster, Panorama-Frontscheibe)",
+      "beweglich": "hebt und faehrt die Kabine nach vorn/oben",
+      "grenzen": "Dachhoehe 3,435 m (Einstieg) bis 10,265 m (Arbeitsposition), Ausladung vorn bis 7,88 m"
+    },
+    {
+      "name": "ausleger",
+      "beschreibung": "Gebogener Bananenausleger (14,5 m lang) mit zwei seitlichen Hubzylindern und zentralem Green-Hybrid-Energierueckgewinnungszylinder",
+      "beweglich": "hebt und senkt um Drehpunkt vorn am Oberwagen",
+      "grenzen": "Arbeitsbereich laut Lastdiagramm S. 28 (Reichweite bis 28 m, Hoehe bis 28 m)"
+    },
+    {
+      "name": "stiel",
+      "beschreibung": "Schlanker Greiferstiel (13,5 m lang) mit Hydraulikzylinder auf der Auslegeroberseite",
+      "beweglich": "knickt um Gelenk an der Auslegerspitze",
+      "grenzen": "taucht bis ca. 14 m unter Kaikante in Schiffs-Laderaeume ab"
+    },
+    {
+      "name": "greifer",
+      "beschreibung": "Hydraulischer Zweischalen-Schuettgutgreifer (oder Polyp-/Holzgreifer) mit kardanischer Aufhaengung und 360-Grad-Drehmotor",
+      "beweglich": "pendelt frei, dreht um Hochachse, oeffnet und schliesst Schalen",
+      "grenzen": "Drehung 360 Grad endlos, Schalenwinkel 0 bis ca. 90 Grad"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt_greifer",
+    "fahrersitz",
+    "arbeitsscheinwerfer_ausleger",
+    "arbeitsscheinwerfer_kabine",
+    "lampe_unterwagen_vorn_links",
+    "lampe_unterwagen_vorn_rechts",
+    "lampe_unterwagen_hinten_links",
+    "lampe_unterwagen_hinten_rechts",
+    "rundumlicht",
+    "stromanschluss_kabeltrommel"
+  ],
+  "farben": "Typisch Kraeftiges Gruen (oder Gelb/Blau je nach Hersteller/Betreiber) fuer Oberwagen, Ausleger und Stiel; Unterwagen, Pylon und Greifer dunkelgrau/anthrazit; Kabine hellgrau/weiss mit schwarzer Umrandung; Gelaender verzinkt/silbergrau; rot-weisse Warnstreifen an den Stuetzen",
+  "varianten": [
+    "Raupenunterwagen R147/580 (8,50 m lang, 6,80 m breit, 2 km/h)",
+    "Portal-Unterwagen auf Raedern PM150/585 (11,80 m lang, 4,78 m Durchfahrtshoehe fuer Lkw unter dem Bagger) oder auf Raupen PR150/585",
+    "Stationaere 4-Punkt-Saeule ST98 mit 3-m-Pylon",
+    "K32-Port-Ausleger (18,0 m Ausleger + 15,5 m Stiel, bis 32 m Reichweite) fuer groessere Schiffe",
+    "Wechselwerkzeuge: Mehrschalengreifer (Schrott), Holzgreifer, Coilzange, Traversenhaken"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite",
+      "link": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf"
+    },
+    {
+      "blick": "front",
+      "link": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf"
+    },
+    {
+      "blick": "draufsicht_unterwagen",
+      "link": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf"
+    },
+    {
+      "blick": "schraeg",
+      "link": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf"
+    }
+  ],
+  "fehlt": [
+    "Exakte Achsabstaende zwischen den vier Achsen des Mobil-Unterwagens MS210 (nur Gesamtlaenge 10,465 m und Wendekreis-Zeichnung S. 31 angegeben)",
+    "Exakte Winkelgrenzen (min/max Grad) fuer Ausleger- und Stielgelenk (nur Arbeitskurve S. 28 angegeben)",
+    "Exakte Aussenmasse der Portcab-Kabine (Laenge, Breite, Hoehe)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge_unterwagen = 10.465 m, breite_unterwagen = 4.45 m, breite_abgestuetzt = 8.3 m",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 24 & S. 31 direkt geoeffnet: 10465 / 4450 / 8300 mm)"
+    },
+    {
+      "wert": "hoehe_oberwagen = 7.44 m, hoehe_kabine_max = 10.265 m, heckradius = 5.28 m",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 31 direkt geoeffnet: 7440 / 10265 / 5280 mm)"
+    },
+    {
+      "wert": "ausleger_laenge = 14.5 m, stiel_laenge = 13.5 m",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 28 direkt geoeffnet: B26 Port 14,5 m boom / 13,5 m grab stick)"
+    },
+    {
+      "wert": "gewicht_betrieb = 165-195 t, tempo_mobil = 6 km/h",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 24 direkt geoeffnet)"
+    },
+    {
+      "wert": "schwenkgeschwindigkeit = 4.3 U/min, tragkraft_greifer = 13 t bei 24 m / 26 t bei 12 m",
+      "quelle": "https://www.sennebogen.com/fileadmin/8_Downloads/8_1_Umschlagmaschinen/875_G-Serie/875G_en.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 23 & S. 28 direkt geoeffnet)"
+    }
+  ]
+}

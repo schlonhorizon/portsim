@@ -1,0 +1,263 @@
+{
+  "id": "leercontainerstapler",
+  "art": "fahrzeug",
+  "vorbild": "Kalmar DCG100-45ES8/7 (Leercontainerstapler, 10 t, 8-hoch 8'6\" / 7-hoch 9'6\")",
+  "masse": {
+    "laenge": {
+      "wert": 6.9,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Truck length with spreader L = 6900 mm MPS / 6950 mm HPS)"
+    },
+    "breite": {
+      "wert": 4.1,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Truck width drive axle B = 4100 mm Standard, 4600 mm optional)"
+    },
+    "hoehe": {
+      "wert": 11.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Lift mast height min. H3 fuer ES8/7 = 11600 mm)"
+    },
+    "hoehe_mast_max": {
+      "wert": 21.1,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Lift mast height max. H5 fuer ES8/7 = 21100 mm)"
+    },
+    "hubhoehe_min": {
+      "wert": 2.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Lift height min. in twistlocks H10 = 2300 mm)"
+    },
+    "hubhoehe_max": {
+      "wert": 21.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Lift height max. in twistlocks H4 fuer ES8/7 = 21300 mm)"
+    },
+    "hoehe_kabine": {
+      "wert": 4.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Height cabin roof H6 = 4000 mm Standard; 4600 mm optional HCM)"
+    },
+    "sitzhoehe_kabine": {
+      "wert": 2.86,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Seat index point height H8 = 2860 mm Standard; 3460 mm optional)"
+    },
+    "radstand": {
+      "wert": 4.55,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Wheelbase L3 = 4550 mm)"
+    },
+    "spurweite_vorn": {
+      "wert": 3.27,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Track width front S1 = 3270 mm)"
+    },
+    "spurweite_hinten": {
+      "wert": 2.45,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Track width rear S2 = 2450 mm)"
+    },
+    "bodenfreiheit": {
+      "wert": 0.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Ground clearance = 300 mm)"
+    },
+    "spreader_breite_min": {
+      "wert": 6.085,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Spreader width min. Va = 6085 mm)"
+    },
+    "spreader_breite_max": {
+      "wert": 12.22,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Spreader width max. Vb = 12220 mm)"
+    },
+    "spreader_seitenschub": {
+      "wert": 0.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Spreader sideshift V1 = +/-600 mm)"
+    },
+    "mast_neigung": {
+      "wert": 3,
+      "einheit": "Grad",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Mast tilt forward/backward = +3/-3 Grad Standard)"
+    },
+    "wenderadius_innen": {
+      "wert": 1.25,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Turning radius inner R1 = 1250 mm)"
+    },
+    "wenderadius_aussen_20ft": {
+      "wert": 7.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Turning radius outer 20' R2 = 7000 mm)"
+    },
+    "wenderadius_aussen_40ft": {
+      "wert": 9.7,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Turning radius outer 40' R3 = 9700 mm)"
+    },
+    "gangbreite_40ft": {
+      "wert": 14.35,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Aisle width with 40' container A2 = 14350 mm; mit 20' A1 = 10850 mm)"
+    },
+    "gewicht_leer": {
+      "wert": 43.0,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Service weight DCG100-45ES8/7 MPS = 43000 kg; ES7/6 = 41500 kg)"
+    },
+    "tragkraft": {
+      "wert": 10.0,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Lifting capacity Q1 = 10000 kg)"
+    },
+    "tempo_max": {
+      "wert": 25,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf (S. 14: Travel speed HP = 25 km/h leer und beladen; MP = 24/22 km/h)"
+    }
+  },
+  "silhouette": [
+    "Extrem hoher, senkrechter Zweistufen-Hubmast vorn am Fahrzeug (eingefahren bereits 11,6 m hoch, ausgefahren 21,1 m) — deutlich hoeher als der kompakte Fahrzeugkoerper",
+    "Kompaktes, flaches Schwerlast-Staplerchassis (6,9 m lang) mit breiter Zwillings-Vorderachse (4,1 m)",
+    "Zwei lange, schraeg nach oben laufende Neigezylinder vom hinteren Rahmenoberbau weit hinauf zum Hubmast",
+    "Ganz hinten ueber der Lenkachse sitzende, erhoeht montierte Panoramakabine mit steiler seitlicher Treppe",
+    "Breiter, seitlich greifender Quer-Spreader (Sidelift, 6,1 bis 12,2 m breit) vorn am Mastschlitten mit zwei senkrechten Greifkoepfen an den Enden"
+  ],
+  "bauteile": [
+    {
+      "name": "rahmen",
+      "beschreibung": "Schwerlast-Staplerrahmen mit Heck-Gegengewicht, schraegem Aufstieg zur hinteren Kabinenplattform, 0,30 m Bodenfreiheit",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "vorderachse_raeder",
+      "beschreibung": "Breite Antriebsachse vorn mit 4 Luftreifen 14.00x24\" als Zwillingsbereifung (Spurweite 3,27 m, Breite 4,10 m)",
+      "beweglich": "drehen um Querachse (Fahrt)",
+      "grenzen": "endlos"
+    },
+    {
+      "name": "hinterachse_raeder",
+      "beschreibung": "Lenkachse hinten im Abstand 4,55 m (Radstand) mit 2 einzelnen Luftreifen 14.00x24\" (Spurweite 2,45 m)",
+      "beweglich": "drehen um Querachse und lenken um Hochachse",
+      "grenzen": "Innenradius 1,25 m, Aussenradius 7,00 m (20 ft) / 9,70 m (40 ft)"
+    },
+    {
+      "name": "kabine",
+      "beschreibung": "EGO-Panoramakabine hinten ueber dem Gegengewicht montiert, Dachhoehe 4,00 m (Sitzhoehe 2,86 m; Option Hochkabine 4,60 m), mit Dachfenster fuer Sicht nach oben",
+      "beweglich": "nein (optional kippbar zur Wartung)",
+      "grenzen": "starr im Betrieb"
+    },
+    {
+      "name": "hubmast_aussen_innen",
+      "beschreibung": "Zweistufiger Duplex-Hubmast direkt vor der Vorderachse mit zwei hohen schraegen Neigezylindern; Aussenmast 11,60 m, ausgefahrener Innenmast bis 21,10 m",
+      "beweglich": "neigt vor/zurueck um unteren Fusspunkt; Innenmast faehrt vertikal aus",
+      "grenzen": "Neigung +3/-3 Grad, Gesamthoehe 11,60 m bis 21,10 m"
+    },
+    {
+      "name": "hubschlitten_spreader",
+      "beschreibung": "Seitengreifender Sidelift-Spreader mit zwei Twistlocks an den aeussseren Enden fuer leere ISO-Container",
+      "beweglich": "faehrt vertikal am Mast, teleskopiert in der Breite, verschiebt sich seitlich",
+      "grenzen": "Hubhoehe 2,30 m bis 21,30 m, Breite 6,085 m bis 12,22 m, Seitenschub +/-0,60 m, Hubtempo 0,55-0,65 m/s"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt",
+    "fahrersitz",
+    "lampe_vorn_links",
+    "lampe_vorn_rechts",
+    "lampe_hinten_links",
+    "lampe_hinten_rechts",
+    "arbeitsscheinwerfer_mast",
+    "arbeitsscheinwerfer_spreader",
+    "rundumlicht"
+  ],
+  "farben": "Serienmaessig laut Datenblatt: Chassis, Tanks und Kotfluegel Rot (RAL 3000), Kabine und Felgen Eisengrau (RAL 7011), Hubmast, Spreader und Achsen Schwarzgrau (RAL 7021); Betreiberfarben auch Gelb oder Blau, rot-weisse Warnstreifen am Heck",
+  "varianten": [
+    "Niedrigere Stapelklassen ES4/4 bis ES7/6 (Masthoehe eingefahren 7,1 bis 10,35 m, Gewicht 33 bis 41,5 t)",
+    "Doppelstapler ED (DCG100-45ED / DCG110-45ED) mit Doppel-Greifrahmen (Haken + Seitenklammern, Spreaderbreite 6,615-12,75 m) fuer zwei leere Container gleichzeitig",
+    "Hoch montierte Kabine (HCM, +0,60 m, Dachhoehe 4,60 m) fuer bessere Sicht bei hohen Stapeln",
+    "Elektrischer Leercontainerstapler gleicher Bauform"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite",
+      "link": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf"
+    },
+    {
+      "blick": "draufsicht",
+      "link": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf"
+    },
+    {
+      "blick": "schraeg_vorn",
+      "link": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf"
+    },
+    {
+      "blick": "schraeg_hinten",
+      "link": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf"
+    }
+  ],
+  "fehlt": [
+    "Exakter Reifenaussendurchmesser in mm im Datenblatt (Reifengroesse 14.00x24\" ist belegt)",
+    "Exakte Laenge des Chassis ohne Mast/Spreader und exakter Hinterueberhang (nur Gesamtlaenge mit Spreader L = 6,90 m, Radstand L3 = 4,55 m und Lastschwerpunkt L2 = 1,21-1,28 m tabelliert)",
+    "Exakte Front- und Heck-Masszeichnungen (Datenblatt zeigt auf S. 16 nur Seitenriss und Draufsicht, aber Fotos aus allen Perspektiven)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 6.9 m, breite = 4.1 m",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 14 direkt geoeffnet: L = 6900 mm, B = 4100 mm)"
+    },
+    {
+      "wert": "hoehe = 11.6 m (ausgefahren 21.1 m)",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 14 direkt geoeffnet: H3-H5 ES8/7 = 11600 - 21100 mm)"
+    },
+    {
+      "wert": "radstand = 4.55 m, hoehe_kabine = 4.0 m",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 14 direkt geoeffnet: L3 = 4550 mm, H6 = 4000 mm)"
+    },
+    {
+      "wert": "wenderadius_aussen_40ft = 9.7 m, gangbreite_40ft = 14.35 m",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 14 direkt geoeffnet: R3 = 9700 mm, A2 = 14350 mm)"
+    },
+    {
+      "wert": "gewicht_leer = 43.0 t, tragkraft = 10.0 t, tempo_max = 25 km/h",
+      "quelle": "https://cdn.forkliftcenter.com/media/productattachments/files//k/a/kalmar-empty-container-handler-dcg80-110.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 14 direkt geoeffnet)"
+    }
+  ]
+}

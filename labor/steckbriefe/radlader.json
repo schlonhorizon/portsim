@@ -1,0 +1,252 @@
+{
+  "id": "radlader",
+  "art": "fahrzeug",
+  "vorbild": "Liebherr L 586 XPower (Grossradlader, Z-Kinematik Standard, 6,0-m3-Schaufel)",
+  "masse": {
+    "laenge": {
+      "wert": 9.98,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Overall length L mit 6,0-m3-Schaufel GPB2 = 9980 mm)"
+    },
+    "breite_schaufel": {
+      "wert": 3.43,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Bucket width = 3430 mm)"
+    },
+    "breite": {
+      "wert": 3.25,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 12: Width over tyres mit Standardreifen Michelin 29.5R25 XHA2 L3 = 3250 mm; andere Reifen 3260-3310 mm)"
+    },
+    "hoehe": {
+      "wert": 3.74,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Height above operator's cab H = 3740 mm)"
+    },
+    "hoehe_auspuff": {
+      "wert": 3.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Height above exhaust I = 3300 mm)"
+    },
+    "radstand": {
+      "wert": 3.9,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Wheelbase K = 3900 mm)"
+    },
+    "spurweite": {
+      "wert": 2.44,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 7: Track width 2440 mm mit allen Reifen)"
+    },
+    "bodenfreiheit": {
+      "wert": 0.575,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Ground clearance J = 575 mm)"
+    },
+    "hubarm_laenge": {
+      "wert": 3.15,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Lift arm length STD = 3150 mm; High Lift = 3450 mm)"
+    },
+    "schaufeldrehpunkt_hoehe_max": {
+      "wert": 4.64,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Max. height of bucket pivot point D = 4640 mm)"
+    },
+    "ausschuett_hoehe": {
+      "wert": 3.26,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Dumping height at max. lift height and 45 deg discharge A = 3260 mm)"
+    },
+    "ueberladehoehe": {
+      "wert": 4.15,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Dump-over height B = 4150 mm)"
+    },
+    "arbeitshoehe_max": {
+      "wert": 6.53,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Max. operating height E = 6530 mm)"
+    },
+    "reichweite_ausschuett": {
+      "wert": 1.43,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Reach at max. lift height and 45 deg discharge F = 1430 mm)"
+    },
+    "knickwinkel": {
+      "wert": 37,
+      "einheit": "Grad",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 7: Angle of articulation 37 deg to each side)"
+    },
+    "wenderadius_reifen": {
+      "wert": 7.485,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Turning circle radius over tyres = 7485 mm)"
+    },
+    "wenderadius_schaufel": {
+      "wert": 8.35,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Turning circle radius over outside bucket edge = 8350 mm)"
+    },
+    "schaufelvolumen": {
+      "wert": 6.0,
+      "einheit": "m3",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 2 & S. 8: Standard-Schaufel GPB2 = 6,0 m3; Leichtgut bis 8,5 m3 S. 9)"
+    },
+    "gewicht_betrieb": {
+      "wert": 32.6,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 2 & S. 8: Operating weight 32600 kg)"
+    },
+    "kipplast_geknickt": {
+      "wert": 21.6,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Tipping load fully articulated 21600 kg; Nutzlast max. 50% = 10,8 t S. 12)"
+    },
+    "tempo_max": {
+      "wert": 33,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 6: Travel speed range 0-33 km/h vorwaerts und rueckwaerts)"
+    }
+  },
+  "silhouette": [
+    "Grosse, breite Schuettgutschaufel (3,43 m breit, 6,0 m3) direkt vor der Vorderachse an massivem Z-Kinematik-Hubgeruest",
+    "Vier gleich grosse, stark profilierte Gelaendereifen (29.5R25) mit markantem Knickgelenk exakt zwischen Vorder- und Hinterwagen",
+    "Hoch gesetzte, rundum verglaste Kabine ueber dem Knickgelenk am Vorderteil des Hinterwagens mit seitlichen Aufstiegsleitern",
+    "Nach hinten abfallende, kraeftige Motorhaube mit schraeg stehendem Auspuffrohr und massivem Heck-Gegengewicht",
+    "Sichtbare Kippstange und zentraler Kippzylinder ueber dem Hubarm fuer die Schaufelbewegung"
+  ],
+  "bauteile": [
+    {
+      "name": "vorderwagen",
+      "beschreibung": "Stahlrahmen fuer Vorderachse, Hubgeruest-Lagerung und Hydraulikzylinder, ueber zentrales Knickgelenk mit dem Hinterwagen verbunden",
+      "beweglich": "knickt gegenueber Hinterwagen um zentrale Hochachse",
+      "grenzen": "-37 bis +37 Grad"
+    },
+    {
+      "name": "hinterwagen",
+      "beschreibung": "Rahmen mit Motorraum, abfallender Haube (Auspuffhoehe 3,30 m), Gegengewicht, Heck-Boeschungswinkel 30 Grad und Aufstiegsstufen",
+      "beweglich": "Basis-Rahmenteil (traegt Kabine und Pendel-Hinterachse)",
+      "grenzen": "starr als Referenzkoerper"
+    },
+    {
+      "name": "kabine",
+      "beschreibung": "Rundum verglaste ROPS/FOPS-Kabine vorn auf dem Hinterwagen, Dachhoehe 3,74 m, mit Schiebefenstern, Spiegeln und Rundumleuchte",
+      "beweglich": "nein",
+      "grenzen": "starr auf Hinterwagen"
+    },
+    {
+      "name": "raeder_vorn_hinten",
+      "beschreibung": "Vier Luftreifen 29.5R25 L3 (Spurweite 2,44 m, Breite ueber Reifen 3,25 m, Radstand 3,90 m); Hinterachse pendelt um +/-13 Grad",
+      "beweglich": "drehen um Querachse (Fahrt); Hinterachse pendelt um Laengsachse",
+      "grenzen": "Drehung endlos, Pendelwinkel +/-13 Grad"
+    },
+    {
+      "name": "hubarm_z_kinematik",
+      "beschreibung": "Doppelter Hubarm (Laenge 3,15 m) mit Querrohr und Z-Umlenkhebel sowie zwei seitlichen Hubzylindern und einem zentralen Kippzylinder",
+      "beweglich": "hebt und senkt um vorderen Rahmen-Drehpunkt",
+      "grenzen": "Schuerftiefe 0,10 m bis max. Schaufeldrehpunkthoehe 4,64 m (Hubzeit 6,4 s, Senken 3,6 s)"
+    },
+    {
+      "name": "schaufel",
+      "beschreibung": "6,0-m3-Schuettgutschaufel (3,43 m breit) mit angeschweissten Zaehnen oder Unterschraubmesser",
+      "beweglich": "kippt um Schaufeldrehpunkt an der Hubarmspitze",
+      "grenzen": "Ankippen unten 48 Grad, Ankippen oben 58 Grad, Auskippen 45 Grad (Kippzeit 1,5 s)"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt",
+    "fahrersitz",
+    "lampe_vorn_links",
+    "lampe_vorn_rechts",
+    "lampe_hinten_links",
+    "lampe_hinten_rechts",
+    "arbeitsscheinwerfer_kabine_vorn",
+    "arbeitsscheinwerfer_kabine_hinten",
+    "rundumlicht",
+    "kupplung_abschlepp_hinten"
+  ],
+  "farben": "Typisch Baumaschinengelb fuer Hubarm und Motorhaube, Kabine hellgrau/weiss oder gelb, Unterwagen/Kotfluegel/Gegengewicht und Schaufel dunkelgrau/anthrazit, blanke Metallkanten an der Schaufelschneide",
+  "varianten": [
+    "Leichtgutschaufel 8,5 m3 (Breite 3,50 m, Laenge 10,20 m) fuer Getreide, Hackschnitzel, Kohle",
+    "Hochkippschaufel 8,5 m3 (Ausladehoehe 5,10 m, Laenge 10,50 m) fuer hohe Trichter und Waggons",
+    "High-Lift-Hubgeruest (3,45 m Hubarm, 3,725 m Ausschuethoehe)",
+    "Kleinere Klassen derselben Baureihe (L 550 bis L 580, 18 bis 27 t, 3,4 bis 5,2 m3)"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite",
+      "link": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original"
+    },
+    {
+      "blick": "schraeg_vorn",
+      "link": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original"
+    },
+    {
+      "blick": "schraeg_hinten",
+      "link": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original"
+    },
+    {
+      "blick": "fotosammlung",
+      "link": "https://commons.wikimedia.org/wiki/Category:Liebherr_wheel_loaders"
+    }
+  ],
+  "fehlt": [
+    "Exakter Reifenaussendurchmesser in mm im Datenblatt (Reifengroesse 29.5R25 L3 ist belegt, Durchmesser nicht explizit tabelliert)",
+    "Exakte Laenge von Vorder- und Hinterwagen getrennt sowie exakter Abstand Vorderachse-Knickgelenk",
+    "Exakte Aussenmasse der Fahrerkabine (Laenge, Breite) sowie Front-, Heck- und Draufsicht als bemaesste Zeichnungen (Datenblatt zeigt nur Seitenriss)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 9.98 m",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 8 direkt geoeffnet: Overall length L = 9980 mm)"
+    },
+    {
+      "wert": "breite = 3.25 m (Schaufel 3.43 m)",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 8 & S. 12 direkt geoeffnet: 3250 mm / 3430 mm)"
+    },
+    {
+      "wert": "hoehe = 3.74 m",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 8 direkt geoeffnet: Height above operator's cab H = 3740 mm)"
+    },
+    {
+      "wert": "radstand = 3.9 m, hubarm_laenge = 3.15 m",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 8 direkt geoeffnet: K = 3900 mm, Lift arm length = 3150 mm)"
+    },
+    {
+      "wert": "gewicht_betrieb = 32.6 t, schaufelvolumen = 6.0 m3, wenderadius_schaufel = 8.35 m",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 8 direkt geoeffnet)"
+    }
+  ]
+}

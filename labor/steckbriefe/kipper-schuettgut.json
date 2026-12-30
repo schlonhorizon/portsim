@@ -1,0 +1,272 @@
+{
+  "id": "kipper-schuettgut",
+  "art": "fahrzeug",
+  "vorbild": "Volvo A30 / A30J (knickgelenkter Muldenkipper 6x6, 29-t-Klasse)",
+  "masse": {
+    "laenge": {
+      "wert": 10.344,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. A = 10344 mm; mit Heckklappe A* = 10436 mm)"
+    },
+    "laenge_vorderteil": {
+      "wert": 4.953,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. A1 = 4953 mm)"
+    },
+    "laenge_hinterteil": {
+      "wert": 5.851,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. A2 = 5851 mm)"
+    },
+    "laenge_mulde": {
+      "wert": 5.382,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. B = 5382 mm)"
+    },
+    "breite": {
+      "wert": 2.991,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Breite ueber Reifen vorn Z und hinten W = 2991 mm mit 750/65R25)"
+    },
+    "breite_mulde": {
+      "wert": 2.81,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. O = 2810 mm; mit Heckklappe O* = 2978 mm)"
+    },
+    "breite_kabine": {
+      "wert": 1.819,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. C1 = 1819 mm; ueber Spiegel C2 = 3457 mm)"
+    },
+    "hoehe": {
+      "wert": 3.406,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Kabinendach Pos. C = 3406 mm)"
+    },
+    "hoehe_mulde_ladehoehe": {
+      "wert": 2.906,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Ladehoehe Pos. J = 2906 mm; Schuettschutz vorn Pos. U = 3331 mm; Heckkante Pos. K = 2187 mm)"
+    },
+    "hoehe_gekippt": {
+      "wert": 6.559,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. M = 6559 mm)"
+    },
+    "vorderueberhang": {
+      "wert": 2.762,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. D = 2762 mm)"
+    },
+    "abstand_vorderachse_knickgelenk": {
+      "wert": 1.21,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. E = 1210 mm)"
+    },
+    "radstand_achse_1_2": {
+      "wert": 4.264,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. F = 4264 mm)"
+    },
+    "radstand_tandem": {
+      "wert": 1.69,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. G = 1690 mm)"
+    },
+    "hinterueberhang": {
+      "wert": 1.628,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. H = 1628 mm)"
+    },
+    "spurweite": {
+      "wert": 2.216,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. V hinten und Pos. Y vorn = 2216 mm)"
+    },
+    "bodenfreiheit": {
+      "wert": 0.475,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: unter Vorderachse Pos. X = 475 mm; unter Knickgelenk Pos. X2 = 689 mm)"
+    },
+    "wenderadius_aussen": {
+      "wert": 8.175,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. N = 8175 mm)"
+    },
+    "wenderadius_innen": {
+      "wert": 4.19,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. N1 = 4190 mm)"
+    },
+    "knickwinkel": {
+      "wert": 45,
+      "einheit": "Grad",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 6 & S. 8: Pos. a3 = +/-45 Grad)"
+    },
+    "kippwinkel": {
+      "wert": 70,
+      "einheit": "Grad",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 7: Kippwinkel 70 Grad; Zeichnungstabelle S. 8 Pos. a2 nennt 72 Grad)"
+    },
+    "muldenvolumen_gehaeuft": {
+      "wert": 17.8,
+      "einheit": "m3",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 7: Standardmulde gehaeuft 2:1 = 17,8 m3, gestrichen 14,2 m3)"
+    },
+    "gewicht_leer": {
+      "wert": 24.7,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 9: Betriebsgewicht unbeladen mit 750/65R25 = 24700 kg)"
+    },
+    "nutzlast": {
+      "wert": 29.0,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 1, 7, 9: Nutzlast 29000 kg, Gesamtgewicht 53700 kg)"
+    },
+    "tempo_max": {
+      "wert": 53,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 1 & S. 9: 6. Gang vorwaerts 53 km/h)"
+    }
+  },
+  "silhouette": [
+    "Zweigeteiltes Knicklenker-Fahrzeug mit kurzem Vorderwagen (lange schraege Motorhaube + kompakte Mittelkabine) und tiefem Spalt am Knickgelenk",
+    "Drei gleich grosse, breite Baustellenraeder pro Seite: eine einzelne Vorderachse und eng stehendes Tandem-Hinterachspaar (1,69 m Abstand)",
+    "Keilfoermige, nach hinten abgeschrägte Schuettgut-Kippmulde mit hochgezogenem vorderem Schuettschutz",
+    "Sichtbare, schraeg nach hinten-oben laufende Hydraulik-Kippzylinder seitlich unter der Mulde",
+    "Massive Frontstossstange mit tiefen Radkaesten und seitlichen Aufstiegsleitern zur mittig platzierten Kabine"
+  ],
+  "bauteile": [
+    {
+      "name": "vorderwagen_rahmen_motorhaube",
+      "beschreibung": "Vorderer Kastenrahmen mit schraeg abfallender Motorhaube und massiver Frontstossstange, Laenge bis Knickgelenk 4,953 m (Vorderueberhang 2,762 m, Vorderachse bis Knickgelenk 1,210 m)",
+      "beweglich": "knickt um Hochachse und verdreht sich um Laengsachse am Knick-Drehgelenk",
+      "grenzen": "Knicklenkung -45 bis +45 Grad"
+    },
+    {
+      "name": "kabine",
+      "beschreibung": "Mittig sitzende ROPS/FOPS-Kabine (Breite 1,819 m, Dachhoehe 3,406 m) mit breiter Frontscheibe, grossen Spiegeln (Gesamtbreite 3,457 m) und orangefarbenen Handlaeufen",
+      "beweglich": "nein",
+      "grenzen": "starr auf Vorderwagen"
+    },
+    {
+      "name": "hinterwagen_rahmen",
+      "beschreibung": "Hinterer Kastenrahmen ab Knickgelenk mit Tandem-Bogie-Aufhaengung (Abstand Vorderachse zu 1. Hinterachse 4,264 m, Tandemabstand 1,690 m)",
+      "beweglich": "Basis-Rahmenteil hinter dem Knickgelenk",
+      "grenzen": "verbunden ueber Knick-Drehgelenk"
+    },
+    {
+      "name": "raeder_6x6",
+      "beschreibung": "Sechs Gelaendereifen 750/65R25 (Spurweite 2,216 m, Breite ueber Reifen 2,991 m), eine Vorderachse und zwei Tandemachsen hinten",
+      "beweglich": "drehen um Querachse (Fahrt)",
+      "grenzen": "endlos"
+    },
+    {
+      "name": "kippmulde",
+      "beschreibung": "Stahl-Schuettgutmulde (Laenge 5,382 m, Breite 2,810 m, Ladehoehe 2,906 m, 17,8 m3 gehaeuft), am Heckrahmen angelenkt, mit zwei seitlichen einstufigen Kippzylindern",
+      "beweglich": "kippt nach hinten um hinteren Rahmen-Drehpunkt",
+      "grenzen": "0 bis 70 Grad (Kippzeit 12 s, Senken 10 s, Hoehe gekippt 6,559 m)"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt",
+    "fahrersitz",
+    "lampe_vorn_links",
+    "lampe_vorn_rechts",
+    "lampe_hinten_links",
+    "lampe_hinten_rechts",
+    "arbeitsscheinwerfer_kabine",
+    "rundumlicht",
+    "kupplung_abschlepp_vorn"
+  ],
+  "farben": "Baumaschinengelb fuer Mulde, Motorhaube und Felgen; dunkles Anthrazit/Schwarz fuer Chassis, Rahmen, Stossstangen-Oberteil, Kuehlergrill und Kabinenrahmen; Sicherheits-Handlaeufe oft Signalorange oder Rot",
+  "varianten": [
+    "Mit ganzdeckender Heckklappe (Gesamtlaenge 10,436 m, Muldenbreite 2,978 m, 18,4 m3) fuer feines Schuettgut/Kies",
+    "Kleinere und groessere Klassen derselben Bauform (Volvo A25 mit 25 t, A40 mit 39 t)",
+    "Strassentauglicher 4-Achs-Kipp-Lkw (8x4, ca. 2,55 m breit) fuer den Abtransport ueber die oeffentliche Landstrasse (eigenes Modell oder spaetere Variante)"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite",
+      "link": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf"
+    },
+    {
+      "blick": "front",
+      "link": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf"
+    },
+    {
+      "blick": "heck",
+      "link": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf"
+    },
+    {
+      "blick": "draufsicht",
+      "link": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf"
+    },
+    {
+      "blick": "schraeg",
+      "link": "https://commons.wikimedia.org/wiki/Category:Volvo_A30"
+    }
+  ],
+  "fehlt": [
+    "Exakter Reifenaussendurchmesser in mm im Datenblatt (Reifengroesse 750/65R25 ist belegt; aus Zeichnung S. 8 nur naeherungsweise ablesbar)",
+    "Exakte Hoehe des hinteren Mulden-Drehpunkts ueber dem Boden",
+    "Exakte Laenge der Fahrerkabine in Fahrtrichtung (nur Breite C1 = 1,819 m und Dachhoehe C = 3,406 m tabelliert)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 10.344 m",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 8 direkt geoeffnet: Pos. A = 10344 mm)"
+    },
+    {
+      "wert": "breite = 2.991 m (Mulde 2.81 m)",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 8 direkt geoeffnet: Pos. W/Z = 2991 mm, Pos. O = 2810 mm)"
+    },
+    {
+      "wert": "hoehe = 3.406 m (gekippt 6.559 m)",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 8 direkt geoeffnet: Pos. C = 3406 mm, Pos. M = 6559 mm)"
+    },
+    {
+      "wert": "radstand_achse_1_2 = 4.264 m, radstand_tandem = 1.69 m, wenderadius_aussen = 8.175 m",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 8 direkt geoeffnet: Pos. F = 4264 mm, Pos. G = 1690 mm, Pos. N = 8175 mm)"
+    },
+    {
+      "wert": "nutzlast = 29.0 t, gewicht_leer = 24.7 t, tempo_max = 53 km/h",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 1, 7, 9 direkt geoeffnet)"
+    }
+  ]
+}

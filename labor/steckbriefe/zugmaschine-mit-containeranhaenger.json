@@ -1,0 +1,239 @@
+{
+  "id": "zugmaschine-mit-containeranhaenger",
+  "art": "fahrzeug",
+  "vorbild": "Kalmar TT612d 4x2 Terminalzugmaschine + Buiscar HD65 40-Fuss-Containeranhaenger (Skeletal Trailer)",
+  "masse": {
+    "laenge_zugmaschine": {
+      "wert": 5.66,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf (S. 2: Masszeichnung Gesamtlaenge 5660 mm)"
+    },
+    "radstand_zugmaschine": {
+      "wert": 3.48,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf (S. 2: Masszeichnung Radstand 3480 mm)"
+    },
+    "vorderueberhang_zugmaschine": {
+      "wert": 1.28,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf (S. 2: Masszeichnung 1280 mm)"
+    },
+    "hinterueberhang_zugmaschine": {
+      "wert": 0.9,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf (S. 2: Masszeichnung 900 mm)"
+    },
+    "breite": {
+      "wert": 2.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf (S. 2: Masszeichnung 2500 mm)"
+    },
+    "hoehe": {
+      "wert": 3.21,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf (S. 2: Kabinendach 3210 mm, Auspuff/Anbauten 3290 mm, Rundumlicht +180 mm)"
+    },
+    "sattelplatte_hoehe_unten": {
+      "wert": 1.09,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf (S. 2: Masszeichnung 1090 mm)"
+    },
+    "sattelplatte_hub": {
+      "wert": 0.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf (S. 2: Elevating boom 600 mm lift height, Oberkante gehoben 1690 mm)"
+    },
+    "sattelplatte_vorlauf_hinterachse": {
+      "wert": 0.14,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf (S. 2: Masszeichnung 140 mm vor Hinterachsmitte)"
+    },
+    "sattelplatte_breite": {
+      "wert": 1.05,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf (S. 2: Draufsicht 1050 mm)"
+    },
+    "hubrahmen_laenge": {
+      "wert": 2.64,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf (S. 2: Lift boom up 2640 mm)"
+    },
+    "wenderadius_zugmaschine": {
+      "wert": 6.25,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf (S. 2: Turning radius wall to wall 6.25 m)"
+    },
+    "gewicht_zugmaschine": {
+      "wert": 8.4,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf (S. 2: Average vehicle weight 8400 kg)"
+    },
+    "laenge_anhaenger": {
+      "wert": 12.5,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "40-Fuss-ISO-Container (12,192 m) zzgl. verschweisster Front- und Heckfuehrungen (ca. 0,3 m), passend zu R19 Abschnitt 4.1 (12,5 bis 15,9 m) und Buiscar Skeletal Trailer 40 ft: https://www.buiscar.com/media/2201-buiscar-terminal-trailers-spread-2017.pdf (S. 4 & 7)"
+    },
+    "breite_anhaenger": {
+      "wert": 2.45,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.buiscar.com/media/2201-buiscar-terminal-trailers-spread-2017.pdf (S. 4 & S. 8: Platform width 2450 mm; Laengstraeger Mittenabstand 1700 mm)"
+    },
+    "laenge": {
+      "wert": 15.8,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "5,66 m Zugmaschine + 12,50 m Anhaenger minus ca. 2,36 m Ueberdeckung (Koenigszapfen auf Sattelplatte 1,04 m vor Zugmaschinen-Heck plus ca. 1,3 m Anhaenger-Vorbau), entspricht R19 Abschnitt 4.2 (15 bis 16 m)"
+    },
+    "nutzlast_anhaenger": {
+      "wert": 65,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.buiscar.com/media/2201-buiscar-terminal-trailers-spread-2017.pdf (S. 5 & S. 7: HD65 65 t, HD70 bis 70 t)"
+    },
+    "tempo_terminal": {
+      "wert": 30,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "R19 Abschnitt 4.2 Q40/Q42 (Bremerhaven / Akaba Tempolimit 30 km/h; Bauartgeschwindigkeit bis 40 km/h laut R19 Q7)"
+    }
+  },
+  "silhouette": [
+    "Kurze, gedrungene Zweiachs-Zugmaschine mit asymmetrischer, einseitig links sitzender Einmann-Halbkabine",
+    "Hohe, schraeg nach hinten ansteigende Sattelplatten-Hubschwinge zwischen Kabine und Hinterachse mit senkrechtem Auspuffrohr dahinter",
+    "Schwerer, weiss-schwarz diagonal gestreifter Stahl-Frontstossfaenger und breite Seitenplattform neben der Kabine",
+    "Flacher, langer Container-Skelettanhaenger (Bombcart) mit hochstehenden seitlichen Einfuehrhilfen (Container Guides) an den Ecken",
+    "Starre V-foermige Stahl-Stuetzbeine vorn am Anhaenger statt kurbelbarer Stuetzen und kompaktes Tandem-Pendelaggregat hinten"
+  ],
+  "bauteile": [
+    {
+      "name": "zugmaschine_rahmen",
+      "beschreibung": "Geschweisster Stahlrahmen 5,66 m lang, 2,50 m breit, schwerer Frontstossfaenger mit Warnstreifen, seitliche Trittflaechen und Kotfluegel",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "zugmaschine_kabine",
+      "beschreibung": "Einmann-Halbkabine links auf dem Vorderwagen, Dachhoehe 3,21 m, schraege Frontscheibe, Schiebetuer hinten fuer schnellen Zugang zur Kupplung, seitliche Tuer",
+      "beweglich": "elektrisch kippbar zur Wartung (im Betrieb starr)",
+      "grenzen": "Wartung 0 bis 45 Grad"
+    },
+    {
+      "name": "zugmaschine_raeder",
+      "beschreibung": "Zwei Achsen (Radstand 3,48 m), Reifen 11R22.5, vorn gelenkt (Einzelrad), hinten Zwillingsbereifung angetrieben",
+      "beweglich": "drehen um Querachse, Vorderraeder lenken um Hochachse",
+      "grenzen": "Wenderadius aussen 6,25 m (Zugmaschine solo)"
+    },
+    {
+      "name": "hubsattelplatte",
+      "beschreibung": "2-Zoll-Sattelplatte (Breite 1,05 m) auf hydraulischer Hubschwinge (2,64 m lang), hebt den Anhaenger samt festen Stuetzbeinen an",
+      "beweglich": "hebt und senkt vertikal ueber zwei Hydraulikzylinder",
+      "grenzen": "Hoehe 1,09 m bis 1,69 m (0,60 m Hub)"
+    },
+    {
+      "name": "anhaenger_rahmen",
+      "beschreibung": "Container-Skelettanhaenger (Bombcart, 12,50 m x 2,45 m) mit zwei Haupttraegern (1,70 m Abstand), seitlichen schraegen Container-Einfuehrfuehrungen (Guides), 2-Zoll-Koenigszapfen und festen V-Stuetzbeinen vorn",
+      "beweglich": "knickt um Hochachse am Koenigszapfen (Sattelplatte)",
+      "grenzen": "Knickwinkel ca. -85 bis +85 Grad gegenueber Zugmaschine"
+    },
+    {
+      "name": "anhaenger_tandem",
+      "beschreibung": "Pendel-Tandemaggregat hinten am Anhaenger mit zwei eng stehenden Achslinien, Reifen 275/70R22.5 auf 9.00x22.5-Felgen",
+      "beweglich": "Raeder drehen um Querachse, Pendelbalken gleicht Bodenunebenheiten aus",
+      "grenzen": "endlos"
+    }
+  ],
+  "pflichtpunkte": [
+    "kupplung_sattelplatte",
+    "kupplung_koenigszapfen",
+    "ladepunkt_40ft",
+    "ladepunkt_20ft_vorn",
+    "ladepunkt_20ft_hinten",
+    "fahrersitz",
+    "lampe_vorn_links",
+    "lampe_vorn_rechts",
+    "lampe_hinten_links",
+    "lampe_hinten_rechts",
+    "rundumlicht"
+  ],
+  "farben": "Zugmaschinen-Kabine haeufig Rot (RAL 3000), Weiss (RAL 9010) oder Blau, Chassis Schwarz (RAL 9005), Frontstossfaenger mit schwarz-weissen Diagonal-Warnstreifen; Containeranhaenger meist in einheitlicher Signalfarbe (Blau, Rot, Gelb oder Grau) mit gelb-schwarzen Warnstreifen an Ecken und Fuehrungen",
+  "varianten": [
+    "45-Fuss-Containeranhaenger (Buiscar HD65BC-45FT / HD70BC-45FT, ca. 14,3 m lang, bis 70 t)",
+    "Einachs-Terminal-Anhaenger (Buiscar LD60-40FT, bis 60 t, engerer Wendekreis)",
+    "Multi-Trailer-Zug (MTS): bis zu 5 gekoppelte Anhaenger (ca. 85 m Gesamtzug, bis 300 t)",
+    "Elektrische Terminalzugmaschine (Kalmar TT7 EV / Terberg YT203-EV) mit Batteriekaesten zwischen den Achsen statt Dieseltank und ohne Auspuffrohr"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite",
+      "link": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf"
+    },
+    {
+      "blick": "front",
+      "link": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf"
+    },
+    {
+      "blick": "draufsicht",
+      "link": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf"
+    },
+    {
+      "blick": "anhaenger_schraeg",
+      "link": "https://www.buiscar.com/media/2201-buiscar-terminal-trailers-spread-2017.pdf"
+    },
+    {
+      "blick": "fotosammlung",
+      "link": "https://commons.wikimedia.org/wiki/Category:Kalmar_terminal_tractors"
+    }
+  ],
+  "fehlt": [
+    "Exakte Plattformhoehe, Achsposition, Tandem-Achsabstand und Koenigszapfen-Abstand des Buiscar-HD65-Anhaengers (Broschuere nennt Breite, Traegerabstand und Bereifung, aber keine Masszeichnung des Anhaengers)",
+    "Exakte Breite und Laenge der asymmetrischen Halbkabine der Kalmar TT612d (nur Gesamtbreite 2,50 m und Dachhoehe 3,21 m im Datenblatt bemasst)",
+    "Exakte Spurweite der Zugmaschine"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge_zugmaschine = 5.66 m (Radstand 3.48 m)",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet: 5660 mm, 1280 + 3480 + 900 mm)"
+    },
+    {
+      "wert": "breite = 2.5 m, hoehe = 3.21 m",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet: 2500 mm / 3210 mm)"
+    },
+    {
+      "wert": "sattelplatte_hoehe_unten = 1.09 m, sattelplatte_hub = 0.6 m",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet: 1090 mm bis 1690 mm)"
+    },
+    {
+      "wert": "wenderadius_zugmaschine = 6.25 m, gewicht_zugmaschine = 8.4 t",
+      "quelle": "https://www.bellifttrucks.com/downloads/datasheets/KALMAR_TT612D_datasheet.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet)"
+    },
+    {
+      "wert": "breite_anhaenger = 2.45 m, nutzlast_anhaenger = 65 t",
+      "quelle": "https://www.buiscar.com/media/2201-buiscar-terminal-trailers-spread-2017.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 4, 5, 7 direkt geoeffnet)"
+    }
+  ]
+}
