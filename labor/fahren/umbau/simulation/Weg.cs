@@ -100,25 +100,44 @@ public sealed class Wegbauer(int zellen)
         if (_fein.Count == 0) _fein.Add((von, int.MaxValue, stuecke[0].Zurueck));
         else _fein[^1] = _fein[^1] with { Lage = von };
         long x = (long)von.X << 8, y = (long)von.Y << 8, w = (long)von.Richtung << 8, h = (long)von.Hinten << 8;
-        for (int q = 0; q < stuecke.Count; q++)
+        // Gleich große Schritte über die Stücke hinweg und nie mehr als ein Zehntelmeter, sonst führe das Fahrzeug auf kurzen Stücken zu schnell.
+        // Wo die Fahrtrichtung wechselt, endet immer ein Schritt.
+        for (int q = 0; q < stuecke.Count;)
         {
-            var st = stuecke[q];
-            int n = Math.Max(1, (st.Laenge + Fein / 2) / Fein);
-            int radius = st.Drehung == 0 ? int.MaxValue : (int)(st.Laenge * Zahl.JeBogenTausend / 1000 / Math.Abs(st.Drehung));
-            long w0 = w;
-            for (int i = 1; i <= n; i++)
+            bool zurueck = stuecke[q].Zurueck;
+            int e = q;
+            long lang = 0;
+            while (e < stuecke.Count && stuecke[e].Zurueck == zurueck) lang += stuecke[e++].Laenge;
+            long n = Math.Max(1, (lang + Fein - 1) / Fein), hinten = 0, da = 0;
+            for (long i = 1; i <= n; i++)
             {
-                long d = ((long)st.Laenge * i << 8) / n - ((long)st.Laenge * (i - 1) << 8) / n;
-                if (st.Zurueck) d = -d;
-                long neu = w0 + ((long)st.Drehung << 8) * i / n;
-                int m = (int)((w + neu) / 2 >> 8);
-                x += d * Zahl.Cos(m) >> Zahl.Bits;
-                y += d * Zahl.Sin(m) >> Zahl.Bits;
-                w = neu;
-                if (art.Zuglaenge > 0) h += (d * Zahl.Sin((int)((w - h) >> 8)) >> Zahl.Bits) * Zahl.JeBogenTausend / 1000 / art.Zuglaenge;
-                else h = w;
-                _fein.Add((new Lage((int)(x >> 8), (int)(y >> 8), (int)(w >> 8) & 65535, (int)(h >> 8) & 65535), radius, st.Zurueck));
+                long ziel = (lang * i << 8) / n;
+                int radius = int.MaxValue;
+                while (q < e)
+                {
+                    var st = stuecke[q];
+                    long l = (long)st.Laenge << 8, dreh = (long)st.Drehung << 8, bis = Math.Min(ziel, hinten + l);
+                    // Ein Lenken auf weniger als 10 cm bremst niemanden
+                    if (st.Drehung != 0 && st.Laenge >= Fein) radius = Math.Min(radius, (int)(st.Laenge * Zahl.JeBogenTausend / 1000 / Math.Abs(st.Drehung)));
+                    if (bis > da)
+                    {
+                        long d = zurueck ? da - bis : bis - da, neu = w + dreh * (bis - hinten) / l - dreh * (da - hinten) / l;
+                        int m = (int)((w + neu) / 2 >> 8);
+                        x += d * Zahl.Cos(m) >> Zahl.Bits;
+                        y += d * Zahl.Sin(m) >> Zahl.Bits;
+                        w = neu;
+                        if (art.Zuglaenge > 0) h += (d * Zahl.Sin((int)((w - h) >> 8)) >> Zahl.Bits) * Zahl.JeBogenTausend / 1000 / art.Zuglaenge;
+                        else h = w;
+                        da = bis;
+                    }
+                    if (bis < hinten + l) break;
+                    hinten += l;
+                    q++;
+                    if (da >= ziel) break;
+                }
+                _fein.Add((new Lage((int)(x >> 8), (int)(y >> 8), (int)(w >> 8) & 65535, (int)(h >> 8) & 65535), radius, zurueck));
             }
+            q = e;
         }
         // 2. Die letzten Millimeter bis zum Ziel auf das Ende verteilen
         int alle = _fein.Count - 1;

@@ -44,12 +44,13 @@ internal sealed class Betrieb
     public bool Bauen = true;
     /// <summary>So oft passte gerade gar nichts.</summary>
     public int Ohne;
-    /// <summary>Dauer des Befehls und des Takts der Übernahme in ms, ohne Warten auf die Rechnung.</summary>
+    /// <summary>Dauer des Befehls und des Takts der Übernahme in ms reiner Rechenzeit, ohne Warten auf die Wege.</summary>
     public readonly List<double> Befehl = [], Uebernahme = [];
 
     public Betrieb(Auftrag a, IHintergrund? hintergrund = null, ILaeufer? laeufer = null)
     {
         Auftrag = a;
+        Rechenuhr.Jetzt(); // eicht sich beim ersten Mal, das soll nicht mitzählen
         var l = laeufer ?? new Mehrkern(a.Kerne);
         var f = Grundriss.Baue(a.Flaeche, _nummern, l);
         var (s, z, lk) = a.Flotte();
@@ -64,11 +65,11 @@ internal sealed class Betrieb
         if (Bauen && _laeuft == null && Welt.Takt >= _naechster)
         {
             var u = _bau.Naechster(Welt.Flaeche);
-            long t = Stopwatch.GetTimestamp();
+            double t = Rechenuhr.Jetzt();
             if (u == default) { _naechster = Welt.Takt + 20; Ohne++; }
             else if (Welt.Baue(u, Auftrag.Vorlauf))
             {
-                Befehl.Add(Stopwatch.GetElapsedTime(t).TotalMilliseconds);
+                Befehl.Add(Rechenuhr.Jetzt() - t);
                 _laeuft = Welt.Baustelle;
                 Arten[u.ToString()] = Arten.GetValueOrDefault(u.ToString()) + 1;
             }
@@ -76,9 +77,9 @@ internal sealed class Betrieb
         if (_laeuft is { Uebernommen: false, Los: >= 0 } b && Welt.Takt + 1 >= b.Los + b.Vorlauf)
         {
             Hintergrund.Warte();
-            long t = Stopwatch.GetTimestamp();
+            double t = Rechenuhr.Jetzt();
             Welt.Schritt();
-            Uebernahme.Add(Stopwatch.GetElapsedTime(t).TotalMilliseconds);
+            Uebernahme.Add(Rechenuhr.Jetzt() - t);
         }
         else Welt.Schritt();
         if (_laeuft is { Fertig: >= 0 } fertig)

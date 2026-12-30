@@ -491,6 +491,8 @@ public sealed class Suche(Flaeche f, Werkbank b)
     /// <summary>Bogen, Gerade, Bogen. Wort 0 bis 3: links-links, rechts-rechts, links-rechts, rechts-links.</summary>
     private static bool Kurve(int x0, int y0, int r0, int x1, int y1, int r1, int radius, int wort, List<Stueck> aus) => Kurve(x0, y0, r0, x1, y1, r1, radius, radius, wort, aus);
 
+    private const int Rundung = 3;
+
     private static bool Kurve(int x0, int y0, int r0, int x1, int y1, int r1, int ra, int rb, int wort, List<Stueck> aus)
     {
         aus.Clear();
@@ -503,13 +505,16 @@ public sealed class Suche(Flaeche f, Werkbank b)
         long gerade = Zahl.Wurzel(rest);
         int richtung = Zahl.Winkel(vx, vy) + a * (quer == 0 ? 0 : quer > 0 ? Zahl.Winkel(gerade, quer) : -Zahl.Winkel(gerade, -quer));
         int d0 = (a * (richtung - r0)) & 65535, d1 = (b * (r1 - richtung)) & 65535;
-        if (d0 > 65500) d0 = 0;
-        if (d1 > 65500) d1 = 0;
+        // Nur den Rest vom Runden weglassen. Schon ein Zehntelgrad führt auf einer langen Geraden sichtbar daneben.
+        const int rest1 = 65536 - Rundung;
+        if (d0 >= rest1) d0 = 0;
+        if (d1 >= rest1) d1 = 0;
         // Mehr als eine Dreivierteldrehung fährt niemand
         if (d0 > 50_000 || d1 > 50_000) return false;
-        if (d0 > 20) aus.Add(new Stueck((int)(d0 * (long)ra * 1000 / Zahl.JeBogenTausend), a * d0, false));
-        if (gerade > 20) aus.Add(new Stueck((int)gerade, 0, false));
-        if (d1 > 20) aus.Add(new Stueck((int)(d1 * (long)rb * 1000 / Zahl.JeBogenTausend), b * d1, false));
+        int l0 = (int)(d0 * (long)ra * 1000 / Zahl.JeBogenTausend), l1 = (int)(d1 * (long)rb * 1000 / Zahl.JeBogenTausend);
+        if (d0 > Rundung) aus.Add(new Stueck(Math.Max(1, l0), a * d0, false));
+        if (gerade > 5) aus.Add(new Stueck((int)gerade, 0, false));
+        if (d1 > Rundung) aus.Add(new Stueck(Math.Max(1, l1), b * d1, false));
         return true;
     }
 

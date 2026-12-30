@@ -14,7 +14,6 @@ internal static class Messen
     /// <summary>500 Fahrzeuge auf fünf Flächen, ohne Umbau, alles auf einem Kern: Was kostet eine Sekunde echter Zeit bei Faktor 30?</summary>
     public static void Rechenzeit(int jeFlaeche, int stunden)
     {
-        Eiche();
         long vorher = GC.GetTotalMemory(true);
         var l = new Mehrkern(Mehrkern.Ueblich);
         var welten = Enumerable.Range(1, 5).Select(i => new Betrieb(new Auftrag("normal", jeFlaeche, i), null, l) { Bauen = false }).ToList();
@@ -25,9 +24,9 @@ internal static class Messen
             var je = new List<double>();
             for (int s = 0; s < 7200 / TakteJeSekunde; s++)
             {
-                double t = Gerechnet();
+                double t = Rechenuhr.Jetzt();
                 for (int k = 0; k < TakteJeSekunde; k++) foreach (var b in welten) b.Schritt();
-                je.Add(Gerechnet() - t);
+                je.Add(Rechenuhr.Jetzt() - t);
             }
             Console.WriteLine($"Spielstunde {h + 1}: {welten.Sum(b => b.Welt.Fahrzeuge.Count)} Fahrzeuge, {welten.Sum(b => b.Welt.Fahrzeuge.Count(f => f.Faehrt))} unterwegs. Von 1000 ms bei Faktor {Faktor}: Mittel {je.Average():0} ms ({je.Average() / 10:0.0} % eines Kerns), Mitte {Laufen.P(je, 50):0} ms, schlechteste Sekunde {je.Max():0} ms");
         }
@@ -67,7 +66,6 @@ internal static class Messen
     /// </summary>
     public static void Echtzeit(string name, int sekunden)
     {
-        Eiche();
         var l = new Mehrkern(Mehrkern.Ueblich);
         var welten = Enumerable.Range(1, 5).Select(i => new Betrieb(new Auftrag(i == 1 ? name : "normal", i == 1 ? Math.Max(60, Auftrag.Ueblich(name)) : 110, i), null, l) { Bauen = false }).ToList();
         foreach (var b in welten) while (b.Welt.Zaehler.Nachgebessert == 0) b.Schritt();
@@ -85,37 +83,15 @@ internal static class Messen
                 double soll = n * 1000.0 / TakteJeSekunde;
                 while (uhr.Elapsed.TotalMilliseconds < soll) Thread.Sleep(1);
                 long t = Stopwatch.GetTimestamp();
-                double g = Gerechnet();
+                double g = Rechenuhr.Jetzt();
                 foreach (var b in welten) b.Schritt();
                 takte.Add(Stopwatch.GetElapsedTime(t).TotalMilliseconds);
-                rechen.Add(Gerechnet() - g);
+                rechen.Add(Rechenuhr.Jetzt() - g);
             }
             Console.WriteLine($"{name}, {(bauen ? "mit Umbauten" : "ohne Umbau")}: {sekunden} s in Echtzeit, {welten.Sum(b => b.Welt.Fahrzeuge.Count)} Fahrzeuge. Ein Takt aller fünf Flächen: Mitte {Laufen.P(takte, 50):0.0} ms, 99 % {Laufen.P(takte, 99):0.0} ms, 99,9 % {Laufen.P(takte, 99.9):0.0} ms, längster {takte.Max():0.0} ms, über 50 ms {takte.Count(x => x > 50)}");
             Console.WriteLine($"  davon selbst gerechnet: Mitte {Laufen.P(rechen, 50):0.0} ms, 99 % {Laufen.P(rechen, 99):0.0} ms, längster {rechen.Max():0.0} ms, im Mittel {rechen.Average() * TakteJeSekunde / 10:0.0} % eines Kerns. Der Rest ist fremde Last auf dem Rechner.");
             if (bauen) Console.WriteLine($"  {welten[0].Fertig.Count - bauten} Umbauten, auf Wege gewartet {welten[0].Hintergrund.Gewartet - gewartet:0} ms, Wege wieder da: Mitte {Laufen.P(welten[0].Hintergrund.Dauer, 50):0} ms, längste {Laufen.P(welten[0].Hintergrund.Dauer, 100):0} ms, große Speicherreinigungen {GC.CollectionCount(2) - gc}");
         }
-    }
-
-    /// <summary>
-    /// Reine Rechenzeit dieses Threads in ms. Die Uhr allein zählt mit, wenn ein fremdes Programm den Kern belegt. Nur unter Windows, sonst die Uhr.
-    /// </summary>
-    private static double Gerechnet() => OperatingSystem.IsWindows() && QueryThreadCycleTime(GetCurrentThread(), out ulong z) ? z / _jeMs : Stopwatch.GetTimestamp() * 1000.0 / Stopwatch.Frequency;
-    [System.Runtime.InteropServices.DllImport("kernel32")] private static extern IntPtr GetCurrentThread();
-    [System.Runtime.InteropServices.DllImport("kernel32")] private static extern bool QueryThreadCycleTime(IntPtr t, out ulong takte);
-    private static double _jeMs = 1;
-
-    private static void Eiche()
-    {
-        // Das größte Verhältnis aus vielen kurzen Proben ist das ungestörte
-        double beste = 0;
-        for (int i = 0; i < 200; i++)
-        {
-            double a = Gerechnet();
-            long t = Stopwatch.GetTimestamp();
-            while (Stopwatch.GetElapsedTime(t).TotalMilliseconds < 1) { }
-            beste = Math.Max(beste, (Gerechnet() - a) / Stopwatch.GetElapsedTime(t).TotalMilliseconds);
-        }
-        _jeMs = beste;
     }
 
     private sealed class MitKommazahl { public double Wert(int x) => x * 0.5; }

@@ -21,7 +21,7 @@ internal static class Vergleich
         if (b == null) n2 = Netz.Baue(f.AlsEinzeln(l), l);
         var bauer = new Wegbauer(f.Spalten * f.Zeilen);
         var (mein, dein) = (new Mass(), new Mass());
-        int nurMein = 0, nurDein = 0, viel = 0, paare = 0;
+        int nurMein = 0, nurDein = 0, viel = 0, paare = 0, versatz = 0;
         var je = new List<double>();
         var sorten = new SortedDictionary<string, (long, long, int, long, string)>();
         foreach (var x in f.Alle)
@@ -38,6 +38,7 @@ internal static class Vergleich
                 var m = Stuecke(r);
                 int lm = b != null ? bauer.Baue(f, art, x, y, r).Laenge : m.Sum(t => t.Laenge), ld = s.Sum(t => t.Laenge);
                 mein.Nimm(m, lm);
+                foreach (var st in r.Strecken) versatz = Math.Max(versatz, Versatz(art, st));
                 dein.Nimm(s, ld);
                 je.Add(100.0 * lm / ld - 100);
                 string sorte = $"{x.Art}>{y.Art}" + (x.Werk == y.Werk ? " im selben Bauwerk" : "");
@@ -50,7 +51,27 @@ internal static class Vergleich
         Console.WriteLine($"  Länge im Ganzen {100.0 * mein.Laenge / dein.Laenge - 100:+0.0;-0.0} %, je Paar Mitte {je[je.Count / 2]:+0.0;-0.0} %, 95 % {je[je.Count * 95 / 100]:+0.0;-0.0} %, über 10 % länger {100.0 * viel / paare:0.0} %");
         Console.WriteLine($"  zusammengesetzt: {mein}");
         Console.WriteLine($"  einzeln:         {dein}");
+        Console.WriteLine($"  Größter Versatz am Ende eines Wegstücks {versatz} mm");
         foreach (var (s, (m, d, z, _, w)) in sorten.OrderByDescending(p => p.Value.Item1 - p.Value.Item2)) Console.WriteLine($"    {s} {z} Paare: {100.0 * m / d - 100:+0.0;-0.0} %, am schlimmsten {w}");
+    }
+
+    /// <summary>So weit endet ein abgefahrenes Wegstück neben seinem Ziel. Muss klein sein, sonst rückt das Fahrzeug am Ende sichtbar zurecht.</summary>
+    private static int Versatz(Fahrzeugart a, Strecke s)
+    {
+        if (s.Stuecke.Length == 0) return 0;
+        var (x, y, r, h) = (s.Von.X, s.Von.Y, s.Von.Richtung, s.Von.Hinten);
+        foreach (var st in s.Stuecke)
+        {
+            int n = Math.Max(1, st.Laenge / 1000), l = 0, d = 0;
+            for (int i = 1; i <= n; i++)
+            {
+                int ll = (int)((long)st.Laenge * i / n), dd = (int)((long)st.Drehung * i / n);
+                (x, y, r, h) = Suche.Weiter(a, x, y, r, h, new Stueck(ll - l, dd - d, st.Zurueck));
+                (l, d) = (ll, dd);
+            }
+        }
+        long dx = x - s.Nach.X, dy = y - s.Nach.Y;
+        return (int)Zahl.Wurzel(dx * dx + dy * dy);
     }
 
     private static List<Stueck> Stuecke(Route r)
