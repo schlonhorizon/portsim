@@ -215,13 +215,13 @@ Das sind Autos und keine Container. Übertragbar ist die Richtung des Ergebnisse
 
 ## 5. Startwerte zum Programmieren
 
-💬 Alles hier ist Vorschlag. Mit Quelle steht nur, woran sich der Wert anlehnt.
+💬 Alles hier ist Vorschlag. Mit Quelle steht nur, woran sich der Wert anlehnt. **Für Straßen gelten die engeren Werte aus [R22](R22-strassen.md), Abschnitt 3:** höchstens 4 m zu einer Straße, 6 m zu einem Knoten, und der Anschluss bleibt an, wenn die übrigen Hilfen aus sind. Die Werte hier sind für Flächen, Kaimauern und Krane.
 
 | Was | Startwert | Anhaltspunkt |
 |---|---|---|
 | Fangabstand | 12 Pixel um den Zeiger, bei 4K das Doppelte. In der Welt höchstens 8 m | AutoCAD: 10 Pixel ab Werk, einstellbar von 1 bis 50, auf großen Bildschirmen mitwachsend [Q28] |
 | Loslassen | erst ab 18 Pixeln | gegen das Springen, Regel 16 |
-| Winkel | rastet bei 0, 45 und 90 Grad zur letzten Strecke und zur Bezugskante, Fangbereich 3 Grad | Transport Fever 3: 45 und 90 Grad, Fang „wenige Grad“ [Q15] |
+| Winkel | rastet bei 0, 45 und 90 Grad zur letzten Strecke und zur Bezugskante, Fangbereich 3 Grad, aber nur, wenn das Ende dadurch höchstens 3 m wandert (Grenze aus [R22](R22-strassen.md), W19) | Transport Fever 3: 45 und 90 Grad, Fang „wenige Grad“ [Q15] |
 | Länge | ganze Meter. Mit Raster 5 m | Cities: Skylines 2 rastet auf 8 m, seine Rasterzelle [Q1] |
 | Vorrang beim Einrasten | 1. Endpunkt, 2. Kante oder Mittellinie, 3. Schnittpunkt zweier Hilfslinien, 4. eine Hilfslinie, 5. Winkel und Länge. Es gewinnt die höchste Stufe im Fangabstand, nicht der nächste Treffer | fester Rang verhindert Umspringen |
 | Hilfslinien | höchstens zwei sichtbar. Bezugspunkte nur aus dem sichtbaren Bild, höchstens sieben | AutoCAD: höchstens sieben Punkte, ältere Hilfeseite [Q28] |
@@ -238,7 +238,7 @@ Das sind Autos und keine Container. Übertragbar ist die Richtung des Ergebnisse
 
 | Spiel | Auswählen | Einrasten | Drehen | Setzen, Klicks |
 |---|---|---|---|---|
-| **Cities: Skylines 2** | Leiste unten, dann Karten. Suche erst per Mod [Q61] | sieben Schalter, ab Werk alle an [Q1] | nicht gefunden | gerade Straße 2, einfache Kurve 3, doppelte Kurve 4 [Q1] |
+| **Cities: Skylines 2** | Leiste unten, dann Karten. Suche erst per Mod [Q61] | sechs Schalter, ab Werk alle an [Q1] | nicht gefunden | gerade Straße 2, einfache Kurve 3, doppelte Kurve 4 [Q1] |
 | **Cities: Skylines 1** | nicht gefunden | Winkel und Länge in Zahlen erst per Mod, dort 5-Grad-Schritte und Hilfslinien nur auf Tastendruck [Q67] | nicht gefunden | nicht gefunden |
 | **Anno 1800** | Taste B öffnet das Menü. Eigene Tasten für Straße, Wohnhaus und Lagerhaus [Q45] | Raster | Komma und Punkt [Q45] | Blaupause mit V, kostenlos und später auf einmal gebaut [Q45, Q62] |
 | **Anno 117** | Taste C kopiert [Q47] | Raster mit Vierteln, rastet an naher Straße und dreht sich dorthin [Q32] | Komma und Punkt, 45 Grad inklusive [Q46] | Straßen beginnen immer schräg und enden gerade, weil Raten unzuverlässig war [Q32] |
@@ -338,7 +338,7 @@ Das sind Autos und keine Container. Übertragbar ist die Richtung des Ergebnisse
 
 | Spiel oder Programm | Wie viele, wann | Abschalten |
 |---|---|---|
-| Cities: Skylines 2 | ein Schalter für Hilfslinien unter sieben, ab Werk an. Eine Höchstzahl ist nicht genannt [Q1] | je Art einzeln |
+| Cities: Skylines 2 | ein Schalter für Hilfslinien unter sechs, ab Werk an. Eine Höchstzahl ist nicht genannt [Q1] | je Art einzeln |
 | Transport Fever 3 | 45 und 90 Grad, nur beim Verlängern einer Straße [Q15] | Umschalt |
 | Satisfactory | nur solange Strg gedrückt ist [Q53] | loslassen |
 | Precision Engineering, Mod | nur solange Alt gedrückt ist [Q67] | loslassen |
@@ -550,7 +550,7 @@ Antwort je Punkt nur: **bestanden**, **durchgefallen** (mit Bild und Stelle) ode
 
 - Zwei Etappen in einer Datei. Die Nummern der Regeln aus Etappe 1 sind unverändert.
 - Foundation und AutoCAD sind dazugenommen, weil sie das beste Gegenbeispiel zu Regel 2 und die einzige Zahl zum Fang liefern.
-- Kreuzungen, Breiten und Kurven stehen in R22.
+- Kreuzungen, Breiten und Kurven stehen in R22. Wo beide Dokumente Straßen berühren, gilt R22.
 
 ### Gegenprobe
 
