@@ -15,7 +15,9 @@ public partial class Containerlager : Node3D
     public static readonly float[] Grenzen = { 42, 170 }; // Meter, bis wohin Stufe 0 und 1 reichen
     private static readonly Dictionary<(Typ, int), Mesh> _netze = new();
     private readonly Dictionary<(Vector3I, Typ), List<(Transform3D, Color)>> _gruppen = new();
-    public int Anzahl { get; private set; }
+    public int Anzahl => Alle.Count;
+    /// <summary>Alle Container dieses Lagers, im Raum des Lagers.</summary>
+    public List<(Typ Typ, Transform3D Ort)> Alle { get; } = new();
 
     public static float Hoehe(Typ t) => t is Typ.Hoch40 or Typ.Kuehl40 ? Containermodell.Hoch : Containermodell.Normal;
     public static float Laenge(Typ t) => t == Typ.Normal20 ? Containermodell.L20 : Containermodell.L40;
@@ -36,7 +38,7 @@ public partial class Containerlager : Node3D
         var gruppe = (new Vector3I(Mathf.FloorToInt(o.X / feld), 0, Mathf.FloorToInt(o.Z / feld)), t);
         if (!_gruppen.TryGetValue(gruppe, out var liste)) _gruppen[gruppe] = liste = new();
         liste.Add((lage, Lack(reederei, zufall)));
-        Anzahl++;
+        Alle.Add((t, lage));
     }
 
     /// <summary>Lack mit kleiner Abweichung je Container. Im vierten Wert stecken Reederei und Zufallszahl.</summary>

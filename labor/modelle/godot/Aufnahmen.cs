@@ -80,6 +80,113 @@ public static class Aufnahmen
         GD.Print("Flackern fertig");
     }
 
+    /// <summary>
+    /// --strahlen=Datei: vergleicht, was der Wassershader über die Sicht auf eine Lampe sagt, mit echten Strahlen der Godot-Physik auf die Netze, die man aus der Nähe sieht.
+    /// Der Wert des Shaders wird aus einem Bild gelesen, das die Grafikkarte von oben rechnet. Danach legt der Feeder ab, der Riese ist weg, und alles wird noch einmal geprüft.
+    /// </summary>
+    public static async Task Strahlen(Haupt h, string datei)
+    {
+        const int LampenJeLauf = 120, PunkteJeLampe = 20;
+        var aus = new System.Text.StringBuilder(); void Zeile(string t) { aus.AppendLine(t); GD.Print(t); }
+        h.Zeit(Haupt.Nacht, true);
+        var szene = h.Szene; var sicht = szene.Sicht;
+        // ---- Die Szene als Dreiecke in der Physik, Glas und Laufroste lassen Licht durch
+        var formen = new System.Collections.Generic.Dictionary<Mesh, ConcavePolygonShape3D?>();
+        ConcavePolygonShape3D? Form(Mesh m)
+        {
+            if (formen.TryGetValue(m, out var f)) return f;
+            var ecken = new System.Collections.Generic.List<Vector3>();
+            for (int s = 0; s < m.GetSurfaceCount(); s++)
+            {
+                if (m.SurfaceGetMaterial(s) == Stoffe.Glas || m.SurfaceGetMaterial(s) == Stoffe.Gitter) continue;
+                var a = m.SurfaceGetArrays(s); var p = a[(int)Mesh.ArrayType.Vertex].AsVector3Array(); var i = a[(int)Mesh.ArrayType.Index].AsInt32Array();
+                ecken.AddRange(i.Length > 0 ? i.Select(k => p[k]) : p);
+            }
+            return formen[m] = ecken.Count == 0 ? null : new ConcavePolygonShape3D { Data = ecken.ToArray(), BackfaceCollision = true };
+        }
+        var koerper = new StaticBody3D(); szene.AddChild(koerper);
+        async Task Physik()
+        {
+            koerper.QueueFree(); koerper = new StaticBody3D(); szene.AddChild(koerper);
+            void Neu(Shape3D f, Transform3D t) => koerper.AddChild(new CollisionShape3D { Shape = f, Transform = t });
+            Neu(new BoxShape3D { Size = new Vector3(3000, 12, 600) }, new Transform3D(Basis.Identity, new Vector3(0, -6, -300)));
+            foreach (var k in szene.FindChildren("*", "GeometryInstance3D", true, false).OfType<GeometryInstance3D>())
+            {
+                if (!k.IsVisibleInTree() || k.VisibilityRangeBegin > 0 || k.CastShadow == GeometryInstance3D.ShadowCastingSetting.ShadowsOnly) continue;
+                if (k is MeshInstance3D { Mesh: ArrayMesh m } && Form(m) is { } f) Neu(f, k.GlobalTransform);
+                if (k is MultiMeshInstance3D mm && mm.Multimesh.Mesh is ArrayMesh n && n.GetSurfaceCount() > 0 && mm.CastShadow != GeometryInstance3D.ShadowCastingSetting.Off && Form(n) is { } g)
+                    for (int i = 0; i < mm.Multimesh.InstanceCount; i++) Neu(g, k.GlobalTransform * mm.Multimesh.GetInstanceTransform(i));
+            }
+            for (int i = 0; i < 4; i++) await h.ToSignal(h.GetTree(), SceneTree.SignalName.PhysicsFrame);
+        }
+        // ---- Kamera von oben, die nur das Wasser sieht
+        var feld = new SubViewport { Size = new Vector2I(1024, 1024), UseHdr2D = true, RenderTargetUpdateMode = SubViewport.UpdateMode.Always, World3D = h.Kamera.GetWorld3D() };
+        var oben = new Camera3D { Projection = Camera3D.ProjectionType.Orthogonal, CullMask = Spiegel.NurDirekt, Near = 1, Far = 400, Environment = new Godot.Environment { BackgroundMode = Godot.Environment.BGMode.Color, BackgroundColor = Colors.Black } };
+        h.AddChild(feld); feld.AddChild(oben); oben.MakeCurrent();
+        var zufall = new Random(20261230);
+        async Task Lauf(string name)
+        {
+            sicht.Sofort(); await Physik();
+            var raum = szene.GetWorld3D().DirectSpaceState;
+            bool Trifft(Vector3 a, Vector3 b) => raum.IntersectRay(new PhysicsRayQueryParameters3D { From = a, To = b, HitBackFaces = true, HitFromInside = false }).Count > 0;
+            int paare = 0, einig = 0, zuHell = 0, zuDunkel = 0, rand = 0, frei = 0, alt = 0, abseits = 0; double fehler = 0;
+            var schiffe = new[] { (szene.Feeder!, Schiffe.Klein), (szene.Riese!, Schiffe.Gross) }.Where(s => s.Item1.Visible).ToArray();
+            int zahl = sicht.Lampen.Count;
+            var liste = Enumerable.Range(0, zahl).OrderBy(_ => zufall.Next()).Take(LampenJeLauf).ToList();
+            foreach (int i in liste)
+            {
+                var l = sicht.Lampen[i]; var o = l.Knoten.GlobalTransform * l.Versatz;
+                float weite = i % 3 == 0 ? 120 : i % 3 == 1 ? 300 : 600; // nah, mittel, fern
+                var mitte = new Vector3(o.X, 200, Mathf.Max(o.Z, weite * 0.45f));
+                oben.Size = weite; oben.LookAtFromPosition(mitte, mitte + Vector3.Down, Vector3.Forward);
+                Stoffe.Wasser.SetShaderParameter("pruef_lampe", i);
+                await Bilder(h, 2); await h.ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+                var bild = feld.GetTexture().GetImage();
+                for (int k = 0, versuch = 0; k < PunkteJeLampe && versuch < 400; versuch++)
+                {
+                    int px = zufall.Next(8, 1016), py = zufall.Next(8, 1016);
+                    var p = new Vector3(mitte.X + ((px + 0.5f) / 1024 - 0.5f) * weite, Mass.Wasser + 0.02f, mitte.Z + ((py + 0.5f) / 1024 - 0.5f) * weite);
+                    if (p.Z < 0.5f || schiffe.Any(s => { var q = s.Item1.GlobalTransform.AffineInverse() * p; return Mathf.Abs(q.X) < s.Item2.L / 2 && Mathf.Abs(q.Z) < Schiffe.Halb(s.Item2, q.X, q.Y) + 0.3f; })) continue;
+                    k++; paare++;
+                    float shader = bild.GetPixel(px, py).R;
+                    // Die Lampe ist eine Scheibe von 70 cm. Frei heißt: Mehr als die Hälfte ist zu sehen
+                    var hin = (o - p).Normalized(); var quer = hin.Cross(Vector3.Up).Normalized(); var hoch = quer.Cross(hin); int offen = 0;
+                    for (int s = 0; s < 13; s++) { float r = s == 0 ? 0 : s < 5 ? 0.17f : 0.33f, w = s * 2.4f; var ziel = o + (quer * Mathf.Cos(w) + hoch * Mathf.Sin(w)) * r; if (!Trifft(p, ziel - (ziel - p).Normalized() * 0.7f)) offen++; }
+                    float wahr = offen / 13f; bool istFrei = wahr > 0.5f, sagtFrei = shader > 0.5f;
+                    if (istFrei) frei++;
+                    fehler += Mathf.Abs(wahr - shader);
+                    if (istFrei == sagtFrei) einig++; else { if (sagtFrei) zuHell++; else zuDunkel++; if (shader is > 0.02f and < 0.98f) rand++; else abseits++; }
+                    if (Alt(p, o, schiffe) == istFrei) alt++;
+                }
+            }
+            Zeile($"{name}: {zahl} Lampen im Wasser, Karten in {sicht.LetzteDauer:0.00} s neu gerechnet");
+            Zeile($"  {paare} zufällige Paare aus Wasserpunkt und Lampe, davon {frei} frei und {paare - frei} verdeckt");
+            Zeile($"  Shader und echter Strahl einig: {100.0 * einig / paare:0.0} %   zu hell {zuHell}, zu dunkel {zuDunkel}. Davon am weichen Rand eines Schattens {rand}, sonst {abseits}");
+            Zeile($"  mittlere Abweichung der sichtbaren Lampenfläche {100 * fehler / paare:0.0} %");
+            Zeile($"  altes Verfahren aus Auftrag I an denselben Paaren einig: {100.0 * alt / paare:0.0} %");
+        }
+        // Kasten je Schiff, geprüft am Austritt, wie bisher
+        static bool Alt(Vector3 von, Vector3 nach, (Exemplar, Schiffe.Riss)[] schiffe)
+        {
+            var d = nach - von;
+            foreach (var (e, r) in schiffe)
+            {
+                var o = e.GlobalPosition; float ix = 1 / (d.X + 1e-4f), iz = 1 / (d.Z + 1e-4f);
+                float ax = (o.X - r.L * 0.49f - von.X) * ix, bx = (o.X + r.L * 0.46f - von.X) * ix, az = (o.Z - r.B / 2 + 0.5f - von.Z) * iz, bz = (o.Z + r.B / 2 - 0.5f - von.Z) * iz;
+                float rein = Mathf.Max(Mathf.Max(Mathf.Min(ax, bx), Mathf.Min(az, bz)), 0), raus = Mathf.Min(Mathf.Min(Mathf.Max(ax, bx), Mathf.Max(az, bz)), 1);
+                if (rein < raus && von.Y + d.Y * raus < o.Y + r.D + r.Luke + r.Lage * 2.4f) return false;
+            }
+            return true;
+        }
+        Zeile($"Sicht vom Wasser zur Lampe gegen echte Strahlen, {DateTime.Now:yyyy-MM-dd}, {RenderingServer.GetVideoAdapterName()}");
+        await Lauf("Szene wie beim Start");
+        szene.Feeder!.Position += new Vector3(-35, 0, 22); szene.Feeder.RotationDegrees = new Vector3(0, -9, 0);
+        szene.Riese!.Visible = false;
+        await Lauf("Feeder legt gerade ab, die A-Klasse ist weg");
+        Stoffe.Wasser.SetShaderParameter("pruef_lampe", -1);
+        File.WriteAllText(datei, aus.ToString());
+    }
+
     private static readonly (string, Vector3, float, float, float)[] Fern =
     {
         ("platz", new(0, 0, -90), 420, 32, 26),

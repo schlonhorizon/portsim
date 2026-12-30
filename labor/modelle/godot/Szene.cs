@@ -54,35 +54,50 @@ public partial class Szene : Node3D
         Stapel.Fuelle(_lager);
         Stapel.Schauwand(_lager);
         Fahrzeuge(_lager);
-        if (Haupt.Wert("ohneschiffe") == null) Flotte(_lager);
+        if (Haupt.Wert("ohneschiffe") == null) Flotte();
         var umland = new Umland();
         AddChild(umland);
         umland.Baue(this, _lager);
         Kleinteile();
         Beleuchtung();
         _lager.Schliesse();
+        Mehr();
+        AddChild(Sicht);
+        Sicht.Baue(this);
+        GD.Print($"Lampen im Wasser: {Sicht.Lampen.Count}, Karten in {Sicht.LetzteDauer:0.00} s");
+    }
+
+    /// <summary>Weiß, welche Lampe man von welcher Stelle des Wassers sieht.</summary>
+    public Lichtsicht Sicht { get; } = new();
+
+    /// <summary>--lampen=400 füllt mit weiteren Lampen entlang des Kais auf, um die Last zu messen.</summary>
+    private void Mehr()
+    {
+        if (!int.TryParse(Haupt.Wert("lampen"), out int ziel)) return;
+        var z = new Random(3);
+        for (int i = 0; Sicht.Lampen.Count < Math.Min(ziel, Lichtsicht.MaxLampen); i++) Sicht.Lampen.Add(new(this, new Vector3(-540 + (float)z.NextDouble() * 1080, 8 + (float)z.NextDouble() * 30, -4 - (float)z.NextDouble() * 120), Vector3.Down, -1, i % 3 == 0 ? Farben.LichtWarm : Farben.LichtKalt, 60));
     }
 
     public Exemplar? Feeder { get; private set; }
     public Exemplar? Riese { get; private set; }
 
     /// <summary>Der Feeder liegt unter den ersten beiden Brücken und dem Mobilkran, der Riese östlich davon. Bug nach Osten.</summary>
-    private void Flotte(Containerlager lager)
+    private void Flotte()
     {
         Feeder = Exemplar.Stelle(Schiffe.Modell(Schiffe.Klein), this, new Vector3(-95, Mass.Wasser - Schiffe.Klein.T, 2.3f + Schiffe.Klein.B / 2));
         Riese = Exemplar.Stelle(Schiffe.Modell(Schiffe.Gross), this, new Vector3(277, Mass.Wasser - Schiffe.Gross.T, 2.5f + Schiffe.Gross.B / 2), 0, new Color(0.0f, 0.215f, 0.13f));
         // Unter der kleinen Brücke wird gerade gelöscht, die Reihen zum Kai hin sind schon leer
         var haken = new Vector3(-97.5f, 0, 21.4f); // hier hängt das Geschirr des Mobilkrans
         bool Frei(int f, int i) => Mathf.Abs(Feeder.Position.X + Schiffe.Klein.Felder[f] - haken.X) < 12 && Mathf.Abs(Feeder.Position.Z + (i - (Schiffe.Breit(Schiffe.Klein, f) - 1) / 2f) * 2.52f - haken.Z) < 7.5f;
-        Schiffe.Belade(Schiffe.Klein, lager, Feeder.Transform, 7, (f, i) => Frei(f, i) ? 2 : f == 8 ? (i < 5 ? 1 : 4) : f == 7 ? 3 : f == 5 ? 2 : 9);
-        Schiffe.Belade(Schiffe.Gross, lager, Riese.Transform, 11, (_, _) => 9, z => z.NextDouble() < 0.55 ? 0 : Gestaltungen.Ziehe(z, false));
+        Schiffe.Belade(Schiffe.Klein, Ladung(Feeder), Transform3D.Identity, 7, (f, i) => Frei(f, i) ? 2 : f == 8 ? (i < 5 ? 1 : 4) : f == 7 ? 3 : f == 5 ? 2 : 9);
+        Schiffe.Belade(Schiffe.Gross, Ladung(Riese), Transform3D.Identity, 11, (_, _) => 9, z => z.NextDouble() < 0.55 ? 0 : Gestaltungen.Ziehe(z, false));
+        foreach (var l in _ladungen) l.Schliesse();
         Leinen(Feeder); Leinen(Riese);
-        // Das Wasser soll keine Lampen spiegeln, die hinter einem Schiff stehen
-        var kasten = new List<Vector4>(); var hoch = new List<float>();
-        foreach (var (e, r) in new[] { (Feeder, Schiffe.Klein), (Riese, Schiffe.Gross) }) { var o = e.Position; kasten.Add(new(o.X - r.L * 0.49f, o.X + r.L * 0.46f, o.Z - r.B / 2 + 0.5f, o.Z + r.B / 2 - 0.5f)); hoch.Add(o.Y + r.D + r.Luke + r.Lage * 2.4f); }
-        while (kasten.Count < 4) { kasten.Add(Vector4.Zero); hoch.Add(0); }
-        Stoffe.Wasser.SetShaderParameter("schiffe", kasten.ToArray()); Stoffe.Wasser.SetShaderParameter("schiffe_hoch", hoch.ToArray()); Stoffe.Wasser.SetShaderParameter("schiffe_zahl", 2);
     }
+
+    private readonly List<Containerlager> _ladungen = new();
+    /// <summary>Die Ladung hängt am Schiff und fährt mit.</summary>
+    private Containerlager Ladung(Exemplar schiff) { var l = new Containerlager { Name = "ladung" }; schiff.AddChild(l); _ladungen.Add(l); return l; }
 
     /// <summary>Festmacherleinen von den Pflichtpunkten zum Kai, mit etwas Durchhang.</summary>
     private static ImageTexture? _weich;
@@ -139,7 +154,7 @@ public partial class Szene : Node3D
 
     private Containerlager _lager = null!;
 
-    public int Container => _lager.Anzahl;
+    public int Container => _lager.Anzahl + _ladungen.Sum(l => l.Anzahl);
     /// <summary>Klein, mittel, groß von West nach Ost.</summary>
     public static readonly float[] KranX = { -54, Mass.KranX, 28 };
     public Kran[] Kraene { get; } = new Kran[3];
@@ -161,7 +176,8 @@ public partial class Szene : Node3D
         Stelle(Bruecke.Greifrahmen(0).Netz(Stoffe.Lack), new Vector3(61.2f, 0.63f, -59.0f), 3);
         Stelle(Zubehoer.Geschirrkiste(new Color(0.20f, 0.33f, 0.45f)).Netz(Stoffe.Lack), new Vector3(57.3f, 0, -54.6f), 4);
         Stelle(Zubehoer.Geschirrkiste(new Color(0.62f, 0.42f, 0.12f)).Netz(Stoffe.Lack), new Vector3(60.4f, 0, -54.4f), -3);
-        Stelle(Zubehoer.Trafohaus().Netz(Stoffe.Lack), new Vector3(-46.5f, 0, -52.5f));
+        var trafo = Zubehoer.Trafohaus(); var trafoOrt = new Vector3(-46.5f, 0, -52.5f);
+        Stelle(trafo.Netz(Stoffe.Lack), trafoOrt); Sicht.Fest(trafo, new Transform3D(Basis.Identity, trafoOrt));
         // Menschen: alle Haltungen, Jacken und Helme in wechselnden Farben
         void Person(string was, float x, float z, float drehung, Color jacke, Color helm, int haut) => Exemplar.Stelle(Mensch.Modell("mensch-" + was), this, new Vector3(x, 0, z), drehung, jacke, helm, Mensch.Haut[haut]);
         Person("einweisend", -27.6f, -11.4f, 70, Mensch.Orange, Mensch.HelmGelb, 0);
@@ -268,45 +284,22 @@ public partial class Szene : Node3D
     public override void _Process(double delta)
     {
         if (_rundum == null) return;
-        SpiegelLampen();
         float t = Time.GetTicksMsec() / 1000f;
         _rundum.LightEnergy = (0.25f + 2.2f * _dunkel) * Mathf.SmoothStep(0.80f, 0.95f, Mathf.Sin(t * 5.2f + 1.3f));
     }
 
-    /// <summary>Lampen, die sich im Wasser spiegeln. Der Wassershader rechnet ihren Glanz aus Ort und Stärke.</summary>
-    private readonly List<(Node3D Knoten, Vector3 Versatz, Vector3 Hin, float Kegel, Color Farbe, float Kraft)> _spiegellampen = new();
-    private const int MaxSpiegellampen = 80;
-    public void Spiegellampe(Node3D an, Vector3 versatz, Color farbe, float kraft) { if (_spiegellampen.Count < MaxSpiegellampen) _spiegellampen.Add((an, versatz, Vector3.Down, -1, farbe, kraft)); }
-
-    private void SpiegelLampen()
-    {
-        Stoffe.Wasser.SetShaderParameter("lampen_an", _lampenAn);
-        if (_lampenAn < 0.005f) return;
-        int n = _spiegellampen.Count;
-        var ort = new Vector4[MaxSpiegellampen]; var hin = new Vector4[MaxSpiegellampen]; var farbe = new Vector3[MaxSpiegellampen];
-        for (int i = 0; i < n; i++)
-        {
-            var (k, v, h, c, f, kraft) = _spiegellampen[i];
-            var t = k.GlobalTransform; var o = t * v; var r = (t.Basis * h).Normalized();
-            ort[i] = new(o.X, o.Y, o.Z, c); hin[i] = new(r.X, r.Y, r.Z, kraft); farbe[i] = new(f.R, f.G, f.B);
-        }
-        Stoffe.Wasser.SetShaderParameter("lampen_zahl", n);
-        Stoffe.Wasser.SetShaderParameter("lampen_ort", ort); Stoffe.Wasser.SetShaderParameter("lampen_hin", hin); Stoffe.Wasser.SetShaderParameter("lampen_farbe", farbe);
-    }
-    private float _lampenAn;
 
     public void Lampe(Light3D licht, float kraft, Node3D? an = null, float spiegel = 1)
     {
         (an ?? this).AddChild(licht);
         _lampen.Add((licht, kraft));
-        if (_spiegellampen.Count >= MaxSpiegellampen) return;
-        if (licht is OmniLight3D { OmniRange: > 20 } o) _spiegellampen.Add((licht, Vector3.Zero, Vector3.Down, -1, licht.LightColor, kraft * spiegel * 26));
-        if (licht is SpotLight3D s && kraft * spiegel > 12) _spiegellampen.Add((licht, Vector3.Zero, Vector3.Forward, Mathf.Cos(Mathf.DegToRad(s.SpotAngle)), licht.LightColor, kraft * spiegel * 9));
+        if (licht is OmniLight3D { OmniRange: > 9 } o && kraft >= 1) Sicht.Lampen.Add(new(licht, Vector3.Zero, Vector3.Down, -1, licht.LightColor, kraft * spiegel * 26));
+        if (licht is SpotLight3D s && kraft * spiegel > 12) Sicht.Lampen.Add(new(licht, Vector3.Zero, Vector3.Forward, Mathf.Cos(Mathf.DegToRad(s.SpotAngle)), licht.LightColor, kraft * spiegel * 9));
     }
 
     public void Lichter(float an, float dunkel)
     {
-        _dunkel = dunkel; _lampenAn = an;
+        _dunkel = dunkel; Stoffe.Wasser.SetShaderParameter("lampen_an", an);
         foreach (var (l, k) in _lampen) { l.LightEnergy = k * an; l.Visible = an > 0.01f; }
     }
 }
