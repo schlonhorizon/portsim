@@ -1,0 +1,51 @@
+# Leons Situation: eine StraÃŸe an einen Parkplatz. Erst die Einfahrt setzen, dann die StraÃŸe von dort zur LandstraÃŸe
+lade hafen
+werkzeug parkplatz
+option zweck zug
+klick 850 730
+klick 1000 730
+klick 1000 800
+werkzeug auswahl
+zeiger weg
+szene parkplatz-einfahrt
+weit 925 740 330 0 89
+nah 925 735 110 0 58
+halte a
+werkzeug einfahrt
+maus 925 731
+vorschau
+klick 925 731
+halte c
+
+szene parkplatz-strasse
+weit 925 740 330 0 89
+nah 925 722 70 0 58
+halte a
+werkzeug strasse
+maus 925 729
+bild parkplatz-strasse-zeigen
+klick 925 729
+maus 925 702
+vorschau
+klick 925 702
+zurueck
+halte c
+rueckgaengig
+halte d
+
+# Dasselbe schrÃ¤g zur LandstraÃŸe
+szene parkplatz-schraeg
+weit 925 740 330 0 89
+nah 925 722 70 0 58
+halte a
+werkzeug strasse
+klick 925 729
+maus 905 702
+vorschau
+klick 905 702
+zurueck
+halte c
+kamera 918 716 45 0 89
+bild parkplatz-schraeg-oben
+rueckgaengig
+halte d

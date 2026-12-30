@@ -1,0 +1,59 @@
+# StellplÃ¤tze an einer StraÃŸe entlangziehen. Der Zweck steht am Boden
+lade hafen
+szene parkstreifen
+weit 640 705 300 0 89
+nah 640 712 85 0 58
+halte a
+werkzeug parkstreifen
+option zweck autos
+maus 600 708
+bild parkstreifen-anfang
+klick 600 708
+maus 672 709
+vorschau
+klick 672 709
+halte c
+kamera 636 708 45 0 89
+bild parkstreifen-oben
+rueckgaengig
+halte d
+
+# Auf der anderen Seite der StraÃŸe, fÃ¼r wartende Lkw
+szene parkstreifen-lkw
+weit 640 705 300 0 89
+nah 620 695 85 0 58
+halte a
+werkzeug parkstreifen
+option zweck lkw
+klick 560 693
+maus 650 692
+vorschau
+klick 650 692
+halte c
+rueckgaengig
+halte d
+
+# An einer gebogenen StraÃŸe: Der Streifen folgt dem Bogen
+lade hafen
+werkzeug strasse
+option form kurve
+klick 560 760
+klick 620 840
+klick 700 840
+zurueck
+option form gerade
+werkzeug auswahl
+zeiger weg
+szene parkstreifen-bogen
+weit 640 800 300 0 89
+nah 630 815 95 0 62
+halte a
+werkzeug parkstreifen
+option zweck autos
+klick 585 795
+maus 680 848
+vorschau
+klick 680 848
+halte c
+rueckgaengig
+halte d

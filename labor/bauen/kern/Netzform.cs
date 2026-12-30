@@ -565,6 +565,57 @@ public sealed class Netzform
 
     public bool IstStrasse(V p) => Belag(p) != 0;
 
+    private readonly Dictionary<int, List<Farblinie>> _sichtlinien = new();
+
+    /// <summary>
+    /// Die Linien einer Kreuzung, wie sie zu sehen sind. Eine Randlinie hat auf einer Seite Belag und auf der anderen keinen.
+    /// Wo dicht beieinander liegende Kreuzungen zu einer Form werden, läge manche Eckrundung mitten im Belag: Dieser Teil entfällt.
+    /// Gezählt wird nur der Belag der Kreuzung selbst, ihrer Stücke und der Nachbarkreuzungen.
+    /// </summary>
+    public IReadOnlyList<Farblinie> Sichtlinien(int knoten)
+    {
+        if (_sichtlinien.TryGetValue(knoten, out var fertig)) return fertig;
+        var f = Form(knoten);
+        var linien = new List<Farblinie>();
+        _sichtlinien[knoten] = linien;
+        var nah = new HashSet<int> { knoten };
+        foreach (var arm in f.Arme) { nah.Add(arm.Stueck.Id); nah.Add(arm.Stueck.Von); nah.Add(arm.Stueck.Nach); }
+        bool Belegt(V p) { foreach (int id in nah) if (Auf(id, p)) return true; return false; }
+        foreach (var linie in f.Linien)
+        {
+            if (linie.Gestrichelt || nah.Count <= 1 + f.Arme.Count) { linien.Add(linie); continue; }
+            var lauf = new List<V>();
+            V? zuletzt = null;
+            void Schluss()
+            {
+                if (lauf.Count > 0 && zuletzt is { } z && z != lauf[^1]) lauf.Add(z);
+                // Ein Rest unter 2,5 m ist kein Rand mehr, nur ein Krümel zwischen zwei Rundungen
+                double lang = 0;
+                for (int i = 0; i + 1 < lauf.Count; i++) lang += lauf[i].Bis(lauf[i + 1]);
+                if (lang >= 2.5) linien.Add(linie with { Punkte = lauf.ToArray() });
+                lauf = new List<V>();
+                zuletzt = null;
+            }
+            for (int i = 0; i + 1 < linie.Punkte.Length; i++)
+            {
+                V a = linie.Punkte[i], b = linie.Punkte[i + 1];
+                double lang = a.Bis(b);
+                if (lang < 1e-6) continue;
+                V quer = (b - a).Einheit.Links * 1.0;
+                int n = Math.Max(1, (int)Math.Ceiling(lang / 0.5));
+                for (int k = i == 0 ? 0 : 1; k <= n; k++)
+                {
+                    V p = a.Zu(b, (double)k / n);
+                    if (Belegt(p + quer) && Belegt(p - quer)) { Schluss(); continue; }
+                    if (k == 0 || k == n || lauf.Count == 0) lauf.Add(p);
+                    zuletzt = p;
+                }
+            }
+            Schluss();
+        }
+        return linien;
+    }
+
     /// <summary>Die Kreuzung, auf deren Fläche dieser Punkt liegt, oder 0. Eine Kreuzung hat mindestens drei Arme.</summary>
     public int KreuzungBei(P p)
     {

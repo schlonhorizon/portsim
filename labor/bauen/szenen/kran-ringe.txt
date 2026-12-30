@@ -1,0 +1,30 @@
+# Wendekreis und Reichweite der Krane: ein Kreis, grÃ¼n, solange sich nichts Ã¼berschneidet, gelb bei Ãœberschneidung
+lade hafen
+szene kran-ringe
+weit 900 400 420 0 89
+nah 880 345 120 0 58
+halte a
+werkzeug mobilkran
+maus 860 335
+vorschau
+klick 860 335
+werkzeug greiferkran
+maus 874 331
+bild kran-ringe-eng
+klick 874 331
+werkzeug greiferkran
+maus 862 334
+bild kran-ringe-belegt
+klick 862 334
+bild kran-ringe-belegt-meldung
+halte c
+werkzeug auswahl
+klick 860 335
+bild kran-ringe-wahl
+kamera 880 330 150 0 89
+bild kran-ringe-oben
+werkzeug auswahl
+zeiger weg
+rueckgaengig
+rueckgaengig
+halte d

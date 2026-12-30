@@ -1,0 +1,26 @@
+# Eine freie AbstellflÃ¤che mit beliebigen Ecken, erst fÃ¼r Zugmaschinen, dann umgewidmet fÃ¼r Autos
+lade hafen
+szene abstellflaeche
+weit 600 770 330 0 89
+nah 600 765 130 0 58
+halte a
+werkzeug abstellflaeche
+option zweck zug
+klick 540 730
+klick 640 730
+klick 660 800
+maus 550 790
+klick 550 790
+vorschau
+fertig
+halte c
+werkzeug auswahl
+klick 600 760
+bild abstellflaeche-wahl
+umwidmen autos
+werkzeug auswahl
+zeiger weg
+bild abstellflaeche-autos
+rueckgaengig
+rueckgaengig
+halte d

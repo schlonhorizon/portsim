@@ -1,0 +1,38 @@
+# Ein groÃŸer Parkplatz mit wÃ¤hlbaren Einfahrten. Ohne Einfahrt wird er gebaut und zeigt, was fehlt
+lade hafen
+szene parkplatz-gross
+weit 925 760 360 0 89
+nah 925 765 135 0 58
+halte a
+werkzeug parkplatz
+option zweck lkw
+klick 850 730
+klick 1000 730
+maus 1000 800
+vorschau
+klick 1000 800
+halte c
+werkzeug einfahrt
+maus 925 731
+bild parkplatz-gross-einfahrt-vorschau
+klick 925 731
+maus 999 765
+klick 999 765
+werkzeug auswahl
+zeiger weg
+bild parkplatz-gross-einfahrten
+werkzeug einfahrt
+maus 999 765
+bild parkplatz-gross-einfahrt-weg
+werkzeug auswahl
+klick 925 765
+bild parkplatz-gross-wahl
+umwidmen autos
+werkzeug auswahl
+zeiger weg
+bild parkplatz-gross-autos
+rueckgaengig
+rueckgaengig
+rueckgaengig
+rueckgaengig
+halte d

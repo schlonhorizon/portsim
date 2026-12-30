@@ -1,0 +1,46 @@
+# Leons Situation: eine StraÃŸe neben einer Kreuzung abreiÃŸen. Rot ist nur der Belag, der danach fehlt
+lade hafen
+werkzeug strasse
+klick 700 640
+klick 700 760
+zurueck
+klick 728 640
+klick 728 760
+zurueck
+szene abriss-neben
+weit 714 700 260 0 89
+nah 700 700 95 0 60
+halte a
+werkzeug abreissen
+maus 650 700
+vorschau
+klick 650 700
+halte c
+rueckgaengig
+halte d
+
+# Dasselbe mit dem kurzen StÃ¼ck zwischen zwei Kreuzungen, die eine gemeinsame Form haben
+szene abriss-zwischen
+weit 714 700 260 0 89
+nah 714 700 95 0 60
+halte a
+werkzeug abreissen
+maus 714 700
+vorschau
+klick 714 700
+halte c
+rueckgaengig
+halte d
+
+# Und mit einem Arm, an dem gewartet wird
+szene abriss-arm
+weit 714 700 260 0 89
+nah 714 700 95 0 60
+halte a
+werkzeug abreissen
+maus 700 740
+vorschau
+klick 700 740
+halte c
+rueckgaengig
+halte d

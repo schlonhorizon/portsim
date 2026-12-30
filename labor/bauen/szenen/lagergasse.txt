@@ -1,0 +1,40 @@
+# Leons Situation: eine StraÃŸe an eine Lagergasse. Die Einfahrt ist sichtbar, die StraÃŸe rastet ein und geht ohne Kante Ã¼ber
+lade hafen
+werkzeug lager
+klick 830 525
+klick 1010 525
+klick 1010 440
+werkzeug auswahl
+zeiger weg
+szene lagergasse
+weit 880 480 330 0 89
+nah 815 500 75 0 60
+halte a
+werkzeug strasse
+maus 827 517
+bild lagergasse-zeigen
+klick 827 517
+maus 785 517
+vorschau
+klick 785 517
+zurueck
+halte c
+rueckgaengig
+halte d
+
+# Dasselbe schrÃ¤g: Die StraÃŸe verlÃ¤sst die Einfahrt in einem anderen Winkel
+szene lagergasse-schraeg
+weit 880 480 330 0 89
+nah 815 500 75 0 60
+halte a
+werkzeug strasse
+klick 827 517
+maus 790 495
+vorschau
+klick 790 495
+zurueck
+halte c
+kamera 815 508 45 0 89
+bild lagergasse-schraeg-oben
+rueckgaengig
+halte d

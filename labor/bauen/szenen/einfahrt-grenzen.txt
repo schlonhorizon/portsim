@@ -1,0 +1,71 @@
+# Grenzfälle an den Einfahrten: abreißen, umwidmen und wegnehmen, während eine Straße anschließt
+lade hafen
+werkzeug lager
+klick 830 525
+klick 1010 525
+klick 1010 440
+werkzeug strasse
+klick 827 517
+klick 785 517
+werkzeug parkplatz
+option zweck zug
+klick 850 730
+klick 1000 730
+klick 1000 800
+werkzeug einfahrt
+klick 925 731
+werkzeug strasse
+klick 925 729
+klick 925 702
+werkzeug auswahl
+zeiger weg
+
+# Das Lager abreißen: Die Straße bleibt und zeigt, dass ihr der Anschluss fehlt
+szene einfahrt-lager-weg
+weit 880 480 330 0 89
+nah 815 500 75 0 60
+halte a
+werkzeug abreissen
+maus 900 480
+vorschau
+klick 900 480
+halte c
+rueckgaengig
+halte d
+
+# Die Straße an der Einfahrt abreißen: Rot ist nur ihr Belag samt Übergang, das Lager bleibt
+szene einfahrt-strasse-weg
+weit 880 480 330 0 89
+nah 815 500 75 0 60
+halte a
+werkzeug abreissen
+maus 800 517
+vorschau
+klick 800 517
+halte c
+rueckgaengig
+halte d
+
+# Den Parkplatz umwidmen: Die Einfahrt wird schmaler, die Straße bleibt angeschlossen
+szene einfahrt-umwidmen
+weit 925 740 330 0 89
+nah 925 722 70 0 58
+halte a
+werkzeug auswahl
+klick 925 765
+umwidmen autos
+halte c
+rueckgaengig
+halte d
+
+# Eine Einfahrt wegnehmen, an der eine Straße endet: abgelehnt, mit Ort und Abhilfe
+szene einfahrt-besetzt
+weit 925 740 330 0 89
+nah 925 722 70 0 58
+halte a
+werkzeug einfahrt
+maus 925 731
+vorschau
+klick 925 731
+bild einfahrt-besetzt-meldung
+halte c

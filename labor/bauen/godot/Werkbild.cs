@@ -83,7 +83,21 @@ public partial class Werkbild : Node3D
     /// <summary>Was jedem Bauwerk gerade fehlt, so wie es an ihm steht. Ändert sich das durch einen Bau nebenan, wird sein Schild neu geschrieben.</summary>
     private readonly Dictionary<int, string> _fehlt = new();
 
-    private string Fehlt(Zustand z, int id) => z.Finde(id) is null or Knoten ? "" : string.Join("\n", Regeln.Maengel(_karte, z, id));
+    private string Fehlt(Zustand z, int id) => z.Finde(id) is null or Knoten ? "" : string.Join("\n", Regeln.Maengel(_karte, z, id)) + (z.Finde(id) is Kran k && !TraegtSchild(z, k) ? "\n(ohne Schild)" : "");
+
+    /// <summary>
+    /// Stehen zwei Krane einander im Wendekreis, trägt nur der ältere das Schild und nennt den anderen: Zwei Schilder übereinander kann niemand lesen.
+    /// Fehlt dem jüngeren noch etwas anderes, behält er seines.
+    /// </summary>
+    private bool TraegtSchild(Zustand z, Kran k)
+    {
+        var fehlt = Regeln.Maengel(_karte, z, k.Id);
+        if (fehlt.Count != 1) return fehlt.Count > 0;
+        var eng = Inhalt.ImWendekreis(z, k);
+        if (eng.Count == 0 || !eng.All(z.Krane.ContainsKey)) return true;
+        foreach (int anderer in eng) if (anderer < k.Id && TraegtSchild(z, z.Krane[anderer])) return false;
+        return true;
+    }
 
     /// <param name="boden">Der Bereich, in dem sich der Boden geändert hat. Was dort liegt, bekommt neue Höhen.</param>
     public void Zeige(Zustand davor, Zustand danach, Rahmen boden)
@@ -355,7 +369,7 @@ public partial class Werkbild : Node3D
         var belag = new Netz();
         var farbe = new Netz();
         foreach (var teil in form.Teile) Flach(belag, boden, teil, StrasseGrau);
-        foreach (var linie in form.Linien)
+        foreach (var linie in z.Form.Sichtlinien(k.Id))
             Strich(farbe, boden, linie.Punkte.Select(F).ToList(), (float)linie.Breite, Weiss, linie.Gestrichelt ? 1.0f : 0, linie.Gestrichelt ? 1.0f : 0);
         return Knoten3D((belag, Asphalt.Value), (farbe, Farbe.Value));
     }
@@ -980,7 +994,7 @@ public partial class Werkbild : Node3D
         {
             bild.AddChild(Bodenschrift(z.Name(k.Id), Eben(mitte + land * (Kran.Tiefe / 2000f + 1.4f), oben), land, 1.1f, new Color(0.10f, 0.10f, 0.10f)));
             var fehlt = Regeln.Maengel(_karte, z, k.Id);
-            if (fehlt.Count > 0) bild.AddChild(Schild(string.Join("\n", fehlt), m + Vector3.Up * 46));
+            if (fehlt.Count > 0 && TraegtSchild(z, k)) bild.AddChild(Schild(string.Join("\n", fehlt), m + Vector3.Up * 46));
         }
         return bild;
     }

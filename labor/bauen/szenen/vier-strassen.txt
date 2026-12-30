@@ -1,0 +1,25 @@
+# Leons Situation: vier StraÃŸen auf engem Raum. Dicht beieinander liegende Kreuzungen werden eine gemeinsame Form
+lade hafen
+szene vier-strassen
+weit 705 700 260 0 89
+nah 705 700 95 0 60
+halte a
+werkzeug strasse
+klick 690 640
+klick 690 760
+zurueck
+klick 716 640
+klick 716 760
+zurueck
+klick 655 655
+maus 750 745
+vorschau
+klick 750 745
+zurueck
+halte c
+kamera 703 700 60 0 89
+bild vier-strassen-oben
+rueckgaengig
+rueckgaengig
+rueckgaengig
+halte d

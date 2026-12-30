@@ -1,0 +1,28 @@
+# Der Eckradius hÃ¤ngt von der StraÃŸenart ab: Einbahn, zwei Spuren, vier Spuren mÃ¼nden nebeneinander in die LandstraÃŸe
+lade hafen
+szene eckradius
+weit 700 720 300 0 89
+nah 700 722 110 0 62
+halte a
+werkzeug strasse
+option typ einbahn
+klick 640 760
+klick 640 700
+werkzeug strasse
+option typ zwei
+klick 700 760
+klick 700 700
+werkzeug strasse
+option typ vier
+klick 765 760
+maus 765 700
+vorschau
+klick 765 700
+option typ zwei
+halte c
+kamera 702 722 105 0 89
+bild eckradius-oben
+rueckgaengig
+rueckgaengig
+rueckgaengig
+halte d

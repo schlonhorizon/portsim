@@ -1,0 +1,67 @@
+# KÃ¼ste neben dem Kai: Der Strand lÃ¤uft glatt an die Mauer, ohne Einschnitt. Drei Mauern in verschiedenen Winkeln zum Ufer
+still an
+neu
+szene kueste-gerade
+weit 800 330 420 0 89
+nah 800 320 220 0 45
+halte a
+werkzeug kai
+klick 720 322
+maus 860 300
+vorschau
+klick 860 300
+fertig
+halte c
+kamera 720 322 45 -70 22
+bild kueste-gerade-west
+kamera 860 300 45 70 22
+bild kueste-gerade-ost
+kamera 720 322 60 0 89
+bild kueste-gerade-west-oben
+kamera 860 300 60 0 89
+bild kueste-gerade-ost-oben
+rueckgaengig
+halte d
+
+# SchrÃ¤g zum Ufer: Ein Ende liegt an Land, das andere im Wasser
+szene kueste-schraeg
+weit 1110 420 420 0 89
+nah 1110 420 220 0 45
+halte a
+werkzeug kai
+klick 1040 400
+maus 1190 455
+vorschau
+klick 1190 455
+fertig
+halte c
+kamera 1040 400 50 -70 22
+bild kueste-schraeg-west
+kamera 1190 455 50 70 22
+bild kueste-schraeg-ost
+kamera 1040 400 65 0 89
+bild kueste-schraeg-west-oben
+kamera 1190 455 65 0 89
+bild kueste-schraeg-ost-oben
+rueckgaengig
+halte d
+
+# Mit Knick, die Enden in entgegengesetzter SchrÃ¤ge
+szene kueste-knick
+weit 300 480 420 0 89
+nah 300 480 220 0 45
+halte a
+werkzeug kai
+klick 190 500
+klick 300 480
+maus 400 430
+vorschau
+klick 400 430
+fertig
+halte c
+kamera 190 500 50 -70 22
+bild kueste-knick-west
+kamera 400 430 50 70 22
+bild kueste-knick-ost
+rueckgaengig
+halte d
