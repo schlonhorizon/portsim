@@ -17,6 +17,20 @@ Sie zeigt nicht die Vielfalt an Fahrzeugen, Verfahren und Frachtarten. PORTSIM i
 
 Ideen, die Leon in Claude Code erwähnt, werden nur notiert und nicht gleich gebaut.
 
+## Ergebnisse der Aufträge vom 2026-12-30
+
+Stand 18 Uhr, gelesen und an den Bildern geprüft von Claude im Projektchat. **Leons Urteil steht noch aus.**
+
+| Auftrag | Ergebnis |
+|---|---|
+| A [Baulabor](../labor/bauen/ERGEBNIS.md) | Alle Teile gebaut. In Leons vier Szenen entsteht nur, was gebaut wird, und Rückgängig stellt alles wieder her. Die zweite Abnahme läuft noch |
+| B [Fahrversuch](../labor/fahren/ERGEBNIS.md) | Freies Fahren klappt mit bis zu 100 Fahrzeugen je Fläche. Offen: Nach einem Umbau dauert das Vorrechnen der Wege rund 150 s |
+| C [Research](research/ERGEBNIS.md) | R18 und R21 bis R24 fertig, fünf Fragen für Leon in [FRAGEN.md](research/FRAGEN.md) |
+| D [Look-Probe](../labor/look/ERGEBNIS.md) | Eine Hafenecke bei Tag, Abend und Nacht, auch mit 20.000 Containern über 60 Bilder je Sekunde auf Leons Rechner |
+| E [Modellwerkstatt](../labor/werkstatt/ERGEBNIS.md) | Ablauf funktioniert, vier Modelle. Sie sehen schlichter aus als die aus D |
+| F Steckbriefe | erst einer von zwölf, Antigravity wartete auf eine Freigabe |
+| G Reedereien | 36 Reedereien mit Namen, Farben und Bildern, liegen bei Leon und warten auf seine Auswahl |
+
 ## Noch nichts Endgültiges
 
 **Das Aussehen ist Platzhalter:** Straßen, Böden, Gebäude, Fahrzeuge, Schiffe und Krane. Laut Bauplan reichen einfache Modelle bis Etappe 7. Die richtigen Modelle entstehen später über einen festgelegten Ablauf, nach Leons Vorstellung am ehesten mit ChatGPT. Dafür wird auch der Gesamtkatalog R18 gebraucht.

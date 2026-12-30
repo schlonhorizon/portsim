@@ -1,6 +1,6 @@
 # Aufträge vom 2026-12-30
 
-Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D laufen in Claude Code, E bis G sind für ChatGPT und Antigravity. **Freigegeben ist jeder erst, wenn Leon ihn selbst startet.** Etappe 5 in `spiel/` wird nicht weitergebaut, bis Leon das Ergebnis von Auftrag A gesehen hat. Grund und Regeln stehen in [BAUEN.md](BAUEN.md).
+Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D sowie H und I laufen in Claude Code, E bis G sind für ChatGPT und Antigravity. **Freigegeben ist jeder erst, wenn Leon ihn selbst startet.** Etappe 5 in `spiel/` wird nicht weitergebaut, bis Leon das Ergebnis von Auftrag A gesehen hat. Grund und Regeln stehen in [BAUEN.md](BAUEN.md).
 
 | Auftrag | Ergebnis | Ordner |
 |---|---|---|
@@ -10,6 +10,8 @@ Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D laufen in Claud
 | D Look-Probe | eine Ecke Hafen, so gut wie möglich | `labor/look/` |
 | E Modellwerkstatt (Codex) | der Ablauf aus MODELLE.md als Werkzeug, erprobt an drei Modellen | `labor/werkstatt/` |
 | F Steckbriefe (Antigravity) | Daten für zwölf Vorbilder und eine Flottenliste | `labor/steckbriefe/` |
+| H Wege nach einem Umbau | freies Fahren schnell genug für den laufenden Betrieb | `labor/fahren/` |
+| I Modelle im Look der Probe | Ablauf aus E mit dem Aussehen aus D | `labor/modelle/` |
 | G Reedereien (ChatGPT) | erfundene Firmen zur Auswahl | keiner, bleibt im Chat |
 
 ## Regeln für alle
@@ -112,6 +114,39 @@ Es ist eine Probe, noch keine Festlegung auf einen Stil.
 ## G Reedereien
 
 Die Bestellung steht vollständig im Startbefehl, den Leon bekommt. Große Reedereien behalten das Farbschema des Vorbilds und bekommen einen veräppelten Namen (Leon, 2026-12-30, [MODELLE.md](MODELLE.md), Abschnitt 1). Die Farben stehen in R16, Abschnitt 5. Leon wählt aus, erst danach kommt etwas ins Repo.
+
+## H Wege nach einem Umbau
+
+**Frage:** Lassen sich die Wege auf einer freien Fläche nach einem Umbau so schnell erneuern, dass der Betrieb weiterläuft? Auftrag B hat gezeigt, dass freies Fahren mit gebuchten Zeitfenstern klappt. Das Vorrechnen dauert aber rund 150 s und braucht 2,2 GB für fünf Flächen. Ordner: `labor/fahren/`, auf B aufbauen.
+
+- **Zuerst zu prüfen (💬 Vorschlag):** Ein Lager bringt die Wegstücke in seinen Gassen und an seinem Übergabeplatz fertig mit. Frei gesucht wird nur dazwischen, vom Rand des einen Bauwerks zum Rand des nächsten. Nach einem Umbau werden nur Stücke erneuert, die der Eingriff berührt.
+- **Dazu mindestens ein zweites Verfahren,** falls das erste nicht reicht.
+- **Übergang:** Wer gerade fährt, fährt zu Ende oder plant um, ohne zu springen und ohne durch das neue Bauwerk zu fahren.
+- **Testflächen:** die beiden aus B und die drei Testhäfen aus [R24](research/R24-terminalgrundrisse.md), Abschnitt 8. Umgebaut wird zufällig, während 60 Fahrzeuge unterwegs sind.
+
+| Grenzwert, vor der Messung festgelegt | Muss | Gut |
+|---|---|---|
+| Alle Wege nach einem Umbau wieder da | 3 s im Hintergrund | 0,5 s |
+| Unterbrechung der Simulation durch einen Umbau | 50 ms | 10 ms |
+| Speicher für fünf Flächen | 600 MB | 200 MB |
+| 500 Fahrzeuge bei Faktor 30 | unter 25 % eines Kerns | unter 10 % |
+| Zusammenstöße in 1.000 Umbauten | 0 | 0 |
+| Wege im Vergleich zu B | höchstens 10 % länger | höchstens 3 % |
+| Gleiche Prüfsumme unter Windows und Linux | ja | ja |
+
+Für den letzten Punkt darf die fertige Vorlage aus B nach `.github/workflows/` kopiert werden. Außerdem die kleinen Knicke auf freier Strecke glätten.
+
+## I Modelle im Look der Probe
+
+**Ziel:** Die ersten Modelle, die im Spiel bleiben könnten. Auftrag E hat einen geprüften Ablauf, die Modelle sehen aber schlicht aus. Auftrag D sieht gut aus, hat aber keine Steckbriefe und keine Prüfung. **Beides zusammenführen.** Ordner: `labor/modelle/`.
+
+- **Aus E:** Steckbrief, Prüfskript, Drehpunkte, Pflichtpunkte, Abnahmeblatt. **Aus D:** Oberflächen, Abnutzung, Licht, die Szene als Hintergrund.
+- **Reihenfolge:** Reach Stacker, Zugmaschine mit Anhänger, Sattelzug, Hafenmobilkran, Containerbrücken mit 40, 55 und 70 m Ausladung aus gemeinsamen Bausteinen, Radlader, Kipper, Containerfeeder, Evergreen A-Klasse ohne Namen.
+- Vorhandene Steckbriefe aus `labor/steckbriefe/` nutzen, fehlende selbst schreiben.
+- Grundfarbe jedes Modells ist einstellbar, Schriftzüge liegen getrennt. Container bleiben ohne echte Namen.
+- **Abnahme:** jedes Modell in der Szene aus D bei Tag und Nacht, daneben ein Mensch, aus der Nähe und aus Spielhöhe. Ein zweiter Agent nennt die fünf größten Schwächen, höchstens dreimal nachbessern.
+- **Lieber fünf gute Modelle als elf halbe.**
+- **Fertige Fassung** zum Ansehen nach `G:\Coding Workspace\Portsim\labor-modelle\`, startbar per Doppelklick.
 
 ## Hinweis zur Auswertung
 
