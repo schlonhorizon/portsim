@@ -1,0 +1,771 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using Portsim.Labor.Bauen;
+
+namespace Portsim.Labor.Bild;
+
+/// <summary>
+/// Zeichnet, was gebaut ist. Jedes Bauwerk hat einen eigenen Knoten im Bild, der allein aus dem Bauwerk und dem Boden entsteht.
+/// Dieselben Funktionen zeichnen auch die Vorschau: Was vor dem Klick zu sehen ist, ist deshalb dieselbe Form wie danach.
+/// </summary>
+public partial class Werkbild : Node3D
+{
+    private Haupt _haupt = null!;
+    private Karte _karte = null!;
+    private readonly Dictionary<int, Node3D> _bilder = new();
+
+    private static ShaderMaterial Belag(int art, float lage)
+    {
+        var m = new ShaderMaterial { Shader = GD.Load<Shader>("res://shader/flaeche.gdshader") };
+        m.SetShaderParameter("art", art);
+        m.SetShaderParameter("lage", lage);
+        return m;
+    }
+
+    private static readonly Lazy<ShaderMaterial> Pflaster = new(() => Belag(1, 1)), Platz = new(() => Belag(0, 2)), Asphalt = new(() => Belag(0, 3)),
+        Farbe = new(() => Belag(2, 4)), FarbeUnten = new(() => Belag(2, 2.5f));
+    private static readonly Lazy<StandardMaterial3D> Fest = new(() => new StandardMaterial3D { VertexColorUseAsAlbedo = true, VertexColorIsSrgb = true, Roughness = 0.85f, MetallicSpecular = 0.3f });
+
+    private static readonly Color StrasseGrau = new(0.085f, 0.086f, 0.088f), Weiss = new(0.80f, 0.80f, 0.77f), Gelb = new(0.78f, 0.60f, 0.10f),
+        Beton = new(0.25f, 0.245f, 0.23f), PlatzGrau = new(0.16f, 0.16f, 0.165f), Mauer = new(0.36f, 0.35f, 0.33f), MauerNass = new(0.17f, 0.18f, 0.16f),
+        Gummi = new(0.03f, 0.03f, 0.035f), Stahl = new(0.20f, 0.22f, 0.25f), Kiesfarbe = new(0.42f, 0.40f, 0.36f);
+    private static readonly Color[] Containerfarben =
+    [
+        new(0.55f, 0.13f, 0.10f), new(0.10f, 0.25f, 0.45f), new(0.12f, 0.38f, 0.30f), new(0.62f, 0.38f, 0.08f), new(0.42f, 0.44f, 0.46f),
+        new(0.16f, 0.17f, 0.20f), new(0.58f, 0.52f, 0.40f), new(0.36f, 0.12f, 0.28f),
+    ];
+
+    /// <summary>Beispielcontainer in den Lagern, damit man die Reihen erkennt. Im Labor gibt es keinen Betrieb.</summary>
+    public bool Container { get; private set; } = true;
+
+    public void Beginne(Haupt haupt)
+    {
+        _haupt = haupt;
+        _karte = haupt.Karte;
+    }
+
+    public void SchalteContainer()
+    {
+        Container = !Container;
+        var z = _haupt.Bau.Jetzt;
+        foreach (var r in z.Rechtecke.Values.Where(r => r.Art == Rechteckart.Containerlager)) Ersetze(z, r.Id);
+    }
+
+    // ------------------------------------------------------------------ Nach einem Befehl
+
+    /// <summary>Welche Bilder neu entstehen müssen, wenn aus dem einen Zustand der andere wird.</summary>
+    private HashSet<int> Betroffen(Zustand davor, Zustand danach, Rahmen boden)
+    {
+        var neu = new HashSet<int>();
+        var knoten = new HashSet<int>();
+        void Stueckknoten(Stueck s) { knoten.Add(s.Von); knoten.Add(s.Nach); }
+        foreach (var w in danach.Alle())
+        {
+            var alt = davor.Finde(w.Id);
+            if (ReferenceEquals(alt, w)) continue;
+            neu.Add(w.Id);
+            if (w is Stueck s) Stueckknoten(s);
+            if (alt is Stueck a) Stueckknoten(a);
+            if (w is Knoten) knoten.Add(w.Id);
+            if (w is Kai) foreach (var k in danach.Krane.Values.Where(k => k.Kai == w.Id)) neu.Add(k.Id);
+        }
+        foreach (var w in davor.Alle())
+        {
+            if (danach.Finde(w.Id) != null) continue;
+            neu.Add(w.Id);
+            if (w is Stueck s) Stueckknoten(s);
+        }
+        // An einer Kreuzung hängt die Form jedes Arms von den anderen ab
+        foreach (int k in knoten)
+        {
+            neu.Add(k);
+            foreach (var s in danach.AnKnoten(k)) { neu.Add(s.Id); neu.Add(s.Von); neu.Add(s.Nach); }
+        }
+        if (!boden.IstLeer)
+        {
+            foreach (var s in danach.Stuecke.Values)
+                if (Rahmen.Um(Inhalt.Linie(s, danach)).Weiter(s.Halbe).Trifft(boden)) { neu.Add(s.Id); neu.Add(s.Von); neu.Add(s.Nach); }
+            var grund = danach.Boden(_karte);
+            foreach (var kai in danach.Kais.Values)
+                if (grund.Einfluss(kai.Id).Trifft(boden)) neu.Add(kai.Id);
+        }
+        return neu;
+    }
+
+    /// <param name="boden">Der Bereich, in dem sich der Boden geändert hat. Was dort liegt, bekommt neue Höhen.</param>
+    public void Zeige(Zustand davor, Zustand danach, Rahmen boden)
+    {
+        Vorschau(null);
+        foreach (int id in Betroffen(davor, danach, boden)) Ersetze(danach, id);
+    }
+
+    private Node3D? _schau;
+    private readonly List<Node3D> _versteckt = new();
+
+    /// <summary>
+    /// Zeigt, was ein Plan bewirken würde: Das Neue und Geänderte steht da wie nach dem Klick, das Alte ist solange ausgeblendet.
+    /// Es sind dieselben Bilder wie nach dem Bau. Mit null ist wieder der echte Stand zu sehen.
+    /// </summary>
+    public void Vorschau(Plan? plan, Rahmen? boden = null)
+    {
+        if (_schau != null) { RemoveChild(_schau); _schau.QueueFree(); _schau = null; }
+        foreach (var v in _versteckt) v.Visible = true;
+        _versteckt.Clear();
+        if (plan?.Danach == null) return;
+        AddChild(_schau = new Node3D());
+        foreach (int id in Betroffen(plan.Davor, plan.Danach, boden ?? Rahmen.Leer))
+        {
+            if (_bilder.TryGetValue(id, out var alt)) { alt.Visible = false; _versteckt.Add(alt); }
+            var w = plan.Danach.Finde(id);
+            var bild = w == null ? null : Baue(plan.Danach, w, true);
+            if (bild != null) _schau.AddChild(bild);
+        }
+    }
+
+    private void Ersetze(Zustand z, int id)
+    {
+        if (_bilder.Remove(id, out var alt)) { RemoveChild(alt); alt.QueueFree(); }
+        var w = z.Finde(id);
+        if (w == null) return;
+        var bild = Baue(z, w, true);
+        if (bild == null) return;
+        _bilder[id] = bild;
+        AddChild(bild);
+    }
+
+    // ------------------------------------------------------------------ Ein Bauwerk zeichnen
+
+    /// <param name="schrift">Namen und Hinweise dazu. Die Vorschau zeigt sie selbst am Zeiger.</param>
+    public Node3D? Baue(Zustand z, IWerk w, bool schrift) => w switch
+    {
+        Stueck s => Strasse(z, s),
+        Knoten k => Kreuzung(z, k),
+        Kai k => Kaimauer(z, k, schrift),
+        Terminal t => Terminalflaeche(z, t, schrift),
+        Rechteck r => Rechteckbild(z, r, schrift),
+        Kran k => Kranbild(z, k, schrift),
+        _ => null,
+    };
+
+    private static Vector2 F(P p) => new(p.X / 1000f, p.Y / 1000f);
+    private static Vector2 Links(Vector2 d) => new(-d.Y, d.X);
+    private Vector3 Auf(Boden b, Vector2 p, float ueber = 0) => new(p.X, b.Hoehe(new P(Mathf.RoundToInt(p.X * 1000), Mathf.RoundToInt(p.Y * 1000))) / 1000f + ueber, -p.Y);
+    private static Vector3 Eben(Vector2 p, float hoehe) => new(p.X, hoehe, -p.Y);
+
+    private static Node3D Knoten3D(params (Netz Netz, Material Material)[] teile)
+    {
+        var knoten = new Node3D();
+        foreach (var (netz, material) in teile)
+        {
+            var mesh = netz.Baue(material);
+            if (mesh == null) continue;
+            knoten.AddChild(new MeshInstance3D { Mesh = mesh, CastShadow = material is ShaderMaterial ? GeometryInstance3D.ShadowCastingSetting.Off : GeometryInstance3D.ShadowCastingSetting.On });
+        }
+        return knoten;
+    }
+
+    /// <summary>Schrift, die flach auf dem Boden liegt. oben ist die Richtung, in die die Buchstaben nach oben zeigen.</summary>
+    private static Label3D Bodenschrift(string text, Vector3 ort, Vector2 oben, float hoehe, Color farbe)
+    {
+        var schrift = new Label3D
+        {
+            Text = text, FontSize = 96, PixelSize = hoehe / 96f, Modulate = farbe, OutlineSize = 0, Shaded = false, DoubleSided = false,
+            Position = ort + Vector3.Up * 0.22f, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+        };
+        // Liegend zeigt die Oberkante der Schrift nach Norden (-Z). Danach um die Hochachse drehen, bis sie nach „oben“ zeigt.
+        schrift.Basis = new Basis(Vector3.Up, Mathf.Atan2(-oben.X, oben.Y)) * new Basis(Vector3.Right, -Mathf.Pi / 2);
+        return schrift;
+    }
+
+    /// <summary>Ein Hinweis, der über dem Bauwerk schwebt und immer zum Betrachter zeigt.</summary>
+    private static Label3D Schild(string text, Vector3 ort) => new()
+    {
+        Text = "!  " + text, FontSize = 30, PixelSize = 0.0016f, FixedSize = true, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true,
+        Modulate = new Color(1, 0.86f, 0.35f), OutlineModulate = new Color(0.08f, 0.06f, 0.02f, 0.95f), OutlineSize = 10, Position = ort, Width = 620,
+        AutowrapMode = TextServer.AutowrapMode.WordSmart, RenderPriority = 5,
+    };
+
+    // ------------------------------------------------------------------ Straßen
+
+    private readonly record struct Arm(Stueck Stueck, Vector2 Richtung, float Halb, float Lang);
+
+    /// <summary>Wie weit jeder Arm an diesem Knoten zurückgeschnitten wird und welche Fläche die Kreuzung dazwischen füllt.</summary>
+    private static (Dictionary<int, float> Schnitt, List<Vector2> Flaeche) Kreuzungsform(Zustand z, Knoten k)
+    {
+        Vector2 mitte = F(k.Ort);
+        var arme = new List<Arm>();
+        foreach (var s in z.AnKnoten(k.Id))
+        {
+            var weg = Inhalt.Weg(s, k.Id);
+            arme.Add(new Arm(s, new Vector2(weg.X, weg.Y).Normalized(), s.Halbe / 1000f, Inhalt.Laenge(s, z) / 1000f));
+            if (s.Von == s.Nach) { var zurueck = -s.Form.Richtung(s.T1); arme.Add(new Arm(s, new Vector2(zurueck.X, zurueck.Y).Normalized(), s.Halbe / 1000f, Inhalt.Laenge(s, z) / 1000f)); }
+        }
+        var schnitt = new Dictionary<int, float>();
+        var flaeche = new List<Vector2>();
+        foreach (var a in arme) schnitt[a.Stueck.Id] = 0;
+        if (arme.Count < 2) return (schnitt, flaeche);
+        arme.Sort((a, b) => a.Richtung.Angle().CompareTo(b.Richtung.Angle()));
+        int n = arme.Count;
+        var ecke = new Vector2?[n];
+        var weit = new float[n];
+        for (int i = 0; i < n; i++)
+        {
+            // Die linke Kante dieses Arms trifft die rechte Kante des nächsten, gegen den Uhrzeigersinn
+            Arm a = arme[i], b = arme[(i + 1) % n];
+            Vector2 la = mitte + Links(a.Richtung) * a.Halb, rb = mitte - Links(b.Richtung) * b.Halb;
+            float nenner = a.Richtung.Cross(b.Richtung);
+            float winkel = a.Richtung.AngleTo(b.Richtung);
+            if (winkel <= 0) winkel += Mathf.Tau;
+            if (n == 2 && i == 1 && false) continue;
+            if (winkel >= Mathf.Pi - 0.02f || Mathf.Abs(nenner) < 0.02f) continue; // außen an einem Knick: keine Ecke, dort rundet ein Bogen ab
+            float ta = (rb - la).Cross(b.Richtung) / nenner, tb = (rb - la).Cross(a.Richtung) / nenner;
+            if (ta <= 0 || tb <= 0) continue;
+            ecke[i] = la + a.Richtung * ta;
+            float rund = n >= 3 ? 1.5f : 0.3f;
+            weit[i] = Mathf.Max(weit[i], ta + rund);
+            weit[(i + 1) % n] = Mathf.Max(weit[(i + 1) % n], tb + rund);
+        }
+        for (int i = 0; i < n; i++)
+        {
+            weit[i] = Mathf.Min(weit[i], Mathf.Min(45, arme[i].Lang * 0.45f));
+            schnitt[arme[i].Stueck.Id] = Mathf.Max(schnitt[arme[i].Stueck.Id], 0) ;
+        }
+        // Je Stück gilt der Rückschnitt an diesem Knoten. Eine Schleife hat zwei Arme am selben Knoten, sie bekommt den größeren.
+        foreach (var gruppe in Enumerable.Range(0, n).GroupBy(i => arme[i].Stueck.Id)) schnitt[gruppe.Key] = gruppe.Max(i => weit[i]);
+        for (int i = 0; i < n; i++)
+        {
+            Arm a = arme[i], b = arme[(i + 1) % n];
+            Vector2 ra = mitte - Links(a.Richtung) * a.Halb + a.Richtung * weit[i], la = mitte + Links(a.Richtung) * a.Halb + a.Richtung * weit[i];
+            Vector2 rb = mitte - Links(b.Richtung) * b.Halb + b.Richtung * weit[(i + 1) % n];
+            flaeche.Add(ra);
+            flaeche.Add(la);
+            if (ecke[i] is { } e)
+            {
+                // abgerundete Ecke: von der linken Kante über die Ecke zur rechten Kante des Nachbarn
+                for (int k2 = 1; k2 < 6; k2++)
+                {
+                    float t = k2 / 6f;
+                    flaeche.Add(la.Lerp(e, t).Lerp(e.Lerp(rb, t), t));
+                }
+            }
+            else
+            {
+                // Außenseite eines Knicks: ein Bogen um den Knoten
+                float w0 = (la - mitte).Angle(), w1 = (rb - mitte).Angle();
+                if (w1 < w0) w1 += Mathf.Tau;
+                float r0 = (la - mitte).Length(), r1 = (rb - mitte).Length();
+                int schritte = Mathf.Clamp(Mathf.CeilToInt((w1 - w0) / 0.25f), 1, 24);
+                if (w1 - w0 < Mathf.Pi * 1.9f)
+                    for (int k2 = 1; k2 < schritte; k2++)
+                    {
+                        float t = k2 / (float)schritte;
+                        flaeche.Add(mitte + Vector2.FromAngle(Mathf.Lerp(w0, w1, t)) * Mathf.Lerp(r0, r1, t));
+                    }
+            }
+        }
+        return (schnitt, flaeche);
+    }
+
+    private Node3D? Kreuzung(Zustand z, Knoten k)
+    {
+        var (_, flaeche) = Kreuzungsform(z, k);
+        if (flaeche.Count < 3) return null;
+        var boden = z.Boden(_karte);
+        var netz = new Netz();
+        Vector3 mitte = Auf(boden, F(k.Ort));
+        for (int i = 0; i < flaeche.Count; i++)
+        {
+            Vector2 a = flaeche[i], b = flaeche[(i + 1) % flaeche.Count];
+            // Lange Kanten teilen, damit die Fläche dem Boden folgt
+            int teile = Mathf.Clamp(Mathf.CeilToInt(a.DistanceTo(b) / 4), 1, 12);
+            for (int t = 0; t < teile; t++) netz.Dreieck(mitte, Auf(boden, a.Lerp(b, t / (float)teile)), Auf(boden, a.Lerp(b, (t + 1) / (float)teile)), StrasseGrau, Vector3.Up);
+        }
+        return Knoten3D((netz, Asphalt.Value));
+    }
+
+    /// <summary>Die Mittellinie zwischen den Rückschnitten, mit einem Punkt höchstens alle 3 m: Ort, Fahrtrichtung, Weg ab dem Anfang.</summary>
+    private static List<(Vector2 Ort, Vector2 Richtung, float Weg)> Verlauf(Zustand z, Stueck s, float vorn, float hinten)
+    {
+        var linie = Inhalt.Linie(s, z).Select(F).ToList();
+        var verlauf = new List<(Vector2, Vector2, float)>();
+        float gesamt = 0;
+        for (int i = 0; i + 1 < linie.Count; i++) gesamt += linie[i].DistanceTo(linie[i + 1]);
+        float von = vorn, bis = gesamt - hinten, weg = 0;
+        if (bis - von < 0.05f) return verlauf;
+        for (int i = 0; i + 1 < linie.Count; i++)
+        {
+            float lang = linie[i].DistanceTo(linie[i + 1]);
+            if (lang < 1e-4f) continue;
+            Vector2 richtung = (linie[i + 1] - linie[i]) / lang;
+            float a = Mathf.Max(von, weg), b = Mathf.Min(bis, weg + lang);
+            if (b > a)
+            {
+                int teile = Mathf.Max(1, Mathf.CeilToInt((b - a) / 3f));
+                for (int t = verlauf.Count == 0 ? 0 : 1; t <= teile; t++)
+                {
+                    float hier = Mathf.Lerp(a, b, t / (float)teile);
+                    verlauf.Add((linie[i] + richtung * (hier - weg), richtung, hier - von));
+                }
+            }
+            weg += lang;
+        }
+        // An Knicken der Mittellinie die Richtung mitteln, sonst klaffen die Ränder
+        for (int i = 1; i + 1 < verlauf.Count; i++)
+        {
+            Vector2 r = (verlauf[i + 1].Item1 - verlauf[i - 1].Item1).Normalized();
+            verlauf[i] = (verlauf[i].Item1, r, verlauf[i].Item3);
+        }
+        return verlauf;
+    }
+
+    /// <summary>Ein Band entlang des Verlaufs, von links bis rechts der Mitte (positiv ist links). Mit strich und luecke wird es gestrichelt.</summary>
+    private void Band(Netz netz, Boden boden, List<(Vector2 Ort, Vector2 Richtung, float Weg)> verlauf, float von, float bis, Color farbe, float strich = 0, float luecke = 0)
+    {
+        for (int i = 0; i + 1 < verlauf.Count; i++)
+        {
+            var (p, rp, wp) = verlauf[i];
+            var (q, rq, wq) = verlauf[i + 1];
+            if (strich > 0)
+            {
+                float takt = strich + luecke, in0 = wp % takt;
+                if (in0 >= strich) continue;
+            }
+            Vector2 a = p + Links(rp) * von, b = p + Links(rp) * bis, c = q + Links(rq) * bis, d = q + Links(rq) * von;
+            netz.Viereck(Auf(boden, a), Auf(boden, b), Auf(boden, c), Auf(boden, d), farbe, Vector3.Up);
+        }
+    }
+
+    private Node3D? Strasse(Zustand z, Stueck s)
+    {
+        var boden = z.Boden(_karte);
+        float vorn = Kreuzungsform(z, z.Knoten[s.Von]).Schnitt.GetValueOrDefault(s.Id), hinten = Kreuzungsform(z, z.Knoten[s.Nach]).Schnitt.GetValueOrDefault(s.Id);
+        var verlauf = Verlauf(z, s, vorn, hinten);
+        if (verlauf.Count < 2) return null;
+        float halb = s.Halbe / 1000f;
+        var belag = new Netz();
+        var farbe = new Netz();
+        // Fahrbahn in zwei Hälften, damit sie auch quer dem Boden folgt
+        Band(belag, boden, verlauf, -halb, 0, StrasseGrau);
+        Band(belag, boden, verlauf, 0, halb, StrasseGrau);
+        // Für Striche einen feineren Verlauf, sonst passt die Strichlänge nicht
+        var fein = new List<(Vector2 Ort, Vector2 Richtung, float Weg)>();
+        for (int i = 0; i + 1 < verlauf.Count; i++)
+            for (int t = 0; t < 3; t++)
+                fein.Add((verlauf[i].Ort.Lerp(verlauf[i + 1].Ort, t / 3f), verlauf[i].Richtung.Lerp(verlauf[i + 1].Richtung, t / 3f).Normalized(), Mathf.Lerp(verlauf[i].Weg, verlauf[i + 1].Weg, t / 3f)));
+        fein.Add(verlauf[^1]);
+        Band(farbe, boden, verlauf, halb - 0.45f, halb - 0.30f, Weiss);
+        Band(farbe, boden, verlauf, -halb + 0.30f, -halb + 0.45f, Weiss);
+        switch (s.Typ)
+        {
+            case Strassentyp.ZweiSpuren:
+                Band(farbe, boden, fein, -0.075f, 0.075f, Weiss, 3, 6);
+                break;
+            case Strassentyp.VierSpuren:
+                Band(farbe, boden, verlauf, 0.10f, 0.25f, Weiss);
+                Band(farbe, boden, verlauf, -0.25f, -0.10f, Weiss);
+                Band(farbe, boden, fein, 3.65f, 3.80f, Weiss, 3, 6);
+                Band(farbe, boden, fein, -3.80f, -3.65f, Weiss, 3, 6);
+                break;
+            case Strassentyp.Einbahn:
+                // Pfeile in Fahrtrichtung, vom Anfang zum Ende des Stücks
+                float lang = verlauf[^1].Weg;
+                int pfeile = Mathf.Max(1, Mathf.FloorToInt(lang / 28));
+                for (int i = 0; i < pfeile; i++)
+                {
+                    float ziel = lang * (i + 0.5f) / pfeile;
+                    var stelle = verlauf.MinBy(v => Mathf.Abs(v.Weg - ziel));
+                    Vector2 r = stelle.Richtung, l = Links(r), o = stelle.Ort;
+                    farbe.Viereck(Auf(boden, o - r * 2 - l * 0.12f), Auf(boden, o - r * 2 + l * 0.12f), Auf(boden, o + r * 0.6f + l * 0.12f), Auf(boden, o + r * 0.6f - l * 0.12f), Weiss, Vector3.Up);
+                    farbe.Dreieck(Auf(boden, o + r * 0.6f - l * 0.5f), Auf(boden, o + r * 0.6f + l * 0.5f), Auf(boden, o + r * 2f), Weiss, Vector3.Up);
+                }
+                break;
+        }
+        // Ein offenes Ende bleibt offen: nur ein Querstrich
+        foreach (var (knoten, ende) in new[] { (s.Von, verlauf[0]), (s.Nach, verlauf[^1]) })
+        {
+            if (z.AnKnoten(knoten).Count != 1) continue;
+            Vector2 r = knoten == s.Von ? ende.Richtung : -ende.Richtung, l = Links(r), o = ende.Ort;
+            farbe.Viereck(Auf(boden, o - l * (halb - 0.3f)), Auf(boden, o + l * (halb - 0.3f)), Auf(boden, o + l * (halb - 0.3f) + r * 0.3f), Auf(boden, o - l * (halb - 0.3f) + r * 0.3f), Weiss, Vector3.Up);
+        }
+        return Knoten3D((belag, Asphalt.Value), (farbe, Farbe.Value));
+    }
+
+    // ------------------------------------------------------------------ Kaimauer
+
+    /// <summary>Die Mauerlinie, um ein Maß zum Land hin versetzt. An Ecken laufen die Kanten auf Gehrung zusammen.</summary>
+    private static List<Vector2> Versetzt(Kai kai, float um)
+    {
+        var p = kai.Punkte.Select(F).ToList();
+        var neu = new List<Vector2>();
+        float seite = kai.LandLinks ? 1 : -1;
+        for (int i = 0; i < p.Count; i++)
+        {
+            Vector2 n0 = i > 0 ? Links((p[i] - p[i - 1]).Normalized()) * seite : default, n1 = i + 1 < p.Count ? Links((p[i + 1] - p[i]).Normalized()) * seite : default;
+            if (i == 0) neu.Add(p[i] + n1 * um);
+            else if (i == p.Count - 1) neu.Add(p[i] + n0 * um);
+            else neu.Add(p[i] + (n0 + n1) * um / (1 + n0.Dot(n1)));
+        }
+        return neu;
+    }
+
+    private Node3D Kaimauer(Zustand z, Kai kai, bool schrift)
+    {
+        var boden = z.Boden(_karte);
+        var fest = new Netz();
+        var platte = new Netz();
+        var farbe = new Netz();
+        var linie = Versetzt(kai, 0);
+        var kante = Versetzt(kai, 0.5f);
+        var hinten = Versetzt(kai, 3.2f);
+        var streifenA = Versetzt(kai, 0.75f);
+        var streifenB = Versetzt(kai, 1.0f);
+        float oben = Lage.Kai, sohle = -Mass.Sohle / 1000f - 1;
+        float seite = kai.LandLinks ? 1 : -1;
+        for (int i = 0; i + 1 < linie.Count; i++)
+        {
+            Vector2 a = linie[i], b = linie[i + 1], r = (b - a).Normalized(), wasser = -Links(r) * seite;
+            var zumWasser = new Vector3(wasser.X, 0, -wasser.Y);
+            // Die Wand: oben trocken, darunter vom Wasser dunkel
+            fest.Viereck(Eben(a, oben + 0.3f), Eben(b, oben + 0.3f), Eben(b, 0.6f), Eben(a, 0.6f), Mauer, zumWasser);
+            fest.Viereck(Eben(a, 0.6f), Eben(b, 0.6f), Eben(b, sohle), Eben(a, sohle), MauerNass, zumWasser);
+            // Die Kante: ein niedriger Bord, 30 cm hoch
+            fest.Viereck(Eben(a, oben + 0.3f), Eben(b, oben + 0.3f), Eben(kante[i + 1], oben + 0.3f), Eben(kante[i], oben + 0.3f), Mauer.Lightened(0.12f), Vector3.Up);
+            fest.Viereck(Eben(kante[i], oben + 0.3f), Eben(kante[i + 1], oben + 0.3f), Eben(kante[i + 1], oben), Eben(kante[i], oben), Mauer, -zumWasser);
+            // Betonplatte hinter der Kante mit gelbem Strich
+            platte.Viereck(Eben(kante[i], oben), Eben(kante[i + 1], oben), Eben(hinten[i + 1], oben), Eben(hinten[i], oben), Beton, Vector3.Up);
+            farbe.Viereck(Eben(streifenA[i], oben), Eben(streifenA[i + 1], oben), Eben(streifenB[i + 1], oben), Eben(streifenB[i], oben), Gelb, Vector3.Up);
+            // Fender an der Wand und Poller auf der Platte
+            float lang = a.DistanceTo(b);
+            int fender = Mathf.Max(1, Mathf.RoundToInt(lang / 12));
+            for (int k = 0; k < fender; k++)
+            {
+                Vector2 o = a + r * (lang * (k + 0.5f) / fender);
+                fest.Quader(Eben(o + wasser * 0.2f, 0.3f), new Vector3(r.X, 0, -r.Y) * 0.35f, zumWasser * 0.22f, 2.2f, Gummi);
+            }
+            int poller = Mathf.Max(1, Mathf.RoundToInt(lang / 18));
+            for (int k = 0; k < poller; k++)
+            {
+                Vector2 o = a + r * (lang * (k + 0.5f) / poller) - wasser * 1.6f;
+                fest.Walze(Eben(o, oben), 0.28f, 0.55f, Stahl, 8);
+                fest.Walze(Eben(o, oben + 0.55f), 0.4f, 0.12f, Stahl, 8);
+            }
+        }
+        // An beiden Enden: Wo neben dem ebenen Boden das Becken liegt, hält eine Flügelwand den Boden. Sie läuft aus, wo das Gelände die Kaihöhe erreicht.
+        foreach (bool anfang in new[] { true, false })
+        {
+            Vector2 ende = anfang ? linie[0] : linie[^1], nachbar = anfang ? linie[1] : linie[^2];
+            Vector2 hinaus = (ende - nachbar).Normalized(), land = Links((linie[anfang ? 1 : ^1] - linie[anfang ? 0 : ^2]).Normalized()) * seite;
+            var nachAussen = new Vector3(hinaus.X, 0, -hinaus.Y);
+            float tief = Mass.Hinterfuellung / 1000f;
+            float Fuss(float d)
+            {
+                Vector2 p = ende + land * d + hinaus * 0.15f;
+                return boden.Hoehe(new P(Mathf.RoundToInt(p.X * 1000), Mathf.RoundToInt(p.Y * 1000))) / 1000f;
+            }
+            for (float d = 0; d < tief; d += 1)
+            {
+                float d1 = Mathf.Min(tief, d + 1), f0 = Fuss(d), f1 = Fuss(d1);
+                if (f0 > oben - 0.04f && f1 > oben - 0.04f) continue;
+                Vector2 p = ende + land * d, q = ende + land * d1;
+                fest.Viereck(Eben(p, oben + 0.3f), Eben(q, oben + 0.3f), Eben(q, Mathf.Min(f1, oben) - 0.6f), Eben(p, Mathf.Min(f0, oben) - 0.6f), f0 < 0.6f ? Mauer.Darkened(0.15f) : Mauer, nachAussen);
+                fest.Viereck(Eben(p, oben + 0.3f), Eben(q, oben + 0.3f), Eben(q - hinaus * 0.5f, oben + 0.3f), Eben(p - hinaus * 0.5f, oben + 0.3f), Mauer.Lightened(0.12f), Vector3.Up);
+                fest.Viereck(Eben(p - hinaus * 0.5f, oben + 0.3f), Eben(q - hinaus * 0.5f, oben + 0.3f), Eben(q - hinaus * 0.5f, oben), Eben(p - hinaus * 0.5f, oben), Mauer, -nachAussen);
+            }
+        }
+        var bild = Knoten3D((fest, Fest.Value), (platte, Pflaster.Value), (farbe, Farbe.Value));
+        if (schrift)
+        {
+            // Jeder gerade Abschnitt trägt seinen Namen: 1a, 1b und so weiter
+            foreach (var a in Inhalt.Abschnitte(kai))
+            {
+                if (a.Laenge < 6_000) continue;
+                Vector2 land = new Vector2(a.Land.X, a.Land.Y).Normalized(), mitte = F(a.Bei(a.Laenge / 2)) + land * 2.3f;
+                float hoch = Mathf.Min(1.6f, a.Laenge / 1000f / 6);
+                bild.AddChild(Bodenschrift($"{a.Name}  ·  {Inhalt.Meter(a.Laenge)} m", Eben(mitte, oben), land, hoch, new Color(0.10f, 0.10f, 0.10f)));
+            }
+            var fehlt = Regeln.Maengel(_karte, z, kai.Id);
+            if (fehlt.Count > 0) bild.AddChild(Schild(string.Join("\n", fehlt), Eben(linie[linie.Count / 2], oben + 9)));
+        }
+        return bild;
+    }
+
+    // ------------------------------------------------------------------ Terminal
+
+    private Node3D Terminalflaeche(Zustand z, Terminal t, bool schrift)
+    {
+        var netz = new Netz();
+        var farbe = new Netz();
+        float oben = Lage.Kai;
+        foreach (var d in Zahl.Dreiecke(t.Punkte)) netz.Dreieck(Eben(F(d[0]), oben), Eben(F(d[1]), oben), Eben(F(d[2]), oben), Beton, Vector3.Up);
+        // Ein gelber Strich innen am Rand zeigt, wo die Fläche endet
+        var p = t.Punkte.Select(F).ToList();
+        for (int i = 0; i < p.Count; i++)
+        {
+            Vector2 a = p[i], b = p[(i + 1) % p.Count], r = (b - a).Normalized(), innen = Links(r);
+            farbe.Viereck(Eben(a + innen * 0.4f, oben), Eben(b + innen * 0.4f, oben), Eben(b + innen * 0.65f, oben), Eben(a + innen * 0.65f, oben), Gelb, Vector3.Up);
+        }
+        var bild = Knoten3D((netz, Pflaster.Value), (farbe, FarbeUnten.Value));
+        if (schrift)
+        {
+            // Der Name steht innen an der längsten Kante
+            int laengste = Enumerable.Range(0, p.Count).MaxBy(i => p[i].DistanceTo(p[(i + 1) % p.Count]));
+            Vector2 a = p[laengste], b = p[(laengste + 1) % p.Count], innen = Links((b - a).Normalized());
+            bild.AddChild(Bodenschrift($"{z.Name(t.Id)}  ·  {Regeln.Flaechentext(Zahl.Flaeche2(t.Punkte) / 2)}", Eben((a + b) / 2 + innen * 2.6f, oben), innen, 2.0f, new Color(0.16f, 0.16f, 0.15f)));
+        }
+        return bild;
+    }
+
+    // ------------------------------------------------------------------ Lager, Halde, Parkplatz
+
+    private static uint Wuerfel(uint a, uint b, uint c)
+    {
+        uint h = a * 374761393u + b * 668265263u + c * 2246822519u;
+        h = (h ^ (h >> 13)) * 1274126177u;
+        return h ^ (h >> 16);
+    }
+
+    private Node3D Rechteckbild(Zustand z, Rechteck r, bool schrift)
+    {
+        var teile = Inhalt.Teile(r);
+        var boden = new Netz();
+        var farbe = new Netz();
+        var fest = new Netz();
+        float oben = Lage.Kai;
+        Vector2 laengs = new Vector2(r.Richtung.X, r.Richtung.Y).Normalized(), quer = Links(laengs);
+        Vector2 ecke = F(r.Mitte) - laengs * (r.Laenge / 2000f) - quer * (r.Tiefe / 2000f);
+        Vector3 O(float u, float v, float h = 0) => Eben(ecke + laengs * u + quer * v, oben + h);
+        Vector3 l3 = new(laengs.X, 0, -laengs.Y), q3 = new(quer.X, 0, -quer.Y);
+        float L = r.Laenge / 1000f, T = r.Tiefe / 1000f;
+        void Feld(Netz netz, float u0, float v0, float u1, float v1, Color c) => netz.Viereck(O(u0, v0), O(u1, v0), O(u1, v1), O(u0, v1), c, Vector3.Up);
+        void Rand(float u0, float v0, float u1, float v1, float dick, Color c)
+        {
+            Feld(farbe, u0, v0, u1, v0 + dick, c);
+            Feld(farbe, u0, v1 - dick, u1, v1, c);
+            Feld(farbe, u0, v0 + dick, u0 + dick, v1 - dick, c);
+            Feld(farbe, u1 - dick, v0 + dick, u1, v1 - dick, c);
+        }
+
+        Feld(boden, 0, 0, L, T, r.Art == Rechteckart.Halde ? Beton.Darkened(0.25f) : PlatzGrau);
+        Rand(0, 0, L, T, 0.25f, r.Art == Rechteckart.Parkplatz ? Weiss : Gelb);
+        switch (r.Art)
+        {
+            case Rechteckart.Containerlager:
+                foreach (var g in teile.Gassen)
+                {
+                    // Gasse: etwas heller, mit Mittelstrich
+                    Feld(boden, 0.25f, g.V0 / 1000f, L - 0.25f, g.V1 / 1000f, PlatzGrau.Lightened(0.06f));
+                    float m = (g.V0 + g.V1) / 2000f;
+                    for (float u = 2; u + 3 < L; u += 9) Feld(farbe, u, m - 0.08f, u + 3, m + 0.08f, Weiss);
+                }
+                foreach (var b in teile.Bloecke)
+                    for (int reihe = 0; reihe < b.Reihen; reihe++)
+                        for (int platz = 0; platz < teile.Plaetze; platz++)
+                        {
+                            float u = (teile.U0 + platz * teile.SchrittU) / 1000f, v = (b.V0 + reihe * teile.SchrittV) / 1000f;
+                            float lang = teile.PlatzU / 1000f, breit = teile.PlatzV / 1000f;
+                            Rand(u, v, u + lang, v + breit, 0.10f, Gelb);
+                            if (!Container) continue;
+                            // Beispielcontainer: je Platz null bis drei, immer dieselben für dasselbe Lager
+                            uint w = Wuerfel((uint)r.Id, (uint)(b.V0 + reihe), (uint)platz);
+                            int hoch = (int)(w % 100) switch { < 22 => 0, < 50 => 1, < 80 => 2, _ => 3 };
+                            for (int lage = 0; lage < hoch; lage++)
+                            {
+                                var c = Containerfarben[Wuerfel(w, (uint)lage, 7) % (uint)Containerfarben.Length];
+                                fest.Quader(O(u + lang / 2, v + breit / 2, lage * 2.6f), l3 * (lang / 2 - 0.02f), q3 * (breit / 2 - 0.02f), 2.59f, c);
+                            }
+                        }
+                break;
+            case Rechteckart.Parkplatz:
+                foreach (var g in teile.Gassen)
+                {
+                    float m = (g.V0 + g.V1) / 2000f;
+                    for (float u = 2; u + 3 < L; u += 9) Feld(farbe, u, m - 0.08f, u + 3, m + 0.08f, Weiss);
+                }
+                foreach (var b in teile.Bloecke)
+                    for (int platz = 0; platz <= teile.Plaetze; platz++)
+                    {
+                        float u = (teile.U0 + platz * teile.SchrittU) / 1000f, v = b.V0 / 1000f;
+                        Feld(farbe, u - 0.07f, v + 0.5f, u + 0.07f, v + teile.PlatzV / 1000f - 0.5f, Weiss);
+                    }
+                break;
+            case Rechteckart.Halde:
+                if (teile.Mangel.Length == 0)
+                {
+                    float wand = Inhalt.Haldenwand / 1000f, zone = Inhalt.Ladezone / 1000f;
+                    // Stützwand an drei Seiten, vorn bleibt die Ladezone offen
+                    fest.Quader(O(L / 2, T - wand / 2), l3 * (L / 2), q3 * (wand / 2), 3, Mauer);
+                    fest.Quader(O(wand / 2, (T + zone) / 2), l3 * (wand / 2), q3 * ((T - zone) / 2), 3, Mauer);
+                    fest.Quader(O(L - wand / 2, (T + zone) / 2), l3 * (wand / 2), q3 * ((T - zone) / 2), 3, Mauer);
+                    // Ladezone schraffiert
+                    for (float u = 1; u + 1.5f < L; u += 4) farbe.Viereck(O(u, 0.6f), O(u + 0.5f, 0.6f), O(u + 1.5f, zone - 0.4f), O(u + 1, zone - 0.4f), Gelb, Vector3.Up);
+                    // Ein Beispielhaufen, damit man die Schüttfläche erkennt
+                    float u0 = wand + 1.5f, u1 = L - wand - 1.5f, v0 = zone + 1.5f, v1 = T - wand - 0.5f, hoehe = Mathf.Min(6.5f, Mathf.Min(u1 - u0, v1 - v0) * 0.38f);
+                    if (hoehe > 0.5f)
+                    {
+                        float fuss = hoehe / 0.75f;
+                        Vector3 a = O(u0, v0), b = O(u1, v0), c = O(u1, v1), d = O(u0, v1);
+                        Vector3 e = O(u0 + fuss, v0 + fuss, hoehe), f = O(u1 - fuss, v0 + fuss, hoehe), g = O(u1 - fuss, v1 - fuss * 0.3f, hoehe), h = O(u0 + fuss, v1 - fuss * 0.3f, hoehe);
+                        fest.Viereck(a, b, f, e, Kiesfarbe, -q3 + Vector3.Up);
+                        fest.Viereck(b, c, g, f, Kiesfarbe.Darkened(0.08f), l3 + Vector3.Up);
+                        fest.Viereck(c, d, h, g, Kiesfarbe.Darkened(0.12f), q3 + Vector3.Up);
+                        fest.Viereck(d, a, e, h, Kiesfarbe.Darkened(0.05f), -l3 + Vector3.Up);
+                        fest.Viereck(e, f, g, h, Kiesfarbe.Lightened(0.05f), Vector3.Up);
+                    }
+                }
+                break;
+        }
+        var bild = Knoten3D((boden, Platz.Value), (farbe, Farbe.Value), (fest, Fest.Value));
+        if (schrift)
+        {
+            // Alle Schrift liegt innerhalb der Umrisse: der Name im Kopf des Lagers, die Blockbuchstaben vor ihren Reihen
+            var hell = new Color(0.86f, 0.86f, 0.82f);
+            if (r.Art == Rechteckart.Containerlager && teile.Mangel.Length == 0)
+            {
+                foreach (var b in teile.Bloecke)
+                {
+                    float v = (b.V0 + b.Reihen * teile.SchrittV / 2f) / 1000f;
+                    bild.AddChild(Bodenschrift(b.Name, O(Mathf.Min(2.6f, teile.U0 / 1000f / 2), v), -laengs, Mathf.Min(2.4f, b.Reihen * 2.2f), hell));
+                }
+                if (teile.Gassen.Count > 0)
+                    bild.AddChild(Bodenschrift(z.Name(r.Id), O(Mathf.Min(L / 2, 16), (teile.Gassen[0].V0 + teile.Gassen[0].V1) / 2000f + 3.2f), quer, 1.8f, hell));
+            }
+            else bild.AddChild(Bodenschrift(z.Name(r.Id), O(L / 2, r.Art == Rechteckart.Halde && teile.Mangel.Length == 0 ? Inhalt.Ladezone / 2000f : Mathf.Min(T / 2, teile.Gassen.Count > 0 ? (teile.Gassen[0].V0 + teile.Gassen[0].V1) / 2000f + 3.2f : T / 2)), quer, Mathf.Min(1.8f, T / 4), hell));
+            var fehlt = Regeln.Maengel(_karte, z, r.Id);
+            if (fehlt.Count > 0) bild.AddChild(Schild(string.Join("\n", fehlt), O(L / 2, T / 2, 10)));
+        }
+        return bild;
+    }
+
+    // ------------------------------------------------------------------ Krane
+
+    private Node3D? Kranbild(Zustand z, Kran k, bool schrift)
+    {
+        if (!z.Kais.TryGetValue(k.Kai, out var kai) || k.Abschnitt >= kai.Punkte.Length - 1) return null;
+        var a = Inhalt.Abschnitte(kai)[k.Abschnitt];
+        Vector2 land = new Vector2(a.Land.X, a.Land.Y).Normalized(), laengs = (F(a.Nach) - F(a.Von)).Normalized(), mitte = F(Inhalt.Kranmitte(a, k.Stelle));
+        float oben = Lage.Kai;
+        Vector3 m = Eben(mitte, oben), l3 = new(laengs.X, 0, -laengs.Y), w3 = new(-land.X, 0, land.Y); // w3 zeigt zum Wasser
+        bool greifer = k.Art == Kranart.Greiferkran;
+        Color lack = greifer ? new Color(0.70f, 0.34f, 0.06f) : new Color(0.12f, 0.27f, 0.42f), hell = new Color(0.72f, 0.72f, 0.68f), dunkel = new Color(0.10f, 0.11f, 0.12f);
+        var fest = new Netz();
+        var farbe = new Netz();
+        // Standfläche am Boden
+        var flaeche = Inhalt.Kranflaeche(a, k.Stelle).Select(F).ToList();
+        for (int i = 0; i < 4; i++)
+        {
+            Vector2 p = flaeche[i], q = flaeche[(i + 1) % 4], innen = Links((q - p).Normalized());
+            farbe.Viereck(Eben(p, oben), Eben(q, oben), Eben(q + innen * 0.2f, oben), Eben(p + innen * 0.2f, oben), Gelb, Vector3.Up);
+        }
+        // Unterwagen mit vier Stützen
+        fest.Quader(m + Vector3.Up * 0.9f, l3 * 4.2f, w3 * 3.6f, 1.6f, lack);
+        foreach (int sl in new[] { -1, 1 })
+            foreach (int sw in new[] { -1, 1 })
+            {
+                fest.Quader(m + l3 * (4.4f * sl) + w3 * (5.0f * sw), l3 * 0.7f, w3 * 0.7f, 0.25f, dunkel);
+                fest.Balken(m + l3 * (3.6f * sl) + w3 * (3.0f * sw) + Vector3.Up * 1.4f, m + l3 * (4.4f * sl) + w3 * (5.0f * sw) + Vector3.Up * 0.3f, 0.5f, lack);
+                fest.Walze(m + l3 * (2.6f * sl) + w3 * (2.9f * sw) + Vector3.Up * 0.05f, 0.75f, 0.9f, dunkel, 10);
+            }
+        // Drehbühne, Turm, Kabine, Gegengewicht
+        fest.Walze(m + Vector3.Up * 2.5f, 2.6f, 0.7f, dunkel, 14);
+        fest.Quader(m + Vector3.Up * 3.2f - w3 * 1.2f, l3 * 2.4f, w3 * 3.8f, 2.6f, lack);
+        fest.Quader(m + Vector3.Up * 3.2f - w3 * 5.6f, l3 * 2.2f, w3 * 0.9f, 3.0f, dunkel);
+        fest.Walze(m + Vector3.Up * 5.8f, 1.25f, 17f, hell, 10);
+        fest.Quader(m + Vector3.Up * 15.5f + w3 * 2.0f + l3 * 0.9f, l3 * 1.0f, w3 * 1.2f, 2.3f, lack);
+        fest.Quader(m + Vector3.Up * 16.1f + w3 * 3.25f + l3 * 0.9f, l3 * 0.9f, w3 * 0.06f, 1.3f, new Color(0.08f, 0.14f, 0.18f));
+        // Ausleger zum Wasser hin, an der Turmspitze gehalten
+        Vector3 fuss = m + Vector3.Up * 20f + w3 * 1.2f, spitze = m + Vector3.Up * 41f + w3 * 27f, kopf = m + Vector3.Up * 24.5f;
+        fest.Walze(m + Vector3.Up * 22.8f, 0.9f, 1.8f, lack, 8);
+        fest.Balken(fuss + l3 * 0.8f, spitze + l3 * 0.3f, 0.55f, lack);
+        fest.Balken(fuss - l3 * 0.8f, spitze - l3 * 0.3f, 0.55f, lack);
+        for (int i = 1; i < 10; i++)
+        {
+            Vector3 p = fuss.Lerp(spitze, i / 10f), q = fuss.Lerp(spitze, (i + 0.5f) / 10f);
+            float breit = Mathf.Lerp(0.8f, 0.3f, i / 10f);
+            fest.Balken(p + l3 * breit, q - l3 * breit, 0.18f, lack);
+            fest.Balken(q - l3 * breit, fuss.Lerp(spitze, (i + 1) / 10f) + l3 * breit, 0.18f, lack);
+        }
+        fest.Balken(kopf, fuss.Lerp(spitze, 0.55f), 0.16f, dunkel);
+        fest.Balken(kopf, m + Vector3.Up * 6f - w3 * 5.2f, 0.16f, dunkel);
+        // Seil und Lastaufnahme: Spreader für Container oder Greifer für Schüttgut
+        Vector3 last = new(spitze.X, oben + 9f, spitze.Z);
+        fest.Balken(spitze, last + Vector3.Up * 1.5f, 0.10f, dunkel);
+        if (greifer)
+        {
+            fest.Quader(last + Vector3.Up * 0.9f, l3 * 0.5f, w3 * 0.5f, 0.9f, dunkel);
+            fest.Viereck(last + Vector3.Up * 1.0f + l3 * 1.3f, last + Vector3.Up * 1.0f - l3 * 1.3f, last - Vector3.Up * 1.6f - l3 * 1.3f + w3 * 1.5f, last - Vector3.Up * 1.6f + l3 * 1.3f + w3 * 1.5f, lack.Darkened(0.2f), w3 + Vector3.Up);
+            fest.Viereck(last + Vector3.Up * 1.0f + l3 * 1.3f, last + Vector3.Up * 1.0f - l3 * 1.3f, last - Vector3.Up * 1.6f - l3 * 1.3f - w3 * 1.5f, last - Vector3.Up * 1.6f + l3 * 1.3f - w3 * 1.5f, lack.Darkened(0.2f), -w3 + Vector3.Up);
+            fest.Viereck(last + Vector3.Up * 1.0f + l3 * 1.3f, last - Vector3.Up * 1.6f + l3 * 1.3f + w3 * 1.5f, last - Vector3.Up * 1.6f + l3 * 1.3f - w3 * 1.5f, last + Vector3.Up * 1.0f + l3 * 1.3f, lack.Darkened(0.3f), l3);
+            fest.Viereck(last + Vector3.Up * 1.0f - l3 * 1.3f, last - Vector3.Up * 1.6f - l3 * 1.3f + w3 * 1.5f, last - Vector3.Up * 1.6f - l3 * 1.3f - w3 * 1.5f, last + Vector3.Up * 1.0f - l3 * 1.3f, lack.Darkened(0.3f), -l3);
+        }
+        else
+        {
+            fest.Quader(last + Vector3.Up * 0.6f, l3 * 6.1f, w3 * 1.22f, 0.45f, new Color(0.75f, 0.62f, 0.08f));
+            fest.Balken(last + Vector3.Up * 1.5f, last + Vector3.Up * 1.0f + l3 * 3f, 0.08f, dunkel);
+            fest.Balken(last + Vector3.Up * 1.5f, last + Vector3.Up * 1.0f - l3 * 3f, 0.08f, dunkel);
+        }
+        var bild = Knoten3D((fest, Fest.Value), (farbe, Farbe.Value));
+        if (schrift)
+        {
+            bild.AddChild(Bodenschrift(z.Name(k.Id), Eben(mitte + land * (Kran.Tiefe / 2000f + 1.4f), oben), land, 1.1f, new Color(0.10f, 0.10f, 0.10f)));
+            var fehlt = Regeln.Maengel(_karte, z, k.Id);
+            if (fehlt.Count > 0) bild.AddChild(Schild(string.Join("\n", fehlt), m + Vector3.Up * 46));
+        }
+        return bild;
+    }
+
+    // ------------------------------------------------------------------ Umrisse für Vorschau und Hervorhebung
+
+    /// <summary>Der Grundriss eines Bauwerks als Fläche knapp über dem Boden, in einer Farbe. Daraus entstehen Vorschau, Hervorhebung und Abrissmarke.</summary>
+    public void Umriss(Netz netz, Zustand z, IWerk w, Color farbe)
+    {
+        var boden = z.Boden(_karte);
+        switch (w)
+        {
+            case Stueck s:
+                var verlauf = Verlauf(z, s, 0, 0);
+                Band(netz, boden, verlauf, -s.Halbe / 1000f, s.Halbe / 1000f, farbe);
+                break;
+            case Knoten k:
+                Scheibe(netz, Auf(boden, F(k.Ort)), 2.2f, farbe);
+                break;
+            case Kai kai:
+                var vorn = Versetzt(kai, -0.6f);
+                var hinten = Versetzt(kai, 3.2f);
+                for (int i = 0; i + 1 < vorn.Count; i++) netz.Viereck(Eben(vorn[i], Lage.Kai + 0.32f), Eben(vorn[i + 1], Lage.Kai + 0.32f), Eben(hinten[i + 1], Lage.Kai + 0.32f), Eben(hinten[i], Lage.Kai + 0.32f), farbe, Vector3.Up);
+                break;
+            case Terminal t:
+                foreach (var d in Zahl.Dreiecke(t.Punkte)) netz.Dreieck(Eben(F(d[0]), Lage.Kai), Eben(F(d[1]), Lage.Kai), Eben(F(d[2]), Lage.Kai), farbe, Vector3.Up);
+                break;
+            case Rechteck r:
+                var e = r.Ecken.Select(F).ToList();
+                netz.Viereck(Eben(e[0], Lage.Kai), Eben(e[1], Lage.Kai), Eben(e[2], Lage.Kai), Eben(e[3], Lage.Kai), farbe, Vector3.Up);
+                break;
+            case Kran kran when z.Kais.TryGetValue(kran.Kai, out var mauer) && kran.Abschnitt < mauer.Punkte.Length - 1:
+                var f = Inhalt.Kranflaeche(Inhalt.Abschnitte(mauer)[kran.Abschnitt], kran.Stelle).Select(F).ToList();
+                netz.Viereck(Eben(f[0], Lage.Kai), Eben(f[1], Lage.Kai), Eben(f[2], Lage.Kai), Eben(f[3], Lage.Kai), farbe, Vector3.Up);
+                break;
+        }
+    }
+
+    public static void Scheibe(Netz netz, Vector3 mitte, float radius, Color farbe, float innen = 0)
+    {
+        const int n = 28;
+        for (int i = 0; i < n; i++)
+        {
+            float w0 = Mathf.Tau * i / n, w1 = Mathf.Tau * (i + 1) / n;
+            Vector3 a = new(Mathf.Cos(w0), 0, Mathf.Sin(w0)), b = new(Mathf.Cos(w1), 0, Mathf.Sin(w1));
+            if (innen <= 0) netz.Dreieck(mitte, mitte + a * radius, mitte + b * radius, farbe, Vector3.Up);
+            else netz.Viereck(mitte + a * innen, mitte + b * innen, mitte + b * radius, mitte + a * radius, farbe, Vector3.Up);
+        }
+    }
+
+    /// <summary>Die Flächen, mit denen eine Kaimauer den Boden formt: dahinter aufgefüllt, davor das Becken. Für die Vorschau.</summary>
+    public void Bodenflaechen(Netz fuellung, Netz becken, Kai kai)
+    {
+        var (f, b) = Boden.Kaiflaechen(kai);
+        foreach (var x in f) foreach (var teil in x.Teile) fuellung.Vieleck(teil.Select(p => Eben(F(p), Lage.Kai)).ToList(), Colors.White, Vector3.Up);
+        foreach (var x in b) foreach (var teil in x.Teile) becken.Vieleck(teil.Select(p => Eben(F(p), 0.05f)).ToList(), Colors.White, Vector3.Up);
+    }
+}

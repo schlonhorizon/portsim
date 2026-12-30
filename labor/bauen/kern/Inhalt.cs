@@ -7,7 +7,7 @@ namespace Portsim.Labor.Bauen;
 /// <summary>Ein gerades Stück einer Kaimauer. Land zeigt von der Kante zum Land und ist 1.000.000 lang.</summary>
 public readonly record struct Abschnitt(int Kai, int Nr, string Name, P Von, P Nach, int Laenge, P Land)
 {
-    public bool Schiff => Laenge >= Mass.Schiffskante;
+    public bool Schiff => Laenge + 5 >= Mass.Schiffskante;
     public P Bei(int stelle) => Von + (Nach - Von).Bruch(stelle, Math.Max(1, Laenge));
 }
 

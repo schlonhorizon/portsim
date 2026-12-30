@@ -1,0 +1,14 @@
+# Teil 1: Karte mit Land, Wasser und schrägem Naturufer
+kamera 800 540 640 0 38
+bild teil1-uebersicht
+kamera 400 460 160 20 24
+bild teil1-schraeges-ufer
+kamera 860 300 60 -30 12
+bild teil1-nah-am-wasser
+kamera 800 600 1100 0 89
+raster an
+bild teil1-draufsicht-raster
+raster aus
+zeit 21.3
+kamera 1000 420 300 -40 20
+bild teil1-abend

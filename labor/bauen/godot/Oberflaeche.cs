@@ -1,0 +1,337 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using Portsim.Labor.Bauen;
+
+namespace Portsim.Labor.Bild;
+
+/// <summary>Leisten, Auskunft und der Text am Zeiger. Hier steht nichts, was das Bauen entscheidet: Die Knöpfe rufen nur die Werkzeuge.</summary>
+public partial class Oberflaeche : CanvasLayer
+{
+    private Haupt _haupt = null!;
+    private Werkzeug Werkzeug => _haupt.Werkzeug;
+
+    /// <summary>Einen Zeiger ins Bild malen. Für Bilder aus dem Skript, dort gibt es keine Maus.</summary>
+    public bool Zeiger { get; set; }
+
+    private readonly Dictionary<Werkzeugart, Button> _werkzeuge = new();
+    private readonly Dictionary<Strassenform, Button> _formen = new();
+    private readonly Dictionary<Strassentyp, Button> _typen = new();
+    private Control _wurzel = null!, _strasse = null!, _kai = null!, _auskunft = null!, _hilfe = null!, _zeigerbild = null!;
+    private VBoxContainer _auskunftInhalt = null!;
+    private Label _anleitung = null!, _amZeiger = null!, _meldung = null!;
+    private PanelContainer _amZeigerRahmen = null!, _meldungRahmen = null!;
+    private Button _zurueck = null!, _vor = null!;
+    private double _meldungBis;
+    private int _stand = -1;
+    private Zustand? _gezeigt;
+
+    private static readonly Color Hell = new(0.93f, 0.94f, 0.95f), Rot = new(1f, 0.56f, 0.50f), Gelb = new(1f, 0.86f, 0.40f);
+
+    private static StyleBoxFlat Kasten(Color farbe, int rand = 10) => new()
+    {
+        BgColor = farbe, CornerRadiusTopLeft = 6, CornerRadiusTopRight = 6, CornerRadiusBottomLeft = 6, CornerRadiusBottomRight = 6,
+        ContentMarginLeft = rand, ContentMarginRight = rand, ContentMarginTop = rand * 0.6f, ContentMarginBottom = rand * 0.6f,
+    };
+
+    private static readonly Color Dunkel = new(0.07f, 0.09f, 0.11f, 0.86f);
+
+    private static PanelContainer Feld(Control inhalt, Color? farbe = null)
+    {
+        var feld = new PanelContainer();
+        feld.AddThemeStyleboxOverride("panel", Kasten(farbe ?? Dunkel));
+        feld.AddChild(inhalt);
+        return feld;
+    }
+
+    private static Label Text(string text, int groesse = 15, Color? farbe = null)
+    {
+        var label = new Label { Text = text };
+        label.AddThemeFontSizeOverride("font_size", groesse);
+        label.AddThemeColorOverride("font_color", farbe ?? Hell);
+        return label;
+    }
+
+    private static Button Knopf(string text, Action druck, string hinweis = "")
+    {
+        var knopf = new Button { Text = text, FocusMode = Control.FocusModeEnum.None, TooltipText = hinweis };
+        knopf.AddThemeFontSizeOverride("font_size", 15);
+        knopf.AddThemeStyleboxOverride("normal", Kasten(new Color(0.16f, 0.19f, 0.22f, 0.95f), 12));
+        knopf.AddThemeStyleboxOverride("hover", Kasten(new Color(0.24f, 0.29f, 0.34f, 0.98f), 12));
+        knopf.AddThemeStyleboxOverride("pressed", Kasten(new Color(0.16f, 0.42f, 0.66f, 1f), 12));
+        knopf.AddThemeStyleboxOverride("disabled", Kasten(new Color(0.12f, 0.13f, 0.15f, 0.7f), 12));
+        knopf.Pressed += druck;
+        return knopf;
+    }
+
+    private static void Markiere(Button knopf, bool an) =>
+        knopf.AddThemeStyleboxOverride("normal", Kasten(an ? new Color(0.16f, 0.42f, 0.66f, 1f) : new Color(0.16f, 0.19f, 0.22f, 0.95f), 12));
+
+    public void Baue(Haupt haupt)
+    {
+        _haupt = haupt;
+        AddChild(_wurzel = new Control { MouseFilter = Control.MouseFilterEnum.Ignore });
+        _wurzel.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+
+        // Oben links: was das Werkzeug als Nächstes erwartet
+        _anleitung = Text("", 16);
+        var oben = Feld(_anleitung);
+        oben.Position = new Vector2(14, 14);
+        _wurzel.AddChild(oben);
+
+        // Oben rechts: Rückgängig und Ansicht
+        var rechts = new HBoxContainer();
+        rechts.AddThemeConstantOverride("separation", 6);
+        rechts.AddChild(_zurueck = Knopf("Rückgängig", () => _haupt.Bau.Gib(Befehl.Zurueck()), "Strg+Z"));
+        rechts.AddChild(_vor = Knopf("Wiederholen", () => _haupt.Bau.Gib(Befehl.Vor()), "Strg+Y"));
+        rechts.AddChild(Knopf("Raster", () => _haupt.Grund.Raster = !_haupt.Grund.Raster, "G"));
+        rechts.AddChild(Knopf("Tageszeit", Tageszeit, "L"));
+        rechts.AddChild(Knopf("Container", () => _haupt.Werke.SchalteContainer(), "B: Beispielcontainer in den Lagern zeigen"));
+        rechts.AddChild(Knopf("Von oben", () => _haupt.Kamera.Draufsicht(), "T"));
+        rechts.AddChild(Knopf("Hilfe", () => _hilfe.Visible = !_hilfe.Visible, "F1"));
+        var rechtsFeld = Feld(rechts);
+        _wurzel.AddChild(rechtsFeld);
+        rechtsFeld.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.TopRight, Control.LayoutPresetMode.Minsize, 14);
+        rechtsFeld.GrowHorizontal = Control.GrowDirection.Begin;
+
+        // Unten: die Werkzeuge
+        var unten = new VBoxContainer { Alignment = BoxContainer.AlignmentMode.End };
+        unten.AddThemeConstantOverride("separation", 6);
+        unten.MouseFilter = Control.MouseFilterEnum.Ignore;
+        _wurzel.AddChild(unten);
+        unten.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomWide, Control.LayoutPresetMode.Minsize, 14);
+        unten.GrowVertical = Control.GrowDirection.Begin;
+
+        var strasse = new HBoxContainer();
+        strasse.AddThemeConstantOverride("separation", 6);
+        strasse.AddChild(Text("Form"));
+        foreach (var (form, name) in new[] { (Strassenform.Gerade, "Gerade"), (Strassenform.Bogen, "Bogen"), (Strassenform.Kurve, "Freie Kurve") })
+            strasse.AddChild(_formen[form] = Knopf(name, () => Werkzeug.Setze(form), "C wechselt die Form"));
+        strasse.AddChild(Text("    Art"));
+        foreach (var (typ, name) in new[] { (Strassentyp.Einbahn, "Einbahn"), (Strassentyp.ZweiSpuren, "Zwei Spuren"), (Strassentyp.VierSpuren, "Vier Spuren") })
+            strasse.AddChild(_typen[typ] = Knopf(name, () => Werkzeug.Setze(typ), "Tab wechselt die Art"));
+        _strasse = Mittig(Feld(strasse));
+        unten.AddChild(_strasse);
+
+        var kai = new HBoxContainer();
+        kai.AddThemeConstantOverride("separation", 6);
+        kai.AddChild(Knopf("Landseite wechseln", () => Werkzeug.Taste(Key.Tab), "Tab"));
+        kai.AddChild(Knopf("Mauer bauen", () => Werkzeug.Fertig(), "Eingabe oder Klick auf den letzten Punkt"));
+        _kai = Mittig(Feld(kai));
+        unten.AddChild(_kai);
+
+        var leiste = new HBoxContainer();
+        leiste.AddThemeConstantOverride("separation", 6);
+        foreach (var (art, name) in new[]
+                 {
+                     (Werkzeugart.Auswahl, "1  Auswahl"), (Werkzeugart.Strasse, "2  Straße"), (Werkzeugart.Kai, "3  Kaimauer"), (Werkzeugart.Terminal, "4  Terminal"),
+                     (Werkzeugart.Lager, "5  Containerlager"), (Werkzeugart.Halde, "6  Halde"), (Werkzeugart.Parkplatz, "7  Parkplatz"),
+                     (Werkzeugart.Mobilkran, "8  Mobilkran"), (Werkzeugart.Greiferkran, "9  Greiferkran"), (Werkzeugart.Verschieben, "V  Verschieben"), (Werkzeugart.Abreissen, "X  Abreißen"),
+                 })
+            leiste.AddChild(_werkzeuge[art] = Knopf(name, () => Werkzeug.Waehle(art)));
+        unten.AddChild(Mittig(Feld(leiste)));
+
+        // Rechts: Auskunft zum gewählten Bauwerk
+        _auskunftInhalt = new VBoxContainer { CustomMinimumSize = new Vector2(300, 0) };
+        _auskunftInhalt.AddThemeConstantOverride("separation", 6);
+        _auskunft = Feld(_auskunftInhalt);
+        _wurzel.AddChild(_auskunft);
+        _auskunft.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.TopRight, Control.LayoutPresetMode.Minsize, 14);
+        _auskunft.GrowHorizontal = Control.GrowDirection.Begin;
+        _auskunft.OffsetTop = 78;
+
+        // Meldung oben in der Mitte
+        _meldung = Text("", 17);
+        _meldung.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        _meldung.CustomMinimumSize = new Vector2(560, 0);
+        _meldung.HorizontalAlignment = HorizontalAlignment.Center;
+        _meldungRahmen = Feld(_meldung);
+        _meldungRahmen.Visible = false;
+        _meldungRahmen.MouseFilter = Control.MouseFilterEnum.Ignore;
+        _wurzel.AddChild(_meldungRahmen);
+        _meldungRahmen.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.CenterTop, Control.LayoutPresetMode.Minsize, 14);
+        _meldungRahmen.GrowHorizontal = Control.GrowDirection.Both;
+        _meldungRahmen.OffsetTop = 78;
+
+        // Text am Zeiger
+        _amZeiger = Text("", 15);
+        _amZeiger.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        _amZeiger.CustomMinimumSize = new Vector2(330, 0);
+        _amZeigerRahmen = Feld(_amZeiger);
+        _amZeigerRahmen.MouseFilter = Control.MouseFilterEnum.Ignore;
+        _amZeiger.MouseFilter = Control.MouseFilterEnum.Ignore;
+        _wurzel.AddChild(_amZeigerRahmen);
+
+        Vector2[] pfeil = [new(0, 0), new(0, 21), new(5, 16.5f), new(9, 25), new(12.5f, 23.5f), new(8.5f, 15), new(15, 15)];
+        _zeigerbild = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
+        _zeigerbild.AddChild(new Polygon2D { Polygon = pfeil, Color = Colors.White });
+        _zeigerbild.AddChild(new Line2D { Points = [.. pfeil, pfeil[0]], Width = 1.4f, DefaultColor = Colors.Black });
+        _wurzel.AddChild(_zeigerbild);
+
+        BaueHilfe();
+    }
+
+    private static Control Mittig(Control inhalt)
+    {
+        var zeile = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center, MouseFilter = Control.MouseFilterEnum.Ignore };
+        zeile.AddChild(inhalt);
+        return zeile;
+    }
+
+    private void BaueHilfe()
+    {
+        var text = Text(
+            "Kamera\n" +
+            "  W A S D oder Pfeile: schieben     Q E: drehen     R F: neigen     Mausrad: nah und fern\n" +
+            "  Rechte Maustaste ziehen: drehen und neigen     Mittlere Maustaste ziehen: schieben     T: von oben\n\n" +
+            "Bauen\n" +
+            "  Linksklick setzt, Rechtsklick oder Esc geht einen Schritt zurück.\n" +
+            "  Was blau erscheint, steht nach dem Klick genau so da. Rot heißt: geht nicht, der Grund steht am Zeiger.\n" +
+            "  Gelbe Ringe zeigen, wo das Neue anschließt. Umschalt halten baut ohne Einrasten.\n" +
+            "  Straße: C wechselt Gerade, Bogen, Freie Kurve. Tab wechselt die Art.\n" +
+            "  Kaimauer: Ecken klicken, Klick auf den letzten Punkt oder Eingabe baut. Tab wechselt die Landseite.\n" +
+            "  Terminal: Ecken klicken, Klick auf die erste Ecke oder Eingabe baut.\n" +
+            "  Lager, Halde, Parkplatz: zwei Klicks für die Vorderkante in beliebigem Winkel, ein Klick für die Tiefe.\n" +
+            "  Verschieben: Klick nimmt auf, Klick setzt ab. Komma und Punkt drehen eine Fläche.\n" +
+            "  Abreißen: Klick auf das rot markierte Bauwerk. Entf reißt das gewählte ab.\n\n" +
+            "Sonst\n" +
+            "  Strg+Z zurück, Strg+Y wiederholen     G Raster     L Tageszeit     B Beispielcontainer     F11 Vollbild     F1 diese Hilfe", 15);
+        _hilfe = Feld(text, new Color(0.05f, 0.07f, 0.09f, 0.94f));
+        _hilfe.Visible = false;
+        _wurzel.AddChild(_hilfe);
+        _hilfe.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.Center, Control.LayoutPresetMode.Minsize);
+        _hilfe.GrowHorizontal = Control.GrowDirection.Both;
+        _hilfe.GrowVertical = Control.GrowDirection.Both;
+    }
+
+    private void Tageszeit() => _haupt.Stunde = _haupt.Stunde switch { < 9 => 14.5, < 16 => 19.6, < 21 => 22.5, _ => 7.2 };
+
+    public override void _UnhandledInput(InputEvent e)
+    {
+        if (e is not InputEventKey { Pressed: true, Echo: false, CtrlPressed: false } taste) return;
+        switch (taste.Keycode)
+        {
+            case Key.G: _haupt.Grund.Raster = !_haupt.Grund.Raster; break;
+            case Key.L: Tageszeit(); break;
+            case Key.B: _haupt.Werke.SchalteContainer(); break;
+            case Key.T: _haupt.Kamera.Draufsicht(); break;
+            case Key.F1: _hilfe.Visible = !_hilfe.Visible; break;
+            case Key.F11: _haupt.Vollbild = !_haupt.Vollbild; break;
+        }
+    }
+
+    public void Melde(string text, bool rot)
+    {
+        _meldung.Text = text;
+        _meldung.AddThemeColorOverride("font_color", rot ? Rot : Hell);
+        _meldungRahmen.Visible = text.Length > 0;
+        _meldungRahmen.Size = Vector2.Zero;
+        _meldungBis = Time.GetTicksMsec() / 1000.0 + 6;
+    }
+
+    public void Ausgefuehrt(Plan plan)
+    {
+        var art = plan.Befehl.Art;
+        if (!plan.Geht)
+        {
+            if (art is BefehlArt.Rueckgaengig or BefehlArt.Wiederholen) Melde(plan.Grund, true);
+            return;
+        }
+        string dazu = plan.Hinweis.Length > 0 ? ": " + plan.Hinweis.Replace("\nWird gebaut, aber: ", ". Aber: ").Replace("\n", " ") : "";
+        Melde(art switch
+        {
+            BefehlArt.Rueckgaengig => "Zurückgenommen",
+            BefehlArt.Wiederholen => "Wiederholt",
+            BefehlArt.Abreissen => plan.Davor.Name(plan.Befehl.Wert) + " abgerissen" + (plan.Hinweis.Length > 0 ? ", " + plan.Hinweis : ""),
+            BefehlArt.StrasseBauen => "Straße gebaut" + dazu,
+            BefehlArt.StrasseTyp => "Jetzt " + plan.Hinweis,
+            BefehlArt.KaiBauen => "Kaimauer gebaut" + dazu,
+            BefehlArt.TerminalBauen => "Terminalfläche gebaut" + dazu,
+            BefehlArt.RechteckBauen or BefehlArt.KranSetzen => (plan.Neu.Count > 0 ? plan.Danach!.Name(plan.Neu[0]) : "Bauwerk") + " gebaut" + dazu,
+            _ => "Verschoben" + dazu,
+        }, false);
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_haupt == null) return;
+        var bau = _haupt.Bau;
+        Werkzeug.Abgelenkt = GetViewport().GuiGetHoveredControl() != null;
+        _anleitung.Text = Werkzeug.Anleitung.Length > 0 ? Werkzeug.Anleitung : "Wähl unten ein Werkzeug. F1 zeigt die Bedienung.";
+        ((Control)_anleitung.GetParent()).ResetSize();
+        if (_meldungRahmen.Visible && Time.GetTicksMsec() / 1000.0 > _meldungBis) _meldungRahmen.Visible = false;
+
+        if (_stand != Werkzeug.Stand || !ReferenceEquals(_gezeigt, bau.Jetzt))
+        {
+            _stand = Werkzeug.Stand;
+            _gezeigt = bau.Jetzt;
+            foreach (var (art, knopf) in _werkzeuge) Markiere(knopf, art == Werkzeug.Art);
+            foreach (var (form, knopf) in _formen) Markiere(knopf, form == Werkzeug.Form);
+            foreach (var (typ, knopf) in _typen) Markiere(knopf, typ == Werkzeug.Typ);
+            _strasse.Visible = Werkzeug.Art == Werkzeugart.Strasse;
+            _kai.Visible = Werkzeug.Art == Werkzeugart.Kai;
+            _zurueck.Disabled = bau.Rueckgaengig == 0;
+            _vor.Disabled = bau.Wiederholbar == 0;
+            ZeigeAuskunft();
+        }
+
+        // Der Text steht neben dem Zeiger und bleibt im Bild
+        Vector2 groesse = GetViewport().GetVisibleRect().Size;
+        Vector2 maus = Zeiger ? _haupt.Kamera.UnprojectPosition(Werkzeug.Zeigerort) : GetViewport().GetMousePosition();
+        _zeigerbild.Visible = Zeiger && Werkzeug.ZeigerAufKarte;
+        _zeigerbild.Position = maus;
+        bool text = Werkzeug.Zeigertext.Length > 0 && Werkzeug.ZeigerAufKarte && !Werkzeug.Abgelenkt;
+        _amZeigerRahmen.Visible = text;
+        if (text)
+        {
+            if (_amZeiger.Text != Werkzeug.Zeigertext)
+            {
+                _amZeiger.Text = Werkzeug.Zeigertext;
+                _amZeiger.CustomMinimumSize = new Vector2(Mathf.Min(360, 30 + Werkzeug.Zeigertext.Split('\n').Max(z => z.Length) * 8.2f), 0);
+                _amZeigerRahmen.ResetSize();
+            }
+            _amZeiger.AddThemeColorOverride("font_color", Werkzeug.ZeigertextRot ? Rot : Hell);
+            Vector2 g = _amZeigerRahmen.Size, ort = maus + new Vector2(22, 26);
+            if (ort.X + g.X > groesse.X - 10) ort.X = maus.X - g.X - 16;
+            if (ort.Y + g.Y > groesse.Y - 120) ort.Y = maus.Y - g.Y - 14;
+            _amZeigerRahmen.Position = ort;
+        }
+    }
+
+    private void ZeigeAuskunft()
+    {
+        foreach (var kind in _auskunftInhalt.GetChildren()) { _auskunftInhalt.RemoveChild(kind); kind.QueueFree(); }
+        int id = Werkzeug.Gewaehlt;
+        var z = _haupt.Bau.Jetzt;
+        var werk = z.Finde(id);
+        _auskunft.Visible = werk != null;
+        if (werk == null) return;
+        _auskunftInhalt.AddChild(Text(z.Name(id), 19));
+        foreach (string zeile in Regeln.Auskunft(_haupt.Karte, z, id)) _auskunftInhalt.AddChild(Text(zeile));
+        foreach (string mangel in Regeln.Maengel(_haupt.Karte, z, id))
+        {
+            var label = Text("!  " + mangel, 15, Gelb);
+            label.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+            label.CustomMinimumSize = new Vector2(300, 0);
+            _auskunftInhalt.AddChild(label);
+        }
+        if (werk is Stueck s)
+        {
+            var zeile = new HBoxContainer();
+            zeile.AddThemeConstantOverride("separation", 6);
+            foreach (var (typ, name) in new[] { (Strassentyp.Einbahn, "Einbahn"), (Strassentyp.ZweiSpuren, "Zwei Spuren"), (Strassentyp.VierSpuren, "Vier Spuren") })
+            {
+                var knopf = Knopf(name, () => Werkzeug.AendereTyp(id, typ), "Diese Straße umbauen");
+                Markiere(knopf, s.Typ == typ);
+                zeile.AddChild(knopf);
+            }
+            _auskunftInhalt.AddChild(zeile);
+        }
+        var unten = new HBoxContainer();
+        unten.AddThemeConstantOverride("separation", 6);
+        unten.AddChild(Knopf("Abreißen", () => Werkzeug.ReisseAb(id), "Entf"));
+        _auskunftInhalt.AddChild(unten);
+        _auskunft.Size = Vector2.Zero;
+    }
+}

@@ -85,17 +85,20 @@ public sealed class Boden
     }
 
     /// <summary>Höhe des Bodens an dieser Stelle, 0 ist der Wasserspiegel.</summary>
-    public int Hoehe(P p) => Rechne(p, true);
+    public int Hoehe(P p) => Rechne(p, true, out _);
 
     /// <summary>
     /// Höhe des Geländes neben den Flächen. Auf dem Rand einer Füllung ist das die Höhe am Fuß der Mauer, nicht die Kaihöhe.
     /// Daraus entsteht das Geländenetz, die Flächen selbst liegen eben darin.
     /// </summary>
-    public int Aussen(P p) => Rechne(p, false);
+    public int Aussen(P p) => Rechne(p, false, out _);
 
-    private int Rechne(P p, bool innen)
+    /// <summary>Wie <see cref="Aussen(P)"/>, dazu die Höhe ohne jedes Bauwerk.</summary>
+    public int Aussen(P p, out int natur) => Rechne(p, false, out natur);
+
+    private int Rechne(P p, bool innen, out int natur)
     {
-        int natur = _karte.Natur(p);
+        natur = _karte.Natur(p);
         int zurFuellung = int.MaxValue, zumBecken = int.MaxValue;
         foreach (var f in Fuellungen)
         {
