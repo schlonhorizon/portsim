@@ -550,6 +550,7 @@ public partial class Werkbild : Node3D
                 fest.Viereck(Eben(p - hinaus * 0.5f, oben + 0.3f), Eben(q - hinaus * 0.5f, oben + 0.3f), Eben(q - hinaus * 0.5f, oben), Eben(p - hinaus * 0.5f, oben), Mauer, -nachAussen);
             }
         }
+        Beckenwand(fest, boden, kai);
         var bild = Knoten3D((fest, Fest.Value), (platte, Pflaster.Value), (farbe, Farbe.Value));
         if (schrift)
         {
@@ -572,6 +573,59 @@ public partial class Werkbild : Node3D
             if (fehlt.Count > 0) bild.AddChild(Schild(string.Join("\n", fehlt), Eben(linie[linie.Count / 2], oben + 9)));
         }
         return bild;
+    }
+
+    /// <summary>
+    /// Der Rand des Beckens: Wo daneben Strand, Land oder eine Böschung höher steht als die Sohle, hält eine Wand den Boden.
+    /// Ihre Oberkante folgt dem Gelände. Unter Wasser läuft sie aus, wo der Grund als Schräge zum Becken abfällt.
+    /// </summary>
+    private void Beckenwand(Netz fest, Boden boden, Kai kai)
+    {
+        float sohle = -Mass.Sohle / 1000f;
+        foreach (var b in boden.Becken)
+        {
+            if (b.Werk != kai.Id) continue;
+            for (int e = 0; e < b.Ecken.Length; e++)
+            {
+                Vector2 p0 = F(b.Ecken[e]), p1 = F(b.Ecken[(e + 1) % b.Ecken.Length]);
+                float lang = p0.DistanceTo(p1);
+                if (lang < 0.05f) continue;
+                Vector2 r = (p1 - p0) / lang, aussen = -Links(r);
+                var hinein = new Vector3(-aussen.X, 0, aussen.Y);
+                int n = Mathf.Max(1, Mathf.CeilToInt(lang));
+                // Höhe des Geländes gleich neben dem Rand. Liegt dort wieder Becken oder der Boden hinter dieser Mauer, braucht es keine Wand
+                float? Hoch(float d)
+                {
+                    Vector2 q = p0 + r * Mathf.Clamp(d, 0.02f, lang - 0.02f) + aussen * 0.03f;
+                    var mm = new P(Mathf.RoundToInt(q.X * 1000), Mathf.RoundToInt(q.Y * 1000));
+                    foreach (var anderes in boden.Becken) if (anderes.Rahmen.Enthaelt(mm) && Zahl.Enthaelt(anderes.Ecken, mm)) return null;
+                    foreach (var f in boden.Fuellungen) if (f.Werk == kai.Id && f.Rahmen.Enthaelt(mm) && Zahl.Enthaelt(f.Ecken, mm)) return null;
+                    return boden.Hoehe(mm) / 1000f;
+                }
+                float? davor = Hoch(0);
+                for (int i = 0; i < n; i++)
+                {
+                    float d0 = lang * i / n, d1 = lang * (i + 1) / n;
+                    float? danach = Hoch(d1);
+                    if (davor is { } h0 && danach is { } h1 && Mathf.Max(h0, h1) > sohle + 0.05f)
+                    {
+                        Vector2 a = p0 + r * d0, c = p0 + r * d1;
+                        // Über Wasser ein Bord von 30 cm, wie an der Kaimauer
+                        float o0 = h0 > -0.3f ? h0 + 0.3f : h0, o1 = h1 > -0.3f ? h1 + 0.3f : h1;
+                        float n0 = Mathf.Min(o0, 0.6f), n1 = Mathf.Min(o1, 0.6f);
+                        if (o0 > 0.6f || o1 > 0.6f) fest.Viereck(Eben(a, o0), Eben(c, o1), Eben(c, n1), Eben(a, n0), Mauer, hinein);
+                        fest.Viereck(Eben(a, n0), Eben(c, n1), Eben(c, sohle - 1), Eben(a, sohle - 1), MauerNass, hinein);
+                        if (h0 > -0.3f || h1 > -0.3f)
+                        {
+                            Vector2 a2 = a + aussen * 0.5f, c2 = c + aussen * 0.5f;
+                            fest.Viereck(Eben(a, o0), Eben(a2, o0), Eben(c2, o1), Eben(c, o1), Mauer.Lightened(0.12f), Vector3.Up);
+                            fest.Viereck(Eben(c2, o1), Eben(a2, o0), Eben(a2, h0 - 0.3f), Eben(c2, h1 - 0.3f), Mauer, -hinein);
+                        }
+                    }
+                    davor = danach;
+                }
+            }
+        }
     }
 
     // ------------------------------------------------------------------ Terminal

@@ -27,7 +27,8 @@ public sealed class Flaeche
 /// <summary>
 /// Der Boden mit allen Bauwerken. Er folgt allein aus dem natürlichen Gelände und den Flächen von Kaimauern und Terminals:
 /// Innerhalb einer Füllung liegt er genau auf Kaihöhe, im Becken genau auf der Sohle, dazwischen steht die Mauer.
-/// Außerhalb fällt eine Böschung zum natürlichen Gelände ab. Weiter als <see cref="Reichweite"/> wirkt kein Bauwerk.
+/// Neben einer Füllung fällt eine Böschung zum natürlichen Gelände ab. Neben einem Becken steigt der Grund nur unter Wasser
+/// als Schräge an, der Strand daneben bleibt unberührt. Weiter als <see cref="Reichweite"/> wirkt kein Bauwerk.
 /// </summary>
 public sealed class Boden
 {
@@ -88,7 +89,7 @@ public sealed class Boden
     public int Hoehe(P p) => Rechne(p, true, out _);
 
     /// <summary>
-    /// Höhe des Geländes neben den Flächen. Auf dem Rand einer Füllung ist das die Höhe am Fuß der Mauer, nicht die Kaihöhe.
+    /// Höhe des Geländes neben den Flächen. Auf dem Rand eines Beckens ist das die Höhe oben an der Wand, nicht die Sohle.
     /// Daraus entsteht das Geländenetz, die Flächen selbst liegen eben darin.
     /// </summary>
     public int Aussen(P p) => Rechne(p, false, out _);
@@ -117,10 +118,26 @@ public sealed class Boden
             if (b.Rahmen.Enthaelt(p) && Zahl.Enthaelt(b.Ecken, p)) { zumBecken = 0; break; }
             zumBecken = Math.Min(zumBecken, Zahl.AbstandZumRand(b.Ecken, p));
         }
+        if (zumBecken == 0 && innen) return Math.Min(natur, -Mass.Sohle);
         int h = natur;
+        if (zumBecken < BeckenReichweite) h = Abgegraben(h, -Mass.Sohle + zumBecken / 2);
+        // Die Böschung einer Füllung liegt auf dem Grund, auch auf dem abgegrabenen: Das Becken schneidet nicht in sie hinein
         if (zurFuellung < Reichweite) h = Math.Max(h, Mass.Kaihoehe - Boeschung(zurFuellung));
-        if (zumBecken < BeckenReichweite) h = Math.Min(h, -Mass.Sohle + zumBecken / 2);
         return h;
+    }
+
+    /// <summary>Ab dieser Wassertiefe wird der Grund neben einem Becken ganz bis zu dessen Schräge abgegraben.</summary>
+    public const int Flachwasser = 4_000;
+
+    /// <summary>
+    /// Der Grund neben einem Becken. Nur was schon unter Wasser liegt, fällt zum Becken hin ab, je tiefer, desto mehr.
+    /// Strand und Land bleiben stehen, wie sie sind: Dort schneidet nichts in die Küste, am Rand des Beckens hält eine Wand den Boden.
+    /// </summary>
+    private static int Abgegraben(int h, int schraege)
+    {
+        if (h <= schraege || h >= 0) return h;
+        int nass = Math.Min(-h, Flachwasser);
+        return h - (int)((long)(h - schraege) * nass / Flachwasser);
     }
 
     /// <summary>So viel tiefer liegt die Böschung in diesem Abstand vom Rand: erst flach, unter Wasser steiler.</summary>

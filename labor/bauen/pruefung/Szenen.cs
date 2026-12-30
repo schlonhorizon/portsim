@@ -127,6 +127,7 @@ internal static class Szenen
     {
         _fehler = 0;
         var karte = new Karte();
+        string kueste = "";
 
         // 1. Eine schräge Straße links ins Terminal ziehen
         {
@@ -234,6 +235,46 @@ internal static class Szenen
             Soll(gleich, "Szene 4: Nach dem Abreißen ist das Ufer nicht wie vorher");
         }
 
+        // Küste neben dem Kai (Abschnitt 9): Neben dem Becken wird kein Strand abgegraben, an beiden Enden und bei jeder Schräge der Mauer
+        {
+            var zufall = new Random(11);
+            int gebaut = 0, schnitte = 0, spruenge = 0, strand = 0;
+            for (int n = 0; n < 600; n++)
+            {
+                var bau = new Bau(karte);
+                P ufer = karte.Kueste[zufall.Next(karte.Kueste.Count)];
+                if (ufer.X < 150_000 || ufer.X > 1_450_000) continue;
+                P a = ufer + new P(zufall.Next(-25_000, 25_000), zufall.Next(-25_000, 25_000));
+                double winkel = (zufall.NextDouble() - 0.5) * 2.2;
+                int lang = zufall.Next(60_000, 320_000);
+                P b = a + new P((int)(Math.Cos(winkel) * lang), (int)(Math.Sin(winkel) * lang));
+                if (!bau.Gib(Befehl.Kai([a, b], true)).Geht) continue;
+                gebaut++;
+                var boden = bau.Jetzt.Boden(karte);
+                bool Frei(P p)
+                {
+                    foreach (var f in boden.Becken) if (Zahl.Enthaelt(f.Ecken, p) || Zahl.AbstandZumRand(f.Ecken, p) < 50) return false;
+                    foreach (var f in boden.Fuellungen) if (Zahl.Enthaelt(f.Ecken, p) || Zahl.AbstandZumRand(f.Ecken, p) < 50) return false;
+                    return true;
+                }
+                var um = Rahmen.Um([a, b]).Weiter(90_000);
+                for (int x = um.X0; x <= um.X1; x += 3_700)
+                    for (int y = um.Y0; y <= um.Y1; y += 3_700)
+                    {
+                        P p = new(x, y);
+                        if (!Frei(p)) continue;
+                        int natur = karte.Natur(p), h = boden.Aussen(p);
+                        if (natur >= 0) { strand++; if (h < natur || boden.Hoehe(p) < natur) schnitte++; }
+                        foreach (P q in new[] { p + new P(1_000, 0), p + new P(0, 1_000) })
+                            if (Frei(q) && Frei(new P((p.X + q.X) / 2, (p.Y + q.Y) / 2)) && Math.Abs(boden.Aussen(q) - h) > 600) spruenge++;
+                    }
+            }
+            Soll(gebaut > 150 && strand > 50_000, $"Küste: Nur {gebaut} Mauern und {strand} Stellen an Land, die Probe prüft zu wenig");
+            Soll(schnitte == 0, $"Küste: An {schnitte} Stellen neben einer Mauer ist Strand oder Land abgegraben");
+            Soll(spruenge == 0, $"Küste: Neben einer Mauer springt das Gelände an {spruenge} Stellen");
+            kueste = $"{gebaut} zufällige Mauern am Ufer mit {strand} Stellen an Land daneben, keine abgegraben";
+        }
+
         // Ein Lager, das größer gezogen wird: Was steht, bleibt stehen, Neues kommt hinten dazu (R21, Regel 21)
         foreach (var art in new[] { Rechteckart.Containerlager, Rechteckart.Parkplatz })
         {
@@ -261,7 +302,7 @@ internal static class Szenen
                 plaetze = teile.Plaetze;
             }
         }
-        Console.WriteLine($"szenen: Leons vier Szenen nachgerechnet, Lager beim Größerziehen geprüft, {_fehler} Fehler");
+        Console.WriteLine($"szenen: Leons vier Szenen nachgerechnet, Lager beim Größerziehen geprüft, {kueste}, {_fehler} Fehler");
         return _fehler;
     }
 }
