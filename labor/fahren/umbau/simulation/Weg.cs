@@ -84,29 +84,13 @@ public sealed class Wegbauer(int zellen)
     private void Rueckwaerts(Fahrzeugart art, Strecke s, Halteplatz platz)
     {
         // Hinaus abfahren und umdrehen
-        int ab = _fein.Count;
+        var vorher = _fein.ToArray();
+        _fein.Clear();
         if (art.Nummer == Fahrzeugart.Zug) Fahre(art, platz.Lage(art), s.Von, Vor);
         Fahre(art, s.Von, s.Nach, s.Stuecke);
-        _fein.Reverse(ab, _fein.Count - ab);
-        for (int i = ab; i < _fein.Count; i++) _fein[i] = _fein[i] with { Zurueck = true };
-        if (ab > 0) _fein.RemoveAt(ab);
-    }
-
-    /// <summary>Unterwegs auf eine neue Linie: bis zum Schritt „ab“ wie bisher, danach die neuen Stücke.</summary>
-    public Weg Anders(Flaeche f, Fahrzeugart art, Weg alt, int ab, Lage nach, IReadOnlyList<Stueck> stuecke)
-    {
-        _fein.Clear();
-        Fahre(art, alt.Lagen[ab], nach, stuecke);
-        // Der alte Teil kommt aus seinen Meterpunkten zurück
-        var neu = new List<(Lage, int, bool)>(_fein);
-        _fein.Clear();
-        for (int s = 0; s < ab; s++)
-        {
-            int l = alt.SchrittLaenge(s), dreh = Math.Abs(Zahl.Diff(alt.Lagen[s + 1].Richtung, alt.Lagen[s].Richtung)), radius = dreh < 20 ? int.MaxValue : (int)(l * Zahl.JeBogenTausend / 1000 / dreh);
-            for (int i = 0; i < 10; i++) _fein.Add((alt.Bei(s, l * i / 10), radius, alt.Zurueck[s]));
-        }
-        _fein.AddRange(neu);
-        return Fertig(f, art, alt, ab);
+        _fein.Reverse();
+        for (int i = 0; i < _fein.Count; i++) _fein[i] = _fein[i] with { Zurueck = true };
+        if (vorher.Length > 0) { _fein.RemoveAt(0); _fein.InsertRange(0, vorher); }
     }
 
     private void Fahre(Fahrzeugart art, in Lage von, in Lage nach, IReadOnlyList<Stueck> stuecke)
@@ -148,7 +132,7 @@ public sealed class Wegbauer(int zellen)
         }
     }
 
-    private Weg Fertig(Flaeche flaeche, Fahrzeugart art, Weg? alt = null, int bisher = 0)
+    private Weg Fertig(Flaeche flaeche, Fahrzeugart art)
     {
         // 3. Auf Meter bringen
         const int je = Weg.Schritt / Fein;
@@ -169,8 +153,6 @@ public sealed class Wegbauer(int zellen)
             if (_fein[p].Zurueck || i < schritte && zurueck[i]) k = Math.Min(k, 2);
             stufe[i] = (byte)Math.Max(1, k);
             if (i == 0 || i == schritte) stufe[i] = 0;
-            // Was schon verabredet ist, bleibt erlaubt, auch wenn daneben inzwischen etwas Neues steht
-            if (alt != null && i < bisher) stufe[i] = alt.Stufe[i];
         }
         for (int i = 1; i < schritte; i++) if (zurueck[i] != zurueck[i - 1]) stufe[i] = 0;
 

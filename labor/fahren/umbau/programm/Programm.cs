@@ -19,6 +19,10 @@ internal static class Programm
         {
             case "sauber": return Sauber();
             case "netz": Netzprobe(a.Skip(1).ToArray()); return 0;
+            // Fläche, Umbauten, Startwert, Kerne
+            case "umbau": return Laufen.Laufe(new Auftrag(a[1], Auftrag.Ueblich(a[1]), a.Length > 3 ? long.Parse(a[3]) : 1) { Kerne = a.Length > 4 && int.TryParse(a[4], out int k) ? k : Mehrkern.Ueblich }, int.Parse(a[2]), 0, a.Contains("lagebild"));
+            // Fläche, Fahrzeuge, Stunden, Startwert
+            case "lauf": return Laufen.Laufe(new Auftrag(a[1], int.Parse(a[2]), a.Length > 4 ? long.Parse(a[4]) : 1), 0, double.Parse(a[3]), a.Contains("lagebild"));
             case "bauzeit": Bauzeit.Miss(a[1], int.Parse(a[2]), a.Length > 3 ? int.Parse(a[3]) : Mehrkern.Ueblich, a.Contains("vergleich")); return 0;
             default: Console.WriteLine("Aufruf: siehe ERGEBNIS.md"); return 2;
         }

@@ -15,9 +15,9 @@ public sealed class Strecke
     public required int Kosten { get; init; }
     /// <summary>Was die grobe Schätzung für diese Strecke sagte. Sagt sie nach einem Abriss dasselbe, braucht niemand neu zu suchen.</summary>
     public int Schaetzung { get; init; }
-    /// <summary>Wonach gesucht wurde. Ohne UmPlaetze führt sie über Halteplätze, die dann frei sein müssen.</summary>
+    /// <summary>Wonach gesucht wurde. Über Stufe 0 führt sie über Halteplätze, die dann frei sein müssen.</summary>
     public required Regel Regel { get; init; }
-    public bool UeberPlaetze => !Regel.UmPlaetze;
+    public bool UeberPlaetze => Regel.Stufe > 0;
     public required Menge Beruehrt { get; init; }
     public Strecke Mit(in Menge beruehrt) => new() { Stuecke = Stuecke, Von = Von, Nach = Nach, Rueckwaerts = Rueckwaerts, Laenge = Laenge, Kosten = Kosten, Schaetzung = Schaetzung, Regel = Regel, Beruehrt = beruehrt, Kasten = Kasten };
     /// <summary>Umgebung des Wegs samt Fahrzeug: Nur was hier gebaut wird, kann ihn stören.</summary>
@@ -31,6 +31,14 @@ public sealed class Route
     public required int Kosten { get; init; }
     /// <summary>Halteplätze, die der Weg berührt, auch Anfang und Ziel.</summary>
     public required Menge Beruehrt { get; init; }
+    /// <summary>Ausgeschriebene Wege je Fahrzeugart, solange sie jemand braucht.</summary>
+    internal readonly Weg?[] Voll = new Weg?[Fahrzeugart.Anzahl];
+    internal bool Gleich(Route r)
+    {
+        if (r.Strecken.Length != Strecken.Length) return false;
+        for (int i = 0; i < Strecken.Length; i++) if (r.Strecken[i].Stuecke != Strecken[i].Stuecke) return false;
+        return true;
+    }
 }
 
 /// <summary>
@@ -49,6 +57,10 @@ public sealed class Netz
     private readonly List<(int Tor, Strecke S)>?[] _hinein = new List<(int, Strecke)>?[Menge.Groesse], _hinaus = new List<(int, Strecke)>?[Menge.Groesse];
     private readonly Dictionary<int, Strecke> _direkt = [];
     private readonly Dictionary<int, Route?[]> _routen = [];
+    private Dictionary<int, Route?[]>? _vorher;
+
+    /// <summary>Bei der Übernahme: Wege, die gleich geblieben sind, müssen nicht noch einmal ausgeschrieben werden.</summary>
+    public void Folge(Netz alt) { _vorher = alt._routen; alt._vorher = null; }
 
     /// <summary>Zähler für den Bericht: neu gerechnete, übernommene und unmögliche Strecken.</summary>
     public int Gerechnet { get; private set; }
@@ -307,21 +319,27 @@ public sealed class Netz
             long dx = z.X - v.X, dy = z.Y - v.Y, c = Zahl.Cos(v.Richtung), s = Zahl.Sin(v.Richtung);
             int laengs = (int)(dx * c + dy * s >> Zahl.Bits), quer = (int)(dy * c - dx * s >> Zahl.Bits);
             if (a.Innen && v.Richtung == z.Richtung && Math.Abs(quer) < 5 && laengs is >= -760 and < 1000) a.Ergebnis[i] = Fertig(f, art, v, z, laengs > 20 ? [new Stueck(laengs, 0, false)] : [], false, Ausnahmen(f, a, i, -1), bank);
-            else offen.Add(i);
+            else if (f.Verbunden(a.Klasse, v.X, v.Y, z.X, z.Y)) offen.Add(i);
         }
         var ziel = a.Innen ? new Tor(a.Klasse, true, 0, 0, 0) : f.Werk(a.Zieltor / 256)!.Tore[a.Zieltor % 256];
         var anfahrt = a.Innen && a.Werk.Art == Werkart.Parkplatz && a.Zielplatz >= 0 || ziel.Platz >= 0 && f.Platz(ziel.Platz).Art == Platzart.Stellplatz ? Anfahrt.Schraeg : ziel.Spur ? Anfahrt.Spur : Anfahrt.Frei;
-        // Zuerst um alle Plätze herum, sonst über sie hinweg: Dann müssen sie frei sein, wenn jemand vorbeiwill
+        // Zuerst um alle Plätze herum, sonst über sie hinweg: Dann müssen sie frei sein, wenn jemand vorbeiwill.
+        // Stammplätze sind fast immer besetzt, über sie geht es nur, wenn gar nichts anderes bleibt.
         int umsonst = 0;
-        for (int stufe = 0; stufe < 2 && offen.Count > 0; stufe++)
+        Menge ausserHeimen = default;
+        bool heime = false;
+        foreach (var p in f.Alle) if (p.Art == Platzart.Staplerheim || p.Art == Platzart.Stellplatz && p.Nimmt(Fahrzeugart.Autonom)) heime = true; else ausserHeimen.Setze(p.Nummer);
+        for (int stufe = 0; stufe < 3 && offen.Count > 0; stufe++)
         {
+            if (stufe == 1 && !heime) continue;
             var regeln = new Regel[offen.Count];
-            var alle = new Regel(stufe == 0);
+            var alle = new Regel(stufe);
             var lagen = new Lage[offen.Count];
             for (int i = 0; i < lagen.Length; i++)
             {
                 lagen[i] = a.Lagen[offen[i]];
-                regeln[i] = stufe == 0 ? Ausnahmen(f, a, offen[i], ziel.Platz) : alle;
+                regeln[i] = stufe < 2 ? Ausnahmen(f, a, offen[i], ziel.Platz) : alle;
+                if (stufe == 1) { var auch = regeln[i].Ohne; auch.Vereinige(ausserHeimen); regeln[i] = regeln[i] with { Stufe = 1, Ohne = auch }; }
                 var (o, d) = (alle.Ohne, alle.Dicht);
                 o.Vereinige(regeln[i].Ohne);
                 d.Vereinige(regeln[i].Dicht);
@@ -338,7 +356,7 @@ public sealed class Netz
                 int i = offen[q];
                 su.Stelle(art, regeln[q]);
                 // Wird es durch den Abriss nicht kürzer, bleibt alles beim Alten
-                if (a.Bisher[i] is { } b && b.UeberPlaetze == (stufe == 1) && su.Rest(lagen[q].X, lagen[q].Y, lagen[q].Richtung) >= b.Schaetzung - b.Schaetzung / 50 - 1000) { a.Ergebnis[i] = b; continue; }
+                if (a.Bisher[i] is { } b && b.Regel.Stufe == stufe && su.Rest(lagen[q].X, lagen[q].Y, lagen[q].Richtung) >= b.Schaetzung - b.Schaetzung / 50 - 1000) { a.Ergebnis[i] = b; continue; }
                 // Kommt keiner von mehreren Seiten an, ist das Ziel zugebaut
                 var st = umsonst >= 3 || !su.Passt(a.Lagen[i].X, a.Lagen[i].Y, a.Lagen[i].Richtung, a.Lagen[i].Hinten) ? null : su.Von(a.Lagen[i], Grenze, umsonst > 0 ? 4000 : 14_000);
                 if (st == null) { offen[uebrig++] = i; if (su.Aufgegeben && umsonst >= 0) umsonst++; continue; }
@@ -372,7 +390,7 @@ public sealed class Netz
             if (a.Werk.Hintereinander) foreach (var p in a.Werk.Plaetze) ohne.Setze(p.Nummer);
         }
         else if (f.Werk(a.Starts[stelle] / 256)!.Tore[a.Starts[stelle] % 256] is { Platz: >= 0 } start) Eigen(start.Platz);
-        return new Regel(true, ohne, dicht);
+        return new Regel(0, ohne, dicht);
     }
 
     private static Strecke Fertig(Flaeche f, Fahrzeugart a, in Lage von, in Lage nach, List<Stueck> stuecke, bool rueckwaerts, Regel regel, Werkbank bank, int schaetzung = 0)
@@ -435,7 +453,12 @@ public sealed class Netz
     public Route? Hole(int von, int nach, int variante)
     {
         int s = von * Menge.Groesse + nach;
-        if (!_routen.TryGetValue(s, out var r)) _routen[s] = r = Setze(von, nach);
+        if (!_routen.TryGetValue(s, out var r)) 
+        {
+            _routen[s] = r = Setze(von, nach);
+            if (_vorher != null && _vorher.TryGetValue(s, out var alt))
+                foreach (var neu in r) foreach (var a in alt) if (neu != null && a != null && neu.Gleich(a)) Array.Copy(a.Voll, neu.Voll, neu.Voll.Length);
+        }
         return r[variante];
     }
 

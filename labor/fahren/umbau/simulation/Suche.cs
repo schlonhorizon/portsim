@@ -27,10 +27,14 @@ public sealed class Werkbank
 }
 
 /// <summary>Was bei einer Suche im Weg ist.</summary>
-/// <param name="UmPlaetze">Um alle Halteplätze herum? Sonst nur um feste Hindernisse.</param>
 /// <param name="Ohne">Plätze, die nicht zählen, etwa Start und Ziel.</param>
 /// <param name="Dicht">Plätze, an die man dicht heran darf: Der Reach Stacker steht vor dem Lkw, den er bedient.</param>
-public readonly record struct Regel(bool UmPlaetze, Menge Ohne = default, Menge Dicht = default, int Streuung = 0);
+/// <param name="Stufe">0 um alle Plätze herum, 1 nur um Stammplätze herum, 2 über alles hinweg.</param>
+public readonly record struct Regel(int Stufe, Menge Ohne = default, Menge Dicht = default, int Streuung = 0)
+{
+    /// <summary>Um Halteplätze herum? Sonst nur um feste Hindernisse.</summary>
+    public bool UmPlaetze => Stufe < 2;
+}
 
 /// <summary>Wie das Ziel angefahren wird: gewöhnlich, schräg in eine Parklücke, tief in eine enge Spur hinein.</summary>
 public enum Anfahrt { Frei, Schraeg, Spur }
@@ -105,7 +109,7 @@ public sealed class Suche(Flaeche f, Werkbank b)
         Stelle(a, regel);
         Anlaeufe();
         b.Felder++;
-        int s2 = Spalten2, z2 = Zeilen2, gs = f.GrobSpalten, mindestens = a.Klasse == Fahrzeugart.KlasseStapler ? 2700 : 2000;
+        int s2 = Spalten2, z2 = Zeilen2, gs = f.GrobSpalten, mindestens = Flaeche.Mindestens(a.Klasse);
         if (b.Feld.Length < s2 * z2 * 16) { b.Feld = new ushort[s2 * z2 * 16]; b.Sperre2 = new int[s2 * z2]; }
         var d = b.Feld;
         Array.Fill(d, Nie, 0, s2 * z2 * 16);
@@ -375,7 +379,13 @@ public sealed class Suche(Flaeche f, Werkbank b)
                 Neu(x, y, r, h, b.G[k] + kosten, k, m, rest);
             }
         }
-        if (besterSchluss == null) { b.Vergeblich++; return null; }
+        if (besterSchluss == null)
+        {
+            // Ein großes abgeschlossenes Gebiet zählt wie aufgegeben: Dem Nächsten ginge es genauso
+            Aufgegeben |= zaehler > 2000;
+            b.Vergeblich++;
+            return null;
+        }
         var stuecke = new List<Stueck>();
         for (int k = besterKnoten; b.Vor[k] >= 0; k = b.Vor[k]) stuecke.Add(Bewegung(a, b.Art[k]));
         stuecke.Reverse();

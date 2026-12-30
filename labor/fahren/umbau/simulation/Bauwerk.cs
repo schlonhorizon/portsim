@@ -112,6 +112,9 @@ public sealed class Bauwerk
     public bool VomKran { get; init; } = true;
     public bool VonDraussen { get; init; } = true;
 
+    /// <summary>Dasselbe noch einmal, verschoben und gedreht. Damit lässt sich Abgerissenes wieder hinstellen.</summary>
+    public Func<int, Func<int>, int, int, int, Bauwerk>? Nochmal { get; private set; }
+
     private int _x, _y, _w;
     private Func<int> _nummern = () => throw new InvalidOperationException();
 
@@ -170,6 +173,7 @@ public sealed class Bauwerk
             b.Gasse(v, gasse, mund, plaetze, stapel[i] > 0, stapel[i + 1] > 0);
             v += gasse;
         }
+        b.Nochmal = (n, q, dx, dy, dw) => Lager(n, q, x + dx, y + dy, winkel + dw, laenge, stapel, gasse, plaetze);
         return b;
     }
 
@@ -260,6 +264,7 @@ public sealed class Bauwerk
             b.Innen.Add(new(p, zurueck));
             b.Direkt(p, Fahrzeugart.Gespann, true, true, true);
         }
+        b.Nochmal = (n, q, dx, dy, dw) => Parkplatz(n, q, x + dx, y + dy, winkel + dw, anzahl, abstand, unten, oben);
         return b;
     }
 
@@ -291,6 +296,7 @@ public sealed class Bauwerk
         var b = new Bauwerk { Nummer = nr, Art = Werkart.Hindernis };
         b.Fest.AddRange(was);
         b.Umrisse.AddRange(was);
+        b.Nochmal = (n, q, dx, dy, dw) => Hindernis(n, Array.ConvertAll(was, r => r with { X = r.X + dx, Y = r.Y + dy, Winkel = r.Winkel + dw }));
         return b;
     }
 
@@ -315,6 +321,7 @@ public sealed class Bauwerk
             b.Innen.Add(new(rein, p));
             b.Innen.Add(new(p, raus));
         }
+        b.Nochmal = (n, q, dx, dy, dw) => Portalblock(n, q, x + dx, y + dy, winkel + dw, laenge, ladespur, plaetze, andersherum, vomKran);
         return b;
     }
 

@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Portsim.Umbauversuch.Programm;
@@ -15,6 +18,34 @@ internal sealed class Mehrkern(int kerne) : ILaeufer
     public void Alle(int anzahl, Action<int, Werkbank> tu)
     {
         if (anzahl == 0) return;
-        Parallel.For(0, anzahl, new ParallelOptions { MaxDegreeOfParallelism = kerne }, () => _frei.TryTake(out var b) ? b : new Werkbank(), (i, _, b) => { tu(i, b); return b; }, b => _frei.Add(b));
+        Parallel.For(0, anzahl, new ParallelOptions { MaxDegreeOfParallelism = kerne }, () =>
+        {
+            // Die Simulation geht vor
+            if (Thread.CurrentThread.IsThreadPoolThread && Thread.CurrentThread.Priority == ThreadPriority.Normal) Thread.CurrentThread.Priority = ThreadPriority.BelowNormal;
+            return _frei.TryTake(out var b) ? b : new Werkbank();
+        }, (i, _, b) => { tu(i, b); return b; }, b => { _frei.Add(b); if (Thread.CurrentThread.Priority == ThreadPriority.BelowNormal) Thread.CurrentThread.Priority = ThreadPriority.Normal; });
+    }
+}
+
+/// <summary>Rechnet auf einem eigenen Thread und merkt sich, wie lange es dauerte.</summary>
+internal sealed class Nebenher : IHintergrund
+{
+    private Task _arbeit = Task.CompletedTask;
+    public readonly List<double> Dauer = [];
+    /// <summary>So lange stand die Simulation, weil die Wege noch nicht fertig waren.</summary>
+    public double Gewartet;
+
+    public void Starte(Action arbeit) => _arbeit = Task.Factory.StartNew(() =>
+    {
+        long t = Stopwatch.GetTimestamp();
+        arbeit();
+        Dauer.Add(Stopwatch.GetElapsedTime(t).TotalMilliseconds);
+    }, TaskCreationOptions.LongRunning);
+
+    public void Warte()
+    {
+        long t = Stopwatch.GetTimestamp();
+        _arbeit.GetAwaiter().GetResult();
+        Gewartet += Stopwatch.GetElapsedTime(t).TotalMilliseconds;
     }
 }

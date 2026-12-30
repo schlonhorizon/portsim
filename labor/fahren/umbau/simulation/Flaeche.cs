@@ -46,6 +46,9 @@ public sealed class Flaeche
     /// <summary>Dasselbe auf Feldern von 2 m, jeweils die freieste Stelle.</summary>
     public ushort[] Frei2 { get; private set; } = [];
     public ushort[] FreiPlatz2 { get; private set; } = [];
+    /// <summary>Zusammenhängende Gebiete auf den Feldern von 2 m, einmal für Lkw und einmal für die breiteren Reach Stacker. Von einem zum anderen führt kein Weg.</summary>
+    public ushort[][] Gebiete { get; private set; } = [];
+
     /// <summary>Aufschlag in Prozent je Quadratmeter und Fahrtrichtung in Achteln. Hier steckt „rechts fahren“.</summary>
     public byte[] Aufschlag { get; private set; } = [];
     public bool[] Langsam { get; private set; } = [];
@@ -106,6 +109,7 @@ public sealed class Flaeche
         f.Ordne();
         foreach (var w in f.Werke) f.Eintragen(w);
         f.Miss(0, 0, f.Spalten - 1, f.Zeilen - 1, l);
+        f.Teile(l);
         return f;
     }
 
@@ -136,6 +140,7 @@ public sealed class Flaeche
             var (x0, y0, x1, y1) = Kasten(w);
             f.Miss(f.Spalte(x0 - Weit), f.Zeile(y0 - Weit), f.Spalte(x1 + Weit), f.Zeile(y1 + Weit), l);
         }
+        f.Teile(l);
         return f;
     }
 
@@ -272,6 +277,51 @@ public sealed class Flaeche
         int n = 0;
         for (int i = 0; i < liste.Count; i++) if (i == 0 || liste[i] != liste[i - 1]) liste[n++] = liste[i];
         liste.RemoveRange(n, liste.Count - n);
+    }
+
+    // ---------------------------------------------------------------- Gebiete
+
+    /// <summary>So viel Luft braucht die Mitte eines Fahrzeugs mindestens.</summary>
+    public static int Mindestens(int klasse) => klasse == Fahrzeugart.KlasseStapler ? 2700 : 2000;
+
+    private void Teile(ILaeufer l)
+    {
+        Gebiete = new ushort[2][];
+        l.Alle(2, (i, _) =>
+        {
+            var (frei, luft) = (Frei2, Mindestens(i));
+            int s2 = Spalten / 4;
+            var g = new ushort[frei.Length];
+            var offen = new Stack<int>();
+            ushort nr = 0;
+            for (int a = 0; a < g.Length; a++)
+            {
+                if (g[a] != 0 || frei[a] < luft) continue;
+                g[a] = ++nr;
+                offen.Push(a);
+                while (offen.TryPop(out int c))
+                {
+                    int s = c % s2;
+                    for (int dz = -1; dz <= 1; dz++)
+                        for (int ds = -1; ds <= 1; ds++)
+                        {
+                            int d = c + dz * s2 + ds;
+                            if (d < 0 || d >= g.Length || s + ds < 0 || s + ds >= s2 || g[d] != 0 || frei[d] < luft) continue;
+                            g[d] = nr;
+                            offen.Push(d);
+                        }
+                }
+            }
+            Gebiete[i] = g;
+        });
+    }
+
+    /// <summary>Liegen zwei Punkte im selben Gebiet? Falsch heißt sicher: Da kommt niemand hin.</summary>
+    public bool Verbunden(int klasse, int x0, int y0, int x1, int y1)
+    {
+        var g = Gebiete[klasse == Fahrzeugart.KlasseStapler ? 1 : 0];
+        int a = g[(y0 + Rand) / 2000 * (Spalten / 4) + (x0 + Rand) / 2000], b = g[(y1 + Rand) / 2000 * (Spalten / 4) + (x1 + Rand) / 2000];
+        return a == 0 || b == 0 || a == b;
     }
 
     // ---------------------------------------------------------------- Messen
