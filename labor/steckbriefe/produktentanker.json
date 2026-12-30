@@ -1,0 +1,219 @@
+{
+  "id": "produktentanker",
+  "art": "schiff",
+  "vorbild": "Stena IMOIIMAX MR2 Produktentanker (50.000 dwt, konkretes Einzelschiff: Stena Immaculate, IMO 9693018, Baujahr 2017, Guangzhou Shipyard International)",
+  "masse": {
+    "laenge": {
+      "wert": 183.2,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018 (Length 183,20 m overall; bestätigt durch Stena Bulk Pressemitteilung https://news.cision.com/stena-bulk/r/imoiimax---a-new-vessel-concept-focusing-on-flexibility,c9714493: 183 metres)"
+    },
+    "laenge_lpp": {
+      "wert": 178.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018 (Length 178,50 m between perpendiculars)"
+    },
+    "breite": {
+      "wert": 32.26,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018 (Breadth 32,26 m; Stena Bulk Pressemitteilung: 32 metres, alte Panamax-Breite)"
+    },
+    "seitenhoehe": {
+      "wert": 18.2,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018 (Depth 18,20 m moulded)"
+    },
+    "tiefgang_voll": {
+      "wert": 12.9,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018 (Summer Draught 12,90 m)"
+    },
+    "tiefgang_leer": {
+      "wert": 6.45,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "50 % des vollen Tiefgangs (12,90 m × 0,50 = 6,45 m) nach PIANC-Regelwerk für Tanker in Ballast aus R16 Abschnitt 1 & 3 (Q1)"
+    },
+    "tragfaehigkeit_dwt": {
+      "wert": 49729,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018 (Summer DWT 49.729,2 t; Stena Bulk Nominalklasse 50.000 DWT MR2)"
+    },
+    "brz": {
+      "wert": 29851,
+      "einheit": "BRZ",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018 (GT 29.851, NT 14.204)"
+    },
+    "anzahl_ladetanks": {
+      "wert": 18,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://news.cision.com/stena-bulk/r/imoiimax---a-new-vessel-concept-focusing-on-flexibility,c9714493 (18 Tanks à max. 3.000 m³) und https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018 (16 cargo tanks + 2 slop tanks, 18 Deepwell-Ladetankpumpen)"
+    },
+    "tankvolumen_ladung": {
+      "wert": 46572,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018 (Cargo tank capacity = 46.572 m³ in den 16 Haupt-Ladetanks zzgl. 2 Sloptanks)"
+    },
+    "pumpleistung_je_tank": {
+      "wert": 375,
+      "einheit": "m³/h",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018 (18 Deepwell cargo pumps each 375 m³/h)"
+    },
+    "motorleistung": {
+      "wert": 7201,
+      "einheit": "kW",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018 (MAN-B&W/Dalian 6S50ME-B9 Zweitakt-6-Zylinder-Diesel, 7.201 kW bei 117,0 U/min; 4 × 1.000 kW Generatoren)"
+    },
+    "tempo_max": {
+      "wert": 14.5,
+      "einheit": "kn",
+      "art": "belegt",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018 (Speed 14,5 knots)"
+    }
+  },
+  "silhouette": [
+    "Langes, völlig flaches Tankdeck (183,2 m × 32,26 m) ohne jede Ladeluke, stattdessen dicht überzogen von silbernen/grauen Längs- und Querrohrleitungen, Druckentlastungsrohren (P/V-Ventilen) und Mannloch-Domen der 18 Einzeltanks",
+    "Erhöhte zentrale Laufbrücke (Catwalk) mit Geländern über die gesamte Tankdecklänge vom Deckshaus nach vorn zum Backdeck",
+    "Markante Übergabestation (Manifold) genau mittschiffs mit beidseitigen Flanschbatterien, Tropfwannen und einem zentral stehenden Schlauchkran (Hose Handling Crane) direkt daneben",
+    "Aerodynamisch vorn angeschrägtes, weißes Achterschiff-Deckshaus (Typmerkmal der IMOIIMAX-Klasse) mit durchgehender Brücke, großen seitlichen Nocken und auffälligem „NO SMOKING“-Schild an der Stirnwand",
+    "Starker Tiefgangsunterschied zwischen voller Ladung (12,90 m, Deck sehr niedrig über Wasser) und Ballastfahrt (6,45 m, hoher roter Unterwasser-Freibord und Wulstbug sichtbar)"
+  ],
+  "bauteile": [
+    {
+      "name": "doppelhullen_rumpf",
+      "beschreibung": "Doppelhüllen-Tankerrumpf aus Stahl (183,20 m lang, 32,26 m breit, 18,20 m Seitenhöhe) mit Wulstbug, kurzem Backdeck vorn (Ankerwinden, Vormast), Spiegelheck und 18 getrennten, vollständig beschichteten Ladetanks (16 Haupt- + 2 Sloptanks) mit integrierten Tiefbrunnen-Ladetankpumpen (Deepwell Pumps)",
+      "beweglich": "nein",
+      "grenzen": "starr (Tiefgang im Spiel variabel zwischen 6,45 m leer und 12,90 m voll)"
+    },
+    {
+      "name": "rohrleitungsnetz_und_catwalk",
+      "beschreibung": "Dichtes Netz aus rostfreien bzw. lackierten Lade-, Gaspendel-, Inertgas- und Tankreinigungs-Rohrleitungen über das gesamte flache Hauptdeck, begleitet von einem mittig erhöhten Gitterrost-Laufsteg (Catwalk) mit Handläufen, regelmäßigen Tankdom-Deckeln, P/V-Entlüftungsrohren und Schaumlösch-Monitoren",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "manifold_und_schlauchkran",
+      "beschreibung": "Zentrale Lade-/Lösch-Übergabestation (Manifold) mittschiffs mit quer über das Deck laufenden Rohrsammlern, Flanschanschlüssen samt Auffangwannen (Drip Trays) an Backbord und Steuerbord sowie einem mittig stehenden, drehbaren elektrohydraulischen Schlauchkran (Hose Handling Crane) mit Gitter-/Kastenausleger und kleiner Bedienplattform/Kanzel zum Anschließen der landseitigen Verladearme",
+      "beweglich": "Schlauchkran dreht um Hochachse und wippt den Ausleger",
+      "grenzen": "Schwenkbereich 360°, Ausleger-Wippwinkel ca. 0 bis 75 Grad"
+    },
+    {
+      "name": "deckshaus_und_bruecke",
+      "beschreibung": "Aerodynamisch geformtes, weißes Achterschiff-Deckshaus über dem Maschinenraum mit fünf bis sechs Wohndecks, außenliegenden Treppen und Geländern, weit auskragender Kommandobrücke, Radarmast auf dem Peildeck und markantem „NO SMOKING / SAFETY FIRST“-Warnschild an der vorderen Deckshaus-Stirnwand",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "schornstein_und_rettungsboot",
+      "beschreibung": "Schornstein mit Reedereifarben hinter dem Deckshaus, ein signalorangefarbenes Freifall-Rettungsboot auf schräger Ablaufbahn am Spiegelheck (plus Bereitschaftsboot in seitlichem Davit) sowie ein kleiner Proviantkran achtern hinter dem Deckshaus",
+      "beweglich": "nein (im Normalbetrieb)",
+      "grenzen": "starr"
+    },
+    {
+      "name": "propeller_und_ruder",
+      "beschreibung": "Ein einzelner Festpropeller mit Energie-Rückgewinnungs-Nabenflosse (Hub Vortex Absorbing Fin laut Stena Bulk) und dahinterliegendes Ruderblatt",
+      "beweglich": "Propeller dreht, Ruder schwenkt um Hochachse",
+      "grenzen": "Ruder ca. -35 bis +35 Grad"
+    },
+    {
+      "name": "beleuchtung_und_signalisierung",
+      "beschreibung": "Navigationslichter (Backbord rot und Steuerbord grün an den Brückennocken, Topplichter am Vormast und Hauptmast, weißes Hecklicht), rotes Rundum-Gefahrgutlicht am Mast während des Umschlags sowie explosionsgeschützte (Ex) Decks- und Arbeitsscheinwerfer an der Deckshaus-Vorderwand, entlang des Catwalks und über der Manifold-Übergabestation",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    }
+  ],
+  "pflichtpunkte": [
+    "wasserlinie_voll",
+    "wasserlinie_leer",
+    "manifold_anschluss_bb",
+    "manifold_anschluss_stb",
+    "schlauchkran_sockel",
+    "schlauchkran_haken",
+    "poller_bug_bb",
+    "poller_bug_stb",
+    "poller_heck_bb",
+    "poller_heck_stb",
+    "gangway_bb",
+    "gangway_stb",
+    "positionslicht_bb_rot",
+    "positionslicht_stb_gruen",
+    "topplicht_vorn",
+    "topplicht_hinten",
+    "hecklicht_weiss",
+    "gefahrgut_warnlicht_rot",
+    "arbeitsscheinwerfer_manifold"
+  ],
+  "farben": "Rumpf über Wasser typisch Tiefschwarz (RAL 9005), Dunkelblau oder Signalrot (Stena Bulk charakteristisches Rot/Schwarz mit weißem Schriftzug) als eigene Farbfläche; Unterwasserschiff Oxidrot/Rotbraun; Hauptdeck typisch Dunkelgrün, Graugrün oder Oxidrot mit silbermetallischen/grauen Rohrleitungen und roten Feuerlöschleitungen; Deckshaus, Masten und Schlauchkran Weiß (RAL 9010); Freifall-Rettungsboot Signalorange (RAL 2009); gelb-schwarze Sicherheitsmarkierungen an der Manifold-Auffangwanne",
+  "varianten": [
+    "Kleiner Küsten-/Chemikalientanker (ca. 5.000–10.000 dwt, 108–125 m × 18–20 m × 7–8 m Tiefgang) für kleine Tanklager und Chemie-Terminals",
+    "Größerer LR2-/Aframax-Produktentanker (ca. 110.000–125.000 dwt, 250–274 m × 44 m × 15–16 m Tiefgang) für große Raffinerie-Piers",
+    "Rohöl-Supertanker VLCC (300.000 dwt, 339 m × 61 m × 24 m Tiefgang) als ferne Tiefwasser-Großklasse aus R16",
+    "Bunkertanker (Binnenschiff oder kleines Hafenschiff, ca. 60–85 m) zur Schiff-zu-Schiff-Betankung im Hafenbecken"
+  ],
+  "ansichten": [
+    {
+      "blick": "schraeg_seite_stena_immaculate",
+      "link": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018"
+    },
+    {
+      "blick": "fotosammlung_stena_immaculate",
+      "link": "https://commons.wikimedia.org/wiki/Category:Stena_Immaculate_(ship,_2017)"
+    },
+    {
+      "blick": "fotosammlung_imoiimax_klasse",
+      "link": "https://commons.wikimedia.org/wiki/Category:IMOIIMAX_class_tankers"
+    },
+    {
+      "blick": "reederei_konzeptbeschreibung",
+      "link": "https://news.cision.com/stena-bulk/r/imoiimax---a-new-vessel-concept-focusing-on-flexibility,c9714493"
+    }
+  ],
+  "fehlt": [
+    "Exakte Gesamthöhe Kiel bis Mastspitze (Air Draft) der Stena Immaculate fehlt in den frei zugänglichen Schiffsregistern (MR2-Produktentanker dieser Klasse liegen typisch bei ca. 44–48 m ab Kiel)",
+    "Exakte Traglast und Ausladung des mittschiffs stehenden Schlauchkrans (Hose Handling Crane; Standard bei 50.000-dwt-MR2-Tankern ist 1 × 10 t)",
+    "Exakte Länge und Deckszahl des Achterschiff-Deckshauses sowie exakte Position der Manifold-Station in Metern ab Bug/Heck; maßstäblicher Generalplan nicht frei im Netz verfügbar"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 183.2 m (Lpp 178.5 m), breite = 32.26 m",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (Seite direkt geöffnet: Length 183,20 m overall / 178,50 m Lpp, Breadth 32,26 m; Stena Pressemitteilung bestätigt 183 m × 32 m)"
+    },
+    {
+      "wert": "seitenhoehe = 18.2 m, tiefgang_voll = 12.9 m",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (Seite direkt geöffnet: Depth 18,20 m moulded, Summer Draught 12,90 m)"
+    },
+    {
+      "wert": "tragfaehigkeit_dwt = 49729 t, brz = 29851",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (Seite direkt geöffnet: Summer DWT 49.729,2 t, GT 29.851)"
+    },
+    {
+      "wert": "anzahl_ladetanks = 18 (16 cargo + 2 slop), tankvolumen_ladung = 46572 m³, pumpleistung_je_tank = 375 m³/h",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (Seite direkt geöffnet: 16 cargo tanks 46.572 m³, 2 slop tanks, 18 Deepwell pumps each 375 m³/h; Stena Cision bestätigt 18 Tanks à max. 3.000 m³)"
+    },
+    {
+      "wert": "motorleistung = 7201 kW, tempo_max = 14.5 kn",
+      "quelle": "https://www.scheepvaartwest.be/CMS/index.php/tankers/10748-stena-immaculate-imo-9693018",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (Seite direkt geöffnet: MAN-B&W/Dalian 6S50ME-B9 7.201 kW, Speed 14,5 kn)"
+    }
+  ]
+}
