@@ -18,11 +18,11 @@ void fragment() {
 	float fern = smoothstep(0.008, 0.022, w);
 	// schräg gesehen decken die hochkant stehenden Stäbe viel mehr ab
 	float schraeg = 1.0 - abs(dot(NORMAL, VIEW));
-	ALPHA = mix(dicht, mix(0.35, 0.95, schraeg), fern);
+	ALPHA = mix(dicht, mix(0.42, 0.80, schraeg), fern);
 	ALPHA_ANTIALIASING_EDGE = 0.4;
 	ALPHA_TEXTURE_COORDINATE = p * 400.0;
 	ALPHA_SCISSOR_THRESHOLD = 0.4;
-	ALBEDO = pow(COLOR.rgb, vec3(2.2)) * 0.6;
-	METALLIC = 0.5;
+	ALBEDO = pow(COLOR.rgb, vec3(2.2)) * 0.95;
+	METALLIC = 0.0;
 	ROUGHNESS = 0.6;
 }

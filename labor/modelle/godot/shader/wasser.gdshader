@@ -66,7 +66,7 @@ void fragment() {
 	vec2 versatz = (VIEW_MATRIX * vec4(nw - vec3(0.0, 1.0, 0.0), 0.0)).xy;
 	b0.y = 1.0 - b0.y;
 	b0 += vec2(versatz.x, -versatz.y) * vec2(0.40, 0.95);
-	float hoch = sqrt(streu) * 1.15 + 0.0035, breit = sqrt(streu) * 0.16 + 0.0006;
+	float hoch = sqrt(streu) * 1.15 + 0.0065, breit = sqrt(streu) * 0.16 + 0.0022;
 	vec3 bild = vec3(0.0);
 	float summe = 0.0;
 	for (int i = -5; i <= 5; i++) {

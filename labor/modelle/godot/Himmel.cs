@@ -91,7 +91,7 @@ public partial class Himmel : Node3D
         _mond.Visible = Dunkelheit > 0.01f;
         _streu.LightEnergy = 0.24f * Dunkelheit;
         _streu.Visible = _wasserseite.Visible = Dunkelheit > 0.01f;
-        _wasserseite.LightEnergy = 0.42f * Dunkelheit;
+        _wasserseite.LightEnergy = 0.28f * Dunkelheit;
 
         var zenit = new Color(0.052f, 0.076f, 0.150f).Lerp(new Color(0.200f, 0.400f, 0.680f), tag);
         var rand = new Color(0.100f, 0.112f, 0.150f).Lerp(new Color(0.700f, 0.800f, 0.885f), tag);

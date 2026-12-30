@@ -344,6 +344,9 @@ public static class Bruecke
                 w.Quader(new Vector3(x, r + 0.22f, 0.42f), new Vector3(0.32f, 0.44f, 0.24f), 0);
                 w.Rohr(new(x, r + 0.30f, 0.54f), new(x, r + 0.30f, 0.98f), 0.14f, 10);
             }
+            // Leitung vom Sockel über die Schwinge bis in den Klemmkasten des Motors, zwei Schellen halten sie
+            using (w.Aus(new Color(0.03f, 0.03f, 0.032f), Stoff.Gummi, 0.3f)) w.Leitung(new Vector3[] { new(x * 0.45f, m.SockelU + 0.05f, 0.36f), new(x * 0.62f, Mathf.Lerp(y1, m.SockelU, 0.62f), 0.40f), new(x * 0.90f, y1 + 0.22f, 0.38f), new(x, y1 - 0.02f, 0.34f), new(x, r + 0.46f, 0.42f) }, 0.022f, 4);
+            using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.5f)) { w.Quader(new Vector3(x * 0.62f, Mathf.Lerp(y1, m.SockelU, 0.62f), 0.34f), new Vector3(0.10f, 0.05f, 0.16f), 0); w.Quader(new Vector3(x * 0.90f, y1 + 0.22f, 0.33f), new Vector3(0.10f, 0.05f, 0.14f), 0); w.Quader(new Vector3(x, r + 0.49f, 0.42f), new Vector3(0.16f, 0.12f, 0.16f), 0); }
         }
         // Ausgleichsträger in ein oder zwei Stufen
         void Schwinge(float x, float weit, float u, float o, float dick) =>
@@ -688,7 +691,7 @@ public static class Bruecke
             }
         }
         // Tür und Fenster hinten, dunkle Dichtungen um die Scheiben
-        using (w.Aus(new Color(0.05f, 0.06f, 0.07f), Stoff.Lack, 0.1f, 0.99f))
+        using (w.Aus(new Color(0.075f, 0.075f, 0.065f), Stoff.Leuchte, 0.1f, 0.22f))
         {
             w.Quader(kx - 0.05f, kx + 0.78f, ky + 1.15f, ky + 2.15f, z0 - 0.012f, z0, 0);
             if (nah) w.Quader(kx - 0.72f, kx - 0.22f, ky + 1.15f, ky + 2.05f, z0 - 0.022f, z0, 0);
@@ -712,6 +715,29 @@ public static class Bruecke
             using (w.Aus(Dunkel, Stoff.Matt, 0.4f)) for (int k = 0; k < 5; k++) w.Quader(new Vector3(kx - 0.25f, dach + 0.07f + k * 0.05f, z0 + 0.345f), new Vector3(0.9f, 0.02f, 0.02f), 0);
             w.Rost(new(kx - kb - 0.45f, ky + 0.05f, z0), new(kx - kb - 0.45f, ky + 0.05f, z1 - 0.9f), 0.85f, Gelb);
             using (w.Aus(Gelb, Stoff.Lack, 0.3f)) { w.Gelaender(new Vector3[] { new(kx - kb - 0.05f, ky + 0.05f, z0), new(kx - kb - 0.86f, ky + 0.05f, z0), new(kx - kb - 0.86f, ky + 0.05f, z1 - 0.9f) }, seiten: 4); if (nah) w.Leiter(new Vector3(kx - kb - 0.45f, ky + 0.05f, z0 + 0.05f), 3.4f, Vector3.Forward); }
+        }
+        if (nah)
+        {
+            // Bühne und Geländer um die Kabine, Streben zwischen den Hängern, Rammschutz mit Warnstreifen
+            w.Rost(new(kx - kb - 0.88f, ky + 0.05f, z0 - 0.45f), new(kx + kb + 0.1f, ky + 0.05f, z0 - 0.45f), 0.85f, Gelb);
+            using (w.Aus(Gelb, Stoff.Lack, 0.3f))
+            {
+                w.Gelaender(new Vector3[] { new(kx - kb - 0.86f, ky + 0.05f, z0), new(kx - kb - 0.86f, ky + 0.05f, z0 - 0.86f), new(kx + kb + 0.08f, ky + 0.05f, z0 - 0.86f), new(kx + kb + 0.08f, ky + 0.05f, z0) }, seiten: 4);
+                foreach (int s in PM) { w.Rohr(new(kx + s * 0.8f, ky + 2.45f, z0 + 0.3f), new(kx + s * 0.8f, -0.05f, z1 - 0.3f), 0.035f, 5); w.Rohr(new(kx + s * 0.8f, ky + 2.45f, z1 - 0.3f), new(kx + s * 0.8f, -0.05f, z0 + 0.3f), 0.035f, 5); }
+                foreach (int s in PM) w.Quader(kx + s * (kb + 0.02f), kx + s * (kb + 0.10f), ky + 0.86f, ky + 0.95f, z0 + 0.6f, z1 + 0.10f, 0);
+            }
+            using (w.Aus(Gelb, Stoff.Warnstreifen, 0.4f)) w.Quader(kx - kb - 0.10f, kx + kb + 0.10f, ky + 0.82f, ky + 0.99f, z1 + 0.02f, z1 + 0.10f, 0);
+            // Auf und unter dem Rahmen: Schaltschränke, Spannzylinder der Seile, Puffer, Lampenleiste
+            float seite = m.Art == Bauart.Einkasten ? m.TraegerX + 0.90f : m.TraegerX - 1.75f, hoch = m.Art == Bauart.Einkasten ? -1.20f : 0.42f;
+            foreach (int s in PM)
+            {
+                using (w.Aus(Haus, Stoff.Lack, 0.4f)) { w.Quader(s * seite - 0.28f, s * seite + 0.28f, hoch, hoch + 0.95f, -0.55f, 0.55f, 0); w.Quader(s * seite - 0.24f, s * seite + 0.24f, hoch, hoch + 0.60f, 0.75f, 1.35f, 0); }
+                using (w.Aus(Dunkel, Stoff.Matt, 0.4f)) for (int k = 0; k < 3; k++) w.Quader(s * (seite + 0.28f), s * (seite + 0.295f), hoch + 0.55f + k * 0.10f, hoch + 0.60f + k * 0.10f, -0.42f, 0.42f, 0);
+                using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.5f)) { w.Rohr(new(s * 0.62f, -0.22f, -2.6f), new(s * 0.62f, -0.22f, -0.2f), 0.10f, 8); w.Rohr(new(s * 0.62f, -0.22f, -0.2f), new(s * 0.62f, -0.22f, 1.3f), 0.055f, 6); }
+                foreach (int e in PM) { using (w.Aus(Gelb, Stoff.Warnstreifen, 0.4f)) w.Quader(s * 1.9f - 0.35f, s * 1.9f + 0.35f, -0.16f, 0.36f, e * 2.225f, e * 2.24f, 0); }
+                using (w.Aus(new Color(0.03f, 0.03f, 0.032f), Stoff.Gummi, 0.3f)) for (int k = 0; k < 3; k++) w.Leitung(new Vector3[] { new(s * (seite - 0.1f + k * 0.09f), hoch + 0.05f, 0.5f), new(s * (seite - 0.1f + k * 0.09f), -0.30f, 0.7f), new(s * (1.0f + k * 0.08f), -0.42f, -0.6f), new(s * (0.9f + k * 0.08f), -0.20f, -2.4f) }, 0.024f, 4);
+            }
+            w.Quader(-2.1f, 2.1f, -0.42f, -0.34f, 1.86f, 1.94f, 0);
         }
         if (mittel) foreach (int s in PM) w.Scheinwerfer(new Vector3(s * 1.9f, -0.45f, 1.9f), Vector3.Down, 0.45f, 0.35f, Farben.LichtKalt, 1);
         return w;

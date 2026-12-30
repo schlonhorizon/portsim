@@ -104,7 +104,7 @@ public static class Kranteile
             using (w.Aus(Kabel, Stoff.Gummi, 0.2f)) for (int k = 0; k < 4; k++)
             {
                 float tief = durchhang * (0.80f + 0.09f * k), seit = (k - 1.5f) * 0.055f;
-                w.Leitung(Enumerable.Range(0, 11).Select(j => { float t = j / 10f, u = 2 * t - 1; return p.Lerp(q, 0.5f + 0.5f * Mathf.Sin(u * Mathf.Pi / 2) * (1 - 0.06f * k)) + quer * seit + Vector3.Down * (0.22f + tief * (1 - u * u * u * u * 0.35f - u * u * 0.65f)); }).ToList(), k == 0 ? 0.034f : 0.024f, 5);
+                w.Leitung(Enumerable.Range(0, 15).Select(j => { float t = j / 14f, u = 2 * t - 1; return p.Lerp(q, 0.5f + 0.5f * Mathf.Sin(u * Mathf.Pi / 2) * (1 - 0.06f * k)) + quer * seit + Vector3.Down * (0.22f + tief * (1 - u * u * u * u * 0.35f - u * u * 0.65f)); }).ToList(), k == 0 ? 0.034f : 0.024f, k == 0 ? 4 : 3);
             }
         }
     }
@@ -145,7 +145,7 @@ public static class Kranteile
                     float y = m.PortalU - bx * 1.25f; var (hx, hz) = Bein(y);
                     float h = Mathf.Min(bx, bz) * 0.95f;
                     Tafel(w, Wand(new Vector3(sx * R, y, sz * (H + hz + 0.002f)), sz > 0 ? 0 : 180), Nummer(m), h, bx * 0.86f);
-                    Tafel(w, Wand(new Vector3(sx * (R + hx + 0.002f), y - 0.2f, sz * H), sx * 90), Nummer(m), h, bz * 0.66f);
+                    { int nach = m.Art != Bauart.Fachwerk && sx > 0 && sz < 0 ? -1 : 1; /* außen steht dort der Aufzugmast */ Tafel(w, Wand(new Vector3(sx * (R + nach * (hx + 0.002f)), y - 0.2f, sz * H), sx * nach * 90), Nummer(m), h, bz * 0.66f); }
                     // Warnaufkleber in Augenhöhe über dem Sockel
                     float ya = m.SockelO + 1.75f; (hx, hz) = Bein(ya);
                     using (w.Aus(Gelb, Stoff.Matt, 0.2f)) w.Quader(sx * R - 0.18f, sx * R + 0.18f, ya, ya + 0.36f, sz * (H + hz), sz * (H + hz + 0.012f), 0);
@@ -263,8 +263,6 @@ public static class Kranteile
                 using (w.Aus(Farben.Stahl, Stoff.Stahl, 0.5f)) { w.Rohr(new(x, 0.03f, z), new(x, y, z), 0.035f, 8); w.Rohr(new(x, y * 0.42f, z), new(x, y * 0.62f, z), 0.075f, 8); }
                 using (w.Aus(Gelb, Stoff.Warnstreifen, 0.5f)) w.Quader(x + sx * 0.8f - 0.16f, x + sx * 0.8f + 0.16f, y - 0.75f, y + 0.02f, z - 0.10f, z + 0.10f, 0.01f);
                 using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.5f)) w.Rohr(new(x + sx * 0.8f, y - 1.15f, z), new(x + sx * 0.8f, y - 0.7f, z), 0.07f, 10);
-                // Leitungen zu den Fahrmotoren
-                using (w.Aus(Kabel, Stoff.Gummi, 0.3f)) for (int i = 0; i < 4; i++) { float a = sx * (R - 1.3f + i * 0.85f); w.Leitung(new Vector3[] { new(a, y + 0.05f, sz * (H + bz * 0.36f + 0.03f)), new(a, y - 0.5f, sz * (H + 0.75f)), new(a + sx * 0.1f, 1.2f, sz * (H + 0.72f)), new(a + sx * 0.15f, 0.72f, sz * (H + 0.70f)) }, 0.022f, 5); }
             }
         });
         w.Miss("Mast und Wetter", () =>
@@ -321,7 +319,7 @@ public static class Kranteile
             w.Schrift("OSTKAI", new Transform3D(new Basis(Vector3.Up, s > 0 ? 0 : Mathf.Pi) * new Basis(Vector3.Back, Mathf.Pi / 2), new Vector3(x, 30.2f, s * (Turm(28).A + 0.015f))), 0.72f, Haus);
             (a, _, x) = Turm(12.0f); Tafel(w, Wand(new Vector3(x, 12.0f, s * (a + 0.02f)), s > 0 ? 0 : 180), "M1", 1.05f, 1.75f);
             (a, _, x) = Turm(7.4f); Tafel(w, Wand(new Vector3(x - 0.25f, 7.5f, s * (a + 0.03f)), s > 0 ? 0 : 180), "SWL 104 t", 0.26f, 1.55f);
-            foreach (float y in new[] { 6.0f, 11.0f, 16.5f, 23.0f, 29.5f }) { (a, _, x) = Turm(y); foreach (int q in PM) Oese(w, Wand(new Vector3(x + q * 0.6f, y + 1.1f, s * a), s > 0 ? 0 : 180)); }
+            using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.4f)) foreach (float y in new[] { 6.0f, 11.0f, 16.5f, 23.0f, 29.5f }) { (a, _, x) = Turm(y); foreach (int q in PM) Oese(w, Wand(new Vector3(x + q * 0.6f, y + 1.1f, s * a), s > 0 ? 0 : 180)); }
             (a, _, x) = Turm(17.4f); Luke(w, Wand(new Vector3(x, 17.4f, s * a), s > 0 ? 0 : 180));
             // Warnstreifen am Drehkörper und am Gegengewicht
             using (w.Aus(Gelb, Stoff.Warnstreifen, 0.4f)) { w.Quader(-8.8f, -7.4f, 3.23f, 3.35f, s * 2.95f, s * 2.965f, 0); w.Quader(0.8f, 2.4f, 3.23f, 3.35f, s * 2.95f, s * 2.965f, 0); w.Quader(-9.6f, -8.45f, 3.05f, 3.45f, s * 2.6f, s * 2.612f, 0); }

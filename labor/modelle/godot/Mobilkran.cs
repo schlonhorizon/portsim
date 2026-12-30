@@ -39,7 +39,7 @@ public static class Mobilkran
         m.Mit("oberwagen", null, new Vector3(0, DrehY, 0), Oberwagen);
         var g = new Vector3(GelenkX, GelenkY - DrehY, 0);
         m.Mit("ausleger", "oberwagen", g, Ausleger);
-        m.Mit("wippzylinder", "oberwagen", new Vector3(3.0f, 5.2f - DrehY, 0), s => { var w = new Werkstueck(); Hydraulik(w, Vector3.Zero, new Vector3(GelenkX, GelenkY, 0) + Spitze * 0.27f + new Vector3(0.45f, -1.25f, 0) - new Vector3(3.0f, 5.2f, 0), 0.36f, 0.60f, Werkstueck.Wahl(2), s, 0.24f); return w; });
+        m.Mit("wippzylinder", "oberwagen", new Vector3(3.0f, 5.2f - DrehY, 0), s => { var w = new Werkstueck(); Hydraulik(w, Vector3.Zero, new Vector3(GelenkX, GelenkY, 0) + Spitze * 0.27f + new Vector3(Spitze.Y, -Spitze.X, 0).Normalized() * 1.62f - new Vector3(3.0f, 5.2f, 0), 0.36f, 0.60f, Werkstueck.Wahl(2), s, 0.24f); return w; });
         m.Mit("halteseile", "oberwagen", new Vector3(TurmX - 0.1f, Turm - 0.75f - DrehY, 0), Halteseile);
         m.Mit("hubseile", "ausleger", Spitze + new Vector3(0.35f, -0.7f, 0), Hubseile);
         m.Mit("greifrahmen", "hubseile", new Vector3(0, HakenY - (GelenkY + Spitze.Y - 0.7f), 0), Haken);
@@ -257,7 +257,9 @@ public static class Mobilkran
         // Fuß: Verbindung der Gabel, Anschluss des Wippzylinders, die Wangen sind aus Blech
         if (mittel) foreach (int b in PM) w.Prisma(new Vector2[] { new(-0.15f, -0.20f), new(3.9f, -0.80f), new(4.5f, -0.30f), new(4.5f, 0.30f), new(3.9f, 0.80f), new(-0.15f, 0.20f) }, b * 1.25f - 0.05f, b * 1.25f + 0.05f, 0);
         w.Rohr(E(5.5f, 1, -1), E(5.5f, 1, 1), 0.11f, nah ? 8 : 3); w.Rohr(E(5.5f, -1, -1), E(5.5f, -1, 1), 0.11f, nah ? 8 : 3);
-        foreach (int s in PM) if (mittel) { w.Rohr(new(0, 0, s * 1.02f), new(0, 0, s * 1.48f), 0.34f, nah ? 16 : 6); w.Traeger(new(Lang * 0.27f, -1.1f, s * 1.1f), new(Lang * 0.27f + 0.05f, -1.55f, s * 0.4f), 0.5f, 0.12f, 0.01f, Vector3.Right); }
+        foreach (int s in PM) if (mittel) { w.Rohr(new(0, 0, s * 1.02f), new(0, 0, s * 1.48f), 0.34f, nah ? 16 : 6); w.Prisma(new Vector2[] { new(Lang * 0.27f - 0.75f, -0.95f), new(Lang * 0.27f + 0.75f, -0.95f), new(Lang * 0.27f + 0.30f, -1.85f), new(Lang * 0.27f - 0.30f, -1.85f) }, s * 0.40f, s * 0.50f, 0.01f); }
+        // Querträger mit zwei Laschen, dazwischen sitzt der Zylinderkopf auf seinem Bolzen
+        if (mittel) { foreach (int e in PM) w.Rohr(new(Lang * 0.27f + e * 0.62f, -1.0f, -1.1f), new(Lang * 0.27f + e * 0.62f, -1.0f, 1.1f), 0.12f, nah ? 10 : 4); using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.4f)) w.Rohr(new(Lang * 0.27f, -1.62f, -0.62f), new(Lang * 0.27f, -1.62f, 0.62f), 0.15f, nah ? 14 : 5); }
         // Laufsteg im Ausleger
         if (nah) { using (w.Aus(new Color(0.46f, 0.48f, 0.49f), Stoff.Stahl, 0.3f, 1, Blatt.Gitter)) w.Viereck(new(6f, -0.62f, -0.32f), new(Lang - 2, -0.42f, -0.28f), new(Lang - 2, -0.42f, 0.28f), new(6f, -0.62f, 0.32f), Vector3.Up); }
         // Spitze: Wangen, Seilscheiben, Warnanstrich, Leuchte
@@ -273,7 +275,7 @@ public static class Mobilkran
     {
         var w = new Werkstueck { Farbe = Seilfarbe, Stoff = Stoff.Seil };
         var ziel = new Vector3(GelenkX, GelenkY, 0) + Spitze + new Vector3(-0.2f, 0.35f, 0) - new Vector3(TurmX - 0.1f, Turm - 0.75f, 0);
-        foreach (float z in stufe == 0 ? new[] { -0.36f, -0.12f, 0.12f, 0.36f } : new[] { 0f }) w.Rohr(new(0, 0.5f, z), ziel + Vector3.Back * z, stufe == 0 ? 0.024f : 0.05f, stufe == 0 ? 4 : 3, deckel: false);
+        foreach (float z in stufe == 0 ? new[] { -0.72f, -0.60f, -0.24f, -0.08f, 0.08f, 0.24f, 0.60f, 0.72f } : stufe == 1 ? new[] { -0.66f, 0f, 0.66f } : new[] { 0f }) w.Rohr(new(0, 0.5f, z), ziel + Vector3.Back * z * 0.75f, stufe == 0 ? 0.032f : 0.05f, stufe == 0 ? 4 : 3, deckel: false);
         return w;
     }
 

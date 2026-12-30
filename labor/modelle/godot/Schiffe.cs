@@ -450,11 +450,12 @@ public static class Schiffe
     /// <summary>Stellt Container auf die Luken. Verdeckte Container werden weggelassen, die Stapelhöhen schwanken wie nach ein paar Häfen.</summary>
     public static int Belade(Riss r, Containerlager lager, Transform3D schiff, int saat, Func<int, int, int> hoechstens, Func<Random, int>? wer = null)
     {
-        var zufall = new Random(saat); int zahl = 0;
+        var zufall = new Random(saat); int zahl = 0; var gesetzt = new List<(int F, int L, float Z, bool Frei, Containerlager.Typ Typ, int Firma, float Zufall, bool Um, float Y)>(); var stand = new Dictionary<(int, int), int>();
         for (int f = 0; f < r.Felder.Length; f++)
         {
             int n = Breit(r, f); var hoch = new int[n]; int lagen = Mathf.Max(1, r.Lage - zufall.Next(0, 2));
             for (int i = 0; i < n; i++) hoch[i] = Mathf.Clamp(Mathf.Min(lagen - (zufall.Next(6) == 0 ? 1 : 0) - (i is 0 || i == n - 1 ? zufall.Next(0, 2) : 0), hoechstens(f, i)), 0, 12);
+            for (int i = 0; i < n; i++) stand[(f, Mathf.RoundToInt((i - (n - 1) / 2f) * 2))] = hoch[i];
             for (int i = 0; i < n; i++)
             {
                 float y = r.D + r.Luke + 0.05f;
@@ -463,10 +464,17 @@ public static class Schiffe
                     bool frei = i == 0 || i == n - 1 || l >= hoch[i] - 1 || l >= hoch[i - 1] || l >= hoch[i + 1] || f == 0 || f == r.Felder.Length - 1 || Mathf.Abs(r.Felder[f] - r.Felder[Math.Max(0, f - 1)]) > 15 || Mathf.Abs(r.Felder[f] - r.Felder[Math.Min(r.Felder.Length - 1, f + 1)]) > 15 || l >= lagen - 2;
                     var typ = zufall.NextDouble() < 0.7 ? Containerlager.Typ.Hoch40 : Containerlager.Typ.Normal40;
                     int firma = wer?.Invoke(zufall) ?? Gestaltungen.Ziehe(zufall, false); float z = (float)zufall.NextDouble(); bool um = zufall.Next(2) == 0;
-                    if (frei) { lager.Setze(typ, schiff * new Transform3D(new Basis(Vector3.Up, um ? Mathf.Pi : 0), new Vector3(r.Felder[f], y, (i - (n - 1) / 2f) * 2.52f)), firma, z); zahl++; }
+                    gesetzt.Add((f, l, (i - (n - 1) / 2f) * 2, frei, typ, firma, z, um, y));
                     y += Containerlager.Hoehe(typ);
                 }
             }
+        }
+        // Verdeckt ist ein Container erst, wenn auch die Buchten davor und dahinter dort mindestens so hoch stehen
+        int Nachbar(int f, float q) { int h = 99; for (int d = -1; d <= 1; d++) if (stand.TryGetValue((f, Mathf.RoundToInt(q) + d), out int s)) h = Math.Min(h, s); return h == 99 ? 0 : h; }
+        foreach (var c in gesetzt)
+        {
+            if (!c.Frei && Nachbar(c.F - 1, c.Z) > c.L && Nachbar(c.F + 1, c.Z) > c.L) continue;
+            lager.Setze(c.Typ, schiff * new Transform3D(new Basis(Vector3.Up, c.Um ? Mathf.Pi : 0), new Vector3(r.Felder[c.F], c.Y, c.Z / 2 * 2.52f)), c.Firma, c.Zufall); zahl++;
         }
         return zahl;
     }

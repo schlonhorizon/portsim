@@ -92,7 +92,7 @@ void fragment() {
 	farbe *= 1.0 - 0.42 * feucht;
 	rau = mix(rau, 0.55, feucht * 0.8);
 	farbe = mix(farbe, farbe * 0.45, pfuetze);
-	rau = mix(rau, 0.04, pfuetze);
+	rau = mix(rau, 0.04, step(0.5, pfuetze)); // ohne Übergang, halb glatt würde der Rand in der Sonne weiß aufleuchten
 	n *= 1.0 - pfuetze;
 
 	float wiese = smoothstep(-222.0, -228.0, p.y + 9.0 * (m2.g - 0.5));

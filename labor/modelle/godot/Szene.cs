@@ -148,6 +148,24 @@ public partial class Szene : Node3D
         mk.Teile["oberwagen"].RotationDegrees = new Vector3(0, -68, 0);
         Mensch.Fahrer(mk, Vector3.Right, false, Mensch.Gelb, Mensch.HelmWeiss, 3);
         AddChild(new MeshInstance3D { Mesh = Baumaschinen.Halde(11, 6.5f, new Color(0.23f, 0.19f, 0.155f)), Position = new Vector3(-178, 0, -27) });
+        // Um die Halde liegt Streu: ein brauner Schleier und einzelne Brocken, sonst endet sie wie ausgeschnitten
+        var schleier = Image.CreateEmpty(192, 128, false, Image.Format.Rgba8); var wurf = new Random(5); var rauschen = new FastNoiseLite { Seed = 3, Frequency = 0.07f };
+        const float hx = 27, hz = 18;
+        for (int y = 0; y < 128; y++) for (int x = 0; x < 192; x++)
+        {
+            var q = new Vector2((x + 0.5f) / 96 - 1, (y + 0.5f) / 64 - 1) * new Vector2(hx / 1.5f, hz);
+            float d = q.Length() / Baumaschinen.Haldenrand(11, q.Angle()) + rauschen.GetNoise2D(x, y) * 0.10f;
+            schleier.SetPixel(x, y, new Color(0.21f, 0.175f, 0.14f, (1 - Mathf.SmoothStep(1.0f, 1.20f, d)) * 0.92f));
+        }
+        AddChild(new Decal { TextureAlbedo = ImageTexture.CreateFromImage(schleier), Size = new Vector3(hx * 2, 0.5f, hz * 2), Position = new Vector3(-178, 0.1f, -27), UpperFade = 0.01f, LowerFade = 0.01f });
+        var klumpen = new Werkstueck { Farbe = new Color(0.23f, 0.19f, 0.155f), Stoff = Stoff.Beton, Schmutz = 0.1f }; klumpen.Rohr(new(0, -0.4f, 0), new(0, 0.4f, 0), 0.5f, 6, 0.38f, fase: 0.16f);
+        var brocken = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = klumpen.Netz(Stoffe.Lack), InstanceCount = 520 };
+        for (int i = 0; i < 520; i++)
+        {
+            float w = (float)wurf.NextDouble() * Mathf.Tau, q = (float)wurf.NextDouble(), g = 0.06f + 0.30f * Mathf.Pow((float)wurf.NextDouble(), 3), r = Baumaschinen.Haldenrand(11, w) * (0.985f + q * q * 0.24f);
+            brocken.SetInstanceTransform(i, new Transform3D(Basis.FromEuler(new Vector3(q * 9, w * 5, q * 4)).Scaled(new Vector3(g, g * 0.8f, g)), new Vector3(Mathf.Cos(w) * r * 1.5f, g * 0.2f, Mathf.Sin(w) * r)));
+        }
+        AddChild(new MultiMeshInstance3D { Multimesh = brocken, Position = new Vector3(-178, 0, -27) });
         var rl = Exemplar.Stelle(Baumaschinen.Radlader(), this, new Vector3(-156.5f, 0, -27), 180);
         rl.Teile["vorderwagen"].RotationDegrees = new Vector3(0, 14, 0);
         Mensch.Fahrer(rl, Vector3.Right, true, Mensch.Orange, Mensch.HelmWeiss, 0);
@@ -290,7 +308,9 @@ public partial class Szene : Node3D
         // Fahrzeuge: je ein Kegel für beide Scheinwerfer
         // Vor jedem Kühler liegt etwas weiches Licht, sonst beginnt der Kegel wie abgeschnitten
         foreach (var e in _fahrend.Append(_zug)) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; if (e == _zug) p = zug + new Vector3(2.75f, 0.7f, 0); Lampe(new OmniLight3D { Position = p + v * 2.6f + Vector3.Up * 0.5f, OmniRange = 8.5f, OmniAttenuation = 0.7f, LightColor = Farben.LichtKalt, LightVolumetricFogEnergy = 0, LightSpecular = 0.15f }, 0.75f); }
-        foreach (var e in _fahrend) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; p += v * 0.25f + Vector3.Up * (Mathf.Min(p.Y, 0.95f) - p.Y); Strahler(p + v * 0.2f, p + v * 8 + Vector3.Down * (p.Y + 0.6f), 32, 78, Farben.LichtKalt, 7, dunst: 0.2f, weit: 0.35f); }
+        // Der Portalhubwagen trägt den Container zwischen seinen Lampen. Er bekommt je Seite einen Kegel, sonst säße das Licht im Container
+        foreach (var e in _fahrend.Where(e => e.Modell.Id.StartsWith("portalhubwagen"))) foreach (string q in new[] { "links", "rechts" }) { var p = e.Punkt("lampe_vorn_" + q); var v = e.GlobalTransform.Basis.X; Strahler(p + v * 0.35f, p + v * 9 + Vector3.Down * (p.Y + 0.4f), 32, 58, Farben.LichtKalt, 2.6f, dunst: 0.15f, weit: 0.35f); }
+        foreach (var e in _fahrend.Where(e => !e.Modell.Id.StartsWith("portalhubwagen"))) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; p += v * 0.25f + Vector3.Up * (Mathf.Min(p.Y, 0.95f) - p.Y); Strahler(p + v * 0.8f, p + v * 8 + Vector3.Down * (p.Y + 0.6f), 32, 58, Farben.LichtKalt, 4, dunst: 0.2f, weit: 0.35f); }
         Lampe(new OmniLight3D { Position = new Vector3(-47.25f, 2.35f, -50.75f), OmniRange = 7, LightColor = Farben.LichtWarm }, 1.6f);
     }
 
@@ -321,7 +341,7 @@ public partial class Szene : Node3D
         var m = k.Bau;
         float f = m.PortalU / 14.6f, h = m.Schiene / 43f;
         foreach (int s in new[] { -1, 1 })
-            foreach (float z in new[] { -8f, 7f }) Strahler(new(s * 8.0f, m.PortalU - 0.4f, z), new(s * 2.5f, 0, z * 0.9f), 32 * f, 60, Farben.LichtKalt, 13 * f * f, k);
+            foreach (float z in new[] { -8f, 7f }) Strahler(new(s * 8.0f, m.PortalU - 0.4f, z), new(s * 2.5f, 0, z * 0.9f), 32 * f, 60, Farben.LichtKalt, 4.2f * f * f, k, dunst: 0.12f, weit: 0.5f);
         for (float z = 10; z < m.Ausleger - 4; z += 20) Strahler(new(0, m.TraegerU - m.GelenkY - 0.5f, z), new(0, -40, z + 1), 66 * h, 44, Farben.LichtKalt, 30 * h * h, k.Ausleger);
         Strahler(new(0, -0.6f, 1.6f), new(0, -36, 0), 50 * h, 26, Farben.LichtKalt, 34 * h * h, k.Katze, 0.4f);
         Strahler(new(0, m.Kopf + 1.2f, -Kranmass.HalbSpur - 3f), new(0, m.SpitzeY, 10), 60, 40, Farben.LichtWarm, 55, k);

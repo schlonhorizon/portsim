@@ -339,6 +339,9 @@ public static class Baumaschinen
         return w;
     }
 
+    /// <summary>Fuß der Halde in Richtung a, vor der Streckung um 1,5 entlang der Kaikante.</summary>
+    public static float Haldenrand(float r, float a) => r * (1 + 0.16f * Mathf.Sin(a * 2 + 1) + 0.07f * Mathf.Sin(a * 5));
+
     /// <summary>Schüttguthalde für die Szene, kein Modell mit Steckbrief.</summary>
     public static Mesh Halde(float r, float h, Color farbe)
     {
@@ -348,7 +351,7 @@ public static class Baumaschinen
         var p = new Vector3[nr + 1, na + 1];
         for (int i = 0; i <= nr; i++) for (int k = 0; k <= na; k++)
         {
-            float a = Mathf.Tau * (k % na) / na, q = (float)i / nr, rr = r * q * (1 + 0.16f * Mathf.Sin(a * 2 + 1) + 0.07f * Mathf.Sin(a * 5));
+            float a = Mathf.Tau * (k % na) / na, q = (float)i / nr, rr = q * Haldenrand(r, a);
             float y = h * Mathf.Min(1.0f - q, 0.88f - 0.25f * q * q) / 0.88f, x = Mathf.Cos(a) * rr, z = Mathf.Sin(a) * rr;
             p[i, k] = new Vector3(x * 1.5f, i == nr ? -0.02f : Mathf.Max(0.0f, y + rauschen.GetNoise2D(x * 3, z * 3) * 0.55f * Mathf.Min(1, (1 - q) * 5)), z);
         }
