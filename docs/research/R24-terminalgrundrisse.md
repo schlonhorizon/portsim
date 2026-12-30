@@ -192,7 +192,7 @@ Punkt 1 ist der einzige, ohne den ein großes Terminal falsch aussieht.
 | Quergasse, aus der ein Sattelzug in eine 4,65-m-Spur biegt | 20 m. Bei 6-m-Spur 15 m | Ableitung, Schleppkurve |
 | dieselbe Quergasse für eine Zugmaschine mit Anhänger | 16 m | Ableitung, Schleppkurve |
 | Quergasse, in der auch Kran und Gegenverkehr Platz haben | 25 bis 40 m | gemessen in Bilbao |
-| Blocktiefe bei Reach Stackern | 3 Reihen von einer Seite, 4 von zwei | R02, Abschnitt 3.4. [Q12] |
+| Blocktiefe bei Reach Stackern | 3 Reihen von einer Seite, 4 von zwei | R19, Abschnitt 4.2 (Tragkraft: 45, 31 und 16 t in Reihe 1 bis 3), [Q12] |
 | Blocklänge | Portalhubwagen 110 bis 125 m, Reifenportalkran 180 bis 250 m, automatisch 250 m | [Q12], gemessen |
 | Automatischer Block, Abstand Mitte zu Mitte | 42 m, zehn Reihen | gemessen |
 | Übergabeplatz Portalhubwagen | 25 m lang, 7 m Mitte zu Mitte, davor 35 m, dahinter 28 m frei | gemessen. Mindestens 6 m [Q8] |
@@ -533,4 +533,4 @@ Abgerufen am 2026-12-30. „Seite“ heißt selbst geöffnet und an der Stelle g
 | Q20 | [Safety instructions for truck drivers](https://www.swissterminal.com/wp-content/uploads/2024/05/Safety-instructions-for-truck-driver_EN-1.pdf) | Swissterminal, 2018 | Seite |
 | Q21 | [Container terminals, hazards](https://hsa.ie/your_industry/docks/hazards_in_ports_and_docks/container_terminals/) | Health and Safety Authority, Irland | Seite |
 
-Eigene frühere Dokumente: [R02](R02-container.md) (Abschnitte 3.4, 5, 12), [R13](R13-bahn-und-strasse.md) (5), [R15](R15-haefen-und-kartendaten.md), [R19](R19-fuhrpark.md) (4, 5), [R21](R21-baumodus.md) (4), [R22](R22-strassen.md) (9).
+Eigene frühere Dokumente: [R02](R02-container.md) (Abschnitte 5 und 12), [R13](R13-bahn-und-strasse.md) (5), [R15](R15-haefen-und-kartendaten.md), [R19](R19-fuhrpark.md) (4, 5), [R21](R21-baumodus.md) (4), [R22](R22-strassen.md) (9).
