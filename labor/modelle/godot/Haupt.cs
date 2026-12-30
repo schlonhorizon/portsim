@@ -31,7 +31,22 @@ public partial class Haupt : Node3D
         ("mauer", new(-18, -0.8f, 0), 13, 28, 9),
         ("boden", new(16, 0, -24), 24, -30, 32),
         ("oben", new(0, 0, -20), 125, 0, 89),
+        // Ab hier je Modell ein Blick, der Name ist die Kennung im Katalog
+        ("containerbruecke-40", new(-54, 22, -4), 105, -48, 14),
+        ("containerbruecke-55", new(-14, 24, -4), 115, 38, 12),
+        ("containerbruecke-70", new(28, 28, 0), 140, 42, 12),
+        ("container-40", new(-62, 6, -51), 34, 14, 8),
+        ("mensch-klemmbrett", new(-29.4f, 1.1f, -46.8f), 3.8f, 40, 8),
+        ("zugmaschine-terminal", new(-9, 1.8f, -14.5f), 14, 40, 9),
+        ("sattelzug", new(-21, 2, -43.1f), 17, 48, 10),
+        ("reach-stacker-45t", new(-21, 2.4f, -57), 16, -60, 12),
+        ("hafenmobilkran", new(-110, 16, -12), 70, 140, 8),
+        ("radlader", new(-156.5f, 1.9f, -27), 13, -38, 12),
+        ("muldenkipper", new(-154, 1.8f, -18.5f), 13, 58, 12),
+        ("containerfeeder", new(-95, 8, 14), 190, 45, 10),
+        ("a-klasse", new(277, 16, 30), 370, 42, 12),
     };
+    public const int Szenenblicke = 8;
     private int _blick;
 
     public override void _Ready() => _ = Beginne();
@@ -106,7 +121,21 @@ public partial class Haupt : Node3D
         _blick = (i % Blicke.Length + Blicke.Length) % Blicke.Length;
         var b = Blicke[_blick];
         Kamera.Stelle(b.Blick, b.Abstand, b.Gier, b.Neigung, sofort);
+        _anzeige.Titel(_blick < Szenenblicke ? "" : Katalog.Alle().FirstOrDefault(m => m.Id == b.Name)?.Name ?? b.Name);
     }
+
+    private static readonly Color[] Proben = { new(0.80f, 0.13f, 0.08f), new(0.05f, 0.24f, 0.50f), new(0.93f, 0.66f, 0.08f), new(0.03f, 0.36f, 0.20f), new(0.86f, 0.87f, 0.86f), new(0.62f, 0.02f, 0.32f) };
+    private int _farbe = -1;
+    private bool _schrift = true;
+
+    /// <summary>Gibt allen Exemplaren des gezeigten Modells die nächste Grundfarbe, nach der letzten wieder die eigene.</summary>
+    private void Umfaerben()
+    {
+        if (_blick < Szenenblicke) return;
+        _farbe = _farbe + 1 >= Proben.Length ? -1 : _farbe + 1;
+        foreach (var e in Exemplare().Where(e => e.Modell.Id == Blicke[_blick].Name)) e.Faerbe(_farbe < 0 ? e.Eigen[0] : Proben[_farbe], e.Eigen[1], e.Eigen[2]);
+    }
+    private System.Collections.Generic.IEnumerable<Exemplar> Exemplare() => Szene.FindChildren("*", "Node3D", true, false).OfType<Exemplar>();
 
     private void Setze()
     {
@@ -144,6 +173,8 @@ public partial class Haupt : Node3D
             case Key.B: Szene.AuslegerUm(); break;
             case Key.Tab: Blicke_(_blick + (k.ShiftPressed ? -1 : 1), false); break;
             case Key.Home: Blicke_(0, false); break;
+            case Key.C: Umfaerben(); break;
+            case Key.L: _schrift = !_schrift; foreach (var x in Exemplare()) x.Schrift = _schrift; break;
             case Key.F1: _anzeige.HilfeUm(); break;
             case Key.F3: _anzeige.WerteUm(); break;
             case Key.F12:

@@ -97,7 +97,7 @@ public static class Aufnahmen
         RenderingServer.ViewportSetMeasureRenderTime(feld, true);
         Zeile($"{h.GetWindow().Size.X}x{h.GetWindow().Size.Y}, Container {h.Szene.Container}, {RenderingServer.GetVideoAdapterName()}, Bildspeicher {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.VideoMemUsed) / 1048576} MB");
         Zeile("Zeit;Blick;Bilder/s;Mittel ms;langsamstes % ms;GPU ms (Hauptbild);Zeichenaufrufe;Dreiecke Mio");
-        var blicke = Haupt.Blicke.ToList();
+        var blicke = Haupt.Blicke.Take(Haupt.Szenenblicke).ToList();
         if (Haupt.Wert("container") != null) blicke = blicke.Take(4).Concat(Fern.Select(f => (f.Item1, f.Item2, f.Item3, f.Item4, f.Item5))).ToList();
         async Task<System.Collections.Generic.List<double>> Bildzeiten(double sekunden, Action<double>? je = null)
         {
@@ -167,7 +167,10 @@ public static class Aufnahmen
         }
         GD.Print($"Anfang: Stunde {h.Stunde:0.00}, Kamera {h.Kamera.GlobalPosition:0.0}");
         foreach (var k in new[] { Key.Key2, Key.Key3, Key.Key1 }) await Taste(k, 3);
-        foreach (var k in new[] { Key.T, Key.T, Key.B, Key.B, Key.Tab, Key.Tab, Key.Home, Key.F1, Key.F3 }) await Taste(k);
+        foreach (var k in new[] { Key.T, Key.T, Key.B, Key.B, Key.Tab, Key.Tab, Key.Home, Key.F1, Key.F3, Key.C, Key.L, Key.L }) await Taste(k);
+        for (int i = 0; i < 15; i++) await Taste(Key.Tab, 0.1);
+        await Taste(Key.C); await Taste(Key.C, 3);
+        if (Haupt.Wert("tasten") is { Length: > 0 } bild) h.GetViewport().GetTexture().GetImage().SaveJpg(bild, 0.88f);
         var mitte = h.GetViewport().GetVisibleRect().Size / 2;
         async Task Maus(string was, MouseButton knopf, Vector2 weg)
         {

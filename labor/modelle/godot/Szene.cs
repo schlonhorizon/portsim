@@ -75,6 +75,11 @@ public partial class Szene : Node3D
         Schiffe.Belade(Schiffe.Klein, lager, Feeder.Transform, 7, (f, i) => f == 8 ? (i < 5 ? 1 : 4) : f == 7 ? 3 : f == 5 ? 2 : 9);
         Schiffe.Belade(Schiffe.Gross, lager, Riese.Transform, 11, (_, _) => 9, z => z.NextDouble() < 0.55 ? 0 : Gestaltungen.Ziehe(z, false));
         Leinen(Feeder); Leinen(Riese);
+        // Das Wasser soll keine Lampen spiegeln, die hinter einem Schiff stehen
+        var kasten = new List<Vector4>(); var hoch = new List<float>();
+        foreach (var (e, r) in new[] { (Feeder, Schiffe.Klein), (Riese, Schiffe.Gross) }) { var o = e.Position; kasten.Add(new(o.X - r.L * 0.49f, o.X + r.L * 0.46f, o.Z - r.B / 2 + 0.5f, o.Z + r.B / 2 - 0.5f)); hoch.Add(o.Y + r.D + r.Luke + r.Lage * 2.4f); }
+        while (kasten.Count < 4) { kasten.Add(Vector4.Zero); hoch.Add(0); }
+        Stoffe.Wasser.SetShaderParameter("schiffe", kasten.ToArray()); Stoffe.Wasser.SetShaderParameter("schiffe_hoch", hoch.ToArray()); Stoffe.Wasser.SetShaderParameter("schiffe_zahl", 2);
     }
 
     /// <summary>Festmacherleinen von den Pflichtpunkten zum Kai, mit etwas Durchhang.</summary>
@@ -146,6 +151,15 @@ public partial class Szene : Node3D
         Person("funkgeraet", -29.0f, -47.3f, -30, Mensch.Orange, Mensch.HelmGelb, 1);
         Person("gehend", -33.0f, -40.0f, 95, Mensch.Gelb, Mensch.HelmBlau, 0);
         Person("einweisend", -147.5f, -23.5f, 200, Mensch.Gelb, Mensch.HelmGelb, 2);
+        Person("funkgeraet", -25.6f, -52.6f, 40, Mensch.Gelb, Mensch.HelmGelb, 3);
+        Person("einweisend", -103.2f, -8.6f, 150, Mensch.Orange, Mensch.HelmWeiss, 0);
+        Person("klemmbrett", -44.6f, -7.2f, 60, Mensch.Orange, Mensch.HelmBlau, 1);
+        Person("gehend", 40.5f, -7.4f, 170, Mensch.Gelb, Mensch.HelmGelb, 2);
+        Person("funkgeraet", -72.0f, -2.6f, 180, Mensch.Rot, Mensch.HelmWeiss, 2);
+        Person("stehend", -70.0f, -46.8f, 160, Mensch.Orange, Mensch.HelmGelb, 1);
+        Person("gehend", 0.5f, -7.6f, 100, Mensch.Blau, Mensch.HelmWeiss, 0);
+        Person("einweisend", 66.0f, -4.2f, 100, Mensch.Orange, Mensch.HelmGelb, 3);
+        Person("stehend", 236.0f, -2.8f, 180, Mensch.Gelb, Mensch.HelmGelb, 1);
         Person("stehend", 2.5f, -22.6f, 20, Mensch.Rot, Mensch.HelmGelb, 3);
         Person("gehend", 57.0f, -20.5f, -80, Mensch.Orange, Mensch.HelmWeiss, 1);
         Person("stehend", 58.6f, -56.2f, 200, Mensch.Blau, Mensch.HelmRot, 0);
@@ -185,7 +199,7 @@ public partial class Szene : Node3D
         if (Feeder != null) Schiffslicht(Feeder, Schiffe.Klein);
         if (Riese != null) Schiffslicht(Riese, Schiffe.Gross);
         // Fahrzeuge: je ein Kegel für beide Scheinwerfer
-        foreach (var e in _fahrend) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; Strahler(p + v * 0.2f, p + v * 14 + Vector3.Down * p.Y, 32, 32, Farben.LichtKalt, 16, false, dunst: 1.2f); }
+        foreach (var e in _fahrend) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; Strahler(p + v * 0.2f, p + v * 14 + Vector3.Down * p.Y, 32, 32, Farben.LichtKalt, 16, false, dunst: 0.3f); }
         Lampe(new OmniLight3D { Position = new Vector3(-47.25f, 2.35f, -50.75f), OmniRange = 7, LightColor = Farben.LichtWarm }, 1.6f);
     }
 

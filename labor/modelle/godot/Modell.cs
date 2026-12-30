@@ -118,11 +118,14 @@ public partial class Exemplar : Node3D
             }
         }
         e.Faerbe(farbe1 ?? m.Farben[0], farbe2 ?? m.Farben[1], farbe3 ?? m.Farben[2]);
+        e.Eigen = e.Farben;
         an.AddChild(e);
         return e;
     }
 
     public Color[] Farben { get; private set; } = Array.Empty<Color>();
+    /// <summary>Die Farben beim Aufstellen.</summary>
+    public Color[] Eigen { get; private set; } = Array.Empty<Color>();
 
     public void Faerbe(Color a, Color b, Color c)
     {

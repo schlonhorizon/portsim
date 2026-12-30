@@ -16,7 +16,7 @@ public partial class Anzeige : CanvasLayer
         AddChild(_grund);
         _laden = Text("Modelle und Texturen entstehen gerade …", 22);
         _laden.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.Center);
-        _hilfe = Text("1 Tag   2 Abend   3 Nacht   T Zeit läuft   Tab nächster Blick   B Ausleger   Ziehen: links schieben, rechts drehen   Rad: Zoom   WASD, QE, RF   F3 Messwerte   F1 Hilfe aus   Esc Ende", 17);
+        _hilfe = Text("1 Tag   2 Abend   3 Nacht   T Zeit läuft   Tab nächstes Modell   C Farbe   L Schriftzüge   B Ausleger   Ziehen: links schieben, rechts drehen   Rad: Zoom   WASD, QE, RF   F3 Messwerte   F1 Hilfe aus   Esc Ende", 17);
         _hilfe.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomLeft, margin: 18);
         _hilfe.Visible = false;
         _werte = Text("", 16);
@@ -56,6 +56,13 @@ public partial class Anzeige : CanvasLayer
     }
 
     public void Bereit() { _grund.Visible = _laden.Visible = false; _regler.Visible = _hilfe.Visible = Haupt.Wert("bilder") == null && Haupt.Wert("messen") == null; }
+    public void Titel(string t)
+    {
+        if (_titel == null) { _titel = Text("", 26); _titel.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.TopRight, margin: 22); _titel.GrowHorizontal = Control.GrowDirection.Begin; }
+        _titel.Text = t; _titel.Visible = Haupt.Wert("bilder") == null;
+    }
+    private Label? _titel;
+
     public void HilfeUm() => _regler.Visible = _hilfe.Visible = !_hilfe.Visible;
     public void WerteUm() => _werte.Visible = _zeigeWerte = !_zeigeWerte;
 

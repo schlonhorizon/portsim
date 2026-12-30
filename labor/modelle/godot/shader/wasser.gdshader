@@ -13,6 +13,9 @@ uniform int lampen_zahl = 0;
 uniform vec4 lampen_ort[80];    // xyz Ort, w Kosinus des halben Kegels, -1 leuchtet rundum
 uniform vec4 lampen_hin[80];    // xyz Richtung des Kegels, w Stärke
 uniform vec3 lampen_farbe[80];
+uniform int schiffe_zahl = 0;
+uniform vec4 schiffe[4];         // Kasten je Schiff: x von, x bis, z von, z bis
+uniform float schiffe_hoch[4];   // Oberkante der Ladung
 varying vec3 ort;
 varying float rau;              // Streuung der Neigung im Bildpunkt
 varying vec3 glatt;             // Wassernormale im Raum
@@ -22,6 +25,19 @@ vec4 lage(sampler2D t, vec2 p, float gross, float welle, float stark, float punk
 	float bleibt = exp(-pow(punkt / welle, 2.0) * 3.0);
 	vec4 w = textureLod(t, p / gross, log2(max(punkt * 0.7 * 1024.0 / gross, 1.0)));
 	return vec4((w.xy * 2.0 - 1.0) * stark * bleibt, w.z, stark * stark * 0.09 * (1.0 - bleibt * bleibt));
+}
+
+// Verdeckt ein Schiff den Weg vom Wasser zur Lampe? 1 ist frei
+float freie_sicht(vec3 von, vec3 nach) {
+	float frei = 1.0;
+	vec3 d = nach - von;
+	vec2 inv = 1.0 / (d.xz + vec2(1e-4));
+	for (int i = 0; i < schiffe_zahl; i++) {
+		vec2 a = (schiffe[i].xz - von.xz) * inv, b = (schiffe[i].yw - von.xz) * inv;
+		float rein = max(max(min(a.x, b.x), min(a.y, b.y)), 0.0), raus = min(min(max(a.x, b.x), max(a.y, b.y)), 1.0);
+		if (rein < raus) frei *= smoothstep(schiffe_hoch[i] - 1.5, schiffe_hoch[i] + 1.5, von.y + d.y * raus);
+	}
+	return frei;
 }
 
 void vertex() { ort = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
@@ -79,7 +95,9 @@ void fragment() {
 			float weite = rau + 6.0 / dd;          // die Lampe selbst ist auch nicht punktförmig
 			float x = dot(e, e) / (2.0 * weite);
 			if (x > 12.0) continue;
-			float kegel = lampen_ort[i].w < -0.99 ? 1.0 : 0.10 + 0.90 * smoothstep(lampen_ort[i].w - 0.35, lampen_ort[i].w + 0.10, dot(-l, lampen_hin[i].xyz));
+			float frei = freie_sicht(ort, lampen_ort[i].xyz);
+			if (frei < 0.01) continue;
+			float kegel = frei * (lampen_ort[i].w < -0.99 ? 1.0 : 0.10 + 0.90 * smoothstep(lampen_ort[i].w - 0.35, lampen_ort[i].w + 0.10, dot(-l, lampen_hin[i].xyz)));
 			float dichte = exp(-x) / (6.2832 * weite * pow(h.y, 4.0));
 			float f = 0.035 + 0.965 * pow(1.0 - clamp(dot(vw, h), 0.0, 1.0), 4.2);
 			glanz += lampen_farbe[i] * lampen_hin[i].w * kegel * f * dichte / (4.0 * max(vw.y, 0.07) * dd);
