@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Fahrversuch: reines C# ohne Godot, nur ganze Zahlen. Wegwerfcode. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Portsim.Fahrversuch</RootNamespace>
+    <AssemblyName>Fahrversuch.Simulation</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <PathMap>$(MSBuildProjectDirectory)=/simulation</PathMap>
+    <DefineConstants Condition="'$(Probe)' == 'Kommazahl'">$(DefineConstants);PROBE_KOMMAZAHL</DefineConstants>
+  </PropertyGroup>
+</Project>
