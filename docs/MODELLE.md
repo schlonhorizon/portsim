@@ -14,6 +14,20 @@
 - **Dazu gibt es Container ohne Aufdruck** und von reinen Fantasiefirmen.
 - **Wiedererkennen zählt vor allem bei den bekannten Großen,** also Containerriesen und Kreuzfahrtschiffen. Kleine Reedereien dürfen ganz erfunden sein, Flussschiffe entstehen nach einem beliebigen Vorbild.
 
+### Namen der großen Reedereien (Leon, 2026-12-30)
+
+| Farbschema von | Name im Spiel | Stand |
+|---|---|---|
+| Evergreen | **STILLGREEN** | entschieden |
+| ONE | **TWO**, als Wort und nicht als Ziffer | entschieden |
+| MSC | **MVQ** | entschieden |
+| Maersk | **MÆRSEN** | entschieden, vor einer Veröffentlichung besonders prüfen |
+| CMA CGM | wieder zweimal drei Buchstaben, sehr ähnlich | 💬 Vorschlag: CMD CGV |
+| Hapag-Lloyd | HAFEN-LLOYD wird ersetzt | 💬 Vorschlag: HAPPIG-LOYAL |
+| Grimaldi | GRIMALTO wird ersetzt, zu nah dran | 💬 Vorschlag: GRIMASSI |
+
+Alle übrigen Namen sind noch offen.
+
 ## 2. Drei getrennte Teile
 
 | Teil | Enthält | Warum getrennt |
