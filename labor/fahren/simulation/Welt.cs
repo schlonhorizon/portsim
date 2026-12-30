@@ -45,12 +45,15 @@ public sealed class Fahrzeug
     internal int[] An = [], Ab = [];
     internal byte[] Stufe = [];
 
-    // Verfahren 2
-#pragma warning disable CS0649
-    internal int Vorn, Hinten, BlockiertVon, ZurueckBis;
-    internal long BlockiertSeit, SperreBis;
-    internal bool Setzt;
-    internal int Versuche;
+    // Verfahren 2: bis wohin die Fläche vor ihm belegt ist (Schritt und Stelle in den Zelllisten des Weges)
+    internal int Vorn, VornBei, HintenBei;
+    /// <summary>Wer ihm im Weg ist, seit wann, und bis wann es selbst freiwillig wartet.</summary>
+    public int BlockiertVon = -1;
+    internal long BlockiertSeit, SperreBis, UmwegUm;
+    /// <summary>Setzt gerade zurück, bis zu diesem Schritt.</summary>
+    internal int ZurueckBis = -1;
+    /// <summary>Bis zu diesem Schritt darf es belegen, um eine Kreuzung freizuhalten.</summary>
+    internal int HaltVor = int.MaxValue;
 }
 
 public sealed class Kran
@@ -70,6 +73,96 @@ public abstract class Verfahren(Welt welt)
     public abstract bool Erscheine(Fahrzeug f);
     public abstract void Verschwinde(Fahrzeug f);
     public abstract void Zustand(ref Pruefsumme p);
+
+    // ---------------------------------------------------------------- Schließt eine Fahrt jemanden ein? Für beide Verfahren gleich.
+
+    /// <summary>
+    /// Käme nach dieser Fahrt noch jeder hinaus? Der Reihe nach darf fahren, wer trotz aller Stehenden einen freien Weg zu einer Ausfahrt hat,
+    /// Reach Stacker zu ihrem Stammplatz.
+    /// Bleibt am Ende jemand übrig, wäre das eine Falle.
+    /// </summary>
+    protected bool Sicher(Fahrzeug f, Halteplatz ziel)
+    {
+        // Wer die Fläche verlässt, schließt niemanden ein
+        if (ziel.Art == Platzart.Ausfahrt || Gefangene(f, ziel.Nummer) == 0) return true;
+        // Steckt schon vorher jemand fest, darf die Fahrt es wenigstens nicht schlimmer machen
+        _nachher.Clear();
+        foreach (var u in _uebrig) _nachher.Add(u.Wer);
+        Gefangene(f, f.Ort);
+        foreach (int n in _nachher)
+        {
+            bool schon = false;
+            foreach (var u in _uebrig) schon |= u.Wer == n;
+            if (!schon) return false;
+        }
+        return true;
+    }
+
+    private readonly List<int> _nachher = [];
+
+    private int Gefangene(Fahrzeug f, int fSteht)
+    {
+        var steht = Welt.Besetzt;
+        if (Welt.Flaeche.Plaetze[fSteht].Art != Platzart.Ausfahrt) steht.Setze(fSteht);
+        _uebrig.Clear();
+        foreach (var g in Welt.Fahrzeuge)
+        {
+            int ort = g == f ? fSteht : g.Ort;
+            if (Welt.Flaeche.Plaetze[ort].Art != Platzart.Ausfahrt && ort != g.Heim) _uebrig.Add((ort, g.Art.Nummer, g.Heim, g.Nummer));
+        }
+        // Reach Stacker kommen erst dran, wenn kein anderer mehr hinauskann. Sonst stünden sie daheim womöglich im Weg.
+        for (int runde = 0; runde < 2 && _uebrig.Count > 0;)
+        {
+            bool weiter = false;
+            int n = 0;
+            for (int i = 0; i < _uebrig.Count; i++)
+            {
+                var (ort, art, heim, wer) = _uebrig[i];
+                steht.Loesche(ort);
+                if ((runde == 1 || heim < 0) && !(weiter && heim >= 0) && KommtHinaus(ort, art, heim, steht))
+                {
+                    weiter = true;
+                    if (heim >= 0) steht.Setze(heim);
+                }
+                else { steht.Setze(ort); _uebrig[n++] = (ort, art, heim, wer); }
+            }
+            _uebrig.RemoveRange(n, _uebrig.Count - n);
+            runde = weiter ? 0 : runde + 1;
+        }
+        return _uebrig.Count;
+    }
+
+    /// <summary>Wer jetzt festsitzt, zum Nachsehen.</summary>
+    public string Fest()
+    {
+        if (Welt.Fahrzeuge.Count == 0 || Gefangene(Welt.Fahrzeuge[0], Welt.Fahrzeuge[0].Ort) == 0) return "";
+        string s = "";
+        foreach (var u in _uebrig) s += $" {u.Wer}@{u.Ort}";
+        return s;
+    }
+
+    protected readonly List<(int Ort, int Art, int Heim, int Wer)> _uebrig = [];
+
+    private bool KommtHinaus(int ort, int art, int heim, in Menge steht)
+    {
+        if (heim >= 0) return Frei(heim, steht);
+        foreach (var p in Welt.Flaeche.Plaetze)
+        {
+            if (p.Art == Platzart.Ausfahrt && Frei(p.Nummer, steht)) return true;
+        }
+        return false;
+
+        bool Frei(int nach, in Menge steht)
+        {
+            for (int v = 0; v < Wege.Varianten; v++)
+            {
+                var w = Welt.Wege.Hole(Fahrzeugart.Alle[art], ort, nach, v);
+                if (w == null) return false;
+                if (!w.Beruehrt.Trifft(steht)) return true;
+            }
+            return false;
+        }
+    }
 }
 
 /// <summary>Zähler für den Bericht. Sie beeinflussen nichts.</summary>
@@ -173,7 +266,8 @@ public sealed class Welt
         int alt = f.Ort;
         if (ziel.Nummer == alt) return false;
         // Für den, der am längsten wartet, bleiben Ziel und Weg frei
-        if (_vorrang >= 0 && f.Nummer != _vorrang && _freihalten.Hat(ziel.Nummer) && ziel.Art != Platzart.Ausfahrt && f.Partner < 0 && ziel.Art != Platzart.Stapler) return false;
+        if (_vorrang >= 0 && f.Nummer != _vorrang && ziel.Art is not (Platzart.Ausfahrt or Platzart.Stapler)
+            && (_freihalten.Hat(ziel.Nummer) || ziel.Partner >= 0 && _freihalten.Hat(ziel.Partner))) return false;
         Besetzt.Loesche(alt);
         bool gut = (ziel.Art == Platzart.Ausfahrt || !ziel.Konflikt.Trifft(Besetzt)) && Verfahren.Fahre(f, ziel);
         if (!gut) { Besetzt.Setze(alt); return false; }
@@ -502,7 +596,8 @@ public sealed class Welt
             var f = Neu(Fahrzeugart.Lkw, p, Phase.WillInsLager);
             if (f == null) continue;
             f.Soll = f.Zufall.Unter(_lager.Length);
-            f.NochFahrten = f.Zufall.Unter(100) < 30 ? 2 : 1;
+            // Bei großen Flotten schafft die Zufahrt nicht genug Nachschub, dann bleibt jeder für mehrere Fahrten
+            f.NochFahrten = _lkw > 40 ? f.Zufall.Zwischen(3, 7) : f.Zufall.Unter(100) < 30 ? 2 : 1;
             da++;
         }
     }
@@ -608,6 +703,15 @@ public sealed class Wege(Flaeche f)
     public Weg? Eigener(Fahrzeugart a, in Lage ab, int von, int nach, in Menge besetzt, int grenze)
     {
         var st = Suche.Suche(a, ab, von, f.Plaetze[nach], 0, false, grenze, besetzt);
+        return st == null ? null : _bauer.Baue(a, ab, f.Plaetze[nach].Lage(a), st);
+    }
+
+    /// <summary>Unterwegs eine neue Linie: um besetzte Plätze und um alle herum, die gerade irgendwo stehen.</summary>
+    public Weg? Umweg(Fahrzeugart a, in Lage ab, int nach, in Menge besetzt, List<Rechteck> stehende, int grenze)
+    {
+        Suche.Stehende.AddRange(stehende);
+        var st = Suche.Suche(a, ab, -1, f.Plaetze[nach], 0, false, grenze, besetzt);
+        Suche.Stehende.Clear();
         return st == null ? null : _bauer.Baue(a, ab, f.Plaetze[nach].Lage(a), st);
     }
 

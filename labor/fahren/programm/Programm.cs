@@ -25,9 +25,9 @@ internal static class Programm
             case "zeit":
             {
                 var uhr = Stopwatch.StartNew(); var w = Lies(a, 1).Baue(); var su = w.Wege.Suche;
-                void Zeig() => Console.WriteLine($"{uhr.Elapsed.TotalSeconds:0.0} s Takt {w.Takt} Suchen {su.Suchen} vergeblich {su.Vergeblich} Knoten {su.Knoten} Felder {su.Felder} Wege {w.Wege.Anzahl} Fahrten {w.Zaehler.Fahrten} Umschlag {w.Zaehler.Umschlag} eigene {w.Zaehler.Eigene}");
+                void Zeig() => Console.WriteLine($"{uhr.Elapsed.TotalSeconds:0.0} s Takt {w.Takt} Suchen {su.Suchen} vergeblich {su.Vergeblich} Knoten {su.Knoten} Felder {su.Felder} Wege {w.Wege.Anzahl} Fahrten {w.Zaehler.Fahrten} Umschlag {w.Zaehler.Umschlag} eigene {w.Zaehler.Eigene} aus {w.Zaehler.Ausgewichen} zurück {w.Zaehler.Zurueckgesetzt} Ringe {w.Zaehler.Ringe}");
                 Zeig();
-                while (uhr.Elapsed.TotalSeconds < 40) { w.Schritt(); if (w.Takt % 7200 == 0) Zeig(); if (w.Takt >= int.Parse(a[4]) * 7200) break; }
+                while (uhr.Elapsed.TotalSeconds < 40) { w.Schritt(); if (w.Takt % 1200 == 0) Zeig(); if (w.Takt >= int.Parse(a[4]) * 7200) break; }
                 Zeig();
                 if (a.Contains("lagebild")) Console.WriteLine(Laeufer.Lagebild(w));
                 foreach (var g in w.Fahrzeuge.Where(g => a.Contains("lagebild") && !g.Faehrt && g.Phase is Phase.WillHinaus or Phase.Bereit && g.Ort != g.Heim))

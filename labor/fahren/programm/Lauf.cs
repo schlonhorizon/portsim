@@ -86,7 +86,7 @@ internal static class Laeufer
 
     /// <summary>Wer steht am Ende, und warum?</summary>
     public static string Lagebild(Welt w) => string.Join("\n", w.Fahrzeuge.OrderBy(f => f.StehtSeit).Take(45).Select(f =>
-        $"  {f.Art.Name} {f.Nummer} {f.Phase}{(f.Faehrt ? " fährt" : "")} Ort {f.Ort} {w.Flaeche.Plaetze[f.Ort].Art} Soll {f.Soll} steht {(w.Takt - f.StehtSeit) / 120} min Grund {f.Grund} Platz {f.GrundPlatz} Partner {f.Partner}"));
+        $"  {f.Art.Name} {f.Nummer} {f.Phase}{(f.Faehrt ? " fährt" : "")} Ort {f.Ort} {w.Flaeche.Plaetze[f.Ort].Art} Soll {f.Soll} steht {(w.Takt - f.StehtSeit) / 120} min Grund {f.Grund} Platz {f.GrundPlatz} Partner {f.Partner} vor {f.BlockiertVon} bei {f.Lage.X / 1000}/{f.Lage.Y / 1000}"));
 
     public static string Bericht(Ergebnis e)
     {

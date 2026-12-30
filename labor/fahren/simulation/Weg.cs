@@ -43,6 +43,17 @@ public sealed class Weg
     /// <summary>Halteplätze, die der Weg berührt, auch Anfang und Ziel.</summary>
     public required Menge Beruehrt { get; init; }
 
+    /// <summary>Höchste Stufe an jedem Punkt, bei der die nächsten Kurven noch rechtzeitig erreicht werden.</summary>
+    public byte[] Bremsstufe => _bremsstufe ??= Bremse();
+    private byte[]? _bremsstufe;
+
+    private byte[] Bremse()
+    {
+        var k = (byte[])Stufe.Clone();
+        for (int i = Schritte - 1; i > 0; i--) if (k[i] > 0) k[i] = (byte)Math.Min(k[i], k[i + 1] + 2);
+        return k;
+    }
+
     private int _freifahrt = -1;
     /// <summary>Millisekunden bis zum Ziel, wenn niemand im Weg ist.</summary>
     public int Freifahrt
