@@ -3,6 +3,10 @@ global uniform float nacht;
 global uniform float uhr; // Zeit in Sekunden. Nicht TIME: Damit gälte jedes Bauteil als bewegt und alle Lampen rechneten ihre Schatten in jedem Bild neu
 global uniform float spiegelgrenze;
 uniform sampler2D muster : repeat_enable, filter_linear_mipmap_anisotropic;
+#ifdef KRAN
+global uniform float kranalter; // 0 frisch lackiert, 1 alt
+float wurf(float n) { return fract(sin(n * 78.233 + 12.9898) * 43758.5453); }
+#endif
 uniform float staubhoehe = 1.1; // bis hier spritzt Straßendreck hoch
 uniform float wasserhoehe = -3.6;
 
@@ -205,8 +209,77 @@ void fragment() {
 			farbe = mix(farbe, vec3(grau) * 1.08 + 0.012, 0.05 + 0.10 * oben * grob.r); // von der Sonne ausgeblichen
 			// Abplatzer sitzen an Kanten und sind selten
 			float ab = smoothstep(0.62, 0.78, fein.b * (0.35 + 0.75 * kante) + 0.30 * grob.r * kante) * schmutz * 1.6;
+#ifdef KRAN
+			ab *= smoothstep(0.05, 0.6, kranalter) * 1.3;
+#endif
 			farbe = mix(farbe, mix(vec3(0.075, 0.062, 0.055), vec3(0.125, 0.058, 0.030), fein.g), clamp(ab, 0.0, 0.85));
 			rau = mix(rau, 0.8, clamp(ab, 0.0, 1.0));
+#ifdef KRAN
+			float ka = kranalter;
+			// Neu ist der Lack satt und glänzt. Alt ist er kreidig und heller, oben und an der Sonnenseite zuerst
+			float sonne = 0.45 + 0.35 * r.y + 0.30 * max((MODEL_NORMAL_MATRIX * r).z, 0.0);
+			float kreide = clamp(ka * 1.15 * (0.55 + 0.6 * grob.r) * (0.6 + 0.7 * sonne), 0.0, 0.78);
+			float hell = max(max(farbe.r, farbe.g), farbe.b);
+			farbe = mix(farbe, mix(vec3(grau), farbe, 0.55) * 0.92 + vec3(0.13) * (0.35 + 0.65 * hell), kreide * (stoff == 0 ? 0.72 : 0.4));
+			rau = mix(0.26 + 0.08 * fein.g, 0.72, clamp(ka * 0.9 + kreide * 0.3, 0.0, 1.0));
+			float rost = 0.0, fahne = 0.0;
+			if (stoff == 0 && extra < 0.97) {
+				// Großes Blech: Achse und Lage quer stehen in „extra“
+				int achse = extra < 0.32 ? 0 : (extra < 0.64 ? 1 : 2);
+				float t = clamp((extra - (0.02 + 0.32 * float(achse))) / 0.28, 0.0, 1.0);
+				vec3 ax = achse == 0 ? vec3(1.0, 0.0, 0.0) : (achse == 1 ? vec3(0.0, 1.0, 0.0) : vec3(0.0, 0.0, 1.0));
+				vec3 cx = normalize(cross(ax, r));
+				vec2 dc = vec2(dot(lx, cx), dot(ly, cx)), dt = vec2(dFdx(extra), dFdy(extra)) / 0.28;
+				float steil = dot(dt, dc) / max(dot(dc, dc), 1e-9);  // Anteil je Meter, mit Vorzeichen
+				float breit = clamp(1.0 / max(abs(steil), 1e-3), 0.2, 9.0);
+				float weg = dot(lokal, ax) + 0.7, px = max(length(vec2(dot(lx, ax), dot(ly, ax))), 1e-4), pc = max(length(dc), 1e-4);
+				const float LANG = 3.1;
+				float feld = floor(weg / LANG), rest = (fract(weg / LANG) - 0.5) * LANG;  // Stoß bei rest = ±LANG/2
+				float zumStoss = LANG * 0.5 - abs(rest);
+				float zumRand = min(t, 1.0 - t) * breit;
+				// Schweißraupe quer: hebt sich wenige Millimeter ab und fängt Licht
+				float rw = 0.014, sicht = 1.0 - smoothstep(0.010, 0.05, px);
+				float hang = -sign(rest) * exp(-pow(zumStoss / rw - 0.8, 2.0)) * sicht;
+				float dunkel = exp(-pow(zumStoss / max(rw * 1.6, px), 2.0)) * min(1.0, rw * 1.6 / max(px, rw * 1.6));
+				// Kehlnaht längs, drei Fingerbreit vom Rand, dort steht der Gurt über
+				float sichtc = 1.0 - smoothstep(0.010, 0.05, pc);
+				float d = zumRand - 0.045;
+				float quer = (breit > 0.7 ? 1.0 : 0.0) * exp(-pow(d / 0.012, 2.0)) * sign(d) * sichtc;
+				dunkel = max(dunkel, (breit > 0.7 ? 0.8 : 0.0) * exp(-pow(d / max(0.02, pc), 2.0)) * min(1.0, 0.02 / max(pc, 0.02)));
+				// Zwischen den Steifen dahinter zieht sich das Blech ein wenig ein
+				float st = 0.62, ruhig = 1.0 - smoothstep(0.08, 0.30, px);
+				float beule = sin(6.2832 * weg / st) * sin(3.1416 * t) * (0.6 + 0.8 * grob.r) * ruhig;
+				float beulq = cos(3.1416 * t * max(1.0, floor(breit / 0.8))) * sin(3.1416 * fract(weg / st)) * ruhig;
+				vec3 kipp = ax * (hang * 0.55 + beule * 0.020) + cx * (quer * 0.45 + beulq * 0.012);
+				NORMAL = normalize(NORMAL + (VIEW_MATRIX * MODEL_MATRIX * vec4(kipp, 0.0)).xyz);
+				// Jedes Blech altert etwas anders, später kommen ausgebesserte Stellen dazu
+				float blech = wurf(feld * 3.7 + float(achse) * 11.0 + floor(dot(r, vec3(3.0, 5.0, 7.0)) + 20.0));
+				farbe *= 1.0 + (blech - 0.5) * (0.035 + 0.13 * ka);
+				float flick = step(1.0 - 0.22 * smoothstep(0.35, 1.0, ka), wurf(blech * 91.0)) * smoothstep(0.35, 0.40, abs(rest) / LANG + 0.18 * step(0.5, blech));
+				farbe = mix(farbe, farbe * 0.80, flick * smoothstep(0.02, 0.03, zumRand));
+				farbe *= 1.0 - dunkel * (0.16 + 0.34 * ka);
+				// Rost beginnt an den Nähten und läuft mit dem Regen herab
+				float korn = fein.b * 0.7 + grob.r * 0.45;
+				rost = smoothstep(1.02 - 0.55 * ka, 1.16 - 0.45 * ka, korn + 0.30 * exp(-zumStoss * 14.0) + 0.22 * exp(-zumRand * 11.0)) * smoothstep(0.12, 0.5, ka);
+				float qu = dot(lokal, cx);
+				float strich = textureLod(muster, vec2(qu / 1.9 + blech * 0.0, lokal.y / 34.0), clamp(log2(pc * 512.0 / 1.9), 0.0, 8.0)).b;
+				float strich2 = textureLod(muster, vec2(qu / 0.7 + 0.31, lokal.y / 21.0 + 0.5), clamp(log2(pc * 512.0 / 0.7), 0.0, 8.0)).r;
+				float fall;
+				if (achse == 1) fall = (rest < 0.0 ? LANG * 0.5 - rest - LANG * 0.0 : LANG * 0.5 - rest); // Weg unter dem Stoß darüber
+				else fall = (steil * cx.y > 0.0 ? 1.0 - t : t) * breit;                                   // Weg unter der Oberkante
+				float quell = smoothstep(0.52, 0.80, strich * 0.62 + strich2 * 0.48);
+				fahne = senkrecht * quell * exp(-fall / mix(0.4, 1.9, ka)) * smoothstep(0.08, 0.7, ka);
+			}
+			rost = max(rost, smoothstep(0.85 - 0.35 * ka, 1.0 - 0.25 * ka, fein.b * 0.55 + 0.55 * kante * grob.r + 0.12) * kante * ka);
+			farbe = mix(farbe, farbe * vec3(0.62, 0.47, 0.38), clamp(fahne * 1.1, 0.0, 0.8));
+			farbe = mix(farbe, vec3(0.135, 0.056, 0.028) * (0.65 + 0.7 * fein.g), clamp(rost, 0.0, 0.92));
+			rau = mix(rau, 0.88, clamp(max(rost, fahne * 0.6), 0.0, 1.0));
+			// Fahrwerk: Fett, Bremsstaub und Dreck
+			float tief = 1.0 - smoothstep(0.6, 3.8, welt.y + 1.4 * (grob.r - 0.5));
+			float fett = tief * smoothstep(0.30, 0.72, grob.r * 0.6 + fein.g * 0.5) * (0.22 + 0.62 * ka);
+			farbe = mix(farbe, vec3(0.030, 0.026, 0.022) + farbe * 0.16, fett);
+			rau = mix(rau, 0.62, fett);
+#endif
 		} else if (stoff == 1) { // blanker oder verzinkter Stahl
 			metall = 0.75; rau = 0.38 + 0.25 * fein.g; farbe *= 0.80 + 0.30 * grob.r;
 		} else if (stoff == 2) {

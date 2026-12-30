@@ -22,7 +22,7 @@ public static class Bruecke
         if (_fertig.TryGetValue(m.Id, out var schon)) return schon;
         var x = new Modell
         {
-            Id = m.Id, Name = m.Name, Klasse = Klasse.Geraet, Vorn = Modelle.Modell.PlusZVorn, Grenzen = (170, 460),
+            Id = m.Id, Name = m.Name, Klasse = Klasse.Geraet, Kranlack = true, Vorn = Modelle.Modell.PlusZVorn, Grenzen = (170, 460),
             Farben = new[] { m.Art switch { Bauart.Fachwerk => new Color(0.78f, 0.47f, 0.10f), Bauart.Doppelkasten => Farben.KranRot, _ => new Color(0.10f, 0.25f, 0.43f) }, Farben.KranGrau, Farben.Weiss },
         };
         x.Mit("gestell", null, Vector3.Zero, s => Gestell(m, s));
@@ -206,6 +206,7 @@ public static class Bruecke
         }
         foreach (int sx in PM)
             foreach (float z in new[] { -9f, 0f, 9f }) if (nah || mittel && z == 0) w.Scheinwerfer(new Vector3(sx * (R - bx * 0.45f), m.PortalU - 0.1f, z), new Vector3(-sx * 0.35f, -1, 0), 0.5f, 0.35f, Farben.LichtKalt, 1);
+        if (nah) Kranteile.Gestell(w, m);
         // Laufseile vom Maschinenhaus bis zum Gelenk
         if (nah) using (w.Aus(new Color(0.20f, 0.205f, 0.21f), Stoff.Seil, 0.3f)) foreach (float x in LaufseilX) w.Rohr(new(x, LaufseilY(m), m.Hinten + 1.2f), new(x, LaufseilY(m), GelenkZ - 0.8f), 0.02f, nah ? 5 : 3, deckel: false);
         return w;
@@ -452,6 +453,7 @@ public static class Bruecke
             using (w.Aus(Haus, Stoff.Lack, 0.2f)) w.Quader(s * (x + 0.03f), s * (x + 0.055f), y - fh * 0.8f, y + fh * 0.8f, mz - fl / 2, mz + fl / 2, 0);
             w.Schrift("OSTKAI", new Transform3D(new Basis(Vector3.Up, s * Mathf.Pi / 2), new Vector3(s * (x + 0.06f), y, mz - (m.Art == Bauart.Einkasten ? 0 : 0.8f))), fh * 0.92f, Lack);
         }
+        if (nah) w.Miss("Hausteile", () => Kranteile.Haus_(w, x, u, o, z0, z1));
         // Umlauf, Dachgeländer, Wartungskran, Lüfter
         foreach (int s in PM)
         {
@@ -599,6 +601,7 @@ public static class Bruecke
                 }
         }
         using (w.Aus(Farben.LichtRot, Stoff.Leuchte, 0, 0.55f)) foreach (int s in PM) w.Rohr(new(s * m.TraegerX, o, L - 0.4f), new(s * m.TraegerX, o + 0.3f, L - 0.4f), 0.12f, mittel ? 10 : 3);
+        if (nah) w.Miss("Auslegerteile", () => Kranteile.Ausleger(w, m, L, u, o));
         // Rollenblock für das Klappseil auf einem Querbalken
         float zr = m.Seilrolle, br = Klappseile(m).Max() + 0.25f;
         if (mittel) w.Quader(-(m.Art == Bauart.Einkasten ? br : m.TraegerX - 0.42f), m.Art == Bauart.Einkasten ? br : m.TraegerX - 0.42f, o - 0.3f, o + 0.14f, zr - 0.3f, zr + 0.3f, 0);

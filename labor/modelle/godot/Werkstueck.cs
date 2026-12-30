@@ -134,7 +134,15 @@ public sealed class Werkstueck
             {
                 int s = seite << a;
                 int s1 = s, s2 = s | 1 << u, s3 = s | 1 << u | 1 << v, s4 = s | 1 << v;
-                if (form == null) Viereck(Ort(s1, a), Ort(s2, a), Ort(s3, a), Ort(s4, a), Richtung(s, a));
+                if (Blechachse(groesse, u, v) is var (quer, code) && code >= 0)
+                {
+                    Vector3 p1 = Ort(s1, a), p2 = Ort(s2, a), p3 = Ort(s3, a), p4 = Ort(s4, a), n = Richtung(s, a);
+                    if (form != null) { n = (p3 - p1).Cross(p4 - p2).Normalized(); if (n.Dot((p1 + p2 + p3 + p4) / 4 - mitte) < 0) n = -n; }
+                    int P(Vector3 p, int e) { Extra = code + ((e >> quer & 1) == 1 ? 0.28f : 0); int i = Punkt(p, n, 0); Extra = 1; return i; }
+                    int i1 = P(p1, s1), i2 = P(p2, s2), i3 = P(p3, s3), i4 = P(p4, s4);
+                    Dreieck(i1, i2, i3); Dreieck(i1, i3, i4);
+                }
+                else if (form == null) Viereck(Ort(s1, a), Ort(s2, a), Ort(s3, a), Ort(s4, a), Richtung(s, a));
                 else Platte(Ort(s1, a), Ort(s2, a), Ort(s3, a), Ort(s4, a), mitte);
             }
             if (f <= 0.0005f) continue;
@@ -149,6 +157,20 @@ public sealed class Werkstueck
         if (f <= 0.0005f) return;
         for (int s = 0; s < 8; s++)
             Dreieck(Punkt(Ort(s, 0), Richtung(s, 0), 1), Punkt(Ort(s, 1), Richtung(s, 1), 1), Punkt(Ort(s, 2), Richtung(s, 2), 1));
+    }
+
+    /// <summary>
+    /// Große lackierte Bleche sagen dem Shader im Wert „Extra“, wie sie liegen: 0,02 / 0,34 / 0,66 heißt lang in x / y / z, dazu 0 bis 0,28 für die Lage quer über das Blech.
+    /// Daraus zeichnet der Kranlack Schweißnähte, Steifen und Rostfahnen. 1 heißt: kein großes Blech.
+    /// </summary>
+    private (int Quer, float Code) Blechachse(Vector3 g, int u, int v)
+    {
+        if (Stoff != Stoff.Lack || Extra != 1 || Blatt != Blatt.Fest) return (0, -1);
+        int lang = g[u] > g[v] ? u : v, quer = lang == u ? v : u;
+        if (g[lang] < 2.4f || g[quer] < 0.4f) return (0, -1);
+        var r = (lang == 0 ? Lage.Basis.X : lang == 1 ? Lage.Basis.Y : Lage.Basis.Z).Normalized();
+        for (int i = 0; i < 3; i++) if (Mathf.Abs(r[i]) > 0.97f) return (quer, 0.02f + 0.32f * i);
+        return (0, -1);
     }
 
     public void Quader(float x0, float x1, float y0, float y1, float z0, float z1, float fase = 0.01f) =>

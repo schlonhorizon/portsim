@@ -24,7 +24,7 @@ public static class Mobilkran
     public static Modell Modell()
     {
         if (_m != null) return _m;
-        var m = new Modell { Id = "hafenmobilkran", Name = "Hafenmobilkran, groß", Klasse = Klasse.Geraet, Vorn = Modelle.Modell.PlusXVorn, Farben = new[] { new Color(0.90f, 0.56f, 0.06f), Dunkel, Farben.Weiss }, Grenzen = (70, 260), Kleinst = (0.55f, 1.6f) };
+        var m = new Modell { Id = "hafenmobilkran", Name = "Hafenmobilkran, groß", Klasse = Klasse.Geraet, Kranlack = true, Vorn = Modelle.Modell.PlusXVorn, Farben = new[] { new Color(0.90f, 0.56f, 0.06f), Dunkel, Farben.Weiss }, Grenzen = (110, 260), Kleinst = (0.55f, 1.6f) };
         m.Mit("unterwagen", null, Vector3.Zero, Unterwagen);
         for (int i = 0; i < Achsen.Length; i++)
         {
@@ -104,6 +104,7 @@ public static class Mobilkran
             }
             for (int i = 0; i < 24; i++) { float a = Mathf.Tau * i / 24; using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.3f)) w.Rohr(new(Mathf.Cos(a) * 1.80f, 2.16f, Mathf.Sin(a) * 1.80f), new(Mathf.Cos(a) * 1.80f, 2.24f, Mathf.Sin(a) * 1.80f), 0.045f, 5); }
         }
+        if (nah) w.Miss("Unterwagenteile", () => Kranteile.Unterwagen(w, l, Breite, StuetzX));
         foreach (int e in PM)
         {
             using (w.Aus(Farben.Gelb, Stoff.Warnstreifen, 0.5f)) if (mittel) w.Quader(e * (l - 0.05f), e * (l - 0.001f), 1.42f, 1.72f, -1.5f, 1.5f, 0);
@@ -217,6 +218,7 @@ public static class Mobilkran
         if (mittel) foreach (float z in new[] { -0.75f, 0.75f }) w.Scheinwerfer(new Vector3(TurmX + 1.35f, 23.2f, z), new Vector3(1, -0.9f, 0), 0.5f, 0.4f, Farben.LichtKalt, 1);
         if (mittel) w.Scheinwerfer(new Vector3(2.45f, 4.2f, 2.4f), new Vector3(1, -0.7f, 0.2f), 0.4f, 0.3f, Farben.LichtKalt, 0.8f);
         Leuchte(w, new Vector3(TurmX - 0.1f, Turm - 0.06f, 0), new Vector3(0.11f, 0.11f, 0.11f), Farben.LichtRot, 0.5f);
+        if (nah) w.Miss("Oberwagenteile", () => Kranteile.Oberwagen(w, TurmX, Turm));
         // ---- Seile vom Windwerk zum Turmkopf
         if (nah) using (w.Aus(Seilfarbe, Stoff.Seil, 0.2f)) foreach (float z in new[] { -0.36f, -0.12f, 0.12f, 0.36f }) w.Rohr(new(-1.4f, 6.6f, z), new(TurmX - 0.62f, Turm - 0.85f, z), 0.022f, 4, deckel: false);
         return w;

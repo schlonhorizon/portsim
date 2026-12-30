@@ -26,7 +26,7 @@ public static class Farben
 /// <summary>Die wenigen Materialien, aus denen alles besteht.</summary>
 public static class Stoffe
 {
-    public static ShaderMaterial Lack = null!, Fahrzeug = null!, Kai = null!, Glas = null!, Gitter = null!, Boden = null!, Wasser = null!;
+    public static ShaderMaterial Lack = null!, Kran = null!, Fahrzeug = null!, Kai = null!, Glas = null!, Gitter = null!, Boden = null!, Wasser = null!;
     private static Texture2D _muster = null!;
     private static Gestaltungen.Bilder _bilder = null!;
 
@@ -58,6 +58,7 @@ public static class Stoffe
         _muster = muster;
         _bilder = bilder;
         Lack = Neu("lack", ("muster", muster));
+        Kran = Neu("kran", ("muster", muster), ("staubhoehe", 2.6f));
         Fahrzeug = Neu("lack", ("muster", muster), ("staubhoehe", 1.0f));
         Kai = Neu("kai", ("muster", muster), ("staubhoehe", 0.0f), ("wasserhoehe", Mass.Wasser));
         Glas = Neu("glas");

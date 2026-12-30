@@ -83,6 +83,8 @@ public partial class Haupt : Node3D
             Zeit(Tag, true);
             if (Wert("alter") is { } al) Bodenalter = float.Parse(al);
             _anzeige.Regler("Boden neu", "alt", Bodenalter, v => Bodenalter = v);
+            if (Wert("kranalter") is { } ka) Kranalter = float.Parse(ka);
+            _anzeige.Regler("Krane neu", "alt", Kranalter, v => Kranalter = v);
             _anzeige.Regler("Kamera mindestens", "", Kamera.MindestTempo, v => Kamera.MindestTempo = v, 40, 200, 5, "m/s");
             Blicke_(0, true);
             GD.Print($"Bereit nach {uhr.ElapsedMilliseconds} ms");
@@ -106,6 +108,10 @@ public partial class Haupt : Node3D
     /// <summary>Alter des Bodens, 0 frisch asphaltiert bis 1 sehr alt.</summary>
     public float Bodenalter { get => _bodenalter; set { _bodenalter = Mathf.Clamp(value, 0, 1); RenderingServer.GlobalShaderParameterSet("alter", _bodenalter); } }
     private float _bodenalter = 0.35f;
+
+    /// <summary>Zustand der Krane, 0 frisch lackiert bis 1 ausgeblichen und rostig.</summary>
+    public float Kranalter { get => _kranalter; set { _kranalter = Mathf.Clamp(value, 0, 1); RenderingServer.GlobalShaderParameterSet("kranalter", _kranalter); } }
+    private float _kranalter = 0.35f;
 
     public double Stunde => _stunde;
 

@@ -41,6 +41,11 @@ global_illumination/gi/use_half_resolution=true
 
 [shader_globals]
 
+kranalter={
+"type": "float",
+"value": 0.35
+}
+
 uhr={
 "type": "float",
 "value": 0.0

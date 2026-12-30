@@ -26,6 +26,8 @@ public sealed class Modell
     public (float Nah, float Mittel) Grenzen { get; init; } = (45, 190);
     /// <summary>Kleinste Teile in Metern, die Stufe 1 und Stufe 2 noch zeigen. Ohne Angabe baut jede Stufe genau das, was der Plan sagt.</summary>
     public (float Mitte, float Fern)? Kleinst { get; init; }
+    /// <summary>Kranlack: Blechstöße, Beulen, Rost und Ausbleichen nach dem Regler „Geräte neu–alt“.</summary>
+    public bool Kranlack { get; init; }
     public List<Teil> Teile { get; } = new();
     public List<(string Name, string Eltern, Vector3 Ort)> Punkte { get; } = new();
 
@@ -53,14 +55,14 @@ public sealed class Modell
     {
         if (_netze.TryGetValue((t.Name, stufe), out var n)) return n;
         var w = Stueck(t, stufe)!;
-        return _netze[(t.Name, stufe)] = (w.Netz(Stoffe.Lack, Stoffe.Glas, Stoffe.Gitter), w.Hat(Blatt.Schrift) ? w.Schriftnetz(Stoffe.Lack) : null);
+        return _netze[(t.Name, stufe)] = (w.Netz(Kranlack ? Stoffe.Kran : Stoffe.Lack, Stoffe.Glas, Stoffe.Gitter), w.Hat(Blatt.Schrift) ? w.Schriftnetz(Kranlack ? Stoffe.Kran : Stoffe.Lack) : null);
     }
 
     public int Dreiecke(int stufe) => Teile.Sum(t => Stueck(t, stufe)?.Dreiecke ?? 0);
 
     public static (int, int, int) Grenze(Klasse k) => k switch
     {
-        Klasse.Fahrzeug => (15000, 3000, 500), Klasse.Geraet => (40000, 8000, 1000), Klasse.Klein => (30000, 6000, 800), Klasse.Gross => (80000, 15000, 2000), _ => (10000, 2200, 300),
+        Klasse.Fahrzeug => (15000, 3000, 500), Klasse.Geraet => (80000, 8000, 1000), Klasse.Klein => (30000, 6000, 800), Klasse.Gross => (80000, 15000, 2000), _ => (10000, 2200, 300),
     };
 
     public Vector3 Weltort(string teil)
