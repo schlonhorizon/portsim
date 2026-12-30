@@ -41,10 +41,10 @@ klick 920 480
 maus 900 322
 bild auswahl-abreissen-kaimauer
 klick 900 322
-bild auswahl-abreissen-kaimauer-danach
-kamera 900 330 130 0 45
 werkzeug auswahl
 zeiger weg
+bild auswahl-abreissen-kaimauer-danach
+kamera 900 330 130 0 45
 bild auswahl-terminal-kante
 werkzeug abreissen
 kamera 720 690 150 0 55

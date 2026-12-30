@@ -906,13 +906,20 @@ public partial class Werkzeug : Node3D
                     Zeigertext = z.Name(_plan.Befehl.Wert) + " abreißen" + (_plan.Hinweis.Length > 0 ? ", " + _plan.Hinweis : "");
                     // Endet das Stück an einer Kreuzung, ändert die sich mit: Sie ist hell markiert, und der Hinweis sagt, was aus ihr wird
                     if (z.Finde(_plan.Befehl.Wert) is Stueck stueck)
+                    {
+                        int entfaellt = 0, kleiner = 0;
                         foreach (int ende in new[] { stueck.Von, stueck.Nach }.Distinct())
                         {
                             int arme = z.AnKnoten(ende).Count;
                             if (arme < 3 || !z.Knoten.TryGetValue(ende, out var kreuzung)) continue;
                             _haupt.Werke.Umriss(N("zeigen"), z, kreuzung, Colors.White);
-                            Zeigertext += arme == 3 ? "\nDie Kreuzung entfällt, die Straße läuft dort durch." : "\nDie Kreuzung wird kleiner.";
+                            if (arme == 3) entfaellt++; else kleiner++;
                         }
+                        if (entfaellt == 2) Zeigertext += "\nBeide Kreuzungen entfallen, die Straßen laufen dort durch.";
+                        else if (entfaellt == 1) Zeigertext += "\nDie Kreuzung entfällt, die Straße läuft dort durch.";
+                        if (kleiner == 2) Zeigertext += "\nBeide Kreuzungen werden kleiner.";
+                        else if (kleiner == 1) Zeigertext += entfaellt == 1 ? "\nDie andere Kreuzung wird kleiner." : "\nDie Kreuzung wird kleiner.";
+                    }
                 }
                 else
                 {

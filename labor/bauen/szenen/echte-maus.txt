@@ -22,6 +22,7 @@ kamera 900 420 420 0 55
 echt maus 1010 302
 bild echte-maus-3-kran-vorschau
 echt klick
+echt taste Key1
 bild echte-maus-3-kran
 kamera 860 560 420 0 55
 echt taste X

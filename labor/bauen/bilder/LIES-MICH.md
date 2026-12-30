@@ -25,6 +25,7 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 ## Was man zum Lesen der Bilder wissen muss
 
 - **Farben der Vorschau.** Blau: wird so gebaut. Gelb: wird gebaut, aber dem Bauwerk fehlt etwas. Rot: geht nicht, oder wird abgerissen.
+- **Hell aufgehellt** ist, was der Eingriff mit verändert, ohne dass es neu ist oder wegfällt: die Straße, an die angeschlossen wird, oder die Kreuzung, die beim Abriss eines Stücks kleiner wird.
 - **Vorschau beim Abreißen.** Was der Klick wegnimmt, bleibt stehen und ist rot getönt, samt Kran, Haufen und Containern. Straßen und Kreuzungen sind als rote Fläche markiert. Alles andere steht schon so da wie nach dem Klick: Der Boden zeigt das Ufer oder die Böschung, die danach dort ist, und eine Kreuzung hat schon ihre neue Form. Die rote Fläche vor und hinter einer Mauer ist das Becken und der aufgefüllte Boden, die mit ihr verschwinden.
 - **Gelbe Schilder mit Ausrufezeichen** schweben über einem Bauwerk und sagen, was ihm fehlt. Sie gehören zum Bauwerk und erscheinen deshalb auch in den Vergleichsbildern von oben, in fester Größe.
 - **Die beiden Straßen des Hafens** sind mit keiner anderen verbunden und tragen deshalb von Anfang an das Schild „Kein Anschluss“.

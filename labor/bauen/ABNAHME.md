@@ -2,6 +2,8 @@
 
 Stand 2026-12-30. Geprüft nach `docs/BAUEN.md`, Abschnitt 8. Die Urteile stehen hier so, wie sie gefallen sind, auch die schlechten.
 
+**Kurz:** Die Prüfung im Kern hat 0 Abweichungen. Die Bilder haben in vier Durchgängen acht fremde Abnehmer beurteilt. Im letzten Urteil zu jeder Szene besteht jede echte Szene, die meisten mit kleineren Mängeln. Die beiden absichtlich falschen Szenen wurden in jedem Durchgang gefunden. Drei Szenen (`mitte`, `auswahl`, `echte-maus`) haben sich nach ihrem letzten Urteil noch in Kleinigkeiten geändert, das habe nur ich geprüft. Offen für Leon bleibt eine Frage zu Regel 1, siehe unten „Für Leon“.
+
 ## 1. Prüfung mit zufälligen Eingriffen
 
 `Pruefung alles`, letzter Lauf nach allen Änderungen:
@@ -104,9 +106,7 @@ Nicht geändert, mit Grund:
 
 | Befund | Warum es bleibt |
 |---|---|
-| Nach dem Abriss einer Mauer bekommt die Terminalfläche dahinter eine Böschung, die Vorschau zeigt nur, was wegfällt | Die Fläche bleibt, ihr Rand muss ohne Mauer gehalten werden. Die Vorschau zeigt das nicht. Mangel, siehe ERGEBNIS |
 | Hinter der Auffüllung einer Mauer ist alter Strand zu sehen | Aufgefüllt wird 40 m weit. Dahinter beginnt Natur, bis eine Terminalfläche gebaut wird |
-| Rot liegt am Boden: Haldenkörper, Kran und Steinschüttung sind nicht selbst gefärbt | Der Grundriss ist markiert, der Hinweis nennt die Krane. Mangel im Aussehen |
 | Haltelinien der anderen Arme rücken, wenn eine Kreuzung größer oder kleiner wird | wie in der ersten Runde: Die Stücke bleiben, die Kreuzungsfläche ändert sich |
 | Am fernen Ende der angeschlossenen Landstraße ändern sich einzelne Bildpunkte | Die Landstraße wird in zwei Stücke geteilt und neu gezeichnet. Sie ist die Straße, an die angeschlossen wird |
 | Schilder benachbarter Straßen überlappen, die Meldungsleiste verdeckt in manchen Ausschnitten ein Schild | Mangel im Aussehen. Die Leiste verschwindet nach sechs Sekunden |
@@ -116,6 +116,43 @@ Nicht geändert, mit Grund:
 | Schrift am Boden klein, leerer Streifen im Parkplatz, große Kreuzungen, gelbe Lastaufnahme über dem Wasser | wie in der ersten Runde |
 | Fehlende Fälle: Halde und Parkplatz schräg, verschoben, vergrößert. Kran von 1a nach 1b. Verschieben auf ein Hindernis. Zwei Hilfslinien zugleich. Einbahn | nicht aufgenommen. Die Prüfung im Kern deckt Verschieben und Vergrößern ab, Bilder dazu fehlen |
 
+### Dritter Durchgang: ein Abnehmer, zehn geänderte Szenen
+
+Geprüft wurden die Szenen, die sich nach der zweiten Runde geändert hatten, mit Schwerpunkt Regel 4 beim Abreißen. Die falsche Szene `strasse-nord` wurde gefunden.
+
+`abreissen` und der Abrissteil von `auswahl` bestanden nicht: In der Abrissvorschau war nicht alles rot, was verschwindet (Krane an der Mauer, Haldenkörper, Böschungen), und nach dem Abriss einer Mauer lag an der Terminalfläche eine Böschung, die keine Vorschau gezeigt hatte.
+
+Geändert: Die Abrissvorschau ist neu gebaut. Was wegfällt, bleibt stehen und ist selbst rot getönt, samt Kran, Haufen und Containern. Alles andere steht schon da wie nach dem Klick: der Boden mit Ufer und Böschung, die Nachbarn, die Kreuzung in ihrer neuen Form. Das war der dritte Versuch an der Abrissvorschau.
+
+Außerdem: Der Auswahlrahmen liegt nicht mehr über der Vorschau des Typwechsels. Die Beschriftung der Abschnitte liegt hinter dem gelben Strich, sie war vom Bord angeschnitten.
+
+### Vierter Durchgang: ein Abnehmer, sieben Szenen
+
+| Szene | Urteil |
+|---|---|
+| `abreissen` | bestanden: In allen fünf Schritten ändert sich nur, was rot war, der Boden steht in der Vorschau wie danach |
+| `kai-abreissen` | bestanden |
+| `auswahl` | bestanden mit Mängeln: Alle sieben Dinge sind wählbar, die Abrissvorschauen decken sich mit dem Ergebnis |
+| `mitte` | bestanden mit Mängeln |
+| `echte-maus` | bestanden mit Mängeln |
+| `typ` | bestanden mit Mängeln, Grenzfall zu Regel 1 |
+| `lager-ost` | nicht bestanden (mit Absicht falsch, gefunden) |
+
+Danach noch geändert und nur von mir geprüft: Der Hinweis „Die Kreuzung wird kleiner“ stand in `mitte-b` doppelt, jetzt steht dort „Beide Kreuzungen werden kleiner“. `auswahl-abreissen-kaimauer-danach` zeigt jetzt den Stand nach dem Abriss ohne Werkzeug. `echte-maus-3-kran` zeigt den gebauten Kran ohne die Ablehnung, die entstand, weil der Zeiger noch auf dem besetzten Platz stand.
+
+Nicht geändert, mit Grund:
+
+| Befund | Warum es bleibt |
+|---|---|
+| Kreuzungsfläche und angeschlossene Straße sind in der Vorschau hell statt rot oder blau | Hell heißt: ändert sich mit. Das steht jetzt in `LIES-MICH.md` |
+| Böschung und Steinschüttung sind in der Abrissvorschau schon weg, nicht rot | Der Boden zeigt den Stand danach. Becken und Auffüllung der Mauer sind zusätzlich rot |
+| Kein Bild mit Klick auf Steinschüttung oder Schild | Schüttung und Böschung gehören zum Bauwerk und sind dort anklickbar, ein Bild dazu fehlt. Schilder sind nicht anklickbar, sie gehören zum Bauwerk darunter |
+| `echte-maus` hat keine Vergleichsbilder von oben | Die Szene prüft den Weg der Eingabe, nicht Regel 1 und 9 |
+
+### Für Leon
+
+**Regel 1 an Kreuzungen.** Ändert man die Art einer Straße oder reißt ein Stück ab, ändert sich die Kreuzung an ihrem Ende: Sie wird größer, kleiner oder entfällt. Die anderen Arme enden deshalb ein paar Meter früher oder später, und ihre Haltelinien rücken mit. Die Stücke selbst, ihr Verlauf und ihre Art bleiben, und die Vorschau zeigt die Änderung. Zwei Abnehmer nennen das einen Grenzfall zu Regel 1, weil diese Arme nicht angefasst wurden. Die Prüfung im Kern sieht darin keine Abweichung, weil dort die Kreuzungsform kein Teil des Stücks ist. Ob das so gelten soll, entscheidet Leon.
+
 ## 3. Leons vier Szenen
 
-`leon1` bis `leon4` haben in der ersten Runde bestanden und sind im Kern nachgerechnet (`Pruefung szenen`, 0 Fehler). Die Bilder dazu sind neu aufgenommen, die zweite Beurteilung steht aus.
+`leon1` bis `leon4` sind im Kern nachgerechnet (`Pruefung szenen`, 0 Fehler) und haben in der ersten und in der zweiten Runde bestanden, in der zweiten mit Mängeln im Aussehen: Schilder benachbarter Straßen überlappen (`leon1`), der Kran stand auf der Beschriftung (`leon3`, behoben und im dritten Durchgang bestanden), hinter der Auffüllung ist alter Strand zu sehen (`leon4`). Es entsteht nur, was gebaut wird, Vorschau und Ergebnis decken sich, nach Rückgängig ist der Vergleich leer.
