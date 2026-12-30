@@ -1,0 +1,286 @@
+{
+  "id": "kipplastzug-schuettgut",
+  "art": "fahrzeug",
+  "vorbild": "Volvo FH 13 4×2 Sattelzugmaschine (FH 42T 3A) + Meiller MHPS 44/3 N (MHPS 12/27 NOSS1, 3-Achs-Halfpipe-Stahl-Kippsattelanhänger, 23,1 m³)",
+  "masse": {
+    "laenge_zugmaschine": {
+      "wert": 6.08,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Overall chassis length A = 6.080 mm bei Radstand 3.700 mm)"
+    },
+    "radstand_zugmaschine": {
+      "wert": 3.7,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Wheelbase = 3.700 mm)"
+    },
+    "vorderueberhang_zugmaschine": {
+      "wert": 1.365,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Front overhang = 1.365 mm)"
+    },
+    "sattelplatte_vorlauf_hinterachse": {
+      "wert": 0.375,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Fifth wheel position F = 375 mm vor Hinterachsmitte)"
+    },
+    "breite_zugmaschine": {
+      "wert": 2.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Cab width = 2.500 mm)"
+    },
+    "hoehe": {
+      "wert": 3.505,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Cab height Sleeper = 3.505 mm; Auflieger-Muldenoberkante Q = 2,95 m unbeladen bleibt darunter)"
+    },
+    "laenge_auflieger": {
+      "wert": 8.68,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf (S. 4–5: Gesamtlänge M = 8.680 mm)"
+    },
+    "radstand_auflieger": {
+      "wert": 4.8,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf (S. 4–5: Radstand Königszapfen bis Mittelachse E = 4.800 mm)"
+    },
+    "hinterueberhang_auflieger": {
+      "wert": 2.795,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf (S. 4–5: Hinterer Überhang ab Mittelachse F = 2.795 mm)"
+    },
+    "achsabstand_auflieger": {
+      "wert": 1.31,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf (S. 4–5: Achsabstand G = 2 × 1.310 mm)"
+    },
+    "breite": {
+      "wert": 2.51,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf (S. 4–5: Gesamtbreite P = 2.510 mm; Ladeflächenbreite innen O = 2.300 mm)"
+    },
+    "mulde_laenge_innen": {
+      "wert": 7.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf (S. 4–5: Ladeflächenlänge L = 7.600 mm)"
+    },
+    "mulde_bordwandhoehe": {
+      "wert": 1.4,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf (S. 4–5: Bordwandhöhe K = 1.400 mm)"
+    },
+    "ladekante_hoehe_unbeladen": {
+      "wert": 2.95,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf (S. 4–5: Gesamthöhe/Ladekante Q = 2.950 mm unbeladen, 2.920 mm beladen)"
+    },
+    "aufsattelhoehe_unbeladen": {
+      "wert": 1.245,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf (S. 4–5: Aufsattelhöhe A = 1.245 mm unbeladen / 1.215 mm beladen)"
+    },
+    "hoehe_gekippt": {
+      "wert": 8.09,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf (S. 4–5: Höhe im gekippten Zustand T = 8.090 mm)"
+    },
+    "kippwinkel_max": {
+      "wert": 48,
+      "einheit": "Grad",
+      "art": "belegt",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf (S. 4–5: Kippwinkel U = 48°)"
+    },
+    "laenge": {
+      "wert": 12.29,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Zugmaschinen-Front bis Sattelplatte (1,365 + 3,700 − 0,375 = 4,690 m) plus Königszapfen bis Auflieger-Heck (Radstand E 4,800 m + Hinterüberhang F 2,795 m = 7,595 m) = 12,285 m ≈ 12,29 m"
+    },
+    "ladevolumen": {
+      "wert": 23.1,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf (S. 24: Volumen 23,10 m³ für Halfpipe S1 mit L = 7.600 mm und K = 1.400 mm)"
+    },
+    "gewicht_zugmaschine": {
+      "wert": 6.795,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Kerb weight = 6.795 kg bei Radstand 3.700 mm)"
+    },
+    "gewicht_auflieger": {
+      "wert": 6.178,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf (S. 5: Eigengewicht Y = 6.178 kg)"
+    },
+    "gesamtgewicht_zug_max": {
+      "wert": 40.0,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Plated GCW = 40.000 kg; Auflieger technisch V = 39.000 kg bei 12 t Sattellast + 3 × 9 t Achslast)"
+    },
+    "nutzlast_zug_40t": {
+      "wert": 27.0,
+      "einheit": "t",
+      "art": "abgeleitet",
+      "quelle": "40,0 t zulässiges Gesamtzuggewicht minus 6,795 t Zugmaschine minus 6,178 t Auflieger = 27,027 t ≈ 27,0 t Nutzlast im 40-t-Straßenzug"
+    },
+    "achsspur_auflieger": {
+      "wert": 2.14,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf (S. 4–5: Achsspur S = 2.140 mm, Reifendurchmesser unbeladen 2 × 525 mm = 1,05 m bei 385/65 R 22,5)"
+    },
+    "tempo_max": {
+      "wert": 80,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "Gesetzliche Höchstgeschwindigkeit für schwere Sattelzüge über 7,5 t in Deutschland (§ 3 StVO)"
+    }
+  },
+  "silhouette": [
+    "Kompakter, gedrungener Kippsattelzug (nur ca. 12,29 m lang) mit gerundeter Stahl-Halbrundmulde (Halfpipe) auf kurzem Dreiachs-Fahrgestell",
+    "Schräg nach vorn ansteigende Stirnwand der Kippmulde mit hohem, mittig stehendem 4-stufigem Front-Teleskop-Kippzylinder dahinter",
+    "Offener Bedienstand (Standpodest mit Schutzgeländer und seitlicher Aufstiegsleiter) am vorderen Ende des Auflieger-Rahmens direkt zwischen Zugmaschine und Stirnwand",
+    "Außenliegende, leicht schräg stehende Pendel-Rückwand am Heck über einem hochklappbaren Unterfahrschutz und steil kippbarer Mulde (bis 48°, 8,09 m Höhe)",
+    "Standard-4×2-Sattelzugmaschine (Volvo FH) mit Hydropumpen-Kipphydrauliktank am Seitenrahmen und deutlich höherem Fahrerhaus (3,51 m) als die Muldenoberkante (2,95 m)"
+  ],
+  "bauteile": [
+    {
+      "name": "zugmaschine_chassis_und_kabine",
+      "beschreibung": "Volvo FH 13 4×2 Sattelzugmaschine (6,08 m lang, 2,50 m breit, 3,505 m hoch, Radstand 3,70 m) mit Schlafkabine, seitlichem Hydrauliköltank für die Kipphydraulik, Aluminium-Laufsteg und Trittstufe hinter der Kabine sowie 2-Zoll-Sattelplatte (0,375 m vor Hinterachse)",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "zugmaschine_raeder",
+      "beschreibung": "Zwei Achsen (Radstand 3,70 m), Bereifung 315/80 R 22,5, Vorderachse gelenkt (Einzelrad), Hinterachse mit Zwillingsbereifung angetrieben",
+      "beweglich": "Räder drehen um Querachse, Vorderräder lenken um Hochachse",
+      "grenzen": "Wendekreis außen 14,70 m (Zugmaschine solo)"
+    },
+    {
+      "name": "auflieger_fahrgestell_und_bedienstand",
+      "beschreibung": "Verwindungssteifer Stahl-Längsträgerrahmen (8,68 m lang) mit 2-Zoll-Königszapfen, Kurbel-Stützwinden, seitlichem Anfahrschutz, klappbarem Heck-Unterfahrschutz sowie Bedienstand-Podest (Überhang N = 0,53 m) samt Aufstiegsleiter und Geländer ganz vorn für die Rollplanen-Bedienung",
+      "beweglich": "knickt um Hochachse am Königszapfen; Heck-Unterfahrschutz zum Abkippen hochklappbar",
+      "grenzen": "Knickwinkel ca. -85 bis +85 Grad"
+    },
+    {
+      "name": "auflieger_dreiachsaggregat",
+      "beschreibung": "Drei 9-t-Achsen (Achsabstand je 1,31 m, Achsspur 2,14 m, Radstand Königszapfen bis Mittelachse 4,80 m) mit Luftfederung, Scheibenbremsen und 6 Einzelreifen 385/65 R 22,5 (Ø 1,05 m unbeladen) unter Kunststoff-Einzelkotflügeln",
+      "beweglich": "Räder drehen um Querachse, erste Achse leer liftbar",
+      "grenzen": "endlos"
+    },
+    {
+      "name": "kippmulde_halfpipe",
+      "beschreibung": "Stahl-Halbrundmulde (Halfpipe, innen 7,60 m lang × 2,30 m breit × 1,40 m hoch, Volumen 23,1 m³, Oberkante 2,95 m) mit abgeschrägter Stirnwand, oberen Obergurt-Kanten und Rollplane (aufgerollt an einer Seitenwand)",
+      "beweglich": "kippt um hinteres Kipplager am Rahmenheck nach hinten auf",
+      "grenzen": "0 bis 48 Grad (Gesamthöhe gekippt 8,09 m)"
+    },
+    {
+      "name": "front_teleskopzylinder",
+      "beschreibung": "Vierstufiger Hochdruck-Front-Teleskop-Hydraulikzylinder mittig vor/in der schrägen Stirnwand der Mulde zwischen Fahrgestell und oberem Muldenbock",
+      "beweglich": "fährt mehrstufig teleskopisch aus und schwenkt leicht mit dem Muldenwinkel mit",
+      "grenzen": "gekoppelt an Mulden-Kippwinkel 0 bis 48 Grad"
+    },
+    {
+      "name": "pendel_rueckwand",
+      "beschreibung": "Außenliegende, oben angelenkte Stahl-Pendelklappe mit automatischer Hakenverriegelung unten am Muldenheck",
+      "beweglich": "schwingt beim Abkippen um obere Scharnierachse frei auf",
+      "grenzen": "0 bis ca. 60 Grad gegenüber der Mulde"
+    },
+    {
+      "name": "beleuchtung_und_signalisierung",
+      "beschreibung": "LED-Hauptscheinwerfer an der Zugmaschine, Arbeitsscheinwerfer an der Kabinenrückwand (leuchten auf Bedienstand und Kippzylinder), seitliche gelbe Markierungsleuchten am Aufliegerrahmen sowie hochgesetzte, gegen Schüttgut geschützte 5-Kammer-Heckleuchten mit Rückfahrscheinwerfer beidseitig am Aufliegerheck",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    }
+  ],
+  "pflichtpunkte": [
+    "kupplung_sattelplatte",
+    "kupplung_koenigszapfen",
+    "schuettgut_ladepunkt_mitte",
+    "kipplager_hinten",
+    "abkippkante_heck",
+    "bedienstand_leiter_vorn",
+    "fahrersitz",
+    "scheinwerfer_vorn_links",
+    "scheinwerfer_vorn_rechts",
+    "arbeitsscheinwerfer_kabinenrueckwand",
+    "rueckleuchte_hinten_links",
+    "rueckleuchte_hinten_rechts"
+  ],
+  "farben": "Auflieger-Fahrgestell und Achsen Schwarzgrau/Anthrazit (RAL 7021 / RAL 9005), Stahl-Kippmulde typisch in Verkehrsrot (RAL 3020), Silbermetallik (RAL 9006), Gelb (RAL 1003) oder Neutralgrau (RAL 7001) mit Meiller-Schriftzug seitlich; Rollplane Grau oder Blau; Zugmaschinen-Kabine Weiß, Rot, Gelb oder Blau als eigene Farbfläche; rote/weiße Konturmarkierung seitlich und am Muldenheck",
+  "varianten": [
+    "Volumen-Aluminium-Kastenmulde für leichtes Schüttgut wie Getreide, Hackschnitzel oder Koks (z. B. Schmitz Cargobull S.KI SOLID / LIGHT mit 45–55 m³, ca. 10,5 m Aufliegerlänge, 3,5–3,8 m Höhe, Kombi-Flügeltüren am Heck)",
+    "Schwere Gesteins-Stahlmulde (Meiller MHPS 44/3 N mit 27–33 m³ bei Bordwandhöhe 1,55–1,75 m für Erz, Kohle und groben Schotter)",
+    "4×4- oder 6×4-Baustellen-Zugmaschine mit höherer Bodenfreiheit und gelber Rundumleuchte auf dem Kabinendach für unbefestigte Schüttgutflächen",
+    "Abrollkipper-Gliederzug (3-Achs-Lkw + 2-Achs-Anhänger mit zwei Wechselmulden) für kleinteilige Schrott- und Baustofflogistik im Hafen"
+  ],
+  "ansichten": [
+    {
+      "blick": "masszeichnung_auflieger_seite_front_gekippt",
+      "link": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf"
+    },
+    {
+      "blick": "masszeichnung_zugmaschine",
+      "link": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf"
+    },
+    {
+      "blick": "fotosammlung",
+      "link": "https://commons.wikimedia.org/wiki/Category:Meiller-Kipper"
+    }
+  ],
+  "fehlt": [
+    "Exakte Wandstärke und Außenkontur-Radien der Halfpipe-Rundung im Querschnitt (Datenblatt zeigt den Querschnitt, bemaßt aber nur Innenbreite O = 2.300 mm, Gesamtbreite P = 2.510 mm und Bordwandhöhe K = 1.400 mm)",
+    "Exakte Breite und Höhe des Bedienstands mit Geländer vorn am Auflieger (nur vorderer Überhang N = 530 mm ist bemaßt)",
+    "Schüttgut-Volumen-Variante für leichtes Getreide (50 m³) ist nur als Variante beschrieben; der Hauptsteckbrief bildet die schwere Stahl-Halfpipe (23,1 m³) für Erz, Kohle, Sand und Schotter ab"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge_auflieger = 8.68 m, mulde_laenge_innen = 7.6 m, breite = 2.51 m",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 4–5 direkt geöffnet: M = 8.680 mm, L = 7.600 mm, P = 2.510 mm)"
+    },
+    {
+      "wert": "radstand_auflieger = 4.8 m, hinterueberhang_auflieger = 2.795 m, achsabstand_auflieger = 1.31 m",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 4–5 direkt geöffnet: E = 4.800 mm, F = 2.795 mm, G = 2 × 1.310 mm)"
+    },
+    {
+      "wert": "hoehe_gekippt = 8.09 m, kippwinkel_max = 48 Grad, ladekante_hoehe_unbeladen = 2.95 m",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 4–5 direkt geöffnet: T = 8.090 mm, U = 48°, Q = 2.950 mm)"
+    },
+    {
+      "wert": "ladevolumen = 23.1 m³, gewicht_auflieger = 6.178 t",
+      "quelle": "https://www.meiller.com/media/Fahrzeugbau/DE/documents/produkte/kippsattel/datenblaetter/de_1599_datenblatt_kippsattel_baureihe_44_3.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 5 & S. 24 direkt geöffnet: Y = 6.178 kg, Volumen 23,10 m³ bei 7.600 × 1.400 mm)"
+    },
+    {
+      "wert": "laenge_zugmaschine = 6.08 m, hoehe = 3.505 m, gewicht_zugmaschine = 6.795 t",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 1 direkt geöffnet: A = 6.080 mm, Cab height 3.505 mm, Kerb weight 6.795 kg)"
+    }
+  ]
+}
