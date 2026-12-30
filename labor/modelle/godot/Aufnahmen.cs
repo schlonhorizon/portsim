@@ -35,6 +35,7 @@ public static class Aufnahmen
             foreach (var b in blicke)
             {
                 h.Kamera.Stelle(b.Blick, b.Abstand, b.Gier, b.Neigung, true);
+                if (b.Name.LastIndexOf('@') is var at and > 0) h.Bodenalter = float.Parse(b.Name[(at + 1)..]) / 100;
                 await Bilder(h, 40);
                 await h.ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
                 var bild = h.GetViewport().GetTexture().GetImage();

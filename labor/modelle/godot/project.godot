@@ -37,6 +37,10 @@ global_illumination/gi/use_half_resolution=true
 
 [shader_globals]
 
+alter={
+"type": "float",
+"value": 0.35
+}
 spiegelgrenze={
 "type": "float",
 "value": 0.15

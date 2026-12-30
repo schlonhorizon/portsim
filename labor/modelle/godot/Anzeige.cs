@@ -35,8 +35,28 @@ public partial class Anzeige : CanvasLayer
         return l;
     }
 
-    public void Bereit() { _grund.Visible = _laden.Visible = false; _hilfe.Visible = Haupt.Wert("bilder") == null && Haupt.Wert("messen") == null; }
-    public void HilfeUm() => _hilfe.Visible = !_hilfe.Visible;
+    private Control _regler = null!;
+
+    /// <summary>Schieberegler unten rechts, von „links“ nach „rechts“.</summary>
+    public void Regler(string links, string rechts, float wert, System.Action<float> setze)
+    {
+        var reihe = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore, GrowHorizontal = Control.GrowDirection.Begin, GrowVertical = Control.GrowDirection.Begin };
+        AddChild(reihe);
+        void Wort(string t) { var l = Text(t, 17); RemoveChild(l); reihe.AddChild(l); }
+        Wort(links);
+        var s = new HSlider { MinValue = 0, MaxValue = 1, Step = 0.01, Value = wert, CustomMinimumSize = new Vector2(240, 26), SizeFlagsVertical = Control.SizeFlags.ShrinkCenter, FocusMode = Control.FocusModeEnum.None };
+        s.ValueChanged += v => setze((float)v);
+        reihe.AddChild(s);
+        Wort(rechts);
+        reihe.AddThemeConstantOverride("separation", 10);
+        reihe.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomRight, margin: 18);
+        reihe.OffsetTop -= 34; reihe.OffsetBottom -= 34;
+        reihe.Visible = false;
+        _regler = reihe;
+    }
+
+    public void Bereit() { _grund.Visible = _laden.Visible = false; _regler.Visible = _hilfe.Visible = Haupt.Wert("bilder") == null && Haupt.Wert("messen") == null; }
+    public void HilfeUm() => _regler.Visible = _hilfe.Visible = !_hilfe.Visible;
     public void WerteUm() => _werte.Visible = _zeigeWerte = !_zeigeWerte;
 
     public void Zeige(double stunde, Kamera k)
