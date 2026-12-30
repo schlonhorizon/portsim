@@ -1,44 +1,45 @@
-# Baulabor: Ergebnis
+# Baulabor: Ergebnis der zweiten Runde
 
-Auftrag A aus `docs/NACHT.md`, Stand 2026-12-30. Einzelheiten zur Abnahme in `ABNAHME.md`, Bedienung und eigene Entscheidungen in `README.md`.
+Auftrag K aus `docs/NACHT.md`, Stand 2026-12-30. Bedienung und eigene Entscheidungen in `README.md`, Bilder in `bilder/` mit `bilder/LIES-MICH.md`.
 
 ## Mängel
 
-- **Kein Mensch hat das Labor bedient.** Der Weg von Maus und Tastatur bis zum Werkzeug ist mit nachgestellten Eingaben geprüft (Szene `echte-maus`), auch in der fertigen Fassung. Ob sich das Bauen gut anfühlt, kann nur Leon sagen.
-- **Offene Frage zu Regel 1:** Ändert man die Art einer Straße oder reißt ein Stück ab, wird die Kreuzung an ihrem Ende größer, kleiner oder entfällt. Die anderen Arme enden dann ein paar Meter früher oder später. Die Vorschau zeigt das, zwei Abnehmer nennen es einen Grenzfall.
-- **Drei Szenen sind nach ihrem letzten fremden Urteil noch in Kleinigkeiten geändert** (`mitte`, `auswahl`, `echte-maus`: ein doppelter Hinweis, zwei Bildausschnitte). Das habe nur ich geprüft.
-- **Ich habe den Ordner `repo` verändert.** Gleich zu Beginn lief dort ein `git pull --ff-only` (5086ae0 auf 03d603c), bevor ich die Regel gelesen hatte. Sonst ist dort nichts angefasst, `Ideen` ist unberührt.
-- **Eine Kreuzung abreißen nimmt alle Stücke mit, die an ihr enden,** also auch eine lange Straße bis zur nächsten Kreuzung. Die Vorschau zeigt das in Rot. Ob das so gewollt ist, muss Leon entscheiden.
-- **Jede Straße ohne Anschluss trägt ein Schild,** auch die erste, die man zieht. Das folgt Regel 6, kann aber stören.
-- **Beim Abreißen blendet die Vorschau den Boden und die Nachbarn schon auf den Stand danach um,** solange der Zeiger auf dem Bauwerk steht. Das ist Regel 4 wörtlich, aber ungewohnt.
-- **Kreuzungen sind groß** (Eckradius 12 m nach R22). Die Hilfslinie beim Straßenbau sieht aus wie eine Mittellinie.
-- Aussehen: Die Schrift am Boden ist klein. Schilder benachbarter Straßen überlappen. Hinter der Auffüllung einer Mauer bleibt alter Strand sichtbar. Die Stirnseite der Mauer ist im Schatten fast schwarz.
-- Bilder fehlen für Halde und Parkplatz schräg oder verschoben, Kran von Abschnitt zu Abschnitt, Einbahn. Die Prüfung im Kern deckt das ab.
-- Nicht gebaut: freie Kurve mit vier Klicks, Lagerreihen um 90 Grad drehen, Einrasten auf Parallelen, Wendeplatz.
+- **Die Bildabnahme ist nicht fertig.** Das Nutzungslimit der Sitzung war erreicht. Vier von sechs fremden Abnehmern haben geurteilt (39 von 57 Szenen): keine echte Szene fiel durch, fast alle haben kleinere Mängel. Es fehlen die Urteile zu `abriss-neben`, `abriss-zwischen`, `abriss-arm`, `abriss-kreuzung`, `vier-strassen`, `eckradius` und zur Gruppe Lager, Auswahl, Bedienung. Keiner der Befunde unten ist behoben. `ABNAHME.md` hat noch den Stand von Auftrag A.
+- **Kaimauer abreißen:** Die Steinschüttungen an den Mauerenden verschwinden schon in der Vorschau, ohne rot zu sein (Regel 4).
+- **Küste:** Kein Einschnitt mehr. An Mauerenden im Wasser ragt aber eine runde Steinschüttung über die Kaikante hinaus, der Strand bleibt nur am Landende, wie er war. Hinter der Auffüllung bleibt ein Streifen alter Strand (`leon4`).
+- **Einfahrten:** Die Straße schließt bündig an, ohne Lücke und ohne Querstrich. Der Übergang ist aber eckig, schräg mit einem Knick, und eine Randlinie endet 1 bis 2 m vor dem Rand.
+- **Regel 6:** Eine Einfahrt, an der eine Straße endet, lässt sich nicht wegnehmen (abgelehnt statt gebaut). Eine Abstellfläche ohne Zufahrt und ein Parkplatz, dessen Einfahrt auf die Wiese führt, zeigen keinen Hinweis. Eine Straße, die nur an einer Lagergasse hängt, trägt kein Schild.
+- **Krane:** Stehen zwei einander im Wendekreis, trägt nur der ältere das Schild. Der Abnehmer wertet das als Verstoß gegen Regel 6. Das Schild schwebt weit über den Kranen.
+- **`PKW` am Boden ist klein und blass,** im Bogen kaum lesbar. `ZUGMASCHINEN` und `LKW WARTEN` sind lesbar.
+- **Kreuzungen:** Biegt man einen Arm, kann die Vorfahrt der ganzen Kreuzung wechseln (`knoten-biegen`). In `kreuzen` läuft die gestrichelte Randlinie über die Einmündung hinaus.
+- **Einzelne geänderte Bildpunkte weit weg vom Eingriff** auf der angeschlossenen Straße (`bogen-kurve`, `parkplatz-strasse`). Die Ursache habe ich nicht untersucht.
+- **Kein Mensch hat das Labor bedient.** `leon1` prüft nicht, ob eine nur leicht schräge Straße an die richtige anschließt.
+- Sehr schmale Splitterflächen (Terminal, Abstellfläche) werden gebaut. Schilder benachbarter Bauwerke überlappen.
 
 ## Was geht
 
-Alle acht Teile sind gebaut: Karte mit Naturufer, Straßen mit Kreuzungen, Kaimauer mit Ecken und Becken, Terminalfläche, Containerlager, Halde, Parkplatz, zwei Krane, Verschieben, Abreißen, Rückgängig.
-
-- **Prüfung im Kern:** 12.000 zufällige Eingriffe, 6.544 ausgeführt und geprüft, 636.507 Höhen verglichen, 0 Abweichungen. 5.543 unmögliche Formen abgelehnt, kein Abbruch.
-- **Bilder:** 246 Bilder aus dem laufenden Programm zu 36 Szenen. In jeder echten Szene ist der Vergleich nach Rückgängig leer (0 Bildpunkte). Die Nullprobe ist leer, ein um 1 m versetzter Kran zeigt 682 Bildpunkte.
-- **Abnahme der Bilder:** vier Durchgänge mit acht fremden Abnehmern, die nur `docs/BAUEN.md` und die Bilder kannten. Im letzten Urteil besteht jede echte Szene, die meisten mit kleineren Mängeln. Was sie fanden und was daraus wurde, steht in `ABNAHME.md`.
-- **Leons vier Szenen** (`leon1` bis `leon4`): in beiden vollen Runden bestanden. Es entsteht nur, was gebaut wird, Vorschau und Ergebnis decken sich.
-- **Zwei absichtlich falsche Szenen** (`strasse-nord`, `lager-ost`) haben die Abnehmer in jedem Durchgang gefunden.
+- **Abriss-Vorschau:** Rot ist der Belag, der nach dem Klick fehlt. Prüfung `flaechen`: 3.000 zufällige Netze, 31.365 Abrisse, 8.154.900 Stellen verglichen, 0 Abweichungen. Verglichen werden Flächen, nicht Nummern.
+- **Kreuzungen:** gemeinsame Form bei dichten Kreuzungen, Haltelinien nur an wartenden Armen, Randlinie der durchgehenden Straße läuft weiter, Eckradius je Straßenart.
+- **Anschlüsse:** Lagergassen und große Parkplätze haben Einfahrten mit Pfosten und Pfeilen. Straßen rasten dort ein, auch schräg.
+- **Parken:** Parkstreifen an einer Straße, freie Abstellfläche, großer Parkplatz mit setzbaren Einfahrten, je mit Zweck am Boden.
+- **Küste:** Neben dem Becken wird kein Strand mehr abgegraben. 313 zufällige Mauern am Ufer, 838.770 Stellen an Land, keine abgegraben.
+- **Krane:** Wendekreis grün oder gelb, Reichweite als dünne Linie, rot nur der belegte Standplatz.
+- **Prüfung im Kern:** 12.000 zufällige Eingriffe, 6.431 ausgeführt, 637.578 Höhen verglichen, 0 Abweichungen. 5.543 unmögliche Formen abgelehnt, kein Abbruch.
+- **Selbst gesucht:** 12.000 zufällige Klicks durch alle Werkzeuge im laufenden Labor, kein Absturz, keine Fehlermeldung.
+- **Bilder:** 416 Bilder zu 57 Szenen, darunter Leons vier Szenen und seine fünf Situationen. Nach Rückgängig überall 0 Bildpunkte, außer in der Gegenprobe `lager-ost`. Die Gegenprobe `strasse-nord` hat der Abnehmer gefunden.
 
 ## Selbst entschieden
 
-Die ganze Liste steht in `README.md`. Die wichtigsten Punkte für Leon:
+Die ganze Liste steht in `README.md` unter „Zweite Runde“. Das Wichtigste:
 
-- Ein Schiff braucht 100 m gerade Kante. Kürzere Abschnitte zeigen „kein Schiff“, Krane dürfen trotzdem dorthin.
-- Lager, Halde und Parkplatz haben ein festes Muster ab der zuerst gezogenen Kante und wachsen nur nach hinten.
-- Was fehlt, steht als gelbes Schild am Bauwerk, und die Vorschau ist dann gelb statt blau.
-- Abreißen wird nur abgelehnt, wenn danach etwas im Wasser oder auf schiefem Boden stünde. Krane gehen mit der Mauer.
-- Die Art einer Straße ändert man in ihrer Tafel. Steht die Maus auf dem Knopf, zeigt die Straße blau, wie sie danach aussieht.
-- Aus R21 und R22 übernommen: Straßenbreiten, Halbmesser, Kreuzungsform, Einrasten in Bildpunkten mit festem Rang, Winkelhilfe, das Lagermuster, das Verfahren mit Vergleichsbildern.
+- Gearbeitet wurde im Klon `klon-k`, weil `klon-i` schon einer anderen Sitzung gehörte.
+- Eckradius 6 m, mit einer vierspurigen Straße 5 m, an einer Einbahn 12 m. Abgeleitet, nicht nachgemessen.
+- Wenderadius 9 m, Reichweite 54 m (Mobilkran) und 40 m (Greiferkran), geschätzt. Der Ring wird nie rot.
+- Stellplatzmaße und der Zweck „Autos“ sind geschätzt. Parkstreifen und Abstellflächen haben keine eigenen Einfahrten.
+- Neben dem Becken wird nur Grund unter Wasser abgegraben. Am Beckenrand hält eine Wand den Boden.
 
 ## Starten
 
-Doppelklick auf `G:\Coding Workspace\Portsim\labor-bauen\Baulabor.exe`. F1 zeigt die Bedienung, die Tasten 1 bis 9, V und X wählen das Werkzeug.
+Doppelklick auf `G:\\Coding Workspace\\Portsim\\labor-bauen\\Baulabor.exe` (gebaut mit dem Stand dieser Runde). F1 zeigt die Bedienung, 7 ist Parken mit Art und Zweck.
 Neu bauen: `powershell -ExecutionPolicy Bypass -File labor\bauen\bauen.ps1 -Ziel "G:\Coding Workspace\Portsim\labor-bauen"`.
 Bilder neu aufnehmen: `powershell -ExecutionPolicy Bypass -File labor\bauen\bilder.ps1`.
