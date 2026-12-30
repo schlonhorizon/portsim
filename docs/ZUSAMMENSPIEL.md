@@ -65,6 +65,8 @@ Beim Setzen und beim Anklicken zeigen Linien, wer mit wem arbeitet: „Greiferkr
 
 **Die Linie ist zugleich der Schalter.** Sind mehrere Wege möglich, wählt das Spiel selbst: zuerst direkt in einen wartenden Lkw des Kunden, dann in das nächste Lager mit Platz, dann in ein weiter entferntes. Der eigene Muldenkipper hat keinen Vorrang. Ein Klick auf die Linie ändert das: **bevorzugt, erlaubt oder gesperrt.** Wer nichts anklickt, bekommt trotzdem einen Hafen, der läuft.
 
+💬 **Aus dem Versuch in `labor/menue/` (2026-12-30):** „Erlaubt“ steht dort an jeder Linie und lenkt ab, weil es der Normalfall ist. Im Spiel zeigt eine Linie nur, was davon abweicht: bevorzugt, gesperrt oder was fehlt.
+
 ### 2.4 Anschlüsse
 Alles mit eigenen Fahrwegen hat sichtbare Ein- und Ausfahrten: Lagergassen, Parkplätze, Tore, Ladestreifen. Eine Straße rastet dort ein und geht ohne Kante über. Ohne Straße fährt man über die Terminalfläche.
 

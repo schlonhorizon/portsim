@@ -394,6 +394,8 @@ Hier steht jedes Gerät, das am Schiff arbeitet und beim Setzen seine Reichweite
 4. **Der Betriebshof kommt mit M1, Fahrzeuge braucht man ab Start.** R23 schreibt: ohne Betriebshof keine eigenen Fahrzeuge. Mit dem Kauf am Terminal passt das nicht zusammen. M1 hat Leon am 2026-12-27 angenommen, deshalb steht es als Frage 6 in [VERFAHREN.md](VERFAHREN.md). 💬 Kaufen geht ab Start, der Betriebshof ist nur der bessere Platz zum Parken, Tanken und Warten.
 5. **Strom:** R23 verlangt ihn für Containerbrücke, Lagerkran und Bahnkran, R17 lässt genau diese ohne Anschluss mitlaufen (Abschnitt 6.3). Hier gilt R17, sonst bräuchte die erste Brücke ein Umspannwerk, das erst mit M3 kommt. **Offen bleiben die Kühlcontainerplätze:** frei ab M2, ihr Anschluss erst ab M3. 💬 Beides auf M3.
 
+6. **Wer nach einem Fahrzeug sucht, findet nichts** (Versuch in `labor/menue/`, 2026-12-30). „Gabelstapler“ ergibt null Treffer, weil Fahrzeuge am Terminal gekauft werden. 💬 Die Suche zeigt sie trotzdem, mit dem Satz „Kaufst du am Terminal“ und einem Klick dorthin.
+
 ## 7. Abweichungen von R23, Abschnitt 7
 
 | Hier | Warum |
