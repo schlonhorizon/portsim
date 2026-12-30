@@ -65,3 +65,17 @@ Nicht geändert, mit Grund:
 | Stirnseite der Mauer fast schwarz | liegt im Schatten, Mangel im Aussehen |
 | Leerer Streifen am Rand von Lager oder Parkplatz | Reihen haben eine feste Breite, der Rest bleibt frei |
 | Fahrzeuge, Stau, Halten am Kran | gehört nicht zu Auftrag A |
+
+### Zweite Runde: abgebrochen
+
+Nach den Änderungen sind alle Bilder neu aufgenommen (231 Bilder, 35 Szenen). Drei neue Abnehmer mit demselben Auftrag wurden gestartet.
+**Zwei davon (Straßen, Lager) brachen am Ausgabenlimit des Kontos ab, bevor sie ein Urteil abgaben. Das Urteil des dritten (Kaimauer) lag bei Redaktionsschluss nicht vor.**
+Die zweite Runde ist damit nicht gelaufen. Die behobenen Mängel sind nur von mir selbst an den neuen Bildern geprüft, nicht von einem fremden Blick.
+
+Was die neuen Bilder zeigen, soweit ich sie selbst angesehen habe: `differenzen.txt` nennt für jede echte Szene nach Rückgängig 0 Bildpunkte, für `lager-ost` 1.336. `auswahl-kreuzung` zeigt die gewählte Kreuzung mit Tafel, `ohne-anschluss-strasse` das Schild an der Straße, `ueberbauen-b` die Meldung mit Abhilfe, `knoten-biegen-c` die Kreuzung am gebogenen Arm ohne Versatz.
+
+Nachholen: drei Abnehmer mit dem Auftrag aus der ersten Runde auf die Szenen in `bilder/LIES-MICH.md` ansetzen. Sie dürfen nur `docs/BAUEN.md`, `LIES-MICH.md`, `differenzen.txt` und die Bilder lesen.
+
+## 3. Leons vier Szenen
+
+`leon1` bis `leon4` haben in der ersten Runde bestanden und sind im Kern nachgerechnet (`Pruefung szenen`, 0 Fehler). Die Bilder dazu sind neu aufgenommen, die zweite Beurteilung steht aus.
