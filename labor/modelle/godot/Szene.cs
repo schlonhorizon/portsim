@@ -343,7 +343,7 @@ public partial class Szene : Node3D
         var m = k.Bau;
         float f = m.PortalU / 14.6f, h = m.Schiene / 43f;
         foreach (int s in new[] { -1, 1 })
-            foreach (float z in new[] { -8f, 7f }) Strahler(new(s * 8.0f, m.PortalU - 0.4f, z), new(s * 2.5f, 0, z * 0.9f), 32 * f, 60, Farben.LichtKalt, 4.2f * f * f, k, dunst: 0.05f, weit: 0.5f);
+            foreach (float z in new[] { -8f, 7f }) Strahler(new(s * 8.0f, m.PortalU - 0.4f, z), new(s * 2.5f, 0, z * 0.9f), 32 * f, 60, Farben.LichtKalt, 4.2f * f * f, k, dunst: 0.05f, weit: 0.5f, spiegel: 3.1f);
         for (float z = 10; z < m.Ausleger - 4; z += 20) Strahler(new(0, m.TraegerU - m.GelenkY - 0.5f, z), new(0, -40, z + 1), 66 * h, 44, Farben.LichtKalt, 30 * h * h, k.Ausleger, dunst: 0.10f);
         Strahler(new(0, -0.6f, 1.6f), new(0, -36, 0), 50 * h, 26, Farben.LichtKalt, 34 * h * h, k.Katze, 0.15f);
         Strahler(new(0, m.Kopf + 1.2f, -Kranmass.HalbSpur - 3f), new(0, m.SpitzeY, 10), 60, 40, Farben.LichtWarm, 55, k);

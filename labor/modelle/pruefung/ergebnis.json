@@ -4,12 +4,12 @@
   "steckbrief": "werkstatt/a-klasse.json",
   "stufen": [
    {
-    "dreiecke": 51074,
+    "dreiecke": 55334,
     "materialien": [
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 2228524,
+    "bytes": 2458564,
     "masse": [
      399.9,
      61.5006,
@@ -383,12 +383,12 @@
   "steckbrief": "modelle/steckbriefe/containerfeeder.json",
   "stufen": [
    {
-    "dreiecke": 23084,
+    "dreiecke": 23972,
     "materialien": [
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 875116,
+    "bytes": 923068,
     "masse": [
      187.0,
      28.7,

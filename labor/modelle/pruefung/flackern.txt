@@ -13,4 +13,8 @@ Wasser der Probe D, weit  14,5 %          237 %                  11,1 %         
 neu, nah                   2,6 %           18 %                   0,4 %              0,055
 neu, weit                  4,6 %           37 %                   2,0 %              0,015
 
+Endstand Auftrag L, 2026-12-31 (Lampen spiegeln sich nur noch, wo man sie sieht. Das Wasser ist dadurch dunkler, Sprünge zählen im Verhältnis stärker):
+neu, nah                   2,3 %           15 %                   0,4 %              0,025
+neu, weit                  3,4 %           24 %                   0,9 %              0,014
+
 Nachmachen: Godot mit -- --flackern=ORDNER starten (für die Probe zusätzlich --probe), dann python flackern.py ORDNER.

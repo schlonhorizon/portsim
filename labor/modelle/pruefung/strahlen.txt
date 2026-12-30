@@ -1,11 +1,11 @@
-Sicht vom Wasser zur Lampe gegen echte Strahlen, 2026-12-30, NVIDIA GeForce RTX 4070
-Szene wie beim Start: 107 Lampen im Wasser, Karten in 1.07 s neu gerechnet
-  2140 zufällige Paare aus Wasserpunkt und Lampe, davon 1064 frei und 1076 verdeckt
-  Shader und echter Strahl einig: 98.2 %   zu hell 33, zu dunkel 6. Davon am weichen Rand eines Schattens 19, sonst 20
-  mittlere Abweichung der sichtbaren Lampenfläche 2.5 %
-  altes Verfahren aus Auftrag I an denselben Paaren einig: 77.8 %
-Feeder legt gerade ab, die A-Klasse ist weg: 107 Lampen im Wasser, Karten in 0.83 s neu gerechnet
-  2140 zufällige Paare aus Wasserpunkt und Lampe, davon 1541 frei und 599 verdeckt
-  Shader und echter Strahl einig: 97.9 %   zu hell 33, zu dunkel 11. Davon am weichen Rand eines Schattens 24, sonst 20
-  mittlere Abweichung der sichtbaren Lampenfläche 3.0 %
-  altes Verfahren aus Auftrag I an denselben Paaren einig: 78.0 %
+Sicht vom Wasser zur Lampe gegen echte Strahlen, 2026-12-31, NVIDIA GeForce RTX 4070
+Szene wie beim Start: 108 Lampen im Wasser, Karten in 0.91 s neu gerechnet
+  2160 zufällige Paare aus Wasserpunkt und Lampe, davon 1112 frei und 1048 verdeckt
+  Shader und echter Strahl einig: 98.5 %   zu hell 26, zu dunkel 6. Davon am weichen Rand eines Schattens 18, sonst 14
+  mittlere Abweichung der sichtbaren Lampenfläche 2.9 %
+  altes Verfahren aus Auftrag I an denselben Paaren einig: 78.4 %
+Feeder legt gerade ab, die A-Klasse ist weg: 108 Lampen im Wasser, Karten in 0.90 s neu gerechnet
+  2160 zufällige Paare aus Wasserpunkt und Lampe, davon 1581 frei und 579 verdeckt
+  Shader und echter Strahl einig: 97.9 %   zu hell 31, zu dunkel 15. Davon am weichen Rand eines Schattens 30, sonst 16
+  mittlere Abweichung der sichtbaren Lampenfläche 2.8 %
+  altes Verfahren aus Auftrag I an denselben Paaren einig: 79.1 %

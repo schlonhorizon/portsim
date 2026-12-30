@@ -241,6 +241,8 @@ public static class Schiffe
                 if (bx < -r.L / 2 + 1) continue;
                 int n = Mathf.Max(2, Mathf.RoundToInt(2 * b / (nah ? 5.04f : 10f)));
                 for (int j = 0; j <= n; j++) { float z = Mathf.Lerp(-b + 0.1f, b - 0.1f, (float)j / n); w.Quader(bx - 0.14f, bx + 0.14f, 0, hoch, z - 0.16f, z + 0.16f, 0); }
+                // Das Geländer der obersten Bühne steht auf eigenen Pfosten, die großen enden darunter
+                if (nah) using (w.Aus(Farben.Gelb, Stoff.Lack, 0.3f)) for (int j = 0; j <= n; j++) { float z = Mathf.Lerp(-b + 0.03f, b - 0.03f, (float)j / n), y0 = r.Luke + (gross ? 5.4f : 2.7f); w.Quader(bx - 0.03f, bx + 0.03f, y0, y0 + 1.05f, z - 0.03f, z + 0.03f, 0); }
                 foreach (float y in gross ? new[] { r.Luke + 0.1f, r.Luke + 2.75f, r.Luke + 5.4f } : new[] { r.Luke + 0.1f, r.Luke + 2.7f })
                 {
                     w.Quader(bx - 0.30f, bx + 0.30f, y - 0.10f, y, -b, b, 0);
