@@ -18,7 +18,7 @@
     <!-- Verfahren aus Auftrag B, nur zum Vergleichen der Weglängen -->
     <ProjectReference Include="../../simulation/Simulation.csproj" Aliases="alt" />
     <Compile Include="../../programm/Waechter.cs" Link="Waechter.cs" />
-    <Content Include="../../ansicht/vorlage.html" Link="vorlage.html" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../ansicht/vorlage.html" Link="vorlage.html" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <!-- Läuft bei jedem Bau. Kommazahlen, fremder Zufall oder Uhrzeit in der Simulation brechen ihn ab. -->
   <Target Name="SimulationSauber" AfterTargets="Build">

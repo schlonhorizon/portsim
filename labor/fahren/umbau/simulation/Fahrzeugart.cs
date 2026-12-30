@@ -156,7 +156,7 @@ public static class Tempo
     public const int Hoechste = 38;
     /// <summary>mm/s je Stufe.</summary>
     public static readonly int[] V = Baue();
-    /// <summary>Millisekunden für einen Meter von Stufe a nach Stufe b. Von 0 nach 0 heißt: anfahren und gleich wieder halten.</summary>
+    /// <summary>Millisekunden für einen Meter von Stufe a nach Stufe b. Von 0 nach 0 heißt: anfahren und gleich wieder halten. Aufgerundet, sonst fährt es einen Hauch zu schnell.</summary>
     public static readonly int[] Dauer = BaueDauer();
 
     private static int[] Baue()
@@ -170,7 +170,7 @@ public static class Tempo
     {
         var d = new int[(Hoechste + 1) * (Hoechste + 1)];
         for (int a = 0; a <= Hoechste; a++)
-            for (int b = 0; b <= Hoechste; b++) d[a * (Hoechste + 1) + b] = a + b == 0 ? 2100 : 2_000_000 / (V[a] + V[b]);
+            for (int b = 0; b <= Hoechste; b++) d[a * (Hoechste + 1) + b] = a + b == 0 ? 2100 : (2_000_000 + V[a] + V[b] - 1) / (V[a] + V[b]);
         return d;
     }
 

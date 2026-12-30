@@ -146,6 +146,9 @@ public sealed class Welt
         for (int i = 0; i < zuege; i++) Neu(autonom ? Fahrzeugart.Autonom : Fahrzeugart.Zug, fuerZuege[i * fuerZuege.Count / zuege], Phase.WillZumKran);
     }
 
+    /// <summary>Nur für die Gegenprobe des Prüfers: Mauern ohne Rücksicht.</summary>
+    public void Mauere(Rechteck r) { Feste.Add(r); FesteStand++; }
+
     /// <summary>Wer ist wofür da? Wird nach jedem Umbau neu zusammengestellt.</summary>
     private void Ordne()
     {
@@ -328,6 +331,9 @@ public sealed class Welt
                 FesteStand++;
             }
             Ordne();
+            // Die laufende Runde kennt noch die alten Plätze
+            _reihe.Clear();
+            _stelle = 0;
             b.Uebernommen = true;
         }
         if (b.Umbau.Dazu is { } dazu && !b.Steht && Takt >= b.FestUm)
@@ -397,7 +403,8 @@ public sealed class Welt
             if (f.Phase == Phase.WirdBedient && Takt >= f.FertigUm) Bedient(f);
         }
         Kranarbeit();
-        if (Takt % 4 == 0) Verteile();
+        if (Takt % 4 == 0 && _stelle >= _reihe.Count) Reihe();
+        Verteile();
         if (Takt % 20 == 0) Zufluss();
     }
 
@@ -472,7 +479,7 @@ public sealed class Welt
     }
 
     /// <summary>Wer am längsten wartet, kommt zuerst dran.</summary>
-    private void Verteile()
+    private void Reihe()
     {
         _reihe.Clear();
         foreach (var f in Fahrzeuge) if (!f.Faehrt && f.Phase is not (Phase.AmKran or Phase.WirdBedient or Phase.Arbeitet)) _reihe.Add(f);
@@ -485,12 +492,22 @@ public sealed class Welt
             _reihe[k + 1] = f;
         }
         Vorrang();
-        int stelle = 0;
-        foreach (var f in _reihe)
+        _stelle = 0;
+    }
+
+    /// <summary>So viel wird je Takt höchstens geplant, der Rest kommt im nächsten Takt dran. Sonst stockt das Bild, wenn viele zugleich loswollen.</summary>
+    private const int AufwandJeTakt = 12_000;
+    private int _stelle;
+
+    private void Verteile()
+    {
+        Felder.Aufwand = 0;
+        while (_stelle < _reihe.Count && Felder.Aufwand < AufwandJeTakt)
         {
-            stelle++;
+            var f = _reihe[_stelle++];
+            int stelle = _stelle;
             // Ein Reach Stacker kann in dieser Runde schon gerufen worden sein
-            if (f.Faehrt || Takt < f.WiederUm) continue;
+            if (f.Faehrt || Takt < f.WiederUm || Nummer(f.Nummer) != f || f.Phase is Phase.AmKran or Phase.WirdBedient or Phase.Arbeitet) continue;
             var hier = Ort(f);
             bool raus = _gesperrt.Hat(f.Ort);
             f.WiederUm = Takt + (stelle <= 4 || raus ? 4 : Math.Clamp((Takt - f.WartetSeit) / 10, 4, 40));
@@ -824,6 +841,7 @@ public sealed class Welt
         p.Wert(_zufall.Stand);
         p.Wert(_naechste);
         p.Wert(_draussenVoll * 1000 + _draussenLeer);
+        p.Wert(_reihe.Count - _stelle);
         p.Wert(Feste.Count);
         p.Wert((long)Netz.Summe());
         if (Baustelle is { } b) { p.Wert(b.Seit); p.Wert(b.Los); p.Wert(b.FestUm); }

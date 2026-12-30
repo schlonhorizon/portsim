@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Umbau im Betrieb von oben</title>
+<style>
+  html,body{margin:0;height:100%;background:#20262b;color:#e9ecee;font:15px/1.4 system-ui,sans-serif;overflow:hidden}
+  canvas{position:fixed;inset:0;width:100%;height:100%;cursor:grab}
+  #leiste{position:fixed;left:0;right:0;bottom:0;display:flex;gap:14px;align-items:center;padding:10px 16px;background:#161b1fdd}
+  #kopf{position:fixed;left:16px;top:12px;background:#161b1fcc;padding:8px 12px;border-radius:6px}
+  #kopf b{display:block}
+  button,select{font:inherit;color:inherit;background:#38434c;border:0;border-radius:5px;padding:6px 14px;cursor:pointer}
+  input[type=range]{flex:1}
+  label{display:flex;gap:6px;align-items:center;white-space:nowrap}
+</style>
+<canvas id="c"></canvas>
+<div id="kopf"><b id="titel"></b><span id="stand"></span></div>
+<div id="leiste">
+  <button id="spiel">Pause</button>
+  <select id="tempo"><option value="1">1×</option><option value="3">3×</option><option value="8" selected>8×</option><option value="20">20×</option></select>
+  <input id="zeit" type="range" min="0" value="0" aria-label="Zeit">
+  <label><input type="checkbox" id="spuren"> Spuren</label>
+  <label><input type="checkbox" id="plaetze"> Plätze</label>
+</div>
+<script>
+const D = /*DATEN*/null;
+const c = document.getElementById('c'), g = c.getContext('2d'), $ = i => document.getElementById(i);
+const lies = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Int16Array(u.buffer); };
+for (const f of D.fahrzeuge) f.d = lies(f.d);
+$('titel').textContent = D.titel;
+$('zeit').max = D.takte - 1;
+let t = 0, laeuft = true, zoom = 1, mx = D.breite / 2, my = D.hoehe / 2, zuletzt = 0;
+const W = 65536, rad = w => (w & 65535) / W * 2 * Math.PI;
+function masse() { c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio; }
+addEventListener('resize', masse); masse();
+const grund = () => Math.min(c.width / (D.breite + 40), c.height / (D.hoehe + 50));
+function kasten(x, y, w, hl, hb, farbe) { g.save(); g.translate(x, y); g.rotate(w); g.fillStyle = farbe; g.fillRect(-hl, -hb, 2 * hl, 2 * hb); g.restore(); }
+const farben = { Zaun: '#4d5f45', Wasser: '#355a7c', Stapel: '#5b6c86', Kran: '#c98a2b', Halle: '#7b5a50', Portalfeld: '#5b6c86', Tor: '#7b5a50', 'Büro': '#7b5a50', Werkstatt: '#7b5a50', Parkplatz: '#9a9d97', Lager: '#a3a59f', 'Straße': '#666a6d' };
+const behaelter = ['#a8473d', '#3f6f9f', '#4d8061', '#b98a3a', '#7d8488', '#8a4f74'];
+function lage(f, zeit) {
+  const i = Math.floor(zeit) - f.ab;
+  if (i < 0 || i >= f.d.length / 5) return null;
+  const j = Math.min(i + 1, f.d.length / 5 - 1), a = zeit - Math.floor(zeit), d = f.d;
+  const m = k => d[5 * i + k] + (d[5 * j + k] - d[5 * i + k]) * a;
+  const w = k => { let u = (d[5 * j + k] - d[5 * i + k]) & 65535; if (u > 32767) u -= 65536; return rad(d[5 * i + k] + u * a); };
+  return { x: m(0) * D.je, y: m(1) * D.je, r: w(2), h: w(3), s: d[5 * i + 4] };
+}
+function fahrzeug(f, l) {
+  const a = D.arten[f.art], voll = l.s & 1, v = l.s >> 4;
+  const teil = (k, farbe, rand = 0) => { const p = a[k]; g.save(); g.translate(l.x, l.y); g.rotate(p[0] ? l.h : l.r); g.fillStyle = farbe; g.fillRect(p[2] + rand, -p[3] + rand, p[1] - p[2] - 2 * rand, 2 * p[3] - 2 * rand); g.restore(); };
+  if (f.art === 3) {
+    teil(0, '#2f7f96');
+    if (voll) { g.save(); g.translate(l.x, l.y); g.rotate(l.r); g.fillStyle = behaelter[f.nr % 6]; g.fillRect(-6.1, -1.22, 12.2, 2.44); g.restore(); }
+  } else if (f.art < 2) {
+    teil(1, '#2b2f33');
+    if (voll) { g.save(); g.translate(l.x, l.y); g.rotate(l.h); g.fillStyle = behaelter[f.nr % 6]; g.fillRect(a[1][2] + .2, -1.22, 12.2, 2.44); g.restore(); }
+    teil(0, f.art ? '#e8ecef' : '#f2a62c');
+    g.save(); g.translate(l.x, l.y); g.rotate(l.r); g.fillStyle = '#26313a'; g.fillRect(a[0][1] - 1.1, -1.05, .7, 2.1); g.restore();
+  } else {
+    teil(0, '#e3c22f');
+    teil(1, voll ? behaelter[f.nr % 6] : '#77661c');
+    g.save(); g.translate(l.x, l.y); g.rotate(l.r); g.fillStyle = '#26313a'; g.fillRect(-4.6, -1, 2.2, 2); g.fillStyle = '#8b7721'; g.fillRect(-2.2, -.35, 6, .7); g.restore();
+  }
+}
+function male() {
+  const s = grund() * zoom;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#20262b'; g.fillRect(0, 0, c.width, c.height);
+  g.setTransform(s, 0, 0, -s, c.width / 2 - mx * s, c.height / 2 - 12 * devicePixelRatio + my * s);
+  g.fillStyle = '#8f938f'; g.fillRect(-20, 0, D.breite + 40, D.hoehe);
+  for (const h of D.flaechen) {
+    // Zeiten: angeordnet, Mauern stehen, Abriss beginnt, weg
+    const [bau, steht, raeumt, weg] = h[6];
+    if (t < bau || t >= weg) continue;
+    if (t >= steht) kasten(h[0], h[1], rad(h[2]), h[3], h[4], farben[h[5]] || '#777');
+    if (t < steht || t >= raeumt) { g.save(); g.translate(h[0], h[1]); g.rotate(rad(h[2])); g.strokeStyle = t < steht ? '#ffd84a' : '#ff6a4a'; g.lineWidth = 1; g.setLineDash([3, 2]); g.strokeRect(-h[3], -h[4], 2 * h[3], 2 * h[4]); g.restore(); }
+  }
+  if ($('plaetze').checked) for (const p of D.plaetze) { if (t < p[5] || t >= p[6]) continue; g.save(); g.translate(p[0], p[1]); g.rotate(rad(p[2])); g.strokeStyle = '#ffffff88'; g.lineWidth = .25; g.strokeRect(-p[3], -p[4], 2 * p[3], 2 * p[4]); g.restore(); }
+  if ($('spuren').checked) { g.lineWidth = .5; for (const f of D.fahrzeuge) { g.strokeStyle = ['#f2a62c88', '#ffffff66', '#e3c22f88', '#5fd0e888'][f.art]; g.beginPath(); for (let i = Math.max(0, Math.floor(t) - f.ab - 120), n = 0; i <= t - f.ab && i < f.d.length / 5; i++, n++) n ? g.lineTo(f.d[5 * i] * D.je, f.d[5 * i + 1] * D.je) : g.moveTo(f.d[5 * i] * D.je, f.d[5 * i + 1] * D.je); g.stroke(); } }
+  let da = 0, fahren = 0;
+  for (const f of D.fahrzeuge) { const l = lage(f, t); if (!l) continue; da++; if (l.s >> 4) fahren++; fahrzeug(f, l); }
+  const sek = Math.floor(t / 2);
+  $('stand').textContent = `${Math.floor(sek / 60)}:${String(sek % 60).padStart(2, '0')} min · ${da} Fahrzeuge, ${fahren} fahren` + (D.umbauten.filter(u => t >= u[0] && t < u[1]).map(u => ' · ' + u[2]).join(''));
+}
+function bild(jetzt) {
+  if (laeuft) { t += Math.min(.1, (jetzt - zuletzt) / 1000) * 2 * +$('tempo').value; if (t >= D.takte - 1) t = 0; $('zeit').value = t; }
+  zuletzt = jetzt; male(); requestAnimationFrame(bild);
+}
+$('spiel').onclick = () => { laeuft = !laeuft; $('spiel').textContent = laeuft ? 'Pause' : 'Weiter'; };
+$('zeit').oninput = e => { t = +e.target.value; };
+let zieht = null;
+c.onpointerdown = e => { zieht = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); };
+c.onpointerup = () => zieht = null;
+c.onpointermove = e => { if (!zieht) return; const s = grund() * zoom / devicePixelRatio; mx -= (e.clientX - zieht[0]) / s; my += (e.clientY - zieht[1]) / s; zieht = [e.clientX, e.clientY]; };
+c.onwheel = e => { e.preventDefault(); zoom = Math.min(20, Math.max(.6, zoom * Math.exp(-e.deltaY / 500))); };
+addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); $('spiel').click(); } });
+// Für Bildfolgen: #t=Sekunden&z=Zoom&x=Meter&y=Meter hält an dieser Stelle an
+const h = new URLSearchParams(location.hash.slice(1));
+if (h.has('t')) { t = +h.get('t') * 2; laeuft = false; zoom = +(h.get('z') || 1); mx = +(h.get('x') || mx); my = +(h.get('y') || my); $('spiel').textContent = 'Weiter'; }
+requestAnimationFrame(bild);
+</script>
+</html>

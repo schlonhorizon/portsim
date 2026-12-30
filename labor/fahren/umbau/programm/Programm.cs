@@ -23,6 +23,14 @@ internal static class Programm
             case "umbau": return Laufen.Laufe(new Auftrag(a[1], Auftrag.Ueblich(a[1]), a.Length > 3 ? long.Parse(a[3]) : 1) { Kerne = a.Length > 4 && int.TryParse(a[4], out int k) ? k : Mehrkern.Ueblich, Nachlauf = 200 }, int.Parse(a[2]), 0, a.Contains("lagebild"));
             // Fläche, Fahrzeuge, Stunden, Startwert
             case "lauf": return Laufen.Laufe(new Auftrag(a[1], int.Parse(a[2]), a.Length > 4 ? long.Parse(a[4]) : 1), 0, double.Parse(a[3]), a.Contains("lagebild"));
+            // Fahrzeuge je Fläche, Spielstunden
+            case "rechenzeit": Messen.Rechenzeit(int.Parse(a[1]), int.Parse(a[2])); return 0;
+            case "speicher": Messen.Speicher(); return 0;
+            // Fläche, Sekunden
+            case "echtzeit": Messen.Echtzeit(a[1], int.Parse(a[2])); return 0;
+            case "gegenprobe": return Messen.Gegenprobe();
+            // Fläche, ab Minute, Minuten, Datei, Startwert
+            case "film": Film.Drehe(new Auftrag(a[1], Auftrag.Ueblich(a[1]), a.Length > 5 ? long.Parse(a[5]) : 1) { Nachlauf = 200 }, int.Parse(a[2]), int.Parse(a[3]), a[4]); return 0;
             // Fläche, Datei mit den Wegen aus Auftrag B
             case "laenge": Vergleich.Miss(a[1], a.Length > 2 ? a[2] : null); return 0;
             case "bauzeit": Bauzeit.Miss(a[1], int.Parse(a[2]), a.Length > 3 ? int.Parse(a[3]) : Mehrkern.Ueblich, a.Contains("vergleich"), a.Contains("einzeln"), a.Contains("liste")); return 0;

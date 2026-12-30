@@ -221,6 +221,7 @@ public sealed class Felder
             _zeit = new int[platz * 2];
             _vor = new int[platz * 2];
         }
+        Aufwand += w.Zellen.Length + 4 * _lueckeVon.Count;
         Array.Fill(_zeit, Nie, 0, platz);
         // So lange dauert der Rest mindestens. Wer damit schon zu spät käme, muss nicht weiter betrachtet werden.
         if (_rest.Length < n + 1) _rest = new int[2 * n + 1];
@@ -279,6 +280,9 @@ public sealed class Felder
         if (_letzter < 0) { if (besser == Nie) Welt.Zaehler.KeinPlan++; return Nie; }
         return beste;
     }
+
+    /// <summary>Zählt mit, wie viel geplant wurde. Keine Uhr, sonst wäre das Ergebnis auf jedem Rechner anders.</summary>
+    public int Aufwand;
 
     private int _letzter;
 

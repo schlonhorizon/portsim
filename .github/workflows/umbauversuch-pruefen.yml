@@ -1,0 +1,26 @@
+# Prüft den Umbauversuch unter Windows und Linux auf dieselben Prüfsummen, dazu den Fahrversuch aus Auftrag B.
+# Läuft nur auf Knopfdruck. Aktiv ist die Kopie in .github/workflows/.
+name: "Umbauversuch prüfen"
+on: { workflow_dispatch: }
+permissions: { contents: read }
+defaults: { run: { shell: bash, working-directory: labor/fahren/umbau } }
+jobs:
+  pruefen:
+    strategy: { fail-fast: false, matrix: { bild: [windows-latest, ubuntu-latest] } }
+    runs-on: ${{ matrix.bild }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with: { dotnet-version: "10.0.x" }
+      - run: dotnet build programm/Umbauversuch.csproj -c Release
+      - run: dotnet programm/bin/Release/net10.0/Umbauversuch.dll gegenprobe
+      - run: bash pruefsummen.sh | tee summen.txt
+      - run: diff --strip-trailing-cr messwerte/pruefsummen.txt summen.txt
+      - name: "Fahrversuch aus Auftrag B, ein Tag auf der engen Fläche"
+        if: always()
+        working-directory: labor/fahren
+        run: |
+          dotnet build programm/Fahrversuch.csproj -c Release
+          dotnet programm/bin/Release/net10.0/Fahrversuch.dll lauf eng z 20 24 1 | tee lauf.txt
+          grep -q "$(cat messwerte/pruefsumme-eng-20-ein-tag.txt)" lauf.txt
