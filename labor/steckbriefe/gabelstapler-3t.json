@@ -1,0 +1,260 @@
+{
+  "id": "gabelstapler-3t",
+  "art": "fahrzeug",
+  "vorbild": "Linde H 30 D (Baureihe 393, Diesel-Gegengewichtsstapler, 3,0 t Tragfähigkeit)",
+  "masse": {
+    "laenge": {
+      "wert": 3.755,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 4.19: Gesamtlänge l1 inkl. 1000-mm-Gabelzinken = 3755 mm)"
+    },
+    "laenge_ohne_gabel": {
+      "wert": 2.755,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 4.20: Länge einschl. Gabelrücken l2 = 2755 mm)"
+    },
+    "breite": {
+      "wert": 1.256,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 4.21: Gesamtbreite b1/b2 = 1256 mm mit Standard-SE-Bereifung)"
+    },
+    "hoehe": {
+      "wert": 2.264,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 4.2: Masthöhe gesenkt h1 = 2264 mm beim Standard-Hubmast)"
+    },
+    "hoehe_schutzdach": {
+      "wert": 2.21,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 4.7: Höhe Fahrerschutzdach/Kabine h6 = 2210 mm)"
+    },
+    "masthoehe_gehoben": {
+      "wert": 3.84,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 4.5: Masthöhe gehoben h4 = 3840 mm)"
+    },
+    "hubhoehe": {
+      "wert": 3.05,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 4.4: Standard-Hub h3 = 3050 mm, Freihub h2 = 150 mm)"
+    },
+    "radstand": {
+      "wert": 1.93,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 1.9: Radstand y = 1930 mm)"
+    },
+    "lastabstand": {
+      "wert": 0.445,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 1.8: Abstand Vorderachsmitte bis Gabelrücken x = 445 mm)"
+    },
+    "spurweite_vorn": {
+      "wert": 1.008,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 3.6: Spurweite vorn b10 = 1008 mm)"
+    },
+    "spurweite_hinten": {
+      "wert": 0.932,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 3.7: Spurweite hinten b11 = 932 mm)"
+    },
+    "reifendurchmesser_vorn": {
+      "wert": 0.686,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "27 Zoll × 25,4 mm = 685,8 mm aus belegter Reifengröße 27 × 10–12 (VDI 2198 Pos. 3.2 in Linde-H25-H-35-D-T.pdf S. 2–3)"
+    },
+    "reifendurchmesser_hinten": {
+      "wert": 0.584,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "23 Zoll × 25,4 mm = 584,2 mm aus belegter Reifengröße 23 × 9–10 (VDI 2198 Pos. 3.3 in Linde-H25-H-35-D-T.pdf S. 2–3)"
+    },
+    "sitzhoehe": {
+      "wert": 1.105,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 4.8: Sitzhöhe h7 = 1105 mm)"
+    },
+    "kupplungshoehe": {
+      "wert": 0.698,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 4.12: Kupplungshöhe h10 = 698 mm)"
+    },
+    "bodenfreiheit_mitte": {
+      "wert": 0.173,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 4.32: Bodenfreiheit Mitte Radstand m2 = 173 mm; am Mast m1 = 119 mm)"
+    },
+    "gabelzinken_laenge": {
+      "wert": 1.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 4.22: Gabelzinkenmaße s/e/l = 45 × 100 × 1000 mm)"
+    },
+    "gabeltraeger_breite": {
+      "wert": 1.15,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 4.24: Gabelträgerbreite b3 = 1150 mm)"
+    },
+    "wenderadius_aussen": {
+      "wert": 2.444,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 4.35: Wenderadius Wa = 2444 mm; Arbeitsgangbreite Europalette quer Ast = 4089 mm, längs 4289 mm)"
+    },
+    "gewicht_leer": {
+      "wert": 4.22,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 2.1: Eigengewicht = 4220 kg)"
+    },
+    "tragkraft": {
+      "wert": 3.0,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 1.5: Tragfähigkeit Q = 3000 kg bei 500 mm Lastschwerpunkt)"
+    },
+    "tempo_max": {
+      "wert": 22,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 5.1: Fahrgeschwindigkeit mit/ohne Last = 22 / 22 km/h)"
+    },
+    "hubgeschwindigkeit_last": {
+      "wert": 0.47,
+      "einheit": "m/s",
+      "art": "belegt",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf (S. 2–3, VDI 2198 Pos. 5.2: Hubgeschwindigkeit mit/ohne Last = 0,47 / 0,48 m/s)"
+    }
+  },
+  "silhouette": [
+    "Kompakter, gedrungener Gegengewichtsstapler mit stark abgerundetem, tief heruntergezogenem Heck-Gegengewicht und großem vorderem Radpaar gegenüber kleineren gelenkten Hinterrädern",
+    "Charakteristische bogenförmige A-/C-Säulen des integrierten Fahrerschutzrahmens (ProtectorFrame, 2,21 m Höhe) mit oben liegenden Neigezylindern statt unterfluriger Zylinder",
+    "Schlanker, senkrechter Zweifach-Freisicht-Hubmast (2,264 m eingefahren, bis 3,84 m ausgefahren) direkt vor der Vorderachse",
+    "Breiter Gabelträger (1,15 m) mit zwei horizontalen 1,00-m-Stahlgabelzinken direkt über dem Boden",
+    "Offener (optional verglaster) Fahrerplatz in der Mitte (Sitzhöhe 1,105 m) mit gut sichtbarem Fahrer, Warnleuchte auf dem Schutzdach und kurzem Auspuffendrohr am Heck"
+  ],
+  "bauteile": [
+    {
+      "name": "chassis_und_gegengewicht",
+      "beschreibung": "Kompakter Stahlrahmen mit integriertem massivem Heck-Gegengewicht (Länge bis Gabelrücken 2,755 m, Breite 1,256 m), seitlichen Trittstufen zum Einstieg links/rechts, geschlossener Motorhaube unter dem Fahrersitz (44-kW-Dieselmotor) und Anhängerkupplung (DIN 15170 H) am Heck in 0,698 m Höhe",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "vorderachse_antriebsraeder",
+      "beschreibung": "Hydrostatische Antriebsachse vorn mit zwei Superelastik-Rädern 27 × 10–12 (ca. 0,686 m Durchmesser, Spurweite 1,008 m)",
+      "beweglich": "dreht um Querachse (Fahrt)",
+      "grenzen": "endlos, bis 22 km/h"
+    },
+    {
+      "name": "hinterachse_lenkraeder",
+      "beschreibung": "Kompakte Lenkachse hinten im Radstand 1,93 m mit zwei kleineren Superelastik-Rädern 23 × 9–10 (ca. 0,584 m Durchmesser, Spurweite 0,932 m)",
+      "beweglich": "dreht um Querachse und lenkt um Hochachse",
+      "grenzen": "starker Lenkeinschlag für 2,444 m Außenwenderadius (b13 = 0,58 m)"
+    },
+    {
+      "name": "fahrerschutzdach_und_kabine",
+      "beschreibung": "Integrierter Schutzrahmen (ProtectorFrame, Dachhöhe 2,21 m) aus durchgehenden, geschwungenen seitlichen Profilen mit Gitter-/Glasdach, optional mit Front-, Heck- und Türverglasung. Fahrersitz mittig auf 1,105 m Höhe; am vorderen oberen Dachholm sitzen zwei LED-Arbeitsscheinwerfer, am hinteren Dachrand Rundum-Blitzleuchte und Rückfahrscheinwerfer bzw. blauer Hallen-Warnpunkt (BlueSpot)",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "hubmast_und_neigezylinder",
+      "beschreibung": "Zweifach-Freisicht-Teleskophubmast (2,264 m Bauhöhe eingefahren, 3,84 m ausgefahren) mit zwei charakteristisch oben am Schutzdach angelenkten Neigezylindern",
+      "beweglich": "Mast neigt vor/zurück, Innenmast fährt vertikal aus",
+      "grenzen": "Neigung 5,0 Grad vor / 8,0 Grad zurück; Hub 3,05 m (Freihub 0,15 m)"
+    },
+    {
+      "name": "gabeltraeger_und_gabelzinken",
+      "beschreibung": "1,15 m breiter Gabelträger (ISO 3A) mit zwei Gabelzinken (45 mm stark, 100 mm breit, 1.000 mm lang) und optionalem hydraulischem Seitenschieber",
+      "beweglich": "fährt vertikal am Mast hoch/runter und optional seitlich",
+      "grenzen": "Hub 0 bis 3,05 m (Hubgeschwindigkeit 0,47 m/s beladen)"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt",
+    "fahrersitz",
+    "kupplung_hinten",
+    "scheinwerfer_vorn_links",
+    "scheinwerfer_vorn_rechts",
+    "arbeitsscheinwerfer_dach_vorn_links",
+    "arbeitsscheinwerfer_dach_vorn_rechts",
+    "ruecklicht_links",
+    "ruecklicht_rechts",
+    "rundumlicht_dach"
+  ],
+  "farben": "Typische Betreiber-/Hersteller-Hauptfarbe für Chassis und Gegengewicht frei wählbar (im Vorbild Signalrot, verbreitet auch Gelb, Orange, Grün oder Blau); Schutzrahmen, Hubmast, Gabelträger, Gabelzinken, Motorhauben-Akzente und Felgen dunkelgrau/schwarz; Reifen schwarz (in Hallen teils nicht-kreidend hellgrau)",
+  "varianten": [
+    "Treibgas-Ausführung Linde H 30 T (identische Maße bis auf 4.200 kg Eigengewicht und Gasflaschenhalterung auf dem Heck-Gegengewicht)",
+    "Elektro-Gegengewichtsstapler gleicher 3-t-Klasse (z. B. Linde E 30 / Hyster J3.0XNL) für geschlossene Stückgut- und Kühlhallen",
+    "Schwestermodelle gleicher Baureihe 393 mit 2,5 t (H 25 D, l1 = 3,727 m) und 3,5 t (H 35 D, l1 = 3,795 m)",
+    "Anbaugeräte am Gabelträger: Papierrollenklammer, Ballenklammer, Fassklammer oder lange Gabelzinken (1,20 m)"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite_draufsicht_masszeichnung_und_fotos",
+      "link": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf"
+    },
+    {
+      "blick": "front",
+      "link": "https://commons.wikimedia.org/wiki/File:Linde_H30D_EVO_Front.jpg"
+    },
+    {
+      "blick": "heck",
+      "link": "https://commons.wikimedia.org/wiki/File:Linde_H30D_EVO_Rear.jpg"
+    }
+  ],
+  "fehlt": [
+    "Exaktes Kraftstofftank-Volumen und genaue Abmessungen der seitlichen Einstiegsstufe (im VDI-2198-Datenblatt nicht einzeln aufgeführt)",
+    "Exakte Front- und Heckansichts-Zeichnung mit Lampen-Einbaumaßen (nur Seiten- und Draufsicht-Maßzeichnung auf S. 4 sowie Fotos auf S. 1 und 6 im Datenblatt)",
+    "Exakte Außenbreite der einzelnen Superelastik-Reifen in mm (nur Zoll-Nennmaß 27 × 10–12 vorn und 23 × 9–10 hinten belegt)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 3.755 m (ohne Gabel 2.755 m), breite = 1.256 m, hoehe = 2.264 m (Schutzdach 2.21 m)",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2–3 VDI 2198 direkt geöffnet: l1 = 3755 mm, l2 = 2755 mm, b1/b2 = 1256 mm, h1 = 2264 mm, h6 = 2210 mm)"
+    },
+    {
+      "wert": "radstand = 1.93 m, spurweite_vorn = 1.008 m, spurweite_hinten = 0.932 m, wenderadius_aussen = 2.444 m",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2–3 VDI 2198 direkt geöffnet: y = 1930 mm, b10 = 1008 mm, b11 = 932 mm, Wa = 2444 mm)"
+    },
+    {
+      "wert": "tragkraft = 3.0 t (c = 500 mm), gewicht_leer = 4.22 t, hubhoehe = 3.05 m (h4 = 3.84 m)",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2–3 VDI 2198 direkt geöffnet: Q = 3000 kg, Eigengewicht 4220 kg, h3 = 3050 mm, h4 = 3840 mm)"
+    },
+    {
+      "wert": "gabelzinken = 45 x 100 x 1000 mm, gabeltraeger_breite = 1.15 m, neigung = 5.0 / 8.0 Grad",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2–3 VDI 2198 direkt geöffnet)"
+    },
+    {
+      "wert": "tempo_max = 22 km/h, hubgeschwindigkeit_last = 0.47 m/s, reifen 27x10-12 / 23x9-10",
+      "quelle": "https://www.kleinheider.at/wp-content/uploads/2019/05/Linde-H25-H-35-D-T.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2–3 VDI 2198 direkt geöffnet)"
+    }
+  ]
+}
