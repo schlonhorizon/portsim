@@ -14,6 +14,7 @@ sys.dont_write_bytecode = True
 from bausteine import Bau
 from pruefen import messen, pruefe
 import fahrzeuge
+import schiffe
 
 STUFEN = ('nah','mittel','fern')
 PALETTE = {
@@ -45,6 +46,8 @@ def bauen(datei, verschleiss, bilder):
     profil = brief.get('profil',kennung)
     if profil == 'sattelzug':
         funktion, klasse, palette = fahrzeuge.sattelzug, 'fahrzeug', PALETTE
+    elif profil == 'grossmotor-110':
+        funktion, klasse, palette = schiffe.grossmotor, 'klein', schiffe.PALETTE
     else:
         raise ValueError(f"Unbekanntes Profil {profil}")
     bericht = dict(agent="OpenAI Codex", blender=bpy.app.version_string, profil=profil,
@@ -59,6 +62,11 @@ def bauen(datei, verschleiss, bilder):
                                   export_all_vertex_colors=False,export_animations=False,export_cameras=False,export_lights=False)
         bericht['stufen'][stufe] = messen(glb,brief,bau,i,klasse)
         print(stufe, bericht['stufen'][stufe]['dreiecke'], 'Dreiecke',flush=True)
+        if i == 0 and brief['art'] == 'schiff':
+            plan = dict(spalten=['feld','reihe','lage','x','y','z'],einheit='m',
+                        tiefgang_leer=masse['leer'],tiefgang_voll=masse['tiefgang'],
+                        plaetze=bau.plaetze)
+            (ziel/'ladeplan.json').write_text(json.dumps(plan,separators=(',',':'))+'\n',encoding='utf-8')
         if i == 0 and bilder:
             import ansichten
             ansichten.blatt(ziel,brief,masse,bau)

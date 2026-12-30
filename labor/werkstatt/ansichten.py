@@ -56,9 +56,9 @@ def blatt(ziel,brief,m,bau):
     punkte = np.concatenate([np.asarray(v) for v,_,_ in bau.netze.values()])
     x = float(punkte[:,0].min())
     y = -w/2-.65
-    z = m.get('tiefgang',0)
+    z = 0
     mensch(x+.32*l,y,z)
-    punkte = np.vstack((punkte, [x+.12*l,y,z+1.8]))
+    punkte = np.vstack((punkte, [x+.32*l,y,z+1.8]))
     bpy.ops.mesh.primitive_plane_add(size=9000,location=(0,0,-.01))
     boden = bpy.context.object
     boden.data.materials.append(bpy.data.materials.new('Boden'))

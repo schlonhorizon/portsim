@@ -1,0 +1,384 @@
+{
+  "agent": "OpenAI Codex",
+  "blender": "4.5.9 LTS",
+  "profil": "grossmotor-110",
+  "verschleiss": 0.3,
+  "stufen": {
+    "nah": {
+      "dreiecke": 5440,
+      "materialien": [
+        "Aufbau",
+        "Firmenfarbe",
+        "Glas",
+        "Stahl"
+      ],
+      "bytes": 406476,
+      "masse": [
+        110.0,
+        11.45,
+        11.6
+      ],
+      "knoten": {
+        "Grund": {
+          "pos": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": null,
+          "netz": true
+        },
+        "festmachen_bug_links": {
+          "pos": [
+            -49.0,
+            3.6500000953674316,
+            4.880000114440918
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "festmachen_bug_rechts": {
+          "pos": [
+            -49.0,
+            -3.6500000953674316,
+            4.880000114440918
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "festmachen_heck_links": {
+          "pos": [
+            53.0,
+            4.099999904632568,
+            4.489999771118164
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "festmachen_heck_rechts": {
+          "pos": [
+            53.0,
+            -4.099999904632568,
+            4.489999771118164
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "ladepunkt": {
+          "pos": [
+            -41.599998474121094,
+            -0.0,
+            0.75
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_hinten": {
+          "pos": [
+            54.0,
+            -0.0,
+            5.199999809265137
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_vorn_links": {
+          "pos": [
+            -50.0,
+            4.309999942779541,
+            5.650000095367432
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_vorn_rechts": {
+          "pos": [
+            -50.0,
+            -4.309999942779541,
+            5.650000095367432
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "steuerhaus": {
+          "pos": [
+            43.0,
+            -0.0,
+            8.100000381469727
+          ],
+          "parent": "Grund",
+          "netz": true
+        },
+        "radar": {
+          "pos": [
+            43.0,
+            -0.0,
+            11.510000228881836
+          ],
+          "parent": "steuerhaus",
+          "netz": true
+        },
+        "wasserlinie": {
+          "pos": [
+            0.0,
+            -0.0,
+            3.3499999046325684
+          ],
+          "parent": "Grund",
+          "netz": false
+        }
+      }
+    },
+    "mittel": {
+      "dreiecke": 2040,
+      "materialien": [
+        "Aufbau",
+        "Firmenfarbe",
+        "Glas",
+        "Stahl"
+      ],
+      "bytes": 152344,
+      "masse": [
+        110.0,
+        11.45,
+        11.6
+      ],
+      "knoten": {
+        "Grund": {
+          "pos": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": null,
+          "netz": true
+        },
+        "festmachen_bug_links": {
+          "pos": [
+            -49.0,
+            3.6500000953674316,
+            4.880000114440918
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "festmachen_bug_rechts": {
+          "pos": [
+            -49.0,
+            -3.6500000953674316,
+            4.880000114440918
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "festmachen_heck_links": {
+          "pos": [
+            53.0,
+            4.099999904632568,
+            4.489999771118164
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "festmachen_heck_rechts": {
+          "pos": [
+            53.0,
+            -4.099999904632568,
+            4.489999771118164
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "ladepunkt": {
+          "pos": [
+            -41.599998474121094,
+            -0.0,
+            0.75
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_hinten": {
+          "pos": [
+            54.0,
+            -0.0,
+            5.199999809265137
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_vorn_links": {
+          "pos": [
+            -50.0,
+            4.309999942779541,
+            5.650000095367432
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_vorn_rechts": {
+          "pos": [
+            -50.0,
+            -4.309999942779541,
+            5.650000095367432
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "steuerhaus": {
+          "pos": [
+            43.0,
+            -0.0,
+            8.100000381469727
+          ],
+          "parent": "Grund",
+          "netz": true
+        },
+        "radar": {
+          "pos": [
+            43.0,
+            -0.0,
+            11.510000228881836
+          ],
+          "parent": "steuerhaus",
+          "netz": true
+        },
+        "wasserlinie": {
+          "pos": [
+            0.0,
+            -0.0,
+            3.3499999046325684
+          ],
+          "parent": "Grund",
+          "netz": false
+        }
+      }
+    },
+    "fern": {
+      "dreiecke": 352,
+      "materialien": [
+        "Aufbau",
+        "Firmenfarbe",
+        "Glas",
+        "Stahl"
+      ],
+      "bytes": 33204,
+      "masse": [
+        110.0,
+        11.45,
+        11.6
+      ],
+      "knoten": {
+        "Grund": {
+          "pos": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": null,
+          "netz": true
+        },
+        "festmachen_bug_links": {
+          "pos": [
+            -49.0,
+            3.6500000953674316,
+            4.880000114440918
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "festmachen_bug_rechts": {
+          "pos": [
+            -49.0,
+            -3.6500000953674316,
+            4.880000114440918
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "festmachen_heck_links": {
+          "pos": [
+            53.0,
+            4.099999904632568,
+            4.489999771118164
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "festmachen_heck_rechts": {
+          "pos": [
+            53.0,
+            -4.099999904632568,
+            4.489999771118164
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "ladepunkt": {
+          "pos": [
+            -41.599998474121094,
+            -0.0,
+            0.75
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_hinten": {
+          "pos": [
+            54.0,
+            -0.0,
+            5.199999809265137
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_vorn_links": {
+          "pos": [
+            -50.0,
+            4.309999942779541,
+            5.650000095367432
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_vorn_rechts": {
+          "pos": [
+            -50.0,
+            -4.309999942779541,
+            5.650000095367432
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "steuerhaus": {
+          "pos": [
+            43.0,
+            -0.0,
+            8.100000381469727
+          ],
+          "parent": "Grund",
+          "netz": true
+        },
+        "radar": {
+          "pos": [
+            43.0,
+            -0.0,
+            11.510000228881836
+          ],
+          "parent": "steuerhaus",
+          "netz": true
+        },
+        "wasserlinie": {
+          "pos": [
+            0.0,
+            -0.0,
+            3.3499999046325684
+          ],
+          "parent": "Grund",
+          "netz": false
+        }
+      }
+    }
+  },
+  "sekunden": 18.15
+}

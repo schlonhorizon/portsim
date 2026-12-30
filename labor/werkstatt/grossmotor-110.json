@@ -1,0 +1,152 @@
+{
+  "id": "grossmotor-110",
+  "art": "schiff",
+  "vorbild": "Draga (ENI 02333789), nach Verlängerung 2024",
+  "masse": {
+    "laenge": {
+      "wert": 110,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.debinnenvaart.nl/schip/12023"
+    },
+    "breite": {
+      "wert": 11.45,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.debinnenvaart.nl/schip/12023"
+    },
+    "tiefgang": {
+      "wert": 3.35,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.debinnenvaart.nl/schip/12023"
+    },
+    "tragfaehigkeit": {
+      "wert": 2879,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.debinnenvaart.nl/schip/12023"
+    },
+    "hoehe": {
+      "wert": 11.6,
+      "einheit": "m",
+      "art": "geschaetzt",
+      "quelle": "Steuerhaus in gehobener Stellung mit Radar, aus Heckfoto geschätzt"
+    },
+    "leer": {
+      "wert": 1.1,
+      "einheit": "m",
+      "art": "geschaetzt",
+      "quelle": "Arbeitswert für den Ballastzustand, kein hydrostatischer Nachweis"
+    },
+    "deck": {
+      "wert": 4.1,
+      "einheit": "m",
+      "art": "geschaetzt",
+      "quelle": "Freibord aus Heckfoto und Tiefgang geschätzt"
+    },
+    "laderaum": {
+      "wert": 80,
+      "einheit": "m",
+      "art": "geschaetzt",
+      "quelle": "Länge zwischen Vorschiff und Wohnung anhand der Proportionen im Foto"
+    },
+    "reihen": {
+      "wert": 4,
+      "einheit": "Stück",
+      "art": "abgeleitet",
+      "quelle": "Vier Breiten von 2,438 m innerhalb der geschätzten 10 m Laderaumbreite"
+    },
+    "felder": {
+      "wert": 13,
+      "einheit": "Stück",
+      "art": "abgeleitet",
+      "quelle": "80 m geteilt durch 6,1 m, abgerundet"
+    },
+    "lagen": {
+      "wert": 3,
+      "einheit": "Stück",
+      "art": "geschaetzt",
+      "quelle": "Höhe der sichtbaren Container im Heckfoto"
+    }
+  },
+  "silhouette": [
+    "Breiter flacher Boden",
+    "Niedrige Bordwand mit hellem Scheuerstreifen",
+    "Offenes langes Laderaumprofil",
+    "Angehobenes Steuerhaus mit Seitentreppe",
+    "Breites Spiegelheck mit Wohnung"
+  ],
+  "bauteile": [
+    {
+      "name": "Steuerhaus",
+      "beschreibung": "Brückenkasten und Flügel auf Hubstütze",
+      "beweglich": "vertikal",
+      "grenzen": "Hubweg geschätzt 2,5 m",
+      "knoten": [
+        "steuerhaus"
+      ]
+    },
+    {
+      "name": "Laderaum",
+      "beschreibung": "Offene Wanne mit Führungen",
+      "beweglich": "Ladung separat",
+      "grenzen": "Raster nach Modellannahme",
+      "knoten": []
+    },
+    {
+      "name": "Radar",
+      "beschreibung": "Balken auf dem Steuerhaus",
+      "beweglich": "Drehung um Z",
+      "grenzen": "360°",
+      "knoten": [
+        "radar"
+      ]
+    }
+  ],
+  "pflichtpunkte": [
+    "festmachen_bug_links",
+    "festmachen_bug_rechts",
+    "festmachen_heck_links",
+    "festmachen_heck_rechts",
+    "ladepunkt",
+    "lampe_vorn_links",
+    "lampe_vorn_rechts",
+    "lampe_hinten",
+    "wasserlinie"
+  ],
+  "farben": "Blaugrauer Rumpf, dunkle Scheuerleiste, helle Aufbauten, roter Unterwasseranstrich.",
+  "varianten": [
+    "Schüttgut mit Lukendeckeln",
+    "Abgesenktes Steuerhaus"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite",
+      "link": "https://www.debinnenvaart.nl/schip/12023"
+    },
+    {
+      "blick": "front",
+      "link": "https://www.debinnenvaart.nl/schip/12023"
+    },
+    {
+      "blick": "heck",
+      "link": "https://content.epublisher-cloud.com/binnenvaartdata/images/12023/mutatie_03_foto_03.jpg"
+    },
+    {
+      "blick": "oben",
+      "link": "https://www.debinnenvaart.nl/schip/12023"
+    },
+    {
+      "blick": "schraeg",
+      "link": "https://www.debinnenvaart.nl/schip/12023"
+    }
+  ],
+  "fehlt": [
+    "Linienriss und Spanten",
+    "Orthogonale Front und Draufsicht nach dem Umbau",
+    "Hubweg und Leer-Tiefgang",
+    "Genauer Ladeplan"
+  ],
+  "hinweis": "Das Heckfoto von Roland Hesse zeigt das Schiff mit Containern. Die übrigen Richtungen sind anhand der Galerie und R16 angenähert. Der Leertiefgang ist ein Arbeitswert."
+}

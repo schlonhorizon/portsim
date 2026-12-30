@@ -25,7 +25,13 @@ class Bau:
         self.farben = [material(n, c) for n, c in palette.items()]
         self.verschleiss = verschleiss
         self.ladung = len(palette) == 3
-        m = self.farben[FARBE]
+        self.klein = len(palette) == 4
+        self.farbknoten(FARBE)
+        if self.klein:
+            self.farbknoten(STAHL)
+
+    def farbknoten(self, index):
+        m = self.farben[index]
         attr = m.node_tree.nodes.new('ShaderNodeVertexColor')
         attr.layer_name = 'Anstrich'
         bsdf = m.node_tree.nodes.get('Principled BSDF')
@@ -119,12 +125,18 @@ class Bau:
             for m in self.farben:
                 mesh.materials.append(m)
             for poly, index in zip(mesh.polygons, mat):
-                poly.material_index = FARBE if self.ladung and index == ROT else index
-            if FARBE in mat or (self.ladung and ROT in mat):
+                if index == ROT and (self.ladung or self.klein):
+                    poly.material_index = FARBE if self.ladung else STAHL
+                else:
+                    poly.material_index = index
+            if FARBE in mat or (self.ladung and ROT in mat) or (self.klein and (STAHL in mat or ROT in mat)):
                 anstrich = mesh.color_attributes.new('Anstrich','FLOAT_COLOR','CORNER')
                 mesh.color_attributes.active_color_index = 0
                 for poly, index in zip(mesh.polygons, mat):
-                    farbe = (.51,.088,.034) if index == ROT else self.farben[FARBE].diffuse_color[:3]
+                    if index == ROT:
+                        farbe = (.51,.088,.034) if self.ladung else (.38,.065,.037)
+                    else:
+                        farbe = self.farben[index].diffuse_color[:3]
                     for i in poly.loop_indices:
                         p = Vector(v[mesh.loops[i].vertex_index])
                         staub = max(0,1-p.z/(2 if self.ladung else 16))
