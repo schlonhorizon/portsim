@@ -1,6 +1,6 @@
 # Aufträge vom 2026-12-30
 
-Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D sowie H bis L laufen in Claude Code, E bis G sind für ChatGPT und Antigravity. **Freigegeben ist jeder erst, wenn Leon ihn selbst startet.** Etappe 5 in `spiel/` wird nicht weitergebaut, bis Leon das Ergebnis von Auftrag A gesehen hat. Grund und Regeln stehen in [BAUEN.md](BAUEN.md).
+Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D sowie H bis L laufen in Claude Code, E bis G sowie M und N sind für ChatGPT und Antigravity. **Freigegeben ist jeder erst, wenn Leon ihn selbst startet.** Etappe 5 in `spiel/` wird nicht weitergebaut, bis Leon das Ergebnis von Auftrag A gesehen hat. Grund und Regeln stehen in [BAUEN.md](BAUEN.md).
 
 | Auftrag | Ergebnis | Ordner |
 |---|---|---|
@@ -15,6 +15,8 @@ Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D sowie H bis L l
 | J Verfahrenskatalog | alle Frachtketten in einem gemeinsamen System | `docs/VERFAHREN.md`, `docs/BAUMENUE.md` |
 | K Baulabor, zweite Runde | Leons Mängel behoben | `labor/bauen/` |
 | L Modelle, zweite Runde | Leons Mängel behoben, dazu der Portalhubwagen | `labor/modelle/` |
+| M Steckbriefe, zweite Runde (Antigravity) | Daten für vierzehn weitere Vorbilder der ersten Version | `labor/steckbriefe/` |
+| N Baumenü zum Anklicken (Codex) | Findet man sich in 117 Einträgen zurecht? Versteht man die Linien? | `labor/menue/` |
 | G Reedereien (ChatGPT) | erfundene Firmen zur Auswahl | keiner, bleibt im Chat |
 
 ## Regeln für alle
@@ -200,6 +202,51 @@ Leons Mängel aus [LOOK.md](LOOK.md), Abschnitt 5, beheben. Ordner `labor/modell
 8. **Name des Feeders:** „X-PORT“ ist zu nah an einer echten Reederei. Schriftzug weglassen, bis Leon einen Namen gewählt hat.
 
 Menschen gehören **nicht** dazu, die bekommen einen eigenen Auftrag. **Abnahme** wie in I, bei den Kranen zusätzlich neben Fotos echter Krane beurteilt. Fremde Fotos nicht ins Repo legen. Fertige Fassung wieder nach `G:\Coding Workspace\Portsim\labor-modelle\`.
+
+## M Steckbriefe, zweite Runde
+
+Wie Auftrag F, mit denselben Regeln und demselben Format ([MODELLE.md](MODELLE.md), Abschnitt 5). Ordner `labor/steckbriefe/`, je Vorbild eine neue Datei. Vorhandene Dateien nicht ändern. Nach jedem fertigen Steckbrief sichern.
+
+**Reihenfolge:**
+
+1. **Hafenmobilkran** der großen Klasse. Das vorhandene Modell hat geschätzte Achsen und Reifen, die Werte braucht es zuerst
+2. **Lager:** Portalkran auf Reifen, Portalkran auf Schienen
+3. **Stückgut:** Gabelstapler 3 t, Schwerlaststapler, Schienendrehkran mit 12 m Spur
+4. **Bahn:** Bahnkran über Gleisen, Rangierlok, Containertragwagen
+5. **Lkw:** Tankwagen, Kipplastzug für Schüttgut
+6. **Schiffe:** Massengutfrachter ohne Bordkrane, Mehrzweckfrachter mit Bordkranen, Produktentanker, jeweils mittlere Größe
+
+**Was in der ersten Runde nicht gut war:**
+
+- **Ein Steckbrief beschreibt ein einziges echtes Gerät.** Die große Containerbrücke war aus drei Kranen zusammengesetzt und deshalb nicht zu gebrauchen.
+- **„Belegt“ heißt: Genau diese Zahl steht in der Quelle.** Steht dort „knapp 100 m“, ist 95 m höchstens abgeleitet.
+- **Spurweiten,** wo es welche gibt: Wählbar ist ein Vorbild, das zu 30 m (Containerbrücken) oder 12 m (Drehkran) passt, siehe [R23](research/R23-baukatalog.md).
+- **Echte Umlaute** schreiben, nicht „ae“ und „ue“.
+- Bei Krankabinen, Treppen, Podesten, Schaltschränken und Scheinwerfern angeben, wo sie sitzen. Daran fehlte es den Modellen bisher.
+
+Ergebnis in `labor/steckbriefe/ERGEBNIS-2.md`, höchstens eine Seite, Lücken oben.
+
+## N Baumenü zum Anklicken
+
+**Zwei Fragen:** Findet man in einem Menü mit 117 Einträgen schnell, was man sucht? Und versteht man die Verbindungslinien? Ordner `labor/menue/`. **Kein Spielcode, kein Godot.** Eine einzelne HTML-Datei, die per Doppelklick ohne Internet und ohne Installation läuft. Vorher [BAUMENUE.md](BAUMENUE.md), [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md) und [R21](research/R21-baumodus.md), Abschnitt 11 lesen.
+
+**Teil 1, das Menü.** Alle Einträge aus BAUMENUE.md, in drei Anordnungen zum Umschalten, die sich wirklich unterscheiden. Eine davon ist die Leiste unten mit Tabs, Untertabs und Karten. Der Hintergrund ist eine ruhige, selbst gezeichnete Hafenfläche, damit man sieht, wie viel das Menü verdeckt.
+
+- Umschalter: nur Demo, erste Version, alles
+- Karte: einfaches eigenes Symbol, Name, was es braucht, wie man es setzt. Gesperrtes ist grau und sagt warum. **Preise nur als Platzhalter,** keine Zahlen erfinden
+- Suche, die auch andere Wörter kennt („Straddle Carrier“, „Kieshaufen“, „RTG“)
+- **Aufgabenmodus:** zehn Aufgaben wie „Bau ein Lager, in dem Portalhubwagen arbeiten“. Er misst Zeit, Klicks und falsche Tabs und zeigt am Ende, welche Anordnung schneller war und welche Einträge man falsch gesucht hat
+
+**Teil 2, die Linien.** Eine einfache Ansicht von oben mit Kran, zwei Containerlagern, zwei Kieshalden, Lkw und Kipper. Nach ZUSAMMENSPIEL.md, 2.3 und 2.6:
+
+- Linien zeigen, wer mit wem arbeitet. Fehlt ein Fahrzeug, steht es an der Linie, mit Knopf zum Kaufen
+- Klick auf die Linie wechselt zwischen bevorzugt, erlaubt und gesperrt. Punkte laufen auf dem Weg, den das Spiel gerade nimmt, und ein Satz nennt den Grund
+- Lager lassen sich per Regler füllen, damit man sieht, wann der Weg wechselt
+- Die Reihenfolge steht in [VERFAHREN.md](VERFAHREN.md), Abschnitt 6
+
+**Aussehen:** ruhig, klar, gut lesbar, deutsche Texte in ganzen Wörtern. Es geht um Ordnung, nicht um das endgültige Design. Keine fremden Symbole, Schriften oder Bilder.
+
+**Abnahme:** im Browser bei 2560 × 1440 und 1920 × 1080 selbst durchklicken, jede Aufgabe in jeder Anordnung lösen, alle Einträge gegen BAUMENUE.md zählen. Am Ende `ERGEBNIS.md`, höchstens eine Seite, Mängel oben.
 
 ## Hinweis zur Auswertung
 
