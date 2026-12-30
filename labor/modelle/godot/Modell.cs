@@ -114,7 +114,14 @@ public partial class Exemplar : Node3D
                     // Bei Kränen und Schiffen wirft bis zur mittleren Grenze die ferne Stufe den Schatten. Geländer und Seile wären sonst Punktlinien auf dem Boden
                     bool grob = m.Klasse is Klasse.Geraet or Klasse.Klein or Klasse.Gross;
                     if (liste == e._schriften || t.Name.EndsWith("seile") || grob && s < 2) g.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
-                    else if (grob) k.AddChild(new MeshInstance3D { Mesh = n, VisibilityRangeEnd = m.Grenzen.Mittel, CastShadow = GeometryInstance3D.ShadowCastingSetting.ShadowsOnly, GIMode = GeometryInstance3D.GIModeEnum.Disabled });
+                    else if (grob)
+                    {
+                        // Was am Seil pendelt, würde sonst jede Lampe zwingen, ihren Schatten in jedem Bild neu zu rechnen. Sein Schatten folgt deshalb in kleinen Schritten
+                        bool pendelt = t.Name == "greifrahmen";
+                        var schatten = new MeshInstance3D { Mesh = n, VisibilityRangeEnd = pendelt ? 0 : m.Grenzen.Mittel, CastShadow = GeometryInstance3D.ShadowCastingSetting.ShadowsOnly, GIMode = GeometryInstance3D.GIModeEnum.Disabled, TopLevel = pendelt };
+                        if (pendelt) { g.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off; e._pendel.Add((schatten, k)); }
+                        k.AddChild(schatten);
+                    }
                     k.AddChild(g);
                     liste.Add(g);
                 }
@@ -124,6 +131,13 @@ public partial class Exemplar : Node3D
         e.Eigen = e.Farben;
         an.AddChild(e);
         return e;
+    }
+
+    private readonly List<(MeshInstance3D Schatten, Node3D Teil)> _pendel = new();
+    /// <summary>Setzt den Schatten pendelnder Teile nach, sobald sie sich um mehr als eine Handbreit bewegt haben.</summary>
+    public void SchattenNach()
+    {
+        foreach (var (s, t) in _pendel) if (t.IsInsideTree() && s.GlobalPosition.DistanceSquaredTo(t.GlobalPosition) > 0.015f) s.GlobalTransform = t.GlobalTransform;
     }
 
     public Color[] Farben { get; private set; } = Array.Empty<Color>();

@@ -17,7 +17,7 @@ public static class Farben
     public static readonly Color KranRot = new(0.575f, 0.150f, 0.115f);
     public static readonly Color KranGrau = new(0.80f, 0.81f, 0.80f);
     public static readonly Color Rahmen = new(0.15f, 0.16f, 0.17f);
-    public static readonly Color LichtWarm = new(1.0f, 0.86f, 0.66f);
+    public static readonly Color LichtWarm = new(1.0f, 0.915f, 0.79f);
     public static readonly Color LichtKalt = new(0.93f, 0.97f, 1.0f);
     public static readonly Color LichtRot = new(1.0f, 0.10f, 0.05f);
     public static readonly Color LichtGelb = new(1.0f, 0.55f, 0.06f);

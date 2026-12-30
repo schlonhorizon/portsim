@@ -1,5 +1,6 @@
 // Lack, Stahl, Gummi, Beton und Leuchten in einem Material. Welcher Stoff gemeint ist, steht an jedem Punkt des Modells.
 global uniform float nacht;
+global uniform float uhr; // Zeit in Sekunden. Nicht TIME: Damit gälte jedes Bauteil als bewegt und alle Lampen rechneten ihre Schatten in jedem Bild neu
 global uniform float spiegelgrenze;
 uniform sampler2D muster : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float staubhoehe = 1.1; // bis hier spritzt Straßendreck hoch
@@ -166,7 +167,7 @@ void fragment() {
 
 	if (stoff == 3) { // Leuchte
 		float an = smoothstep(0.25, 0.6, nacht);
-		if (extra < 0.02) an = 0.25 + 0.75 * smoothstep(0.80, 0.95, sin(TIME * 5.2 + lokal.x)); // Rundumlicht, läuft immer
+		if (extra < 0.02) an = 0.25 + 0.75 * smoothstep(0.80, 0.95, sin(uhr * 5.2 + lokal.x)); // Rundumlicht, läuft immer
 		licht = farbe * (extra < 0.02 ? 14.0 : 22.0 * extra) * an;
 		farbe = mix(vec3(0.45), farbe, 0.72);
 		rau = 0.12;

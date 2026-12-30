@@ -82,6 +82,7 @@ public partial class Kran : Node3D
         Katze.Position = new Vector3(0, m.Schiene, _katze);
         Greifrahmen.Position = new Vector3(pendel * 0.5f, Last - m.Schiene, pendel);
         Greifrahmen.Basis = new Basis(Vector3.Up, dreh);
+        Exemplar.SchattenNach();
         if (_hub.Count == 0) return;
         int n = 0;
         foreach (var (o, u) in Bruecke.Hubseile(m)) Spanne(_hub[n++], Katze.Position + Greifrahmen.Position + Greifrahmen.Basis * u, Katze.Position + o, 0.017f);
