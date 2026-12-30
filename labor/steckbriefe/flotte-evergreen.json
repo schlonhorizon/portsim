@@ -1,0 +1,355 @@
+{
+  "reederei_vorbild": "Evergreen Marine Corporation",
+  "stand": "2026-12-30",
+  "zweck": "Flottenliste als Vorlage fuer weitere Reedereien in PORTSIM (Masse, Baujahre, Kapazitaet, visuelle Unterscheidungsmerkmale)",
+  "farbschema_vorbild": {
+    "rumpf": "Gruen ueber Wasser, Rotbraun unter Wasser",
+    "schriftzug": "Grosse weisse Grossbuchstaben entlang der Rumpfseite (bei eigenen Schiffen; Zeitcharter teils ohne)",
+    "aufbauten": "Weiss, bei neueren eigenen Klassen (A, F, S) mit gruener Dach-/Brueckenkante",
+    "container": "Gruen mit weisser Schrift"
+  },
+  "hauptquelle": "https://en.wikipedia.org/wiki/Evergreen_Marine",
+  "klassen_aktiv": [
+    {
+      "klasse": "Ever A-Klasse",
+      "anzahl_schiffe": 13,
+      "anzahl_hinweis": "13 aktiv laut Klassenartikel, Flottentabelle nennt 14",
+      "laenge_m": 400.0,
+      "breite_m": 61.5,
+      "tiefgang_m": 17.0,
+      "kapazitaet_teu": "23888-24004",
+      "baujahre": "2021-2024",
+      "bauform": "Zwei-Insel",
+      "formmerkmale": [
+        "24 Containerreihen breit (61,5 m)",
+        "Breite, flache Bruecke mit gruener Dachkante ca. 1/3 hinter dem Bug",
+        "Zwei auffaellige, breite weisse Rechteck-Schornsteine hintereinander im hinteren Viertel",
+        "Kein hoher Bug-Windabweiser"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_A-class_container_ship"
+    },
+    {
+      "klasse": "Ever G-Klasse",
+      "anzahl_schiffe": 11,
+      "laenge_m": 400.0,
+      "breite_m": 58.8,
+      "tiefgang_m": 16.0,
+      "kapazitaet_teu": "20124-20388",
+      "baujahre": "2018-2019",
+      "bauform": "Zwei-Insel",
+      "formmerkmale": [
+        "23 Containerreihen breit (58,8 m, schmaler als A-Klasse)",
+        "Komplett weisse Imabari-Bruecke ohne gruenen Dachstreifen, schraege Nockstuetzen",
+        "Einzelner kompakter Schornstein achtern (spaetere Schiffe breiter wegen Scrubber)",
+        "Mittelhoher grauer Wellenbrecher am Bug"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_G-class_container_ship"
+    },
+    {
+      "klasse": "Ever M-Klasse",
+      "anzahl_schiffe": 20,
+      "laenge_m": 366.0,
+      "breite_m": 51.0,
+      "tiefgang_m": null,
+      "kapazitaet_teu": "15000-15500",
+      "baujahre": "2023-2025",
+      "bauform": "Maxi-Neo-Panamax",
+      "formmerkmale": [
+        "20 Containerreihen breit, 366 m Laenge (Panamakanal-Hoechstmass)",
+        "Kastenfoermiger moderner Neubau (Samsung Heavy Industries)",
+        "Voll geschlossene Bruecke"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_Marine"
+    },
+    {
+      "klasse": "Triton-Klasse (Charter Costamare)",
+      "anzahl_schiffe": 5,
+      "laenge_m": 369.0,
+      "breite_m": 51.0,
+      "tiefgang_m": 15.8,
+      "kapazitaet_teu": "14424",
+      "baujahre": "2016",
+      "bauform": "Zwei-Insel",
+      "formmerkmale": [
+        "Neo-Panamax (20 Reihen), gruener Rumpf ohne grossen Reederei-Schriftzug",
+        "Weisse Bruecke mit markantem orangefarbenem Stirnstreifen (Eigner Costamare)",
+        "Breiter weisser Einzelschornstein mit schwarzer Kappe achtern"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Triton-class_container_ship"
+    },
+    {
+      "klasse": "Thalassa-Hellas-Klasse (Charter Enesel)",
+      "anzahl_schiffe": 10,
+      "laenge_m": 368.5,
+      "breite_m": 51.1,
+      "tiefgang_m": 15.8,
+      "kapazitaet_teu": "13808",
+      "baujahre": "2013-2014",
+      "bauform": "Zwei-Insel",
+      "formmerkmale": [
+        "Neo-Panamax (20 Reihen), gruener Rumpf ohne grossen Schriftzug",
+        "Schlanke weisse Bruecke weit vorn mit ueberhaengenden Nocken",
+        "Auffaellig blauer Einzelschornstein (Eigner Enesel) im hinteren Viertel"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Thalassa_Hellas-class_container_ship"
+    },
+    {
+      "klasse": "Tampa-Triumph-Klasse (Charter Costamare)",
+      "anzahl_schiffe": 5,
+      "laenge_m": 365.9,
+      "breite_m": 51.2,
+      "tiefgang_m": null,
+      "kapazitaet_teu": "13656-13870",
+      "baujahre": "2017",
+      "bauform": "Neo-Panamax (Imabari 14000)",
+      "formmerkmale": [
+        "20 Containerreihen breit, 365,9 m lang (Imabari-Bauart)",
+        "Kuerzer als Triton und Thalassa Hellas"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_Marine"
+    },
+    {
+      "klasse": "Ever F-Klasse",
+      "anzahl_schiffe": 20,
+      "laenge_m": 334.0,
+      "breite_m": 48.4,
+      "tiefgang_m": 16.0,
+      "kapazitaet_teu": "11850-12188",
+      "baujahre": "2020-2022",
+      "bauform": "Zwei-Insel",
+      "formmerkmale": [
+        "19 Containerreihen breit bei 334 m Laenge",
+        "Sehr hoher, glatter hellgrauer Bug-Windabweiser (Bow Wind Shield) ganz vorn",
+        "Wuchtige vordere Bruecke mit leuchtend gruener Dach-/Stirnkante",
+        "Breiter weiss-gruener Doppelrohr-Schornstein achtern"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_F-class_container_ship"
+    },
+    {
+      "klasse": "Ever L-Klasse",
+      "anzahl_schiffe": 30,
+      "laenge_m": 335.0,
+      "breite_m": 45.8,
+      "tiefgang_m": 14.2,
+      "kapazitaet_teu": "8452-9532",
+      "baujahre": "2012-2015",
+      "bauform": "Ein-Insel",
+      "formmerkmale": [
+        "18 Containerreihen breit bei gleicher Laenge (335 m) wie F-Klasse",
+        "Ein-Insel-Aufbau bei ca. 2/3 Schiffslange mit zwei eng anliegenden seitlichen Schornsteinen",
+        "Kein hoher Bug-Windabweiser",
+        "Modernisierte Schiffe mit erhoehtem Deckshaus, Scrubber und hoeheren Laschbruecken (+1000 TEU)"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_L-class_container_ship"
+    },
+    {
+      "klasse": "LT-Cortesia-Klasse (Charter Conti)",
+      "anzahl_schiffe": 8,
+      "laenge_m": 334.0,
+      "breite_m": 42.8,
+      "tiefgang_m": null,
+      "kapazitaet_teu": "8084-8100",
+      "baujahre": "2005-2006",
+      "bauform": "Ein-Insel",
+      "formmerkmale": [
+        "Schmalerer 334-m-Post-Panamax (17 Reihen, 42,8 m breit)",
+        "Klassischer Ein-Insel-Aufbau der 2000er Jahre"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_Marine"
+    },
+    {
+      "klasse": "Ever S-Klasse",
+      "anzahl_schiffe": 10,
+      "laenge_m": 300.0,
+      "breite_m": 42.8,
+      "tiefgang_m": 14.2,
+      "kapazitaet_teu": "6944-7024",
+      "baujahre": "2005-2008",
+      "bauform": "Ein-Insel",
+      "formmerkmale": [
+        "Kompakter 300-m-Post-Panamax (17 Reihen, Mitsubishi)",
+        "Breites weisses Deckshaus im hinteren Drittel mit gruener Brueckenkante",
+        "Zwei getrennt stehende seitliche Schornsteine direkt auf dem Deckshaus"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_S-class_container_ship"
+    },
+    {
+      "klasse": "Ever E-Klasse (alt)",
+      "anzahl_schiffe": 5,
+      "laenge_m": 299.99,
+      "breite_m": 42.8,
+      "tiefgang_m": 13.5,
+      "kapazitaet_teu": "6332-6336",
+      "baujahre": "2001-2002",
+      "bauform": "Ein-Insel",
+      "formmerkmale": [
+        "Direkter Mitsubishi-Vorgaenger der S-Klasse mit identischem 300 x 42,8 m Rumpf",
+        "Geringerer Tiefgang (13,5 m) und niedrigere Decksstapel"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_E-class_container_ship"
+    },
+    {
+      "klasse": "Ever V-Klasse (neu)",
+      "anzahl_schiffe": 11,
+      "laenge_m": 209.8,
+      "breite_m": 34.8,
+      "tiefgang_m": null,
+      "kapazitaet_teu": "3000-3110",
+      "baujahre": "2024-2025",
+      "bauform": "Ein-Insel (Achterschiff)",
+      "formmerkmale": [
+        "Breiter moderner Intra-Asia-Feeder (CSSC Huangpu Wenchong)",
+        "Auffallend breit (34,8 m) im Verhaeltnis zur Laenge (209,8 m)"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_Marine"
+    },
+    {
+      "klasse": "Ever B-Klasse",
+      "anzahl_schiffe": 20,
+      "laenge_m": 211.9,
+      "breite_m": 32.8,
+      "tiefgang_m": 11.2,
+      "kapazitaet_teu": "2867-2881",
+      "baujahre": "2017-2019",
+      "bauform": "Ein-Insel (Achterschiff)",
+      "formmerkmale": [
+        "Standard-Mittelstrecken-Feeder (13 Reihen, CSBC / Imabari)",
+        "Klassisches hohes Achterschiff-Deckshaus, schlanker als neue V-Klasse"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_B-class_container_ship"
+    },
+    {
+      "klasse": "Ever O-Klasse",
+      "anzahl_schiffe": 14,
+      "laenge_m": 195.0,
+      "breite_m": 32.0,
+      "tiefgang_m": 11.4,
+      "kapazitaet_teu": "2634",
+      "baujahre": "2020-2021",
+      "bauform": "Ein-Insel (Achterschiff)",
+      "formmerkmale": [
+        "Kuerzerer 195-m-Feeder im Sub-Panamax-Mass (12-13 Reihen)",
+        "Zwischengroesse zwischen B- und W-Klasse"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_Marine"
+    },
+    {
+      "klasse": "Ever W-Klasse",
+      "anzahl_schiffe": 11,
+      "laenge_m": 172.0,
+      "breite_m": 32.2,
+      "tiefgang_m": 9.0,
+      "kapazitaet_teu": "2300",
+      "baujahre": "2024-2025",
+      "bauform": "Ein-Insel (Achterschiff)",
+      "formmerkmale": [
+        "Breiter Bangkokmax-Feeder (172 m lang bei voller Panamax-Breite 32,2 m)",
+        "Gedrungen-breiter Rumpf fuer flache Flussmuendungen (9,0 m Entwurfstiefgang)"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_Marine"
+    },
+    {
+      "klasse": "Ever C-Klasse (neu)",
+      "anzahl_schiffe": 27,
+      "anzahl_hinweis": "25 Imabari/Nissen Kaiun (2020-2021) + 2 CSSC (2024-2025)",
+      "laenge_m": 172.0,
+      "breite_m": 28.0,
+      "tiefgang_m": null,
+      "kapazitaet_teu": "1749-1900",
+      "baujahre": "2020-2025",
+      "bauform": "Ein-Insel (Achterschiff)",
+      "formmerkmale": [
+        "Klassischer Bangkokmax-Feeder (172 x 28 m, 11 Reihen)",
+        "Bei gleicher Laenge deutlich schmaler als die W-Klasse"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_Marine"
+    },
+    {
+      "klasse": "Ever P-Klasse",
+      "anzahl_schiffe": 16,
+      "laenge_m": null,
+      "breite_m": null,
+      "tiefgang_m": null,
+      "kapazitaet_teu": "1618",
+      "baujahre": "1999-2003",
+      "bauform": "Ein-Insel (Achterschiff)",
+      "formmerkmale": [
+        "Aeltere Feeder-Generation (ca. 180-190 m x 27-28 m), zunehmend durch C-/W-Klasse ersetzt"
+      ],
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_Marine"
+    }
+  ],
+  "klassen_bestellt": [
+    {
+      "klasse": "16.000-TEU Methanol Dual-Fuel (neue E-Serie)",
+      "anzahl_schiffe": 24,
+      "laenge_m": 369.0,
+      "breite_m": 53.6,
+      "kapazitaet_teu": "16000",
+      "baujahre": "2026-2027",
+      "werften": "Samsung Heavy Industries (16), Nihon Shipyard (8)",
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_Marine"
+    },
+    {
+      "klasse": "24.000-TEU Neubau (LNG Dual-Fuel)",
+      "anzahl_schiffe": 11,
+      "laenge_m": null,
+      "breite_m": null,
+      "kapazitaet_teu": "24000",
+      "baujahre": "2027-2028",
+      "werften": "Hanwha Ocean, Guangzhou Shipyard International",
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_Marine"
+    },
+    {
+      "klasse": "14.000-TEU Neubau",
+      "anzahl_schiffe": 14,
+      "laenge_m": null,
+      "breite_m": null,
+      "kapazitaet_teu": "14000",
+      "baujahre": "2028-2030",
+      "werften": "Samsung Heavy Industries, Guangzhou Shipyard International",
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_Marine"
+    },
+    {
+      "klasse": "5.900-TEU Neubau",
+      "anzahl_schiffe": 7,
+      "laenge_m": null,
+      "breite_m": null,
+      "kapazitaet_teu": "5900",
+      "baujahre": "2028-2030",
+      "werften": "Jiangsu New Yangzi Shipbuilding",
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_Marine"
+    },
+    {
+      "klasse": "3.100-TEU Neubau",
+      "anzahl_schiffe": 16,
+      "laenge_m": null,
+      "breite_m": null,
+      "kapazitaet_teu": "3100",
+      "baujahre": "2028-2030",
+      "werften": "CSSC Huangpu Wenchong Shipbuilding",
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_Marine"
+    },
+    {
+      "klasse": "2.400-TEU Neubau",
+      "anzahl_schiffe": 6,
+      "laenge_m": null,
+      "breite_m": null,
+      "kapazitaet_teu": "2400",
+      "baujahre": "2026",
+      "werften": "CSSC Huangpu Wenchong Shipbuilding",
+      "quelle": "https://en.wikipedia.org/wiki/Evergreen_Marine"
+    }
+  ],
+  "klassen_historisch": [
+    { "klasse": "Ever U-Klasse", "anzahl_schiffe": 18, "laenge_m": 285.0, "breite_m": 40.0, "kapazitaet_teu": "5364", "baujahre": "1996-2001" },
+    { "klasse": "Ever D-Klasse (Dainty)", "anzahl_schiffe": 10, "laenge_m": 294.1, "breite_m": 32.2, "kapazitaet_teu": "4163", "baujahre": "1996-1998" },
+    { "klasse": "Ever A-Klasse (alt)", "anzahl_schiffe": 14, "laenge_m": null, "breite_m": null, "kapazitaet_teu": "1162", "baujahre": "1996-1999" },
+    { "klasse": "Ever R-Klasse (Racer)", "anzahl_schiffe": 10, "laenge_m": null, "breite_m": null, "kapazitaet_teu": "4229", "baujahre": "1993-1995" },
+    { "klasse": "Ever GL/GX-Klasse", "anzahl_schiffe": 11, "laenge_m": null, "breite_m": null, "kapazitaet_teu": "3428", "baujahre": "1986-1988" },
+    { "klasse": "Ever G-Klasse (alt)", "anzahl_schiffe": 20, "laenge_m": null, "breite_m": null, "kapazitaet_teu": "2240-2728", "baujahre": "1983-1985" },
+    { "klasse": "Ever Level-Klasse", "anzahl_schiffe": 6, "laenge_m": null, "breite_m": null, "kapazitaet_teu": "1800", "baujahre": "1979-1983" },
+    { "klasse": "Ever Valor-Klasse", "anzahl_schiffe": 7, "laenge_m": null, "breite_m": null, "kapazitaet_teu": "1214", "baujahre": "1977-1979" },
+    { "klasse": "Ever Spring-Klasse", "anzahl_schiffe": 4, "laenge_m": null, "breite_m": null, "kapazitaet_teu": "646", "baujahre": "1975-1976" }
+  ]
+}
