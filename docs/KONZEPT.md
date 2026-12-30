@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 39 · 2026-12-30 · Arbeitstitel
+Entwurf 40 · 2026-12-30 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -450,6 +450,8 @@ Einzelheiten stehen in [MODELLE.md](MODELLE.md).
 - **Die nächste Demo testet nur das Zusammenspiel.** Demos für einzelne Aspekte sind erwünscht.
 - **Wegwahl:** Nur der Lkw des Kunden kommt vor der Halde dran. Über die Verbindungslinie stellt man Wege auf bevorzugt, erlaubt oder gesperrt, das auf Probe.
 - **Volle Lager werden vor Abriss oder Umrüsten geräumt,** in freie Lager. Ist keins frei, geht es nicht. Vorbild sind die Müllhalden in Cities: Skylines.
+- **Die Demo bekommt von Anfang an ein Testwerkzeug.**
+- **Die Kamera soll nahe am Boden nicht langsamer fahren.** Vorgemerkt: Fahrzeugfarben je Terminal. Beides in [LOOK.md](LOOK.md), Abschnitt 5.
 
 Alles Weitere in [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md).
 

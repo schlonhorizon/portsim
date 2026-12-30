@@ -30,7 +30,7 @@ Stand 18 Uhr, gelesen und an den Bildern geprüft von Claude im Projektchat. **L
 | E [Modellwerkstatt](../labor/werkstatt/ERGEBNIS.md) | Ablauf funktioniert, vier Modelle. Sie sehen schlichter aus als die aus D |
 | F [Steckbriefe](../labor/steckbriefe/ERGEBNIS.md) | Fertig (20:30 Uhr): zwölf Vorbilder und die Flottenliste Evergreen. Stichproben aus vier Quellen stimmten. Welche Werte gelten, wenn es zwei Steckbriefe gibt, steht in [MODELLE.md](MODELLE.md), Abschnitt 5 |
 | J [Verfahrenskatalog](VERFAHREN.md) | Fertig: Alle 37 Ketten passen in vier Bausteine, wenn diese etwas weiter gefasst werden. Dazu das [Baumenü](BAUMENUE.md) mit 117 Einträgen. Die drei Entscheidungen für die nächste Demo hat Leon getroffen, vier sind offen |
-| I [Modelle](../labor/modelle/ERGEBNIS.md) | Fertig: 22 Modelle und 18 Container-Gestaltungen im Aussehen der Look-Probe, langsamster Blick 73 Bilder je Sekunde. Schwach sind noch Menschen aus der Nähe und einzelne Lichter bei Nacht. **Leons Urteil steht aus** |
+| I [Modelle](../labor/modelle/ERGEBNIS.md) | Fertig: 22 Modelle und 18 Container-Gestaltungen im Aussehen der Look-Probe, langsamster Blick 73 Bilder je Sekunde. Schwach sind noch Menschen aus der Nähe und einzelne Lichter bei Nacht. **Leon: „insgesamt sah es schon echt gut aus“**, Mängel in [LOOK.md](LOOK.md), Abschnitt 5, behebt Auftrag L |
 | G Reedereien | 36 Reedereien mit Namen, Farben und Bildern, liegen bei Leon und warten auf seine Auswahl |
 
 ## Noch nichts Endgültiges

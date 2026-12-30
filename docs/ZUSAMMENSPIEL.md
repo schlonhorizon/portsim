@@ -118,4 +118,19 @@ Jede Kette besteht aus denselben fünf Bausteinen. Gibt es eine, die nicht hinei
 3. Kies erst direkt auf die Halde, dann auf eine zweite weiter hinten, und vorhersagen, welchen Weg das Spiel nimmt.
 4. Den Weg über die Linie ändern.
 
-Gebaut wird sie auf dem Baulabor nach Auftrag K, sobald der Verfahrenskatalog aus Auftrag J da ist.
+Gebaut wird sie auf dem Baulabor nach Auftrag K.
+
+### Testwerkzeug (Leon, 2026-12-30: direkt einplanen)
+
+Leon will in der Demo Dinge besser testen können. 💬 Umfang, eine Taste öffnet und schließt es:
+
+| Teil | Was es kann |
+|---|---|
+| **Fehler merken** | Eine Taste speichert Bild, Spielstand, die letzten Befehle und einen Satz von Leon in einen Ordner. Claude Code lädt genau diese Situation und sucht die Ursache |
+| **Situation herstellen** | Schiff rufen (Art, Ladung, Menge), Lkw rufen, Lager füllen oder leeren, Fahrzeuge geben und wegnehmen |
+| **Zeit** | anhalten, einen Schritt weiter, sehr schnell, Tageszeit setzen |
+| **Warum?** | Klick auf Fahrzeug, Kran oder Lager zeigt Auftrag, Weg, Wartegrund und weshalb dieser Weg gewählt wurde |
+| **Regler** | Werte wie Kameratempo und Vorrang der Wege beim Spielen ändern. Die gefundenen Werte lassen sich speichern |
+| **Szenen** | fertige Ausgangslagen per Klick laden, eigene speichern |
+
+**Regel:** Das Werkzeug nutzt dieselben Befehle wie das Spiel ([FUNDAMENT.md](FUNDAMENT.md)). Sonst lässt sich eine gemerkte Situation nicht genau nachspielen.

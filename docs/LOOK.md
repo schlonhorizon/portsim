@@ -42,3 +42,20 @@
 - **Kleine Ausbesserungen stören niemanden.** Sie passieren dort, wo gerade niemand fährt. Erst eine größere Baustelle sperrt eine Fläche. Weil Fahrzeuge ihren Platz vorher buchen, wäre sie für den Verkehr dasselbe wie ein parkendes Fahrzeug. Gehört zum Zweig Infrastruktur, nicht in die Demo.
 - **Lichtfarbe und Lampentyp trennen.** LED gibt es auch warm. Der Typ bestimmt Preis und Stromkosten, die Farbe ist reine Gestaltung.
 - **Spiegelungen:** Vermutliche Ursache ist, dass winzige helle Lampen in einem halb so großen Spiegelbild ohne Glättung landen. Mal trifft eine Welle den Punkt, mal nicht. Abhilfe: das Spiegelbild weichzeichnen und Lichter im Wasser zu senkrechten Streifen verlängern.
+
+## 5. Leons Urteil zu den Modellen aus Auftrag I (2026-12-30)
+
+**„Insgesamt sah es aber auch schon echt gut aus. Die Straßenabnutzung besonders.“**
+
+| Leons Beobachtung | Ursache (Claude, am Code geprüft) | Was passiert |
+|---|---|---|
+| Lampen an Land spiegeln sich im Wasser, obwohl ein Schiff davor liegt | Rechenfehler in `shader/wasser.gdshader`, `freie_sicht`: Geprüft wird die Höhe des Strahls dort, wo er das Schiff **verlässt**. Entscheidend ist, wo er **eintritt** (`rein` statt `raus`). Nachgerechnet am Feeder: Von den verdeckten Strahlen eines Lichtmasts gelten 57 % als frei, bei Kranlampen in 60 m Höhe am großen Schiff 75 %. Dazu zählen nur Schiffe als Hindernis, Containerstapel, Gebäude und Krane nicht | Auftrag L |
+| WASD wird langsamer, je näher man heranzoomt. „Das finde ich nicht gut“ | Das Tempo ist der Abstand mal 0,9. Bei 13 m Abstand sind das 12 m je Sekunde, bei 130 m 117. Im Spiel (`spiel/godot/Kamera.cs`) ist es fast dieselbe Formel | gilt für alle künftigen Demos, siehe unten |
+| Die Krane wirken „plain“. Leon kann nicht einschätzen, ob sie in echt so aussehen | Große glatte Flächen sind echt. Es fehlt, was sie in echt gliedert, siehe unten | Auftrag L |
+| Taste C hat nichts geändert | Sie wirkt nur in den 13 Einzelansichten, nicht in den ersten 8 Szenen. Dort passiert nichts, auch keine Meldung | Auftrag L |
+
+**Kameratempo, 💬 Vorschlag:** Es sinkt beim Heranzoomen nicht mehr unter einen festen Wert, Start 40 m je Sekunde, dazu ein Regler. Den richtigen Wert findet Leon mit dem Testwerkzeug ([ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md), Abschnitt 4). Überall gleich schnell wäre schlecht: Was in der Übersicht passt, ist am Boden unbrauchbar schnell.
+
+**Was echten Kranen Struktur gibt, 💬 Vorschlag:** Blechstöße und Schweißnähte an den Kästen, Versteifungen und Luken, Treppenturm oder Aufzug am Bein, Podeste, Kabelbahnen, Schaltschränke, Scheinwerferreihen, große Krannummer und Traglastschild, dazu ausgeblichener Lack, Rostfahnen und Schmutz an den Fahrwerken. Das meiste ist Oberfläche und kostet kaum Dreiecke.
+
+**Farben je Terminal (Leon, vorgemerkt):** Farben von Radladern, Zugmaschinen und anderen Fahrzeugen anpassen, zentral in den Einstellungen des Terminals, damit jedes Terminal eigene Farben hat. 💬 Dazu: eine Hauptfarbe und eine Zweitfarbe je Terminal, neue Fahrzeuge übernehmen sie von selbst, ein einzelnes Gerät darf abweichen. Fahrzeuge der Kunden behalten ihre. Die Modelle können das schon, die Grundfarbe ist einstellbar.

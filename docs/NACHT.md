@@ -1,6 +1,6 @@
 # Aufträge vom 2026-12-30
 
-Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D sowie H bis K laufen in Claude Code, E bis G sind für ChatGPT und Antigravity. **Freigegeben ist jeder erst, wenn Leon ihn selbst startet.** Etappe 5 in `spiel/` wird nicht weitergebaut, bis Leon das Ergebnis von Auftrag A gesehen hat. Grund und Regeln stehen in [BAUEN.md](BAUEN.md).
+Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D sowie H bis L laufen in Claude Code, E bis G sind für ChatGPT und Antigravity. **Freigegeben ist jeder erst, wenn Leon ihn selbst startet.** Etappe 5 in `spiel/` wird nicht weitergebaut, bis Leon das Ergebnis von Auftrag A gesehen hat. Grund und Regeln stehen in [BAUEN.md](BAUEN.md).
 
 | Auftrag | Ergebnis | Ordner |
 |---|---|---|
@@ -14,6 +14,7 @@ Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D sowie H bis K l
 | I Modelle im Look der Probe | Ablauf aus E mit dem Aussehen aus D | `labor/modelle/` |
 | J Verfahrenskatalog | alle Frachtketten in einem gemeinsamen System | `docs/VERFAHREN.md`, `docs/BAUMENUE.md` |
 | K Baulabor, zweite Runde | Leons Mängel behoben | `labor/bauen/` |
+| L Modelle, zweite Runde | Leons Mängel behoben, dazu der Portalhubwagen | `labor/modelle/` |
 | G Reedereien (ChatGPT) | erfundene Firmen zur Auswahl | keiner, bleibt im Chat |
 
 ## Regeln für alle
@@ -184,6 +185,21 @@ Leons Mängel aus [BAUEN.md](BAUEN.md), Abschnitt 9, beheben. Ordner `labor/baue
 6. **Wenderadius der Krane** nach Abschnitt 9, dazu die Reichweite als zweite, dünnere Linie.
 
 **Abnahme** wie in BAUEN.md, Abschnitt 8. Dazu Leons fünf Situationen nachstellen: Straße neben einer Kreuzung abreißen, eine Kreuzung abreißen, Straße an einen Parkplatz, Straße an eine Lagergasse, vier Straßen auf engem Raum. **Vor der Bildabnahme selbst nach Fehlern suchen,** wie jemand, der das Spiel zum ersten Mal öffnet: überall hinklicken, nicht nur in den vorbereiteten Szenen.
+
+## L Modelle, zweite Runde
+
+Leons Mängel aus [LOOK.md](LOOK.md), Abschnitt 5, beheben. Ordner `labor/modelle/`, auf I aufbauen. In dieser Reihenfolge:
+
+1. **Spiegelungen:** Eine Lampe spiegelt sich nur, wenn der Weg vom Wasser zur Lampe frei ist. Der Fehler in `freie_sicht` ist in LOOK.md beschrieben. Schiffe nicht als einen Kasten mit einer Höhe behandeln, der Bug ist niedriger als die Ladung. Auch Containerstapel, Gebäude und Kranbeine verdecken. Der Weg muss mit mehreren hundert Lampen und wechselnden Schiffen klarkommen, denn so wird es im Spiel. **Nachweis:** für mindestens 1.000 zufällige Paare aus Wasserpunkt und Lampe das Ergebnis mit einem echten Strahltest gegen die Szene vergleichen. Dazu der Flackertest aus I, der Wert darf nicht schlechter werden.
+2. **Licht bei Nacht:** Lampen leuchten nicht durch Container. Der Boden neben Lichtmasten brennt nicht aus, Farben bleiben erkennbar. Keine harte Kante am Lichtfleck.
+3. **Krane:** alle drei Brücken und der Mobilkran bekommen, was echten Kranen Struktur gibt (Liste in LOOK.md). Vorher Fotos echter Krane aus der Nähe ansehen und je Kran festhalten, was dort zu sehen ist und hier fehlt. Das meiste über Oberfläche und Relief lösen. In der Nahstufe sind dafür bis 80.000 Dreiecke erlaubt, denn Krane gibt es wenige. Mittel und Fern bleiben. Der Zustand geht über einen Regler von neu bis alt, wie beim Boden.
+4. **Portalhubwagen** neu bauen, 3-hoch und 4-hoch, nach `labor/steckbriefe/portalhubwagen.json`. Die nächste Demo braucht ihn. Mit Fahrer, beweglichem Greifrahmen und lenkbaren Rädern.
+5. **Abgleich mit Auftrag F:** Zugmaschine, Radlader und Kipper nach MODELLE.md, Abschnitt 5.
+6. **Farben:** Haupt- und Zweitfarbe je Fahrzeug, auf einmal für alle Geräte eines Terminals änderbar. Taste C wirkt überall, in den Szenen auf alle Geräte des Terminals, und zeigt die Farbe an.
+7. **Kamera:** Tempo beim Heranzoomen nicht unter 40 m je Sekunde. Ein Regler in der Hilfe ändert den Wert.
+8. **Name des Feeders:** „X-PORT“ ist zu nah an einer echten Reederei. Schriftzug weglassen, bis Leon einen Namen gewählt hat.
+
+Menschen gehören **nicht** dazu, die bekommen einen eigenen Auftrag. **Abnahme** wie in I, bei den Kranen zusätzlich neben Fotos echter Krane beurteilt. Fremde Fotos nicht ins Repo legen. Fertige Fassung wieder nach `G:\Coding Workspace\Portsim\labor-modelle\`.
 
 ## Hinweis zur Auswertung
 
