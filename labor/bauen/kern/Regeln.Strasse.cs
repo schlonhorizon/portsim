@@ -15,6 +15,10 @@ public static partial class Regeln
     {
         var z = l.Z;
         if (!Enum.IsDefined(typ)) return l.Nein("Diese Straßenart gibt es nicht.");
+        // Ein Ende dicht an einer Einfahrt rastet auf ihre Mitte
+        Tor? torVon = AmTor(z, form.Von), torNach = AmTor(z, form.Nach);
+        if (torVon is { } tv) form = form with { Von = tv.Ort };
+        if (torNach is { } tn) form = form with { Nach = tn.Ort };
         if (form.Gerade) form = Bogen.Strecke(form.Von, form.Nach);
         if (form.Von.Bis(form.Nach) < 2_000) return l.Nein("Die Straße ist kürzer als 2 m. Zieh sie etwas weiter.", form.Nach);
         int halb = Stueck.Breite(typ) / 2;
@@ -137,6 +141,18 @@ public static partial class Regeln
 
         foreach (int id in neue)
             if (!Standfest(l, z2, z2.Stuecke[id], true)) return null;
+        // An einer Einfahrt muss die Straße einigermaßen gerade ankommen, sonst passt kein Übergang dazwischen
+        foreach (int id in neue)
+        {
+            var s = z2.Stuecke[id];
+            foreach (int k in new[] { s.Von, s.Nach })
+            {
+                if (z2.AnKnoten(k).Count != 1 || Inhalt.TorBei(z2, z2.Knoten[k].Ort) is not { } tor) continue;
+                if (Inhalt.Weg(s, k).Mal(tor.Hinaus) * 2 < 100_000L * Rechteck.Eins)
+                    return l.Nein($"Die Straße kommt zu flach an die Einfahrt von {z2.Name(tor.Werk)}. Führ sie gerader darauf zu, höchstens 60° schräg.", tor.Ort, tor.Werk);
+                l.Anschluesse.Add(tor.Ort);
+            }
+        }
         if (!Koerperfrei(l, z2, neue) || !Ueberlagert(l, z2, neue)) return null;
 
         for (int i = 0; i < folge.Count; i++)
@@ -146,6 +162,15 @@ public static partial class Regeln
         var fehlt = neue.SelectMany(id => Maengel(l.Karte, z2, id)).Distinct().ToList();
         if (fehlt.Count > 0) l.Hinweis += "\nWird gebaut, aber: " + string.Join(" ", fehlt);
         return z2;
+    }
+
+    /// <summary>Die Einfahrt, an der ein Straßenende einrastet: Es liegt innerhalb ihrer halben Breite, und dort ist noch kein Knoten.</summary>
+    private static Tor? AmTor(Zustand z, P p)
+    {
+        if (Inhalt.TorBei(z, p, 8_000) is not { } tor || tor.Ort.Bis(p) > tor.Breite / 2 + 1_000) return null;
+        foreach (var k in z.Knoten.Values)
+            if (k.Ort.Bis(p) < Knotenfang && k.Ort.Bis(tor.Ort) > Inhalt.Torfang) return null;
+        return tor;
     }
 
     private static P[] Abtasten(Bogen form, int schritt, int hoechstens)
@@ -177,6 +202,20 @@ public static partial class Regeln
             }
         }
         return true;
+    }
+
+    /// <summary>Die erste Stelle, an der die Linie enger ist als dieser Halbmesser, oder null.</summary>
+    private static P? Engstelle(P[] pts, int radius)
+    {
+        int weit = Math.Max(1, (pts.Length - 1) / 40);
+        for (int i = weit; i + weit < pts.Length; i++)
+        {
+            P a = pts[i - weit], b = pts[i], c = pts[i + weit];
+            long kreuz = Math.Abs((b - a).Kreuz(c - b));
+            if (kreuz == 0) continue;
+            if ((Int128)a.Bis(b) * b.Bis(c) * a.Bis(c) / (2 * kreuz) < radius) return b;
+        }
+        return null;
     }
 
     /// <summary>Wo ein Ende der neuen Straße anschließt: an einem Knoten, mitten auf einem Stück oder nirgends.</summary>

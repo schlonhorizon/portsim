@@ -6,18 +6,20 @@ using System.Linq;
 namespace Portsim.Labor.Bauen.Pruefung;
 
 /// <summary>
-/// Aufruf: Pruefung alles | nebenbei [Läufe] [Schritte] [Startwert] | formen | szenen
+/// Aufruf: Pruefung alles | nebenbei [Läufe] [Schritte] [Startwert] | flaechen [Netze] [Startwert] | formen | szenen
 /// „nebenbei“ ist die Abnahme aus docs/BAUEN.md, Abschnitt 8, Punkt 1: tausende zufällige Eingriffe, und nichts, was nicht angefasst wurde, darf sich ändern.
 /// </summary>
 public static class Programm
 {
     public static int Main(string[] a)
     {
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
         string teil = a.Length > 0 ? a[0] : "alles";
         int fehler = 0;
         var uhr = Stopwatch.StartNew();
         if (teil is "alles" or "nebenbei")
             fehler += Nebenbei.Laufe(a.Length > 1 ? int.Parse(a[1]) : 40, a.Length > 2 ? int.Parse(a[2]) : 300, a.Length > 3 ? int.Parse(a[3]) : 1);
+        if (teil is "alles" or "flaechen") fehler += Flaechen.Laufe(teil == "flaechen" && a.Length > 1 ? int.Parse(a[1]) : 3000, teil == "flaechen" && a.Length > 2 ? int.Parse(a[2]) : 1);
         if (teil is "alles" or "formen") fehler += Formen.Laufe();
         if (teil is "alles" or "szenen") fehler += Szenen.Laufe();
         Console.WriteLine(fehler == 0 ? $"\nAlles in Ordnung ({uhr.Elapsed.TotalSeconds:0.0} s)." : $"\n{fehler} FEHLER ({uhr.Elapsed.TotalSeconds:0.0} s).");
@@ -74,7 +76,7 @@ internal static class Nebenbei
                     Gruende[Kurz(plan.Grund)] = Gruende.GetValueOrDefault(Kurz(plan.Grund)) + 1;
                     if (!ReferenceEquals(bau.Jetzt, davor)) Fehler("abgelehnt, aber der Zustand ist ein anderer");
                     if (plan.Grund.Length < 10) Fehler("abgelehnt ohne brauchbaren Grund");
-                    if (plan.Ort == null && b.Art is not (BefehlArt.Rueckgaengig or BefehlArt.Wiederholen or BefehlArt.Abreissen or BefehlArt.Verschieben or BefehlArt.StrasseTyp or BefehlArt.KranSetzen or BefehlArt.KranVersetzen))
+                    if (plan.Ort == null && b.Art is not (BefehlArt.Rueckgaengig or BefehlArt.Wiederholen or BefehlArt.Abreissen or BefehlArt.Verschieben or BefehlArt.StrasseTyp or BefehlArt.KranSetzen or BefehlArt.KranVersetzen or BefehlArt.ZweckSetzen or BefehlArt.EinfahrtSetzen or BefehlArt.EinfahrtEntfernen))
                         Fehler($"abgelehnt ohne Ort: {plan.Grund}");
                     continue;
                 }
@@ -86,6 +88,8 @@ internal static class Nebenbei
                 // Regel 1 und 2: Nur das Angefasste ändert sich, nichts entsteht ungefragt
                 foreach (string was in Unberuehrt(plan)) Fehler(was);
                 foreach (string was in BodenGleich(karte, plan, z, ref hoehenproben)) Fehler(was);
+                // Dasselbe an den Flächen: Belag ändert sich nur dort, wo die Vorschau es gezeigt hat
+                foreach (string was in Flaechen.Pruefe(plan, z)) Fehler(was);
                 // Regel 3: Alles Sichtbare lässt sich treffen
                 foreach (int id in plan.Neu)
                     if (bau.Jetzt.Finde(id) is not Knoten && !Treffbar(bau.Jetzt, id)) Fehler($"{bau.Jetzt.Name(id)} lässt sich nirgends anklicken");
@@ -96,7 +100,7 @@ internal static class Nebenbei
                 bau.Gib(Befehl.Vor());
                 if (!ReferenceEquals(bau.Jetzt, danach)) Fehler("Wiederholen stellt nicht den Zustand danach her");
                 // Regel 9: Abreißen stellt den Zustand davor genau wieder her
-                if (b.Art is BefehlArt.KaiBauen or BefehlArt.TerminalBauen or BefehlArt.RechteckBauen or BefehlArt.KranSetzen or BefehlArt.StrasseBauen)
+                if (b.Art is BefehlArt.KaiBauen or BefehlArt.TerminalBauen or BefehlArt.RechteckBauen or BefehlArt.KranSetzen or BefehlArt.StrasseBauen or BefehlArt.StreifenBauen or BefehlArt.AbstellflaecheBauen)
                 {
                     var probe = danach;
                     foreach (int id in plan.Neu.Where(id => danach.Finde(id) is not Knoten).OrderByDescending(id => id))
@@ -158,7 +162,7 @@ internal static class Nebenbei
                                 if (nach.Knoten[k].Ort.Bis(alt.Form.Bei(k == t.Von ? t.T0 : t.T1)) > 60) yield return $"Knoten {k} liegt nicht auf der alten Linie";
                 }
                 break;
-            case BefehlArt.KaiBauen or BefehlArt.TerminalBauen or BefehlArt.RechteckBauen or BefehlArt.KranSetzen:
+            case BefehlArt.KaiBauen or BefehlArt.TerminalBauen or BefehlArt.RechteckBauen or BefehlArt.KranSetzen or BefehlArt.StreifenBauen or BefehlArt.AbstellflaecheBauen:
                 if (plan.Neu.Count != 1 || plan.Geaendert.Count != 0 || plan.Weg.Count != 0)
                     yield return $"Bauen hat mehr geändert als das Neue: neu {string.Join(",", plan.Neu)}, anders {string.Join(",", plan.Geaendert)}, weg {string.Join(",", plan.Weg)}";
                 break;
@@ -262,8 +266,35 @@ internal static class Nebenbei
         foreach (var r in z.Rechtecke.Values)
             foreach (P p in r.Ecken)
                 if (!boden.Eben(p)) { yield return $"{z.Name(r.Id)} steht bei {p} nicht auf ebenem Boden"; break; }
+        foreach (var r in z.Rechtecke.Values)
+        {
+            if (r.Art != Rechteckart.Parkplatz && (r.Einfahrten.Length > 0 || r.Zweck != Parkzweck.Zugmaschinen)) yield return $"{z.Name(r.Id)} hat Einfahrten oder einen Zweck, ist aber kein Parkplatz";
+            if (Inhalt.Teile(r).Mangel.Length > 0) yield return $"{z.Name(r.Id)} steht, obwohl nichts hineinpasst";
+            int breit = Inhalt.Platz(r.Zweck).Tor;
+            foreach (var e in r.Einfahrten)
+                if (e.Seite is < 0 or > 3 || e.Stelle < breit / 2 || e.Stelle > r.Seitenlaenge(e.Seite) - breit / 2) yield return $"{z.Name(r.Id)} hat eine Einfahrt über der Ecke";
+            // Jede Einfahrt liegt genau auf dem Rand und zeigt nach außen
+            foreach (var tor in Inhalt.Tore(r))
+            {
+                if (Zahl.AbstandZumRand(r.Ecken, tor.Ort) > 5) yield return $"Eine Einfahrt von {z.Name(r.Id)} liegt nicht auf dem Rand";
+                if (Zahl.Enthaelt(r.Ecken, tor.Ort + tor.Hinaus.Auf(2_000))) yield return $"Eine Einfahrt von {z.Name(r.Id)} zeigt nach innen";
+            }
+        }
+        foreach (var f in z.Stellflaechen.Values)
+        {
+            var bild = Inhalt.Teile(f);
+            if (bild.Mangel.Length > 0 || bild.Plaetze.Count == 0) { yield return $"{z.Name(f.Id)} steht ohne einen Stellplatz"; continue; }
+            // Jeder Stellplatz liegt in den Umrissen
+            foreach (var platz in bild.Plaetze)
+            {
+                P m = new((int)(((long)platz[0].X + platz[1].X + platz[2].X + platz[3].X) / 4), (int)(((long)platz[0].Y + platz[1].Y + platz[2].Y + platz[3].Y) / 4));
+                if (!Zahl.Enthaelt(bild.Umriss, m)) { yield return $"Ein Stellplatz von {z.Name(f.Id)} liegt bei {m} außerhalb der Umrisse"; break; }
+            }
+            foreach (P p in bild.Umriss)
+                if (boden.Hoehe(p) < Mass.Trocken) { yield return $"{z.Name(f.Id)} liegt bei {p} im Wasser"; break; }
+        }
         // Nichts steht ineinander
-        var koerper = z.Alle().Where(w => w is Rechteck or Kran or Stueck).Select(w => (w, Inhalt.Koerper(z, w))).ToList();
+        var koerper = z.Alle().Where(w => w is Rechteck or Kran or Stueck or Stellflaeche).Select(w => (w, Inhalt.Koerper(z, w))).ToList();
         for (int i = 0; i < koerper.Count; i++)
             for (int j = i + 1; j < koerper.Count; j++)
             {
@@ -304,6 +335,9 @@ internal static class Nebenbei
                 return !sichtbar;
             case Rechteck r:
                 for (int i = 1; i < 6; i++) for (int j = 1; j < 6; j++) punkte.Add(r.Ort(r.Laenge * i / 6, r.Tiefe * j / 6));
+                break;
+            case Stellflaeche f:
+                foreach (var platz in Inhalt.Teile(f).Plaetze) punkte.Add(new P((int)(((long)platz[0].X + platz[2].X) / 2), (int)(((long)platz[0].Y + platz[2].Y) / 2)));
                 break;
             case Kran k:
                 punkte.Add(Inhalt.Kranmitte(Inhalt.Abschnitte(z.Kais[k.Kai])[k.Abschnitt], k.Stelle));
@@ -349,6 +383,17 @@ internal static class Nebenbei
         var alle = jetzt.Alle().Where(w => w is not Knoten).ToList();
         if (wahl < 30)
         {
+            var tore = jetzt.Rechtecke.Values.SelectMany(r => Inhalt.Tore(r)).ToList();
+            if (tore.Count > 0 && z.Jeder(4))
+            {
+                // Eine Straße von einer Einfahrt weg: gerade hinaus, schräg oder auch einmal viel zu flach
+                var tor = z.Aus(tore);
+                P start = tor.Ort + new P(z.Von(-4_000, 4_000), z.Von(-4_000, 4_000));
+                P hin = tor.Hinaus.Auf(z.Von(8_000, 90_000)) + tor.Hinaus.Links.Auf(z.Jeder(3) ? 0 : z.Von(-80_000, 80_000));
+                P ziel = z.Jeder(4) ? Strassenpunkt(z, karte, jetzt) : tor.Ort + hin;
+                var art = (Strassentyp)z.Von(1, 3);
+                return z.Jeder(2) ? Befehl.Strasse(art, Bogen.Strecke(ziel, start)) : Befehl.Strasse(art, Bogen.Strecke(start, ziel));
+            }
             P a = Strassenpunkt(z, karte, jetzt), b = z.Jeder(3) ? Strassenpunkt(z, karte, jetzt) : a + new P(z.Von(-180_000, 180_000), z.Von(-180_000, 180_000));
             var typ = (Strassentyp)z.Von(1, 3);
             if (z.Jeder(2)) return Befehl.Strasse(typ, Bogen.Strecke(a, b));
@@ -385,16 +430,68 @@ internal static class Nebenbei
             if (z.Jeder(10)) (punkte[0], punkte[^1]) = (punkte[^1], punkte[0]);
             return Befehl.Terminal(punkte);
         }
-        if (wahl < 62)
+        if (wahl < 54)
         {
             P m = z.Jeder(6) ? Irgendwo(z, karte, false) : Nah(z, karte, z.Bis(15));
-            return Befehl.Rechteck((Rechteckart)z.Von(1, 3), m, new P(z.Von(-1000, 1000), z.Von(-1000, 1000)), z.Von(2_000, 160_000), z.Von(2_000, 110_000));
+            var art = (Rechteckart)z.Von(1, 3);
+            if (art == Rechteckart.Parkplatz && !z.Jeder(4)) return Befehl.Parkplatz((Parkzweck)z.Von(1, 3), m, new P(z.Von(-1000, 1000), z.Von(-1000, 1000)), z.Von(20_000, 160_000), z.Von(15_000, 110_000));
+            return Befehl.Rechteck(art, m, new P(z.Von(-1000, 1000), z.Von(-1000, 1000)), z.Von(2_000, 160_000), z.Von(2_000, 110_000));
+        }
+        if (wahl < 58)
+        {
+            // Parkstreifen: meist an einer Straße entlang, auf einer der beiden Seiten
+            var zweck = (Parkzweck)z.Von(1, 3);
+            if (jetzt.Stuecke.Count > 0 && !z.Jeder(5))
+            {
+                var s = z.Aus(jetzt.Stuecke.Values.ToList());
+                int t0 = z.Von(s.T0, s.T1), t1 = z.Von(s.T0, s.T1);
+                if (t0 > t1) (t0, t1) = (t1, t0);
+                int abstand = (s.Halbe + Inhalt.Streifenluft + (z.Jeder(6) ? z.Von(-3_000, 3_000) : 0)) * (z.Jeder(2) ? 1 : -1);
+                return Befehl.Streifen(zweck, s.Form.Ausschnitt(t0, t1), abstand);
+            }
+            P a = Nah(z, karte, z.Bis(15)), b = a + new P(z.Von(-120_000, 120_000), z.Von(-120_000, 120_000));
+            return Befehl.Streifen(zweck, z.Jeder(2) ? Bogen.Strecke(a, b) : new Bogen(a, new P((a.X + b.X) / 2 + z.Von(-50_000, 50_000), (a.Y + b.Y) / 2 + z.Von(-50_000, 50_000)), b, false), z.Von(-12_000, 12_000));
+        }
+        if (wahl < 62)
+        {
+            // Abstellfläche mit beliebigen Ecken, auch eingebuchtet
+            P m = z.Jeder(6) ? Irgendwo(z, karte, false) : Nah(z, karte, z.Bis(15));
+            int ecken = z.Von(3, 8), dreh = z.Bis(360);
+            var punkte = new List<P>();
+            for (int i = 0; i < ecken; i++)
+            {
+                long winkel = dreh + i * 360L / ecken;
+                int r = z.Von(6_000, 70_000);
+                punkte.Add(m + new P((int)(r * Cos(winkel) / 1000), (int)(r * Sin(winkel) / 1000)));
+            }
+            if (z.Jeder(12)) (punkte[0], punkte[^1]) = (punkte[^1], punkte[0]);
+            if (z.Jeder(3)) punkte.Reverse();
+            return Befehl.Abstellflaeche((Parkzweck)z.Von(1, 3), punkte);
         }
         if (wahl < 68 && jetzt.Kais.Count > 0)
         {
             var kai = z.Aus(jetzt.Kais.Values.ToList());
             int abschnitt = z.Bis(kai.Punkte.Length - 1), lang = kai.Punkte[abschnitt].Bis(kai.Punkte[abschnitt + 1]);
             return Befehl.Kran((Kranart)z.Von(1, 2), kai.Id, abschnitt, z.Von(-3_000, lang + 3_000));
+        }
+        if (wahl < 71)
+        {
+            // Zweck ändern und Einfahrten setzen oder wegnehmen
+            var plaetze = jetzt.Rechtecke.Values.Where(r => r.Art == Rechteckart.Parkplatz).ToList();
+            var stell = jetzt.Stellflaechen.Values.ToList();
+            if (z.Jeder(4) && plaetze.Count + stell.Count > 0)
+                return Befehl.Zweck(plaetze.Count > 0 && (stell.Count == 0 || z.Jeder(2)) ? z.Aus(plaetze).Id : z.Aus(stell).Id, (Parkzweck)z.Von(1, 3));
+            if (plaetze.Count > 0)
+            {
+                var r = z.Aus(plaetze);
+                if (r.Einfahrten.Length > 0 && z.Jeder(3))
+                {
+                    var e = z.Aus(r.Einfahrten.ToList());
+                    return Befehl.OhneEinfahrt(r.Id, e.Seite, z.Jeder(8) ? e.Stelle + 1 : e.Stelle);
+                }
+                int seite = z.Jeder(20) ? z.Von(-1, 5) : z.Bis(4);
+                return Befehl.Einfahrt(r.Id, seite, z.Von(-2_000, r.Seitenlaenge(seite & 3) + 2_000));
+            }
         }
         if (wahl < 78 && alle.Count > 0) return Befehl.Abreissen(z.Aus(alle).Id);
         if (wahl < 84 && alle.Count > 0)

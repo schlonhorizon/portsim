@@ -14,7 +14,7 @@ namespace Portsim.Labor.Bild;
 /// fenster B H · kamera X Y ABSTAND GIER NEIGUNG · zeit STUNDE · raster an|aus · neu · werkzeug NAME · option NAME WERT ·
 /// maus X Y · zeiger weg · klick [X Y] · fertig · zurueck · taste NAME · rueckgaengig · wiederholen · umbauen ART · abreissen ·
 /// bild NAME · still an|aus · merke NAME · differenz A B NAME · warte BILDER · ende · lade DATEI ·
-/// szene NAME · nah X Y ABSTAND GIER NEIGUNG · weit X Y ABSTAND GIER NEIGUNG · halte a|c|d · vorschau
+/// umwidmen zug|lkw|autos · szene NAME · nah X Y ABSTAND GIER NEIGUNG · weit X Y ABSTAND GIER NEIGUNG · halte a|c|d · vorschau
 /// echt maus X Y · echt klick · echt rechts · echt taste NAME: echte Maus- und Tastenereignisse statt direkter Aufrufe
 /// „halte“ legt das Werkzeug weg und nimmt die Szene zweimal auf: von oben ohne Oberfläche für den Vergleich, aus der Nähe als Bild.
 /// „merke“ hält das Bild ohne Oberfläche fest, „differenz“ legt ein Bild ab, in dem jeder veränderte Bildpunkt grell ist, und nennt ihre Zahl.
@@ -207,6 +207,9 @@ public partial class Skript : Node
                 werkzeug.AendereTyp(werkzeug.Gewaehlt, w[1] switch { "einbahn" => Strassentyp.Einbahn, "vier" => Strassentyp.VierSpuren, _ => Strassentyp.ZweiSpuren });
                 return true;
             case "abreissen": werkzeug.ReisseAb(werkzeug.Gewaehlt); return true;
+            case "umwidmen":
+                werkzeug.AendereZweck(werkzeug.Gewaehlt, w[1] switch { "lkw" => Parkzweck.Lkw, "autos" => Parkzweck.Autos, _ => Parkzweck.Zugmaschinen });
+                return true;
             case "merke":
                 _merke = w[1];
                 _haupt.Oberflaeche.Sichtbar = false;

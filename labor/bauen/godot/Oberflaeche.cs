@@ -18,6 +18,9 @@ public partial class Oberflaeche : CanvasLayer
     private readonly Dictionary<Werkzeugart, Button> _werkzeuge = new();
     private readonly Dictionary<Strassenform, Button> _formen = new();
     private readonly Dictionary<Strassentyp, Button> _typen = new();
+    private readonly Dictionary<Werkzeugart, Button> _parkformen = new();
+    private readonly Dictionary<Parkzweck, Button> _zwecke = new();
+    private Control _parken = null!;
     private Control _wurzel = null!, _strasse = null!, _kai = null!, _auskunft = null!, _hilfe = null!, _zeigerbild = null!;
     private VBoxContainer _auskunftInhalt = null!;
     private Label _anleitung = null!, _amZeiger = null!, _meldung = null!;
@@ -121,15 +124,30 @@ public partial class Oberflaeche : CanvasLayer
         _kai = Mittig(Feld(kai));
         unten.AddChild(_kai);
 
+        var parken = new HBoxContainer();
+        parken.AddThemeConstantOverride("separation", 6);
+        parken.AddChild(Text("Art"));
+        foreach (var (art, name, hinweis) in new[]
+                 {
+                     (Werkzeugart.Parkstreifen, "Parkstreifen", "Stellplätze an einer Straße entlangziehen"), (Werkzeugart.Abstellflaeche, "Abstellfläche", "Freie Fläche mit beliebigen Ecken"),
+                     (Werkzeugart.Parkplatz, "Großer Parkplatz", "Rechteck mit Umfahrt und eigenen Einfahrten"), (Werkzeugart.Einfahrt, "Einfahrt", "Einfahrt an den Rand eines großen Parkplatzes setzen oder wegnehmen"),
+                 })
+            parken.AddChild(_parkformen[art] = Knopf(name, () => Werkzeug.Waehle(art), hinweis + " · C wechselt die Art"));
+        parken.AddChild(Text("    Für"));
+        foreach (var (zweck, name) in new[] { (Parkzweck.Zugmaschinen, "Zugmaschinen"), (Parkzweck.Lkw, "Wartende Lkw"), (Parkzweck.Autos, "Autos") })
+            parken.AddChild(_zwecke[zweck] = Knopf(name, () => Werkzeug.Setze(zweck), "Tab wechselt den Zweck"));
+        _parken = Mittig(Feld(parken));
+        unten.AddChild(_parken);
+
         var leiste = new HBoxContainer();
         leiste.AddThemeConstantOverride("separation", 6);
         foreach (var (art, name) in new[]
                  {
                      (Werkzeugart.Auswahl, "1  Auswahl"), (Werkzeugart.Strasse, "2  Straße"), (Werkzeugart.Kai, "3  Kaimauer"), (Werkzeugart.Terminal, "4  Terminal"),
-                     (Werkzeugart.Lager, "5  Containerlager"), (Werkzeugart.Halde, "6  Halde"), (Werkzeugart.Parkplatz, "7  Parkplatz"),
+                     (Werkzeugart.Lager, "5  Containerlager"), (Werkzeugart.Halde, "6  Halde"), (Werkzeugart.Parkplatz, "7  Parken"),
                      (Werkzeugart.Mobilkran, "8  Mobilkran"), (Werkzeugart.Greiferkran, "9  Greiferkran"), (Werkzeugart.Verschieben, "V  Verschieben"), (Werkzeugart.Abreissen, "X  Abreißen"),
                  })
-            leiste.AddChild(_werkzeuge[art] = Knopf(name, () => Werkzeug.Waehle(art)));
+            leiste.AddChild(_werkzeuge[art] = Knopf(name, () => Werkzeug.Waehle(art == Werkzeugart.Parkplatz ? Werkzeug.Parkform : art)));
         unten.AddChild(Mittig(Feld(leiste)));
 
         // Rechts: Auskunft zum gewählten Bauwerk
@@ -193,10 +211,14 @@ public partial class Oberflaeche : CanvasLayer
             "  Straße: C wechselt Gerade, Bogen, Freie Kurve. Tab wechselt die Art.\n" +
             "  Kaimauer: Ecken klicken, Klick auf den letzten Punkt oder Eingabe baut. Tab wechselt die Landseite.\n" +
             "  Terminal: Ecken klicken, Klick auf die erste Ecke oder Eingabe baut.\n" +
-            "  Lager, Halde, Parkplatz: zwei Klicks für die Vorderkante in beliebigem Winkel, ein Klick für die Tiefe.\n" +
+            "  Lager, Halde: zwei Klicks für die Vorderkante in beliebigem Winkel, ein Klick für die Tiefe.\n" +
+            "  Parkplatz: C wechselt Parkstreifen, Abstellfläche, Großer Parkplatz, Einfahrt. Tab wechselt, wer dort steht.\n" +
+            "  Parkstreifen: Klick an einer Straße, Klick am Ende. Abstellfläche: Ecken klicken wie beim Terminal.\n" +
+            "  Straßen rasten an den Einfahrten von Lagern und großen Parkplätzen ein. Beim Straßenbau sind sie hell markiert.\n" +
+            "  Krane: Der Kreis ist der Wendekreis, grün frei, gelb überschnitten. Die dünne Linie ist die Reichweite.\n" +
             "  Verschieben: Klick nimmt auf, Klick setzt ab. Komma und Punkt drehen eine Fläche.\n" +
             "  Ein Lager an der hinteren oder rechten Kante gefasst wird größer oder kleiner, was steht, bleibt stehen.\n" +
-            "  Abreißen: Klick auf das rot markierte Bauwerk. Entf reißt das gewählte ab.\n" +
+            "  Abreißen: Rot ist genau das, was nach dem Klick fehlt. Entf reißt das gewählte ab.\n" +
             "  Eine Kreuzung geht mit allen Straßenstücken, die an ihr enden.\n\n" +
             "Sonst\n" +
             "  Strg+Z zurück, Strg+Y wiederholen     G Raster     L Tageszeit     B Beispielcontainer     F11 Vollbild     F1 diese Hilfe", 15);
@@ -255,7 +277,10 @@ public partial class Oberflaeche : CanvasLayer
             BefehlArt.StrasseTyp => "Jetzt " + plan.Hinweis,
             BefehlArt.KaiBauen => "Kaimauer gebaut" + dazu,
             BefehlArt.TerminalBauen => "Terminalfläche gebaut" + dazu,
-            BefehlArt.RechteckBauen or BefehlArt.KranSetzen => (plan.Neu.Count > 0 ? plan.Danach!.Name(plan.Neu[0]) : "Bauwerk") + " gebaut" + dazu,
+            BefehlArt.ZweckSetzen => plan.Danach!.Name(plan.Befehl.Wert) + " ist jetzt für " + Stellflaeche.Name((Parkzweck)plan.Befehl.Zahlen[0]) + dazu,
+            BefehlArt.EinfahrtSetzen => "Einfahrt gesetzt" + dazu,
+            BefehlArt.EinfahrtEntfernen => "Einfahrt weggenommen" + dazu,
+            BefehlArt.RechteckBauen or BefehlArt.KranSetzen or BefehlArt.StreifenBauen or BefehlArt.AbstellflaecheBauen => (plan.Neu.Count > 0 ? plan.Danach!.Name(plan.Neu[0]) : "Bauwerk") + " gebaut" + dazu,
             BefehlArt.StueckBiegen => "Straße gebogen" + dazu,
             BefehlArt.RechteckLegen => plan.Danach!.Name(plan.Befehl.Wert) + " jetzt" + dazu,
             BefehlArt.KranVersetzen => plan.Danach!.Name(plan.Befehl.Wert) + " versetzt" + dazu,
@@ -276,7 +301,10 @@ public partial class Oberflaeche : CanvasLayer
         {
             _stand = Werkzeug.Stand;
             _gezeigt = bau.Jetzt;
-            foreach (var (art, knopf) in _werkzeuge) Markiere(knopf, art == Werkzeug.Art);
+            foreach (var (art, knopf) in _werkzeuge) Markiere(knopf, art == Werkzeug.Art || (art == Werkzeugart.Parkplatz && Werkzeug.Parken(Werkzeug.Art)));
+            foreach (var (art, knopf) in _parkformen) Markiere(knopf, art == Werkzeug.Art);
+            foreach (var (zweck, knopf) in _zwecke) Markiere(knopf, zweck == Werkzeug.Zweck);
+            _parken.Visible = Werkzeug.Parken(Werkzeug.Art);
             foreach (var (form, knopf) in _formen) Markiere(knopf, form == Werkzeug.Form);
             foreach (var (typ, knopf) in _typen) Markiere(knopf, typ == Werkzeug.Typ);
             _strasse.Visible = Werkzeug.Art == Werkzeugart.Strasse;
@@ -344,8 +372,23 @@ public partial class Oberflaeche : CanvasLayer
             }
             _auskunftInhalt.AddChild(zeile);
         }
+        if (werk is Stellflaeche || werk is Rechteck { Art: Rechteckart.Parkplatz })
+        {
+            // Wer hier steht, lässt sich nachträglich ändern
+            var jetzt = werk is Stellflaeche f ? f.Zweck : ((Rechteck)werk).Zweck;
+            var zeile = new HBoxContainer();
+            zeile.AddThemeConstantOverride("separation", 6);
+            foreach (var (zweck, name) in new[] { (Parkzweck.Zugmaschinen, "Zugmaschinen"), (Parkzweck.Lkw, "Wartende Lkw"), (Parkzweck.Autos, "Autos") })
+            {
+                var knopf = Knopf(name, () => Werkzeug.AendereZweck(id, zweck), "Diesen Platz umwidmen");
+                Markiere(knopf, jetzt == zweck);
+                zeile.AddChild(knopf);
+            }
+            _auskunftInhalt.AddChild(zeile);
+        }
         var unten = new HBoxContainer();
         unten.AddThemeConstantOverride("separation", 6);
+        if (werk is Rechteck { Art: Rechteckart.Parkplatz }) unten.AddChild(Knopf("Einfahrt setzen", () => Werkzeug.Waehle(Werkzeugart.Einfahrt), "Dann auf den Rand zeigen"));
         unten.AddChild(Knopf("Abreißen", () => Werkzeug.ReisseAb(id), "Entf"));
         _auskunftInhalt.AddChild(unten);
         _auskunft.Size = Vector2.Zero;

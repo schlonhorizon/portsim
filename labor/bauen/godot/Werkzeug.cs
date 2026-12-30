@@ -6,7 +6,7 @@ using Portsim.Labor.Bauen;
 
 namespace Portsim.Labor.Bild;
 
-public enum Werkzeugart { Auswahl, Strasse, Kai, Terminal, Lager, Halde, Parkplatz, Mobilkran, Greiferkran, Verschieben, Abreissen }
+public enum Werkzeugart { Auswahl, Strasse, Kai, Terminal, Lager, Halde, Parkplatz, Mobilkran, Greiferkran, Verschieben, Abreissen, Parkstreifen, Abstellflaeche, Einfahrt }
 
 public enum Strassenform { Gerade, Bogen, Kurve }
 
@@ -24,6 +24,11 @@ public partial class Werkzeug : Node3D
     public Werkzeugart Art { get; private set; } = Werkzeugart.Auswahl;
     public Strassentyp Typ { get; private set; } = Strassentyp.ZweiSpuren;
     public Strassenform Form { get; private set; } = Strassenform.Gerade;
+    /// <summary>Wer auf dem nächsten Parkplatz steht.</summary>
+    public Parkzweck Zweck { get; private set; } = Parkzweck.Zugmaschinen;
+    /// <summary>Die Art von Parkplatz, die zuletzt gewählt war: Parkstreifen, Abstellfläche, großer Parkplatz oder Einfahrt.</summary>
+    public Werkzeugart Parkform { get; private set; } = Werkzeugart.Parkstreifen;
+    public static bool Parken(Werkzeugart art) => art is Werkzeugart.Parkstreifen or Werkzeugart.Abstellflaeche or Werkzeugart.Parkplatz or Werkzeugart.Einfahrt;
     /// <summary>Ohne Einrasten bauen. Auch solange Umschalt gedrückt ist.</summary>
     public bool Frei { get; set; }
     /// <summary>Das angeklickte Bauwerk oder 0.</summary>
@@ -67,6 +72,8 @@ public partial class Werkzeug : Node3D
     private int _drehung;
     /// <summary>Beim Aufnehmen einer Fläche: Ist sie an einer hinteren Kante gefasst, wird sie dort größer oder kleiner gezogen.</summary>
     private bool _ziehtLaenge, _ziehtTiefe;
+    /// <summary>Der Parkstreifen folgt dieser gezogenen Straße ab dieser Stelle ihrer Linie. 0 heißt: frei gezogen.</summary>
+    private (int Kurve, int T) _streifen, _streifenZeig;
     private Befehl? _befehl;
     private Plan? _plan;
     private (P Ort, double Bis)? _stoerung;
@@ -94,6 +101,10 @@ public partial class Werkzeug : Node3D
         ("linie", new Color(1f, 1f, 1f, 0.75f), 8, false),
         ("punkt", new Color(1f, 1f, 1f, 0.95f), 9, true),
         ("fang", new Color(1f, 0.92f, 0.30f, 1f), 9, true),
+        // Wendekreis eines Krans: grün, solange nichts darin steht, sonst gelb. Die Reichweite ist die dünne Linie
+        ("frei", new Color(0.30f, 0.95f, 0.40f, 0.95f), 8, false),
+        ("eng", new Color(1f, 0.84f, 0.12f, 0.95f), 8, false),
+        ("reich", new Color(0.78f, 0.90f, 1f, 0.85f), 8.5f, true),
         ("stoerung", new Color(1f, 0.15f, 0.08f, 1f), 9, true),
     ];
 
@@ -119,12 +130,14 @@ public partial class Werkzeug : Node3D
     public void Waehle(Werkzeugart art)
     {
         Art = art;
+        if (Parken(art)) Parkform = art;
         Brich();
         if (art != Werkzeugart.Auswahl) Gewaehlt = 0;
         Stand++;
     }
 
     public void Setze(Strassentyp typ) { Typ = typ; _schmutzig = true; Stand++; }
+    public void Setze(Parkzweck zweck) { Zweck = zweck; _schmutzig = true; Stand++; }
     public void Setze(Strassenform form) { Form = form; if (_punkte.Count > 1) _punkte.RemoveRange(1, _punkte.Count - 1); _schmutzig = true; Stand++; }
 
     /// <summary>Einstellungen aus dem Skript.</summary>
@@ -135,6 +148,7 @@ public partial class Werkzeug : Node3D
             case "typ": Setze(wert switch { "einbahn" => Strassentyp.Einbahn, "vier" => Strassentyp.VierSpuren, _ => Strassentyp.ZweiSpuren }); break;
             case "form": Setze(wert switch { "bogen" => Strassenform.Bogen, "kurve" => Strassenform.Kurve, _ => Strassenform.Gerade }); break;
             case "frei": Frei = wert == "an"; break;
+            case "zweck": Setze(wert switch { "lkw" => Parkzweck.Lkw, "autos" => Parkzweck.Autos, _ => Parkzweck.Zugmaschinen }); break;
             case "seite": _gewendet = wert == "wenden" ? !_gewendet : wert == "andere"; break;
             case "container": if (_haupt.Werke.Container != (wert == "an")) _haupt.Werke.SchalteContainer(); break;
             default: throw new ArgumentException("unbekannte Einstellung");
@@ -205,6 +219,7 @@ public partial class Werkzeug : Node3D
     private void Brich()
     {
         _punkte.Clear();
+        _streifen = _streifenZeig = default;
         _tangente = _bezug = null;
         _gewendet = false;
         _traegt = 0;
@@ -222,7 +237,11 @@ public partial class Werkzeug : Node3D
             case Key.Delete when Gewaehlt != 0: ReisseAb(Gewaehlt); break;
             case Key.Tab:
                 if (Art == Werkzeugart.Kai) { _gewendet = !_gewendet; _schmutzig = true; }
+                else if (Parken(Art)) Setze(Zweck switch { Parkzweck.Zugmaschinen => Parkzweck.Lkw, Parkzweck.Lkw => Parkzweck.Autos, _ => Parkzweck.Zugmaschinen });
                 else if (Art == Werkzeugart.Strasse) Setze(Typ switch { Strassentyp.Einbahn => Strassentyp.ZweiSpuren, Strassentyp.ZweiSpuren => Strassentyp.VierSpuren, _ => Strassentyp.Einbahn });
+                break;
+            case Key.C when Parken(Art):
+                Waehle(Art switch { Werkzeugart.Parkstreifen => Werkzeugart.Abstellflaeche, Werkzeugart.Abstellflaeche => Werkzeugart.Parkplatz, Werkzeugart.Parkplatz => Werkzeugart.Einfahrt, _ => Werkzeugart.Parkstreifen });
                 break;
             case Key.C when Art == Werkzeugart.Strasse:
                 Setze(Form switch { Strassenform.Gerade => Strassenform.Bogen, Strassenform.Bogen => Strassenform.Kurve, _ => Strassenform.Gerade });
@@ -235,7 +254,7 @@ public partial class Werkzeug : Node3D
             case Key.Key4: Waehle(Werkzeugart.Terminal); break;
             case Key.Key5: Waehle(Werkzeugart.Lager); break;
             case Key.Key6: Waehle(Werkzeugart.Halde); break;
-            case Key.Key7: Waehle(Werkzeugart.Parkplatz); break;
+            case Key.Key7: Waehle(Parkform); break;
             case Key.Key8: Waehle(Werkzeugart.Mobilkran); break;
             case Key.Key9: Waehle(Werkzeugart.Greiferkran); break;
             case Key.V: Waehle(Werkzeugart.Verschieben); break;
@@ -247,6 +266,12 @@ public partial class Werkzeug : Node3D
     public void ReisseAb(int id)
     {
         var plan = Bau.Gib(Befehl.Abreissen(id));
+        if (!plan.Geht) Stoere(plan);
+    }
+
+    public void AendereZweck(int id, Parkzweck zweck)
+    {
+        var plan = Bau.Gib(Befehl.Zweck(id, zweck));
         if (!plan.Geht) Stoere(plan);
     }
 
@@ -399,6 +424,16 @@ public partial class Werkzeug : Node3D
             foreach (var k in z.Knoten.Values)
                 if (Abstand(k.Ort, roh) < bester) { bester = Abstand(k.Ort, roh); naechster = k; }
             if (naechster != null) { _fang = naechster.Ort; return naechster.Ort; }
+            // Eine Einfahrt fängt die Straße auf ihrer ganzen Breite
+            Tor? einfahrt = null;
+            int nah = int.MaxValue;
+            foreach (var r in z.Rechtecke.Values)
+                foreach (var tor in Inhalt.Tore(r))
+                {
+                    int d = Abstand(tor.Ort, roh);
+                    if (d < Math.Max(tor.Breite / 2, Fang(16, 6_000)) && d < nah) { nah = d; einfahrt = tor; }
+                }
+            if (einfahrt is { } e0) { _fang = e0.Ort; return e0.Ort; }
         }
         if (ecken && !OhneRaster)
         {
@@ -555,6 +590,12 @@ public partial class Werkzeug : Node3D
     {
         var z = Bau.Jetzt;
         _tangente = _bezug = null;
+        // An einer Einfahrt geht es gerade hinaus
+        if (Inhalt.TorBei(z, ort) is { } tor && !z.Knoten.Values.Any(k => k.Ort.Bis(ort) <= Inhalt.Torfang))
+        {
+            _tangente = _bezug = new Vector2(tor.Hinaus.X, tor.Hinaus.Y).Normalized();
+            return;
+        }
         var knoten = z.Knoten.Values.FirstOrDefault(k => k.Ort.Bis(ort) < 1_500);
         if (knoten != null)
         {
@@ -593,6 +634,51 @@ public partial class Werkzeug : Node3D
                 platz = (kai.Id, a.Nr, stelle);
             }
         return platz;
+    }
+
+    /// <summary>Das nächste Straßenstück an dieser Stelle: die Stelle auf seiner Linie, der Punkt dort und auf welcher Seite der Zeiger liegt.</summary>
+    /// <param name="kurve">Nur Stücke dieser gezogenen Straße, oder 0 für alle.</param>
+    private (Stueck Stueck, int T, P Auf, int Seite)? Strassenrand(P bei, int kurve, int weit)
+    {
+        var z = Bau.Jetzt;
+        (Stueck, int, P, int)? treffer = null;
+        int bester = int.MaxValue;
+        foreach (var s in z.Stuecke.Values)
+        {
+            if (kurve != 0 && s.Kurve != kurve) continue;
+            if (kurve == 0 && !Rahmen.Um(Inhalt.Linie(s, z)).Weiter(s.Halbe + weit).Enthaelt(bei)) continue;
+            P q = Inhalt.Naechster(s, z, bei, out int t, out int d);
+            if (d >= bester || (kurve == 0 && d > s.Halbe + weit)) continue;
+            bester = d;
+            treffer = (s, t, q, s.Form.Richtung(t).Kreuz(bei - q) >= 0 ? 1 : -1);
+        }
+        return treffer;
+    }
+
+    /// <summary>Die Stelle am Rand eines großen Parkplatzes, auf die der Zeiger zeigt: Seite und Abstand von ihrer ersten Ecke.</summary>
+    private (Rechteck Platz, int Seite, int Stelle)? Randstelle(P bei)
+    {
+        (Rechteck, int, int)? treffer = null;
+        int bester = Math.Max(10_000, Fangweite * 2);
+        foreach (var r in Bau.Jetzt.Rechtecke.Values)
+        {
+            if (r.Art != Rechteckart.Parkplatz) continue;
+            var e = r.Ecken;
+            for (int seite = 0; seite < 4; seite++)
+            {
+                P a = e[seite], b = e[(seite + 1) % 4], q = Zahl.AufStrecke(a, b, bei, out _);
+                int d = q.Bis(bei);
+                if (d >= bester) continue;
+                bester = d;
+                int stelle = q.Bis(a), tor = Inhalt.Platz(r.Zweck).Tor;
+                if (!OhneRaster) stelle = (int)Math.Round(stelle / 500.0) * 500;
+                // Nie über die Ecke: Die Einfahrt rückt so weit herein, wie sie breit ist
+                int rand = tor / 2 + 1_000;
+                if (r.Seitenlaenge(seite) >= 2 * rand) stelle = Math.Clamp(stelle, rand, r.Seitenlaenge(seite) - rand);
+                treffer = (r, seite, stelle);
+            }
+        }
+        return treffer;
     }
 
     /// <summary>Eine Stelle im eigenen Maß des Rechtecks: u entlang der Vorderkante, v in die Tiefe, beide ab der ersten Ecke.</summary>
@@ -673,8 +759,9 @@ public partial class Werkzeug : Node3D
                 break;
             }
 
-            case Werkzeugart.Terminal:
+            case Werkzeugart.Terminal or Werkzeugart.Abstellflaeche:
             {
+                bool abstellen = Art == Werkzeugart.Abstellflaeche;
                 Vector2? richtung = _punkte.Count >= 2 ? (D(_punkte[^1]) - D(_punkte[^2])).Normalized() : _punkte.Count == 1 ? Nachbarrichtung(_punkte[0]) : null;
                 _ziel = Raste(_roh, _punkte.Count > 0 ? _punkte[^1] : null, richtung, false, true);
                 bool schluss = _punkte.Count >= 3 && (_ziel == _punkte[0] || _roh.Bis(_punkte[^1]) < Fangweite);
@@ -682,21 +769,84 @@ public partial class Werkzeug : Node3D
                 if (schluss && _ziel != _punkte[0]) { _ziel = _punkte[^1]; _fang = _ziel; _hilfslinien.Clear(); }
                 Anleitung = _punkte.Count switch
                 {
-                    0 => "Klick setzt die erste Ecke der Terminalfläche.",
+                    0 => abstellen ? $"Abstellfläche für {Stellflaeche.Name(Zweck)}: Klick setzt die erste Ecke. Tab wechselt den Zweck." : "Klick setzt die erste Ecke der Terminalfläche.",
+                    1 when abstellen => "Klick setzt die zweite Ecke. Entlang dieser ersten Kante liegen die Reihen.",
                     < 3 => "Klick setzt die nächste Ecke.",
                     _ => "Klick setzt eine weitere Ecke. Klick auf die erste Ecke oder Eingabe baut die Fläche.",
                 };
                 versuch.AddRange(punkte);
                 versuchBreite = 0.6f;
                 versuchZu = true;
-                if (punkte.Count >= 3) _befehl = Befehl.Terminal(punkte);
+                if (punkte.Count >= 3) _befehl = abstellen ? Befehl.Abstellflaeche(Zweck, punkte) : Befehl.Terminal(punkte);
                 break;
             }
+
+            case Werkzeugart.Parkstreifen:
+            {
+                string fuer = Stellflaeche.Name(Zweck);
+                if (_punkte.Count == 0)
+                {
+                    // An einer Straße beginnt der Streifen an ihrem Rand und folgt ihr. Sonst liegt er frei
+                    if (!Frei && Strassenrand(_roh, 0, 12_000) is { } an)
+                    {
+                        _ziel = an.Auf;
+                        _fang = an.Auf;
+                        _streifenZeig = (an.Stueck.Kurve, an.T);
+                    }
+                    else
+                    {
+                        _ziel = Raste(_roh, null, null, false, true);
+                        _streifenZeig = default;
+                    }
+                    Anleitung = $"Parkstreifen für {fuer}: Klick an einer Straße setzt den Anfang. Tab wechselt den Zweck.";
+                    break;
+                }
+                if (_streifen.Kurve != 0 && Strassenrand(_roh, _streifen.Kurve, 0) is { } bis)
+                {
+                    // Der Streifen folgt der Straße, auch durch die Kurve, auf der Seite des Zeigers
+                    _ziel = bis.Auf;
+                    Anleitung = "Klick setzt das Ende. Die Stellplätze liegen auf der Seite der Straße, auf der der Zeiger steht.";
+                    int t0 = Math.Min(_streifen.T, bis.T), t1 = Math.Max(_streifen.T, bis.T);
+                    if (t1 > t0)
+                    {
+                        var linie = bis.Stueck.Form.Ausschnitt(t0, t1);
+                        _befehl = Befehl.Streifen(Zweck, linie, bis.Seite * (bis.Stueck.Halbe + Inhalt.Streifenluft));
+                        for (int i = 0; i <= 24; i++) versuch.Add(linie.Bei(Bogen.Ganz / 24 * i) + linie.Richtung(Bogen.Ganz / 24 * i).Links.Auf(bis.Seite * (bis.Stueck.Halbe + 2_000)));
+                        versuchBreite = 2;
+                    }
+                    break;
+                }
+                _ziel = Raste(_roh, _punkte[0], Nachbarrichtung(_punkte[0]), false, true);
+                Anleitung = "Klick setzt das Ende. Die Stellplätze liegen links der gezogenen Linie: Für die andere Seite andersherum ziehen.";
+                if (_ziel != _punkte[0])
+                {
+                    _befehl = Befehl.Streifen(Zweck, Bogen.Strecke(_punkte[0], _ziel), 0);
+                    versuch.Add(_punkte[0]);
+                    versuch.Add(_ziel);
+                    versuchBreite = 2;
+                }
+                break;
+            }
+
+            case Werkzeugart.Einfahrt:
+                Anleitung = "Einfahrt: Zeig auf den Rand eines großen Parkplatzes. Klick setzt eine Einfahrt, Klick auf eine Einfahrt nimmt sie weg.";
+                if (Randstelle(_roh) is { } stelle)
+                {
+                    var platz = stelle.Platz;
+                    int breit = Inhalt.Platz(platz.Zweck).Tor;
+                    // Auf einer vorhandenen Einfahrt nimmt der Klick sie weg
+                    Einfahrt? da = null;
+                    foreach (var e in platz.Einfahrten) if (e.Seite == stelle.Seite && Math.Abs(e.Stelle - stelle.Stelle) <= breit / 2) da = e;
+                    var gilt = da ?? new Einfahrt(stelle.Seite, stelle.Stelle);
+                    _befehl = da != null ? Befehl.OhneEinfahrt(platz.Id, gilt.Seite, gilt.Stelle) : Befehl.Einfahrt(platz.Id, gilt.Seite, gilt.Stelle);
+                    _ziel = Inhalt.Tor(platz, gilt, breit).Ort;
+                }
+                break;
 
             case Werkzeugart.Lager or Werkzeugart.Halde or Werkzeugart.Parkplatz:
             {
                 var art = Art switch { Werkzeugart.Lager => Rechteckart.Containerlager, Werkzeugart.Halde => Rechteckart.Halde, _ => Rechteckart.Parkplatz };
-                string name = Rechteck.Name(art);
+                string name = art == Rechteckart.Parkplatz ? $"Großer Parkplatz für {Stellflaeche.Name(Zweck)}" : Rechteck.Name(art);
                 if (_punkte.Count == 0)
                 {
                     _ziel = Raste(_roh, null, null, false, true);
@@ -723,7 +873,7 @@ public partial class Werkzeug : Node3D
                 Vector2 mitte = (D(a) + D(b)) / 2 + quer * (links ? t : -t) / 2f;
                 _ziel = Mm(D(_roh) - quer * ((D(_roh) - D(a)).Dot(quer) - tiefe));
                 Anleitung = $"{name}: Klick setzt die Tiefe.";
-                _befehl = Befehl.Rechteck(art, Mm(mitte), richtungMm, l, t);
+                _befehl = art == Rechteckart.Parkplatz ? Befehl.Parkplatz(Zweck, Mm(mitte), richtungMm, l, t) : Befehl.Rechteck(art, Mm(mitte), richtungMm, l, t);
                 versuch.AddRange([a, b, Mm(D(b) + quer * tiefe), Mm(D(a) + quer * tiefe)]);
                 versuchBreite = 0.5f;
                 versuchZu = true;
@@ -792,7 +942,7 @@ public partial class Werkzeug : Node3D
                         if (Kranplatz(_roh) is { } neu && (neu.Kai, neu.Abschnitt, neu.Stelle) != (kran.Kai, kran.Abschnitt, kran.Stelle))
                             _befehl = Befehl.Versetzen(kran.Id, neu.Kai, neu.Abschnitt, neu.Stelle);
                         break;
-                    case Kai or Terminal:
+                    case Kai or Terminal or Stellflaeche:
                     {
                         P um = _roh - _griff;
                         if (!OhneRaster) um = new P((int)Math.Round(um.X / 500.0) * 500, (int)Math.Round(um.Y / 500.0) * 500);
@@ -804,7 +954,7 @@ public partial class Werkzeug : Node3D
                 break;
 
             case Werkzeugart.Abreissen:
-                Anleitung = "Klick reißt ab, was rot markiert ist. Jedes Straßenstück einzeln, eine Kreuzung mit allem, was an ihr endet. Der Boden zeigt sich so, wie er danach ist.";
+                Anleitung = "Klick reißt ab. Rot ist genau das, was danach fehlt. Jedes Straßenstück einzeln, eine Kreuzung mit allem, was an ihr endet.";
                 if (Unter(z, _roh) is var id and not 0) _befehl = Befehl.Abreissen(id);
                 break;
         }
@@ -894,15 +1044,12 @@ public partial class Werkzeug : Node3D
                 {
                     // Was bleibt, steht da wie nach dem Klick. Was wegfällt, bleibt stehen und ist rot
                     _haupt.Werke.Vorschau(_plan, null, true);
+                    // Straßen und Kreuzungen stehen da wie nach dem Klick, und rot liegt darunter die Fläche von vorher: Rot ist, was an Belag fehlen wird.
+                    // Alles andere ist selbst rot getönt, mit Haufen, Containern und Kran
                     _haupt.Werke.Toene(_plan.Weg.Where(id => z.Finde(id) is not (Stueck or Knoten)));
                     foreach (int id in _plan.Weg)
-                    {
-                        if (z.Finde(id) is not { } w || (w is Knoten && id != _plan.Befehl.Wert)) continue;
-                        // Straßen und Kreuzungen sind flach: rot ist ihre Fläche. Alles andere ist selbst rot getönt, mit Haufen, Containern und Kran
-                        if (w is Stueck or Knoten) _haupt.Werke.Umriss(N("weg"), z, w, Colors.White);
                         // Mit der Mauer gehen der Boden dahinter und das Becken davor
-                        if (w is Kai mauer) _haupt.Werke.KaiWeg(N("wegunten"), z, mauer);
-                    }
+                        if (z.Finde(id) is Kai mauer) _haupt.Werke.KaiWeg(N("wegunten"), z, mauer);
                     Zeigertext = z.Name(_plan.Befehl.Wert) + " abreißen" + (_plan.Hinweis.Length > 0 ? ", " + _plan.Hinweis : "");
                     // Endet das Stück an einer Kreuzung, ändert die sich mit: Sie ist hell markiert, und der Hinweis sagt, was aus ihr wird
                     if (z.Finde(_plan.Befehl.Wert) is Stueck stueck)
@@ -911,8 +1058,7 @@ public partial class Werkzeug : Node3D
                         foreach (int ende in new[] { stueck.Von, stueck.Nach }.Distinct())
                         {
                             int arme = z.AnKnoten(ende).Count;
-                            if (arme < 3 || !z.Knoten.TryGetValue(ende, out var kreuzung)) continue;
-                            _haupt.Werke.Umriss(N("zeigen"), z, kreuzung, Colors.White);
+                            if (arme < 3 || !z.Knoten.ContainsKey(ende)) continue;
                             if (arme == 3) entfaellt++; else kleiner++;
                         }
                         if (entfaellt == 2) Zeigertext += "\nBeide Kreuzungen entfallen, die Straßen laufen dort durch.";
@@ -934,7 +1080,14 @@ public partial class Werkzeug : Node3D
                 // Drei Stufen (R21, Regel 6): frei ist blau, mit Hinweis gelb, unmöglich rot
                 ZeigertextGelb = _plan.Neu.Concat(_plan.Geaendert).Any(id => Regeln.Maengel(Karte, danach, id).Count > 0);
                 var alteKurven = z.Stuecke.Values.Select(s => s.Kurve).ToHashSet();
-                foreach (int id in _plan.Neu.Concat(_plan.Geaendert))
+                bool einfahrt = _plan.Befehl.Art is BefehlArt.EinfahrtSetzen or BefehlArt.EinfahrtEntfernen;
+                if (einfahrt && z.Finde(_plan.Befehl.Wert) is Rechteck platz)
+                {
+                    // Nur die Einfahrt selbst ist markiert: blau, wo sie entsteht, rot, wo sie wegfällt
+                    var tor = Inhalt.Tor(platz, new Einfahrt(_plan.Befehl.Zahlen[0], _plan.Befehl.Zahlen[1]), Inhalt.Platz(platz.Zweck).Tor);
+                    _haupt.Werke.Torbild(N(_plan.Befehl.Art == BefehlArt.EinfahrtSetzen ? "neu" : "weg"), tor, 4);
+                }
+                foreach (int id in einfahrt ? [] : _plan.Neu.Concat(_plan.Geaendert))
                 {
                     var w = danach.Finde(id)!;
                     // Eingefärbt ist nur, was neu entsteht. Ein Stück, das nur geteilt wird, bleibt, wie es aussieht
@@ -956,6 +1109,11 @@ public partial class Werkzeug : Node3D
                 // Der Winkel gehört zur ersten Zeile, der Hinweis, was fehlt, steht darunter
                 var zeilen = _plan.Hinweis.Split('\n', 2);
                 Zeigertext = zeilen[0] + Winkeltext() + (zeilen.Length > 1 ? "\n" + zeilen[1] : "");
+                if (_plan.Befehl.Art == BefehlArt.EinfahrtSetzen) Zeigertext = "Einfahrt setzen · dann " + zeilen[0];
+                if (_plan.Befehl.Art == BefehlArt.EinfahrtEntfernen) Zeigertext = "Einfahrt wegnehmen · dann " + zeilen[0];
+                // Der Wendekreis des Krans, den dieser Klick setzt oder versetzt
+                foreach (int id in _plan.Neu.Concat(_plan.Geaendert))
+                    if (danach.Finde(id) is Kran neuerKran) Kranringe(danach, neuerKran, mass);
             }
             if (!_plan.Geht)
             {
@@ -997,19 +1155,33 @@ public partial class Werkzeug : Node3D
             {
                 Ring(N("fang"), f, 1.5f * mass, 1.0f * mass);
                 Ring(N("fang"), f, 0.4f * mass);
-                if (Art == Werkzeugart.Strasse && _plan == null && z.Finde(Regeln.Treffer(z, f)) is Stueck partner)
+                if (Art == Werkzeugart.Strasse && _plan == null && Inhalt.TorBei(z, f) is { } tor)
+                {
+                    _haupt.Werke.Torbild(N("zeigen"), tor, 3);
+                    if (Zeigertext.Length == 0) Zeigertext = "schließt hier an die Einfahrt von " + z.Name(tor.Werk) + " an";
+                }
+                else if (Art == Werkzeugart.Strasse && _plan == null && z.Finde(Regeln.Treffer(z, f)) is Stueck partner)
                 {
                     _haupt.Werke.Umriss(N("zeigen"), z, partner, Colors.White);
                     if (Zeigertext.Length == 0) Zeigertext = "schließt hier an";
                 }
+                else if (Art == Werkzeugart.Parkstreifen && _punkte.Count == 0 && Zeigertext.Length == 0 && _streifenZeig.Kurve != 0) Zeigertext = "folgt dieser Straße";
             }
             else if (Art == Werkzeugart.Strasse && _plan == null && _fang == null) Ring(N("punkt"), _ziel, 1.9f * Mathf.Max(1, mass), 1.45f * Mathf.Max(1, mass));
-            else if (Art is not (Werkzeugart.Auswahl or Werkzeugart.Strasse or Werkzeugart.Abreissen or Werkzeugart.Verschieben or Werkzeugart.Mobilkran or Werkzeugart.Greiferkran) && _fang == null)
+            else if (Art is not (Werkzeugart.Auswahl or Werkzeugart.Strasse or Werkzeugart.Abreissen or Werkzeugart.Verschieben or Werkzeugart.Mobilkran or Werkzeugart.Greiferkran or Werkzeugart.Einfahrt) && _fang == null)
                 Ring(N("punkt"), _ziel, 0.35f * mass);
             foreach (var h in _hilfslinien.Take(2)) Strich(N("linie"), [h.Von, h.Nach], 0.12f * mass);
+            // Beim Straßenbau sind alle Einfahrten zu sehen, an die noch keine Straße führt
+            if (Art == Werkzeugart.Strasse)
+                foreach (var r in z.Rechtecke.Values)
+                    foreach (var tor in Inhalt.Tore(r))
+                        if (tor.Ort != _fang && !z.Knoten.Values.Any(k => k.Ort.Bis(tor.Ort) <= Inhalt.Torfang)) _haupt.Werke.Torbild(N("zeigen"), tor, 1.2f);
+            // Der Kran, der getragen wird, aber noch nicht woanders steht
+            if (Art == Werkzeugart.Verschieben && _plan == null && z.Finde(_traegt) is Kran getragen) Kranringe(z, getragen, mass);
             if (_flucht && !ZeigertextRot) Zeigertext += (Zeigertext.Length > 0 ? " · " : "") + "in Flucht mit dem Anfang";
         }
         if (Gewaehlt != 0 && !typSchau && z.Finde(Gewaehlt) is { } gewaehlt) _haupt.Werke.Umrandung(N("wahl"), z, gewaehlt, 0.35f * Mathf.Max(1, mass));
+        if (z.Finde(Gewaehlt) is Kran gewaehlterKran) Kranringe(z, gewaehlterKran, mass);
         if (_stoerung is { } s) Marke(s.Ort, mass);
 
         foreach (var (name, bild) in _bilder) bild.Mesh = _netze.TryGetValue(name, out var netz) ? netz.Baue(bild.MaterialOverride) : null;
@@ -1020,7 +1192,33 @@ public partial class Werkzeug : Node3D
     {
         int kran = Regeln.Treffer(z, p);
         if (z.Finde(kran) is Kran) return kran;
-        return Werkbild.KreuzungBei(z, p) is var kreuzung and not 0 ? kreuzung : Regeln.Treffer(z, p, false, Karte);
+        if (Werkbild.KreuzungBei(z, p) is var kreuzung and not 0) return kreuzung;
+        // Auch der Belag vor einer Einfahrt und der Übergang zwischen zwei Straßen gehört zu einer Straße
+        if (z.Finde(kran) is not Stueck && z.Form.Belag(V.Aus(p)) is var belag and not 0)
+            return z.Knoten.ContainsKey(belag) ? z.AnKnoten(belag)[0].Id : belag;
+        return Regeln.Treffer(z, p, false, Karte);
+    }
+
+    /// <summary>
+    /// Der Wendekreis eines Krans: grün, solange nichts darin steht, gelb, sobald er etwas überschneidet. Was hineinragt, ist gelb umrandet.
+    /// Die dünne Linie außen ist die Reichweite. Rot wird hier nichts: Rot ist nur der Platz, der wirklich belegt ist.
+    /// </summary>
+    private void Kranringe(Zustand z, Kran kran, float mass)
+    {
+        if (!z.Kais.TryGetValue(kran.Kai, out var kai) || kran.Abschnitt < 0 || kran.Abschnitt >= kai.Punkte.Length - 1) return;
+        P mitte = Inhalt.Kranmitte(Inhalt.Abschnitte(kai)[kran.Abschnitt], kran.Stelle);
+        var drin = Inhalt.ImWendekreis(z, kran);
+        float wende = Kran.Wenderadius(kran.Art) / 1000f, weit = Kran.Reichweite(kran.Art) / 1000f, dick = 0.3f * Mathf.Max(1, mass);
+        Vector3 ort = Lage.V(mitte, Lage.Kai);
+        Werkbild.Scheibe(N(drin.Count == 0 ? "frei" : "eng"), ort, wende + dick / 2, Colors.White, wende - dick / 2, 72);
+        Werkbild.Scheibe(N("reich"), ort, weit + dick * 0.2f, Colors.White, weit - dick * 0.2f, 144);
+        foreach (int id in drin)
+        {
+            if (z.Finde(id) is Kran anderer && z.Kais.TryGetValue(anderer.Kai, out var k2) && anderer.Abschnitt < k2.Punkte.Length - 1)
+                Werkbild.Scheibe(N("eng"), Lage.V(Inhalt.Kranmitte(Inhalt.Abschnitte(k2)[anderer.Abschnitt], anderer.Stelle), Lage.Kai),
+                    Kran.Wenderadius(anderer.Art) / 1000f + dick / 2, Colors.White, Kran.Wenderadius(anderer.Art) / 1000f - dick / 2, 72);
+            else if (z.Finde(id) is { } werk) _haupt.Werke.Umrandung(N("eng"), z, werk, dick);
+        }
     }
 
     /// <summary>Der Winkel der neuen Straße zu der, an der sie beginnt. Glatt heißt genau: „90°“ steht nur da, wenn es stimmt.</summary>
@@ -1109,7 +1307,17 @@ public partial class Werkzeug : Node3D
                 _punkte.Add(_ziel);
                 break;
 
-            case Werkzeugart.Terminal:
+            case Werkzeugart.Parkstreifen:
+                if (_punkte.Count == 0) { _punkte.Add(_ziel); _streifen = _streifenZeig; }
+                else if (Gib()) { _punkte.Clear(); _streifen = default; }
+                break;
+
+            case Werkzeugart.Einfahrt:
+                if (_befehl == null) _haupt.Oberflaeche.Melde("Einfahrten gehören an den Rand eines großen Parkplatzes. Zeig auf seinen Rand.", true);
+                else Gib();
+                break;
+
+            case Werkzeugart.Terminal or Werkzeugart.Abstellflaeche:
                 if (_punkte.Count >= 3 && (_ziel == _punkte[0] || _ziel == _punkte[^1])) { Fertig(); break; }
                 if (_punkte.Count >= 2 && (_plan == null || !_plan.Geht)) { if (_plan != null) Stoere(_plan); break; }
                 if (_punkte.Count > 0 && _ziel == _punkte[^1]) break;
@@ -1153,6 +1361,7 @@ public partial class Werkzeug : Node3D
         Plan? plan = null;
         if (Art == Werkzeugart.Kai && _punkte.Count >= 2) plan = Bau.Gib(Befehl.Kai(_punkte, LandLinks(_punkte)));
         else if (Art == Werkzeugart.Terminal && _punkte.Count >= 3) plan = Bau.Gib(Befehl.Terminal(_punkte));
+        else if (Art == Werkzeugart.Abstellflaeche && _punkte.Count >= 3) plan = Bau.Gib(Befehl.Abstellflaeche(Zweck, _punkte));
         if (plan == null) return;
         if (plan.Geht) { _punkte.Clear(); _gewendet = false; }
         else Stoere(plan);

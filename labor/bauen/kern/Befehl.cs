@@ -16,7 +16,7 @@ public enum BefehlArt
     KaiBauen = 3,
     /// <summary>Zahlen: die Ecken.</summary>
     TerminalBauen = 4,
-    /// <summary>Wert ist die <see cref="Rechteckart"/>. Zahlen: Mitte, Richtung, Länge, Tiefe.</summary>
+    /// <summary>Wert ist die <see cref="Rechteckart"/>. Zahlen: Mitte, Richtung, Länge, Tiefe. Beim Parkplatz dahinter der <see cref="Parkzweck"/>.</summary>
     RechteckBauen = 5,
     /// <summary>Wert ist die <see cref="Kranart"/>. Zahlen: Kaimauer, Abschnitt, Stelle.</summary>
     KranSetzen = 6,
@@ -34,6 +34,16 @@ public enum BefehlArt
     KranVersetzen = 12,
     Rueckgaengig = 13,
     Wiederholen = 14,
+    /// <summary>Parkstreifen an einer Linie entlang. Wert ist der <see cref="Parkzweck"/>. Zahlen: Von, Leitpunkt, Nach (je x und y), 1 für gerade, Abstand der Linie zum vorderen Rand (links positiv).</summary>
+    StreifenBauen = 15,
+    /// <summary>Abstellfläche mit beliebigen Ecken. Wert ist der <see cref="Parkzweck"/>. Zahlen: die Ecken. Die Reihen liegen entlang der ersten Kante.</summary>
+    AbstellflaecheBauen = 16,
+    /// <summary>Wert ist die Nummer des Parkplatzes, Parkstreifens oder der Abstellfläche. Zahlen: der neue <see cref="Parkzweck"/>.</summary>
+    ZweckSetzen = 17,
+    /// <summary>Wert ist die Nummer des Parkplatzes. Zahlen: Seite (0 vorn, dann gegen den Uhrzeigersinn), Stelle entlang der Seite.</summary>
+    EinfahrtSetzen = 18,
+    /// <summary>Wert ist die Nummer des Parkplatzes. Zahlen: Seite und Stelle der Einfahrt.</summary>
+    EinfahrtEntfernen = 19,
 }
 
 /// <summary>Jede Änderung am Gebauten ist ein Befehl. Er besteht nur aus ganzen Zahlen.</summary>
@@ -67,6 +77,13 @@ public sealed class Befehl
     public static Befehl Biegen(int stueck, P leitpunkt) => new(BefehlArt.StueckBiegen, stueck, [leitpunkt.X, leitpunkt.Y]);
     public static Befehl Legen(int rechteck, P mitte, P richtung, int laenge, int tiefe) => new(BefehlArt.RechteckLegen, rechteck, [mitte.X, mitte.Y, richtung.X, richtung.Y, laenge, tiefe]);
     public static Befehl Versetzen(int kran, int kai, int abschnitt, int stelle) => new(BefehlArt.KranVersetzen, kran, [kai, abschnitt, stelle]);
+    public static Befehl Parkplatz(Parkzweck zweck, P mitte, P richtung, int laenge, int tiefe) => new(BefehlArt.RechteckBauen, (int)Rechteckart.Parkplatz, [mitte.X, mitte.Y, richtung.X, richtung.Y, laenge, tiefe, (int)zweck]);
+    public static Befehl Streifen(Parkzweck zweck, Bogen linie, int abstand) =>
+        new(BefehlArt.StreifenBauen, (int)zweck, [linie.Von.X, linie.Von.Y, linie.Mitte.X, linie.Mitte.Y, linie.Nach.X, linie.Nach.Y, linie.Gerade ? 1 : 0, abstand]);
+    public static Befehl Abstellflaeche(Parkzweck zweck, IEnumerable<P> ecken) => new(BefehlArt.AbstellflaecheBauen, (int)zweck, ecken.SelectMany(p => new[] { p.X, p.Y }).ToArray());
+    public static Befehl Zweck(int werk, Parkzweck zweck) => new(BefehlArt.ZweckSetzen, werk, [(int)zweck]);
+    public static Befehl Einfahrt(int parkplatz, int seite, int stelle) => new(BefehlArt.EinfahrtSetzen, parkplatz, [seite, stelle]);
+    public static Befehl OhneEinfahrt(int parkplatz, int seite, int stelle) => new(BefehlArt.EinfahrtEntfernen, parkplatz, [seite, stelle]);
     public static Befehl Zurueck() => new(BefehlArt.Rueckgaengig);
     public static Befehl Vor() => new(BefehlArt.Wiederholen);
 }
