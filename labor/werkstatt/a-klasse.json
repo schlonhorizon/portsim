@@ -1,0 +1,170 @@
+{
+  "id": "a-klasse",
+  "art": "schiff",
+  "vorbild": "Evergreen A-Klasse, Ever Ace (IMO 9893890)",
+  "masse": {
+    "laenge": {
+      "wert": 399.9,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.hafen-hamburg.de/en/vessels/ever-ace/"
+    },
+    "breite": {
+      "wert": 61.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.hafen-hamburg.de/en/vessels/ever-ace/"
+    },
+    "tiefgang": {
+      "wert": 16.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.ship-db.de/nawbn.php?wbn_nr=SSHK2358010"
+    },
+    "teu": {
+      "wert": 23992,
+      "einheit": "TEU",
+      "art": "belegt",
+      "quelle": "https://www.hafen-hamburg.de/en/vessels/ever-ace/"
+    },
+    "reihen": {
+      "wert": 24,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://www.hafen-hamburg.de/en/all-vessels/ship-specials/ever-ace/"
+    },
+    "hoehe": {
+      "wert": 76,
+      "einheit": "m",
+      "art": "geschaetzt",
+      "quelle": "Höhe der Brücke und Masten aus der Seitenansicht im Verhältnis zur Länge geschätzt"
+    },
+    "leer": {
+      "wert": 9,
+      "einheit": "m",
+      "art": "geschaetzt",
+      "quelle": "Ballasttiefgang für die Probe geschätzt"
+    },
+    "deck": {
+      "wert": 33,
+      "einheit": "m",
+      "art": "geschaetzt",
+      "quelle": "Freibord aus der Aufnahme des Hamburger Hafens geschätzt"
+    },
+    "bruecke": {
+      "wert": 0.28,
+      "einheit": "Anteil",
+      "art": "abgeleitet",
+      "quelle": "Abstand vom Bug zur Brücke geteilt durch Schiffslänge im Seitenbild des Hamburger Hafens"
+    },
+    "schornstein": {
+      "wert": 0.805,
+      "einheit": "Anteil",
+      "art": "abgeleitet",
+      "quelle": "Abstand vom Bug zum Schornstein geteilt durch Schiffslänge im Seitenbild des Hamburger Hafens"
+    },
+    "felder": {
+      "wert": 26,
+      "einheit": "Stück",
+      "art": "geschaetzt",
+      "quelle": "Längsaufteilung aus Seitenbild und 40-Fuß-Raster, einschließlich Heckfelder"
+    },
+    "lagen": {
+      "wert": 9,
+      "einheit": "Stück",
+      "art": "geschaetzt",
+      "quelle": "Sichtbare Stapelhöhe im Foto des Hamburger Hafens"
+    },
+    "unterdeck": {
+      "wert": 11,
+      "einheit": "Stück",
+      "art": "abgeleitet",
+      "quelle": "Geschätzte nutzbare Raumhöhe von 29 m geteilt durch 2,591 m"
+    },
+    "abstand": {
+      "wert": 13.35,
+      "einheit": "m",
+      "art": "geschaetzt",
+      "quelle": "40-Fuß-Container plus Spielraum für Laschbrücken"
+    }
+  },
+  "silhouette": [
+    "Aufwärts ausladender Bug mit Wulst",
+    "Hohes fast durchgehend gerades Freibord",
+    "Brückenturm im vorderen Drittel",
+    "Getrenntes Maschinenhaus weit achtern",
+    "Breite Laschbrücken über den Luken"
+  ],
+  "bauteile": [
+    {
+      "name": "Brücke",
+      "beschreibung": "Deckshaus mit Nocken und Rettungsbooten",
+      "beweglich": "fest",
+      "grenzen": "Mast auf Dach",
+      "knoten": []
+    },
+    {
+      "name": "Luken",
+      "beschreibung": "Zwei abnehmbare Segmente je Feld",
+      "beweglich": "heben",
+      "grenzen": "Hubweg abhängig vom Kran",
+      "knoten": [
+        "luke_01_l",
+        "luke_01_r"
+      ]
+    },
+    {
+      "name": "Radar",
+      "beschreibung": "Balken auf dem Brückendach",
+      "beweglich": "dreht um Z",
+      "grenzen": "360°",
+      "knoten": [
+        "radar"
+      ]
+    }
+  ],
+  "pflichtpunkte": [
+    "festmachen_bug_links",
+    "festmachen_bug_rechts",
+    "festmachen_heck_links",
+    "festmachen_heck_rechts",
+    "ladepunkt",
+    "lampe_vorn_links",
+    "lampe_vorn_rechts",
+    "lampe_hinten",
+    "wasserlinie"
+  ],
+  "farben": "Neutraler graublauer Rumpf, heller Aufbau, Unterwasserschiff rot. Ohne Schriftzug.",
+  "varianten": [
+    "Schwesterschiffe mit abweichender Decksausrüstung"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite",
+      "link": "https://www.hafen-hamburg.de/en/all-vessels/ship-specials/ever-ace/"
+    },
+    {
+      "blick": "front",
+      "link": "https://commons.wikimedia.org/wiki/File:Ever_Ace_C_Hamburg_08-09-2021_(15).jpg"
+    },
+    {
+      "blick": "heck",
+      "link": "https://commons.wikimedia.org/wiki/File:Ever_Ace_C_Hamburg_08-09-2021_(8).jpg"
+    },
+    {
+      "blick": "oben",
+      "link": "https://www.youtube.com/watch?v=QhWsqort8yM"
+    },
+    {
+      "blick": "schraeg",
+      "link": "https://commons.wikimedia.org/wiki/File:Ever_Ace_C_Hamburg_08-09-2021_(3).jpg"
+    }
+  ],
+  "fehlt": [
+    "Linienriss und exakter Buchtplan",
+    "Senkrechte Draufsicht",
+    "Tiefgang im Ballastzustand",
+    "Exakte Höhe über Kiel"
+  ],
+  "hinweis": "Die Werftangabe für den Tiefgang beträgt 16,50 m, Shipspotting und R16 führen 17 m. Die Stellplätze sind ein vereinfachtes Raster. Die Kapazität des Vorbilds ist eine Referenz, kein Nachweis für dieses Raster."
+}

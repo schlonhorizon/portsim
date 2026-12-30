@@ -21,7 +21,9 @@ def rumpf(b,m,stationen,wanne=None):
         ringe.append([(x,y,h) for y,h in rechte]+[(x,-y,h) for y,h in reversed(rechte)])
     n = len(rechte)
     farben = [ROT]*(n-3) + [FARBE,STAHL,STAHL] if b.mittel else [ROT,FARBE,STAHL]
-    streifen = farben+farben[::-1]
+    # Die Querfläche am Kiel schließt den Ring, der Decksstreifen liegt in der Mitte.
+    links = farben[:-1][::-1]+[ROT]
+    streifen = farben+links
     if wanne:
         # Deck zwischen den beiden Öffnungsstationen durch einen Laderaumboden ersetzen.
         start, ende, halb, boden = wanne
@@ -33,7 +35,7 @@ def rumpf(b,m,stationen,wanne=None):
                 schulter = (x,halb,ring[n-1][2])
                 schnitte.append(ring[:n]+[schulter,tief,(x,-halb,boden),(x,-halb,schulter[2])]+ring[n:])
         b.profil([r for r in ringe if r[0][0] <= start],FARBE,[streifen]*sum(r[0][0]<start for r in ringe))
-        b.profil(schnitte,FARBE,[farben+[STAHL]*4+farben[::-1]]*(len(schnitte)-1))
+        b.profil(schnitte,FARBE,[farben+[STAHL]*4+links]*(len(schnitte)-1))
         b.profil([r for r in ringe if r[0][0] >= ende],FARBE,[streifen]*sum(r[0][0]>ende for r in ringe))
     else:
         b.profil(ringe,FARBE,[streifen for _ in ringe[1:]])
@@ -182,3 +184,204 @@ def grossmotor(b,m):
     b.pfosten(heck-12,0,d+6.4,1,.087,STAHL,8 if b.mittel else 4)
     b.teil('radar',(heck-12,0,m['hoehe']-.09),'steuerhaus')
     b.kasten(heck-12,0,m['hoehe']-.09,.21,3.15,.18,HELL)
+
+def laschbruecke(b,x,w,z,reihen):
+    """Stahlgerüst zwischen den Feldern mit durchgehenden Laufstegen."""
+    if not b.mittel:
+        b.kasten(x,0,z+4,.55,2*w,7.8,STAHL)
+        return
+    b.kasten(x,0,z+1,.78,2*w,1.98,STAHL)
+    for h in (5,8,11):
+        b.kasten(x,0,z+h,1.0,2*w,.34,HELL)
+        if b.nah:
+            for s in (-1,1):
+                b.kasten(x+s*.43,0,z+h+.94,.08,2*w,.09,HELL)
+    for i in range(reihen+1):
+        y = (i-reihen/2)*2.46
+        b.kasten(x,y,z+6.4,.51,.22,10.8,STAHL)
+        if b.nah:
+            if i%2 == 0:
+                b.kasten(x,y,z+10.4,.86,.37,.31,HELL)
+            if i%3 == 0:
+                for k in range(3):
+                    a, c = y, y+(-1 if i==reihen else 1)*2.46
+                    b.stab((x,a,z+2+k*3),(x,c,z+5+k*3),.096,STAHL,4)
+        if b.nah and i in (0,reihen):
+            for k in range(12):
+                b.kasten(x,y,z+2+k*.73,.66,.28,.09,HELL)
+
+
+def lukendeckel(b,x,breite,d,nummer,abstand):
+    for s,seite in ((1,'l'),(-1,'r')):
+        y = s*breite/2
+        b.teil(f'luke_{nummer:02d}_{seite}',(x,y,d+1.6))
+        b.kasten(x,y,d+2.25,abstand-1.11,breite-.1,1.3,STAHL)
+        if b.mittel:
+            b.kasten(x,y,d+2.91,abstand-1.2,breite-.18,.05,HELL)
+        if b.nah:
+            for i in range(4):
+                b.kasten(x+(i-1.5)*2.96,y,d+2.98,.16,breite-.45,.11,STAHL)
+            for i in range(2):
+                b.kasten(x+(i-.5)*8.8,y,d+3,.2,breite-.35,.15,STAHL)
+            for t in (-1,1):
+                for u in (-1,1):
+                    b.kasten(x+t*5.61,y+u*(breite/2-.54),d+3.1,.28,.43,.33,STAHL)
+    b.aktuell = 'Grund'
+
+
+def deckshaus(b,x,d,h):
+    b.kasten(x,0,d+15,13,35,30,HELL,1 if b.mittel else 0)
+    b.kasten(x,0,d+4,14,50,8,HELL,1 if b.mittel else 0)
+    b.kasten(x,0,d+29,15.5,59.8,2,HELL)
+    b.kasten(x,0,d+31.7,14.4,58,3.8,HELL,.65 if b.mittel else 0)
+    fenster(b,x,0,d+34.6,14.6,58.4,2.4,26)
+    b.kasten(x,0,d+36.2,15.6,60.1,.94,HELL,.8 if b.mittel else 0)
+    if b.mittel:
+        for i in range(7):
+            z = d+5+i*3.54
+            b.kasten(x,0,z,13.7,36.1,.34,STAHL)
+            for s in (-1,1):
+                b.kasten(x,s*17.72,z+1.4,10.1,.55,1.62,GLAS)
+                if b.nah:
+                    for j in range(5):
+                        b.kasten(x+(j-2)*2.1,s*17.8,z+1.4,.24,.53,1.63,HELL)
+                    for j in range(5):
+                        b.kasten(x-6.55,(j-2)*4.5,z+1.4,.24,1.89,1.41,GLAS)
+        for s in (-1,1):
+            # Rettungsboot mit geneigtem Bug und Davits
+            y = s*24
+            b.kasten(x,y,d+8.8,12,5,1.8,STAHL)
+            b.profil([[(a,y+v,z) for v,z in [(-w,d+9.4),(w,d+9.4),(w,d+11.5),
+                      (w*.7,d+12.6),(-w*.7,d+12.6),(-w,d+11.5)]]
+                      for a,w in ((x-6,.33),(x-4.9,1.7),(x+3.7,1.9),(x+5,1.2))],ROT)
+            for a in (x-4,x+4):
+                b.stab((a,y-s*2,d+9),(a,y+s*1.6,d+14),.32,HELL)
+                b.stab((a,y+s*1.6,d+14),(a,y+s*1.6,d+11.2),.12,STAHL)
+            if b.nah:
+                for j in range(4):
+                    b.kasten(x+(j-1.5)*1.6,y+s*1.72,d+11.6,.81,.21,.53,GLAS)
+                b.ring(x-5.8,s*25,d+6,.45,.095,ROT)
+                reling(b,(x-7,s*28,d+36.7),(x+7,s*28,d+36.7),1.1,1.8)
+                b.stab((x-6,s*26,d+29),(x-7,s*29,d+24),.32,STAHL)
+                for j in range(6):
+                    b.kasten(x+6.6,s*(5+2*j),d+34.6,.31,.3,2.6,HELL)
+                b.pfosten(x,s*13,d+36.6,2.6,.17,HELL)
+                b.pfosten(x,s*13,d+39.2,1.3,1.05,HELL,16)
+    b.pfosten(x,0,d+36.5,h-d-36.68,.37,STAHL)
+    b.teil('radar',(x,0,h-.18))
+    b.kasten(x,0,h-.18,.49,9.3,.36,HELL)
+    b.aktuell = 'Grund'
+
+
+def maschinenhaus(b,x,d):
+    b.kasten(x,0,d+3,14,47,6,HELL,1 if b.mittel else 0)
+    b.kasten(x,0,d+18,10,19,32,HELL,1 if b.mittel else 0)
+    b.kasten(x,0,d+33,10.5,19.5,2.5,STAHL)
+    if b.mittel:
+        for s in (-1,1):
+            b.kasten(x,s*11,d+16,8,4,19,HELL)
+            for i in range(4):
+                b.kasten(x,s*23.6,d+3.3,1.6,1,1.8,GLAS)
+            for i in range(6):
+                b.kasten(x,s*13.1,d+12+i*1.2,6,.25,.5,STAHL)
+            reling(b,(x-5,s*21,d+6),(x+5,s*21,d+6),1.1)
+            if b.nah:
+                for i in range(3):
+                    b.pfosten(x+(i-1)*2.2,s*4,d+34,1.8,.85,STAHL,12)
+                b.kasten(x,s*9.6,d+28,7,.35,1.15,STAHL)
+                b.stab((x,s*14,d+6),(x,s*21,d+12),.34,STAHL)
+                b.kasten(x,s*21,d+12,1,1,1,HELL)
+
+
+def a_klasse(b,m):
+    l, w, d = m['laenge'], m['breite']/2, m['deck']
+    bug, heck = -l/2, l/2
+    stationen = [
+        (bug,.24,7,37,.55),(bug+1,3,6,37,.46),(bug+4,8.3,4,36.7,.34),
+        (bug+9,14,2.5,36.2,.37),(bug+16,19,1.7,35.6,.4),(bug+25,23,1,34.8,.5),
+        (bug+36,26.8,.6,34,.64),(bug+48,29.3,.23,33.6,.74),
+        (bug+66,w,0,d,.84),(bug+86,w,0,d,.91),(heck-92,w,0,d,.91),
+        (heck-70,w,0,d,.86),(heck-49,w,.35,d,.76),(heck-31,w,1.17,d,.59),
+        (heck-20,30.5,3.8,d,.43),(heck-11,29.9,7.1,d,.34),
+        (heck-5,28.6,10.2,d,.32),(heck,26.4,13.1,d,.24)]
+    if not b.mittel:
+        stationen = [stationen[i] for i in (0,3,6,8,11,14,17)]
+    rumpf(b,m,stationen)
+    # Bugwulst und Wellenende
+    if b.mittel:
+        b.profil([[(x,r*cos(tau*i/12),8+r*sin(tau*i/12)) for i in range(12)]
+                  for x,r in ((bug+.14,.3),(bug+1.5,2.6),(bug+5,3.83),(bug+16,4.7))],ROT)
+        b.stab((heck-31,0,8.6),(heck-19,0,8.6),1.05,STAHL,12)
+        b.kasten(heck-19,0,10,5.1,1.46,12,STAHL)
+        if b.nah:
+            for i in range(5):
+                a = tau*i/5
+                b.stab((heck-20,0,8.6),(heck-20,6.1*cos(a),8.6+6.1*sin(a)),1.42,STAHL,8)
+    deckshaus(b,bug+m['bruecke']*l,d,m['hoehe'])
+    maschinenhaus(b,bug+m['schornstein']*l,d)
+    abstand = m['abstand']
+    start = bug+12
+    felder = []
+    for i in range(m['felder']):
+        x = start+(i+.5)*abstand
+        if i>=6:
+            x += 16
+        if i>=21:
+            x += 16
+        reihen = {0:10,1:16,2:20,3:22,25:20}.get(i,m['reihen'])
+        felder.append((x,reihen))
+        breite = reihen*1.23
+        b.kasten(x,0,d+.8,abstand-1.1,breite*2,1.6,STAHL)
+        lukendeckel(b,x,breite,d,i+1,abstand)
+        laschbruecke(b,x+abstand/2,breite,d,reihen)
+    ladeplaetze(b,m,felder,d+3.1,2.46,m['lagen'])
+    b.plaetze = [[2*nr+k,reihe,lage,round(x+(k-.5)*6.1,3),y,z]
+                 for nr,reihe,lage,x,y,z in b.plaetze for k in range(2)]
+    for s,seite in ((1,'links'),(-1,'rechts')):
+        poller(b,bug+8,s*6.8,36.45,'bug_'+seite,2.5)
+        poller(b,heck-5,s*23,d,'heck_'+seite,2.5)
+        b.punkt('lampe_vorn_'+seite,(bug+7,s*5.6,38.8))
+        b.kasten(bug+7,s*5.6,37.7,1,1,2.2,HELL)
+        if b.mittel:
+            b.kasten(bug+6,s*7.9,28.2,5.4,2.5,4.9,STAHL)
+            b.kasten(bug+5.9,s*9.1,28,2.8,.42,3.6,ROT)
+            b.kasten(bug+9,s*7.2,37.3,4.3,2.2,1.5,STAHL)
+            b.kasten(heck-2,s*20,d+1.5,3.8,6,3,STAHL)
+            b.kasten(heck-1,s*20,d+2.8,1.9,7,.42,HELL)
+            reling(b,(bug+3,s*4,36.6),(bug+11,s*14,36.3),1.2)
+            reling(b,(heck-8,s*26,d),(heck-2,s*24,d),1.15)
+            if b.nah:
+                for i in range(5):
+                    b.kasten(heck-.19,s*(10+2*i),d-2,.35,1.26,.74,GLAS)
+                for i in range(6):
+                    b.kasten(bug+6+i*.63,s*7.3,37.9,.26,2,.52,HELL)
+                for j in range(8):
+                    b.kasten(bug+85+j*2.7,s*(w-.18),d-3.6,1.16,.34,.83,GLAS)
+    if b.nah:
+        for s in (-1,1):
+            # Seitengänge, Ankertaschen und die Einzüge am Spiegel
+            reling(b,(bug+66,s*30.55,d),(heck-20,s*30.28,d),1.1,2.1)
+            for x in (bug+73,bug+111,heck-89,heck-55):
+                b.kasten(x,s*30.68,d-1.7,2.9,.13,.86,STAHL)
+                b.kasten(x,s*30.71,d-1.3,3.1,.08,.19,HELL)
+                b.kasten(x,s*30.64,d-3.8,.34,.17,3.8,STAHL)
+            for j in range(4):
+                b.kasten(heck-.17,s*(3+1.6*j),d-4.1,.31,1.1,1.09,GLAS)
+            for i in range(6):
+                b.kasten(heck-4-i*1.35,s*24,d+1.08,.12,.43,1.75,HELL)
+            b.kasten(heck-7.5,s*24,d+1.91,8,.45,.2,HELL)
+            b.kasten(heck-7.5,s*24,d+1,8,.45,.12,STAHL)
+            for i in range(8):
+                b.kasten(bug+4+i*.67,s*6.8,36.6+i*.1,.38,1.56,.22,STAHL)
+            b.stab((bug+4,s*6.2,36.9),(bug+10,s*7.7,37.3),.15,HELL)
+            b.stab((bug+6,s*8,27),(bug+5.1,s*9,29.3),.48,STAHL)
+        b.kasten(heck-1,0,d+.6,1.56,36,1.22,STAHL)
+        b.pfosten(heck-5,0,d,4.7,.45,HELL)
+        b.stab((heck-5,-3,d+4.4),(heck-5,3,d+4.4),.15,HELL)
+    b.punkt('lampe_hinten',(heck-2,0,d+3))
+    b.kasten(heck-2,0,d+1.5,.65,.65,3,HELL)
+    b.pfosten(bug+8,0,36.2,11.1,.49,HELL,8 if b.mittel else 4)
+    if b.mittel:
+        b.stab((bug+8,-4,43),(bug+8,4,43),.19,HELL)
+        for s in (-1,1):
+            b.stab((bug+8,0,45),(bug+5,s*5,36.9),.09,STAHL)

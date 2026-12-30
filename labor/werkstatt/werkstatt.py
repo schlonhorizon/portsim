@@ -46,6 +46,9 @@ def bauen(datei, verschleiss, bilder):
     profil = brief.get('profil',kennung)
     if profil == 'sattelzug':
         funktion, klasse, palette = fahrzeuge.sattelzug, 'fahrzeug', PALETTE
+    elif profil == 'a-klasse':
+        palette = {**schiffe.PALETTE,'Firmenfarbe':(.067,.119,.149),'Unterwasser':(.34,.051,.035)}
+        funktion, klasse = schiffe.a_klasse, 'gross'
     elif profil == 'grossmotor-110':
         funktion, klasse, palette = schiffe.grossmotor, 'klein', schiffe.PALETTE
     else:
