@@ -434,7 +434,7 @@ R21, Abschnitt 11 nennt höchstens acht Knöpfe mit je höchstens zwölf Karten,
 **Drei Regeln, die daraus folgen**
 
 1. **Eine Karte sagt, was sie braucht.** „Containerbrücke · braucht Kai ab 11,5 m“. Fehlt etwas, zeigt die Vorschau es am Ort, nicht im Menü.
-2. **Gesperrte Karten bleiben sichtbar,** grau, mit einem Satz (R21 §11). In den ersten zwei Stunden aber nur die der nächsten Stufe, sonst ist fast drei Viertel des Menüs grau (Ableitung: 25 von 89 Karten sind am Start frei, ohne Straßen und Hafenmobilkran).
+2. **Gesperrte Karten bleiben sichtbar,** grau, mit einem Satz (R21 §11). In den ersten zwei Stunden aber nur die der nächsten Stufe, sonst ist fast drei Viertel des Menüs grau (Ableitung: 26 von 90 Karten sind am Start frei, ohne Straßen und Hafenmobilkran).
 3. **Der Hafenmobilkran bekommt eine Karte,** obwohl er fährt und zum Fuhrpark gehört. Am Start ist er der wichtigste Kran, und niemand sucht ihn im Terminalmenü. Kauf im Terminalmenü bleibt zusätzlich möglich.
 
 ## 8. 💬 Vorschlag: Wann was frei wird

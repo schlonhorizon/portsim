@@ -36,7 +36,7 @@ Jeder Chat ändert nur seine eigene Zeile.
 | R20 | Oberfläche, Zonenwerkzeuge und Texte in anderen Spielen | 1 | fertig nach zwei Durchgängen, kleine Lücken in Abschnitt 16 | [R20-oberflaeche-zonen-texte.md](R20-oberflaeche-zonen-texte.md) |
 | R21 | Baumodus: Wie sich Bauen gut anfühlt | 5 | fertig, Lücken in Abschnitt 15 | [R21-baumodus.md](R21-baumodus.md) |
 | R22 | Straßen: Werkzeug, Netz und Katalog | 5 | fertig, Lücken in Abschnitt 12 | [R22-strassen.md](R22-strassen.md) |
-| R23 | Baukatalog: alles, was man bauen kann | 5 | offen | |
+| R23 | Baukatalog: alles, was man bauen kann | 5 | fertig, Lücken in Abschnitt 13 | [R23-baukatalog.md](R23-baukatalog.md) |
 | R24 | Grundrisse echter Containerterminals | 5 | offen | |
 
 **Webkontingent:** Jede Antwort darf nur eine begrenzte Zahl von Seiten abrufen. Ist es aufgebraucht, reicht eine neue Nachricht im selben Chat („Mach mit dem zweiten Durchgang weiter“), dann gibt es ein frisches.
