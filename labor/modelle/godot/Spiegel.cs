@@ -9,6 +9,9 @@ public partial class Spiegel : Node
     private Camera3D _kamera = null!, _auge = null!;
     public Godot.Environment Umgebung { get; private set; } = null!;
     public float Anteil { get; set; } = 0.5f;
+    /// <summary>Hält die Wellen an, für den Flackertest.</summary>
+    public bool WellenStehen { get; set; }
+    private double _zeit = 40;
     public bool An { get; set; } = true;
 
     /// <summary>Was sich nicht spiegeln soll, liegt nur auf Ebene 2 (Wasser, Grund, Kleinkram).</summary>
@@ -18,7 +21,7 @@ public partial class Spiegel : Node
     {
         _auge = auge;
         Umgebung = luft;
-        _feld = new SubViewport { RenderTargetUpdateMode = SubViewport.UpdateMode.Always, UseHdr2D = true, Msaa3D = Viewport.Msaa.Disabled, PositionalShadowAtlasSize = 0, UseOcclusionCulling = false, Size = new Vector2I(960, 540), MeshLodThreshold = 4 };
+        _feld = new SubViewport { RenderTargetUpdateMode = SubViewport.UpdateMode.Always, UseHdr2D = true, Msaa3D = Haupt.Wert("probe") != null ? Viewport.Msaa.Disabled : Viewport.Msaa.Msaa4X, PositionalShadowAtlasSize = 0, UseOcclusionCulling = false, Size = new Vector2I(960, 540), MeshLodThreshold = 4 };
         _kamera = new Camera3D { Environment = luft, CullMask = 1, Near = 0.3f, Far = 4000 };
         AddChild(_feld);
         _feld.AddChild(_kamera);
@@ -31,6 +34,8 @@ public partial class Spiegel : Node
     public override void _Process(double delta)
     {
         if (_feld == null) return;
+        if (!WellenStehen) _zeit += delta;
+        Stoffe.Wasser.SetShaderParameter("zeit", (float)(_zeit % 7200));
         var gross = GetViewport().GetVisibleRect().Size;
         if (GetWindow() is { } f) gross = f.Size;
         var soll = new Vector2I((int)(gross.X * Anteil), (int)(gross.Y * Anteil));

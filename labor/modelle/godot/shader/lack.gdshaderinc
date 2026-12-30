@@ -1,5 +1,6 @@
 // Lack, Stahl, Gummi, Beton und Leuchten in einem Material. Welcher Stoff gemeint ist, steht an jedem Punkt des Modells.
 global uniform float nacht;
+global uniform float spiegelgrenze;
 uniform sampler2D muster : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float staubhoehe = 1.1; // bis hier spritzt Straßendreck hoch
 uniform float wasserhoehe = -3.6;
@@ -253,5 +254,6 @@ void fragment() {
 	ROUGHNESS = rau;
 	METALLIC = metall;
 	SPECULAR = glanz;
-	EMISSION = licht;
+	// Im Spiegelbild des Wassers sind Lampen gedeckelt. Ihren Glanz rechnet das Wasser selbst, sonst flackert er
+	EMISSION = CAMERA_POSITION_WORLD.y < -3.6 ? min(licht, vec3(spiegelgrenze)) : licht;
 }

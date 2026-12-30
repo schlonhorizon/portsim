@@ -66,6 +66,6 @@ public static class Stoffe
             ("schiene_a", Mass.SchieneWasser), ("schiene_b", Mass.SchieneLand), ("feld", new Vector4(Bodenzeichnung.X0, Bodenzeichnung.Z0, Bodenzeichnung.Breite, Bodenzeichnung.Tiefe)));
         var flicken = new Vector4[] { new(-41, -20, 3.2f, 1.3f), new(-37.2f, -18.2f, 1.1f, 2.6f), new(22, -10.2f, 5.5f, 0.9f), new(31, -39.5f, 2.1f, 1.7f), new(-55, -41, 6.5f, 1.1f), new(4, -27.5f, 1.6f, 1.6f), new(58, -26, 2.6f, 3.4f), new(-24, -53, 3.4f, 2.0f), new(61.5f, -43, 0.7f, 6.5f), new(-62, -9, 1.4f, 2.0f) };
         Boden.SetShaderParameter("flicken", flicken);
-        Wasser = Neu("wasser", ("wellen_a", Texturen.Wellen(5, 90, 3, 60, 0.7f)), ("wellen_b", Texturen.Wellen(9, 110, 4, 90, 0.4f)));
+        Wasser = Neu(Haupt.Wert("probe") != null ? "wasser_probe" : "wasser", ("wellen_a", Texturen.Wellen(5, 90, 3, 60, 0.7f)), ("wellen_b", Texturen.Wellen(9, 110, 4, 90, 0.4f)));
     }
 }

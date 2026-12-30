@@ -37,6 +37,10 @@ global_illumination/gi/use_half_resolution=true
 
 [shader_globals]
 
+spiegelgrenze={
+"type": "float",
+"value": 0.15
+}
 nacht={
 "type": "float",
 "value": 0.0

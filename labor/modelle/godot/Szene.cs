@@ -152,19 +152,45 @@ public partial class Szene : Node3D
     public override void _Process(double delta)
     {
         if (_rundum == null) return;
+        SpiegelLampen();
         float t = Time.GetTicksMsec() / 1000f;
         _rundum.LightEnergy = (0.25f + 2.2f * _dunkel) * Mathf.SmoothStep(0.80f, 0.95f, Mathf.Sin(t * 5.2f + 1.3f));
     }
+
+    /// <summary>Lampen, die sich im Wasser spiegeln. Der Wassershader rechnet ihren Glanz aus Ort und Stärke.</summary>
+    private readonly List<(Node3D Knoten, Vector3 Versatz, Vector3 Hin, float Kegel, Color Farbe, float Kraft)> _spiegellampen = new();
+    private const int MaxSpiegellampen = 80;
+    public void Spiegellampe(Node3D an, Vector3 versatz, Color farbe, float kraft) { if (_spiegellampen.Count < MaxSpiegellampen) _spiegellampen.Add((an, versatz, Vector3.Down, -1, farbe, kraft)); }
+
+    private void SpiegelLampen()
+    {
+        Stoffe.Wasser.SetShaderParameter("lampen_an", _lampenAn);
+        if (_lampenAn < 0.005f) return;
+        int n = _spiegellampen.Count;
+        var ort = new Vector4[MaxSpiegellampen]; var hin = new Vector4[MaxSpiegellampen]; var farbe = new Vector3[MaxSpiegellampen];
+        for (int i = 0; i < n; i++)
+        {
+            var (k, v, h, c, f, kraft) = _spiegellampen[i];
+            var t = k.GlobalTransform; var o = t * v; var r = (t.Basis * h).Normalized();
+            ort[i] = new(o.X, o.Y, o.Z, c); hin[i] = new(r.X, r.Y, r.Z, kraft); farbe[i] = new(f.R, f.G, f.B);
+        }
+        Stoffe.Wasser.SetShaderParameter("lampen_zahl", n);
+        Stoffe.Wasser.SetShaderParameter("lampen_ort", ort); Stoffe.Wasser.SetShaderParameter("lampen_hin", hin); Stoffe.Wasser.SetShaderParameter("lampen_farbe", farbe);
+    }
+    private float _lampenAn;
 
     public void Lampe(Light3D licht, float kraft, Node3D? an = null)
     {
         (an ?? this).AddChild(licht);
         _lampen.Add((licht, kraft));
+        if (_spiegellampen.Count >= MaxSpiegellampen) return;
+        if (licht is OmniLight3D { OmniRange: > 20 } o) _spiegellampen.Add((licht, Vector3.Zero, Vector3.Down, -1, licht.LightColor, kraft * 26));
+        if (licht is SpotLight3D s && kraft > 12) _spiegellampen.Add((licht, Vector3.Zero, Vector3.Forward, Mathf.Cos(Mathf.DegToRad(s.SpotAngle)), licht.LightColor, kraft * 9));
     }
 
     public void Lichter(float an, float dunkel)
     {
-        _dunkel = dunkel;
+        _dunkel = dunkel; _lampenAn = an;
         foreach (var (l, k) in _lampen) { l.LightEnergy = k * an; l.Visible = an > 0.01f; }
     }
 }

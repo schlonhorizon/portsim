@@ -46,6 +46,39 @@ public static class Aufnahmen
         GD.Print("Bilder fertig");
     }
 
+    /// <summary>--flackern=Ordner [--probe]: dreht die Kamera nachts am Fleck, je Bild um einen Bildpunkt. Die Wellen stehen dabei still. pruefung/flackern.py wertet aus.</summary>
+    public static async Task Flackern(Haupt h, string ordner)
+    {
+        Directory.CreateDirectory(ordner);
+        DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
+        Engine.MaxFps = 0;
+        RenderingServer.GlobalShaderParameterSet("spiegelgrenze", Haupt.Wert("probe") != null ? 1000f : 0.15f);
+        h.Zeit(Haupt.Nacht, true);
+        await Bilder(h, 60);
+        h.Spiegel.WellenStehen = true;
+        foreach (var k in h.GetChildren()) if (k is CanvasLayer c) c.Visible = false;
+        float schritt = Mathf.Atan(1f / (h.GetViewport().GetVisibleRect().Size.Y / 2 / Mathf.Tan(Mathf.DegToRad(22.5f))));
+        var zeilen = new System.Collections.Generic.List<string>();
+        foreach (var (name, blick, abstand, gier, neigung) in new[] { ("nah", new Vector3(-20, 2, 6), 55f, 12f, 14f), ("weit", new Vector3(0, 0, 20), 190f, -20f, 18f) })
+        {
+            h.Kamera.ProcessMode = Node.ProcessModeEnum.Disabled;
+            h.Kamera.Stelle(blick, abstand, gier, neigung, true);
+            var t = h.Kamera.GlobalTransform;
+            await Bilder(h, 30);
+            for (int i = 0; i < 32; i++)
+            {
+                h.Kamera.GlobalTransform = new Transform3D(new Basis(Vector3.Up, schritt * i) * t.Basis, t.Origin);
+                await Bilder(h, 3);
+                await h.ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+                h.GetViewport().GetTexture().GetImage().SaveJpg($"{ordner}/{name}-{i:00}.jpg", 0.97f);
+            }
+            var b = t.Basis;
+            zeilen.Add($"{name};{schritt};{b.X.X};{b.X.Y};{b.X.Z};{b.Y.X};{b.Y.Y};{b.Y.Z};{b.Z.X};{b.Z.Y};{b.Z.Z};{t.Origin.X};{t.Origin.Y};{t.Origin.Z}");
+        }
+        File.WriteAllLines($"{ordner}/kamera.csv", zeilen);
+        GD.Print("Flackern fertig");
+    }
+
     private static readonly (string, Vector3, float, float, float)[] Fern =
     {
         ("platz", new(0, 0, -90), 420, 32, 26),

@@ -1,0 +1,10 @@
+Flackertest am Wasser, 2026-12-30. Nacht, 1600x900, 32 Bilder je Blick, je Bild um 0,053 Grad gedreht (ein Bildpunkt), Wellen angehalten.
+Gemessen auf dem hellsten Teil des Wassers. Sprung = Abweichung eines Bildes vom Mittel seiner beiden Nachbarn, geteilt durch die mittlere Helligkeit.
+
+                 Sprung im Mittel   99 von 100 Werten unter   Sprünge über 25 %   Helligkeit des Wassers
+Probe D, nah          9,8 %               132 %                   8,0 %              0,019
+Probe D, weit        35,7 %               464 %                  24,1 %              0,002
+neu, nah              2,0 %                15 %                   0,2 %              0,082
+neu, weit             3,5 %                23 %                   0,7 %              0,027
+
+Nachmachen: Godot mit -- --flackern=ORDNER starten (für die Probe zusätzlich --probe), dann python flackern.py ORDNER.

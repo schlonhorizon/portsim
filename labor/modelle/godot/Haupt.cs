@@ -72,7 +72,8 @@ public partial class Haupt : Node3D
             _fertig = true;
             _anzeige.Bereit();
             if (Wert("katze") is { } kat) { float[] kz = kat.Split(',').Select(float.Parse).ToArray(); for (int i = 0; i < 3; i++) { Szene.Kraene[i].KatzeZ = kz[i]; Szene.Kraene[i].Sofort(); } }
-            if (Wert("bilder") is { } ordner) { await Aufnahmen.Mache(this, ordner); Ende(); }
+            if (Wert("flackern") is { } fl) { await Aufnahmen.Flackern(this, fl); Ende(); }
+            else if (Wert("bilder") is { } ordner) { await Aufnahmen.Mache(this, ordner); Ende(); }
             else if (Wert("tasten") != null) { await Aufnahmen.Tasten(this); Ende(); }
             else if (Wert("messen") is { } datei) { await Aufnahmen.Miss(this, datei); Ende(); }
         }
