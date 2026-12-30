@@ -876,13 +876,13 @@
   "steckbrief": "steckbriefe/reach-stacker-45t.json",
   "stufen": [
    {
-    "dreiecke": 10644,
+    "dreiecke": 10684,
     "materialien": [
      "Firmenfarbe",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 366644,
+    "bytes": 368228,
     "masse": [
      11.8,
      6.05,
@@ -892,13 +892,13 @@
     "greifrahmenbreite": 6.05
    },
    {
-    "dreiecke": 2592,
+    "dreiecke": 2616,
     "materialien": [
      "Firmenfarbe",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 126276,
+    "bytes": 127332,
     "masse": [
      11.8,
      6.05,

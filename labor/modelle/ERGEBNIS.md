@@ -1,0 +1,37 @@
+# Modelle im Look der Probe: Ergebnis
+
+Auftrag I aus [docs/NACHT.md](../../docs/NACHT.md), fertig am 2026-12-30. Alle sieben Punkte sind gebaut.
+
+**Starten:** Doppelklick auf `G:\Coding Workspace\Portsim\labor-modelle\Modelle.exe`. Tab nächster Blick (erst 8 Szenen, dann 13 Modelle), 1 Tag, 2 Abend, 3 Nacht, T Zeit läuft, C andere Farbe, L Schriftzüge an und aus, B Ausleger klappen, F1 Hilfe, F3 Messwerte, Esc Ende. Neu bauen: `bauen.ps1`.
+
+## Mängel
+
+- **Menschen sind aus der Nähe noch Figuren:** dunkle Gesichter, kurzer Hals, feste Haltungen ohne Bewegung.
+- **Nachtlicht:** Lampen auf den Schiffen leuchten durch Container hindurch. Das Deck der A-Klasse wirkt dort weiß, ihr Rumpf fast schwarz. Vor dem Kipper hat der Lichtfleck eine sichtbare Kante, der Schatten des Containerstapels ist hart.
+- **Containernummern** zerfallen bei sehr flachem Blick. Auf dem Deck des Mobilkrans bleiben feine Schattenstreifen.
+- **Spiegelungen** springen kaum noch, aber nicht nie: 2,0 % der Werte in der Ferne um mehr als ein Viertel, im Wasser der Probe 11,1 % ([Messung](pruefung/flackern.txt), Wellen dabei angehalten).
+- **Klein:** harter Rand am Erdhaufen, gezackte Ladungskante im Kipper, flache Hecköffnungen der A-Klasse.
+- Nichts fährt. Drehpunkte sind da und geprüft, bewegt wird in der Szene nur der Ausleger.
+- Nur auf Leons Rechner gemessen (RTX 4070).
+
+## Was geht
+
+22 Modelle mit je drei Stufen als GLB, dazu 18 Container-Gestaltungen. Alle 22 bestehen das Prüfskript in Blender: Maße, Drehpunkte, Pflichtpunkte, Dreiecke, unter 5 MB. Farben sind je Modell einstellbar, Schriftzüge liegen auf einer eigenen Ebene. Der Boden hat einen Regler für das Alter.
+
+**Bilder**, je Tag und Nacht, nah und aus Spielhöhe: Brücke [40 t](bilder/bruecke-40.jpg), [55 t](bilder/bruecke-55.jpg), [70 t](bilder/bruecke-70.jpg), [Container](bilder/container.jpg), [Menschen](bilder/mensch.jpg), [Reach Stacker](bilder/reachstacker.jpg), [Zugmaschine](bilder/zugmaschine.jpg), [Sattelzug](bilder/sattelzug.jpg), [Mobilkran](bilder/mobilkran.jpg), [Radlader](bilder/radlader.jpg), [Kipper](bilder/kipper.jpg), [Feeder](bilder/feeder.jpg), [A-Klasse](bilder/aklasse.jpg).
+
+**Abnahme durch einen zweiten Agenten**, dreimal nachgebessert: erst 5 von 13 „bleibt“, dann 10, dann 11, am Ende alle 13. Verlauf in [ABNAHME.md](ABNAHME.md).
+
+| 2560 × 1440, 3.948 Container, beide Schiffe | Tag | Abend | Nacht |
+|---|---|---|---|
+| langsamster Blick, Bilder/s ([alle Werte](messung/bildrate.csv)) | 152 | 73 | 84 |
+
+## Selbst entschieden
+
+- **Namen:** Terminal OSTKAI, Spedition NORDSPUR, Feeder „X-PORT LOTTE“. Ob es sie als Marke gibt, ist **nicht geprüft**. Kürzel in Containernummern enden auf X.
+- **A-Klasse:** in der Szene grün, ohne Namen und Schriftzug, wie im Auftrag. In der Datei ist sie graublau.
+- **Budget Mensch:** 10.000 / 2.200 / 300 Dreiecke, weil MODELLE.md dafür keines nennt. Jede Haltung ist ein eigenes Modell.
+- **Maße:** alle Brücken mit 30 m Spur. Achsen und Reifen des Mobilkrans sind geschätzt.
+- **Schatten:** Kräne und Schiffe werfen ihn mit der fernen Stufe, Seile gar nicht. Sonst entstehen Punktlinien am Boden.
+
+💬 **Vorschlag:** Diese Modelle als Grundlage nehmen. Menschen als Nächstes mit Skelett in Blender bauen, denn dort fehlt am meisten.

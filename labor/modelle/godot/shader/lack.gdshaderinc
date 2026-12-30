@@ -151,7 +151,7 @@ void fragment() {
 		float teil = dach ? 0.209 : 0.278;
 		float w = fract(weg / teil + 0.5);
 		float breit = length(vec2(dFdx(weg), dFdy(weg))) / teil;
-		float da = (1.0 - smoothstep(0.06, 0.20, breit)) * (dach ? 0.35 : 1.0);
+		float da = (1.0 - smoothstep(0.08, 0.27, breit)) * (dach ? 0.35 : 1.0);
 		float kw = max(breit * 0.6, 0.01); // Kanten so weich wie ein Bildpunkt
 		vec3 zumRand = vec3(halb.x - abs(lokal.x), min(lokal.y - 0.165, halb.y - 0.085 - lokal.y), halb.z - abs(lokal.z));
 		float feld = step(0.13, lange || dach ? zumRand.x : zumRand.z) * (dach ? 1.0 : step(0.0, zumRand.y));

@@ -8,9 +8,9 @@ neu, nah              2,0 %                15 %                   0,2 %         
 neu, weit             3,5 %                23 %                   0,7 %              0,027
 
 Nach der Abnahme noch einmal, mit Schiffen und allen neuen Lampen (die Szene ist jetzt heller, darum andere Werte als oben):
-Wasser der Probe D, nah    5,6 %           61 %                   4,2 %              0,025
-Wasser der Probe D, weit  14,8 %          236 %                  11,0 %              0,003
-neu, nah                   2,5 %           17 %                   0,3 %              0,053
-neu, weit                  4,5 %           34 %                   1,8 %              0,015
+Wasser der Probe D, nah    5,6 %           59 %                   4,2 %              0,025
+Wasser der Probe D, weit  14,5 %          237 %                  11,1 %              0,003
+neu, nah                   2,6 %           18 %                   0,4 %              0,055
+neu, weit                  4,6 %           37 %                   2,0 %              0,015
 
 Nachmachen: Godot mit -- --flackern=ORDNER starten (für die Probe zusätzlich --probe), dann python flackern.py ORDNER.

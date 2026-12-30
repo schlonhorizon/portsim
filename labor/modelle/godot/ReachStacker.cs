@@ -59,7 +59,7 @@ public static class ReachStacker
             using (w.Aus(dunkel, Stoff.Lack, 0.7f)) { w.Quader(-5.5f, 2.55f, 0.36f, 1.55f, -0.95f, 0.95f, 0); w.Quader(-0.95f, -4.0f, 0.62f, 1.60f, -1.42f, 1.42f, 0); }
             using (w.Aus(lack, Stoff.Lack, 0.45f))
             {
-                w.Quader(-5.9f, -4.6f, 0.8f, 2.50f, -1.45f, 1.45f, 0); w.Quader(-4.65f, -1.5f, 1.6f, 2.42f, -1.1f, 1.1f, 0);
+                w.Quader(-5.9f, -4.6f, 1.55f, 2.50f, -1.45f, 1.45f, 0); w.Quader(-4.65f, -1.5f, 1.6f, 2.42f, -1.1f, 1.1f, 0);
                 foreach (int s in PM) { w.Quader(-5.0f, -3.9f, 2.3f, 4.6f, s * 0.76f, s * 0.90f, 0); w.Quader(0.56f, 2.55f, 1.72f, 1.86f, s * 1.10f, s * 2.245f, 0); }
                 w.Quader(-0.93f, 1.05f, 3.76f, 3.92f, -0.75f, 0.75f, 0); w.Quader(-0.95f, 1.05f, 1.62f, 2.36f, -0.8f, 0.8f, 0);
             }
@@ -89,7 +89,7 @@ public static class ReachStacker
         using (w.Aus(lack, Stoff.Lack, 0.45f))
         {
             (Vector3[], string[]) G(float h, float v, float b, float y, float rh) => Ring(h, v, b, y, 0.06f, rh, n);
-            var ringe = mittel ? new[] { G(-5.62f, -4.6f, 1.30f, 0.72f, 0.35f), G(-5.88f, -4.6f, 1.45f, 1.0f, 0.45f), G(-5.90f, -4.6f, 1.47f, 1.55f, 0.45f), G(-5.86f, -4.6f, 1.45f, 2.30f, 0.45f), G(-5.70f, -4.6f, 1.36f, 2.52f, 0.42f) } : new[] { G(-5.88f, -4.6f, 1.45f, 0.9f, 0.45f), G(-5.90f, -4.6f, 1.47f, 2.50f, 0.45f) };
+            var ringe = mittel ? new[] { G(-5.62f, -4.6f, 0.88f, 0.72f, 0.35f), G(-5.88f, -4.6f, 0.92f, 1.0f, 0.45f), G(-5.90f, -4.6f, 0.92f, 1.66f, 0.45f), G(-5.90f, -4.6f, 1.47f, 1.70f, 0.45f), G(-5.86f, -4.6f, 1.45f, 2.30f, 0.45f), G(-5.70f, -4.6f, 1.36f, 2.52f, 0.42f) } : new[] { G(-5.88f, -4.6f, 1.45f, 0.9f, 0.45f), G(-5.90f, -4.6f, 1.47f, 2.50f, 0.45f) };
             Haut(w, ringe, (_, _) => 0, 1, true, false, true);
             w.Quader(-4.65f, -1.50f, 1.72f, 2.42f, -1.10f, 1.10f, 0.08f); // Haube
         }
@@ -123,7 +123,7 @@ public static class ReachStacker
             Leuchte(w, new Vector3(2.60f, 1.36f, s * 1.28f), new Vector3(0.05f, 0.18f, 0.26f), Farben.LichtKalt, 0.9f);
             if (mittel) using (w.Aus(dunkel, Stoff.Lack, 0.5f)) w.Quader(2.30f, 2.58f, 1.22f, 1.50f, s * 0.95f, s * 1.45f, 0.02f);
             Leuchte(w, new Vector3(Heck + 0.02f, 2.10f, s * 0.88f), new Vector3(0.03f, 0.13f, 0.30f), Farben.LichtRot, 0.16f);
-            if (nah) w.Schrift("45 t", Seite(new Vector3(-1.55f, 2.08f, s * 1.103f), s), 0.30f, Farben.Weiss);
+            if (nah) w.Schrift("45 t", Seite(new Vector3(-1.86f, 2.22f, s * 1.103f), s), 0.20f, Farben.Weiss);
         }
         if (nah) w.Schrift("RS 07", NachHinten(new Vector3(-5.872f, 2.36f, 0)), 0.17f, Farben.Weiss);
         // ---- Kabine unter dem Arm, rundum verglast

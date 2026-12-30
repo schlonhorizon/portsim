@@ -25,7 +25,7 @@ public partial class Himmel : Node3D
         {
             ShadowEnabled = true, DirectionalShadowMode = DirectionalLight3D.ShadowMode.Parallel4Splits, DirectionalShadowMaxDistance = 320,
             DirectionalShadowSplit1 = 0.07f, DirectionalShadowSplit2 = 0.18f, DirectionalShadowSplit3 = 0.45f,
-            DirectionalShadowBlendSplits = true, LightAngularDistance = 0.10f, LightVolumetricFogEnergy = 0.12f, ShadowBias = 0.03f, ShadowNormalBias = 1.0f, ShadowBlur = 0.8f,
+            DirectionalShadowBlendSplits = true, LightAngularDistance = 0.10f, LightVolumetricFogEnergy = 0.12f, ShadowBias = 0.10f, ShadowNormalBias = 2.5f, ShadowBlur = 0.8f,
         };
         _mond = new DirectionalLight3D { LightColor = new Color(0.60f, 0.72f, 1f), ShadowEnabled = false, SkyMode = DirectionalLight3D.SkyModeEnum.LightOnly };
         AddChild(_sonne);
