@@ -12,6 +12,10 @@ public static class Katalog
     {
         foreach (var m in Kranmass.Alle) yield return Bruecke.Modell(m);
         foreach (var t in new[] { Containerlager.Typ.Hoch40, Containerlager.Typ.Normal20, Containerlager.Typ.Kuehl40 }) yield return Containermodell.Modell(t);
+        yield return Zugmaschine.Modell();
+        yield return Zugmaschine.AnhaengerModell();
+        yield return Sattelzug.Modell();
+        yield return ReachStacker.Modell();
         foreach (var h in Mensch.Haltungen) yield return Mensch.Modell(h.Id);
     }
 

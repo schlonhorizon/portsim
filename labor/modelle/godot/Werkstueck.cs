@@ -105,9 +105,18 @@ public sealed class Werkstueck
         Viereck(a, b, c, d, n, kante);
     }
 
+    /// <summary>
+    /// Vereinfacht alles, was gerade gebaut wird: Fasen fallen weg, Rohre bekommen höchstens „Seiten“ Ecken, Teile unter „Kleinst“ Metern entstehen gar nicht.
+    /// So kommen die Stufen 1 und 2 aus demselben Bauplan wie Stufe 0.
+    /// </summary>
+    public static (float Kleinst, int Seiten)? Grob;
+    private bool Entfaellt(float groesse) => Grob is { } g && groesse < (Stoff == Stoff.Leuchte ? g.Kleinst * 0.6f : g.Kleinst);
+
     /// <summary>Quader um die Mitte, mit Fase. Die Form lässt sich beim Setzen jedes Punktes noch verziehen.</summary>
     public void Quader(Vector3 mitte, Vector3 groesse, float fase = 0.01f, Func<Vector3, Vector3>? form = null)
     {
+        if (Entfaellt(Mathf.Max(groesse.X, Mathf.Max(groesse.Y, groesse.Z)))) return;
+        if (Grob != null) fase = 0;
         var h = groesse / 2;
         float f = Mathf.Min(fase, 0.45f * Mathf.Min(groesse.X, Mathf.Min(groesse.Y, groesse.Z)));
         Vector3 Ort(int s, int achse)
@@ -179,7 +188,8 @@ public sealed class Werkstueck
     public void Rohr(Vector3 a, Vector3 b, float radius, int seiten = 8, float endRadius = -1, bool deckel = true, float fase = 0)
     {
         float r2 = endRadius < 0 ? radius : endRadius, l = a.DistanceTo(b);
-        if (l < 1e-5f) return;
+        if (l < 1e-5f || Entfaellt(Mathf.Max(l, radius * 2))) return;
+        if (Grob is { } g) { fase = 0; seiten = Math.Min(seiten, radius > 0.6f ? g.Seiten * 2 : g.Seiten); if (radius < g.Kleinst * 0.12f) deckel = false; }
         using var _ = Bei(Zwischen(a, b));
         float steigung = (radius - r2) / l;
         for (int i = 0; i < seiten; i++)
@@ -234,6 +244,7 @@ public sealed class Werkstueck
     /// <summary>Fläche aus einem Umriss in x und y, entlang z ausgezogen, mit Fase an beiden Stirnseiten.</summary>
     public void Prisma(Vector2[] umriss, float z0, float z1, float fase = 0.01f, Transform3D? lage = null)
     {
+        if (Grob != null) fase = 0;
         using var gesetzt = Bei(lage ?? Transform3D.Identity);
         int n = umriss.Length;
         float flaeche = 0;
@@ -270,6 +281,12 @@ public sealed class Werkstueck
     /// <summary>Schlauch, Kabel oder gebogenes Rohr durch mehrere Punkte.</summary>
     public void Leitung(IReadOnlyList<Vector3> weg, float radius, int seiten = 6)
     {
+        if (Grob is { } g)
+        {
+            if (radius < g.Kleinst * 0.12f) return;
+            seiten = Math.Min(seiten, 3);
+            if (weg.Count > 9) weg = Enumerable.Range(0, 9).Select(i => weg[i * (weg.Count - 1) / 8]).ToList();
+        }
         int n = weg.Count;
         var ringe = new Vector3[n][];
         var richtungen = new Vector3[n][];

@@ -24,6 +24,8 @@ public sealed class Modell
     public Color[] Farben { get; init; } = { Modelle.Farben.KranRot, Modelle.Farben.KranGrau, Modelle.Farben.Weiss };
     /// <summary>Bis zu diesen Entfernungen gelten Stufe 0 und 1.</summary>
     public (float Nah, float Mittel) Grenzen { get; init; } = (45, 190);
+    /// <summary>Kleinste Teile in Metern, die Stufe 1 und Stufe 2 noch zeigen. Ohne Angabe baut jede Stufe genau das, was der Plan sagt.</summary>
+    public (float Mitte, float Fern)? Kleinst { get; init; }
     public List<Teil> Teile { get; } = new();
     public List<(string Name, string Eltern, Vector3 Ort)> Punkte { get; } = new();
 
@@ -39,7 +41,11 @@ public sealed class Modell
     public Werkstueck? Stueck(Teil t, int stufe)
     {
         if (t.Bau == null) return null;
-        if (!_stuecke.TryGetValue((t.Name, stufe), out var w)) _stuecke[(t.Name, stufe)] = w = t.Bau(stufe);
+        if (!_stuecke.TryGetValue((t.Name, stufe), out var w)) 
+        {
+            if (stufe > 0 && Kleinst is { } k) Werkstueck.Grob = stufe == 1 ? (k.Mitte, 6) : (k.Fern, 4);
+            try { _stuecke[(t.Name, stufe)] = w = t.Bau(stufe); } finally { Werkstueck.Grob = null; }
+        }
         return w;
     }
 

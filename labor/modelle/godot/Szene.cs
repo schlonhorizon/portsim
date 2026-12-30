@@ -45,8 +45,6 @@ public partial class Szene : Node3D
         Stelle(Kaimauer.Ausstattung(-81, 81).Netz(Stoffe.Kai), Vector3.Zero);
         var fender = Kaimauer.Fender().Netz(Stoffe.Kai);
         foreach (float x in new[] { -60f, -20, 20, 60 }) Stelle(fender, new Vector3(x, 0, 0));
-        Stufen(k => Zugmaschine.Baue(k), new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ), "Zugmaschine");
-        Stufen(k => Zugmaschine.Anhaenger(k), new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ), "Anhänger");
         const float mitte = (Mass.SchieneWasser + Mass.SchieneLand) / 2;
         for (int i = 0; i < 3; i++) Kraene[i] = Modelle.Kran.Stelle(Kranmass.Alle[i], this, new Vector3(KranX[i], 0, mitte));
         Stelle(Kaimauer.Gurt(-81, 81, KranX.Select(x => (x + Bruecke.KabelX + 0.8f, x + 19.5f)).ToArray()).Netz(Stoffe.Kai), Vector3.Zero);
@@ -54,12 +52,26 @@ public partial class Szene : Node3D
         AddChild(_lager);
         Stapel.Fuelle(_lager);
         Stapel.Schauwand(_lager);
+        Fahrzeuge(_lager);
         var umland = new Umland();
         AddChild(umland);
         umland.Baue(this, _lager);
         Kleinteile();
         Beleuchtung();
         _lager.Schliesse();
+    }
+
+    private void Fahrzeuge(Containerlager lager)
+    {
+        _zug = Exemplar.Stelle(Zugmaschine.Modell(), this, new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ));
+        Exemplar.Stelle(Zugmaschine.AnhaengerModell(), this, new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ));
+        var rs = Exemplar.Stelle(ReachStacker.Modell(), this, new Vector3(-21, 0, -57), -62);
+        Mensch.Fahrer(rs, Vector3.Right, true, Mensch.Orange, Mensch.HelmGelb, 2);
+        var last = Exemplar.Stelle(Sattelzug.Modell(), this, new Vector3(-22, 0, -43.1f));
+        last.Teile["ladung"].Visible = false; // im Spiel sitzt dort ein echter Container mit Gestaltung und Nummer
+        lager.Setze(Containerlager.Typ.Normal40, new Transform3D(new Basis(Vector3.Up, Mathf.Pi), new Vector3(-22, 0, -43.1f) + Sattelzug.Ladepunkt), 8, 0.37f);
+        Mensch.Fahrer(last, Vector3.Right, true, Mensch.Blau, Mensch.HelmWeiss, 1);
+        Mensch.Fahrer(_zug, Vector3.Right, true, Mensch.Gelb, Mensch.HelmGelb, 0);
     }
 
     private Containerlager _lager = null!;
@@ -147,6 +159,7 @@ public partial class Szene : Node3D
     }
 
     private OmniLight3D _rundum = null!;
+    private Exemplar _zug = null!;
     private float _dunkel;
 
     public override void _Process(double delta)

@@ -169,6 +169,18 @@ void fragment() {
 		farbe = mix(vec3(0.45), farbe, 0.72);
 		rau = 0.12;
 	} else {
+		if (stoff == 2 && extra > 0.25 && extra < 0.35) { // Lauffläche: Stollen um die Achse des Rades
+			vec2 quer = normalize(lokal.xy);
+			float r = length(lokal.xy);
+			float lauf2 = smoothstep(0.75, 0.95, dot(normalize(richtung).xy, quer));
+			float anzahl = floor(6.2832 * r / 0.13);
+			float w = atan(lokal.y, lokal.x) / 6.2832 * anzahl;
+			float schulter = fract(lokal.z * 3.3) - 0.5;
+			float fug = abs(fract(w + sign(schulter) * 0.25 + abs(schulter) * 1.2) - 0.5) * 2.0;
+			float weich2 = max(length(vec2(dFdx(lokal.x) + dFdx(lokal.y), dFdy(lokal.x) + dFdy(lokal.y))) / 0.065, 0.05);
+			float nut = (1.0 - smoothstep(0.34 - weich2, 0.34 + weich2, fug)) * (1.0 - smoothstep(0.35, 0.9, weich2));
+			farbe *= 1.0 - 0.72 * nut * lauf2;
+		}
 		if (stoff == 6) { // Warnstreifen
 			float s = (uv.x + uv.y) / 0.42;
 			float weich = length(vec2(dot(gx, vec2(1.0)), dot(gy, vec2(1.0)))) / 0.42;
