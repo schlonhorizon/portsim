@@ -1,0 +1,236 @@
+{
+  "id": "schienendrehkran",
+  "art": "geraet",
+  "vorbild": "Liebherr LPS 420 E (elektrischer Schienen-Portaldrehkran, Portal auf 12-m-Kranspur nach R23 B22)",
+  "masse": {
+    "spurweite_min": {
+      "wert": 6.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf (S. 2 & 4: Spurweite Portal 'min. 6.0 m / max. individual'; projektspezifisch anpassbar, im Hafenbau typisch 12,0 m nach R23 B22)"
+    },
+    "spurweite_ziel": {
+      "wert": 12.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "docs/research/R23-baukatalog.md (B22 & Q9 Lastenheft Kaiserhafen III Bremerhaven: Standard-Kranspurweite 12,0 m für Schienendrehkrane; liegt im freigegebenen Bereich 'min. 6.0 m / max. individual' des Liebherr LPS 420 E)"
+    },
+    "ausladung_min": {
+      "wert": 10.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf (S. 3: Min. Outreach 10,5 m im Haken-/Schüttgutbetrieb; Containerbetrieb 11,0 m laut S. 5)"
+    },
+    "ausladung_max": {
+      "wert": 48.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf (S. 1, 3 & 5: Maximum outreach 48 m)"
+    },
+    "ausleger_laenge": {
+      "wert": 48.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/en-int/p/lps420-5391561 (Technische Daten LPS 420: Jib length 48 m)"
+    },
+    "hubhoehe_min_ausladung": {
+      "wert": 44.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf (S. 7: Above quay at minimum radius 44,0 m, abhängig von Portalhöhe)"
+    },
+    "hubhoehe_max_ausladung": {
+      "wert": 29.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf (S. 7: Above quay at maximum radius 29,0 m, abhängig von Portalhöhe)"
+    },
+    "hubtiefe_unter_kai": {
+      "wert": 10.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf (S. 7: Below quay level approx. 10,0 m)"
+    },
+    "tragkraft_max": {
+      "wert": 124,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf (S. 1, 3 & 7: Maximum lifting capacity 124 t im Schwerlastbetrieb A3 bei 10,5–12 m Ausladung; Standardbetrieb A6 ≤ 70 t, Container A7 ≤ 57 t, 4-Seil-Greifer A8 ≤ 46 t)"
+    },
+    "tragkraft_max_ausladung": {
+      "wert": 27.3,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf (S. 3: Hook operation on the ropes bei 48 m Ausladung = 27,3 t; Container-Spreader Single Lift bei 48 m = 22,0 t laut S. 5)"
+    },
+    "gewicht_gesamt": {
+      "wert": 371,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/en-int/p/lps420-5391561 (Technische Daten LPS 420: Total weight 371 t, abhängig von Portalauslegung)"
+    },
+    "radlast_standard": {
+      "wert": 30,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf (S. 6: Bogie system 30 t wheel load, optional 50 t wheel load)"
+    },
+    "tempo_fahren": {
+      "wert": 1.8,
+      "einheit": "km/h",
+      "art": "abgeleitet",
+      "quelle": "30 m/min × 60 ÷ 1000 = 1,8 km/h aus https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf (S. 6–7: Travelling 30 m/min, auch unter Last)"
+    },
+    "hubgeschwindigkeit_max": {
+      "wert": 100,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf (S. 7: Hoisting / lowering 0–100 m/min bei LPS 420 E)"
+    },
+    "drehgeschwindigkeit": {
+      "wert": 1.6,
+      "einheit": "U/min",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf (S. 7: Slewing 0–1,6 rpm)"
+    },
+    "wippzeit_20_auf_40m": {
+      "wert": 19,
+      "einheit": "s",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf (S. 7: Luffing 20 m to 40 m = 19 seconds)"
+    },
+    "fahrstrecke_kabel": {
+      "wert": 160,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf (S. 6: Travelling distance low voltage from left to right ~160 m)"
+    },
+    "wind_sturm_max": {
+      "wert": 42,
+      "einheit": "m/s",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/en-int/p/lps420-5391561 (Storm protection: manual storm anchor suitable for wind speeds up to 42 m/s)"
+    }
+  },
+  "silhouette": [
+    "Hohes, durchfahrbares Vierbein-Stahlportal auf zwei Schienen-Fahrwerksbalken (12 m Kranspur für Lkw- und Bahndurchfahrt unter dem Kran)",
+    "Umlaufende, rundum vergeländerte Portalplattform mit kurzem zylindrischem Sockeladapter unter dem Drehkranz und großer Kabeltrommel seitlich an einem Portalbein",
+    "Kompaktes, quaderförmiges Maschinenhaus (gelb/grau) mit schlankem, hohem Stahlrohrturm darüber (gleicher Oberwagen wie beim Hafenmobilkran)",
+    "Weit oben an der Vorderseite des Turms sitzende, rundum verglaste Turmkabine und langer, schräger 4-Gurt-Gittermastausleger (48 m) mit oben liegendem Zug-Wippzylinder",
+    "Durchgehende, außen liegende Zugangstreppe an einer Portalstütze bis zur Portalplattform und rückseitige Turmleiter bis zur Kabine und Turmspitze"
+  ],
+  "bauteile": [
+    {
+      "name": "schienenportal_und_fahrwerke",
+      "beschreibung": "Geschweißtes Vierbein-Kastenportal mit gewölbtem Durchfahrtsprofil für Bahngleise und Lkw (Spurweite ab 6,0 m, im Hafenbetrieb 12,0 m nach R23 B22) auf langen gelben Mehrrad-Schienenfahrwerken (Bogies, 30 t Radlast, 8–12 × 9,5-kW-Getriebemotoren). Alle vier Ecken tragen Endpuffer, optische Anti-Kollisionssensoren, Sturmanker und gelbe Fahr-Warnleuchten",
+      "beweglich": "fährt elektrisch auf den Kaikranschienen (auch unter Last)",
+      "grenzen": "Fahrtempo 30 m/min (1,8 km/h), Fahrweg bei Niederspannungskabel ca. 160 m"
+    },
+    {
+      "name": "kabeltrommel_und_trafo",
+      "beschreibung": "Große motorbetriebene Stromkabeltrommel seitlich auf einer Stahlkonsole an der landseitigen Portalstütze mit Kabel-Umlenktrichter hinunter zum Kabelkanal neben der Schiene (400 V Niederspannung oder optional 1–20 kV Hochspannung mit zusätzlichem Transformator am Portal)",
+      "beweglich": "Trommel wickelt das Stromkabel synchron zur Kranfahrt auf und ab",
+      "grenzen": "gekoppelt an Kranfahrweg"
+    },
+    {
+      "name": "treppen_und_podeste",
+      "beschreibung": "Durchgehende, geneigte Stahl-Außentreppe mit Handläufen an der einen Portalstütze (S. 6) vom unteren Fahrwerksträger bis hoch auf das geschlossene, umlaufend umwehrte Portal-Plattformdeck unter dem Drehkranz. Von dort Zugang ins Maschinenhaus und über eine rückseitige, umwehrte Turm-Steigleiter/Treppe bis zum umlaufenden Gitterrost-Podest der Turmkabine sowie bis zum Wartungspodest an der Turmspitze",
+      "beweglich": "Portaltreppe und Portalplattform starr am Portal; Turmleiter und Kabinenpodest drehen mit dem Oberwagen",
+      "grenzen": "starr an Portal bzw. Oberwagen"
+    },
+    {
+      "name": "maschinenhaus_und_schaltanlage",
+      "beschreibung": "Voll verkleidetes, quaderförmiges Maschinenhaus direkt auf dem Drehkranz mit vollelektrischem Hauptantrieb, Hubwinde, Drehwerk und innen liegendem Schaltschrankraum; darüber ein leicht konischer runder Stahlturm bis zum Seilrollenkopf",
+      "beweglich": "dreht um die Hochachse",
+      "grenzen": "endlos 360 Grad, bis 1,6 U/min"
+    },
+    {
+      "name": "turmkabine",
+      "beschreibung": "Nach vorn auskragende, rundum verglaste Krankabine (70 % Sicherheitsglas inkl. Bodenfenster) hoch an der Vorderseite des Turms, unmittelbar am Ausleger vorbei mit freier Sicht in den Schiffsladeraum und auf den Kai",
+      "beweglich": "dreht fest mit dem Oberwagen",
+      "grenzen": "starr am Turm"
+    },
+    {
+      "name": "gitterausleger_und_wippzylinder",
+      "beschreibung": "48,0 m langer 4-Gurt-Gittermastausleger, am Turm angelenkt, mit oberhalb des Auslegers liegendem Zug-Wippzylinder (Pull Cylinder) sowie Abspannseilen zur Turmspitze. Trägt Arbeitsscheinwerfer entlang des Auslegers und am Turm sowie rote Hindernisfeuer an Turm- und Auslegerspitze",
+      "beweglich": "wippt um das Turmgelenk",
+      "grenzen": "Ausladung 10,5 bis 48,0 m, Wippzeit 20 auf 40 m = 19 s"
+    },
+    {
+      "name": "hubwerk_und_lastaufnahmemittel",
+      "beschreibung": "Zwei- oder Vierseil-Hubwerk mit Drehwerk (Rotator 3,5 t) und wahlweise Doppelhaken (Ramshorn Hook 3,0 t für Stückgut/Schwerlast bis 124 t), Vierseil-/Motorgreifer (bis 75 / 90 t brutto im Schüttgut- und Schrottbetrieb) oder Teleskop-Containerspreader (9,0 t, 41 t Nutzlast)",
+      "beweglich": "hebt/senkt vertikal, Rotator dreht Last",
+      "grenzen": "Hubhöhe +44,0 m bis −10,0 m unter Kai, Hubtempo bis 100 m/min"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt",
+    "fahrersitz",
+    "scheinwerfer_ausleger_1",
+    "scheinwerfer_ausleger_2",
+    "scheinwerfer_turm_links",
+    "scheinwerfer_turm_rechts",
+    "hindernisfeuer_turmspitze",
+    "hindernisfeuer_auslegerspitze",
+    "warnleuchte_portal_vl",
+    "warnleuchte_portal_vr",
+    "warnleuchte_portal_hl",
+    "warnleuchte_portal_hr",
+    "kabelanschluss_trommel",
+    "einstieg_treppe"
+  ],
+  "farben": "Herstellerstandard laut Prospekt: Portal und Turm dunkelgrau/anthrazit, Schienenfahrwerke (Bogies) und Maschinenhaus-Verkleidung Liebherr-Gelb (als Betreiber-Hauptfarbe frei wählbar), Gitterausleger hellgrau, Turmkabine grauweiß, Treppen/Podeste/Geländer feuerverzinkt silbergrau, Hakenflasche signalrot",
+  "varianten": [
+    "Leichtere 84-t-Ausführung LPS 420 E (gleiche 48 m Ausladung, 2,5-t-Rotator, 4-Seil-Greifer 45 t / Motorgreifer 52 t)",
+    "Kleinerer Schienendrehkran für schmale Stückgutkais (z. B. Liebherr LPS 180 / LPS 280 oder klassischer Doppellenker-Wippdrehkran wie Ardelt Tukan 1500 mit 40–45 m Ausladung und 45–50 t Tragkraft)",
+    "Schwererer Portaldrehkran LPS 550 (154 t, 54 m Ausladung, identischer Oberwagen zum LHM 550) oder feste Sockelausführung LFS 420 E ohne Fahrportal"
+  ],
+  "ansichten": [
+    {
+      "blick": "schraeg_seite_und_portaldetail",
+      "link": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf"
+    },
+    {
+      "blick": "produktseite_technische_daten",
+      "link": "https://www.liebherr.com/en-int/p/lps420-5391561"
+    }
+  ],
+  "fehlt": [
+    "Exakte Portalhöhe, Durchfahrtshöhe, Portallänge über Puffer und Turmspitzenhöhe ab Kai für genau 12,0 m Spurweite (Liebherr baut das Portal projektspezifisch 'Individual height / min. 6,0 m – max. individual' und gibt im LPS-420-E-Datenblatt keine festen Portal-Außenmaße an)",
+    "Exakte Höhe des Ausleger-Drehpunkts und Augenhöhe der Turmkabine ab Portaloberkante bzw. Kai (hängt von der gewählten Portalhöhe ab)",
+    "Exakte Radanzahl je Schienen-Bogie und Raddurchmesser (im Datenblatt nur 30 t / optional 50 t Radlast und 8–12 × 9,5-kW-Antriebe belegt)",
+    "Exakte Scheinwerfer-Stückzahl und Wattzahl am Ausleger und Turm (im LPS-420-E-Kurzdatenblatt nicht aufgeschlüsselt; vergleichbar zum LHM-Oberwagen)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "ausladung_min = 10.5 m, ausladung_max = 48.0 m, tragkraft_max = 124 t (27.3 t bei 48 m)",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 1 & 3 direkt geöffnet: 124 t bei 10,5–12 m, 27,3 t bei 48 m)"
+    },
+    {
+      "wert": "hubhoehe = 44.0 m (min. Ausladung) / 29.0 m (max. Ausladung) / -10.0 m unter Kai",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 7 direkt geöffnet)"
+    },
+    {
+      "wert": "hubgeschwindigkeit = 100 m/min, drehen = 1.6 U/min, wippen = 19 s, fahren = 30 m/min (1.8 km/h)",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 6–7 direkt geöffnet)"
+    },
+    {
+      "wert": "spurweite_min = 6.0 m (max. individual), radlast_standard = 30 t, fahrstrecke_kabel = 160 m",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lps-420-e/liebherr-lps-420-e-portal-slewing-electric-datasheet-english.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2 & 6 direkt geöffnet)"
+    },
+    {
+      "wert": "gewicht_gesamt = 371 t, ausleger_laenge = 48.0 m, sturmanker bis 42 m/s",
+      "quelle": "https://www.liebherr.com/en-int/p/lps420-5391561",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (Liebherr-Produktseite direkt geöffnet)"
+    }
+  ]
+}
