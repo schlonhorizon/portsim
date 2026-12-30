@@ -130,7 +130,7 @@ Hier steht jedes Gerät, das am Schiff arbeitet und beim Setzen seine Reichweite
 |---|---|---|---|---|---|
 | B38 | Halde mit Radlader | aufziehen | Radlader für die Abfahrt | Start | D |
 | B41 | Silo | Linie | Band oder Heber | M3 | 1 |
-| B40 | Schüttguthalle, staubdicht mit Skill 2 | aufziehen | Straße oder Band | M3 | S |
+| B40 | Schüttguthalle, staubdicht mit Skill 2 | aufziehen | Straße oder Band, Radlader | M3 | S |
 | B39 | Halde mit Kombigerät | aufziehen, ab 200 m Länge | Band | Skill 2 | S |
 | B42 | Rundlager mit Kuppel | einzeln | Band | M6 | S |
 
@@ -175,7 +175,7 @@ Hier steht jedes Gerät, das am Schiff arbeitet und beim Setzen seine Reichweite
 | S06 | Einbahn mit zwei Spuren, 7 m | Linie | – | Start | 1 |
 | S04 | Betriebsstraße, 5,5 m | Linie | – | Start | 1 |
 | S05 | Schotterweg, 4,5 m | Linie | – | Start | 1 |
-| S07 | Schwerlaststraße, 9 m | Linie | – | Start | 1 |
+| S07 | Schwerlaststraße, 9 m, für Reach Stacker nur im Terminal 💬 | Linie | – | Start | 1 |
 | S10 | Rad- und Fußweg, 3 m | Linie | – | Start | 1 |
 | S17 | Vier Spuren mit Mittelstreifen | Linie | – | Start | S |
 | S18 | Zubringer zur Autobahn | Linie | Kartenrand | Start | S |
@@ -276,7 +276,7 @@ Hier steht jedes Gerät, das am Schiff arbeitet und beim Setzen seine Reichweite
 |---|---|---|---|---|---|
 | B106 | Zaun, Mauer, Leitplanke, Geländer | Linie | – | Start | 1 |
 | B108 | Lichtmast | einzeln | – | Start | 1 |
-| B109 | Laterne und Strahler | einzeln | – | Start | S |
+| B109 | Laterne und Strahler für Plätze und Gebäude | einzeln | – | Start | S |
 | B107 | Schranke und Pförtner, nur Schmuck | einzeln | Straße | Start | S |
 
 **Grün (2)**
@@ -312,7 +312,7 @@ Hier steht jedes Gerät, das am Schiff arbeitet und beim Setzen seine Reichweite
 | B74 | Halle über dem Liegeplatz | einzeln | Kai | Skill 4 | S |
 | B57 | Gasterminal: Erdgas schwimmend oder CO₂ | einzeln | Flüssiggutanleger | je Skill 4 | S |
 | B117 | Wahrzeichen | einzeln | je nach Bau | ab M7 | S |
-| B118 | Großprojekt | einzeln | je nach Bau | ab M7 | S |
+| B118 | Großprojekt, auch die Eisenbahnfähre | einzeln | je nach Bau | ab M7 | S |
 
 ## 4. Kein Eintrag im Menü
 
@@ -339,13 +339,15 @@ Hier steht jedes Gerät, das am Schiff arbeitet und beim Setzen seine Reichweite
 
 **Entsteht von selbst und steht schon in der Vorschau (9):** B14 Tonnen, B15 Poller, Fender, Leitern, B16 Kranschiene, B28 Ladearm, B54 Pumpenhaus, B65 Vorfahrt mit Busplätzen, B76 Weiche, B79 Bahnübergang (in R22: S11), B80 Prellbock.
 
-**Schalter und Betriebsarten der Straßenwerkzeuge (9):**
+**Schalter und Betriebsarten der Straßenwerkzeuge (10):**
 
-| Wo | Was |
-|---|---|
-| Schalter an der Straße | S08 Wartestreifen, S09 Gehweg |
-| Schalter an der Kreuzung | S15 Kreisverkehr, S16 Ampel, S26 Abbiegespur |
-| Betriebsart beim Ziehen, auch für Gleise | S12 Rampe, S13 Brücke, S19 Einschnitt und Unterführung, S20 Tunnel |
+| Wo | Was | Stufe |
+|---|---|---|
+| Schalter an der Straße | S27 Laternen am Rand | D |
+| Schalter an der Straße | S08 Wartestreifen, S09 Gehweg | 1 |
+| Schalter an der Kreuzung | S15 Kreisverkehr, S16 Ampel, S26 Abbiegespur | 1 |
+| Betriebsart beim Ziehen, auch für Gleise | S12 Rampe, S13 Brücke | 1 |
+| Betriebsart beim Ziehen, auch für Gleise | S19 Einschnitt und Unterführung, S20 Tunnel | S |
 
 ## 5. Fahrzeuge: am Terminal, nicht im Baumenü
 
@@ -389,8 +391,8 @@ Hier steht jedes Gerät, das am Schiff arbeitet und beim Setzen seine Reichweite
 1. **Die 30 wichtigsten aus R23 lassen das Silo ohne Abfahrt.** B41 steht darin, die Lkw-Verladestelle B47 nicht. Hier ist B47 deshalb in der ersten Version.
 2. **Fünf Einträge fehlen in den Katalogen:** Terminalfläche, Abstellfläche für Geräte, Stellplätze an der Straße, Becken vertiefen, Land formen. Die ersten drei stammen aus [BAUEN.md](BAUEN.md) und Auftrag K, die letzten zwei aus dem [KONZEPT](KONZEPT.md).
 3. **Manche Technik ist vor ihrer Grundlage frei.** Mit den ersten Punkten bei M1 kann man B59, B29, B24, B09, B45, B56, B98, B91 und B18 freischalten, der Autohof kommt aber erst mit M4, Fährrampe, Bahn, Silo und Umspannwerk mit M3. Der Satz an der grauen Karte muss dann beides nennen.
-4. **Der Betriebshof kommt mit M1, Fahrzeuge braucht man ab Start.** R23 schreibt: ohne Betriebshof keine eigenen Fahrzeuge. Mit dem Kauf am Terminal passt das nicht zusammen. 💬 Kaufen geht ab Start, der Betriebshof ist nur der bessere Platz zum Parken, Tanken und Warten.
-5. **Strom:** R23 verlangt ihn für Containerbrücke, Lagerkran und Bahnkran, R17 lässt genau diese ohne Anschluss mitlaufen (Abschnitt 6.3). Hier gilt R17, sonst bräuchte die erste Brücke ein Umspannwerk, das erst mit M3 kommt.
+4. **Der Betriebshof kommt mit M1, Fahrzeuge braucht man ab Start.** R23 schreibt: ohne Betriebshof keine eigenen Fahrzeuge. Mit dem Kauf am Terminal passt das nicht zusammen. M1 hat Leon am 2026-12-27 angenommen, deshalb steht es als Frage 6 in [VERFAHREN.md](VERFAHREN.md). 💬 Kaufen geht ab Start, der Betriebshof ist nur der bessere Platz zum Parken, Tanken und Warten.
+5. **Strom:** R23 verlangt ihn für Containerbrücke, Lagerkran und Bahnkran, R17 lässt genau diese ohne Anschluss mitlaufen (Abschnitt 6.3). Hier gilt R17, sonst bräuchte die erste Brücke ein Umspannwerk, das erst mit M3 kommt. **Offen bleiben die Kühlcontainerplätze:** frei ab M2, ihr Anschluss erst ab M3. 💬 Beides auf M3.
 
 ## 7. Abweichungen von R23, Abschnitt 7
 

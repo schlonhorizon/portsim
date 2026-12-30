@@ -25,11 +25,11 @@
 Zwei Fälle liegen quer dazu:
 
 - **Bearbeiten.** Packhalle, Schredder und Betriebe sind Lager, bei denen hinten etwas anderes herauskommt als vorn hineingeht. Das KONZEPT sieht das als Verarbeitung vor (Abschnitt 4). In den Linien ist es ein Lager mit mehreren Ausgängen.
-- **Mehrere Ketten an einem Schiff.** Fähre, Kreuzfahrt und Con-Ro haben zwei bis drei zugleich. Am Schiff steht dann eine Zeile je Kette, und die langsamste bestimmt die Abfahrt.
+- **Mehrere Ketten an einem Schiff.** Fähre, Kreuzfahrt und Schiffe mit Containern und Autos zugleich (Con-Ro) haben zwei bis drei zugleich. Am Schiff steht dann eine Zeile je Kette, und die langsamste bestimmt die Abfahrt.
 
 ## 3. Alle Ketten
 
-Lesehilfe: „M3“ ist ein Meilenstein, „Skill 2“ eine Technik mit ihren Punkten. Umlauf und Zahlen folgen in Abschnitt 5.
+Lesehilfe: „M3“ ist ein Meilenstein, „Skill 2“ eine Technik mit ihren Punkten. **Lkw** gehören immer Kunden, **Muldenkipper** dem Spieler. TEU zählt Container in 20-Fuß-Längen. Zahlen folgen in Abschnitt 5.
 
 ### 3.1 Container
 
@@ -45,7 +45,7 @@ Lesehilfe: „M3“ ist ein Meilenstein, „Skill 2“ eine Technik mit ihren Pu
 
 - **Wahl und Folge:** Gewählt wird das Lager, daraus folgt fast alles. Portalhubwagen sparen die Zugmaschinen, brauchen aber Platz und passen mit 12,5 bis 15,7 m Höhe unter keine Brücke. Portalkrane lagern dichter und brauchen beides, Kran und Zugmaschinen.
 - **Beim Bauen zu sehen:** TEU, nötige Fahrzeuge, die Seite, an der Lkw halten, und welche Schiffe der Kran erreicht (Reihen).
-- **Umrüsten:** 1 → 2 → 3 → 4 durch Darüberbauen (Härtefall 1). Der Kran bleibt stehen.
+- **Umrüsten:** 1 → 2 → 3 → 4 durch Darüberbauen (Härtefall 1). Der Kran bleibt stehen, das automatische Lager braucht aber eine Containerbrücke.
 - **Zurück:** dieselbe Linie rückwärts. Exportcontainer kommen Tage vorher und belegen Platz, bevor das Schiff da ist.
 
 ### 3.2 Trockenes Schüttgut
@@ -64,7 +64,7 @@ Lesehilfe: „M3“ ist ein Meilenstein, „Skill 2“ eine Technik mit ihren Pu
 - **Wahl und Folge:** die Lage der Halde. In Reichweite braucht sie nur einen Radlader. Weiter weg kostet sie Kipper oder ein Band. Ohne Halde bestimmen die Lkw, wie lange das Schiff liegt.
 - **Beim Bauen zu sehen:** der Reichweitenkreis und an der Halde „direkt“ oder „per Kipper, 140 m“. Bei Getreide: „muss trocken liegen“. Bei 13 zeigt das Schiff, wie weit sein Ausleger reicht (66 bis 80 m).
 - **Umrüsten:** Zu einer Halde kann später ein Band kommen, die Kipper werden dann frei. Halde mit Radlader → Halde mit Kombigerät ist wieder Darüberbauen.
-- **Achtung, 15:** Ein Kombigerät lagert ein oder aus, nie beides. Schiff und Zug zugleich brauchen zwei ([R03](research/R03-trockenes-schuettgut.md)).
+- **Achtung, 15:** Ein Kombigerät (ein großes Gerät auf Schienen, das Halden auf- und abbaut) lagert ein oder aus, nie beides. Schiff und Zug zugleich brauchen zwei ([R03](research/R03-trockenes-schuettgut.md)).
 
 ### 3.3 Flüssiges und Gas
 
@@ -79,7 +79,7 @@ Lesehilfe: „M3“ ist ein Meilenstein, „Skill 2“ eine Technik mit ihren Pu
 
 - **Wahl und Folge:** Tankgröße, Rohrstärke, Abfahrt. **Fahrzeuge kauft der Spieler hier nie.** Es fehlt ein Rohr oder ein freier Tank, nie ein Gerät.
 - **Beim Bauen zu sehen:** ob ein Rohr Anleger und Tank wirklich verbindet, welche Sorte darin fließt, m³/h und der Abstandskreis (Gas 200 m, Ammoniak 500 m).
-- **Umrüsten:** Molchleitung und zweite Wand sind Ausbauten. Ein Tank wechselt die Sorte erst leer und gereinigt.
+- **Umrüsten:** Molchleitung (ein Rohr für mehrere Sorten) und zweite Tankwand sind Ausbauten. Ein Tank wechselt die Sorte erst leer und gereinigt.
 - **Der Engpass sitzt hinten:** 50.000 m³ sind 1.390 Tankwagen oder 16 Binnenschiffe ([R06](research/R06-fluessiggut-und-gas.md)).
 
 ### 3.4 Autos und rollende Ladung
@@ -92,10 +92,10 @@ Lesehilfe: „M3“ ist ein Meilenstein, „Skill 2“ eine Technik mit ihren Pu
 | 25 | **Schiff:** eigene Rampe | RoRo-Zugmaschine mit Rolltrailer | Freilager oder Halle | Lkw | M3 |
 | 26 | Fährrampe mit Gleis | Rangierlok | Gleisgruppe | Zug | Großprojekt |
 
-- **Wahl und Folge:** Entfernung des Lagers gegen Zahl der Fahrer. Bei 22 darf der Autohof weit weg liegen, es kostet nur Leute.
+- **Wahl und Folge:** Entfernung des Lagers gegen Zahl der Fahrer. Bei 22 darf der Autohof weit weg liegen, es kostet nur Leute. Ein Parkregal ist ein Haus mit mehreren Ebenen.
 - **Beim Bauen zu sehen:** freie 40 × 40 m am Heck des Schiffs, dort darf kein Kran stehen. Am Autohof die Fahrzeit zum Schiff.
 - **Umrüsten:** zweite Rampenebene als Ausbau, Parkregal neben den Autohof, automatisches Autolager neu.
-- **Zurück:** Bei 25 müssen leere Rolltrailer wieder an Bord, sonst fehlen sie im nächsten Hafen.
+- **Zurück:** Neuwagen kommen per Lkw oder Zug, sammeln sich Tage vorher und fahren am Stück an Bord. Auflieger stehen vor der Fähre bereit. Leere Rolltrailer (flache Rollwagen) müssen wieder mit.
 
 ### 3.5 Stückgut
 
@@ -109,6 +109,7 @@ Lesehilfe: „M3“ ist ein Meilenstein, „Skill 2“ eine Technik mit ihren Pu
 - **Wahl und Folge:** Die Ware bestimmt, ob Halle oder Freilager. Das Geschirr am Haken bestimmt das Tempo (Papier 35 oder 200 t/h, [R08](research/R08-stueckgut-schwerlast-schrott.md)), es wechselt von selbst.
 - **Beim Bauen zu sehen:** an Halle und Freilager, welche Ware hineindarf. Bei nässeempfindlicher Ware „wartet bei Regen“.
 - **Umrüsten:** Hallenkran als Ausbau. Halle → Halle ohne Stapler durch Darüberbauen.
+- **Zurück:** Papier und Stahl kommen per Lkw oder Bahn und warten in der Halle auf das Schiff.
 
 ### 3.6 Schwerlast
 
@@ -119,6 +120,8 @@ Lesehilfe: „M3“ ist ein Meilenstein, „Skill 2“ eine Technik mit ihren Pu
 
 - **Wahl und Folge:** mieten oder kaufen, direkt weiter oder zwischenlagern. Hier ist die Reihenfolge umgekehrt: Zuerst muss die Abfahrt stehen, dann kommt das Stück.
 - **Beim Bauen zu sehen:** Tragkraft am Kran je Entfernung und die Prüfung des Wegs: Länge, Breite, Höhe, Gewicht. Die engste Stelle wird markiert.
+- **Umrüsten:** Ein Freilager wird verstärkt, dafür muss es leer sein.
+- **Zurück:** dieselbe Kette. Beim Export wartet das Stück am Kai auf das Schiff.
 - **Lücke im Entwurf:** Geräte auf Zeit gibt es bisher nicht. Kleinste Ergänzung: Am fehlenden Glied steht neben „kaufen“ auch **„mieten“.**
 
 ### 3.7 Schrott
@@ -130,6 +133,7 @@ Lesehilfe: „M3“ ist ein Meilenstein, „Skill 2“ eine Technik mit ihren Pu
 
 - **Wahl und Folge:** Liegt der Platz in Reichweite, braucht das Schiff kein Fahrzeug. Der Schredder macht aus einer Sorte drei, jede will einen eigenen Haufen.
 - **Beim Bauen zu sehen:** Reichweite vom Schiff bis zum Haufen, Sorte je Haufen, Abstand zu Neuwagen und Fahrgästen.
+- **Umrüsten:** Der Schredder kommt neben den Platz, der Betrieb läuft weiter.
 - **Besonderheit:** Das Lager füllt sich über Tage und lädt dann in einem Zug. Die Meldung am Haufen heißt deshalb „12.000 von 20.000 t für das nächste Schiff“. Import (Schrott fürs Stahlwerk) läuft rückwärts.
 
 ### 3.8 Passagiere
@@ -143,6 +147,7 @@ Lesehilfe: „M3“ ist ein Meilenstein, „Skill 2“ eine Technik mit ihren Pu
 - **Wahl und Folge:** Größe des Terminals, Busplätze und Parkhaus. Ein Kreuzfahrtschiff braucht immer 35 **und** 36.
 - **Beim Bauen zu sehen:** Gäste je Stunde, Busplätze (4 je 1.000 Gäste) und wo das Schiff liegen muss, wenn eine Fahrgastbrücke steht.
 - **Umrüsten:** Fahrgastbrücke und zweite Ebene sind Ausbauten. An freien Tagen nutzt Fracht denselben Kai.
+- **Zurück:** Am Wechseltag gehen erst alle von Bord, dann die neuen an Bord. Beim Zwischenhalt kommen dieselben Gäste bis zu einer festen Uhrzeit wieder.
 
 ### 3.9 Was überall gilt
 
@@ -156,12 +161,17 @@ Die Regel aus 2.6 stimmt („sobald ein Glied fehlt, vorher nicht“), sie sagt 
 | Du hast gebaut | Meldung | Steht wo |
 |---|---|---|
 | Kai und Kran | „Kein Ziel in der Nähe“, als Hinweis und nicht als Fehler | am Kran |
-| ein Lager mit eigenem Gerät | „Braucht Reach Stacker / Portalhubwagen / Radlader / Stapler, 0 von 3“ | am Lager |
-| Kran und Lager außer Reichweite | „Braucht Zugmaschinen, 0 von 4“, bei Schüttgut „Muldenkipper oder Förderband“ | an der Linie |
-| Kran und Lager in Reichweite | nichts, die Linie sagt „direkt“ | – |
+| ein Lager mit eigenem Gerät | „Braucht Reach Stacker“ (Portalhubwagen, Radlader, Stapler, Umschlagbagger). **Die Zahl kommt erst mit dem Kran,** vorher ist sie nicht zu berechnen | am Lager |
+| Kran und Containerlager, egal wie nah | „Braucht Zugmaschinen, 0 von 4“, am Lager jetzt „0 von 3“. Bei Portalhubwagen nur die Zeile am Lager | an der Linie |
+| Kran und Halde oder Schrottplatz in Reichweite | nichts, die Linie sagt „direkt“ | – |
+| Kran und Halde außer Reichweite | „Braucht Muldenkipper oder Förderband“ | an der Linie |
+| Kran und Halle oder Freilager | „Braucht Stapler, 0 von 4“ | an der Linie |
+| Fährrampe und Aufliegerplatz | „Braucht RoRo-Zugmaschinen, 0 von 4“ | an der Linie |
+| Passagierterminal und Kai | „Braucht Gangway“ und „Braucht Stapler für Koffer“ | an der Linie |
+| nichts, aber ein Schwerlastauftrag ist angenommen | „Braucht 2 Schwerlastmodule: mieten oder kaufen“ | am Auftrag |
 | ein Lager ohne Straße, Gleis oder Kai dahinter | „Die Ladung kommt nicht weg“ | an der Landseite |
 | Anleger und Tank ohne Rohr | „Kein Rohr zwischen Anleger 1 und Tank 2“ | an der Linie, gestrichelt |
-| Autohof und Kai | „Braucht Fahrer, 0 von 40“ | an der Linie |
+| Autohof und Kai mit Platz am Heck | „Braucht Fahrer, 0 von 40“ | an der Linie |
 | etwas, das nur Kunden bringen (Lkw, Busse, Züge) | nie „fehlt“, sondern „braucht 16 Lkw je Stunde“ | an der Abfahrt |
 
 **Vier Zeitpunkte, eine Zahl:** Karte im Baumenü (grob), Vorschau beim Setzen (mit echter Entfernung), Schild nach dem Setzen, im Betrieb die gemessene Wartezeit. Nach dem dritten Schiff ersetzt die Messung die Schätzung.
@@ -170,30 +180,31 @@ Die Regel aus 2.6 stimmt („sobald ein Glied fehlt, vorher nicht“), sie sagt 
 
 ### 5.1 Eine Formel für alle
 
-> **Fahrzeuge = Fahrten je Stunde × Umlauf in Minuten ÷ 60,** aufgerundet. Ab einem Bedarf von 6 kommen 15 % Reserve für die Werkstatt dazu (R19).
+> **Fahrzeuge = Fahrten je Stunde × Umlauf in Minuten ÷ 60,** am Ende aufgerundet. Ab einem Bedarf von 5 kommen vor dem Runden 15 % Reserve für die Werkstatt dazu (Satz aus R19, Schwelle gesetzt).
 
-Umlauf = fester Teil (Aufnehmen, Absetzen, Warten) + Fahrzeit hin und zurück. **Für die Landseite rechnet man die halbe Kranleistung dazu,** denn was der Kran bringt, muss über den Tag wieder hinaus, und Kräne arbeiten sinnvoll nur rund die halbe Zeit (R19).
+Umlauf = fester Teil (Aufnehmen, Absetzen, Warten) + Fahrzeit hin und zurück. **Für die Landseite rechnet man die halbe Kranleistung dazu,** denn was der Kran bringt, muss über den Tag wieder hinaus, und Krane arbeiten sinnvoll nur rund die halbe Zeit (R19).
 
 ### 5.2 Faustregeln je Kette
 
 | Ketten | Was fehlen kann | Regel | Beispiel | Beleg |
 |---|---|---|---|---|
-| 1, 3, 5 bis 7 | Zugmaschine | Umlauf 10 min + 0,45 min je 100 m Weg | Mobilkran 20/h, 140 m: **4.** Brücke 25/h, 500 m: **6** | Weltbank: 6 bei 30/h und 12 min. Simulation: unter 6 zu wenig, bis 10 gut |
-| 1 | Reach Stacker | (Kran + Abholung × 1,5) ÷ 12 je Stunde | Mobilkran 20/h, Abholung 10/h: 2,9, also **3** | **12/h gesetzt.** Das 1,5 heißt: ein halber Umstapelhub je Abholung, aus der Demo abgeleitet |
-| 2 | Portalhubwagen | Umlauf 7 min + 0,45 min je 100 m, für Kran **und** Abholung | Brücke, 200 m: 4,9, also **5.** Mobilkran: 4 | die 7 min sind aus 3 bis 3,5 je Brücke (nur Kranseite) zurückgerechnet. Gegenprobe: Bremerhaven besitzt 5,7 je Brücke, die Regel ergibt mit Reserve 5,8 |
-| 3 | weitere Portalkrane | (Kran + Abholung × 1,5) ÷ 18 | Brücke: 2,4, also **3** | R19: 2,5 bis 4 |
-| 4 | fahrerlose Fahrzeuge | Umlauf 15 min | Brücke: 6,3, also **8** mit Reserve | 15 min aus Altenwerder zurückgerechnet (5,7 bis 6,8 je Brücke) |
+| 1, 3, 5 bis 7 | Zugmaschine | Umlauf 10 min + 0,45 min je 100 m Weg | Mobilkran 20/h, 140 m: **4.** Brücke 25/h, 500 m: **6** | Weltbank: 6 bei 30/h und 12 min. Simulation: mit 5 wartet die Brücke 11 bis 20 % der Zeit, 10 sind gut |
+| 1 | Reach Stacker | (Kran + Abholung × 1,5) ÷ 12 je Stunde | Mobilkran 20/h, Abholung 10/h: 2,9, also **3** | **12/h gesetzt.** Das 1,5 heißt: je Abholung ein halber Hub fürs Umstapeln, ebenfalls gesetzt |
+| 2 | Portalhubwagen | Umlauf 7 min + 0,45 min je 100 m, für Kran **und** Abholung | Brücke, 200 m: 4,9, also **5.** Mobilkran: 4 | die 7 min sind aus 3 bis 3,5 je Brücke (nur Kranseite) zurückgerechnet. Gegenprobe: Bremerhaven besitzt 5,7 je Brücke, die Regel ergibt mit Reserve 5,7. Umstapeln steckt schon in den 7 min |
+| 3 | weitere Portalkrane | (Kran + Abholung × 1,5) ÷ 18 | Brücke: 2,4, also **3** | 18/h ist ein Spielwert. R19: 2,5 bis 4 je Brücke |
+| 4 | fahrerlose Fahrzeuge | Umlauf 15 min | Brücke: 6,3, also **7** | 15 min aus dem Bestand in Altenwerder zurückgerechnet (5,7 bis 6,8 je Brücke), Reserve steckt darin |
 | 5 | Bahnkran, Rangierlok | 20 Container/h je Kran | Zug mit 140 Bewegungen: 7 h, zwei Krane 3,5 h | gut. **Loks: keine Regel gefunden** |
 | 7 | Leercontainerstapler | wie Reach Stacker | – | **gesetzt** |
-| 8, 13 | Radlader | 1 je angefangene 350 t/h Abfahrt | Kran 400 t/h, Abfahrt 200 t/h: **1** | abgeleitet, siehe unten |
-| 9, 33, 34 | Muldenkipper, 30 t | Umlauf 8 min + 0,35 min je 100 m | 400 t/h, 500 m: 2,2, also **3** | 8 min gesetzt. R19: 2 bis 3 bei angenommenen 10 min |
+| 8, 9, 13, 11 mit Halle | Radlader | 1 je angefangene 350 t/h Abfahrt | Kran 400 t/h, Abfahrt 200 t/h: **1** | abgeleitet, siehe unten |
+| 33, 34 | Umschlagbagger oder Mobilkran mit Greifer | 1 am Schiff, 1 am Platz zum Abladen und Sortieren | Schiff mit 200 t/h: **2** | gesetzt |
+| 9, dazu 33 und 34 außer Reichweite | Muldenkipper, 30 t | Umlauf 8 min + 0,35 min je 100 m | 400 t/h, 500 m: 2,2, also **3** | 8 min gesetzt. R19: 2 bis 3 bei angenommenen 10 min |
 | 10, 29 | nichts, Kunden-Lkw | Kranleistung ÷ 25 t | 16 Lkw/h. Eine Torspur schafft 30 | Tor: 2 min, eine Quelle |
-| 22 | Fahrer, Kleinbusse | Umlauf 13 min + 4,8 min je km Weg. Ein Bus je 8 Fahrer | 120 Autos/h, 1,5 km: **40 Fahrer, 5 Busse** | gut, R07 |
+| 22 | Fahrer, Kleinbusse | Umlauf 13 min + 4,8 min je km Weg. Ein Bus je 8 Fahrer | 40 Fahrer und 5 Busse schaffen bei 1,5 km rund **120 Autos/h.** Ohne Reserve | 13 min in R07 so gewählt, dass belegte 3 bis 4 Autos je Fahrer herauskommen. Busse gesetzt, echt sind es mehr |
 | 23, 25 | RoRo-Zugmaschine | 7 Auflieger je Stunde und Zugmaschine | 28 Auflieger in 1 h: **4** | R07 |
 | 27, 28 | Stapler | Tonnen je Stunde ÷ Tonnen je Fahrt ÷ 6 | Säcke 4, Stahlrollen 2, Obst 6 bis 7 | R08, Runde mit 10 min **angenommen** |
 | 32 | Schwerlastmodul | Gewicht ÷ 26 t je Achslinie, 6 Linien je Modul | 300 t: **2** | R19 |
 | 36 | Stapler für Koffer und Proviant | höchstens 60 Paletten je Stunde ans Schiff | rund **5** | abgeleitet aus R09 |
-| 11, 12, 14 bis 21, 24, 26, 30, 31, 35, 37 | keine Fahrzeuge für den Weg, höchstens Miete, Lok oder Terminalbus | – | – | – |
+| 11 mit Silo, 12, 14 bis 21, 24, 26, 30, 31, 35, 37 | keine Fahrzeuge für den Weg, höchstens Miete, Lok oder Terminalbus | – | – | – |
 
 **Radlader (neu gesucht):** Ein Hersteller nennt [27 bis 33 Sekunden je Spiel und 50 Arbeitsminuten je Stunde](https://www.cat.com/en_US/articles/for-owners/how-to-calculate-cat-wheel-loader-productivity.html). Mit 9 t je Schaufel braucht ein Lkw drei Schaufeln, also 1,5 Minuten, dazu 2 Minuten Platzwechsel (gesetzt). Das ergibt rund 350 t/h (Ableitung).
 
@@ -211,7 +222,7 @@ Umlauf = fester Teil (Aufnehmen, Absetzen, Warten) + Fahrzeit hin und zurück. *
 | Beispiel „Reach Stacker 0 von 2, Zugmaschinen 0 von 4“ | Zugmaschinen stimmen. **Reach Stacker eher 3,** mit 2 bleibt die Abholung liegen |
 | fehlt ganz | automatisches Lager, Halde, Hallen, Autohof, Rohre und die Abfahrt |
 
-**Wichtig fürs Gefühl:** Unter 500 m ändert der Weg fast nichts, weil 10 der 12 Minuten Warten und Umladen sind. Bei 1,5 km sind es 6 statt 4 Zugmaschinen. Die Zahl darf beim Verschieben also nicht dauernd springen.
+**Wichtig fürs Gefühl:** Unter 500 m ändert der Weg fast nichts, weil 10 der 12 Minuten Warten und Umladen sind. Bei 1,5 km sind es am Mobilkran 7 statt 4 Zugmaschinen. Die Zahl darf beim Verschieben also nicht dauernd springen.
 
 ## 6. Welcher Weg wird genommen?
 
@@ -238,7 +249,7 @@ Die Reihenfolge aus 2.3: erst direkt in ein wartendes Fahrzeug, dann ins nächst
 4. **Das Lager mit dem kürzesten Weg,** in Reichweite vor jedem Fahrzeugweg.
 5. **Das nächste mit Platz.** Sonst wartet der Kran, und die Linie sagt, worauf.
 
-**Klarstellung für die Demo:** „Wartendes Fahrzeug“ darf nur ein **Kunden-Lkw** sein. Zählt auch der eigene Muldenkipper, verliert die Halde in Reichweite gegen die Halde weiter hinten, sobald dort ein Kipper steht. Niemand könnte dann vorhersagen, welchen Weg das Spiel nimmt.
+**Klarstellung für die Demo:** „Wartendes Fahrzeug“ darf nur ein **Kunden-Lkw** sein. Der eigene Muldenkipper wird weiter beladen, aber erst, wenn Halde 2 an der Reihe ist. Hätte auch er Vorrang, verlöre die Halde in Reichweite gegen die Halde weiter hinten, sobald einer bereitsteht. Niemand könnte dann vorhersagen, welchen Weg das Spiel nimmt.
 
 **Zu sehen:** Die gerade benutzte Linie ist durchgezogen, mögliche sind dünn, gesperrte gestrichelt mit Zeichen. Ein Satz am Kran nennt den Grund: „Halde 1 ist voll, deshalb Halde 2“.
 
@@ -246,7 +257,7 @@ Die Reihenfolge aus 2.3: erst direkt in ein wartendes Fahrzeug, dann ins nächst
 
 **1. Ein Reach-Stacker-Lager im Betrieb auf Portalhubwagen umrüsten.** Der Spieler zieht das neue Lager über das alte, die Vorschau zeigt „Ersetzen“ mit Preis.
 
-- *Ablauf:* Das Lager nimmt nichts Neues mehr an. Vorhandenes fährt normal ab oder zieht in ein anderes Lager mit Platz um. Ist es leer, wechselt das Muster, Umriss und Name bleiben. In der Demo war ein ganzes Terminal nach 20 Stunden leer ([STAND.md](STAND.md)). Bleiben Container später rund fünf Tage wie in echt, dauert es ohne zweites Lager entsprechend länger.
+- *Ablauf:* Das Lager nimmt nichts Neues mehr an. Vorhandenes fährt normal ab oder zieht in ein anderes Lager mit Platz um. Ist es leer, wechselt das Muster, Umriss und Name bleiben. In der Demo war ein ganzes Terminal nach 20 Stunden leer ([STAND.md](STAND.md)). Bleiben Container später drei bis fünf Tage wie in echt (R02), dauert es ohne zweites Lager entsprechend länger.
 - *Problem 1:* Ist es das einzige Lager, haben Schiffe kein Ziel. Die Vorschau muss das vorher sagen: „Kein Platz für Container, voraussichtlich bis Donnerstag.“
 - *Problem 2:* Beide Fahrzeugarten werden gleichzeitig gebraucht. „Braucht Portalhubwagen, 0 von 4“ erscheint schon beim Vormerken. Überzählige Reach Stacker meldet das Spiel erst nach dem Wechsel.
 - *Problem 3:* Quert ein Band oder eine Brücke den Weg, kommt der Portalhubwagen nicht durch. Das gehört in dieselbe Vorschau.
@@ -304,6 +315,7 @@ ZUSAMMENSPIEL.md ist unverändert. Alles hier ist 💬 und wartet auf Leon.
 - Auftrag J hat keinen eigenen Ordner und darf nur zwei Dateien schreiben. Das ERGEBNIS.md steht deshalb als Abschnitt 1 und 9 hier.
 - Mobilkran mit Containern: 20 je Stunde (Hersteller: bis 32). Greifer und Umschlagbagger: 400 t/h im Mittel.
 - Umschlagbagger und Schneckenentlader stehen wie der Mobilkran im Baumenü unter „Krane“, weil sie am Schiff arbeiten.
+- „Ein eigener Eintrag je Lagersystem“ wende ich auch auf Halden und Hallen an.
 - Weitere Punkte zur Struktur in [BAUMENUE.md](BAUMENUE.md), Abschnitte 6 und 7.
 
 ---
@@ -312,8 +324,9 @@ ZUSAMMENSPIEL.md ist unverändert. Alles hier ist 💬 und wartet auf Leon.
 
 Sieben Entscheidungen, die nur du treffen kannst. Die ersten drei braucht die nächste Demo.
 
-**1. Darf nur ein Kunden-Lkw direkt beladen werden, oder auch dein eigener Kipper?**
-Empfehlung: **nur der Kunden-Lkw.** Dann gilt immer: erst wartender Lkw, dann Halde in Reichweite, dann Halde weiter weg. Sonst springt der Weg, sobald ein eigener Kipper frei ist.
+**1. Was zählt als „wartendes Fahrzeug“, das vor jeder Halde drankommt?**
+Du hast entschieden, dass Kies auch direkt in den Kipper darf. Es gibt aber zwei: den Lkw des Kunden, der abfährt, und deinen Muldenkipper, der nur zur zweiten Halde bringt.
+Empfehlung: **Vorrang hat nur der Lkw des Kunden.** Dann gilt immer: erst wartender Lkw, dann Halde in Reichweite, dann per Muldenkipper zur Halde weiter weg. Sonst springt der Weg, sobald ein Muldenkipper frei ist.
 
 **2. Ist die Linie der Schalter: bevorzugt, erlaubt, gesperrt?**
 Empfehlung: **ja, genau diese drei Stufen.** An keiner Frachtart hat mehr gefehlt. Ohne Klick läuft der Hafen trotzdem.
@@ -321,15 +334,16 @@ Empfehlung: **ja, genau diese drei Stufen.** An keiner Frachtart hat mehr gefehl
 **3. Wie läuft das Umrüsten eines vollen Lagers?**
 Empfehlung: **vormerken, leeren, ersetzen,** wie beim Abriss. Der Inhalt zieht von selbst um, wenn woanders Platz ist. Die Vorschau sagt vorher, wie lange Schiffe kein Ziel haben. Wer nicht warten will, verkleinert das alte Lager und baut daneben.
 
-**4. Gilt „jedes Lagersystem ein eigener Eintrag“ auch außerhalb der Container?**
-Empfehlung: **ja.** Dann gibt es zwei Halden (Radlader, Kombigerät), zwei Stückguthallen und bei Containern sieben Einträge. Das Menü trägt das, wenn die Grenze von zwölf Karten je Untertab gilt statt je Knopf.
+**4. Darf das Baumenü größer werden als bisher geplant?**
+Weil jedes Lagersystem ein eigener Eintrag ist, sind es am Ende 117 Einträge, allein 29 unter „Lager“. Geplant waren höchstens zwölf je Knopf.
+Empfehlung: **ja, zwölf gelten künftig je Untertab.** Im Schnitt stehen dort nur vier. Dazu eine Suche ab der ersten Version und ein neunter Knopf „Betriebe und Großes“ ab Meilenstein 4.
 
 **5. Soll das Spiel eine genaue Zahl an Fahrzeugen empfehlen?**
 Empfehlung: **ja, „0 von 4“ mit einem Knopf zum Kaufen,** und nach drei Schiffen nur noch die gemessene Wartezeit. Die Zahl ist eine Schätzung. Für Reach Stacker gibt es keinen echten Wert, den müssen wir beim Spielen einstellen.
 
 **6. Kann man Fahrzeuge vor dem Betriebshof kaufen?**
-Die Meilensteine geben den eigenen Fuhrpark erst nach etwa 15 Minuten frei, dein erstes Lager braucht aber sofort Reach Stacker.
-Empfehlung: **Kaufen geht ab Start,** der Betriebshof ist später der bessere Platz zum Tanken und Warten.
+Du hast am 2026-12-27 angenommen, dass „Betriebshof und eigener Fuhrpark“ erst mit Meilenstein 1 kommen, nach etwa 15 Minuten. Dein erstes Lager braucht aber sofort Reach Stacker.
+Empfehlung: **diese Stufe ändern. Kaufen geht ab Start,** der Betriebshof ist später der bessere Platz zum Tanken und Warten.
 
 **7. Dürfen Radlader und Reach Stacker öffentliche Straßen queren?**
 Empfehlung: **nein.** Im Terminal haben sie Vorfahrt, draußen fahren sie nicht. Liegt eine Halde jenseits der Straße, braucht sie Kipper oder ein Förderband. Das ist leicht zu verstehen und macht die Lage der Straße zu einer echten Entscheidung.
