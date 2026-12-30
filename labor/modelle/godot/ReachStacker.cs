@@ -60,11 +60,11 @@ public static class ReachStacker
             using (w.Aus(lack, Stoff.Lack, 0.45f))
             {
                 w.Quader(-5.9f, -4.6f, 0.8f, 2.50f, -1.45f, 1.45f, 0); w.Quader(-4.65f, -1.5f, 1.6f, 2.42f, -1.1f, 1.1f, 0);
-                foreach (int s in PM) { w.Quader(-5.0f, -3.9f, 2.3f, 4.6f, s * 0.76f, s * 0.90f, 0); w.Quader(0.56f, 2.55f, 1.72f, 1.86f, s * 1.10f, s * 2.23f, 0); }
+                foreach (int s in PM) { w.Quader(-5.0f, -3.9f, 2.3f, 4.6f, s * 0.76f, s * 0.90f, 0); w.Quader(0.56f, 2.55f, 1.72f, 1.86f, s * 1.10f, s * 2.245f, 0); }
                 w.Quader(-0.93f, 1.05f, 3.76f, 3.92f, -0.75f, 0.75f, 0); w.Quader(-0.95f, 1.05f, 1.62f, 2.36f, -0.8f, 0.8f, 0);
             }
             using (w.Aus(Scheibe, Stoff.Matt, 0)) w.Quader(-0.94f, 1.12f, 2.36f, 3.76f, -0.77f, 0.77f, 0);
-            foreach (int s in PM) Leuchte(w, new Vector3(2.56f, 1.36f, s * 1.0f), new Vector3(0.05f, 0.18f, 0.5f), Farben.LichtKalt, 0.9f);
+            Leuchte(w, new Vector3(2.56f, 1.36f, 0), new Vector3(0.05f, 0.18f, 2.5f), Farben.LichtKalt, 0.6f);
             Leuchte(w, new Vector3(Heck + 0.02f, 2.10f, 0), new Vector3(0.03f, 0.13f, 2.2f), Farben.LichtRot, 0.10f);
             return w;
         }
@@ -110,7 +110,7 @@ public static class ReachStacker
         {
             using (w.Aus(lack, Stoff.Lack, 0.5f))
             {
-                Kotfluegel(w, new Vector3(Vorn, R, s * 1.67f), 1.12f, 1.02f, nah ? 9 : mittel ? 5 : 3, 0.16f, 0.86f, mittel ? 0.03f : 0);
+                Kotfluegel(w, new Vector3(Vorn, R, s * 1.67f), 1.15f, 1.02f, nah ? 9 : mittel ? 5 : 3, 0.16f, 0.86f, mittel ? 0.03f : 0);
                 w.Quader(-3.95f, 0.62f, 1.60f, 1.68f, s * 1.08f, s * 1.72f, 0.01f);
             }
             if (mittel) using (w.Aus(dunkel, Stoff.Lack, 0.7f))
@@ -149,11 +149,12 @@ public static class ReachStacker
         using var _ = w.Bei(new Transform3D(Basis.Identity, -Lager));
         using (w.Aus(Werkstueck.Wahl(2), Stoff.Lack, 0.3f))
         {
+            if (!mittel) w.Quader(2.18f, 2.50f, 4.08f, 4.98f, -0.56f, 0.56f, 0);
             // Seitenansicht des Außenkastens, die Unterseite steigt vorn an
             w.Prisma(new Vector2[] { new(-5.05f, 4.02f), new(-4.55f, 3.94f), new(-2.6f, 4.02f), new(1.1f, 4.08f), new(2.42f, 4.16f), new(2.42f, 4.90f), new(-4.4f, 4.92f), new(-5.05f, 4.62f) }, -0.50f, 0.50f, mittel ? 0.05f : 0);
             if (mittel)
             {
-                w.Quader(2.18f, 2.50f, 4.10f, 4.95f, -0.56f, 0.56f, 0.02f); // Kragen
+                w.Quader(2.18f, 2.50f, 4.08f, 4.98f, -0.56f, 0.56f, 0.02f); // Kragen
                 foreach (float x in new[] { -3.2f, -1.4f, 0.4f }) foreach (int s in PM) w.Quader(x - 0.03f, x + 0.03f, 4.08f, 4.88f, s * 0.50f, s * 0.525f, 0);
                 foreach (int s in PM) w.Prisma(new Vector2[] { new(0.1f, 4.12f), new(1.25f, 4.12f), new(0.92f, 3.86f), new(0.46f, 3.86f) }, s * 0.56f, s * 0.80f, 0.015f); // Lager der Hubzylinder
             }
@@ -233,7 +234,7 @@ public static class ReachStacker
         }
         foreach (int q in PM)
         {
-            using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.4f)) { w.Quader(new Vector3(q * 1.13f, -0.225f, -s * 0.17f), new Vector3(mittel ? 0.18f : 0.8f, 0.15f, 0.20f), 0.01f); if (mittel) w.Rohr(new(q * 1.13f, -0.30f, -s * 0.17f), new(q * 1.13f, -0.26f, -s * 0.17f), 0.03f, 8, 0.045f); }
+            using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.4f)) { w.Quader(new Vector3(q * (mittel ? 1.13f : 0.90f), -0.223f, -s * 0.17f), new Vector3(mittel ? 0.18f : 0.8f, 0.145f, 0.20f), 0.01f); if (mittel) w.Rohr(new(q * 1.13f, -0.297f, -s * 0.17f), new(q * 1.13f, -0.26f, -s * 0.17f), 0.03f, 8, 0.045f); }
             if (nah) using (w.Aus(Farben.Schwarz, Stoff.Lack, 0.3f)) { w.Quader(new Vector3(q * 1.13f, 0.24f, -s * 0.17f), new Vector3(0.26f, 0.12f, 0.24f), 0.01f); }
         }
         if (mittel && !nah) return w;

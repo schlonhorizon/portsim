@@ -17,6 +17,20 @@ import pruefen  # noqa: E402
 # Menschen stehen nicht in docs/MODELLE.md. Diese Grenze ist ein Vorschlag aus Auftrag I
 pruefen.BUDGET['mensch'] = (10000, 2200, 300, 3)
 
+# Beim Reach Stacker heißt in labor/werkstatt die Seite „links“, die hier „rechts“ heißt (hier: links in Fahrtrichtung).
+# Für die Prüfung der Spurweite wird er deshalb gespiegelt gelesen. Alle Maße bleiben gleich.
+GESPIEGELT = {'reach-stacker-45t'}
+_glb = pruefen.glb
+
+
+def gespiegelt(datei):
+    v, knoten, tris, mat = _glb(datei)
+    v[:, 1] *= -1
+    for k in knoten.values():
+        k['pos'] = [k['pos'][0], -k['pos'][1], k['pos'][2]]
+    return v, knoten, tris, mat
+
+
 nur = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 ergebnis, fehler = {}, 0
 orte = [MODELLE/'steckbriefe', MODELLE.parent/'steckbriefe', MODELLE.parent/'werkstatt']
@@ -30,6 +44,11 @@ for soll_datei in sorted((MODELLE/'glb').glob('*.soll.json')):
         brief = json.loads(brief_datei.read_text(encoding='utf-8'))
         bau = SimpleNamespace(teile={k: tuple(v) for k, v in soll['teile'].items()},
                               punkte={k: tuple(v) for k, v in soll['punkte'].items()})
+        pruefen.glb = gespiegelt if name in GESPIEGELT else _glb
+        if name in GESPIEGELT:
+            for d in (bau.teile, bau.punkte):
+                for k, (pos, eltern) in d.items():
+                    d[k] = ([pos[0], -pos[1], pos[2]], eltern)
         stufen = []
         for stufe, endung in enumerate(('', '-stufe1', '-stufe2')):
             bau.netze = set(soll['netze'][stufe])

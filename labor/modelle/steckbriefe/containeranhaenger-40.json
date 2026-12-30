@@ -1,0 +1,75 @@
+{
+ "id": "containeranhaenger-40",
+ "art": "fahrzeug",
+ "vorbild": "Containeranhänger für das Terminal, 40 Fuß",
+ "masse": {
+  "laenge": {
+   "wert": 12.5357,
+   "einheit": "m",
+   "art": "abgeleitet",
+   "quelle": "R19: 12,5 bis 15,9 m"
+  },
+  "breite": {
+   "wert": 2.8167,
+   "einheit": "m",
+   "art": "abgeleitet",
+   "quelle": "R19: 2,44 m Rahmen, dazu Führungsbleche"
+  },
+  "hoehe": {
+   "wert": 1.7645,
+   "einheit": "m",
+   "art": "abgeleitet",
+   "quelle": "Ladehöhe plus Führungsbleche"
+  },
+  "ladehoehe": {
+   "wert": 1.42,
+   "einheit": "m",
+   "art": "geschaetzt",
+   "quelle": "Reifenhöhe plus Rahmen"
+  }
+ },
+ "silhouette": [
+  "Zwei Längsträger mit Schwanenhals",
+  "Schräge Führungsbleche an den Ecken",
+  "Zwei Achsen weit hinten",
+  "Stützfüße vorn",
+  "Keine Ladefläche"
+ ],
+ "bauteile": [
+  {
+   "name": "Gestell",
+   "beschreibung": "Rahmen und Führungen",
+   "beweglich": "als Ganzes",
+   "grenzen": "",
+   "knoten": [
+    "gestell"
+   ]
+  },
+  {
+   "name": "Achsen",
+   "beschreibung": "Zwillingsräder",
+   "beweglich": "drehen",
+   "grenzen": "",
+   "knoten": [
+    "achse_1",
+    "achse_2"
+   ]
+  }
+ ],
+ "pflichtpunkte": [
+  "kupplung",
+  "ladepunkt",
+  "lampe_hinten_links",
+  "lampe_hinten_rechts"
+ ],
+ "farben": "Rahmen dunkelblau, Führungen gelb. Farben 1 bis 3 wählbar.",
+ "varianten": [
+  "20 und 45 Fuß",
+  "Anhängerzug mit bis zu fünf Anhängern"
+ ],
+ "ansichten": [],
+ "fehlt": [
+  "Bremsen und Leitungen im Einzelnen"
+ ],
+ "hinweis": "Eigenes Modell, damit die Zugmaschine ihn abstellen kann. Beide haben denselben Ursprung. Gebaut von Claude Opus 5.6 aus eigenem C#-Baukasten, keine fremden Modelle. Marken und Baureihen sind nicht nachgebildet."
+}

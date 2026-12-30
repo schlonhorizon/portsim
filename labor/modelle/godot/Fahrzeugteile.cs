@@ -29,24 +29,25 @@ public static class Fahrzeugteile
             else if (!innen) w.Drehteil(new Vector2[] { new(r, -b), new(r, b) }, n, 60);
         }
         if (innen) return w;
+        bool flach = felge != null; // Baumaschinen: Nabe liegt innerhalb der Reifenbreite
         using (w.Aus(felge ?? Felge, Stoff.Lack, 0.7f))
         {
             float a = r * f;
             if (stufe == 2) { using (w.Aus(felge == null ? new Color(0.42f, 0.42f, 0.42f) : felge.Value.Lerp(Farben.Gummi, 0.4f), Stoff.Lack, 0.7f)) w.Drehteil(new Vector2[] { new(r, b), new(0, b) }, n, 60); return w; }
             var p = tief
                 ? new Vector2[] { new(a * 1.06f, b * 0.90f), new(a * 0.96f, b * 0.84f), new(a * 0.90f, b * 0.25f), new(a * 0.76f, -b * 0.05f), new(a * 0.40f, -b * 0.05f) }
-                : new Vector2[] { new(a * 1.06f, b * 0.90f), new(a * 0.97f, b * 0.84f), new(a * 0.86f, b * 0.42f), new(a * 0.68f, b * 0.60f), new(a * 0.44f, b * 0.90f) };
+                : new Vector2[] { new(a * 1.06f, b * 0.90f), new(a * 0.97f, b * 0.84f), new(a * 0.86f, b * 0.42f), new(a * 0.68f, b * (flach ? 0.34f : 0.60f)), new(a * 0.44f, b * (flach ? 0.45f : 0.90f)) };
             if (stufe == 1) p = new[] { p[0], p[2], p[4] with { X = 0 } };
             w.Drehteil(p, n, 40);
             if (stufe > 0) return w;
         }
-        float nabe = tief ? -b * 0.05f : b * 0.90f, na = r * f * 0.42f;
+        float nabe = tief ? -b * 0.05f : b * (flach ? 0.45f : 0.90f), na = r * f * 0.42f;
         using (w.Aus(Farben.Rahmen, Stoff.Lack, 0.7f)) w.Drehteil(new Vector2[] { new(na, nabe - 0.02f), new(na, nabe + b * 0.35f), new(na * 0.75f, nabe + b * 0.45f), new(0, nabe + b * 0.48f) }, 12, 30);
         using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.5f))
             for (int i = 0; i < 8; i++)
             {
                 float w1 = Mathf.Tau * i / 8, q = r * f * 0.58f;
-                w.Rohr(new(Mathf.Cos(w1) * q, tief ? -b * 0.08f : b * 0.66f, Mathf.Sin(w1) * q), new(Mathf.Cos(w1) * q, tief ? b * 0.03f : b * 0.86f, Mathf.Sin(w1) * q), r * 0.030f, 4);
+                w.Rohr(new(Mathf.Cos(w1) * q, tief ? -b * 0.08f : b * (flach ? 0.30f : 0.66f), Mathf.Sin(w1) * q), new(Mathf.Cos(w1) * q, tief ? b * 0.03f : b * (flach ? 0.47f : 0.86f), Mathf.Sin(w1) * q), r * 0.030f, 4);
             }
         return w;
     }

@@ -1,0 +1,160 @@
+{
+ "id": "hafenmobilkran",
+ "art": "geraet",
+ "vorbild": "Hafenmobilkran, groß, 154 t, Bauart ohne Marke",
+ "masse": {
+  "laenge": {
+   "wert": 50.343,
+   "einheit": "m",
+   "art": "abgeleitet",
+   "quelle": "Fahrgestell bis Spitze bei 46 Grad Auslegerwinkel"
+  },
+  "breite": {
+   "wert": 15.4,
+   "einheit": "m",
+   "art": "abgeleitet",
+   "quelle": "Stützbreite 13,5 m zwischen den Tellermitten, dazu je ein halber Teller"
+  },
+  "hoehe": {
+   "wert": 58.759,
+   "einheit": "m",
+   "art": "abgeleitet",
+   "quelle": "Spitze des Auslegers bei 46 Grad"
+  },
+  "fahrgestell_laenge": {
+   "wert": 20.7,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R18-gesamtkatalog.md, F10"
+  },
+  "fahrgestell_breite": {
+   "wert": 6.5,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R18-gesamtkatalog.md, F10"
+  },
+  "stuetzbreite": {
+   "wert": 13.5,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R18-gesamtkatalog.md, F10"
+  },
+  "turmspitze": {
+   "wert": 35.9,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R18-gesamtkatalog.md, F10"
+  },
+  "ausladung_max": {
+   "wert": 54,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R18-gesamtkatalog.md, F10"
+  },
+  "ausladung_min": {
+   "wert": 11,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R18-gesamtkatalog.md, F10"
+  },
+  "tragkraft": {
+   "wert": 154,
+   "einheit": "t",
+   "art": "belegt",
+   "quelle": "docs/research/R18-gesamtkatalog.md, F10"
+  },
+  "ausleger_laenge": {
+   "wert": 51.2,
+   "einheit": "m",
+   "art": "abgeleitet",
+   "quelle": "Ausladung 54 m bei flachstem Winkel"
+  },
+  "kabinenhoehe": {
+   "wert": 24,
+   "einheit": "m",
+   "art": "geschaetzt",
+   "quelle": "Lage unter dem Auslegergelenk"
+  }
+ },
+ "silhouette": [
+  "Hoher schlanker Turm auf breitem Fahrgestell",
+  "Langer Gitterausleger aus Rohren",
+  "Vier ausgefahrene Stützen",
+  "Kabine hoch am Turm",
+  "Maschinenhaus mit Gegengewicht hinten"
+ ],
+ "bauteile": [
+  {
+   "name": "Unterwagen",
+   "beschreibung": "Fahrgestell mit zehn Achslinien",
+   "beweglich": "als Ganzes",
+   "grenzen": "",
+   "knoten": [
+    "unterwagen",
+    "achse_01",
+    "achse_10"
+   ]
+  },
+  {
+   "name": "Stützen",
+   "beschreibung": "Träger mit Zylinder und Teller",
+   "beweglich": "fahren seitlich aus und ab",
+   "grenzen": "3,5 m",
+   "knoten": [
+    "stuetze_vorn_links",
+    "stuetze_hinten_rechts"
+   ]
+  },
+  {
+   "name": "Oberwagen",
+   "beschreibung": "Maschinenhaus, Turm, Kabine",
+   "beweglich": "dreht um die Hochachse",
+   "grenzen": "360 Grad",
+   "knoten": [
+    "oberwagen"
+   ]
+  },
+  {
+   "name": "Ausleger",
+   "beschreibung": "Gittermast",
+   "beweglich": "kippt im Gelenk am Turm",
+   "grenzen": "etwa 15 bis 78 Grad",
+   "knoten": [
+    "ausleger",
+    "wippzylinder",
+    "halteseile"
+   ]
+  },
+  {
+   "name": "Hubwerk",
+   "beschreibung": "Seile, Hakenflasche, Greifrahmen",
+   "beweglich": "hebt und dreht",
+   "grenzen": "",
+   "knoten": [
+    "hubseile",
+    "greifrahmen"
+   ]
+  }
+ ],
+ "pflichtpunkte": [
+  "ladepunkt",
+  "fahrersitz",
+  "hindernisfeuer",
+  "lampe_ausleger",
+  "lampe_turm",
+  "lampe_vorn_links",
+  "lampe_vorn_rechts",
+  "lampe_hinten_links",
+  "lampe_hinten_rechts"
+ ],
+ "farben": "Ein Gelb für Turm und Ausleger, Fahrgestell dunkel, Kabine weiß. Farben 1 bis 3 wählbar.",
+ "varianten": [
+  "Greifer statt Greifrahmen für Schüttgut"
+ ],
+ "ansichten": [],
+ "fehlt": [
+  "Achszahl und Reifenmaß geschätzt",
+  "Seilführung vereinfacht"
+ ],
+ "hinweis": "Arbeitsstellung. Die GLB-Datei zeigt eine Ruhelage, die Seile rechnet das Spiel später mit. Gebaut von Claude Opus 5.6 aus eigenem C#-Baukasten, keine fremden Modelle. Marken und Baureihen sind nicht nachgebildet."
+}

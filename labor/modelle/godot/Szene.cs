@@ -67,6 +67,15 @@ public partial class Szene : Node3D
         Exemplar.Stelle(Zugmaschine.AnhaengerModell(), this, new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ));
         var rs = Exemplar.Stelle(ReachStacker.Modell(), this, new Vector3(-21, 0, -57), -62);
         Mensch.Fahrer(rs, Vector3.Right, true, Mensch.Orange, Mensch.HelmGelb, 2);
+        var mk = Exemplar.Stelle(Mobilkran.Modell(), this, new Vector3(-112, 0, -14.5f), 0);
+        mk.Teile["oberwagen"].RotationDegrees = new Vector3(0, -68, 0);
+        Mensch.Fahrer(mk, Vector3.Right, false, Mensch.Gelb, Mensch.HelmWeiss, 3);
+        AddChild(new MeshInstance3D { Mesh = Baumaschinen.Halde(11, 6.5f, new Color(0.23f, 0.19f, 0.155f)), Position = new Vector3(-178, 0, -27) });
+        var rl = Exemplar.Stelle(Baumaschinen.Radlader(), this, new Vector3(-156.5f, 0, -27), 180);
+        rl.Teile["vorderwagen"].RotationDegrees = new Vector3(0, 14, 0);
+        Mensch.Fahrer(rl, Vector3.Right, true, Mensch.Orange, Mensch.HelmWeiss, 0);
+        var kp = Exemplar.Stelle(Baumaschinen.Kipper(), this, new Vector3(-154, 0, -18.5f), 8);
+        Mensch.Fahrer(kp, Vector3.Right, true, Mensch.Gelb, Mensch.HelmGelb, 1);
         var last = Exemplar.Stelle(Sattelzug.Modell(), this, new Vector3(-22, 0, -43.1f));
         last.Teile["ladung"].Visible = false; // im Spiel sitzt dort ein echter Container mit Gestaltung und Nummer
         lager.Setze(Containerlager.Typ.Normal40, new Transform3D(new Basis(Vector3.Up, Mathf.Pi), new Vector3(-22, 0, -43.1f) + Sattelzug.Ladepunkt), 8, 0.37f);
@@ -105,6 +114,7 @@ public partial class Szene : Node3D
         Person("klemmbrett", -29.8f, -46.4f, 150, Mensch.Gelb, Mensch.HelmWeiss, 2);
         Person("funkgeraet", -29.0f, -47.3f, -30, Mensch.Orange, Mensch.HelmGelb, 1);
         Person("gehend", -33.0f, -40.0f, 95, Mensch.Gelb, Mensch.HelmBlau, 0);
+        Person("einweisend", -147.5f, -23.5f, 200, Mensch.Gelb, Mensch.HelmGelb, 2);
         Person("stehend", 2.5f, -22.6f, 20, Mensch.Rot, Mensch.HelmGelb, 3);
         Person("gehend", 57.0f, -20.5f, -80, Mensch.Orange, Mensch.HelmWeiss, 1);
         Person("stehend", 58.6f, -56.2f, 200, Mensch.Blau, Mensch.HelmRot, 0);

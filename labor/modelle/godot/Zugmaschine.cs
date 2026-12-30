@@ -30,9 +30,10 @@ public static class Zugmaschine
     {
         if (_anhaenger != null) return _anhaenger;
         var m = new Modell { Id = "containeranhaenger-40", Name = "Containeranhänger", Klasse = Klasse.Fahrzeug, Vorn = Modelle.Modell.PlusXVorn, Farben = new[] { new Color(0.20f, 0.27f, 0.33f), Farben.Gelb, Farben.Weiss }, Grenzen = (32, 130), Kleinst = (0.16f, 0.45f) };
-        m.Mit("gestell", null, Vector3.Zero, Anhaenger);
-        for (int i = 0; i < 2; i++) m.Radsatz($"achse_{i + 1}", "gestell", new Vector3(Lademitte - 6.10f + 2.70f - i * 1.35f, 0.505f, 0), 0.505f, 0.27f, 1.11f, 0.31f);
-        m.Punkt("kupplung", "gestell", new Vector3(Sattel, SattelHoehe, 0)).Punkt("ladepunkt", "gestell", new Vector3(Lademitte, Ladehoehe, 0)).Paar("lampe_hinten", "gestell", new Vector3(Lademitte - 6.15f, Ladehoehe - 0.54f, 0.92f));
+        var dreh = new Vector3(Sattel, 0, 0); // Drehpunkt am Königszapfen, dort knickt der Zug
+        m.Mit("gestell", null, dreh, s => { var w = new Werkstueck(); w.Setze(Anhaenger(s), new Transform3D(Basis.Identity, -dreh)); return w; });
+        for (int i = 0; i < 2; i++) m.Radsatz($"achse_{i + 1}", "gestell", new Vector3(Lademitte - 6.10f + 2.70f - i * 1.35f, 0.505f, 0) - dreh, 0.505f, 0.27f, 1.11f, 0.31f);
+        m.Punkt("kupplung", "gestell", new Vector3(Sattel, SattelHoehe, 0) - dreh).Punkt("ladepunkt", "gestell", new Vector3(Lademitte, Ladehoehe, 0) - dreh).Paar("lampe_hinten", "gestell", new Vector3(Lademitte - 6.15f, Ladehoehe - 0.54f, 0.92f) - dreh);
         return _anhaenger = m;
     }
 
@@ -64,6 +65,7 @@ public static class Zugmaschine
             w.Scheinwerfer(new Vector3(2.585f, 0.68f, s * 0.80f), Vector3.Right, 0.30f, 0.15f, Farben.LichtKalt, 0.9f);
             if (mittel) w.Scheinwerfer(new Vector3(2.585f, 0.68f, s * 0.565f), Vector3.Right, 0.10f, 0.10f, Farben.LichtGelb, 0.12f);
         }
+        if (!nah) using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.4f)) w.Quader(2.60f, 2.758f, 0.60f, 0.64f, -0.36f, 0.36f, 0);
         if (nah)
             using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.4f)) foreach (int s in new[] { -1, 1 }) w.Leitung(new Vector3[] { new(2.60f, 0.62f, s * 0.36f), new(2.70f, 0.62f, s * 0.36f), new(2.74f, 0.62f, s * 0.30f), new(2.70f, 0.62f, s * 0.24f), new(2.60f, 0.62f, s * 0.24f) }, 0.018f, 8);
 
@@ -187,7 +189,7 @@ public static class Zugmaschine
                 if (mittel) w.Quader(Sattel - 0.70f, Sattel - 0.68f, 0.28f, 0.92f, s * 0.68f, s * 1.26f, 0.003f);
             }
         }
-        if (mittel) w.Rost(new(-0.55f, 1.0f, -0.55f), new(0.52f, 1.0f, -0.55f), 1.32f, Dunkel); else using (w.Aus(Dunkel)) w.Quader(-0.55f, 0.52f, 0.95f, 1.0f, -1.2f, 0.1f, 0);
+        using (w.Aus(Dunkel)) w.Quader(-0.55f, 0.52f, 0.95f, 1.0f, -1.2f, 0.1f, 0);
         if (mittel)
         {
             using (w.Aus(Farben.Gelb, Stoff.Lack, 0.6f)) foreach (int s in new[] { -1, 1 }) w.Rohr(new(-0.45f, 0.50f, s * 0.20f), new(-0.80f, 0.76f, s * 0.20f), 0.05f, 12);
@@ -212,7 +214,7 @@ public static class Zugmaschine
         foreach (int s in new[] { -1, 1 }) using (w.Aus(Farben.LichtRot, Stoff.Leuchte, 0, 0.16f)) w.Quader(-2.632f, -2.61f, 0.65f, 0.77f, s * 0.80f, s * 1.14f, 0.006f);
         // ---- Dach: Rundumleuchte, Arbeitsscheinwerfer nach hinten
         using (w.Aus(Farben.Schwarz, Stoff.Matt)) w.Rohr(new(1.30f, 3.19f, -0.55f), new(1.30f, 3.23f, -0.55f), 0.075f, 12);
-        using (w.Aus(Farben.LichtGelb, Stoff.Leuchte, 0, 0)) w.Rohr(new(1.30f, 3.23f, -0.55f), new(1.30f, 3.35f, -0.55f), 0.058f, 14, 0.045f, fase: 0.012f);
+        using (w.Aus(Farben.LichtGelb, Stoff.Leuchte, 0, 0)) w.Rohr(new(1.30f, 3.23f, -0.55f), new(1.30f, 3.35f, -0.55f), 0.058f, 14, 0.045f);
         foreach (float z in new[] { -1.05f, -0.10f }) w.Scheinwerfer(new Vector3(0.52f, 3.27f, z), new Vector3(-1, -0.55f, 0), 0.16f, 0.12f, Farben.LichtKalt, 0.7f);
         return w;
     }
@@ -234,7 +236,8 @@ public static class Zugmaschine
         using (w.Aus(Fahrzeugteile.Scheibe, Stoff.Matt, 0)) w.Prisma(new Vector2[] { new(0.58f, 1.92f), new(2.17f, 1.92f), new(1.98f, 3.04f), new(0.61f, 3.04f) }, -1.22f, 0.07f, 0);
         using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.4f)) w.Quader(0.33f, 0.47f, 1.0f, 3.1f, 0.30f, 0.42f, 0);
         foreach (int s in new[] { -1, 1 }) { Fahrzeugteile.Leuchte(w, new Vector3(2.60f, 0.68f, s * 0.80f), new Vector3(0.05f, 0.15f, 0.30f), Farben.LichtKalt, 0.9f); Fahrzeugteile.Leuchte(w, new Vector3(-2.60f, 0.71f, s * 0.97f), new Vector3(0.05f, 0.12f, 0.34f), Farben.LichtRot, 0.16f); }
-        using (w.Aus(Farben.LichtGelb, Stoff.Leuchte, 0, 0)) w.Quader(new Vector3(1.30f, 3.27f, -0.55f), new Vector3(0.12f, 0.16f, 0.12f), 0);
+        using (w.Aus(Farben.LichtGelb, Stoff.Leuchte, 0, 0)) w.Quader(new Vector3(1.30f, 3.27f, -0.55f), new Vector3(0.12f, 0.16f, 0.46f), 0);
+        using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.4f)) { w.Quader(2.60f, 2.758f, 0.60f, 0.64f, -0.36f, 0.36f, 0); w.Quader(-2.632f, -2.50f, 0.62f, 0.80f, -0.45f, 0.45f, 0); }
         return w;
     }
 
@@ -298,19 +301,21 @@ public static class Zugmaschine
         // Führungen: außen nach oben aufgeweitet, gelb, damit der Kranfahrer sie sieht
         using (w.Aus(Farben.Gelb, Stoff.Lack, 0.7f))
         {
-            foreach (int s in new[] { -1, 1 })
+            if (!mittel) foreach (int s in new[] { -1, 1 }) foreach (float x in new[] { vorn - 0.55f, hinten + 0.55f }) w.Traeger(new(x, o + 0.09f, s * 1.255f), new(x, o + 0.34f, s * 1.40f), 0.60f, 0.018f, 0, Vector3.Back * s);
+            if (!mittel) foreach (int s in new[] { -1, 1 }) foreach (int a in new[] { -1, 1 }) { float x = a > 0 ? vorn + 0.03f : hinten - 0.03f; w.Traeger(new(x, o + 0.09f, s * 0.80f), new(x + a * 0.13f, o + 0.32f, s * 0.80f), 0.60f, 0.018f, 0, Vector3.Right * a); }
+            if (mittel) foreach (int s in new[] { -1, 1 })
                 foreach (float x in new[] { vorn - 0.55f, Lademitte + 1.6f, Lademitte - 1.6f, hinten + 0.55f })
                 {
                     w.Quader(x - 0.16f, x + 0.16f, o - 0.15f, o + 0.10f, s * 1.245f, s * 1.265f, 0.004f);
-                    w.Traeger(new(x, o + 0.09f, s * 1.255f), new(x, o + 0.34f, s * 1.40f), 0.32f, 0.018f, 0.003f, Vector3.Back * s);
+                    w.Traeger(new(x, o + 0.09f, s * 1.255f), new(x, o + 0.34f, s * 1.40f), 0.32f, 0.018f, 0, Vector3.Back * s);
                     if (nah) foreach (float d in new[] { -0.13f, 0.13f }) w.Traeger(new(x + d, o - 0.06f, s * 1.28f), new(x + d, o + 0.28f, s * 1.385f), 0.012f, 0.05f, 0, Vector3.Back * s);
                 }
-            foreach (float x in new[] { vorn + 0.03f, hinten - 0.03f })
+            if (mittel) foreach (float x in new[] { vorn + 0.03f, hinten - 0.03f })
                 foreach (int s in new[] { -1, 1 })
                 {
                     float a = x > Lademitte ? 1 : -1;
                     w.Quader(x - 0.012f, x + 0.012f, o - 0.12f, o + 0.10f, s * 0.62f, s * 0.98f, 0.004f);
-                    w.Traeger(new(x, o + 0.09f, s * 0.80f), new(x + a * 0.13f, o + 0.32f, s * 0.80f), 0.36f, 0.018f, 0.003f, Vector3.Right * a);
+                    w.Traeger(new(x, o + 0.09f, s * 0.80f), new(x + a * 0.13f, o + 0.32f, s * 0.80f), 0.36f, 0.018f, 0, Vector3.Right * a);
                 }
         }
         // Achsen

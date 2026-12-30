@@ -76,13 +76,14 @@ public static class Sattelzug
                 var r = new[] { K(0.03f, 2.30f, 1.12f, 2.46f), K(0.005f, 2.30f, 1.50f, 2.5f), K(0.03f, 2.30f, 2.02f, 2.5f), K(0.17f, 2.30f, 2.98f, 2.44f), K(0.24f, 2.30f, 3.16f, 2.42f), K(0.46f, 2.30f, 3.42f, 2.30f, 0.34f), K(0.72f, 2.26f, Hoch, 2.10f, 0.36f) };
                 if (!mittel) r = new[] { r[0], r[2], r[3], r[6] };
                 int fenster = mittel ? 2 : 1;
-                Haut(w, r, (j, was) => j == fenster && was is "vorn" or "eckev" && j == fenster ? 1 : j == fenster && was == "seite1" ? 1 : 0, stufe, boden: true);
+                Haut(w, r, (j, was) => j == fenster && was is "vorn" or "eckev" && j == fenster ? 1 : j == fenster && was == "seite1" ? 1 : 0, stufe, boden: mittel);
+                if (!mittel) using (w.Aus(Farben.Schwarz, Stoff.Kunststoff, 0.2f)) w.Quader(X(0.62f), X(0.50f), 2.0f, 2.6f, -1.48f, 1.48f, 0); // beide Spiegel, der Rest steckt in der Kabine
             }
             // Untere Schürze und Stoßstange, seitlich für das Rad ausgeschnitten
             using (w.Aus(lack, Stoff.Lack, 0.55f))
             {
                 (Vector3[], string[]) S(float vorn, float y) => Ring(X(0.74f), X(vorn + 0.03f), 1.25f, y, 0.26f, 0.02f, n);
-                if (!mittel) w.Quader(X(0.74f), X(0.01f), 0.33f, 1.12f, -1.25f, 1.25f, 0);
+                if (!mittel) w.Quader(X(0.74f), X(0.0f), 0.33f, 1.12f, -1.25f, 1.25f, 0);
                 else Haut(w, new[] { S(0.10f, 0.33f), S(0.02f, 0.44f), S(0.0f, 0.72f), S(0.02f, 1.12f) }, (_, _) => 0, 1, false, false, true);
             }
         });
@@ -105,7 +106,7 @@ public static class Sattelzug
             {
                 // Umriss in z und y, von vorn gesehen
                 w.Prisma(new Vector2[] { new(-0.52f, 0.47f), new(0.52f, 0.47f), new(0.60f, 1.02f), new(0.78f, 1.66f), new(-0.78f, 1.66f), new(-0.60f, 1.02f) }, X(0.08f), X(0.012f), mittel ? 0.012f : 0);
-                if (nah) for (int i = 0; i < 7; i++) { float y = 0.62f + i * 0.155f, h = y < 1.02f ? Mathf.Lerp(0.52f, 0.60f, (y - 0.47f) / 0.55f) : Mathf.Lerp(0.60f, 0.78f, (y - 1.02f) / 0.64f); using (w.Aus(new Color(0.30f, 0.31f, 0.32f), Stoff.Kunststoff, 0.3f)) w.Traeger(new(-h + 0.05f, y, X(0.010f)), new(h - 0.05f, y, X(0.010f)), 0.03f, 0.018f, 0); }
+                if (nah) for (int i = 0; i < 7; i++) { float y = 0.62f + i * 0.155f, h = y < 1.02f ? Mathf.Lerp(0.52f, 0.60f, (y - 0.47f) / 0.55f) : Mathf.Lerp(0.60f, 0.78f, (y - 1.02f) / 0.64f); using (w.Aus(new Color(0.30f, 0.31f, 0.32f), Stoff.Kunststoff, 0.3f)) w.Traeger(new(-h + 0.05f, y, X(0.016f)), new(h - 0.05f, y, X(0.016f)), 0.03f, 0.018f, 0); }
             }
             if (mittel) { w.Traeger(new(X(0.16f), 3.03f, -1.02f), new(X(0.16f), 3.03f, 1.02f), 0.02f, 0.15f, 0, new Vector3(-0.75f, 1, 0).Normalized()); w.Quader(X(0.30f), X(0.16f), 0.36f, 0.42f, -1.0f, 1.0f, 0.01f); }
         }
@@ -114,7 +115,7 @@ public static class Sattelzug
             Leuchte(w, new Vector3(X(0.026f), 0.82f, s * 0.83f), new Vector3(0.05f, 0.13f, 0.26f), Farben.LichtKalt, 0.9f);
             if (!mittel) continue;
             using (w.Aus(Farben.Schwarz, Stoff.Kunststoff, 0.2f)) w.Quader(new Vector3(X(0.026f), 0.83f, s * 0.83f), new Vector3(0.04f, 0.34f, 0.36f), 0.012f);
-            using (w.Aus(Farben.LichtKalt, Stoff.Leuchte, 0, 0.35f)) w.Traeger(new(X(0.012f), 0.975f, s * 0.99f), new(X(0.012f), 0.93f, s * 0.67f), 0.025f, 0.02f, 0, Vector3.Right);
+            using (w.Aus(Farben.LichtKalt, Stoff.Leuchte, 0, 0.35f)) w.Traeger(new(X(0.020f), 0.975f, s * 0.99f), new(X(0.020f), 0.93f, s * 0.67f), 0.025f, 0.02f, 0, Vector3.Right);
             Leuchte(w, new Vector3(X(0.026f), 0.70f, s * 0.83f), new Vector3(0.05f, 0.04f, 0.26f), Farben.LichtGelb, 0.10f);
             // Spiegel, Türgriff, Türfuge, Stufen
             Spiegel(w, new Vector3(X(0.50f), 2.52f, s * 1.22f), Breite / 2 - 1.22f - 0.10f, s, 0.62f, nah);

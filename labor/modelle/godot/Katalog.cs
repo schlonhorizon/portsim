@@ -16,6 +16,9 @@ public static class Katalog
         yield return Zugmaschine.AnhaengerModell();
         yield return Sattelzug.Modell();
         yield return ReachStacker.Modell();
+        yield return Mobilkran.Modell();
+        yield return Baumaschinen.Radlader();
+        yield return Baumaschinen.Kipper();
         foreach (var h in Mensch.Haltungen) yield return Mensch.Modell(h.Id);
     }
 

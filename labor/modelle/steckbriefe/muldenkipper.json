@@ -1,0 +1,104 @@
+{
+ "id": "muldenkipper",
+ "art": "fahrzeug",
+ "vorbild": "Muldenkipper mit Knicklenkung, 30 t, Bauart ohne Marke",
+ "masse": {
+  "laenge": {
+   "wert": 10.2,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R19-fuhrpark.md"
+  },
+  "breite": {
+   "wert": 2.9,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R19-fuhrpark.md"
+  },
+  "breite_mulde": {
+   "wert": 2.9,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R19-fuhrpark.md"
+  },
+  "hoehe": {
+   "wert": 3.4,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R19-fuhrpark.md"
+  },
+  "nutzlast": {
+   "wert": 30,
+   "einheit": "t",
+   "art": "belegt",
+   "quelle": "docs/research/R19-fuhrpark.md"
+  },
+  "reifendurchmesser": {
+   "wert": 1.62,
+   "einheit": "m",
+   "art": "geschaetzt",
+   "quelle": "übliche Größe 23.5 R 25"
+  }
+ },
+ "silhouette": [
+  "Kurze abfallende Haube",
+  "Kabine vor dem Knick",
+  "Offene Mulde mit hochgezogenem Heck",
+  "Drei Achsen, zwei davon hinten dicht zusammen",
+  "Schutzdach der Mulde über der Kabine"
+ ],
+ "bauteile": [
+  {
+   "name": "Vorderwagen",
+   "beschreibung": "Motor und Kabine",
+   "beweglich": "als Ganzes",
+   "grenzen": "",
+   "knoten": [
+    "vorderwagen",
+    "achse_vorn"
+   ]
+  },
+  {
+   "name": "Hinterwagen",
+   "beschreibung": "Rahmen",
+   "beweglich": "knickt um die Hochachse",
+   "grenzen": "45 Grad je Seite",
+   "knoten": [
+    "hinterwagen",
+    "achse_hinten_1",
+    "achse_hinten_2"
+   ]
+  },
+  {
+   "name": "Mulde",
+   "beschreibung": "Kippt nach hinten, Ladung getrennt ausblendbar",
+   "beweglich": "kippt um die Querachse",
+   "grenzen": "70 Grad",
+   "knoten": [
+    "mulde",
+    "ladung",
+    "kippzylinder_links",
+    "kippzylinder_rechts"
+   ]
+  }
+ ],
+ "pflichtpunkte": [
+  "kupplung",
+  "ladepunkt",
+  "fahrersitz",
+  "drehachse",
+  "lampe_vorn_links",
+  "lampe_vorn_rechts",
+  "lampe_hinten_links",
+  "lampe_hinten_rechts"
+ ],
+ "farben": "Gelb, Rahmen dunkel. Farben 1 bis 3 wählbar.",
+ "varianten": [
+  "Leer, Ladung ausgeblendet"
+ ],
+ "ansichten": [],
+ "fehlt": [
+  "Kippen nicht bewegt gezeigt"
+ ],
+ "hinweis": "Gebaut von Claude Opus 5.6 aus eigenem C#-Baukasten, keine fremden Modelle. Marken und Baureihen sind nicht nachgebildet."
+}

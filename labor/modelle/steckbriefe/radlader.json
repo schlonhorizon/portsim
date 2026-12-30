@@ -1,0 +1,114 @@
+{
+ "id": "radlader",
+ "art": "fahrzeug",
+ "vorbild": "Radlader, groß, 32,6 t, Bauart ohne Marke",
+ "masse": {
+  "laenge": {
+   "wert": 10.0,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R19-fuhrpark.md"
+  },
+  "breite": {
+   "wert": 3.4,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R19-fuhrpark.md"
+  },
+  "breite_schaufel": {
+   "wert": 3.4,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R19-fuhrpark.md"
+  },
+  "hoehe": {
+   "wert": 3.7,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R19-fuhrpark.md"
+  },
+  "radstand": {
+   "wert": 3.8,
+   "einheit": "m",
+   "art": "geschaetzt",
+   "quelle": "Seitenverhältnis"
+  },
+  "reifendurchmesser": {
+   "wert": 1.86,
+   "einheit": "m",
+   "art": "geschaetzt",
+   "quelle": "übliche Größe 29.5 R 25"
+  }
+ },
+ "silhouette": [
+  "Große gleiche Räder",
+  "Knick in der Mitte",
+  "Breite Schaufel vorn am Boden",
+  "Verglaste Kabine über dem Knick",
+  "Nach hinten abfallende Haube"
+ ],
+ "bauteile": [
+  {
+   "name": "Hinterwagen",
+   "beschreibung": "Motor, Kabine, Gegengewicht",
+   "beweglich": "als Ganzes",
+   "grenzen": "",
+   "knoten": [
+    "hinterwagen",
+    "achse_hinten"
+   ]
+  },
+  {
+   "name": "Vorderwagen",
+   "beschreibung": "Bock für den Hubarm",
+   "beweglich": "knickt um die Hochachse",
+   "grenzen": "37 Grad je Seite",
+   "knoten": [
+    "vorderwagen",
+    "achse_vorn"
+   ]
+  },
+  {
+   "name": "Hubarm",
+   "beschreibung": "Zwei Schwingen, Zylinder",
+   "beweglich": "kippt um die Querachse",
+   "grenzen": "bis etwa 50 Grad nach oben",
+   "knoten": [
+    "hubarm",
+    "hubzylinder_links",
+    "hubzylinder_rechts"
+   ]
+  },
+  {
+   "name": "Schaufel",
+   "beschreibung": "Mit Umlenkhebel",
+   "beweglich": "kippt",
+   "grenzen": "etwa 45 Grad vor und zurück",
+   "knoten": [
+    "schaufel",
+    "umlenkhebel"
+   ]
+  }
+ ],
+ "pflichtpunkte": [
+  "kupplung",
+  "ladepunkt",
+  "fahrersitz",
+  "drehachse",
+  "rundumlicht",
+  "lampe_vorn_links",
+  "lampe_vorn_rechts",
+  "lampe_hinten_links",
+  "lampe_hinten_rechts"
+ ],
+ "farben": "Gelb, Kabine und Anbauten dunkel. Farben 1 bis 3 wählbar.",
+ "varianten": [
+  "Hochkippschaufel",
+  "Holzgreifer"
+ ],
+ "ansichten": [],
+ "fehlt": [
+  "Schaufelhub nicht bewegt gezeigt"
+ ],
+ "hinweis": "Gebaut von Claude Opus 5.6 aus eigenem C#-Baukasten, keine fremden Modelle. Marken und Baureihen sind nicht nachgebildet."
+}
