@@ -1,12 +1,20 @@
 # Fragen aus dem Research an Leon
 
-**Stand 2026-12-28.** Gesammelt aus den Abschlussantworten der Research-Chats, sortiert nach Dringlichkeit. Alle Antworten in der Spalte „Vorschlag“ stammen von Claude und gelten erst, wenn Leon zustimmt. Entscheidungen wandern ins [Konzept](../KONZEPT.md).
+**Stand 2026-12-30.** Gesammelt aus den Abschlussantworten der Research-Chats, sortiert nach Dringlichkeit. Alle Antworten in der Spalte „Vorschlag“ stammen von Claude und gelten erst, wenn Leon zustimmt. Entscheidungen wandern ins [Konzept](../KONZEPT.md).
 
 **Maßstab für „jetzt“:** Die Antwort ändert, wie der Hafen im Kern funktioniert oder was im Fundament vorgesehen sein muss. Alles andere kann warten.
 
 ## Jetzt klären
 
-Zurzeit nichts. Die drei Fragen vom 2026-12-28 sind beantwortet, siehe unten.
+Vom 2026-12-30, alle zum Bauen. Sie ändern [BAUEN.md](../BAUEN.md) und damit das Fundament für Etappe 5.
+
+| Frage | Aus | Vorschlag |
+|---|---|---|
+| Bringt ein Lager außer den Gassen auch seinen Übergabeplatz für Lkw mit, und kann man Gassen eine Richtung geben? | R24, Abschnitt 5 | ja. Bei Reach Stackern hält der Lkw in der Gasse, bei Portalhubwagen und automatischen Blöcken gibt es feste Plätze |
+| Setzen in drei Stufen: frei, mit Hinweis, unmöglich? | R21, Regel 6 | ja |
+| Teilen sich zwei Lager nebeneinander eine Gasse? | R21, Abschnitt 4 | nein, sonst ändert ein Lager das andere |
+| Kostet Verschieben Geld, und bekommt man beim Abreißen etwas zurück? | R21, Abschnitt 14 | Verschieben frei, solange nichts darin ist. Rückgängig voll, Abreißen später nur ein Teil |
+| Darf der Spieler im Terminal Fahrspuren nur aufmalen, ohne eine Straße zu bauen? | R22, Abschnitt 9 | ja, in der ersten Version |
 
 ## Vorbereiten, später entscheiden
 
@@ -57,6 +65,11 @@ Das Fundament sieht beide Möglichkeiten vor. Entschieden wird beim Ausprobieren
 | Sonderbauwerke | Was fehlt in der Liste, was kann weg? | R15, Abschnitt 10 | gemeinsam durchgehen |
 | Oberfläche | Schrift 20 statt 16 Pixel, getrennte Regler für Text und Leisten? | R20 | ja |
 | Oberfläche | Zone zuerst als Rechteck an der Kaikante aufziehen, Pinsel für Teilflächen? | R20 | ja, dazu Pfad und Ausschneiden wie von Leon entschieden |
+| Baumenü | Soll das Spiel sagen „quer wären es 12 mehr“? | R21, Abschnitt 14 | ja, still im Fenster und nicht an der Maus |
+| Baumenü | Neunter Knopf „Betriebe und Großes“ ab Meilenstein 4? | R23, Abschnitt 7 | ja |
+| Krane | Bekommt jede der fünf Kaitiefen eine feste Traglast? | R23, Abschnitt 4 | ja, ohne zweite Einstellung |
+| Krane | Belegt das Schiff, das eine neue Brücke bringt, den Kai? | R18, Abschnitt 13 | nein, nur Bild wie im Konzept |
+| Klang | Klangpaket „Inland Port“ für 26 $ kaufen? | R18, Abschnitt 10 | ja, es deckt die Lücken. Kaufen müsste Leon |
 | Veröffentlichung | Hinweis auf KI bei Steam oder Überarbeitung aller Lesetexte durch einen Menschen? | R20 | vor der Veröffentlichung entscheiden |
 
 ## Schon beantwortet

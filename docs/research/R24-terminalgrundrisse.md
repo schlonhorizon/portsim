@@ -168,7 +168,7 @@ Punkt 1 ist der einzige, ohne den ein großes Terminal falsch aussieht.
 | **Blöcke zu kurz** | Kran wechselt ständig den Block und versperrt dabei die Straße, mindestens 15 Minuten je Wechsel [Q19] | Höchste Leistung bei 56 bis 72 Stellplätzen zu 20 Fuß [Q19], also rund 360 bis 460 m (Ableitung: × 6,45 m). Simulation eines Umladehafens, das ist länger als üblich |
 | **Blöcke zu lang** | Lange Umwege um den Block | dieselbe Studie: Leistung sinkt jenseits davon wieder [Q19] |
 | **Viele Spuren münden in eine** | Stau an immer derselben Ecke am Kai | Simulation: vier Spuren unter den Brücken laufen zu einer zusammen, dort steht es. Weitere Stellen sind der Halt unter jeder Brücke, die Ladespur und die Kreuzung am Reihenende [Q15] |
-| **Zu viele Fahrzeuge** | Langsamer statt schneller | 32 Zugmaschinen für vier Brücken waren ein guter Wert. 36 brachten kaum mehr Leistung, nur längere Umläufe [Q15] |
+| **Zu viele Fahrzeuge** | Langsamer statt schneller | Simulation mit autonomen Zugmaschinen, Überholen war dort ausgeschlossen: 32 für vier Brücken waren ein guter Wert. 36 brachten kaum mehr Leistung, nur längere Umläufe [Q15] |
 | **Lkw und eigene Fahrzeuge in denselben Reihen** | Brücken werden langsamer, wenn draußen viel los ist | [Q15]. PIANC verlangt dafür gute Verkehrsregelung [Q12] |
 | **Übergabeplätze als Parkplatz** | Alle Plätze voll, obwohl kaum umgeladen wird | ILO verbietet es und verlangt eigene Warteflächen [Q8, Kap. 6 Abs. 93] |
 | **Zu enge Kurven** | Anhänger schneidet die Ecke, Fahrzeuge rangieren | Die irische Arbeitsschutzbehörde nennt fehlenden Rangierplatz und enge Kurven als Unfallursachen [Q21]. Maße dazu in Abschnitt 7 |
@@ -456,6 +456,8 @@ Das Skript liegt nicht im Repo. Es kennt jedes Teil als Fläche und jedes Fahrze
 | [R21](R21-baumodus.md), Abschnitt 4 | Reach-Stacker-Gasse 14 m | 14 m ist das technische Mindestmaß aus R19, 16 m der Planungswert. 16 m als Startwert, 14 m als unterste Grenze |
 | [R21](R21-baumodus.md), Abschnitt 4 | Block höchstens drei Reihen | gilt von einer Seite. Mit Gassen auf beiden Seiten gehen vier Reihen |
 | [R22](R22-strassen.md), Abschnitt 9 | Fahrer kreuzen nicht frei | gilt für große Seeterminals, nicht für kleine mit Reach Stackern |
+| [R22](R22-strassen.md), Abschnitt 9 | „Fahrspur malen“ als Werkzeug | ergänzt sich mit der Richtung der Gassen: Im Lager gehört der Pfeil zum Lager, außerhalb malt der Spieler ihn selbst |
+| [R23](R23-baukatalog.md), Abschnitte 4.4 und 12 | 30 m Spur und bis 22 m Rückausleger gegen echte Grundrisse prüfen | **passt:** 3,5 m bis zur Schiene + 30 + 22 = 55,5 m, gemessen sind 60 bis 65 m bis zum Stapel. Nur die kleine Brücke ist knapp: 10 m Rückausleger reichen nicht über die 15 m Ablage für Lukendeckel [Q12]. Dort 15 m nehmen oder die Deckel zwischen den Kranbeinen ablegen |
 | [R15](R15-haefen-und-kartendaten.md) | Tollerort 40 ha | die HHLA nennt heute 0,7 km² [Q7], nach Erweiterung in zugeschüttete Hafenbecken |
 
 ## 10. Nicht gefunden, unsicher, Gegenprobe
@@ -504,6 +506,13 @@ Am 2026-12-30 noch einmal neu geladen und an der Stelle nachgelesen:
 | 9 | Beste Blocklänge 56 bis 72 Stellplätze, Blockwechsel mindestens 15 Minuten | [Petering und Murty](https://websites.umich.edu/~murty/PeteringMurtyBlockLengthPaperPublished.pdf) | stimmt |
 | 10 | Stau, wo vier Spuren zu einer werden, in Ladespuren und an Reihenenden | [Gerrits u. a.](https://informs-sim.org/wsc20papers/156.pdf) | stimmt |
 | 11 | Tollerort 0,7 km², 4 Liegeplätze, 14 Brücken | [HHLA](https://hhla.de/en/container/ctt.html) | **korrigiert:** Ein Suchauszug nannte 0,35 km², das gehört auf derselben Seite zu einem anderen Terminal |
+
+### Zweite Prüfung durch die Hauptsitzung (2026-12-30)
+
+- **Quellen:** Nr. 1, 2, 4, 5, 7, 9 und 10 unabhängig neu geladen und bestätigt, Nr. 8 schon bei R22. Für Nr. 3 die drei Pläne selbst angesehen: 26 und 22 Blöcke, Einbahnring mit acht Mittelinseln in Altenwerder, beide Richtungen und Kreisel am Burchardkai, eine Übergabereihe in Tollerort. Nr. 6 und 11 nicht noch einmal geprüft.
+- **Ergänzt:** Die 32 Fahrzeuge für vier Brücken sind autonome.
+- **Testhäfen:** mit einem zweiten, neu geschriebenen Skript nur aus den Tabellen in Abschnitt 8 nachgerechnet (8, 66 und 75 Teile). Keine Überlappung, nichts außerhalb des Umrisses, Fläche und Stapelanteil gleich. Die Fahrwege wurden kein zweites Mal gerechnet.
+- **Nicht nachgemessen:** die Luftbilder. Alle Werte mit „gemessen“ wurden nur einmal abgelesen.
 
 ## Quellen
 
