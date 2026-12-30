@@ -1,0 +1,228 @@
+{
+  "id": "containerbruecke-megamax",
+  "art": "geraet",
+  "vorbild": "Super-Post-Panamax / Megamax Containerbruecke fuer 24.000-TEU-Schiffe (Liebherr STS Megamax / Referenz JadeWeserPort & HHLA CTA)",
+  "masse": {
+    "auslage_wasserseitig": {
+      "wert": 70.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: Super Post Panamax/Megamax Outreach 46-73+ m); bestaetigt durch R02 Q21 (CTA 70 m) und R16 Abschnitt 3 (68 m fuer Evergreen A-Klasse / 24 Reihen)"
+    },
+    "spurweite_schienen": {
+      "wert": 30.5,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Typische Grossbruecken-Spurweite (30,48 m = 100 ft) innerhalb des belegten Liebherr-Bereichs A = 15 bis 35 m (S. 2): https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf"
+    },
+    "rueckausleger": {
+      "wert": 25.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: C: Backreach 0 bis 25 m)"
+    },
+    "laenge": {
+      "wert": 125.5,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Gesamtlaenge des oberen Traegers quer zum Kai = 70 m Auslage + 30,5 m Spurweite + 25 m Rueckausleger (vgl. R02 Q15: 146 m bei 35-m-Spur/langem Rueckausleger)"
+    },
+    "breite": {
+      "wert": 27.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: H: Buffer to buffer laengs am Kai = 27 m)"
+    },
+    "radstand_laengs": {
+      "wert": 18.2,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: G: Travel wheel gauge laengs am Kai = 18,2 m)"
+    },
+    "breite_ausleger_katze": {
+      "wert": 7.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: Max. width trolley & main beam/boom = 7,6 m)"
+    },
+    "hubhoehe": {
+      "wert": 54.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: Megamax Lift height D = 30-54+ m) und https://www.jadeweserport.de/wp-content/uploads/2024/11/JWP-Tiefgang-DE-Ausgabe20-255x370-07.pdf (S. 3: gut 54 m unterhalb des Spreaders)"
+    },
+    "durchfahrtshoehe_portal": {
+      "wert": 18.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: E: Clearance under sill beam 12 bis 18 m; 18 m fuer 4-hoch-Portalhubwagen mit 15,7 m Hoehe)"
+    },
+    "hoehe": {
+      "wert": 95.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.jadeweserport.de/wp-content/uploads/2024/11/JWP-Tiefgang-DE-Ausgabe20-255x370-07.pdf (S. 3: knapp 100 m hoch; CTA-Bruecken laut R02 Q15/Q21 80 bis 83 m)"
+    },
+    "hoehe_ausleger_hochgeklappt": {
+      "wert": 130.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Ca. 60 m Auslegergelenk-Hoehe + 70 m Ausleger bei ~80-82 Grad Klappwinkel (~129 m); Vergleich CTA Altenwerder (42,5 m Hubhoehe) erreicht aufgeklappt 120 m laut R02 Q15/Q21"
+    },
+    "gewicht_gesamt": {
+      "wert": 1650,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "R02 Abschnitt 4 Q15/Q21 (CTA-Grossbruecken 1600 bis 1650 t): https://www.eurotransport.de/logistik/spedition-und-logistik/hhla-erhaelt-moderne-containerbruecken-fuers-cta/"
+    },
+    "tragkraft_twin": {
+      "wert": 70,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: Megamax SWL 70 t twin)"
+    },
+    "tragkraft_tandem": {
+      "wert": 120,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: Megamax SWL 120 t tandem)"
+    },
+    "hubgeschwindigkeit_beladen": {
+      "wert": 90,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: Hoisting speed 90/180 m/min beladen/leer)"
+    },
+    "katzgeschwindigkeit": {
+      "wert": 240,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: Trolley speed 210-240 m/min)"
+    },
+    "fahrgeschwindigkeit_kai": {
+      "wert": 45,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: Travel speed 45 m/min = 2,7 km/h)"
+    }
+  },
+  "silhouette": [
+    "Gigantische, knapp 100 m hohe Stahl-Landmarke am Tiefwasserkai — ueberragt selbst 400-m-Containerschiffe (65-68 m) deutlich",
+    "Extrem weit ueber das Wasser ragender Klappausleger (70 m Auslage fuer 24 Containerreihen, Gesamttraeger ueber 125 m lang), der hochgeklappt ueber 120-130 m in den Himmel ragt",
+    "Sehr hohes, weit gespreiztes Vierbein-Portal (30,5 m Spurweite, 18 m Durchfahrtshoehe) mit markantem Quertraeger und Zwischenplattform/Laufsteg",
+    "Grosses, kastenfoermiges Maschinenhaus hoch oben auf dem Portal ueber den Haupttraegern und hoch aufragender A-Bock mit doppelten Zugstangen",
+    "Lange Mehr-Rad-Fahrwerksbalken (8 bis 12 Raeder je Ecke) an den vier Portalbeinen mit Kabeltrommel und Treppenturm/Personenaufzug"
+  ],
+  "bauteile": [
+    {
+      "name": "fahrwerke_4fach",
+      "beschreibung": "Vier lange Schienenfahrwerks-Schwingen mit je 8 bis 12 Stahlraedern (1 m Radabstand, 30,5 m Spurweite quer, 18,2 m Radstand laengs, 27 m Puffer-zu-Puffer)",
+      "beweglich": "gesamter Kran faehrt linear auf Kaischienen",
+      "grenzen": "Laenge der Kranschiene am Kai, 45 m/min (0,75 m/s)"
+    },
+    {
+      "name": "portal_und_a_bock",
+      "beschreibung": "Massives Vierbein-Kastenportal (Durchfahrtshoehe 18 m, 6-8 Fahrspuren darunter) mit Personenaufzug, Treppen, Kabeltrommel, Maschinenhaus (ca. 60-65 m Hoehe) und hohem A-Bock bis 95 m",
+      "beweglich": "bewegt sich mit dem Kran laengs am Kai",
+      "grenzen": "starr am Fahrwerk"
+    },
+    {
+      "name": "haupttraeger_rueckausleger",
+      "beschreibung": "Schwerer Doppel- oder Einkastentraeger ueber dem Portal (30,5 m) plus 25 m Rueckausleger (fuer Lkw/Lagergeraete und Lukendeckel-Ablage)",
+      "beweglich": "nein (relativ zum Portal)",
+      "grenzen": "starr am Portal"
+    },
+    {
+      "name": "klappausleger",
+      "beschreibung": "70 m langer wasserseitiger Klappausleger mit Gelenk an der wasserseitigen Portalstuetze und kraeftigen Zugstangen zur A-Bock-Spitze",
+      "beweglich": "klappt fuer Ein- und Auslaufen von Grossschiffen hoch",
+      "grenzen": "0 Grad (horizontal, Betrieb) bis ca. 80-82 Grad (hochgeklappt, ~130 m Spitzenhoehe)"
+    },
+    {
+      "name": "laufkatze_kabine",
+      "beschreibung": "Schnelle Laufkatze (210-240 m/min) fuer Twin- oder Tandem-Betrieb, mit angehaengter Panoramakabine (oder ferngesteuert ohne Fahrer im Buerostand wie in Wilhelmshaven/Altenwerder)",
+      "beweglich": "faehrt linear quer zum Kai",
+      "grenzen": "-25 m (Rueckausleger) bis +70 m (wasserseitige Auslage)"
+    },
+    {
+      "name": "spreader_hubseile",
+      "beschreibung": "Schwerer Teleskop-Spreader (70 t Twin / 120 t Tandem fuer zwei 40-Fuss-Container nebeneinander) an mehrstraengigen Hubseilen",
+      "beweglich": "hebt und senkt vertikal, teleskopiert 20/40/45 ft",
+      "grenzen": "ca. -20 m (unter Schiene im Laderaum) bis +54 m ueber Schiene, 90 m/min beladen / 180 m/min leer"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt_spreader",
+    "fahrersitz",
+    "uebergabepunkt_portal_spur_1",
+    "uebergabepunkt_portal_spur_2",
+    "uebergabepunkt_portal_spur_3",
+    "uebergabepunkt_rueckausleger",
+    "arbeitsscheinwerfer_ausleger_vorn",
+    "arbeitsscheinwerfer_ausleger_mitte",
+    "arbeitsscheinwerfer_portal",
+    "flugsicherheitsleuchte_spitze_1",
+    "flugsicherheitsleuchte_spitze_2"
+  ],
+  "farben": "Betreiberabhaengig: z. B. Rot-Weiss (Wilhelmshaven/Eurogate), Blau mit roten Auslegern (Altenwerder), Hellblau, Gruen oder Weiss; Spreader meist signalgelb/rot, Flugsicherheitsbefeuerung rot an der A-Bock- und Auslegerspitze",
+  "varianten": [
+    "Zwei-Katzen-Tandem-Bruecke (wie JadeWeserPort Wilhelmshaven: zwei 40-Fuss-Container gleichzeitig, >45 Moves/h ideal, ferngesteuert)",
+    "Zwei-Katzen-Hintereinander-Bruecke mit Zwischenplattform (wie HHLA CTA Altenwerder: Hauptkatze + automatische Portalkatze)",
+    "Gitterausleger (Liebherr) vs. geschlossener Doppelkasten-Ausleger (ZPMC / Konecranes Doublebox)"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite",
+      "link": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf"
+    },
+    {
+      "blick": "front",
+      "link": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf"
+    },
+    {
+      "blick": "schraeg_betrieb",
+      "link": "https://www.jadeweserport.de/wp-content/uploads/2024/11/JWP-Tiefgang-DE-Ausgabe20-255x370-07.pdf"
+    },
+    {
+      "blick": "fotosammlung",
+      "link": "https://commons.wikimedia.org/wiki/Category:Container_cranes"
+    }
+  ],
+  "fehlt": [
+    "Exakte Bauhoehe und Hoehe des Maschinenhauses auf den Meter genau im Liebherr-Datenblatt (Bauhoehe 95 m aus JWP 'knapp 100 m' und CTA '80-83 m' abgeleitet/eingeordnet)",
+    "Exakte Abmessungen des Maschinenhauses und der Portalstuetzen-Querschnitte",
+    "Exakte Absenktiefe unter Schiene im Liebherr-Blatt (bei Konecranes Doublebox ca. 20 m)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "auslage_wasserseitig = 70.0 m (Liebherr Megamax 46-73+ m)",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet: 46 - 73+ m)"
+    },
+    {
+      "wert": "hubhoehe = 54.0 m (Liebherr 30-54+ m / JWP gut 54 m)",
+      "quelle": "https://www.jadeweserport.de/wp-content/uploads/2024/11/JWP-Tiefgang-DE-Ausgabe20-255x370-07.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (JWP PDF S. 3 und Liebherr PDF S. 2 direkt geoeffnet)"
+    },
+    {
+      "wert": "hoehe = 95.0 m (JWP knapp 100 m)",
+      "quelle": "https://www.jadeweserport.de/wp-content/uploads/2024/11/JWP-Tiefgang-DE-Ausgabe20-255x370-07.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (JWP PDF S. 3 direkt geoeffnet: 'knapp 100 Meter hoch')"
+    },
+    {
+      "wert": "breite = 27.0 m, radstand_laengs = 18.2 m, rueckausleger = 25.0 m",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet: H = 27 m, G = 18,2 m, C = 0-25 m)"
+    },
+    {
+      "wert": "tragkraft_twin = 70 t, tragkraft_tandem = 120 t, hub = 90/180 m/min, katze = 210-240 m/min",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet)"
+    }
+  ]
+}

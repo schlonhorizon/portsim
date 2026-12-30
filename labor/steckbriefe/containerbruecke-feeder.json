@@ -1,0 +1,216 @@
+{
+  "id": "containerbruecke-feeder",
+  "art": "geraet",
+  "vorbild": "Liebherr STS Feeder-Panamax Containerbruecke (Eintraeger-Gitterausleger, bis 13 Containerreihen)",
+  "masse": {
+    "auslage_wasserseitig": {
+      "wert": 35.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Mitte des belegten Liebherr-Feeder-Panamax-Bereichs 30 bis 40 m (S. 2), passend zu R16 Abschnitt 3 (35 m fuer 11 Reihen Feeder): https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf"
+    },
+    "spurweite_schienen": {
+      "wert": 20.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Standardwert innerhalb des belegten Liebherr-Bereichs A: Gantry span 15 bis 35 m (S. 2) fuer Feeder-Kais: https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf"
+    },
+    "rueckausleger": {
+      "wert": 15.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Standardwert innerhalb des belegten Liebherr-Bereichs C: Backreach 0 bis 25 m (S. 2): https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf"
+    },
+    "laenge": {
+      "wert": 70.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Gesamtlaenge des Auslegers quer zum Kai = 35 m Auslage + 20 m Spurweite + 15 m Rueckausleger aus Liebherr STS Technical Description S. 2: https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf"
+    },
+    "breite": {
+      "wert": 27.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: H: Buffer to buffer laengs am Kai = 27 m)"
+    },
+    "radstand_laengs": {
+      "wert": 18.2,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: G: Travel wheel gauge laengs am Kai = 18,2 m)"
+    },
+    "breite_ausleger_katze": {
+      "wert": 7.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: Max. width trolley & main beam/boom = 7,6 m)"
+    },
+    "hubhoehe": {
+      "wert": 28.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Innerhalb des belegten Liebherr-Feeder-Panamax-Bereichs D: Lift height 24 bis 30 m ueber Schiene (S. 2): https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf"
+    },
+    "durchfahrtshoehe_portal": {
+      "wert": 15.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Mitte des belegten Liebherr-Bereichs E: Clearance under sill beam 12 bis 18 m (S. 2), ausreichend fuer Portalhubwagen 3-hoch (12,5 m) und Zugmaschinen: https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf"
+    },
+    "hoehe": {
+      "wert": 50.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Bauhoehe bei abgesenktem Ausleger ca. 28 m Hubhoehe + ~5 m Katze/Traeger + ~17 m A-Bock-Spitze, uebereinstimmend mit Fachwert ~45-50 m fuer 35-38-m-Feeder-Panamax-Bruecken (Liebherr Zeichnung S. 2)"
+    },
+    "hoehe_ausleger_hochgeklappt": {
+      "wert": 70.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Ca. 33 m Gelenkhoehe + 35 m Ausleger bei ~80 Grad Klappwinkel (sin 80 deg x 35 m ~ 34,5 m + Gelenkhoehe)"
+    },
+    "tragkraft_einzel": {
+      "wert": 50,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: Feeder-Panamax SWL 40/50 t single | 65 t twin)"
+    },
+    "tragkraft_twin": {
+      "wert": 65,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: Feeder-Panamax SWL 65 t twin)"
+    },
+    "hubgeschwindigkeit_beladen": {
+      "wert": 50,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: Hoisting speed 50/125 m/min beladen/leer)"
+    },
+    "katzgeschwindigkeit": {
+      "wert": 180,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: Trolley speed 150-180 m/min)"
+    },
+    "fahrgeschwindigkeit_kai": {
+      "wert": 45,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf (S. 2: Travel speed 45 m/min = 2,7 km/h)"
+    }
+  },
+  "silhouette": [
+    "Hohes, rechteckiges Vierbein-Stahlportal auf zwei parallelen Kaischienen (20 m Spurweite) mit freier Durchfahrt (15 m hoch) fuer Lkw und Zugmaschinen",
+    "Schlanker, horizontaler Gitter-Ausleger (70 m Gesamtlaenge) mit klappbarem wasserseitigem Vorbau (35 m ueber das Wasser)",
+    "Charakteristische A-foermige Abspannstuetzen ganz oben ueber dem Portal mit schraegen Zugstangen zur Auslegerspitze und zum Rueckausleger",
+    "Verfahrbare Laufkatze mit angehaengter verglaster Kranfuehrerkabine und senkrecht haengendem Container-Spreader an Drahtseilen",
+    "Grosse runde Stromkabeltrommel seitlich am Portalbein sowie kompakte Schienen-Fahrwerke (6-8 Raeder je Ecke) mit gelben Puffern"
+  ],
+  "bauteile": [
+    {
+      "name": "fahrwerke_4fach",
+      "beschreibung": "Vier Mehr-Rad-Schienenfahrwerke (6 bis 8 Raeder je Ecke bei 1-2 m Radabstand) auf zwei Kranschienen (20 m quer, 18,2 m laengs, 27 m ueber Puffer) mit Sturmverriegelung",
+      "beweglich": "gesamter Kran faehrt linear entlang der Kaischienen",
+      "grenzen": "Laenge der Kranschiene am Kai, 45 m/min (0,75 m/s)"
+    },
+    {
+      "name": "portal_und_a_bock",
+      "beschreibung": "Vier schraeg nach innen laufende Portalstuetzen mit Querriegeln (15 m Durchfahrtshoehe), grosser Kabeltrommel, Treppenturm/Aufzug, Maschinenhaus und oberem A-Bock (~50 m Gesamthoehe)",
+      "beweglich": "bewegt sich mit dem Kran laengs am Kai",
+      "grenzen": "starr am Fahrwerk"
+    },
+    {
+      "name": "haupttraeger_rueckausleger",
+      "beschreibung": "Fester horizontaler Gitter- bzw. Kastentraeger ueber dem Portal (20 m) und landseitiger Rueckausleger (15 m) mit Laufkatzschienen",
+      "beweglich": "nein (relativ zum Portal)",
+      "grenzen": "starr am Portal"
+    },
+    {
+      "name": "klappausleger",
+      "beschreibung": "Wasserseitiger Ausleger (35 m lang, max. 7,6 m breit) mit Gelenk direkt ueber der wasserseitigen Portalstuetze und klappbaren Zugstangen zum A-Bock",
+      "beweglich": "klappt fuer Schiffsan- und -ablegen nach oben",
+      "grenzen": "0 Grad (horizontal, Betrieb) bis ca. 80-82 Grad (hochgeklappt, ca. 70 m Hoehe)"
+    },
+    {
+      "name": "laufkatze_kabine",
+      "beschreibung": "Verfahrbare Laufkatze auf dem Haupttraeger/Ausleger mit darunter haengender, nach unten verglaster Kranfuehrerkabine",
+      "beweglich": "faehrt linear entlang des gesamten Auslegers quer zum Kai",
+      "grenzen": "ca. -15 m (Rueckausleger) bis +35 m (wasserseitige Auslage), 150-180 m/min"
+    },
+    {
+      "name": "spreader_hubseile",
+      "beschreibung": "Teleskop-Container-Spreader (20/40 ft, Twin-Lift 2x20 ft bis 65 t) an vier Hubseilen unter der Laufkatze",
+      "beweglich": "hebt und senkt vertikal, teleskopiert 20 bis 40 ft",
+      "grenzen": "ca. -15 m (im Schiffsraum unter Schiene) bis +28 m ueber Schiene, 50 m/min beladen / 125 m/min leer"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt_spreader",
+    "fahrersitz",
+    "uebergabepunkt_portal_spur_1",
+    "uebergabepunkt_portal_spur_2",
+    "arbeitsscheinwerfer_ausleger_vorn",
+    "arbeitsscheinwerfer_portal",
+    "flugsicherheitsleuchte_spitze",
+    "warnleuchte_fahrwerk_vorn",
+    "warnleuchte_fahrwerk_hinten"
+  ],
+  "farben": "Kein Herstellerstandard, stets Betreiberfarben (z. B. Blau mit roten Auslegern, Weiss mit roten Traegern, komplett Rot, Gelb oder Gruen); Laufkatze, Spreader und Warnbereiche oft kontrastreich Gelb/Orange mit schwarz-gelben Warnstreifen an den Fahrwerksbeinen",
+  "varianten": [
+    "Post-Panamax-Ausfuehrung (40 bis 45 m Auslage, 30 bis 35 m Hubhoehe, 60/150 m/min Hub, fuer Schiffe bis ca. 10.000 TEU)",
+    "Widespan-Bruecke (35 bis 50 m Schienenspurweite) fuer kleine Terminals, die Lagerflaeche direkt unter der Bruecke ueberspannen",
+    "Kastentraeger-Ausfuehrung (Monobox/Doublebox) statt Liebherr-Gittertraeger"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite",
+      "link": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf"
+    },
+    {
+      "blick": "front",
+      "link": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf"
+    },
+    {
+      "blick": "schraeg",
+      "link": "https://commons.wikimedia.org/wiki/Category:Container_cranes"
+    }
+  ],
+  "fehlt": [
+    "Exakte Gesamthoehe (A-Bock-Spitze) und exakte Hoehe bei hochgeklapptem Ausleger im Liebherr-Datenblatt (nur Hubhoehe D = 24-30 m und Durchfahrtshoehe E = 12-18 m tabelliert)",
+    "Exaktes Gesamtgewicht einer Feeder-Bruecke (im Datenblatt nur Radlasten 30-45 t/m angegeben)",
+    "Exakte Abmessungen des Maschinenhauses und der Laufkatzen-Kabine"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "auslage_wasserseitig = 30-40 m (gewaehlt 35 m), hubhoehe = 24-30 m (gewaehlt 28 m)",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet: Typical Feeder - Panamax Crane)"
+    },
+    {
+      "wert": "breite = 27.0 m (Puffer zu Puffer), radstand_laengs = 18.2 m",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet: H = 27 m, G = 18,2 m)"
+    },
+    {
+      "wert": "spurweite_schienen = 15-35 m (gewaehlt 20 m), durchfahrtshoehe_portal = 12-18 m (gewaehlt 15 m)",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet: A = 15-35 m, E = 12-18 m)"
+    },
+    {
+      "wert": "tragkraft_einzel = 50 t, tragkraft_twin = 65 t",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet: 40/50 t single | 65 t twin)"
+    },
+    {
+      "wert": "hubgeschwindigkeit = 50/125 m/min, katzgeschwindigkeit = 150-180 m/min, fahrgeschwindigkeit = 45 m/min",
+      "quelle": "https://www.liebherr.com/shared/media/maritime-cranes/downloads-and-brochures/brochures/lcc/liebherr-sts-cranes-technical-description.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet)"
+    }
+  ]
+}
