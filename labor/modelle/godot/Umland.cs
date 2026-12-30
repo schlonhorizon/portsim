@@ -42,7 +42,7 @@ public partial class Umland : Node3D
         Ferne(Kranmass.Klein, new(-290, 0, kz), 0, true);
         // Lichtmasten
         var mast = Zubehoer.Mast(2).Netz(Stoffe.Lack);
-        foreach (var o in Masten) AddChild(Fern(mast, o));
+        foreach (var o in Masten) { var m = Fern(mast, o); m.Layers = Szene.MastEbene; AddChild(m); }
         // Hallen und Bäume hinter dem Terminal
         if (Haupt.Wert("container") == null)
         foreach (var (x, z, l, b, h, f) in new[] { (-60f, -196f, 110f, 42f, 11f, new Color(0.60f, 0.62f, 0.62f)), (90f, -204f, 130f, 46f, 12f, new Color(0.52f, 0.58f, 0.62f)), (240f, -192f, 90f, 40f, 9f, new Color(0.64f, 0.58f, 0.50f)), (-230f, -200f, 120f, 44f, 12f, new Color(0.58f, 0.56f, 0.52f)) })

@@ -22,7 +22,7 @@ public partial class Spiegel : Node
         _auge = auge;
         Umgebung = luft;
         _feld = new SubViewport { RenderTargetUpdateMode = SubViewport.UpdateMode.Always, UseHdr2D = true, Msaa3D = Haupt.Wert("probe") != null ? Viewport.Msaa.Disabled : Viewport.Msaa.Msaa4X, PositionalShadowAtlasSize = 0, UseOcclusionCulling = false, Size = new Vector2I(960, 540), MeshLodThreshold = 4 };
-        _kamera = new Camera3D { Environment = luft, CullMask = 1, Near = 0.3f, Far = 4000 };
+        _kamera = new Camera3D { Environment = luft, CullMask = 1 | Szene.MastEbene, Near = 0.3f, Far = 4000 };
         AddChild(_feld);
         _feld.AddChild(_kamera);
         _feld.World3D = auge.GetWorld3D();

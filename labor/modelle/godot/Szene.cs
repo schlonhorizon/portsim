@@ -185,9 +185,15 @@ public partial class Szene : Node3D
     public Kran Kran => Kraene[1];
     public void AuslegerUm(bool sofort = false) { foreach (var k in Kraene) k.Klappe(sofort); }
 
+    /// <summary>
+    /// Ein Mast hält einen Kranz von Lampen rund um sich, in der Szene ist es eine einzige. Neben ihr würde er einen Schattenkeil über den halben Platz werfen.
+    /// Darum steht er auf einer eigenen Ebene, die das Mastlicht beim Schatten auslässt. Die Sonne wirft seinen Schatten weiter.
+    /// </summary>
+    public const uint MastEbene = 1u << 10;
+
     private void Kleinteile()
     {
-        foreach (var o in Masten) Stufen(Zubehoer.Mast, o, "Lichtmast", 60, 200);
+        foreach (var o in Masten) foreach (var n in Stufen(Zubehoer.Mast, o, "Lichtmast", 60, 200).GetChildren()) if (n is MeshInstance3D m) m.Layers = MastEbene;
         var wand = Zubehoer.Leitwand().Netz(Stoffe.Lack);
         for (int i = 0; i < 5; i++) Stelle(wand, new Vector3(-6.2f, 0, -51.0f - i * 3.06f), 0.6f * (i % 3 - 1));
         for (int i = 0; i < 4; i++) Stelle(wand, new Vector3(69.5f + 0.05f * i, 0, -53.6f - i * 3.05f), 1);
@@ -215,6 +221,8 @@ public partial class Szene : Node3D
         Person("gehend", 40.5f, -7.4f, 170, Mensch.Gelb, Mensch.HelmGelb, 2);
         Person("funkgeraet", -72.0f, -2.6f, 180, Mensch.Rot, Mensch.HelmWeiss, 2);
         Person("stehend", -70.0f, -46.8f, 160, Mensch.Orange, Mensch.HelmGelb, 1);
+        Person("funkgeraet", -83.6f, -16.6f, 200, Mensch.Gelb, Mensch.HelmWeiss, 1);
+        Person("stehend", -74.4f, -34.0f, 230, Mensch.Orange, Mensch.HelmGelb, 0);
         Person("gehend", 0.5f, -7.6f, 100, Mensch.Blau, Mensch.HelmWeiss, 0);
         Person("einweisend", 66.0f, -4.2f, 100, Mensch.Orange, Mensch.HelmGelb, 3);
         Person("stehend", 236.0f, -2.8f, 180, Mensch.Gelb, Mensch.HelmGelb, 1);
@@ -245,7 +253,7 @@ public partial class Szene : Node3D
         }
     }
 
-    private SpotLight3D Strahler(Vector3 ort, Vector3 nach, float reichweite, float winkel, Color farbe, float kraft, Node3D? an = null, float dunst = 0.6f, float weit = 1.0f, float spiegel = 1)
+    private SpotLight3D Strahler(Vector3 ort, Vector3 nach, float reichweite, float winkel, Color farbe, float kraft, Node3D? an = null, float dunst = 0.3f, float weit = 1.0f, float spiegel = 1)
     {
         var l = new SpotLight3D
         {
@@ -260,7 +268,7 @@ public partial class Szene : Node3D
     private void Beleuchtung()
     {
         // Masten: ein breiter Kegel nach unten, mit wenig Abfall. So liegt neben dem Mast nicht mehr Licht als auf halbem Weg zum nächsten
-        foreach (var m in Masten.Concat(Umland.Masten)) Strahler(m + new Vector3(0, Zubehoer.MastHoehe - 0.9f, 0.7f), m + new Vector3(0, 0, 0.71f), 110, 74, Farben.LichtWarm, 7.2f, weit: 0.30f, spiegel: 40, dunst: m.X > -60 && m.X < 80 ? 0.6f : 0);
+        foreach (var m in Masten.Concat(Umland.Masten)) Strahler(m + new Vector3(0, Zubehoer.MastHoehe - 0.9f, 0.7f), m + new Vector3(0, 0, 0.71f), 110, 74, Farben.LichtWarm, 7.2f, weit: 0.30f, spiegel: 40, dunst: m.X > -60 && m.X < 80 ? 0.3f : 0).ShadowCasterMask = ~MastEbene;
         foreach (var k in Kraene) Kranlicht(k);
         // Zugmaschine
         var zug = new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ);

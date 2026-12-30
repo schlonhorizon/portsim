@@ -165,7 +165,7 @@ public static class ReachStacker
             for (int i = 0; i < 4; i++) using (w.Aus(Farben.Schwarz, Stoff.Matt, 0.2f)) w.Rohr(new(-4.3f, 4.938f, -0.32f + i * 0.055f), new(2.2f, 4.938f, -0.32f + i * 0.055f), 0.020f, 5);
             for (int i = 0; i < 6; i++) using (w.Aus(Farben.Stahl, Stoff.Stahl, 0.2f)) w.Quader(new Vector3(-4.0f + i * 1.2f, 4.950f, -0.24f), new Vector3(0.05f, 0.06f, 0.28f), 0);
         }
-        if (mittel) foreach (int s in PM) { w.Schrift("OSTKAI", Seite(new Vector3(-1.0f, 4.50f, s * 0.503f), s), 0.42f, Werkstueck.Wahl(1)); }
+        if (mittel) foreach (int s in PM) { w.Schrift("OSTKAI", Seite(new Vector3(-0.5f, 4.50f, s * 0.503f), s), 0.36f, Werkstueck.Wahl(1)); }
         return w;
     }
 
