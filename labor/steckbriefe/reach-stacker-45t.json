@@ -1,0 +1,293 @@
+{
+  "id": "reach-stacker-45t",
+  "art": "fahrzeug",
+  "vorbild": "Liebherr LRS 545-31 Toplift (45-t-Reach-Stacker)",
+  "masse": {
+    "laenge": {
+      "wert": 11.8,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Overall length incl. spreader 11800 mm)"
+    },
+    "laenge_chassis": {
+      "wert": 8.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Overall length of machine 8500 mm)"
+    },
+    "breite": {
+      "wert": 4.49,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Width incl. front wheels 4490 mm)"
+    },
+    "breite_hinten": {
+      "wert": 2.98,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Masszeichnung Heck/Draufsicht 2980 mm)"
+    },
+    "hoehe": {
+      "wert": 4.98,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Boom height min. 4980 mm)"
+    },
+    "hoehe_max": {
+      "wert": 17.8,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Boom height max. 17800 mm)"
+    },
+    "radstand": {
+      "wert": 6.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Wheelbase 6500 mm)"
+    },
+    "spurweite_vorn": {
+      "wert": 3.345,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 3: Track width front 3345 mm)"
+    },
+    "spurweite_hinten": {
+      "wert": 2.437,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 3: Track width rear 2437 mm)"
+    },
+    "bodenfreiheit": {
+      "wert": 0.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Min. ground clearance 300 mm)"
+    },
+    "reifendurchmesser": {
+      "wert": 1.7,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "2 x 850 mm Reifenradius laut Lastdiagramm S. 2 (2200 mm Achsmitte-Containermitte minus 1350 mm Reifenfront-Containermitte = 850 mm; Reifen 18.00x25/40PR S. 3), https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original"
+    },
+    "sitzhoehe_kabine": {
+      "wert": 2.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Seat height 2600 mm)"
+    },
+    "spreader_hoehe_min": {
+      "wert": 1.865,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Min. distance ground to spreader 1865 mm)"
+    },
+    "hubhoehe_max": {
+      "wert": 15.05,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Max. lifting height 15050 mm; Reihe 1/2: 14780/13300 mm)"
+    },
+    "spreader_breite_min": {
+      "wert": 6.05,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 3: Spreader width min. 6050 mm fuer 20-Fuss-Container)"
+    },
+    "spreader_breite_max": {
+      "wert": 12.175,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 3: Spreader width max. 12175 mm fuer 40-Fuss-Container)"
+    },
+    "wenderadius_aussen_20ft": {
+      "wert": 8.42,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Wendekreis-Zeichnung 20'-Container R 8420 mm)"
+    },
+    "wenderadius_innen_20ft": {
+      "wert": 3.23,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Wendekreis-Zeichnung 20'-Container R 3230 mm)"
+    },
+    "wenderadius_aussen_40ft": {
+      "wert": 9.9,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Wendekreis-Zeichnung 40'-Container R 9900 mm)"
+    },
+    "wenderadius_innen_40ft": {
+      "wert": 4.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Wendekreis-Zeichnung 40'-Container R 4300 mm)"
+    },
+    "gangbreite_40ft": {
+      "wert": 14.4,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: 14400 mm bei 2000 mm Achs-Spreader-Abstand; 13196 mm bei 0 mm)"
+    },
+    "gewicht_leer": {
+      "wert": 69,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Total weight unladen 69 t, laden 114 t)"
+    },
+    "tragkraft_reihe_1": {
+      "wert": 45,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 2: Capacity row 1/2/3 = 45/31/16 t)"
+    },
+    "tempo_leer": {
+      "wert": 25,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 3: Drive speed unladen/laden 25/20 km/h)"
+    },
+    "tempo_beladen": {
+      "wert": 20,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original (S. 3: Drive speed unladen/laden 25/20 km/h)"
+    }
+  },
+  "silhouette": [
+    "Langer, schraeger Teleskoparm ueber dem gesamten Chassis, der am Heck gelagert ist und weit ueber die Vorderachse hinausragt",
+    "Sehr grosse, breite Zwillings-Vorderraeder (4,49 m Gesamtbreite) gegenueber schmalerer, lenkbarer Hinterachse (2,98 m)",
+    "Zwei kraeftige, schraeg nach oben fuehrende Hydraulik-Hubzylinder zwischen Vorderrahmen und Ausleger",
+    "Rundum verglaste Fahrerkabine zwischen den Achsen unter dem Ausleger mit schraeger Frontscheibe und Gelaender-Aufstieg",
+    "Ausladender, horizontal haengender Container-Greifrahmen (Spreader) vorn an der Auslegerspitze"
+  ],
+  "bauteile": [
+    {
+      "name": "rahmen",
+      "beschreibung": "Schwerer Stahlrahmen mit keilfoermigem Heck-Gegengewicht, 8,50 m lang, hinten 2,98 m breit, seitliche Aufstiegsleitern und Gelaender, Bodenfreiheit 0,30 m",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "vorderachse_raeder",
+      "beschreibung": "Antriebsachse vorn mit 4 Luftreifen 18.00x25/40PR als Zwillingsbereifung (Durchmesser 1,70 m, Spurweite 3,345 m, Gesamtbreite 4,49 m)",
+      "beweglich": "dreht um Querachse (Fahrt)",
+      "grenzen": "endlos"
+    },
+    {
+      "name": "hinterachse_raeder",
+      "beschreibung": "Lenkachse hinten im Abstand von 6,50 m (Radstand) mit 2 einzelnen Luftreifen 18.00x25/40PR (Spurweite 2,437 m)",
+      "beweglich": "dreht um Querachse und lenkt um Hochachse",
+      "grenzen": "Lenkeinschlag passend zu 3,23 m Innen- und 8,42 m Aussenradius (20 ft)"
+    },
+    {
+      "name": "kabine",
+      "beschreibung": "Rundum verglaste Einzelkabine mit schraeger Panorama-Frontscheibe und Dachfenster unter dem Arm, Sitzhoehe 2,60 m ueber Boden",
+      "beweglich": "bei Standard-LRS fest (bei manchen Vergleichstypen laengs verschiebbar)",
+      "grenzen": "starr beim LRS 545"
+    },
+    {
+      "name": "ausleger_aussen",
+      "beschreibung": "Kraeftiger Kasten-Teleskoparm, hinten am Rahmenbock angelenkt, beim LRS 545 markant leicht keilfoermig/gebogen, Min.-Hoehe 4,98 m",
+      "beweglich": "hebt und senkt um hinteren Drehpunkt",
+      "grenzen": "0 bis 60,3 Grad"
+    },
+    {
+      "name": "hubzylinder_links_rechts",
+      "beschreibung": "Zwei parallele Hydraulikzylinder zwischen vorderem Rahmen und Unterseite des Aussenauslegers",
+      "beweglich": "schwenken und fahren synchron mit dem Ausleger aus",
+      "grenzen": "gekoppelt an Auslegerwinkel 0 bis 60,3 Grad"
+    },
+    {
+      "name": "ausleger_innen",
+      "beschreibung": "Ausfahrbares Teleskop-Innenteil im Ausleger fuer Reihe 1 bis 3 und Stapelhoehe bis 5 Container (15,05 m Hubhoehe, 17,80 m Gesamthoehe)",
+      "beweglich": "faehrt linear aus und ein",
+      "grenzen": "Reihe 1 bis 3 (Containermitte 2,20 m bis 7,20 m vor Vorderachsmitte)"
+    },
+    {
+      "name": "spreader",
+      "beschreibung": "Toplift-Greifrahmen mit vier Twistlocks fuer ISO-Container, Mindestabstand zum Boden 1,865 m, pendelnd an der Auslegerspitze aufgehaengt",
+      "beweglich": "dreht um Hochachse, teleskopiert in der Breite, verschiebt sich seitlich, neigt sich zum Ausgleich",
+      "grenzen": "Drehung -105 bis +195 Grad, Breite 6,05 bis 12,175 m, Seitenschub +/-0,80 m, Neigung +/-3 Grad"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt",
+    "fahrersitz",
+    "lampe_vorn_links",
+    "lampe_vorn_rechts",
+    "lampe_hinten_links",
+    "lampe_hinten_rechts",
+    "arbeitsscheinwerfer_ausleger",
+    "arbeitsscheinwerfer_kabine",
+    "rundumlicht",
+    "kupplung_abschlepp_hinten"
+  ],
+  "farben": "Hauptkoerper/Chassis meist Rot, Gelb oder Weiss/Hellgrau je nach Betreiber; Teleskoparm und Spreader dunkelgrau, anthrazit oder schwarz mit schwarz-gelber Warnmarkierung an den Spreader-Enden und am Heck-Gegengewicht; Fahrgestell und Felgen dunkelgrau/schwarz",
+  "varianten": [
+    "Intermodal-Ausfuehrung (Piggyback) mit zusaetzlichen Greifarmen fuer Sattelauflieger und Wechselbruecken (Liebherr LRS 545-31 Intermodal)",
+    "Version mit vorderen Abstuetzplatten (Support Plate) fuer hoehere Tragkraft in Reihe 2/3 (34 t / 21 t)",
+    "Elektrischer Reach Stacker gleicher Silhouette mit Batteriepack im Heck (z. B. Kalmar/Hyster Elektro)",
+    "Vergleichstypen mit geradem Ausleger und laengs verschiebbarer Mittelkabine (z. B. Kalmar DRG450, Hyster RS45)"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite",
+      "link": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original"
+    },
+    {
+      "blick": "front",
+      "link": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original"
+    },
+    {
+      "blick": "heck",
+      "link": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original"
+    },
+    {
+      "blick": "draufsicht",
+      "link": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original"
+    },
+    {
+      "blick": "schraeg",
+      "link": "https://commons.wikimedia.org/wiki/File:Liebherr_LRS_645_Reachstacker_Containerstapler_1.JPG"
+    }
+  ],
+  "fehlt": [
+    "Exakte Laenge von Aussen- und Innenausleger einzeln (nur Gesamthoehe min/max und Ausladung im Lastdiagramm angegeben)",
+    "Exakte Koordinaten des hinteren Ausleger-Drehpunkts und der Hubzylinder-Anlenkpunkte (aus Masszeichnung S. 2 nur optisch ablesbar)",
+    "Exakte Aussenmasse der Fahrerkabine (Laenge, Breite, Dachhoehe; nur Sitzhoehe 2,60 m belegt)",
+    "Exakte Aufteilung des 2,00-m-Gesamtueberhangs (8,50 m Chassis minus 6,50 m Radstand) auf Vorder- und Hinterueberhang"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 11.8 m (Chassis 8.5 m)",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet: 11800 mm / 8500 mm)"
+    },
+    {
+      "wert": "breite = 4.49 m (hinten 2.98 m)",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet: 4490 mm / 2980 mm)"
+    },
+    {
+      "wert": "hoehe = 4.98 m (max. 17.8 m)",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet: 4980 mm / 17800 mm)"
+    },
+    {
+      "wert": "radstand = 6.5 m",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet: 6500 mm)"
+    },
+    {
+      "wert": "tragkraft_reihe_1 = 45 t (Reihe 2/3: 31/16 t), gewicht_leer = 69 t",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/70d53289-6451-49ef-a71a-edc5483d6612/Original",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 2 direkt geoeffnet)"
+    }
+  ]
+}
