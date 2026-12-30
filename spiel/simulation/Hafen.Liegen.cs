@@ -9,7 +9,9 @@ namespace Portsim.Simulation;
 /// </summary>
 public sealed partial class Hafen
 {
-    private const int Liegeabstand = 15_000, Liegeraster = 5_000; // zwischen zwei Schiffen am selben Kai, und in diesen Schritten rücken sie zusammen
+    /// <summary>Lücke zwischen zwei Schiffen am selben Kai.</summary>
+    public const int Liegeabstand = 15_000;
+    private const int Liegeraster = 5_000;                       // in diesen Schritten rücken sie zusammen
     private const int Buchtabstand = 2;                          // so viele Ladestellen bleiben zwischen zwei Kranen am selben Schiff
 
     [NurHilfe] private int[][] _stellen = []; // je Liegekante: wo ein Schiff liegen kann, weil fertige Krane alles erreichen
@@ -21,13 +23,14 @@ public sealed partial class Hafen
     public (int X, int Y) Liegeort(Schiff s) => _plan.Kanten[s._platz].Ort(s._stelle);
 
     /// <summary>Kommt dieser Kran an die Ladung dieses Schiffs?</summary>
-    public bool Reicht(int kran, Schiff s) => s._platz >= 0 && _plan.Krane[kran].Kante == s._platz && _plan.ReichtAn(_plan.Krane[kran], s._stelle);
+    public bool Reicht(int kran, Schiff s) => s._platz >= 0 && _plan.Krane[kran].Kante == s._platz && _krane[kran]._stand >= 0 && _plan.ReichtAn(_krane[kran]._stand, s._platz, s._stelle);
 
     /// <summary>Der Kran, der gerade an diesem Schiff arbeitet oder als Erster an der Reihe ist, sonst -1.</summary>
     public int KranFuer(Schiff s)
     {
         foreach (var k in _krane) if (k._schiff == s._id) return k._nr;
         foreach (var k in _krane) if (Reicht(k._nr, s)) return k._nr;
+        foreach (var k in _krane) if (s._platz >= 0 && _plan.Krane[k._nr].Kante == s._platz) return k._nr;
         return -1;
     }
 
@@ -37,42 +40,31 @@ public sealed partial class Hafen
     private void UeberblickeKanten()
     {
         _stellen = new int[_plan.Kanten.Length][];
-        for (bool nochmal = true; nochmal;)
+        for (int k = 0; k < _stellen.Length; k++)
         {
-            nochmal = false;
-            for (int k = 0; k < _stellen.Length; k++)
+            var gut = new List<int>();
+            var kante = _plan.Kanten[k];
+            for (int s = 0; ; s = Math.Min(s + Liegeraster, kante.Laenge))
             {
-                var gut = new List<int>();
-                var kante = _plan.Kanten[k];
-                for (int s = 0; ; s = Math.Min(s + Liegeraster, kante.Laenge))
-                {
-                    if (Taugt(k, s)) gut.Add(s);
-                    if (s == kante.Laenge) break;
-                }
-                _stellen[k] = [.. gut];
+                if (Taugt(k, s)) gut.Add(s);
+                if (s == kante.Laenge) break;
             }
-            for (int p = 0; p < _bereit.Length; p++)
-            {
-                if (_bereit[p].Length > 0) continue;
-                bool dabei = false;
-                foreach (int s in _stellen[_plan.Krane[p].Kante]) dabei |= _plan.ReichtAn(_plan.Krane[p], s);
-                if (dabei) continue;
-                _bereit[p] = "Kein Schiff kann hier so liegen, dass er alles erreicht. Er muss weiter weg vom Ende der Mauer stehen, oder ein zweiter Kran hilft ihm.";
-                nochmal = true;
-            }
+            _stellen[k] = [.. gut];
         }
+        for (int p = 0; p < _bereit.Length; p++)
+            if (_bereit[p].Length == 0 && _stellen[_plan.Krane[p].Kante].Length == 0) _bereit[p] = "Kein Schiff kann hier so liegen, dass Krane an die ganze Ladung kommen. Der Fahrweg am Kai muss länger sein.";
     }
 
-    /// <summary>Erreichen fertige Krane jede Ladestelle eines Schiffs, das hier liegt?</summary>
+    /// <summary>Erreichen fertige Krane jede Ladestelle eines Schiffs, das hier liegt? Sie fahren dafür auch von einem Standplatz zum anderen.</summary>
     private bool Taugt(int kante, int stelle)
     {
-        for (int i = 0; i < _plan.Ladepunkte(_plan.Kanten[kante].Ware); i++)
+        string ware = _plan.Kanten[kante].Ware;
+        return Deckt(_plan, kante, stelle, s =>
         {
-            bool gut = false;
-            for (int p = 0; p < _bereit.Length && !gut; p++) gut = _bereit[p].Length == 0 && _plan.Krane[p].Kante == kante && _plan.Reicht(_plan.Krane[p], stelle, i);
-            if (!gut) return false;
-        }
-        return true;
+            if (WasStandFehlt(s, ware != Vorgaben.Container).Length > 0) return false;
+            for (int p = 0; p < _bereit.Length; p++) if (_bereit[p].Length == 0 && _plan.Krane[p].Ware == ware && _plan.Krane[p].Bahn == _plan.Staende[s].Bahn) return true;
+            return false;
+        });
     }
 
     /// <summary>
@@ -89,6 +81,10 @@ public sealed partial class Hafen
         {
             var kante = _plan.Kanten[k];
             if (kante.Ware != ware) continue;
+            int krane = 0; // so viele hätten Zeit, wenn jedes andere Schiff hier einen behält
+            for (int p = 0; p < _krane.Count; p++) if (_bereit[p].Length == 0 && _plan.Krane[p].Kante == k) krane++;
+            foreach (var s in _schiffe) if (s != ich && s._platz == k && s.Phase < Schiffsphase.Losmachen) krane--;
+            if (krane <= 0) continue;
             foreach (int stelle in _stellen[k])
             {
                 int x = kante.Laengs(stelle), davor = x - kante.Von, dahinter = kante.Von + kante.Laenge - x;
@@ -104,15 +100,15 @@ public sealed partial class Hafen
                 }
                 if (!frei) continue;
                 helfer.Clear();
-                for (int p = 0; p < _krane.Count; p++)
-                {
-                    if (_bereit[p].Length > 0 || _plan.Krane[p].Kante != k || !_plan.ReichtAn(_plan.Krane[p], stelle)) continue;
-                    bool hatZeit = true;
-                    foreach (var s in _schiffe) hatZeit &= s == ich || s.Phase >= Schiffsphase.Losmachen || !Reicht(p, s);
-                    if (hatZeit) helfer.Add(p);
-                }
-                if (helfer.Count == 0) continue;
-                long kosten = 10_000_000L * Laengste(helfer, ware, stelle) + Math.Min(davor, dahinter);
+                foreach (var bahn in _plan.Bahnen)
+                    if (bahn.Kai == kante.Kai) foreach (int p in bahn.Plaetze)
+                    {
+                        if (WasStandFehlt(p, ware != Vorgaben.Container).Length > 0 || !_plan.ReichtAn(p, k, stelle)) continue;
+                        bool nurMeins = true; // ein Standplatz zwischen zwei Schiffen hilft nur einem
+                        foreach (var s in _schiffe) nurMeins &= s == ich || !Erwartet(s) || _plan.Kanten[s._platz].Kai != kante.Kai || !_plan.ReichtAn(p, s._platz, s._stelle);
+                        if (nurMeins) helfer.Add(p);
+                    }
+                long kosten = 10_000_000L * (helfer.Count == 0 ? 99 : Laengste(helfer, krane, k, stelle)) + Math.Min(davor, dahinter);
                 if (kosten >= bestens) continue;
                 (bestens, beste, wo) = (kosten, k, stelle);
             }
@@ -122,19 +118,21 @@ public sealed partial class Hafen
         return true;
     }
 
-    /// <summary>So viele Ladestellen muss der Kran mit der meisten Arbeit mindestens räumen, wenn sich diese Krane das Schiff teilen.</summary>
-    private int Laengste(List<int> krane, string ware, int stelle)
+    /// <summary>So viele Ladestellen muss der Kran mit der meisten Arbeit mindestens räumen, wenn höchstens so viele Krane von diesen Standplätzen aus arbeiten.</summary>
+    private int Laengste(List<int> staende, int krane, int kante, int stelle)
     {
-        int alle = _plan.Ladepunkte(ware), meiste = 0;
-        Span<int> allein = stackalloc int[krane.Count];
+        int alle = _plan.Ladepunkte(_plan.Kanten[kante].Ware), meiste = 0;
+        Span<int> allein = stackalloc int[staende.Count];
         for (int i = 0; i < alle; i++)
         {
             int einer = -1, zahl = 0;
-            for (int n = 0; n < krane.Count; n++) if (_plan.Reicht(_plan.Krane[krane[n]], stelle, i)) (einer, zahl) = (n, zahl + 1);
+            for (int n = 0; n < staende.Count; n++) if (_plan.Reicht(staende[n], kante, stelle, i)) (einer, zahl) = (n, zahl + 1);
+            if (zahl == 0) meiste = 2 * alle; // dort hilft nur ein Standplatz, den auch der Nachbar braucht
             if (zahl == 1) allein[einer]++;
         }
         foreach (int n in allein) meiste = Math.Max(meiste, n);
-        return Math.Max(meiste, (alle + krane.Count - 1) / krane.Count);
+        krane = Math.Min(Math.Min(krane, staende.Count), Hafenplan.HoechstensAmSchiff);
+        return Math.Max(meiste, (alle + krane - 1) / krane);
     }
 
     /// <summary>Was ein Schiff vor der Mauer belegt, mit etwas Abstand ringsum.</summary>
@@ -146,19 +144,6 @@ public sealed partial class Hafen
     }
 
     // ------------------------------------------------------ Wer löscht was?
-
-    /// <summary>Gibt es an diesem Schiff eine Ladestelle, die nur dieser Kran erreicht?</summary>
-    private bool NurEr(int kran, Schiff s)
-    {
-        for (int i = 0; i < _plan.Ladepunkte(_plan.Krane[kran].Ware); i++)
-        {
-            if (!_plan.Reicht(_plan.Krane[kran], s._stelle, i)) continue;
-            bool andere = false;
-            for (int p = 0; p < _plan.Krane.Length; p++) andere |= p != kran && _bereit[p].Length == 0 && _plan.Krane[p].Kante == s._platz && _plan.Reicht(_plan.Krane[p], s._stelle, i);
-            if (!andere) return true;
-        }
-        return false;
-    }
 
     /// <summary>Die Ladestellen, an denen noch etwas liegt, je eine Stelle im Muster.</summary>
     private ulong Belegt(Schiff s)
@@ -176,10 +161,13 @@ public sealed partial class Hafen
         {
             if (t == k || t._schiff != s._id || t._bucht < 0) continue;
             int weit = punkt - t._bucht;
-            if (Math.Abs(weit) < Buchtabstand || _plan.Krane[k._nr].Laengs < _plan.Krane[t._nr].Laengs != weit < 0) return true;
+            if (Math.Abs(weit) < Buchtabstand || Vorn(k, s) < Vorn(t, s) != weit < 0) return true;
         }
         return false;
     }
+
+    /// <summary>Wo der Kran steht, gemessen in Fahrtrichtung des Schiffs wie seine Ladestellen.</summary>
+    private int Vorn(Kran k, Schiff s) => _plan.Kanten[s._platz].Stelle(k._x);
 
     /// <summary>Sucht aus, an welchem Schiff und was er als Nächstes greift. Falsch, wenn es nichts gibt oder an Land gerade kein Platz dafür ist.</summary>
     private bool Vorhaben(Kran k, long takt, out Grund warum)
@@ -187,13 +175,14 @@ public sealed partial class Hafen
         var p = _plan.Krane[k._nr];
         (k._schiff, k._bucht, k._ziel) = (0, -1, 0);
         warum = Grund.AufSchiff;
+        if (!Da(k)) return false;
         Schiff? bestes = null;
         int stelle = -1, helfer = int.MaxValue;
         foreach (var s in _schiffe)
         {
             if (s.Phase != Schiffsphase.Loeschen || !Reicht(k._nr, s)) continue;
             if (warum == Grund.AufSchiff) warum = Grund.KeineArbeit;
-            if (s.Leer || p.Abriss && !NurEr(k._nr, s)) continue;
+            if (s.Leer || p.Abriss && Ersatz(k._nr)) continue;
             int da = 0, punkt = Ladestelle(k, s, out bool nachbar);
             if (nachbar && stelle < 0) warum = Grund.Nachbarkran;
             foreach (var t in _krane) if (t != k && t._schiff == s._id) da++;
@@ -215,9 +204,9 @@ public sealed partial class Hafen
         nachbar = false;
         for (int i = 0; i < _plan.Ladepunkte(p.Ware); i++)
         {
-            if ((dort >> i & 1) == 0 || !_plan.Reicht(p, s._stelle, i)) continue;
+            if ((dort >> i & 1) == 0 || !_plan.Reicht(k._stand, s._platz, s._stelle, i)) continue;
             if (ImWegVon(k, s, i)) { nachbar = true; continue; }
-            int weit = Math.Abs(s._stelle + _plan.Ladepunkt(p.Ware, i) - p.Laengs);
+            int weit = Math.Abs(s._stelle + _plan.Ladepunkt(p.Ware, i) - Vorn(k, s));
             if (p.Greifer) weit = Math.Abs(i - k._hub * 2 % 5); // gleichmäßig über den Laderaum, damit die Ladung überall gleich hoch bleibt
             if (weit < nah) (nah, punkt) = (weit, i);
         }
@@ -244,8 +233,8 @@ public sealed partial class Hafen
     {
         var p = _plan.Krane[k._nr];
         var c = Oberster(s, bucht);
-        if (BesterBlock(c!, p.Spur, p.Terminal, takt, out warum) < 0) return false;
-        (k._sx, k._sy) = p.Bug.Ab(Liegeort(s), _plan.Ladepunkt(p.Ware, bucht), -(2 * c!._reihe - _v.SchiffReihen + 1) * SchiffReihe / 2);
+        if (BesterBlock(c!, Kranspur(k._nr), p.Terminal, takt, out warum) < 0) return false;
+        (k._sx, k._sy) = _plan.Kanten[s._platz].Bug.Ab(Liegeort(s), _plan.Ladepunkt(p.Ware, bucht), -(2 * c!._reihe - _v.SchiffReihen + 1) * SchiffReihe / 2);
         k._sz = SchiffLageHoehe(c._lage);
         k._ziel = c._id;
         return true;

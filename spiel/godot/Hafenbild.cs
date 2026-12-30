@@ -182,7 +182,7 @@ public partial class Hafenbild : Node3D
 
     private Kranbild BaueKran(Welt welt, Hafen h, Kranplatz p)
     {
-        var fuss = new Node3D { Position = welt.Karte.Ort(p.Ort, Hafen.Kaihoehe / 1000f + 0.02f), Quaternion = p.Achse.Dreh() };
+        var fuss = new Node3D { Quaternion = p.Achse.Dreh() };
         AddChild(fuss);
         fuss.AddChild(Teil(_kranUnten));
         Node3D o = Teil(_kranOben), a = Teil(_kranArm), rahmen = Teil(p.Greifer ? _greiferkopf : _schiffsnetz);
@@ -421,11 +421,12 @@ public partial class Hafenbild : Node3D
         var bild = _krane[platz.Werk];
         var b = _jetzt.Krane[platz.Werk];
         if (!_vorher.Krane.TryGetValue(platz.Werk, out var a)) a = b;
-        var k = (Winkel: Mathf.Lerp(a.Winkel, b.Winkel, _anteil), Aus: Mathf.Lerp(a.Aus, b.Aus, _anteil), Hoch: Mathf.Lerp(a.Hoch, b.Hoch, _anteil), Offen: Mathf.Lerp(a.Offen, b.Offen, _anteil));
+        var k = (Winkel: Mathf.Lerp(a.Winkel, b.Winkel, _anteil), Aus: Mathf.Lerp(a.Aus, b.Aus, _anteil), Hoch: Mathf.Lerp(a.Hoch, b.Hoch, _anteil), Offen: Mathf.Lerp(a.Offen, b.Offen, _anteil), Ort: a.Ort.Lerp(b.Ort, _anteil));
+        bild.Fuss.Position = k.Ort + Vector3.Up * (Hafen.Kaihoehe / 1000f + 0.02f);
         bild.Oben.Rotation = new Vector3(0, k.Winkel - Mathf.Pi / 2, 0);
         float neigung = Mathf.Acos(Mathf.Clamp(k.Aus / Modelle.KranAusleger, 0, 0.999f));
         bild.Arm.Rotation = new Vector3(neigung, 0, 0);
-        var last = Haltung.AmHaken(_welt.Karte, platz, k);
+        var last = Haltung.AmHaken(platz, k);
         // Der Greifrahmen sitzt auf dem Container, der Greifer hängt mit den Schalen ganz unten
         var rahmen = last.Ort + Vector3.Up * (bild.Greifer == null ? 1 : -1) * (Container.Hoehe / 2000f);
         bild.Rahmen.Transform = new Transform3D(new Basis(last.Dreh), rahmen);
@@ -435,7 +436,7 @@ public partial class Hafenbild : Node3D
             foreach (var schale in g.Schalen) schale.Rotation = new Vector3(k.Offen * 1.0f, 0, 0);
             var kran = h.Krane[nr];
             g.Ladung.Visible = kran.Menge > 0 && k.Offen < 0.55f;
-            float boden = Hafen.Kaihoehe / 1000f + (platz.Halde < 0 ? 0 : _halden[_plan.Halden[platz.Halde].Werk].Hoehe(rahmen)), fall = rahmen.Y + 0.6f - boden;
+            float boden = Hafen.Kaihoehe / 1000f + (kran.Fahrzeug != 0 ? 1.4f : h.Stand(nr) is { Halde: >= 0 and var halde } ? _halden[_plan.Halden[halde].Werk].Hoehe(rahmen) : 0), fall = rahmen.Y + 0.6f - boden;
             g.Strahl.Visible = kran.Phase == Kranphase.Loesen && k.Offen is > 0.2f and < 0.97f && fall > 0.2f;
             if (g.Strahl.Visible) g.Strahl.Transform = new Transform3D(Basis.Identity.Scaled(new Vector3(1, fall, 1)), rahmen with { Y = boden });
             rahmen += Vector3.Up * (_welt.Hafen!.Lasthoehe(nr) / 1000f - 1.05f);
@@ -517,7 +518,7 @@ public partial class Hafenbild : Node3D
     /// <summary>Mitte eines Bauwerks am Boden, für Kamera und Zeiger.</summary>
     private Vector3 Mitte(Bauwerk w)
     {
-        int punkte = w.Art switch { Werkart.Terminal or Werkart.Kaimauer => w.Zahlen.Length / 2, Werkart.Strasse or Werkart.Containerlager or Werkart.Halde or Werkart.Abstellplatz or Werkart.Stellplaetze => 2, _ => 1 };
+        int punkte = w.Art switch { Werkart.Terminal or Werkart.Kaimauer => w.Zahlen.Length / 2, Werkart.Strasse or Werkart.Containerlager or Werkart.Halde or Werkart.Abstellplatz or Werkart.Stellplaetze or Werkart.Parkplatz => 2, _ => 1 };
         var m = Vector3.Zero;
         for (int i = 0; i < punkte; i++) m += _welt.Karte.Ort(w.Punkt(i), 0) / punkte;
         float rand = _welt.Karte.Halbe();
@@ -545,7 +546,7 @@ public partial class Hafenbild : Node3D
         void Nimm(int werk, int r) { if (r < rang) (rang, bestes) = (r, werk); }
         foreach (var k in _plan.Koerper)
             if (p.X >= k.Rahmen.X0 && p.X <= k.Rahmen.X1 && p.Y >= k.Rahmen.Y0 && p.Y <= k.Rahmen.Y1 && Geometrie.Innen(k.Ecken, p.X, p.Y))
-                Nimm(k.Werk, k.Art switch { Werkart.Licht or Werkart.Tor => 0, Werkart.Kran or Werkart.Gebaeude or Werkart.Abstellplatz or Werkart.Stellplaetze => 1, Werkart.Containerlager or Werkart.Halde => 2, _ => 3 });
+                Nimm(k.Werk, k.Art switch { Werkart.Licht or Werkart.Tor => 0, Werkart.Kran or Werkart.Gebaeude or Werkart.Abstellplatz or Werkart.Stellplaetze or Werkart.Parkplatz => 1, Werkart.Containerlager or Werkart.Halde => 2, _ => 3 });
         foreach (var t in _plan.Tore)
         {
             var o = _plan.Netz.Spuren[t.Spur].Linie.Ort(t.Halt);

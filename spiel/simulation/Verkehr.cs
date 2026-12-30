@@ -259,7 +259,10 @@ public sealed partial class Verkehr
         if (_strecken[ziel].Neben is { } z)
         {
             // Abbiegen kann nur, wer vorher noch halten könnte oder schon darf. Sonst geht es noch einmal herum.
-            if (z.Von == spur && z.VonStelle >= ab && (f._freigabe == ziel || z.VonStelle - ab + weg >= Bremsweg(f))) return (z.VonStelle, ziel, 0);
+            // Fängt sie genau da an, wo er aus einer anderen herauskommt, fehlt ihm der Platz, um vor ihr zu warten.
+            bool eben = weg > 0 && _strecken[f._spuren[0]].Neben is { } aus && aus.Nach == spur && aus.NachStelle == ab && z.VonStelle < ab + Netz.Auslauf;
+            bool vorbei = f._umweg >= 0 && spur == f._spuren[0] && f._freigabe != ziel; // er macht gerade jemandem Platz und dreht eine Runde
+            if (!eben && !vorbei && z.Von == spur && z.VonStelle >= ab && (f._freigabe == ziel || z.VonStelle - ab + weg >= Bremsweg(f))) return (z.VonStelle, ziel, 0);
             ziel = z.Von;
         }
         return (hier.Laenge, spur == f._spuren[0] && f._umweg >= 0 ? f._umweg : _netz.Naechste(spur, ziel), 0);
@@ -269,7 +272,8 @@ public sealed partial class Verkehr
 
     private static bool HaeltHier(Fahrzeug f, int spur, int s) => spur == f._ziel && s <= f._halt + Genau;
 
-    internal void Schritt(long takt)
+    /// <summary>Trägt ein, welches Fahrzeug gerade welches Stück Strecke belegt. Folgt allein aus dem Zustand, gilt also auch gleich nach dem Laden oder einem Umbau.</summary>
+    private void Belege()
     {
         foreach (int i in _benutzt)
         {
@@ -294,7 +298,11 @@ public sealed partial class Verkehr
             _vorn[f._spuren[0]].Add(f);
         }
         foreach (int i in _benutzt) if (_vorn[i].Count > 1) _vorn[i].Alle.Sort(static (a, b) => a._s != b._s ? b._s.CompareTo(a._s) : a._id.CompareTo(b._id));
+    }
 
+    internal void Schritt(long takt)
+    {
+        Belege();
         Freigeben(takt);
 
         // Erst alle Geschwindigkeiten aus demselben alten Stand, dann alle bewegen. So zählt die Reihenfolge nicht.
@@ -374,7 +382,8 @@ public sealed partial class Verkehr
             if ((neben != null || _strecken[weiter].Neben != null || _strecken[weiter].Kreuzung >= 0) && f._freigabe != weiter)
             {
                 // Grund und Gegenüber hat die Freigabe schon eingetragen
-                Hindernis(neben != null ? bisher + neben.Halt : ende - 500, 0, f._grund is (int)Grund.Vorfahrt or (int)Grund.KreuzungBesetzt or (int)Grund.KeinPlatzDahinter or (int)Grund.Staplerweg ? (Grund)f._grund : Grund.KreuzungBesetzt, f._wartetAuf);
+                // Kommt er hier erst auf ein ganz kurzes Stück, hält er in dessen Mitte
+                Hindernis(neben != null ? bisher + neben.Halt : ende - (hier ? 500 : Math.Min(500, (endeStelle - ab) / 2)), 0, f._grund is (int)Grund.Vorfahrt or (int)Grund.KreuzungBesetzt or (int)Grund.KeinPlatzDahinter or (int)Grund.Staplerweg ? (Grund)f._grund : Grund.KreuzungBesetzt, f._wartetAuf);
                 break;
             }
             long grenze = _strecken[weiter].Tempo;
@@ -492,7 +501,7 @@ public sealed partial class Verkehr
     {
         foreach (var g in _vorn[f._spuren[0]]) if (g != f && g._s > f._s) return (Grund.Vordermann, g._id);
         foreach (var (k, aus) in n.KonfliktAus) if (InFahrt(k, aus, f) is { } wer) return (Grund.KreuzungBesetzt, wer);
-        if (Haelt(n.Nach, n.NachEng, n.NachStelle) is { } halt) return halt;
+        if (Haelt(n.Nach, n.NachEng, n.NachStelle, f) is { } halt) return halt;
         long voll = _arten[f._art].Laenge + Luecke;
         int letzter = 0;
         foreach (var g in _fahrzeuge)
@@ -509,12 +518,14 @@ public sealed partial class Verkehr
         g._freigabe == strecke || (g._freigabe >= 0 ? _strecken[g._freigabe].Kreuzung >= 0 && _strecken[g._freigabe].Weiter[0] == strecke : _strecken[g._spuren[0]].Kreuzung >= 0 && _strecken[g._spuren[0]].Weiter[0] == strecke);
 
     /// <summary>Was dagegen spricht, dass sich jemand auf dieses Stück der Strecke stellt. Null, wenn es frei ist und alle Kommenden halten können.</summary>
-    private (Grund, int)? Haelt(int strecke, int von, int bis)
+    /// <param name="ich">Wer schon mit der Front hineinragt, steht sich nicht selbst im Weg.</param>
+    private (Grund, int)? Haelt(int strecke, int von, int bis, Fahrzeug? ich = null)
     {
-        foreach (var (g, a, b, _) in _belegt[strecke]) if (a != int.MaxValue && b > von - 500 && a < bis + 1_000) return (Grund.Vorfahrt, g._id);
+        foreach (var (g, a, b, _) in _belegt[strecke]) if (g != ich && a != int.MaxValue && b > von - 500 && a < bis + 1_000) return (Grund.Vorfahrt, g._id);
         for (int i = 0; i < _sperren.Count; i += 4) if (_sperren[i] == strecke && _sperren[i + 2] > von - 500 && _sperren[i + 1] < bis + 1_000) return (Grund.Staplerweg, -1 - _sperren[i + 3]);
         foreach (var g in _fahrzeuge)
         {
+            if (g == ich) continue;
             long weg = von - Luecke;
             int spur = g._spuren[0];
             if (spur == strecke)
@@ -538,9 +549,26 @@ public sealed partial class Verkehr
     /// <summary>Ein Reach Stacker will hier über die Straße. Null heißt: Alle Fahrspuren sind jetzt für ihn gesperrt. Sonst der Grund und wer im Weg ist.</summary>
     internal (Grund Grund, int Wer)? Sperre((int Strecke, int Stelle)[] stellen, int breite, int stapler)
     {
+        Belege();
         foreach (var (strecke, stelle) in stellen) if (Haelt(strecke, stelle - breite, stelle + breite) is { } halt) return halt;
         foreach (var (strecke, stelle) in stellen) _sperren.AddRange([strecke, stelle - breite, stelle + breite, stapler]);
         return null;
+    }
+
+    /// <summary>
+    /// Ein Reach Stacker kommt nicht über die Straße, weil dieses Fahrzeug dort steht. Wartet es selbst auf eine besetzte Haltebucht oder steht hinter so einem,
+    /// fährt der Vorderste weiter und dreht eine Runde. Sonst wartet am Ende der in der Bucht auf den Reach Stacker, und alle stehen für immer.
+    /// </summary>
+    internal void MachPlatz(int wer, long takt)
+    {
+        var f = Finde(wer);
+        for (int i = 0; f != null && (Grund)f._grund == Grund.Vordermann && f._wartetAuf > 0 && i < _fahrzeuge.Count; i++) f = Finde(f._wartetAuf);
+        if (f == null || f._tempo > 0 || f._seit == 0 || takt - f._seit < 2 * RingNach || takt < f._umwegSperre || f._freigabe >= 0 || (Grund)f._grund != Grund.KeinPlatzDahinter) return;
+        int spur = f._spuren[0];
+        if (_strecken[spur].Kreuzung >= 0 || _strecken[f._ziel].Neben is not { } z || z.Von != spur || z.VonStelle < f._s || _netz.Runde(spur, spur) == int.MaxValue) return;
+        f._umweg = _netz.Runde(spur, spur) < Netz.AbrissKosten ? _netz.Naechste(spur, spur) : -1;
+        f._umwegSperre = takt + 240;
+        if (f._umweg >= 0) _ringe++;
     }
 
     internal bool Gesperrt(int stapler, int strecke)
@@ -571,6 +599,14 @@ public sealed partial class Verkehr
             if (_belegt[k].Count > 0 && Anderer(_belegt[k], f) is { } g) return (Grund.KreuzungBesetzt, g);
 #endif
         if (Platz(durch.Weiter[0], f) is { } voll) return (Grund.KeinPlatzDahinter, voll);
+        // Liegt seine Haltebucht gleich dahinter und ist besetzt, bliebe er mit dem Heck in der Kreuzung stehen
+        var (abzweig, dann, _) = Folge(f, durch.Weiter[0], 0, 1_000_000);
+        if (dann >= 0 && _strecken[dann].Neben is { } bucht && abzweig < _arten[f._art].Laenge + Luecke)
+        {
+            int da = 0, letzter = 0;
+            foreach (var g in _fahrzeuge) if (g != f && (g._freigabe == dann || g._spuren.Contains(dann))) (da, letzter) = (da + 1, g._id);
+            if (da >= bucht.Plaetze) return (Grund.KeinPlatzDahinter, letzter);
+        }
         if (Ungeduldig(f, takt)) return (Grund.Keiner, 0);
         // Wie lange brauche ich, bis ich ganz durch bin?
         long strecke = _strecken[spur].Laenge - f._s + durch.Laenge + _arten[f._art].Laenge;
@@ -630,6 +666,19 @@ public sealed partial class Verkehr
             letzter = g._id;
         }
         return frei >= _arten[f._art].Laenge ? null : letzter;
+    }
+
+    /// <summary>Kommt jemand, der schon drinnen war oder hinein darf, seit Minuten nicht an ihm vorbei? Dann wartet er am Tor auf Platz, den er selbst versperrt.</summary>
+    internal bool Versperrt(Fahrzeug amTor, long takt)
+    {
+        foreach (var f in _fahrzeuge)
+        {
+            if (f.Aufgabe is Aufgabe.ZumTor or Aufgabe.AmTor || f._seit == 0 || takt - f._seit < RingNach) continue;
+            var g = f;
+            for (int i = 0; g != null && g != amTor && g._tempo == 0 && g._wartetAuf > 0 && i < _fahrzeuge.Count; i++) g = Finde(g._wartetAuf);
+            if (g == amTor) return true;
+        }
+        return false;
     }
 
     /// <summary>A wartet auf B, B auf C, C auf A: Dann nimmt einer davon einen anderen Weg, notfalls wendet er.</summary>

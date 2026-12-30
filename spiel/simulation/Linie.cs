@@ -120,6 +120,17 @@ public sealed class Linie
         return (stelle, (int)Karte.Wurzel(bestens));
     }
 
+    /// <summary>Die erste Stelle, an der es so eng umbiegt, dass man 3 m weiter keine 2 m weit gekommen ist, sonst -1.</summary>
+    public int Kehre()
+    {
+        for (int s = 0; s + 3_000 <= Laenge; s += 1_000)
+        {
+            var (p, q) = (Ort(s), Ort(s + 3_000));
+            if (Abstand(p.X, p.Y, q.X, q.Y) < 2_000) return s;
+        }
+        return -1;
+    }
+
     public static int Abstand(long ax, long ay, long bx, long by) => (int)Karte.Wurzel((ax - bx) * (ax - bx) + (ay - by) * (ay - by));
 
     /// <summary>Kurve von a nach b, die in Richtung da losgeht und in Richtung db ankommt (Richtungen mit Länge 1000).</summary>

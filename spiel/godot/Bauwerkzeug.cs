@@ -20,24 +20,22 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
 {
     public static readonly Werkzeug[] Alle =
     [
-        new("Straße", Werkart.Strasse, 0, "Kreuzungen entstehen von selbst. Am Kartenrand schließt sie an das übrige Straßennetz an.", "Klicke, wo die Straße anfängt.", "Klicke, wo sie endet. Danach geht es dort weiter."),
-        new("Kaimauer", Werkart.Kaimauer, 0, "Hier legen Schiffe an. Dahinter wird das Ufer aufgefüllt.", "Klicke am Ufer, wo die Mauer anfängt.", "Klicke die nächste Ecke oder das Ende. Ein Schiff braucht 100 m gerade Kante.", "Klicke weitere Ecken. Ein zweiter Klick auf die letzte Stelle baut die Mauer."),
-        new("Terminal", Werkart.Terminal, 0, "Eine Fläche mit beliebig vielen Ecken. Krane, Lager und Geräte stehen darin.", "Klicke die erste Ecke.", "Klicke die nächste Ecke.", "Klicke weitere Ecken. Ein Klick auf die erste Ecke schließt die Fläche."),
-        new("Containerlager", Werkart.Containerlager, 0, "Entsteht neben einer geraden Straße. Haltebuchten, Gassen und Quergänge kommen von selbst.", "Klicke an einer geraden Straße, wo das Lager anfängt.", "Zieh eine Fläche neben der Straße auf und klicke. Je tiefer sie ist, desto mehr Reihen passen hinein."),
-        new("Halde", Werkart.Halde, 0, "Für Kies. Sie liegt neben einer geraden Straße und muss in Reichweite eines Krans mit Greifer sein.", "Klicke an einer geraden Straße, wo die Halde anfängt.", "Zieh an der Straße entlang und klicke. Die Maus bestimmt auch die Straßenseite."),
-        new("Abstellplatz", Werkart.Abstellplatz, 0, "Hier warten Zugmaschinen. Jede braucht einen Platz.", "Klicke an einer geraden Straße, wo der Abstellplatz anfängt.", "Zieh an der Straße entlang und klicke. Je Zugmaschine kommen 18 m dazu."),
-        new("Mobilkran", Werkart.Kran, 0, "Löscht Containerschiffe, auch mehrere zusammen an einem. Er braucht eine gerade Straße am Kai entlang, etwa 32 m hinter der Kante.", "Klicke auf eine Kaimauer."),
-        new("Greiferkran", Werkart.Kran, 1, "Löscht Kies und schüttet ihn auf eine Halde in Reichweite.", "Klicke auf eine Kaimauer."),
-        new("Zugmaschine", Werkart.Zugmaschine, 0, "Bringt Container vom Kran ins Lager. Sie gehört zu dem Terminal, in das du klickst.", "Klicke in ein Terminal."),
-        new("Reach Stacker", Werkart.Stapler, 0, "Stapelt Container und belädt Lkw. Er fährt auch in andere Gassen, wenn ein Quergang hinführt.", "Klicke vor ein Containerlager."),
-        new("Tor", Werkart.Tor, 0, "Hier werden Lkw abgefertigt. Es steht über einer geraden Straße.", "Klicke auf eine gerade Straße."),
+        new("Straße", Werkart.Strasse, 0, "Verbindet das Terminal mit der Landstraße. Im Terminal selbst entstehen Fahrwege von allein.", "Klicke, wo die Straße anfängt, am besten auf der Landstraße.", "Klicke, wo sie endet. Endet sie im Terminal oder an seinem Rand, schließt sie dort an die Fahrwege an."),
+        new("Kaimauer", Werkart.Kaimauer, 0, "Hier legen Schiffe an. Jedes braucht 100 m gerade Kante. Dahinter wird das Ufer aufgefüllt.", "Klicke am Ufer, wo die Mauer anfängt.", "Zieh sie am Ufer entlang und klicke. Die Umrisse zeigen, wie viele Schiffe Platz haben.", "Klicke weitere Ecken. Ein zweiter Klick auf die letzte Stelle baut die Mauer."),
+        new("Terminal", Werkart.Terminal, 0, "Die Fläche hinter der Kaimauer. Krane, Lager und Fahrzeuge gehören dazu, und Fahrwege entstehen darin von allein.", "Klicke die erste Ecke, am besten ein Ende der Kaimauer.", "Klicke die nächste Ecke.", "Klicke weitere Ecken. Ein Klick auf die erste Ecke schließt die Fläche. 150 m Tiefe reichen für den Anfang gut."),
+        new("Mobilkran", Werkart.Kran, 0, "Löscht Containerschiffe. Er fährt am Kai entlang dorthin, wo ein Schiff liegt. Mehrere Krane teilen sich die Arbeit.", "Klicke auf eine Kaimauer."),
+        new("Containerlager", Werkart.Containerlager, 0, "Hier stehen Container, bis Lkw sie abholen. Je tiefer die Fläche ist, desto mehr Reihen passen hinein.", "Klicke im Terminal, wo eine Ecke des Lagers liegen soll.", "Zieh das Rechteck auf und klicke. An der dicken Linie ist vorn, X dreht sie weiter."),
+        new("Greiferkran", Werkart.Kran, 1, "Löscht Kies, direkt in Kipper oder auf eine Halde. Auch er fährt am Kai zum Schiff.", "Klicke auf eine Kaimauer."),
+        new("Halde", Werkart.Halde, 0, "Ein Puffer für Kies: Der Kran arbeitet weiter, auch wenn gerade kein Kipper da ist. Sie muss nah am Kai liegen.", "Klicke im Terminal hinter den Kranen, wo eine Ecke der Halde liegen soll.", "Zieh das Rechteck auf und klicke. An der dicken Linie ist vorn, X dreht sie weiter."),
+        new("Parkplatz", Werkart.Parkplatz, 0, "Hier warten Zugmaschinen. Ohne Parkplatz stehen sie neben den Fahrwegen.", "Klicke im Terminal, wo eine Ecke des Parkplatzes liegen soll.", "Zieh das Rechteck auf und klicke. X dreht es."),
+        new("Tor", Werkart.Tor, 0, "Hier werden Lkw abgefertigt. Es steht über der Straße zwischen Landstraße und Terminal.", "Klicke auf eine gerade Straße."),
         new("Lichtmast", Werkart.Licht, 0, "Beleuchtet eine große Fläche.", "Klicke, wo der Mast stehen soll."),
         new("Laterne", Werkart.Licht, 1, "Beleuchtet eine Straße. Der Arm zeigt zur nächsten.", "Klicke neben eine Straße."),
         new("Gebäude", Werkart.Gebaeude, 0, "Das Betriebsgebäude. Es dient nur der Gestaltung.", "Klicke, wo es stehen soll."),
         new("Abreißen", 0, 0, "Leeres verschwindet sofort, alles andere wird erst geleert. Eine ganze Straße: anklicken und Entf.", "Klicke an, was weg soll. Bei Straßen ist es das Stück zwischen zwei Kreuzungen."),
     ];
 
-    private const int Kreuzung = Netz.Kreuzungsradius, Kranstrasse = 32_000, Haldenstrasse = 88_000, Lagerstrassen = 62_000;
+    private const int Kreuzung = Netz.Kreuzungsradius;
 
     private readonly List<(int X, int Y)> _punkte = new();
     private (int X, int Y) _zeiger;
@@ -49,23 +47,20 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
     private bool _mausDa;
     private const ulong Hakt = 400;              // ms
     private int[]? _gefragt, _wirkt;
-    private Task<Vorschau>? _rechnet;
+    private Task<(Vorschau Antwort, Entwurf? Entwurf)>? _rechnet;
     private Welt? _fragte;
     private Vorschau? _vorschau;
+    private List<Lage>? _geklickt;            // Hier ist schon geklickt, aber die Antwort steht noch aus
     private Hafenplan? _stand;
 
     public Bauwerkzeug() : this(null!, null!) { }
 
     public Werkzeug? Gewaehlt { get; private set; }
     public bool Einrasten { get; set; } = true;
-    /// <summary>Containerreihen des Lagers, das gerade aufgezogen wird.</summary>
-    public int Reihen { get; private set; } = Simulation.Block.Reihen;
     public bool WinkelFest { get; set; } = true;
     public bool Einbahn { get; set; }
     public bool Kurve { get; set; }
     public int Lagen { get; set; } = 3;
-    /// <summary>Tiefe einer Halde in Metern.</summary>
-    public int Tiefe { get; set; } = 34;
 
     public string Hinweis => Gewaehlt == null ? "" : Kurve && Gewaehlt.Art == Werkart.Strasse && _punkte.Count > 0
         ? _punkte.Count == 1 ? "Klicke, wohin der Bogen zieht." : "Klicke, wo die Kurve endet. Danach geht es dort weiter." : Gewaehlt.Hinweis[Math.Min(_punkte.Count, Gewaehlt.Hinweis.Length - 1)];
@@ -75,6 +70,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
     public void Nimm(Werkzeug? w)
     {
         Gewaehlt = Gewaehlt == w ? null : w;
+        _drehung = -1;
         Vergiss();
         if (Gewaehlt != null) haupt.Waehle(default);
     }
@@ -83,7 +79,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
     {
         _punkte.Clear();
         _strasse = null;
-        (_gefragt, _wirkt, _vorschau) = (null, null, null);
+        (_gefragt, _wirkt, _vorschau, _entwurf, _geklickt) = (null, null, null, null, null);
     }
 
     /// <summary>Einen Schritt zurück: letzten Punkt vergessen, sonst das Werkzeug weglegen.</summary>
@@ -120,11 +116,17 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
     private static long Weit((int X, int Y) a, (int X, int Y) b) => Linie.Abstand(a.X, a.Y, b.X, b.Y);
     private static int Runde(long v, int auf) => (int)(Math.Floor((v + auf / 2.0) / auf) * auf);
 
-    /// <summary>Gerade Straßenstücke, mit den Enden.</summary>
+    /// <summary>Gerade Stücke der eigenen Straßen, mit den Enden. Fahrwege gehören nicht dazu: Sie richten sich nach allem anderen.</summary>
     private IEnumerable<((int X, int Y) A, (int X, int Y) B)> Geraden()
     {
         var netz = haupt.Welt.Hafen!.Plan.Netz;
-        foreach (var s in netz.Strassen) if (s.Mitte == null) yield return ((netz.Knoten[s.Von].X, netz.Knoten[s.Von].Y), (netz.Knoten[s.Nach].X, netz.Knoten[s.Nach].Y));
+        foreach (var s in netz.Strassen) if (s.Mitte == null && s.Fahrweg == 0) yield return ((netz.Knoten[s.Von].X, netz.Knoten[s.Von].Y), (netz.Knoten[s.Nach].X, netz.Knoten[s.Nach].Y));
+    }
+
+    /// <summary>Beide Enden jeder eigenen Straße und jede Kreuzung dazwischen.</summary>
+    private static IEnumerable<((int X, int Y) A, (int X, int Y) B)> Strassenenden(Hafenplan plan)
+    {
+        foreach (var s in plan.Netz.Strassen) if (s.Fahrweg == 0) yield return ((plan.Netz.Knoten[s.Von].X, plan.Netz.Knoten[s.Von].Y), (plan.Netz.Knoten[s.Nach].X, plan.Netz.Knoten[s.Nach].Y));
     }
 
     /// <summary>Rechnet aus, wo der Zeiger nach allen Hilfen wirklich steht.</summary>
@@ -141,8 +143,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         {
             case Werkart.Kran: AnKai(plan, m); return;
             case Werkart.Tor: AnStrasse(m, 25_000); return;
-            case Werkart.Containerlager or Werkart.Halde or Werkart.Abstellplatz: Entlang(m, art); return;
-            case Werkart.Stapler when !frei: VorLager(plan, m); return;
+            case Werkart.Containerlager or Werkart.Halde or Werkart.Parkplatz: if (_punkte.Count == 0) Anfang(plan, m, frei); return;
             case Werkart.Strasse or Werkart.Kaimauer or Werkart.Terminal: Frei(plan, m, art, frei); return;
             case Werkart.Licht when !frei && Gewaehlt.Zusatz == 1 && NebenStrasse(m): return;
             case Werkart.Licht or Werkart.Gebaeude when !frei: Reihe(m, art); return;
@@ -180,63 +181,6 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         var l = new Linie([s.A, s.B]);
         int stelle = Math.Clamp(Runde(l.Fuss(m.X, m.Y).Stelle, 1_000), Kreuzung, l.Laenge - Kreuzung);
         (_zeiger, _fang) = (l.Ort(stelle), ("", true));
-        if (Input.IsKeyPressed(Key.Ctrl) || !Einrasten || Gewaehlt!.Art is not (Werkart.Containerlager or Werkart.Halde or Werkart.Abstellplatz)) return;
-        // Auf gleicher Höhe mit den Enden der Lager gegenüber und daneben
-        var laengs = Achse.Von(s.A, s.B);
-        int nah = 2 * Reichweite;
-        foreach (var b in haupt.Welt.Hafen!.Plan.Bloecke)
-            foreach (int x in new[] { b.VonX, b.BisX })
-            {
-                var p = b.Achse.Welt(x, b.FahrspurY);
-                int hier = laengs.Hier((long)p.X - s.A.X, (long)p.Y - s.A.Y).X;
-                if (!b.Achse.Parallel(laengs) || Math.Abs(hier - stelle) >= nah || hier < Kreuzung || hier > l.Laenge - Kreuzung || Weit(p, m) > 400_000) continue;
-                nah = Math.Abs(hier - stelle);
-                (_zeiger, _fang) = (laengs.Ab(s.A, hier, 0), ($"Auf gleicher Höhe wie {b.Name}", true));
-                _hilfen.Clear();
-                _hilfen.Add((p, _zeiger));
-            }
-    }
-
-    /// <summary>Lager und Abstellplätze werden an einer Straße entlang aufgezogen, in ganzen Buchten.</summary>
-    private void Entlang((int X, int Y) m, Werkart art)
-    {
-        if (_punkte.Count == 0) { AnStrasse(m, 40_000); return; }
-        if (_strasse is not { } s) return;
-        var r = Achse.Von(s.A, s.B);
-        int lang = (int)Weit(s.A, s.B), von = r.Hier((long)_punkte[0].X - s.A.X, (long)_punkte[0].Y - s.A.Y).X, bis = r.Hier((long)m.X - s.A.X, (long)m.Y - s.A.Y).X;
-        var (schritt, fest, kleinste) = art switch
-        {
-            Werkart.Containerlager => (Simulation.Block.Buchtbreite, 0, Hafenplan.KleinstesLager * Simulation.Block.Buchtbreite),
-            Werkart.Halde => (Haldenplatz.Raster, 0, 40_000),
-            _ => (Hafenplan.Abstelllaenge, 36_000, 36_000 + Hafenplan.Abstelllaenge),
-        };
-        int hin = bis >= von ? 1 : -1, platz = hin > 0 ? lang - Kreuzung - von : von - Kreuzung;
-        int weit = Math.Max(kleinste, (Math.Min(platz, Math.Abs(bis - von)) - fest) / schritt * schritt + fest);
-        if (art == Werkart.Containerlager)
-        {
-            // So viele Reihen, wie bis zur Maus Platz haben
-            int tief = Math.Abs(r.Hier((long)m.X - s.A.X, (long)m.Y - s.A.Y).Y) - Netz.Seitenabstand;
-            Reihen = Simulation.Block.Reihen;
-            while (Reihen + 2 <= Simulation.Block.MeisteReihen && Hafenplan.Lagertiefe(Reihen + 2) <= tief + 3_000) Reihen += 2;
-        }
-        _zeiger = r.Ab(s.A, von + hin * weit, 0);
-        _fang = (art switch
-        {
-            Werkart.Containerlager => $"{Reihen} Reihen, {Hafenplan.Buchten(weit, Reihen) * Reihen * Lagen} Container",
-            Werkart.Abstellplatz => (weit - fest) / schritt is var n && n == 1 ? "1 Platz" : $"{(weit - fest) / schritt} Plätze",
-            _ => "",
-        }, true);
-    }
-
-    private void VorLager(Hafenplan plan, (int X, int Y) m)
-    {
-        long nah = 40_000;
-        foreach (var b in plan.Bloecke)
-        {
-            int x = Math.Clamp(b.Achse.Hier(m).X, b.VonX + 8_000, b.BisX - 8_000);
-            var p = b.Achse.Welt(x, b.GasseY);
-            if (Weit(p, m) < nah) (nah, _zeiger, _fang) = (Weit(p, m), p, (b.Name, true));
-        }
     }
 
     private bool NebenStrasse((int X, int Y) m)
@@ -283,7 +227,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         if (!frei)
         {
             foreach (var k in plan.Kais) { Punkt(k.Von, k.Name); Punkt(k.Bis, k.Name); }
-            if (art == Werkart.Strasse) foreach (var k in plan.Netz.Knoten) Punkt((k.X, k.Y), "Kreuzung", Reichweite / 4);
+            if (art == Werkart.Strasse) foreach (var (a, b) in Strassenenden(plan)) { Punkt(a, "Kreuzung", Reichweite / 4); Punkt(b, "Kreuzung", Reichweite / 4); }
             else foreach (var t in plan.Terminals) foreach (var p in t.Rand) Punkt(p, t.Name);
         }
         if (fest) return;
@@ -332,6 +276,7 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
             (nah, _zeiger, _fang) = (weit, p, (text, true));
         }
         if (!_fang.Da) RichteAus(plan, m, art, strahl);
+        if (!_fang.Da && art == Werkart.Strasse && plan.TerminalBei(_zeiger) is >= 0 and var in_) _fang = ($"Schließt an die Fahrwege in {plan.Terminals[in_].Name} an", false);
     }
 
     /// <summary>
@@ -428,18 +373,9 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         foreach (var k in plan.Kais)
         {
             yield return (k.Von, k.Bis, k.Name, false);
-            if (art != Werkart.Strasse) continue;
-            yield return (k.Achse.Ab(k.Von, 0, Kranstrasse), k.Achse.Ab(k.Von, k.Laenge, Kranstrasse), "Passt für Mobilkrane: 32 m bis zur Kante", true);
-            yield return (k.Achse.Ab(k.Von, 0, Haldenstrasse), k.Achse.Ab(k.Von, k.Laenge, Haldenstrasse), "Passt für eine Halde davor: 88 m bis zur Kante", true);
         }
         if (art != Werkart.Strasse) yield break;
         foreach (var (a, b) in Geraden()) yield return (a, b, "Kreuzung", false);
-        foreach (var b in plan.Bloecke)
-        {
-            // Gegenüber einem Lager ist mit diesem Abstand Platz für ein zweites, Rücken an Rücken
-            int y = b.FahrspurY - b.Seite * Netz.Seitenabstand + b.Seite * Lagerstrassen;
-            yield return (b.Achse.Welt(b.VonX - 60_000, y), b.Achse.Welt(b.BisX + 60_000, y), "Platz für ein zweites Lager: 62 m", true);
-        }
         int karte = haupt.Welt.Karte.Groesse;
         yield return ((0, 0), (karte, 0), "Kartenrand", false);
         yield return ((karte, 0), (karte, karte), "Kartenrand", false);
@@ -486,10 +422,6 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
                 if (rand.Count < 3) return null;
                 if (Geometrie.DoppelteFlaeche(rand) < 0) rand.Reverse();
                 return Flach([.. rand]);
-            case Werkart.Containerlager or Werkart.Halde or Werkart.Abstellplatz:
-                if (_punkte.Count == 0 || haupt.Bodenstelle(_maus) is not { } maus || _punkte[0] == z) return null;
-                int seite = Geometrie.Kreuz(_punkte[0], z, maus) >= 0 ? 1 : -1;
-                return w.Art switch { Werkart.Containerlager => [.. Flach(_punkte[0], z), seite, Lagen, Reihen], Werkart.Halde => [.. Flach(_punkte[0], z), seite, Tiefe * 1_000], _ => [.. Flach(_punkte[0], z), seite] };
             case Werkart.Kran or Werkart.Licht:
                 return [z.X, z.Y, w.Zusatz];
             default:
@@ -506,21 +438,30 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
             return;
         }
         if (haupt.Bodenstelle(_maus) == null) return;
+        if (Flaechen.Ist(w.Art))
+        {
+            if (_punkte.Count == 0)
+            {
+                _strasse = _fang.Da && !Input.IsKeyPressed(Key.Ctrl) && Naechste(_zeiger, 1_000) is { } s ? s : null;
+                if (_strasse == null && haupt.Welt.Hafen!.Plan.TerminalBei(_zeiger) < 0) haupt.Oberflaeche.Melde($"Hier ist kein Terminal. {(w.Art == Werkart.Halde ? "Eine Halde" : w.Art == Werkart.Parkplatz ? "Ein Parkplatz" : "Ein Containerlager")} liegt immer in einem.", problem: true);
+                else _punkte.Add(_zeiger);
+                return;
+            }
+            if (_geklickt == null && Moeglich() is { Count: > 0 } liste) _geklickt = liste; // gebaut wird, sobald die Antwort da ist
+            return;
+        }
         int[]? zahlen = Zahlen();
         bool fertig = zahlen != null && w.Art switch { Werkart.Terminal => _punkte.Count >= 3 && _zeiger == _punkte[0], Werkart.Kaimauer => _punkte.Count >= 2 && _zeiger == _punkte[^1], _ => true };
         if (!fertig)
         {
-            if (w.Art is Werkart.Containerlager or Werkart.Halde or Werkart.Abstellplatz)
-            {
-                if (Naechste(_zeiger, 1_000) is not { } s || !_fang.Da) { haupt.Oberflaeche.Melde("Hier ist keine gerade Straße.", problem: true); return; }
-                _strasse = s;
-            }
             if (_punkte.Count == 0 || _punkte[^1] != _zeiger) _punkte.Add(_zeiger);
             return;
         }
         haupt.Welt.Gib(new Befehl(BefehlArt.Bauen, (int)w.Art, zahlen: zahlen));
         _gefragt = null;
     }
+
+    private static int[] Schluessel(List<Lage> liste) => [.. liste.SelectMany(e => e.Zahlen)];
 
     /// <summary>Der Befehl ist ausgeführt. Eine Straße geht am Ende gleich weiter. Hat es nicht geklappt, bleiben die Punkte stehen.</summary>
     public void Ausgefuehrt(Rueckmeldung r)
@@ -551,25 +492,61 @@ public partial class Bauwerkzeug(Haupt haupt, Bauzeichnung zeichnung) : Node
         {
             var weg = Unter();
             int abschnitt = weg is { Art: Werkart.Strasse, Fest: false } && haupt.Bodenstelle(_maus) is { } wo ? h.Plan.Abschnitt(weg.Nr, wo) : -1;
-            zeichnung.Vorhaben = new Bauzeichnung.Entwurf([], null, "", "", false, weg?.Nr ?? 0, false, false, abschnitt, []);
+            zeichnung.Vorhaben = new Bauzeichnung.Entwurf([], null, "", false, weg?.Nr ?? 0, false, Gewaehlt, abschnitt, [], null, [], null);
             return;
         }
         if (h.Plan != _stand) (_stand, _gefragt) = (h.Plan, null);
-        var zahlen = Zahlen();
+        bool flaeche = Flaechen.Ist(Gewaehlt.Art);
+        List<Lage> lagen = flaeche ? _geklickt ?? Moeglich() : [];
+        var zahlen = flaeche ? lagen.Count > 0 ? Schluessel(lagen) : null : Zahlen();
         if (_rechnet is { IsCompleted: true })
         {
-            if (_fragte == haupt.Welt && _gefragt != null) (_vorschau, _wirkt) = (haupt.Welt.Passt(_rechnet.Result), _gefragt);
+            if (_fragte == haupt.Welt && _gefragt != null) (_vorschau, _entwurf, _wirkt) = (haupt.Welt.Passt(_rechnet.Result.Antwort), _rechnet.Result.Entwurf, _gefragt);
             _rechnet = null;
         }
-        if (zahlen == null) (_vorschau, _gefragt) = (null, null);
+        if (_geklickt != null && _entwurf != null && zahlen != null && _wirkt != null && _wirkt.AsSpan().SequenceEqual(zahlen))
+        {
+            haupt.Welt.Gib(new Befehl(BefehlArt.Bauen, (int)Gewaehlt.Art, zahlen: _entwurf.Zahlen));
+            _geklickt = null;
+        }
+        if (zahlen == null) (_vorschau, _gefragt, _entwurf) = (null, null, null);
         else if (_rechnet == null && (_gefragt == null || !_gefragt.AsSpan().SequenceEqual(zahlen)))
         {
             (_gefragt, _fragte) = (zahlen, haupt.Welt);
-            _rechnet = Task.Run(haupt.Welt.Plane(Gewaehlt.Art, zahlen));
+            if (!flaeche)
+            {
+                var frage = haupt.Welt.Plane(Gewaehlt.Art, zahlen);
+                _rechnet = Task.Run(() => (frage(), (Entwurf?)null));
+            }
+            else
+            {
+                // Passt die beste Lage nicht, dann vielleicht eine andere
+                int terminal = h.Plan.TerminalBei(_punkte[0]), fehlt = Gewaehlt.Art == Werkart.Containerlager && terminal >= 0 && _strasse == null ? Flaechen.FehltFuerLager(h.Plan, terminal) : 0;
+                var fragen = lagen.Select(l => haupt.Welt.Plane(Gewaehlt.Art, l.Zahlen)).ToArray();
+                _rechnet = Task.Run(() =>
+                {
+                    var (nr, antwort, mangel) = Flaechen.Waehle(h.Plan, fragen.Length, i => fragen[i]());
+                    // Ist das ganze Terminal zu flach, hilft es nicht zu wissen, woran die einzelne Lage scheitert
+                    if (nr < 0 && fehlt > 0) antwort = antwort with { Grund = $"Das Terminal ist zu flach für ein Containerlager. Es fehlen {fehlt} m Tiefe.", ImWeg = 0 };
+                    return (antwort, (Entwurf?)Beschreibe(lagen[Math.Max(0, nr)], mangel));
+                });
+            }
         }
-        List<(int X, int Y)> linie = [.. _punkte];
-        if (_mausDa) linie.Add(_zeiger);
-        zeichnung.Vorhaben = new Bauzeichnung.Entwurf(linie, zahlen == null ? null : _vorschau, Masse(), _fang.Text ?? "", _fang.Da, _vorschau?.ImWeg ?? 0, zahlen != null && Einbahn && Gewaehlt.Art == Werkart.Strasse, Gewaehlt.Art == Werkart.Halde, -1, [.. _hilfen]);
+        // Zu sehen ist immer die Lage, die ein Klick bauen würde. Sie kommt der Maus einen Augenblick nach
+        var zeige = !flaeche || lagen.Count == 0 ? null : _entwurf ?? Beschreibe(lagen[0]);
+        List<(int X, int Y)> linie = flaeche && _punkte.Count > 0 ? [] : [.. _punkte];
+        if (_mausDa) linie.Add(flaeche && _punkte.Count > 0 && haupt.Bodenstelle(_maus) is { } unten ? unten : _zeiger);
+        var vorschau = zahlen == null ? null : _vorschau;
+        var texte = new List<string> { zeige?.Masse ?? Masse(), zeige?.Text ?? _fang.Text ?? "", zeige?.Mangel ?? "" };
+        List<(int X, int Y)[]> schiffe = [];
+        (int X, int Y)[]? naechstes = null;
+        if (Gewaehlt.Art == Werkart.Kaimauer)
+        {
+            (schiffe, naechstes, string kann) = Kaivorschau(zahlen);
+            texte.Add(kann);
+        }
+        if (vorschau != null) texte.Add(Folge(vorschau));
+        zeichnung.Vorhaben = new Bauzeichnung.Entwurf(linie, vorschau, string.Join("\n", texte.Where(t => t.Length > 0)), _fang.Da && !flaeche, _vorschau?.ImWeg ?? 0, zahlen != null && Einbahn && Gewaehlt.Art == Werkart.Strasse, Gewaehlt, -1, [.. _hilfen], zeige?.Lage.Rahmen, schiffe, naechstes);
     }
 
     /// <summary>Länge und Winkel des Stücks, das gerade gezogen wird.</summary>

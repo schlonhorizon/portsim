@@ -61,17 +61,27 @@ public sealed record Liegekante(int Werk, int Kai, string Ware, Achse Achse, Ach
     public (int X, int Y) Ort(int stelle) => Bug.Ab(Null, stelle, 0);
     /// <summary>Dieselbe Stelle, gemessen vom Anfang der Mauer.</summary>
     public int Laengs(int stelle) => Bug == Achse ? Von + stelle : Von + Laenge - stelle;
+    /// <summary>Und umgekehrt.</summary>
+    public int Stelle(int laengs) => Bug == Achse ? laengs - Von : Von + Laenge - laengs;
 }
 
-/// <summary>Ein Kran an der Kaimauer.</summary>
+/// <summary>Ein Kran an der Kaimauer. Wo er gerade steht, weiß der Betrieb: Er fährt auf seiner Bahn dorthin, wo Arbeit ist.</summary>
+/// <param name="Bahn">Der Streifen am Kai, auf dem er fährt.</param>
+/// <param name="X">Hier wurde er hingestellt, gemessen vom Anfang des Kaistücks.</param>
 /// <param name="Achse">Richtung der Kaikante, das Land liegt links.</param>
-/// <param name="Bug">In diese Richtung liegen die Schiffe vor ihm.</param>
-/// <param name="Liegeplatz">Die Schiffsmitte, wenn es genau vor ihm liegt.</param>
 /// <param name="Kante">Liegekante, an der er arbeitet, -1, wenn die Mauer hier für ein Schiff zu kurz ist.</param>
-/// <param name="Laengs">Wo er an der Liegekante steht.</param>
-/// <param name="Spur">Nebenspur, auf der die Zugmaschinen unter dem Kran halten. -1, wenn der Kran nicht auf Fahrzeuge umschlägt oder keine passende Straße da ist.</param>
-/// <param name="Halde">Halde, auf die er mit dem Greifer schüttet, sonst -1.</param>
-public sealed record Kranplatz(int Werk, string Name, int Terminal, (int X, int Y) Ort, Achse Achse, Achse Bug, int Spur, (int X, int Y) Uebergabe, (int X, int Y) Liegeplatz, int Kante, int Laengs, bool Greifer, string Ware, int Halde, bool Abriss);
+public sealed record Kranplatz(int Werk, string Name, int Terminal, int Bahn, int X, (int X, int Y) Ort, Achse Achse, bool Greifer, string Ware, int Kante, bool Abriss);
+
+/// <summary>Ein Streifen hinter der Kaikante, auf dem Krane frei fahren. Gemessen wird vom Anfang des Kaistücks bis zur Mitte des Krans.</summary>
+/// <param name="Plaetze">Nummern der Standplätze darauf, der Reihe nach.</param>
+public sealed record Kranbahn(int Kai, int Terminal, int Von, int Bis, int[] Plaetze);
+
+/// <summary>Hier kann ein Kran umladen.</summary>
+/// <param name="Spur">Haltebucht neben ihm, -1, wenn hier kein Fahrweg vorbeiführt.</param>
+/// <param name="Uebergabe">Dort steht die Ladung eines Fahrzeugs in der Bucht.</param>
+/// <param name="Halde">Halde, auf die ein Greifer von hier aus schüttet, sonst -1.</param>
+/// <param name="Grat">Über dieser Stelle der Halde öffnet er ihn.</param>
+public sealed record Standplatz(int Bahn, int Kai, int Terminal, int X, (int X, int Y) Ort, Achse Achse, int Spur, (int X, int Y) Uebergabe, int Halde, (int X, int Y) Grat);
 
 /// <summary>Eine Fläche, auf der Schüttgut liegt. Im eigenen Koordinatenkreuz fahren Radlader und Lkw oben, bei großem y.</summary>
 /// <param name="GratY">Auf dieser Linie wirft der Kran ab.</param>
@@ -146,24 +156,34 @@ public sealed partial class Hafenplan
     public int[] Hoehen { get; private init; } = [];
     public Netz Netz { get; private init; } = null!;
     public Kaiplatz[] Kais { get; private init; } = [];
+    /// <summary>Je Kaikante: Sie ist lang genug für ein Schiff, aber es kommt keines hin.</summary>
+    public bool[] OhneAnlauf { get; private init; } = [];
     public Terminalplatz[] Terminals { get; private init; } = [];
     public Block[] Bloecke { get; private init; } = [];
     public Haldenplatz[] Halden { get; private init; } = [];
     public Kranplatz[] Krane { get; private init; } = [];
     public Liegekante[] Kanten { get; private init; } = [];
+    public Kranbahn[] Bahnen { get; private init; } = [];
+    public Standplatz[] Staende { get; private init; } = [];
 
     /// <summary>An so vielen Stellen hintereinander wird ein Schiff mit dieser Ware gelöscht: bei Containern je Bucht eine.</summary>
     public int Ladepunkte(string ware) => ware == Vorgaben.Container ? Vorgaben.SchiffBuchten : 5;
     /// <summary>So weit liegt eine davon vor der Schiffsmitte.</summary>
     public int Ladepunkt(string ware, int i) => ware == Vorgaben.Container ? Vorgaben.SchiffErsteBucht + i * Vorgaben.SchiffBuchtabstand : Vorgaben.Laderaum.Mitte + (i - 2) * Vorgaben.Laderaum.Laenge / 6;
 
-    /// <summary>Erreicht der Kran diese Ladestelle, wenn das Schiff so liegt?</summary>
-    public bool Reicht(Kranplatz p, int stelle, int punkt) => Math.Abs(stelle + Ladepunkt(p.Ware, punkt) - p.Laengs) <= Kranreich;
+    /// <summary>Erreicht ein Kran von diesem Standplatz aus diese Ladestelle, wenn das Schiff dort liegt?</summary>
+    public bool Reicht(int stand, int kante, int stelle, int punkt) =>
+        Staende[stand].Kai == Kanten[kante].Kai && Math.Abs(stelle + Ladepunkt(Kanten[kante].Ware, punkt) - Kanten[kante].Stelle(Staende[stand].X)) <= Kranreich;
 
     /// <summary>Erreicht er wenigstens eine?</summary>
-    public bool ReichtAn(Kranplatz p, int stelle)
+    public bool ReichtAn(int stand, int kante, int stelle)
     {
-        for (int i = 0; i < Ladepunkte(p.Ware); i++) if (Reicht(p, stelle, i)) return true;
+        var k = Kanten[kante];
+        if (Staende[stand].Kai != k.Kai) return false;
+        // Wird in jedem Takt für jeden Kran gefragt, deshalb steht alles Gleichbleibende vor der Schleife
+        int weit = stelle - k.Stelle(Staende[stand].X), erster = Ladepunkt(k.Ware, 0), zahl = Ladepunkte(k.Ware);
+        if (Math.Abs(weit + erster) <= Kranreich) return true;
+        for (int i = 1; i < zahl; i++) if (Math.Abs(weit + Ladepunkt(k.Ware, i)) <= Kranreich) return true;
         return false;
     }
     public Abstellplatz[] Abstellplaetze { get; private init; } = [];
@@ -249,6 +269,34 @@ public sealed partial class Hafenplan
             if (weit < nah) (nah, beste) = (weit, i);
         }
         return beste;
+    }
+
+    /// <summary>So nah muss eine Straße an einer anderen enden, damit sie von selbst anschließt.</summary>
+    public const int Andockweite = 9_000;
+
+    /// <summary>Endet eine neue Straße knapp neben einer Kreuzung oder einer anderen Straße, schließt sie dort an. Fahrwege zählen nicht: Die richten sich nach den Straßen, nicht umgekehrt.</summary>
+    internal (int X, int Y) Angedockt((int X, int Y) p)
+    {
+        int nah = Andockweite;
+        var ziel = p;
+        var fest = new bool[Netz.Knoten.Count];
+        foreach (var s in Netz.Strassen) if (s.Fahrweg == 0) fest[s.Von] = fest[s.Nach] = true;
+        for (int i = 0; i < fest.Length; i++)
+        {
+            var k = Netz.Knoten[i];
+            if (!fest[i] || Math.Abs((long)k.X - p.X) > nah || Math.Abs((long)k.Y - p.Y) > nah || k.Rand) continue;
+            int weit = Linie.Abstand(k.X, k.Y, p.X, p.Y);
+            if (weit < nah) (nah, ziel) = (weit, (k.X, k.Y));
+        }
+        if (nah < Andockweite) return ziel;
+        for (int i = 0; i < Netz.Strassen.Count; i++)
+        {
+            if (Netz.Strassen[i].Fahrweg > 0) continue;
+            var mitte = Mittellinie(i);
+            var (stelle, weit) = mitte.Fuss(p.X, p.Y);
+            if (weit < nah) (nah, ziel) = (weit, mitte.Ort(stelle));
+        }
+        return ziel;
     }
 
     private Linie Mittellinie(int strasse)

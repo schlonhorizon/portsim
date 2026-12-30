@@ -29,71 +29,56 @@ Ideen, die Leon in Claude Code erwähnt, werden nur notiert und nicht gleich geb
 | 2 Der erste Container | Schiff, Mobilkran, Zugmaschine, Reach Stacker, Lkw, Verkehr, Licht bei Nacht | Tempo passt |
 | 3 Kluge Planung | zwei Liegeplätze, vier Blöcke, Stapeln nach Abholzeit, Wartegründe bis zur Ursache | erst drei Mängel, nach der Überarbeitung „erstmal klug“ |
 | 4 Kies | dritter Liegeplatz mit Greifer, Halde, Radlader und Kippern, läuft neben den Containern | passt |
-| 5 Selbst bauen | Straßen, Kaimauer, Terminal, Lager, Geräte, Tore und Licht selbst setzen, umbauen und abreißen, während der Hafen läuft | zweite Fassung läuft flüssiger, ist aber noch schwer spielbar: Ein eigener Hafen kam nicht zustande (2026-12-30) |
+| 5 Selbst bauen | Straßen, Kaimauer, Terminal, Lager, Geräte, Tore und Licht selbst setzen, umbauen und abreißen, während der Hafen läuft | zweite Fassung: ein eigener Hafen kam nicht zustande (2026-12-30). Die dritte ist gebaut, sein Urteil steht aus |
+
+### Etappe 5, dritte Fassung
+
+Leon hat die zweite Fassung am 2026-12-30 probiert, sein Feedback steht im [Konzept](KONZEPT.md), Abschnitt 1. **Die gemeinsame Ursache:** Lager, Halde, Abstellplatz und Kran hingen im Code an einer geraden Straße, jeweils mit eigenen festen Abständen. Das Konzept sieht dagegen frei aufgezogene Teilflächen vor. Dem Vorschlag für eine dritte Fassung hat Leon am selben Tag zugestimmt. Das wurde daraus:
+
+| Entschieden (Leon, 2026-12-30) | Gebaut |
+|---|---|
+| Das Terminal ist eine befahrbare Fläche | Lager, Halde und Parkplatz zieht man darin auf. Fahrwege entstehen von selbst und sind auf dem Boden zu sehen, auch schon beim Ziehen. Eine Straße braucht nur der Anschluss nach draußen |
+| Straßen passen sich an, statt abzulehnen | Nahe Kreuzungen wachsen zusammen, Straßen gehen ab 10 m, das Ende ist schlicht. Endet eine Straße im Terminal oder an seinem Rand, schließt sie dort an die Fahrwege an |
+| Krane fahren am Kai zum Schiff | Man setzt so viele, wie nebeneinander passen, einen je 16 m. Vor dem Klick steht da, wie viele zugleich an einem Schiff arbeiten |
+| Der Kai erklärt sich beim Ziehen | Schiffsumrisse an der Kante, dazu wie viele Schiffe passen und wie viele Meter bis zum nächsten fehlen |
+| Eine Liste zeigt den ganzen Weg der Ladung | oben links, getrennt für Container und Kies, von Anfang an. Der nächste offene Schritt ist erklärt |
+| Fahrzeuge kauft man im Menü des Terminals | Zugmaschinen und Reach Stacker kauft man mit Plus und Minus in der Auskunft des Terminals |
+| Kies geht auch direkt in den Kipper | Die Halde ist freiwillig. Mit Halde ist das Schiff schneller leer |
+
+**Die Bedingung dafür:** Jemand baut auf leerem Gelände ohne Anleitung einen Hafen, und das erste Schiff wird gelöscht. Ein neuer Test baut deshalb ohne eingebautes Wissen über Abstände. Er zieht ungefähr irgendwo und reagiert nur auf das, was am Bildschirm steht. Im ersten Anlauf gelang das bei 49 von 80 Häfen, jetzt bei 478 von 480, dazu bei 8 von 8 mit der Maus im fertigen Spiel. In den zwei übrigen zog der Test die Straße achtmal hintereinander in sein eigenes Lager und gab dann auf. Danach läuft jeder Hafen fünf Tage weiter, ohne dass sich jemand festfährt. **Ob es einem Menschen genauso geht, kann der Test nicht zeigen.** Er liest jeden Hinweis und befolgt ihn.
+
+**Was anders ist als angekündigt:**
+
+- **An 100 bis 125 m Kai arbeitet meist nur ein Kran zugleich,** angekündigt waren etwa zwei. Jeder braucht unter sich Platz zum Halten, und dieser kurze Kai verliert an beiden Enden Platz für die Kurven der Fahrwege. Weitere Krane darf man setzen, sie warten dann. Ein längerer Kai schafft bis zu drei an einem Schiff.
+- **Flächen im Terminal liegen längs oder quer zur Kaikante.** Schräg geht nur an einer eigenen Straße.
+- **Fahrzeuge fahren auf den Fahrwegen,** nicht völlig frei über die Fläche. So bleiben Vorfahrt, Halten und Stau nachvollziehbar.
 
 ### Etappe 5, zweite Fassung
 
-Leon hat die erste Fassung am 2026-12-29 probiert. Das wurde daraus:
+Leon hat die erste Fassung am 2026-12-29 probiert. Danach kamen Hilfslinien, der Abriss einzelner Straßenabschnitte, Lager mit 2 bis 14 Reihen, freies Anlegen am ganzen Kai, mehrere Krane je Schiff und Kaimauern mit Ecken. Stillstände von 10 bis 20 Sekunden beim Bauen sind seitdem weg.
 
-| Leons Kritik | Jetzt |
-|---|---|
-| Das Spiel steht 10 bis 20 Sekunden still, sobald ein Containerlager gebaut ist | behoben. Ein Eingriff dauert samt Bild höchstens 39 ms |
-| Ein zweiter Klick beim Abreißen löschte das ganze Terminal | Ein Terminal mit Inhalt fragt vor dem Abriss nach. Klicks während eines Stillstands zählen nicht |
-| Einzelne Straßenabschnitte lassen sich nicht löschen | Das Abreißwerkzeug nimmt das Stück zwischen zwei Kreuzungen |
-| Hilfslinien fehlen, ein echtes Viereck gelingt nur nach Gefühl | Von Straßenenden, Kreuzungen, Mauern und Ecken gehen gedachte Linien aus, an denen der Zeiger einrastet. Ein Viereck schließt sich so genau |
-| Containerlager haben nur zwei Reihen | 2 bis 14 Reihen, die Tiefe zieht man mit der Maus |
-| Feste Anlegeplätze, nur ein Kran je Schiff | Schiffe legen dort an, wo am Kai Platz ist. Mehrere Krane teilen sich ein Schiff. Zwei löschen es in 0,88 statt 1,45 Stunden |
-| Kaimauern nur gerade | bis zu 20 Punkte und 1.500 m Länge, auch kleine Vorsprünge und Nischen |
-
-**Hier wich der Code vom Konzept ab:** „Kai ohne feste Plätze“ ist seit 2026-12-27 entschieden. Die erste Fassung hatte trotzdem einen Liegeplatz je Kran und nannte das eine Vereinfachung. Das ist jetzt richtig gebaut. Noch nicht dabei sind Vorrang für Reedereien, reservierte Abschnitte und der Liegeplan zum Ansehen.
-
-### Was nach der zweiten Fassung folgt
-
-Leon hat sie am 2026-12-30 probiert. Sein Feedback steht im [Konzept](KONZEPT.md), Abschnitt 1. **Es gibt eine gemeinsame Ursache:** Im Code hängen Lager, Halde, Abstellplatz und Kran an einer geraden Straße, jeweils mit eigenen festen Abständen. Das Konzept sieht dagegen frei aufgezogene Teilflächen vor, deren Fahrwege von selbst entstehen. Die zweite Fassung hat das als Vereinfachung stehen lassen.
-
-| Was Leon erlebt hat | Ursache im Code |
-|---|---|
-| Kein Schiff legt an | Alles muss zugleich stimmen: 100 m gerade Kante, eine Straße 27 bis 52 m hinter der Kante mit 71 m freiem Stück, dazu Lager, Abstellplatz und Wege. Das meiste meldet das Spiel erst, wenn der Kran schon steht |
-| Halde und Straße passen nicht zusammen | Der Mobilkran braucht die Straße rund 32 m hinter der Kante, die Halde rund 88 m |
-| Lager mit nur zwei Reihen | Bis zu 14 gehen, aber für vier muss man die Maus rund 50 m von der Straße wegziehen. Das sagt niemand |
-| Abstellplatz nur in einer Reihe | Mehrere Reihen gibt es nur im fertigen Hafen, das Werkzeug dafür fehlt |
-| Wenige Krane | 72 m Abstand, weil jeder seine eigene Haltespur bekommt. Mit dem Schwenkbereich hat es nichts zu tun |
-| Kies nur über die Halde | Direkt in den Kipper ist nicht gebaut |
-
-**Warum es nicht auffiel:** Der automatische Bautest kennt alle Abstände schon. Er prüft, ob ein richtiger Bauplan funktioniert, aber nicht, ob jemand ohne Vorwissen darauf kommt.
-
-💬 **Vorschlag für die dritte Fassung** (Claude, 2026-12-30, noch nicht entschieden):
-
-1. **Das Terminal ist eine befahrbare Fläche.** Lager, Halde und Abstellplatz zieht man darin frei auf, in jeder Richtung und mit mehreren Reihen. Fahrwege entstehen von selbst und sind auf dem Boden zu sehen. Eine Straße braucht nur der Anschluss nach draußen, im Terminal ist sie freiwillig.
-2. **Straßen passen sich an, statt abzulehnen.** Nahe Kreuzungen wachsen zusammen, kurze Stücke sind erlaubt, das Straßenende ist schlicht. Abgelehnt wird nur, was wirklich nicht geht, zum Beispiel durch ein Gebäude oder Wasser.
-3. **Krane fahren am Kai entlang** zum Schiff. Man kauft so viele, wie nebeneinander passen. Vorher ist zu sehen, wie viele zugleich an einem Schiff arbeiten können.
-4. **Der Kai erklärt sich beim Ziehen:** Schiffsumriss an der Kante, dazu wie viele Schiffe passen und wie viele Meter bis zum nächsten fehlen.
-5. **Eine Liste zeigt den ganzen Weg der Ladung** vom Schiff bis zum Tor, von Anfang an, und was davon noch fehlt.
-6. **Fahrzeuge kauft man im Menü des Terminals.**
-7. **Kies geht auch direkt in den Kipper.** Die Halde wird zum Puffer, der das Schiff schneller macht. Bei Containern bleibt es vorerst beim Lager, weil ihre Lkw erst Stunden nach dem Schiff kommen.
-
-💬 **Woran es gemessen wird:** Jemand baut auf leerem Gelände ohne Anleitung einen Hafen, und das erste Schiff wird gelöscht.
+**Hier wich der Code vom Konzept ab:** „Kai ohne feste Plätze“ ist seit 2026-12-27 entschieden, die erste Fassung hatte trotzdem einen Liegeplatz je Kran. Noch nicht dabei sind Vorrang für Reedereien, reservierte Abschnitte und der Liegeplan zum Ansehen.
 
 ### Etappe 5 im Einzelnen
 
 - **Zwei Wege hinein:** leeres Gelände, auf dem alles selbst gebaut wird, oder der fertige Hafen zum Umbauen. Er besteht aus denselben Bauteilen, es gibt keinen Sonderfall mehr.
-- **Werkzeuge:** Straße (auch Kurve und Einbahn), Kaimauer, Terminal, Containerlager, Halde, Abstellplatz, Mobilkran, Greiferkran, Zugmaschine, Reach Stacker, Tor, Lichtmast, Laterne, Gebäude. Alles darf schräg stehen. Einrasten, Winkel und Raster lassen sich abschalten.
-- **Was von selbst entsteht:** Kreuzungen, Haltebuchten, Gassen für Reach Stacker, das Hafenbecken vor der Kaimauer.
-- **Hinweise:** Geht etwas nicht, steht der Grund am Zeiger. Oben links steht, was dem Hafen noch fehlt.
+- **Werkzeuge:** Straße (auch Kurve und Einbahn), Kaimauer, Terminal, Containerlager, Halde, Parkplatz, Mobilkran, Greiferkran, Tor, Lichtmast, Laterne, Gebäude. Alles darf schräg stehen. Einrasten, Winkel und Raster lassen sich abschalten.
+- **Was von selbst entsteht:** Fahrwege im Terminal, Kreuzungen, Haltebuchten, Gassen für Reach Stacker, das Hafenbecken vor der Kaimauer.
+- **Hinweise:** Geht etwas nicht, steht der Grund am Zeiger, wo möglich mit den Metern, die fehlen. Oben links steht der Weg der Ladung.
 - **Abriss:** Leeres verschwindet sofort, alles andere wird vorgemerkt, geleert und dann abgerissen. Es geht nichts verloren. Ein ganzes Terminal im Betrieb war nach 20 Stunden leer.
 - **Leons Entscheidungen sind umgesetzt:** Tore selbst setzen, alles Gebaute benennen, eigene Straßen bis zum Kartenrand als weitere Anschlüsse. Fehlendes Licht hat keine Folgen.
-- **Bedingungen aus dem Bauplan:** 3417 schlimme Formen abgelehnt, 405 gebaut, das Spiel lief weiter. Ein Eingriff im Betrieb dauert samt Bild höchstens 39 ms, erlaubt sind 100. Ist der Prozessor durch andere Programme fast voll ausgelastet, brauchen einzelne länger, gemessen bis 201 ms.
-- **Noch zu messen:** die Bildzeit auf einem freien Rechner. Unter Last sind beide Fassungen von Etappe 5 gleich schnell, die erste war so schnell wie Etappe 4.
+- **Bedingungen aus dem Bauplan:** In den Prüfungen erfüllt, am 2026-12-30 auf Leons Rechner. Kein Fahrzeug verschwindet, und die Ausgänge bleiben erreichbar: 48 Läufe mit wilden Umbauten über je einen Tag. Schlimme Formen bringen das Spiel nicht aus dem Tritt: 3.946 Versuche, 566 davon gebaut, der Rest mit einem Grund abgelehnt. Ein Eingriff im laufenden Betrieb rechnet im Mittel 17 ms und höchstens 47 ms, die Grenze ist 100 ms. Ein Spieltag rechnet meist um 170 ms, einzelne Messungen bis 192 ms, die Grenze ist 200 ms.
+- **Bildzeit bei 2560 × 1440:** im Mittel 3,5 ms, langsamstes Prozent 7,9 ms, Tag und Nacht fast gleich. Die Grenzen sind 6 und 12 ms. Ein schwächerer Rechner ist noch nicht geprüft.
 
 **Vereinfacht, damit es für die Frage nach dem Bauen reicht:**
 
-- Mobilkrane stehen mindestens 72 m auseinander, weil jeder eine Haltespur unter sich braucht. An ein 100-m-Schiff passen damit zwei. Sie bleiben an ihrer Stelle und fahren nicht am Kai entlang.
+- Krane bleiben auf ihrem Stück gerader Kante, um Ecken fahren sie nicht.
 - Schiffe liegen nur an einem geraden Stück ab 100 m, nicht um eine Ecke herum.
 - Je Gasse höchstens zwei Reach Stacker, zwei erst ab 100 m Länge.
 - In einem tiefen Lager kann oft nur einer zugleich tragen, das reicht für etwa zwei Krane. Für mehr braucht es ein zweites Lager.
-- Lager, Halde und Abstellplatz liegen immer an einer geraden Straße. Das Konzept sieht frei aufgezogene Teilflächen vor, deren Stellplätze und Fahrgassen sich selbst einrichten. 💬 Ob das nötig ist, zeigt sich beim Probieren.
+- Am Rand der Karte kommt an manche Kaimauer kein Schiff, weil der Platz zum Eindrehen fehlt. Das steht beim Ziehen da.
 - Bauen kostet nichts, Preise kommen in Etappe 7.
-- Ein zu kleiner Hafen staut sich. Schiffe kommen nach festem Plan, je Kran einer.
+- Ein zu kleiner Hafen staut sich. Schiffe kommen nach festem Plan.
 - Spielstände aus früheren Fassungen passen nicht mehr.
 
 ### Etappe 4 im Einzelnen
@@ -103,7 +88,7 @@ Leon hat sie am 2026-12-30 probiert. Sein Feedback steht im [Konzept](KONZEPT.md
 - **Die Halde ist eine Form, kein Zähler:** Sie wächst dort, wo der Greifer öffnet, rutscht bei mehr als 40° nach und wird vom Radlader angeschnitten.
 - **Ist die Bedingung „kein neuer Baustein“ erfüllt?** Ja, die 15 Bausteine aus dem [Fundament](FUNDAMENT.md) reichen. Im Code war die Demo aber zu eng gebaut. Fahrpläne, Liegeplätze, Krane und Fahrzeugarten hängen jetzt an der Ware statt fest an Containern. Neu geschrieben sind Lieferung, Halde und Radlader.
 - **Zahlen aus dem Research:** Dichte und Schüttwinkel (R03), Größe des Radladers (R19). Fahrplan, Menge je Schiff und Abstand der Kipper sind Annahmen für die Demo.
-- **Weggelassen:** Umladen direkt vom Schiff in den Lkw, das die Probereise im Fundament nennt. Kies geht immer über die Halde. Staub, Regen und eine Waage gibt es auch nicht.
+- **Weggelassen:** Staub, Regen und eine Waage. Umladen direkt vom Schiff in den Kipper kam mit Etappe 5 dazu.
 
 ## Was dabei herauskam
 
@@ -122,6 +107,11 @@ Erkenntnisse, die auch für Konzept und Research zählen:
 
 - **Tiefe Lager können sich selbst zustellen.** Mit mehreren Gassen versperrten Reach Stacker einander so den Weg, dass nichts mehr ging und sich 81 Fahrzeuge stauten. Jetzt sucht das Spiel dann wie bei einem Schiebepuzzle die kürzeste Folge von Zügen, und nur dieses Lager hält kurz an. In echt nimmt man für tiefe Blöcke deshalb Portalkrane oder Portalstapler. 💬 Das spricht dafür, dass tiefe Lager später an ein anderes Lagersystem gebunden sind.
 - **Was besprochen ist, muss beim Bauen nachgeschlagen werden.** Der feste Liegeplatz je Kran stand gegen eine Entscheidung im Konzept und fiel erst Leon auf.
+
+- **Ein Test mit Vorwissen prüft das Falsche.** Der alte Bautest kannte alle Abstände, war immer grün, und trotzdem kam bei Leon kein Hafen zustande. Seitdem baut ein zweiter ohne Vorwissen.
+- **Das Spiel darf keine Lage annehmen, die später im Weg ist.** Ein Lager passte oft genau, nahm aber den Kranen den Fahrweg oder ließ keinen Weg nach draußen. Jetzt probiert das Spiel vor dem Klick mehrere Lagen durch und nimmt eine, mit der der Hafen noch funktioniert.
+- **Bis zum ersten Schiff zu prüfen reicht nicht.** Ein ganz normaler Hafen lief einen Tag lang gut und stand danach still: Eine Zugmaschine wartete an der Straße nach draußen und musste zum Wenden durch die Schlange vor dem Tor. Gefunden hat das erst der Test, der ein volles Lager abreißt. Jetzt laufen alle Testhäfen länger.
+- **Stau entsteht oft beim Warten, nicht beim Fahren.** Wer auf eine besetzte Haltebucht wartet, darf weder eine Kreuzung noch den Weg eines Reach Stackers versperren. In einem sehr verbauten Hafen kann trotzdem einmal ein Stau bleiben, den nur ein Umbau löst.
 
 ## Offen für den Projektchat
 

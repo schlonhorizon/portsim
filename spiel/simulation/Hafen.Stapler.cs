@@ -497,7 +497,7 @@ public sealed partial class Hafen
     {
         if (s.Phase != Staplerphase.Bereit) s._arbeit++;
         s._ms += Uhr.TaktMs;
-        if (s.Phase == Staplerphase.Wechsel) { FahreWechsel(s); return; }
+        if (s.Phase == Staplerphase.Wechsel) { FahreWechsel(s, takt); return; }
         if (s._ms < s._dauer) return;
         switch (s.Phase)
         {
@@ -579,7 +579,7 @@ public sealed partial class Hafen
     }
 
     /// <summary>Fahrt durch den Quergang. Vor jeder Lagerstraße hält er, bis sie für ihn frei ist. Danach warten die anderen auf ihn.</summary>
-    private void FahreWechsel(Stapler s)
+    private void FahreWechsel(Stapler s, long takt)
     {
         var weg = s._weg ?? BereiteWechsel(s);
         int gx = _plan.Gaenge[s._gang].X, halt = weg.Laenge;
@@ -592,6 +592,7 @@ public sealed partial class Hafen
             {
                 if (Verkehr.Sperre(quer.Stellen, Querbreite, s._nr) is not { } grund) continue;
                 (s._grund, s._wartetAuf) = ((int)grund.Grund, grund.Wer);
+                if (takt % 20 == 0 && grund.Wer > 0) Verkehr.MachPlatz(grund.Wer, takt);
             }
             halt = Math.Min(halt, vor);
         }

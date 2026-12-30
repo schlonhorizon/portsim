@@ -11,19 +11,19 @@ public sealed partial class Hafenplan
 {
     // Maße, die für alle Häfen gelten, in mm
     public const int Strassenhalb = 4_300, Einbahnhalb = 2_600;
-    private const int Knotenfang = 500, Randverlaengerung = 800_000, Wendekreis = 11_500, EngsterBogen = 20_000;
-    private const long SpitzesterWinkel = 766_044;                       // Kosinus von 40 Grad
+    private const int Knotenfang = 500, Randverlaengerung = 800_000, EngsterBogen = 15_000, KuerzesteStrasse = 10_000;
+    private const long SpitzesterWinkel = 965_926;                       // Kosinus von 15 Grad
     private const int Buchtabstand = 40_000, Schraeg = 18_000, Stand = 17_000, Buchtlaenge = 2 * Schraeg + Stand, Kranstand = 35_000, Kranplaetze = 2;
     private const int Anlauf = 3_000;                                    // so weit liegt der Anfang einer Bucht noch ganz auf der Straße
     private const int Haldenabstand = 28_000, Haldenbuchten = 36_000, LaderAbstand = 7_500; // Mitte des Radladers bis zur Mitte des Kippers, wenn er ihn belädt
     public const int Abstelllaenge = 18_000;                            // je Zugmaschine auf einem langen Abstellplatz
-    public const int KranVomKai = 14_000, LiegeplatzVomKai = 9_000, Kranabstand = 72_000, Greiferabstand = 40_000, KranVomEnde = 10_000;
+    public const int KranVomKai = 14_000, LiegeplatzVomKai = 9_000, KranVomEnde = 10_000;
     public const int Kranreich = 40_000;                                 // so weit am Kai entlang nach beiden Seiten kommt er noch an die Ladung
     internal const int Fahrlinie = 61_000;                               // so weit neben dem Liegeplatz fahren die Schiffe
     private const int Schiffsbogen = 200_000;
     public const int Greifweite = 46_000;
     private const int Gangabstand = 10_600, Ganghalb = 6_400, Gangweite = 60_000, Querbreite = 4_000;
-    public const int KleinstesLager = 7, MeisteEcken = 20;
+    public const int KleinstesLager = 5, MeisteEcken = 20;
     private const int KuerzestesStueck = 10_000;
     private const int Lagergang = Gangabstand + 400 + Ganghalb, ZweiGaenge = 130_000; // Platz für den Quergang am Ende eines tiefen Lagers. Ab dieser Länge gibt es an beiden Enden einen
     private const int Durchfahrt = -2;                                   // Nummer von Grundflächen, auf denen Reach Stacker fahren, aber nichts gebaut wird
@@ -40,13 +40,12 @@ public sealed partial class Hafenplan
 
     public static Hafenplan Baue(Vorgaben v, Karte karte, IReadOnlyList<Bauwerk> werke) => new Planer(v, karte, werke).Baue();
 
-    private sealed class Planer(Vorgaben v, Karte karte, IReadOnlyList<Bauwerk> werke)
+    private sealed partial class Planer(Vorgaben v, Karte karte, IReadOnlyList<Bauwerk> werke)
     {
         private readonly List<Koerper> _koerper = [];
         private readonly List<Liegekante> _kanten = [];
         private readonly List<Kaiplatz> _kais = [];
         private readonly List<Terminalplatz> _terminals = [];
-        private readonly List<(int X, int Y)> _wenden = []; // Enden von Sackgassen
         private Netz _netz = null!;
         private Gelaende _boden = null!;
 
@@ -66,22 +65,26 @@ public sealed partial class Hafenplan
             Strassen();
             var halden = new List<Haldenplatz>();
             foreach (var w in werke) if (w.Art == Werkart.Halde) halden.Add(Halde(w));
-            var krane = Krane(halden);
             var abstell = new List<Abstellplatz>();
             foreach (var w in werke)
                 if (w.Art == Werkart.Abstellplatz) abstell.Add(Reihe(w));
                 else if (w.Art == Werkart.Stellplaetze) Quer(w, abstell);
+                else if (w.Art == Werkart.Parkplatz) Parken(w, abstell);
             var bloecke = new List<Block>();
             foreach (var w in werke) if (w.Art == Werkart.Containerlager) Lager(w, bloecke);
             foreach (var w in werke)
             {
                 if (w.Art is not (Werkart.Licht or Werkart.Gebaeude)) continue;
-                var p = w.Punkt(0);
-                AufLand(p, w.Nr);
-                var (hx, hy) = w.Art == Werkart.Gebaeude ? (17_300, 5_800) : w.Laterne ? (400, 400) : (700, 700);
-                Stelle(new Koerper(w.Nr, w.Art, Geometrie.Rechteck(Achse.Osten, p.X - hx, p.Y - hy, p.X + hx, p.Y + hy)));
+                AufLand(w.Punkt(0), w.Nr);
+                Stelle(new Koerper(w.Nr, w.Art, Grundflaeche(w)));
             }
             Ueberlappung();
+            Streifenfrei();
+            Bahnen();
+            Standplaetze(halden);
+            var krane = Krane();
+            var ohneSchiff = OhneAnlauf();
+            Wartebuchten(abstell);
 
             var zu = new List<int>();
             var raus = new List<int>();
@@ -100,19 +103,12 @@ public sealed partial class Hafenplan
                 if (w.Art == Werkart.Zugmaschine) zug.Add(new Geraet(w.Nr, w.Name, TerminalAn(w.Punkt(0)), w.Punkt(0), -1, w.Abriss));
                 if (w.Art == Werkart.Stapler) stapler.Add(new Geraet(w.Nr, w.Name, TerminalAn(w.Punkt(0)), w.Punkt(0), BlockAn(bloecke, w.Punkt(0)), w.Abriss));
             }
-            // Jede Zugmaschine braucht einen Platz, an dem sie niemandem im Weg steht
-            for (int t = 0; t < _terminals.Count; t++)
-            {
-                int platz = 0;
-                foreach (var a in abstell) if (a.Terminal == t && !a.Abriss) platz += a.Plaetze;
-                foreach (var z in zug) if (z.Terminal == t && !z.Abriss && --platz < 0) throw new Baufehler($"In {_terminals[t].Name} gibt es nicht genug Abstellplätze für die Zugmaschinen.", z.Werk);
-            }
             foreach (var z in zug) if (z.Terminal < 0) throw new Baufehler("Eine Zugmaschine gehört in ein Terminal.", z.Werk);
             Gassen(bloecke);
             var gaenge = Quergaenge(bloecke, out var verbindungen);
             return new Hafenplan
             {
-                Vorgaben = v, Werke = [.. werke], Hoehen = _boden.Hoehen, Netz = _netz, Kais = [.. _kais], Terminals = [.. _terminals], Bloecke = [.. bloecke], Halden = [.. halden], Krane = [.. krane], Kanten = [.. _kanten],
+                Vorgaben = v, Werke = [.. werke], Hoehen = _boden.Hoehen, Netz = _netz, Kais = [.. _kais], OhneAnlauf = ohneSchiff, Terminals = [.. _terminals], Bloecke = [.. bloecke], Halden = [.. halden], Krane = [.. krane], Kanten = [.. _kanten], Bahnen = [.. _bahnen], Staende = [.. _staende],
                 Abstellplaetze = [.. abstell], Tore = [.. tore], Stapler = [.. stapler], Zugmaschinen = [.. zug], Gaenge = [.. gaenge], _verbindungen = verbindungen, Koerper = _koerper, Zufahrten = [.. zu], Ausfahrten = [.. raus],
             };
         }
@@ -225,8 +221,15 @@ public sealed partial class Hafenplan
 
         private void Strassen()
         {
-            var linien = new List<(Bauwerk Werk, Linie Mitte, bool RandVon, bool RandBis)>();
+            var linien = new List<(Bauwerk Werk, Linie Mitte, bool RandVon, bool RandBis, int Weg)>();
             foreach (var w in werke) if (w.Art == Werkart.Strasse) linien.Add(Mittellinie(w));
+            KuerzeAmKai(linien);
+            SammleFlaechen();
+            KuerzeVorFlaechen(linien);
+            SammleStrassen(linien);
+            var wege = new List<(Bauwerk Werk, Linie Mitte, bool RandVon, bool RandBis, int Weg)>();
+            for (int t = 0; t < _terminals.Count; t++) Fahrwege(t, linien, wege);
+            linien.AddRange(wege);
 
             // Kreuzungen entstehen, wo eine Straße endet und wo sich zwei schneiden
             var knoten = new List<Knoten>();
@@ -253,9 +256,12 @@ public sealed partial class Hafenplan
                 }
 
             var strassen = new List<Strasse>();
+            var stellen = new List<(int Stelle, int Knoten)>[linien.Count];
+            var gleich = new int[knoten.Count]; // Fallen zwei Kreuzungen auf einer Straße zusammen, sind sie überall dieselbe. Sonst hinge ein Weg an der einen, der nächste an der anderen
+            for (int i = 0; i < gleich.Length; i++) gleich[i] = i;
             for (int i = 0; i < linien.Count; i++)
             {
-                var (w, mitte, _, _) = linien[i];
+                var mitte = linien[i].Mitte;
                 var schnitte = new List<(int Stelle, int Knoten)>();
                 for (int k = 0; k < knoten.Count; k++)
                 {
@@ -265,24 +271,35 @@ public sealed partial class Hafenplan
                     if (weit <= Knotenfang + 100) schnitte.Add((stelle < Knotenfang + 100 ? 0 : stelle > mitte.Laenge - Knotenfang - 100 ? mitte.Laenge : stelle, k));
                 }
                 schnitte.Sort(static (a, b) => a.Stelle != b.Stelle ? a.Stelle.CompareTo(b.Stelle) : a.Knoten.CompareTo(b.Knoten));
+                stellen[i] = schnitte;
+                for (int k = 0; k + 1 < schnitte.Count; k++)
+                {
+                    if (schnitte[k + 1].Stelle - schnitte[k].Stelle >= 100) continue;
+                    int a = Math.Min(gleich[schnitte[k].Knoten], gleich[schnitte[k + 1].Knoten]), b = Math.Max(gleich[schnitte[k].Knoten], gleich[schnitte[k + 1].Knoten]);
+                    if (a != b) for (int g = 0; g < gleich.Length; g++) if (gleich[g] == b) gleich[g] = a;
+                }
+            }
+            for (int i = 0; i < linien.Count; i++)
+            {
+                var (w, mitte, _, _, weg) = linien[i];
+                var schnitte = stellen[i];
                 for (int k = 0; k + 1 < schnitte.Count; k++)
                 {
                     var ((s0, von), (s1, nach)) = (schnitte[k], schnitte[k + 1]);
-                    if (s1 - s0 < 2 * Netz.Kreuzungsradius) throw new Baufehler("Zwei Kreuzungen liegen zu nah beieinander.", w.Nr);
-                    strassen.Add(new Strasse(von, nach, !w.Einbahn, w.Tempo, w.Rang, w.Nr, w.Kurve ? Zwischen(mitte, s0, s1, knoten[von], knoten[nach]) : null, w.Abriss, s0));
+                    if (s1 - s0 < 100) continue;
+                    (von, nach) = (gleich[von], gleich[nach]);
+                    if (von == nach) continue;
+                    strassen.Add(new Strasse(von, nach, !w.Einbahn, w.Tempo, w.Rang, w.Nr, w.Kurve ? Zwischen(mitte, s0, s1, knoten[von], knoten[nach]) : null, w.Abriss, s0 + _gekuerzt.GetValueOrDefault(w.Nr), weg));
                 }
             }
             Winkel(knoten, strassen);
+            Schleifen(knoten, strassen);
             _netz = new Netz(knoten, strassen);
 
-            var grad = new int[knoten.Count];
-            foreach (var s in strassen) (grad[s.Von], grad[s.Nach]) = (grad[s.Von] + 1, grad[s.Nach] + 1);
             for (int i = 0; i < strassen.Count; i++)
             {
                 var s = strassen[i];
                 foreach (var ecken in Streifen(s, 0, 0)) Stelle(new Koerper(s.Werk, Werkart.Strasse, ecken, i));
-                foreach (int k in new[] { s.Von, s.Nach })
-                    if (grad[k] == 1 && !knoten[k].Rand && s.Beide) { _wenden.Add((knoten[k].X, knoten[k].Y)); Stelle(new Koerper(s.Werk, Werkart.Strasse, Kreis(knoten[k].X, knoten[k].Y, Wendekreis), i)); }
                 if (werke.Count > 0 && !Fest(s.Werk)) Trocken(s);
             }
             // Straßen, die sich nicht treffen, brauchen Abstand
@@ -292,13 +309,14 @@ public sealed partial class Hafenplan
                 for (int k = 0; k < i; k++)
                 {
                     var (s, t) = (strassen[i], strassen[k]);
-                    if (s.Werk == t.Werk) continue;
-                    if (!Nahe(felder[i], felder[k])) continue;
-                    bool Teilt(int n) => n == t.Von || n == t.Nach;
-                    bool Teilt2(int n) => n == s.Von || n == s.Nach;
-                    foreach (var a in Streifen(s, Teilt(s.Von) ? Netz.Kreuzungsradius : 0, Teilt(s.Nach) ? Netz.Kreuzungsradius : 0))
-                        foreach (var b in Streifen(t, Teilt2(t.Von) ? Netz.Kreuzungsradius : 0, Teilt2(t.Nach) ? Netz.Kreuzungsradius : 0))
-                            if (Geometrie.Stoesst(a, b)) throw new Baufehler($"Die Straße liegt zu nah an {Name(Math.Min(s.Werk, t.Werk))}.", Math.Min(s.Werk, t.Werk));
+                    if (s.Werk == t.Werk || !Nahe(felder[i], felder[k])) continue;
+                    // An einer gemeinsamen Kreuzung liegen die Fahrbahnen immer ein Stück aufeinander
+                    int sv = _netz.Gruppe(s.Von), sn = _netz.Gruppe(s.Nach), tv = _netz.Gruppe(t.Von), tn = _netz.Gruppe(t.Nach);
+                    if ((_netz.Innen(i) && (sv == tv || sv == tn)) || (_netz.Innen(k) && (tv == sv || tv == sn))) continue;
+                    var (hs, ht) = (_netz.Halteabstand(i), _netz.Halteabstand(k));
+                    foreach (var a in Streifen(s, sv == tv || sv == tn ? hs.Von : 0, sn == tv || sn == tn ? hs.Nach : 0))
+                        foreach (var b in Streifen(t, tv == sv || tv == sn ? ht.Von : 0, tn == sv || tn == sn ? ht.Nach : 0))
+                            if (Geometrie.Stoesst(a, b)) throw new Baufehler($"Hier verläuft schon {Name(Math.Min(s.Werk, t.Werk))}.", Math.Min(s.Werk, t.Werk));
                 }
         }
 
@@ -327,10 +345,10 @@ public sealed partial class Hafenplan
             return r;
         }
 
-        private (Bauwerk, Linie, bool, bool) Mittellinie(Bauwerk w)
+        private (Bauwerk, Linie, bool, bool, int) Mittellinie(Bauwerk w)
         {
             var (a, b) = (w.Punkt(0), w.Punkt(1));
-            if (Linie.Abstand(a.X, a.Y, b.X, b.Y) < 2 * Netz.Kreuzungsradius + Netz.KuerzesteStrecke) throw new Baufehler($"Eine Straße ist mindestens {(2 * Netz.Kreuzungsradius + Netz.KuerzesteStrecke) / 1000} m lang.", w.Nr);
+            if (Linie.Abstand(a.X, a.Y, b.X, b.Y) < KuerzesteStrasse) throw new Baufehler($"Eine Straße ist mindestens {KuerzesteStrasse / 1000} m lang.", w.Nr);
             var punkte = new List<(int X, int Y)>();
             if (w.Kurve)
             {
@@ -347,7 +365,7 @@ public sealed partial class Hafenplan
             // Am Kartenrand führt sie noch ein Stück weiter, damit Lkw nicht vor der Kamera auftauchen
             if (!w.Fest && randVon) punkte.Insert(0, Hinaus(punkte[0], punkte[1], w.Nr));
             if (!w.Fest && randBis) punkte.Add(Hinaus(punkte[^1], punkte[^2], w.Nr));
-            return (w, new Linie(punkte), randVon, randBis);
+            return (w, new Linie(punkte), randVon, randBis, 0);
         }
 
         private bool AmRand((int X, int Y) p) => p.X <= 100 || p.Y <= 100 || p.X >= karte.Groesse - 100 || p.Y >= karte.Groesse - 100;
@@ -374,20 +392,42 @@ public sealed partial class Hafenplan
             return new Linie(p);
         }
 
+        /// <summary>Endet ein Fahrweg blind, wird dort auf der Fläche gewendet, wenn sie frei ist.</summary>
+        private void Schleifen(List<Knoten> knoten, List<Strasse> strassen)
+        {
+            var grad = new int[knoten.Count];
+            foreach (var s in strassen) (grad[s.Von], grad[s.Nach]) = (grad[s.Von] + 1, grad[s.Nach] + 1);
+            for (int i = 0; i < strassen.Count; i++)
+            {
+                var s = strassen[i];
+                if (s.Fahrweg == 0) continue;
+                int wo = 0;
+                foreach (int k in new[] { s.Von, s.Nach })
+                {
+                    if (grad[k] != 1) continue;
+                    var (x, y) = (knoten[k].X, knoten[k].Y);
+                    if (!_schleifen.Exists(p => Linie.Abstand(p.X, p.Y, x, y) < Knotenfang)) continue;
+                    wo |= k == s.Von ? 1 : 2;
+                    Stelle(new Koerper(s.Werk, Werkart.Strasse, Schleifenplatz(x, y), i));
+                }
+                strassen[i] = s with { Schleife = wo };
+            }
+        }
+
         private void Winkel(List<Knoten> knoten, List<Strasse> strassen)
         {
             var arme = new List<(Achse Richtung, int Werk)>[knoten.Count];
             for (int i = 0; i < arme.Length; i++) arme[i] = [];
             foreach (var s in strassen)
             {
-                (int X, int Y) a = (knoten[s.Von].X, knoten[s.Von].Y), b = (knoten[s.Nach].X, knoten[s.Nach].Y);
-                arme[s.Von].Add((Achse.Von(a, s.Mitte?.Ort(Netz.Kreuzungsradius) ?? b), s.Werk));
-                arme[s.Nach].Add((Achse.Von(b, s.Mitte?.Ort(s.Mitte.Laenge - Netz.Kreuzungsradius) ?? a), s.Werk));
+                var (von, nach) = Netz.Richtungen(knoten, s);
+                arme[s.Von].Add((von, s.Werk));
+                arme[s.Nach].Add((nach, s.Werk));
             }
             foreach (var a in arme)
                 for (int i = 0; i < a.Count; i++)
                     for (int k = 0; k < i; k++)
-                        if (a[i].Richtung.Gleich(a[k].Richtung) > SpitzesterWinkel) throw new Baufehler("Der Winkel ist zu spitz. Straßen treffen sich mit mindestens 40°.", Math.Min(a[i].Werk, a[k].Werk));
+                        if (a[i].Richtung.Gleich(a[k].Richtung) > SpitzesterWinkel) throw new Baufehler("Die beiden Straßen liegen hier fast aufeinander.", Math.Min(a[i].Werk, a[k].Werk));
         }
 
         /// <summary>Die Fahrbahn als Rechtecke, je gerades Stück eines, an den Enden um so viel gekürzt.</summary>
@@ -404,12 +444,6 @@ public sealed partial class Hafenplan
                 teile.Add([r.Ab(a, 0, -halb), r.Ab(b, 0, -halb), r.Ab(b, 0, halb), r.Ab(a, 0, halb)]);
             }
             return teile;
-        }
-
-        private static (int X, int Y)[] Kreis(int x, int y, int r)
-        {
-            int k = r * 414 / 1000;
-            return [(x + r, y - k), (x + r, y + k), (x + k, y + r), (x - k, y + r), (x - r, y + k), (x - r, y - k), (x - k, y - r), (x + k, y - r)];
         }
 
         private void Trocken(Strasse s)
@@ -471,37 +505,32 @@ public sealed partial class Hafenplan
         private void Lager(Bauwerk w, List<Block> bloecke)
         {
             var (a, b) = (w.Punkt(0), w.Punkt(1));
+            var (achse, x0, laenge, buchten, links0, rechts0, zahl, vorlauf, schraeg, abstand) = Mass(w);
             var (spur, links) = SpurNeben(a, b, w.Seite, w.Nr);
-            if (w.Lagen is < 1 or > 5) throw new Baufehler("Container stehen in 1 bis 5 Lagen.", w.Nr);
-            if (w.Reihen is < 2 or > Block.MeisteReihen || w.Reihen % 2 != 0) throw new Baufehler($"Ein Containerlager hat 2 bis {Block.MeisteReihen} Reihen, immer zwei zusammen.", w.Nr);
-            var achse = w.Zahlen.Length > 8 ? new Achse(w.Zahlen[7], w.Zahlen[8]) : Achse.Von(a, b).Nordost;
-            int x0 = Math.Min(achse.Hier(a).X, achse.Hier(b).X), laenge = Math.Abs(achse.Hier(a).X - achse.Hier(b).X), buchten = (laenge + 50) / Block.Buchtbreite;
-            if (buchten < KleinstesLager) throw new Baufehler($"Ein Containerlager ist mindestens {(KleinstesLager * Block.Buchtbreite + 999) / 1000} m lang.", w.Nr);
-            int teile = w.Reihen / 2, links0 = 0, rechts0 = 0; // Platz für die Quergänge an den Enden
-            if (teile > 1)
-            {
-                rechts0 = Lagergang;
-                if (laenge >= ZweiGaenge) links0 = Lagergang;
-            }
-            buchten = Buchten(laenge, w.Reihen);
-            laenge = buchten * Block.Buchtbreite + links0 + rechts0;
+            int teile = w.Reihen / 2;
             int seite = Achse.Von(a, b).Gleich(achse) > 0 ? w.Seite : -w.Seite;
             var mitte = achse.Welt(x0 + laenge / 2, achse.Hier(a).Y);
             int fahrspur = achse.Hier(spur.Linie.Ort(Math.Clamp(StelleBei(spur, mitte), 0, spur.Laenge))).Y + seite * Netz.Seitenabstand;
             // Die Haltebuchten beginnen in Fahrtrichtung kurz vor dem Block
             var (e0, e1) = (StelleBei(spur, achse.Welt(x0, fahrspur)), StelleBei(spur, achse.Welt(x0 + laenge, fahrspur)));
-            int erster = Math.Max(0, Math.Min(e0, e1) - 6_000), zahl = (laenge + 6_600 - Buchtlaenge) / Buchtabstand + 1;
-            while (zahl > 0 && erster + (zahl - 1) * Buchtabstand + Buchtlaenge > spur.Laenge) zahl--;
+            int erster = Math.Max(0, Math.Min(e0, e1) - vorlauf), gewollt = zahl;
+            while (zahl > 0 && erster + (zahl - 1) * abstand + 2 * schraeg + Stand > spur.Laenge - Netz.Auslauf) zahl--;
+            if (zahl < 2)
+            {
+                (schraeg, abstand, zahl) = (KnappSchraeg, KnappAbstand, gewollt);
+                erster = Math.Clamp(spur.Laenge - Netz.Auslauf - abstand - 2 * schraeg - Stand, 0, erster);
+                while (zahl > 0 && erster + (zahl - 1) * abstand + 2 * schraeg + Stand > spur.Laenge - Netz.Auslauf) zahl--;
+            }
             if (zahl < 2) throw new Baufehler("Zwischen den Kreuzungen ist kein Platz für zwei Haltebuchten.", w.Nr);
             if (Math.Min(e0, e1) < -Netz.Kreuzungsradius + 8_000 || Math.Max(e0, e1) > spur.Laenge + Netz.Kreuzungsradius - 8_000) throw new Baufehler("Das Lager reicht über die Kreuzung hinaus.", w.Nr);
             var halt = new int[zahl];
-            for (int i = 0; i < zahl; i++) halt[i] = _netz.Bucht(spur, erster + i * Buchtabstand, links, Stand, 1, v.Haltetempo, w.Nr, i).Id;
+            for (int i = 0; i < zahl; i++) halt[i] = _netz.Bucht(spur, erster + i * abstand, links, Stand, 1, v.Haltetempo, w.Nr, i, schraeg).Id;
             int innen = fahrspur - seite * (Netz.Seitenabstand - NebenInnen), aussen = fahrspur + seite * Lagertiefe(w.Reihen), b0 = x0 + links0, b1 = b0 + buchten * Block.Buchtbreite;
             var ecken = Geometrie.Rechteck(achse, x0, Math.Min(innen, aussen), x0 + laenge, Math.Max(innen, aussen));
             Stelle(new Koerper(w.Nr, w.Art, Geometrie.Rechteck(achse, b0, Math.Min(innen, aussen), b1, Math.Max(innen, aussen))));
             if (links0 > 0) Stelle(new Koerper(w.Nr, w.Art, Geometrie.Rechteck(achse, x0, Math.Min(innen, aussen), b0, Math.Max(innen, aussen)), Durchfahrt));
             if (rechts0 > 0) Stelle(new Koerper(w.Nr, w.Art, Geometrie.Rechteck(achse, b1, Math.Min(innen, aussen), b1 + rechts0, Math.Max(innen, aussen)), Durchfahrt));
-            Stelle(new Koerper(w.Nr, w.Art, Neben(spur, erster + Anlauf, erster + (zahl - 1) * Buchtabstand + Buchtlaenge - Anlauf, links, NebenInnen, NebenAussen)));
+            Stelle(new Koerper(w.Nr, w.Art, Neben(spur, erster + Anlauf, erster + (zahl - 1) * abstand + 2 * schraeg + Stand - Anlauf, links, NebenInnen, NebenAussen)));
             int terminal = GanzIn(ecken, w.Nr, "Das Containerlager"), vorn = bloecke.Count;
             for (int t = 0; t < teile; t++)
             {
@@ -522,7 +551,7 @@ public sealed partial class Hafenplan
             int x0 = Math.Min(achse.Hier(a).X, achse.Hier(b).X), strasseY = achse.Hier(spur.Linie.Ort(Math.Clamp(StelleBei(spur, a), 0, spur.Laenge))).Y, y1 = strasseY - Haldenabstand, y0 = y1 - tiefe;
             var (e0, e1) = (StelleBei(spur, achse.Welt(x0, strasseY)), StelleBei(spur, achse.Welt(x0 + laenge, strasseY)));
             int erster = Math.Max(0, Math.Min(e0, e1) + 8_000), zahl = Math.Clamp(laenge / Haldenbuchten, 1, 4);
-            while (zahl > 0 && erster + (zahl - 1) * Haldenbuchten + Buchtlaenge > spur.Laenge) zahl--;
+            while (zahl > 0 && erster + (zahl - 1) * Haldenbuchten + Buchtlaenge > spur.Laenge - Netz.Auslauf) zahl--;
             if (zahl < 1) throw new Baufehler("Zwischen den Kreuzungen ist kein Platz für eine Haltebucht.", w.Nr);
             var halt = new int[zahl];
             for (int i = 0; i < zahl; i++) halt[i] = _netz.Bucht(spur, erster + i * Haldenbuchten, links, Stand, 1, v.Haltetempo, w.Nr, i).Id;
@@ -568,6 +597,31 @@ public sealed partial class Hafenplan
                 var r = Achse.Von(p, q);
                 int l = Linie.Abstand(p.X, p.Y, q.X, q.Y);
                 Stelle(new Koerper(w.Nr, w.Art, [r.Ab(p, 4_400, -1_900), r.Ab(p, l - 4_400, -1_900), r.Ab(p, l - 4_400, 1_900), r.Ab(p, 4_400, 1_900)]));
+            }
+        }
+
+        /// <summary>Ein Parkplatz mit einer oder mehreren Reihen. Eingebogen wird vom Fahrweg vor der Reihe, hinaus geht es auf den dahinter.</summary>
+        private void Parken(Bauwerk w, List<Abstellplatz> plaetze)
+        {
+            if (w.Parkplaetze is < 1 or > 40 || w.Parkreihen is < 1 or > 6) throw new Baufehler("Ein Parkplatz hat 1 bis 40 Plätze in jeder von höchstens 6 Reihen.", w.Nr);
+            var achse = Achse.Von(w.Punkt(0), w.Punkt(1));
+            if (w.Seite < 0) achse = achse.Umgekehrt;
+            var (y, x0) = (achse.Hier(w.Punkt(0)).Y, Math.Min(achse.Hier(w.Punkt(0)).X, achse.Hier(w.Punkt(1)).X));
+            int breit = w.Parkplaetze * Parkbreite;
+            for (int i = 0; i < w.Parkreihen; i++)
+            {
+                var ecken = Parkflaeche(w, i);
+                int t = GanzIn(ecken, w.Nr, "Der Parkplatz");
+                Stelle(new Koerper(w.Nr, w.Art, ecken));
+                int davor = y + i * Parkreihe, dahinter = davor + Parkreihe;
+                var (von, _) = SpurNeben(achse.Welt(x0, davor), achse.Welt(x0 + breit, davor), 1, w.Nr);
+                var (nach, _) = SpurNeben(achse.Welt(x0, dahinter), achse.Welt(x0 + breit, dahinter), -1, w.Nr);
+                for (int n = 0; n < w.Parkplaetze; n++)
+                {
+                    int x = x0 + n * Parkbreite + Parkbreite / 2;
+                    int nr = _netz.Stellplatz(von, StelleBei(von, achse.Welt(x, davor)) - Parkradius, nach, StelleBei(nach, achse.Welt(x, dahinter)) + Parkradius, Parkradius, v.Abstelltempo, w.Nr, i * 100 + n).Id;
+                    plaetze.Add(new Abstellplatz(w.Nr, t, nr, 1, w.Abriss));
+                }
             }
         }
 
@@ -627,76 +681,16 @@ public sealed partial class Hafenplan
                 {
                     var (a, b) = (_koerper[i], _koerper[k]);
                     if (a.Werk == b.Werk || (a.Art == Werkart.Strasse && b.Art == Werkart.Strasse && !Wende(a) && !Wende(b)) || !a.Stoesst(b)) continue;
+                    if (Fahrweg(a) || Fahrweg(b)) throw new Baufehler("Hier verläuft ein Fahrweg.", Math.Min(a.Werk, b.Werk));
                     var im = a.Werk > b.Werk ? b : a; // im Weg steht, was älter ist
                     throw new Baufehler($"Hier ist schon {Name(im.Werk)}.", im.Werk);
                 }
         }
 
+        private bool Fahrweg(Koerper k) => k.Art == Werkart.Strasse && k.Nr >= 0 && _netz.Strassen[k.Nr].Fahrweg > 0;
         private static bool Wende(Koerper k) => k.Ecken.Length == 8;
 
         // --------------------------------------------------- Krane und Schiffe
-
-        private List<Kranplatz> Krane(List<Haldenplatz> halden)
-        {
-            var krane = new List<Kranplatz>();
-            var stellen = new List<(int Kai, int X, bool Greifer, int Werk)>();
-            foreach (var w in werke)
-            {
-                if (w.Art != Werkart.Kran) continue;
-                var p = w.Punkt(0);
-                int kai = -1, x = 0;
-                for (int i = 0; i < _kais.Count; i++)
-                {
-                    var (laengs, quer) = _kais[i].Achse.Hier((long)p.X - _kais[i].Von.X, (long)p.Y - _kais[i].Von.Y);
-                    if (Math.Abs(quer) < 1_000 && laengs >= 0 && laengs <= _kais[i].Laenge) (kai, x) = (i, laengs);
-                }
-                if (kai < 0) throw new Baufehler("Ein Mobilkran steht an einer Kaimauer.", w.Nr);
-                var k = _kais[kai];
-                if (x < KranVomEnde || x > k.Laenge - KranVomEnde) throw new Baufehler($"Bis zum Ende des geraden Stücks müssen es {KranVomEnde / 1000} m sein.", w.Nr);
-                foreach (var s in stellen)
-                {
-                    int abstand = w.Greifer || s.Greifer ? Greiferabstand : Kranabstand;
-                    if (s.Kai == kai && Math.Abs(s.X - x) < abstand) throw new Baufehler(abstand == Kranabstand ? $"Bis zum nächsten Kran müssen es {abstand / 1000} m sein. So viel Platz braucht die Haltespur unter jedem." : $"Bis zum nächsten Kran müssen es {abstand / 1000} m sein, damit sich die Ausleger nicht treffen.", s.Werk);
-                }
-                stellen.Add((kai, x, w.Greifer, w.Nr));
-                p = k.Achse.Ab(k.Von, x, 0);
-                (int X, int Y) ort = k.Achse.Ab(p, 0, KranVomKai), liege = k.Achse.Ab(p, 0, -LiegeplatzVomKai);
-                var stand = new Koerper(w.Nr, w.Art, [k.Achse.Ab(ort, -7_000, -7_000), k.Achse.Ab(ort, 7_000, -7_000), k.Achse.Ab(ort, 7_000, 7_000), k.Achse.Ab(ort, -7_000, 7_000)]);
-                Stelle(stand);
-                int terminal = GanzIn(stand.Ecken, w.Nr, "Der Mobilkran");
-                string ware = w.Greifer ? v.Gueter[0].Name : Vorgaben.Container;
-                var linie = Array.Find(v.Linien, l => l.Ware == ware) ?? throw new Baufehler($"Für {ware} kommt kein Schiff.", w.Nr);
-                int kante = Liegen(kai, linie, w.Nr), hier = 0;
-                var bug = k.Achse;
-                if (kante >= 0)
-                {
-                    bug = _kanten[kante].Bug;
-                    hier = _kanten[kante].Bug == k.Achse ? x - _kanten[kante].Von : _kanten[kante].Von + _kanten[kante].Laenge - x;
-                }
-                var uebergabe = k.Achse.Ab(ort, 0, 14_000);
-                int spur = -1, halde = -1;
-                if (w.Greifer) (halde, uebergabe) = HaldeBei(halden, ort, terminal, uebergabe);
-                else if (UebergabeBei(k.Achse, ort, terminal, w.Nr) is { } unter)
-                {
-                    spur = unter.Id;
-                    uebergabe = unter.Linie.Ort(unter.Neben!.Halt - v.Arten[v.Zugmaschine].Mitte);
-                }
-                krane.Add(new Kranplatz(w.Nr, w.Name, terminal, ort, k.Achse, bug, spur, uebergabe, liege, kante, hier, w.Greifer, ware, halde, w.Abriss));
-            }
-            foreach (var a in _kanten)
-                foreach (var b in _kanten)
-                {
-                    if (a.Kai == b.Kai) continue;
-                    // Kein Schiff fährt durch ein anderes, das gerade festgemacht hat
-                    if (Quert(a.Einlauf, b) || Quert(a.Auslauf, b)) throw new Baufehler($"Der Weg der Schiffe führt zu nah an {_kais[(a.Werk > b.Werk ? b : a).Kai].Name} vorbei.", Math.Min(a.Werk, b.Werk));
-                }
-            foreach (var k in _kanten)
-            {
-                _boden.BaggereWeg(k.Einlauf);
-                _boden.BaggereWeg(k.Auslauf);
-            }
-            return krane;
-        }
 
         /// <summary>
         /// Die Liegekante an diesem Stück Mauer für diesen Fahrplan. -1, wenn es für ein Schiff zu kurz ist. Sie hängt nicht davon ab, wo die Krane stehen:
@@ -749,7 +743,27 @@ public sealed partial class Hafenplan
                 _kanten.Add(beste);
                 return _kanten.Count - 1;
             }
-            throw new Baufehler("Hierher kommt kein Schiff. Es braucht Platz zum Drehen und darf nirgends auf Land fahren.", werk);
+            throw new Baufehler("Hierher kommt kein Schiff. Es braucht davor und daneben tiefes Wasser zum Eindrehen, auch am Rand der Karte.", werk);
+        }
+
+        /// <summary>Je Kaikante: Sie ist lang genug, aber kein Schiff kommt hin. Das soll schon dastehen, wenn sie gezogen wird, nicht erst beim ersten Kran.</summary>
+        private bool[] OhneAnlauf()
+        {
+            var ohne = new bool[_kais.Count];
+            int fest = _kanten.Count;
+            for (int kai = 0; kai < ohne.Length; kai++)
+            {
+                if (_kais[kai].Laenge < v.SchiffLaenge || _kanten.Exists(a => a.Kai == kai)) continue;
+                ohne[kai] = true;
+                foreach (var linie in v.Linien)
+                {
+                    try { if (Liegen(kai, linie, _kais[kai].Werk) >= 0) ohne[kai] = false; }
+                    catch (Baufehler) { }
+                    if (!ohne[kai]) break;
+                }
+            }
+            _kanten.RemoveRange(fest, _kanten.Count - fest);
+            return ohne;
         }
 
         private bool Quert(Linie weg, Liegekante b)
@@ -780,34 +794,6 @@ public sealed partial class Hafenplan
                 (nah, beste, sonst) = (weit, i, p);
             }
             return (beste, sonst);
-        }
-
-        /// <summary>
-        /// Die Haltespur unter dem Kran: neben einer Straße, die ungefähr längs des Kais läuft. Der vorderste Container steht genau vor dem Kran.
-        /// </summary>
-        private Spur? UebergabeBei(Achse kai, (int X, int Y) ort, int terminal, int werk)
-        {
-            Spur? beste = null;
-            int nah = 38_000, wo = 0, seite = 0;
-            foreach (var s in _netz.Spuren)
-            {
-                if (s.Strasse < 0) continue;
-                var strasse = _netz.Strassen[s.Strasse];
-                if (strasse.Mitte != null || strasse.Abriss) continue;
-                var (stelle, weit) = s.Linie.Fuss(ort.X, ort.Y);
-                if (weit >= nah || weit < 13_500) continue;
-                var r = Achse.Von(s.Linie.Punkt(0), s.Linie.Punkt(s.Linie.Punkte - 1));
-                if (Math.Abs(r.Quer(kai)) > 180_000) continue; // mehr als 10 Grad
-                var quer = r.Hier((long)ort.X - s.Linie.Punkt(0).X, (long)ort.Y - s.Linie.Punkt(0).Y).Y;
-                int links = quer > 0 ? 1 : -1, von = stelle + v.Arten[v.Zugmaschine].Mitte - Kranstand - Schraeg;
-                if ((strasse.Beide && links > 0) || von < 0 || von + Kranstand + 2 * Schraeg > s.Laenge) continue;
-                var ecken = Neben(s, von, von + Kranstand + 2 * Schraeg, links, NebenInnen, NebenAussen);
-                if (Array.Exists(ecken, e => TerminalAn(e) != terminal) || _koerper.Exists(k => Array.IndexOf([Werkart.Containerlager, Werkart.Halde], k.Art) >= 0 && Geometrie.Stoesst(k.Ecken, ecken))) continue;
-                (nah, beste, wo, seite) = (weit, s, von, links);
-            }
-            if (beste == null) return null;
-            Stelle(new Koerper(werk, Werkart.Kran, Neben(beste, wo, wo + Kranstand + 2 * Schraeg, seite, NebenInnen, NebenAussen)));
-            return _netz.Bucht(beste, wo, seite, Kranstand, Kranplaetze, v.Haltetempo, werk);
         }
 
         private static readonly int[] Anlaeufe = [220_000, 300_000, 400_000], Hoehen = [600_000, 450_000, 350_000];
@@ -1004,6 +990,7 @@ public sealed partial class Hafenplan
                     y += (int)(von.Y + dy * (g.X - von.X) / dx);
                     spuren.Add((s.Id, stelle));
                 }
+                if (spuren.Count == 0) return null; // ein kurzes Stück, das ganz zu einer Kreuzung gehört
                 y /= spuren.Count;
                 if (y < unten || y > oben) return null; // läuft durch eine der Gassen
                 quer.Add(new Querung(y, strasse.Beide ? Netz.Spurversatz : 0, [.. spuren]));

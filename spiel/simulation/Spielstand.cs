@@ -11,7 +11,7 @@ public sealed class SpielstandFehler(string meldung) : Exception(meldung);
 public static class Spielstand
 {
     /// <summary>Erhöhen, sobald sich die Zustandsliste ändert.</summary>
-    public const int Fassung = 8;
+    public const int Fassung = 9;
     private const long Kennung = 0x31304D4953545250; // „PRTSIM01“
 
     public static void Schreibe(Welt welt, string karte, Stream ziel)

@@ -114,6 +114,7 @@ public static class Ursachen
                     if (c.Ort != Ort.Lager) return (Grund.AufStapler, Sache.Stapler, c.Halter); // wird gerade umgestapelt
                     lager = c.Halter;
                 }
+                if (f.Nutzlast > 0 && f.Block < 0) return (Grund.AufKran, Sache.Kran, f.Kran); // er will direkt neben den Kran
                 Fahrzeug? drin = null; // wer am längsten vor dem Block steht
                 foreach (var g in h.Verkehr.Fahrzeuge)
                     if (g.Aufgabe is Aufgabe.Holen or Aufgabe.Laden && g.Block == lager && (drin == null || (g.Seit > 0 && (drin.Seit == 0 || g.Seit < drin.Seit)))) drin = g;
@@ -148,7 +149,7 @@ public static class Ursachen
 
     private static (Grund, Sache, int) Kran(Hafen h, Kran k)
     {
-        if (k.Grund is Grund.LagerVoll or Grund.Unfertig) return Ende(k.Grund);
+        if (k.Grund is Grund.LagerVoll or Grund.Unfertig || k.Faehrt) return Ende(k.Faehrt ? Grund.Unterwegs : k.Grund);
         if (k.Grund == Grund.KeinHalteplatz)
         {
             Fahrzeug? steht = null; // wer schon am längsten in einer Haltebucht steht
@@ -165,13 +166,14 @@ public static class Ursachen
         long weit = long.MaxValue;
         foreach (var f in h.Verkehr.Fahrzeuge)
         {
-            if (f.Aufgabe != Aufgabe.ZumKran || f.Kran != k.Nr) continue;
-            long w = h.Verkehr.Fahrzeit(f, h.Plan.Krane[k.Nr].Spur);
+            if (f.Aufgabe is not (Aufgabe.ZumKran or Aufgabe.LadenAmKran) || f.Kran != k.Nr) continue;
+            long w = h.Verkehr.Fahrzeit(f, h.Stand(k.Nr)?.Spur ?? h.Plan.Ausfahrten[0]);
             if (w < weit) (weit, z) = (w, f);
         }
         if (z == null)
             foreach (var f in h.Verkehr.Fahrzeuge)
                 if (f.Aufgabe == Aufgabe.ZumLager && (z == null || (f.Seit > 0 && (z.Seit == 0 || f.Seit < z.Seit)))) z = f;
+        if (h.Plan.Krane[k.Nr].Greifer) return z != null ? (Grund.AufLkw, Sache.Fahrzeug, z.Id) : Ende(Grund.AufLkw);
         return z != null ? (Grund.AufZugmaschine, Sache.Fahrzeug, z.Id) : Ende(Grund.Unterwegs);
     }
 }

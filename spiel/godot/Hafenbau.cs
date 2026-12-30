@@ -156,14 +156,15 @@ public partial class Hafenbau : Node3D
     {
         var s = new List<int>();
         foreach (var k in _plan.Netz.Knoten) { s.Add(k.X); s.Add(k.Y); }
-        foreach (var r in _plan.Netz.Strassen) { s.AddRange([r.Von, r.Nach, r.Beide ? 1 : 0, r.Mitte?.Laenge ?? 0]); if (r.Mitte is { } m) { var (x, y) = m.Ort(m.Laenge / 3); s.AddRange([x, y]); } }
+        foreach (var r in _plan.Netz.Strassen) { s.AddRange([r.Von, r.Nach, r.Beide ? 1 : 0, r.Mitte?.Laenge ?? 0, r.Fahrweg, r.Schleife]); if (r.Mitte is { } m) { var (x, y) = m.Ort(m.Laenge / 3); s.AddRange([x, y]); } }
         foreach (var n in _plan.Netz.Spuren)
         {
             if (n.Neben is not { } neben) continue;
             var ((x0, y0), (x1, y1)) = (n.Linie.Punkt(0), n.Linie.Punkt(n.Linie.Punkte - 1));
             s.AddRange([x0, y0, x1, y1, neben.Halt, n.Laenge]);
         }
-        foreach (var k in _plan.Krane) { s.Add(k.Spur); s.Add(k.Uebergabe.X); s.Add(k.Uebergabe.Y); }
+        foreach (var p in _plan.Staende) { s.Add(p.Spur); s.Add(p.Uebergabe.X); s.Add(p.Uebergabe.Y); }
+        foreach (var a in _plan.Abstellplaetze) s.Add(a.Spur);
         foreach (var t in _plan.Tore) { s.Add(t.Spur); s.Add(t.Halt); }
         foreach (var g in _plan.Gaenge) { s.Add(g.X); s.Add(g.Achse.Ex); }
         foreach (var b in _plan.Bloecke) s.Add(b.GasseY);
@@ -344,7 +345,17 @@ public partial class Hafenbau : Node3D
         Bauer asphalt = new(), spuren = new(), marke = new();
         var netz = _plan.Netz;
         var arme = new int[netz.Knoten.Count];
-        foreach (var s in netz.Strassen) { arme[s.Von]++; arme[s.Nach]++; }
+        var eigene = new bool[netz.Knoten.Count];      // hier treffen sich nur Fahrwege im Terminal, dort liegt schon Belag
+        Array.Fill(eigene, true);
+        for (int nr = 0; nr < netz.Strassen.Count; nr++)
+        {
+            var s = netz.Strassen[nr];
+            foreach (int k in new[] { s.Von, s.Nach })
+            {
+                arme[k] += netz.Innen(nr) ? 10 : 1;
+                if (s.Fahrweg == 0) for (int o = 0; o < eigene.Length; o++) if (netz.Gruppe(o) == netz.Gruppe(k)) eigene[o] = false;
+            }
+        }
         var neben = new List<List<Vector2>>[netz.Strassen.Count];
         foreach (var s in netz.Spuren)
             if (s.Neben is { } n)
@@ -356,11 +367,12 @@ public partial class Hafenbau : Node3D
             var (von, nach) = (netz.Knoten[s.Von], netz.Knoten[s.Nach]);
             var mitte = s.Mitte ?? new Linie([(von.X, von.Y), (nach.X, nach.Y)]);
             float halb = s.Beide ? Hafenplan.Strassenhalb / 1000f : Hafenplan.Einbahnhalb / 1000f;
-            const int frei = Netz.Kreuzungsradius;
+            var (vorn, hinten) = netz.Halteabstand(nr);
             // In einer einfachen Ecke liegt nur die Kurve, in einer Kreuzung geht der Belag bis zur Mitte
-            var belag = Stueck(mitte, arme[s.Von] == 2 ? frei : 0, mitte.Laenge - (arme[s.Nach] == 2 ? frei : 0), 0);
-            Band(asphalt, belag, Voll(halb, Glatt));
-            int ab = von.Rand ? 0 : frei, bis = mitte.Laenge - (nach.Rand ? 0 : frei);
+            if (s.Fahrweg == 0) Band(asphalt, Stueck(mitte, arme[s.Von] == 2 ? vorn : 0, mitte.Laenge - (arme[s.Nach] == 2 ? hinten : 0), 0), Voll(halb, Glatt));
+            if (netz.Innen(nr)) continue; // gehört ganz zur Kreuzung
+            int ab = von.Rand ? 0 : vorn, bis = mitte.Laenge - (nach.Rand ? 0 : hinten);
+            if (bis - ab < 500) continue;
             foreach (float rand in new[] { -halb + 0.25f, halb - 0.25f }) Randlinie(marke, mitte, ab, bis, rand, neben[nr]);
             if (!s.Beide) continue;
             for (int m = ab; m + 4_000 < bis; m += 12_000) Band(marke, Stueck(mitte, m, m + 4_000, 0), Voll(0.07f, Weiss));
@@ -369,32 +381,33 @@ public partial class Hafenbau : Node3D
         {
             if (s.Neben is { } n)
             {
-                Band(asphalt, Punkte(s.Linie), Voll(2.1f, Glatt), 3);
+                if (netz.Strassen[netz.Spuren[n.Von].Strasse].Fahrweg == 0) Band(asphalt, Punkte(s.Linie), Voll(2.1f, Glatt), 3);
                 if (n.Von != n.Nach) Band(spuren, Punkte(s.Linie), Reifenspur, 3); // neben der Straße zeichnet unten ein durchgehender Streifen
-                if (_plan.Krane.Any(k => k.Spur == s.Id)) continue;
+                if (_plan.Staende.Any(p => p.Spur == s.Id)) continue;
                 // Links und rechts vom Stellplatz eine Linie
                 foreach (float q in new[] { -1.95f, 1.95f }) Band(marke, Stueck(s.Linie, n.Halt - 17_000 - (n.Plaetze - 1) * 18_000, n.Halt + 700, q), Voll(0.07f, Weiss));
                 continue;
             }
             if (s.Kreuzung >= 0)
             {
-                if (s.Schleife) Scheibe(asphalt, netz.Knoten[s.Kreuzung]);
-                else if (!s.Wende) Band(asphalt, Punkte(s.Linie), Voll(2.4f, Glatt), 3);
+                if (s.Wende && !s.Schleife) continue;
+                if (!eigene[s.Kreuzung]) Band(asphalt, Punkte(s.Linie), Voll(2.4f, Glatt), 3);
+                else Band(spuren, Punkte(s.Linie), Reifenspur, 3); // auf der freien Fläche zeigen die Reifenspuren, wo es langgeht
                 continue;
             }
             // Dunkle Streifen, wo die Reifen laufen
             Band(spuren, Punkte(s.Linie), Reifenspur);
         }
         // Haltebuchten liegen auf einem durchgehenden Streifen neben der Straße
-        foreach (var reihe in _plan.Bloecke.Select(b => b.Haltebuchten).Concat(_plan.Halden.Select(h => h.Haltebuchten)).Concat(_plan.Krane.Where(k => k.Spur >= 0).Select(k => new[] { k.Spur }))
+        foreach (var reihe in _plan.Bloecke.Select(b => b.Haltebuchten).Concat(_plan.Halden.Select(h => h.Haltebuchten)).Concat(_plan.Staende.Where(p => p.Spur >= 0).Select(p => new[] { p.Spur }))
                      .Concat(_plan.Abstellplaetze.Where(a => netz.Spuren[a.Spur].Neben is { } n && n.Von == n.Nach).Select(a => new[] { a.Spur })))
         {
             Spur erste = netz.Spuren[reihe[0]], letzte = netz.Spuren[reihe[^1]];
             Vector2[] streifen = [Meter(erste.Linie.Ort(erste.Neben!.EinBis)), Meter(letzte.Linie.Ort(letzte.Neben!.FreiBis))];
-            Band(asphalt, streifen, Voll(2.1f, Glatt));
+            if (netz.Strassen[netz.Spuren[erste.Neben.Von].Strasse].Fahrweg == 0) Band(asphalt, streifen, Voll(2.1f, Glatt));
             Band(spuren, streifen, Reifenspur);
         }
-        foreach (var k in _plan.Krane)
+        foreach (var k in _plan.Staende)
         {
             if (k.Spur < 0) continue;
             var a = Achse.Von(netz.Spuren[netz.Spuren[k.Spur].Neben!.Von].Linie.Punkt(0), netz.Spuren[netz.Spuren[k.Spur].Neben!.Von].Linie.Punkt(1));
@@ -430,19 +443,6 @@ public partial class Hafenbau : Node3D
         var l = _plan.Netz.Spuren[t.Spur].Linie;
         var (dx, dy) = l.Richtung(t.Halt);
         return Meter(l.Ort(t.Halt)) + new Vector2(dy, -dx) / 1000f * quer + new Vector2(dx, dy) / 1000f * 0.5f;
-    }
-
-    private void Scheibe(Bauer b, Knoten k)
-    {
-        const int n = 24;
-        const float r = 11.5f;
-        Vector2 m = new(k.X / 1000f, k.Y / 1000f);
-        Vector2 P(int i, float weit) => m + Vector2.Right.Rotated(Mathf.Tau * i / n) * weit;
-        for (int i = 0; i < n; i++)
-        {
-            Vector2 a = P(i, r), c = P(i + 1, r);
-            b.Viereck(Ort(m.X, m.Y, 0.03f), Ort(a.X, a.Y, 0.03f), Ort(c.X, c.Y, 0.03f), Ort(c.X, c.Y, 0.03f), Vector3.Up, Glatt);
-        }
     }
 
     /// <summary>Gestrichelte Wege, auf denen Reach Stacker die Gasse wechseln, mit Lücken an den Straßen dazwischen.</summary>

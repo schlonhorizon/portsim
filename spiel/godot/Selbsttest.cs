@@ -72,6 +72,11 @@ public partial class Selbsttest(Haupt haupt) : Node
     {
         var knopf = haupt.Oberflaeche.FindChildren("*", "Button", true, false).Cast<Button>().FirstOrDefault(b => b.IsVisibleInTree() && b.Text.StartsWith(text));
         if (knopf == null) { Pruefe($"Knopf „{text}“ ist da", false); return; }
+        await Druecke(knopf);
+    }
+
+    private async Task Druecke(Button knopf)
+    {
         var ort = knopf.GetGlobalTransformWithCanvas() * (knopf.Size / 2) * GetWindow().ContentScaleFactor;
         foreach (bool an in new[] { true, false })
         {
@@ -100,6 +105,7 @@ public partial class Selbsttest(Haupt haupt) : Node
             if (teil is null or "kette") await Kette();
             if (teil is null or "bauen") await Bauen();
             if (teil is null or "kies") await Kiesumschlag();
+            if (teil is null or "neuling") await Neuling();
             if (teil is null or "hilfen") await Hilfen();
             if (teil is null or "kai") await Kai();
             if (teil is null or "ansichten") await Ansichten();
@@ -195,6 +201,9 @@ public partial class Selbsttest(Haupt haupt) : Node
     private async Task Reise()
     {
         haupt.Oberflaeche.HilfeOffen = false;
+        // Vorher steht noch nicht fest, welcher Kran wo anfängt
+        haupt.Stufe = 0;
+        for (int i = 0; i < 100_000 && !haupt.Welt.Hafen!.Krane.Any(k => k.Phase == Kranphase.ZumSchiff && haupt.Welt.Hafen.FindeSchiff(k.Schiff) is { Ladung.Count: > 10 }); i++) haupt.Vorspulen(1);
         await Taste(Key.N);
         var was = haupt.Gewaehlt;
         Pruefe("N wählt den nächsten Container und folgt ihm", was.Art == Sache.Container && haupt.Folgt);
@@ -283,7 +292,9 @@ public partial class Selbsttest(Haupt haupt) : Node
         // Die Halde: mitten auf den Berg geklickt, an einer Stelle ohne Gerät
         {
             var p = haupt.Welt.Hafen.Plan.Halden[0];
-            var berg = haupt.Welt.Karte.Ort(p.Achse.Welt((p.X0 + p.X1) / 2, p.GratY), 6);
+            var halde = haupt.Welt.Hafen.Halden[0];
+            int grat = (p.GratY - p.Y0) / Haldenplatz.Raster, hoch = Enumerable.Range(0, p.Breit).MaxBy(i => halde.Hoehe(i, grat)); // dort liegt gerade am meisten
+            var berg = haupt.Welt.Karte.Ort(p.Achse.Welt(p.X0 + hoch * Haldenplatz.Raster, p.GratY), halde.Hoehe(hoch, grat) / 1000f);
             haupt.Kamera.Stelle(berg, 60, 160, 50);
             haupt.Kamera.Sofort();
             await Bilder(3);
@@ -332,6 +343,24 @@ public partial class Selbsttest(Haupt haupt) : Node
         await Werkzeug(werkzeug);
         foreach (var p in klicks) await Zeige(p);
         Pruefe($"{werkzeug}: {neue} gebaut", haupt.Welt.Werke.Count == vorher + neue, $"{haupt.Welt.Werke.Count - vorher}, {haupt.Bau.Ergebnis?.Grund}");
+    }
+
+    /// <summary>Kauft Fahrzeuge im Menü des ersten Terminals, mit den Knöpfen dort.</summary>
+    private async Task Kaufe(int zugmaschinen, int stapler)
+    {
+        var h = haupt.Welt.Hafen!;
+        haupt.Bau.Nimm(null);
+        haupt.Waehle((Sache.Bauwerk, h.Plan.Terminals[0].Werk));
+        await Bilder(4);
+        for (int art = 0; art < 2; art++)
+            for (int i = 0; i < (art == 0 ? zugmaschinen : stapler); i++)
+            {
+                var mehr = haupt.Oberflaeche.FindChildren("*", "Button", true, false).Cast<Button>().Where(b => b.IsVisibleInTree() && b.Text == "+").ElementAtOrDefault(art);
+                if (mehr == null || mehr.Disabled) { Pruefe("Der Knopf zum Kaufen ist da", false); return; }
+                await Druecke(mehr);
+            }
+        h = haupt.Welt.Hafen!;
+        Pruefe("Fahrzeuge kauft man im Menü des Terminals", h.Plan.Zugmaschinen.Length >= zugmaschinen && h.Plan.Stapler.Length >= stapler, $"{h.Plan.Zugmaschinen.Length} Zugmaschinen, {h.Plan.Stapler.Length} Reach Stacker");
     }
 
     /// <summary>Baut auf leerem Gelände einen schrägen Hafen, lässt ihn laufen und baut ihn um. Alles mit der Maus.</summary>
@@ -388,26 +417,26 @@ public partial class Selbsttest(Haupt haupt) : Node
         await Baue("Straße", 1, ende, (ende.X + 6_000, 1_301_000));
         await Taste(Key.Escape);
 
-        await Baue("Abstellplatz", 1, P(60, 34), P(172, 42));
         await Werkzeug("Mobilkran");
         await Zeige(P(100, 1), klick: false);
         await Bild("75-kran");
         await Zeige(P(100, 1));
         await Zeige(P(120, 1));
-        await Bild("76-kran-zu-nah");
-        Pruefe("Ein Kran zu nah am nächsten wird abgelehnt", haupt.Welt.Hafen.Plan.Krane.Length == 1 && haupt.Bau.Ergebnis is { Grund.Length: > 0 }, haupt.Bau.Ergebnis?.Grund ?? "keine Antwort");
+        await Zeige(P(140, 1), klick: false);
+        await Bild("76-zwei-krane");
+        Pruefe("Krane dürfen dicht nebeneinander stehen", haupt.Welt.Hafen.Plan.Krane.Length == 2, haupt.Bau.Ergebnis?.Grund ?? "keine Antwort");
+        Pruefe("Vor dem Klick steht da, wie viele an einem Schiff arbeiten", haupt.Zeichnung.Text.Contains("an einem Schiff arbeiten") || haupt.Zeichnung.Text.Contains("An einem Schiff"), haupt.Zeichnung.Text);
         await Zeige(P(230, 1));
         await Werkzeug("Containerlager");
         await Zeige(P(60, 101));
-        await Zeige(P(291, 160), klick: false);
+        await Zeige(P(291, 166), klick: false);
         await Bild("77-lager");
-        await Zeige(P(291, 160));
+        await Zeige(P(291, 166));
         Pruefe("Bis zur Maus aufgezogen, sechs Reihen tief", haupt.Welt.Hafen.Plan.Bloecke is { Length: 3 } tief && tief[2].Reihennummer(1) == 6, haupt.Bau.Ergebnis?.Grund ?? $"{haupt.Welt.Hafen.Plan.Bloecke.Length} Blöcke");
         await Zeige(P(60, 101));
         await Zeige(P(291, 86));
         Pruefe("Zwei Containerlager", haupt.Welt.Hafen.Plan.Bloecke.Count(b => b.Teil == 0) == 2, haupt.Bau.Ergebnis?.Grund ?? "");
-        await Baue("Zugmaschine", 4, P(105, 60), P(112, 60), P(119, 60), P(126, 60));
-        await Baue("Reach Stacker", 2, P(100, 114), P(200, 86));
+        await Kaufe(4, 2);
         await Baue("Tor", 1, (ende.X + 4_000, 1_210_000));
         await Baue("Lichtmast", 2, P(120, 65), P(220, 65));
         await Werkzeug("Lichtmast");
@@ -428,7 +457,7 @@ public partial class Selbsttest(Haupt haupt) : Node
         for (int i = 0; i < 24; i++) { haupt.EineStunde(); await Bilder(1); }
         long geholt = haupt.Welt.Hafen.Ausgeliefert, schiffe = haupt.Welt.Hafen.Abgefertigt;
         Pruefe("Der selbst gebaute Hafen läuft", geholt > 100 && schiffe > 3, $"{geholt} Container abgeholt, {schiffe} Schiffe in einem Tag");
-        while (haupt.Welt.Uhr.Stunde != 13 || haupt.Welt.Hafen.Schiffe.All(s => s.Phase != Schiffsphase.Loeschen)) haupt.Vorspulen(200);
+        for (int i = 0; i < 5_000 && (haupt.Welt.Uhr.Stunde != 13 || haupt.Welt.Hafen.Schiffe.All(s => s.Phase != Schiffsphase.Loeschen)); i++) haupt.Vorspulen(200);
         await Bild("80-in-betrieb");
         haupt.Kamera.Stelle(haupt.Welt.Karte.Ort(P(100, 10), 0), 95, -15, 24);
         haupt.Kamera.Sofort();
@@ -444,7 +473,7 @@ public partial class Selbsttest(Haupt haupt) : Node
         await Bilder(30);
         await Zeige(P(180, 118));
         int lager = haupt.WerkVon(haupt.Gewaehlt);
-        await Zeige(P(20, 66));
+        for (int i = 0; i < 20 && haupt.Welt.FindeWerk(haupt.WerkVon(haupt.Gewaehlt))?.Art != Werkart.Strasse; i++) { await Zeige(P(20 + i % 5 * 3, 66)); await Bilder(20); } // fährt oder steht dort gerade jemand, trifft der Klick ihn
         int strasse = haupt.WerkVon(haupt.Gewaehlt);
         Pruefe("Ein Klick wählt eine Straße", haupt.Welt.FindeWerk(strasse)?.Art == Werkart.Strasse, $"{haupt.Gewaehlt}");
         await Bild("83-strasse-gewaehlt");
@@ -465,11 +494,20 @@ public partial class Selbsttest(Haupt haupt) : Node
         Pruefe("Ein volles Lager wird vorgemerkt und bleibt stehen", haupt.Welt.FindeWerk(block) is { Abriss: true });
         await Bild("84-vorgemerkt");
         for (int i = 0; i < 48 && haupt.Welt.FindeWerk(block) != null; i++) { haupt.EineStunde(); await Bilder(1); }
-        Pruefe("Das Lager ist geleert und verschwunden", haupt.Welt.FindeWerk(block) == null);
+        Pruefe("Das Lager ist geleert und verschwunden", haupt.Welt.FindeWerk(block) == null, haupt.Welt.WasHaelt(block) + Stand());
+        string Stand()
+        {
+            var h = haupt.Welt.Hafen!;
+            return $" {h.Container.Count(c => c.Ort == Ort.Lager && h.Plan.Bloecke[c.Halter].Werk == block)} Container stehen noch da. Reach Stacker: {string.Join(", ", h.Stapler.Select(t => $"{t.Phase} {t.Grund}"))}. Fahrzeuge: {string.Join(", ", h.Verkehr.Fahrzeuge.GroupBy(f => (f.Aufgabe, f.Grund)).Select(g => $"{g.Count()} {g.Key.Aufgabe} {g.Key.Grund}"))}";
+        }
         await Bild("85-lager-weg");
+        string sagt = "";
+        void Hoere(Rueckmeldung m) => sagt = m.Grund;
+        haupt.Welt.Gemeldet += Hoere;
         Input.ParseInputEvent(new InputEventKey { Keycode = Key.Z, PhysicalKeycode = Key.Z, CtrlPressed = true, Pressed = true });
         await Bilder(3);
-        Pruefe("Strg Z stellt es wieder hin", haupt.Welt.FindeWerk(block) is { Abriss: false });
+        Pruefe("Strg Z stellt es wieder hin", haupt.Welt.FindeWerk(block) is { Abriss: false }, sagt);
+        haupt.Welt.Gemeldet -= Hoere;
 
         // Eingriffe im laufenden Verkehr, gemessen über ganze Bilder: rechnen, neu zeichnen, alles zusammen
         haupt.Waehle(default);
@@ -498,6 +536,16 @@ public partial class Selbsttest(Haupt haupt) : Node
                 ulong ab = Time.GetTicksUsec();
                 await Bilder(1); // das Bild, in dem gebaut wird
                 double rechne = haupt.RechneMs, zeichne = haupt.ZeichneMs;
+                // Steht gerade ein Fahrzeug im Weg, sagt das Spiel, man soll es gleich noch einmal versuchen
+                for (int noch = 0; noch < 40 && haupt.Welt.Hafen.Plan == alt; noch++)
+                {
+                    if (befehl.Art == BefehlArt.Bauen && !haupt.Welt.Probiere((Werkart)befehl.Wert, [.. befehl.Zahlen]).Grund.Contains("Gleich noch einmal")) break;
+                    await Bilder(5);
+                    haupt.Welt.Gib(befehl);
+                    ab = Time.GetTicksUsec();
+                    await Bilder(1);
+                    (rechne, zeichne) = (haupt.RechneMs, haupt.ZeichneMs);
+                }
                 await Bilder(1); // und das nächste, denn erst dann ist es fertig gezeichnet
                 GD.Print($"       {name}: {(Time.GetTicksUsec() - ab) / 1000.0:0} ms, Befehl {rechne:0}, Hafen {zeichne:0}");
                 double ms = (Time.GetTicksUsec() - ab) / 1000.0;
@@ -610,7 +658,6 @@ public partial class Selbsttest(Haupt haupt) : Node
         Los(Werkart.Kran, [P(152, 0)], 0);
         Los(Werkart.Containerlager, [P(40, 110), P(300, 110)], 1, 3, 4);
         Los(Werkart.Containerlager, [P(40, 110), P(180, 110)], -1, 3);
-        Los(Werkart.Abstellplatz, [P(195, 110), P(315, 110)], -1);
         for (int i = 0; i < 4; i++) Los(Werkart.Zugmaschine, [P(100 + 5 * i, 55)]);
         foreach (var (x, y) in new[] { (95, 124), (240, 124), (95, 96), (150, 96) }) Los(Werkart.Stapler, [P(x, y)]);
         var oben = P(344, 110);
@@ -623,7 +670,8 @@ public partial class Selbsttest(Haupt haupt) : Node
         for (int i = 0; i < 100_000 && !h.Schiffe.Any(s => h.Krane.Count(k => k.Schiff == s.Id && k.Bucht >= 0) == 2); i++) { haupt.Vorspulen(1); h = haupt.Welt.Hafen!; }
         var schiff = h.Schiffe.FirstOrDefault(s => h.Krane.Count(k => k.Schiff == s.Id) == 2);
         Pruefe("Zwei Krane arbeiten zugleich an einem Schiff", schiff != null);
-        while (haupt.Welt.Uhr.Stunde != 13 || !h.Schiffe.Any(s => h.Krane.Count(k => k.Schiff == s.Id && k.Bucht >= 0) == 2)) { haupt.Vorspulen(1); h = haupt.Welt.Hafen!; }
+        if (schiff == null) return;
+        for (int i = 0; i < 1_000_000 && (haupt.Welt.Uhr.Stunde != 13 || !h.Schiffe.Any(s => h.Krane.Count(k => k.Schiff == s.Id && k.Bucht >= 0) == 2)); i++) { haupt.Vorspulen(1); h = haupt.Welt.Hafen!; }
         haupt.Kamera.Stelle(haupt.Welt.Karte.Ort(P(116, 0), 0), 190, 200, 28);
         haupt.Kamera.Sofort();
         await Bilder(5);
@@ -662,9 +710,9 @@ public partial class Selbsttest(Haupt haupt) : Node
         await Baue("Greiferkran", 1, (1_210_000, 871_000));
         await Werkzeug("Halde");
         await Zeige((1_174_000, 959_000));
-        await Zeige((1_246_000, 945_000), klick: false);
+        await Zeige((1_246_000, 895_000), klick: false);
         await Bild("88-halde");
-        await Baue("Halde", 1, (1_246_000, 945_000));
+        await Baue("Halde", 1, (1_246_000, 895_000));
         await Baue("Tor", 1, (1_291_000, 1_200_000));
         await Taste(Key.Escape);
         var fehlt = Auskunft.Maengel(haupt.Welt.Hafen!);
@@ -695,6 +743,136 @@ public partial class Selbsttest(Haupt haupt) : Node
         await Bild("91-abreissen");
         await Zeige((1_110_000, 965_000));
         Pruefe("Noch ein Klick behält es", haupt.Welt.FindeWerk(terminal) is { Abriss: false });
+    }
+
+    /// <summary>
+    /// Baut wie jemand, der das Spiel zum ersten Mal sieht. Der Test kennt keine Abstände und keine Maße: Er klickt die Liste „Vom Schiff bis zum Tor“ von oben nach unten ab,
+    /// zieht so lange, bis am Zeiger steht, dass es reicht, und probiert es ein Stück weiter, wenn etwas abgelehnt wird. Danach muss ein Schiff gelöscht werden.
+    /// </summary>
+    private async Task Neuling()
+    {
+        int versuche = 0, gelungen = 0;
+        var nummern = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--haefen="))?["--haefen=".Length..].Split('-').Select(int.Parse).ToArray() ?? [1, 8];
+        int Haefen = nummern[1] - nummern[0] + 1;
+        for (int nr = nummern[0]; nr <= nummern[1]; nr++)
+        {
+            bool kies = nr % 3 == 0;
+            string ware = kies ? "Kies" : "Container";
+            var wuerfel = new Random(nr * 7919);
+            double W(double von, double bis) => von + wuerfel.NextDouble() * (bis - von);
+            haupt.Oberflaeche.HilfeOffen = false;
+            haupt.Neu(leer: true);
+            haupt.Stufe = 1;
+            haupt.Kamera.Stelle(haupt.Welt.Karte.Ort(new ValueTuple<int, int>(300_000, 1_060_000), 0), 900, 0, 80);
+            haupt.Kamera.Sofort();
+            await Bilder(5);
+            if (nr == 1) await Bild("60-neuling-liste");
+            // Am Ufer ist nur zu sehen, wo das Wasser anfängt
+            var karte = haupt.Welt.Karte;
+            (int X, int Y) Ufer(double x) { int y = 700_000; while (y < 1_200_000 && karte.NatuerlicheHoehe((int)(x * 1000), y) < 500) y += 2_000; return ((int)(x * 1000), y); }
+            double ab = W(200, 420);
+            (int X, int Y) a = Ufer(ab), b = a;
+            var gesagt = new List<string>();
+            var laengs = Achse.Osten;
+            (int X, int Y) T(double l, double q) => laengs.Ab(a, (int)(l * 1000), (int)(q * 1000));
+            double breit = 0, tief = W(110, 190);
+            for (int runde = 0; runde < 40; runde++)
+            {
+                var weg = Ladungsweg.Alle(haupt.Welt.Hafen!)[kies ? 1 : 0];
+                if (weg.Hindernis.Length > 0) { gesagt.Add(weg.Hindernis); break; }
+                if (weg.Schritte.FirstOrDefault(s => !s.Da && !s.Freiwillig) is not { } schritt) break;
+                versuche++;
+                var zeile = haupt.Oberflaeche.FindChildren("*", "Button", true, false).Cast<Button>().Where(k => k.IsVisibleInTree() && k.Text.Contains($"○  {schritt.Name}")).ToArray();
+                if (zeile.Length == 0) { gesagt.Add($"{schritt.Name} fehlt in der Liste"); break; }
+                haupt.Bau.Nimm(null);
+                await Druecke(zeile[^1].Text.Contains("Kaimauer") || zeile.Length == 1 ? zeile[0] : zeile[kies ? ^1 : 0]);
+                var z = haupt.Zeichnung;
+                bool Ist() => Ladungsweg.Alle(haupt.Welt.Hafen!)[kies ? 1 : 0].Schritte.First(s => s.Name == schritt.Name).Da;
+                switch (schritt.Name)
+                {
+                    case "Kaimauer":
+                        await Zeige(a);
+                        double will = W(0, 1) < 0.5 ? 1 : 2;
+                        for (double l = 40; l < 420; l += 12)
+                        {
+                            b = Ufer(ab + l);
+                            await Zeige(b, klick: false);
+                            if (z.Text.Contains($"Platz für {will} Schiff")) break;
+                        }
+                        if (nr == 1) await Bild("61-neuling-kai");
+                        await Zeige(b);
+                        await Zeige(b);
+                        if (haupt.Welt.Hafen!.Plan.Kais.Length > 0) { var k = haupt.Welt.Hafen.Plan.Kais[0]; (a, laengs, breit) = (k.Von, k.Achse, k.Laenge / 1000.0); }
+                        break;
+                    case "Terminal":
+                        await Zeige(T(0, 0));
+                        await Zeige(T(breit, 0));
+                        // Beim Ziehen steht dabei, wie viel Tiefe für ein Lager noch fehlt
+                        for (; ; tief += 5)
+                        {
+                            await Zeige(T(breit, tief), klick: false);
+                            await Bilder(6);
+                            if (kies || tief > 250 || !z.Text.Contains("fehlen noch")) break;
+                        }
+                        foreach (var (l, q) in new[] { (breit, tief), (0, tief), (0, 0) }) await Zeige(T(l, q));
+                        break;
+                    case "Mobilkran" or "Greiferkran":
+                        for (int i = 0; i < (W(0, 1) < 0.5 ? 1 : 2); i++) await Zeige(T(W(10, breit - 10), 1));
+                        break;
+                    case "Zugmaschine" or "Reach Stacker":
+                        var mehr = haupt.Oberflaeche.FindChildren("*", "Button", true, false).Cast<Button>().Where(k => k.IsVisibleInTree() && k.Text == "+").ElementAtOrDefault(schritt.Name == "Zugmaschine" ? 0 : 1);
+                        if (mehr != null) for (int i = 0; i < 2; i++) await Druecke(mehr);
+                        if (nr == 1 && schritt.Name == "Zugmaschine") await Bild("62-neuling-kaufen");
+                        break;
+                    case "Containerlager":
+                        await Zeige(T(W(10, breit * 0.5), W(35, tief * 0.6)));
+                        await Zeige(T(W(breit * 0.6, breit - 5), W(tief * 0.7, tief - 5)), klick: false);
+                        await Bilder(10);
+                        if (nr == 1) await Bild("63-neuling-lager");
+                        if (z.Text.Contains('!')) GD.Print("         " + haupt.Bau.Gruende());
+                        if (z.Text.Contains('!')) { gesagt.Add(string.Join(' ', z.Text.Split('\n').SkipWhile(t => !t.StartsWith('!')))); await Taste(Key.Escape); break; }
+                        await Zeige(T(W(breit * 0.6, breit - 5), W(tief * 0.7, tief - 5)));
+                        break;
+                    case "Tor":
+                        var letzte = haupt.Welt.Werke.Last(w => w is { Art: Werkart.Strasse, Fest: false });
+                        double wo = W(0.15, 0.6);
+                        await Zeige(((int)(letzte.Punkt(0).X * (1 - wo) + letzte.Punkt(1).X * wo), (int)(letzte.Punkt(0).Y * (1 - wo) + letzte.Punkt(1).Y * wo)));
+                        break;
+                    case "Straße nach draußen":
+                        // Von der Landstraße geradewegs in die Fläche, manchmal nur bis zum Rand, manchmal bis fast an den Kai
+                        double x = W(8, breit - 8);
+                        var ziel = T(x, W(0, 1) switch { < 0.3 => tief, < 0.6 => W(tief * 0.5, tief), _ => W(3, tief * 0.6) });
+                        await Zeige((ziel.X + (int)W(-20_000, 20_000), 1_300_000));
+                        await Zeige(ziel, klick: false);
+                        await Bilder(10);
+                        if (nr == 1) await Bild("64-neuling-strasse");
+                        if (z.Text.Contains('!') || z.Text.Contains("kein Platz für einen Fahrweg")) { gesagt.Add(string.Join(' ', z.Text.Split('\n').SkipWhile(t => !t.StartsWith('!')))); await Taste(Key.Escape); await Taste(Key.Escape); break; }
+                        await Zeige(ziel);
+                        break;
+                }
+                await Bilder(4);
+                if (!Ist() && haupt.Bau.Ergebnis is { Grund.Length: > 0 } nein) gesagt.Add($"{schritt.Name}: {nein.Grund}");
+            }
+            haupt.Bau.Nimm(null);
+            var h = haupt.Welt.Hafen!;
+            bool fertig = Ladungsweg.Alle(h)[kies ? 1 : 0].Fertig;
+            await Bild($"65-neuling-{nr}");
+            int stunden = 0;
+            while (fertig && stunden < 30 && haupt.Welt.Hafen!.Abgefertigt == 0) { haupt.EineStunde(); await Bilder(1); stunden++; }
+            bool gut = haupt.Welt.Hafen!.Abgefertigt > 0;
+            if (gut) gelungen++;
+            GD.Print($"       Hafen {nr} ({ware}, Kai {breit:0} m, {tief:0} m tief): {(gut ? $"erstes Schiff gelöscht nach {stunden} h" : fertig ? "kein Schiff gelöscht" : "nicht fertig geworden")}{(gesagt.Count > 0 ? ". Unterwegs gelesen: " + string.Join(" | ", gesagt) : "")}");
+            if (nr == 1) await Bild("66-neuling-laeuft");
+            File.WriteAllLines(Path.Combine(haupt.Ordner, $"hafen-{nr}.txt"), haupt.Welt.Werke.Where(w => !w.Fest).Select(w => $"{w.Art} {string.Join(' ', w.Art == Werkart.Containerlager ? w.Zahlen.Take(7) : w.Zahlen)}"));
+            if (!gut)
+            {
+                h = haupt.Welt.Hafen!;
+                foreach (var s in h.Schiffe) GD.Print($"         Schiff {s.Id}: {s.Phase}, {s.Grund}");
+                foreach (var k in h.Krane) GD.Print($"         Kran: {k.Phase}, {k.Grund}, fährt {k.Faehrt}, Schiff {k.Schiff}");
+                foreach (var f in h.Verkehr.Fahrzeuge.Take(25)) GD.Print($"         Fahrzeug {f.Id} Art {f.Art}: {f.Aufgabe}, {f.Grund}, Tempo {f.Tempo}, Lager {f.Block}");
+            }
+        }
+        Pruefe("Ohne Vorwissen gebaut: In jedem Hafen wird das erste Schiff gelöscht", gelungen == Haefen, $"{gelungen} von {Haefen}, im Schnitt {versuche / (double)Haefen:0.0} Schritte je Hafen");
     }
 
     /// <summary>Sucht Wartende mit langer Kette, liest die Auskunft und klickt sich bis zur Ursache durch.</summary>

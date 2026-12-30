@@ -208,6 +208,7 @@ public partial class Haupt : Node3D
             case Key.V: Folgt = !Folgt; break;
             case Key.N: NaechsterContainer(); break;
             case Key.G: Raster = !Raster; break;
+            case Key.X: Bau.Drehe(); break;
             case Key.F1: Oberflaeche.HilfeOffen = !Oberflaeche.HilfeOffen; break;
             case Key.F3: Oberflaeche.MessungOffen = !Oberflaeche.MessungOffen; break;
             case Key.F5: Speichere(Schnellstand); break;
@@ -315,6 +316,27 @@ public partial class Haupt : Node3D
     public void ReisseGewaehltes()
     {
         if (Welt.FindeWerk(WerkVon(Gewaehlt)) is { } w) Reisse(w);
+    }
+
+    /// <summary>Kauft ein Fahrzeug für das ausgewählte Terminal oder gibt eins ab.</summary>
+    public void Kaufe(Werkart art, int mehr)
+    {
+        if (Gewaehlt.Art == Sache.Bauwerk) Welt.Gib(new Befehl(mehr > 0 ? BefehlArt.Kaufen : BefehlArt.Verkaufen, Gewaehlt.Id, zahlen: [(int)art]));
+    }
+
+    /// <summary>So viele Zugmaschinen oder Reach Stacker hat ein Terminal. Was schon abgegeben ist, zählt nicht mehr.</summary>
+    public int Geraete(int terminal, Werkart art)
+    {
+        var plan = Welt.Hafen!.Plan;
+        int t = Array.FindIndex(plan.Terminals, t => t.Werk == terminal);
+        return (art == Werkart.Stapler ? plan.Stapler : plan.Zugmaschinen).Count(g => g.Terminal == t && !g.Abriss);
+    }
+
+    public bool HatLager(int terminal)
+    {
+        var plan = Welt.Hafen!.Plan;
+        int t = Array.FindIndex(plan.Terminals, t => t.Werk == terminal);
+        return plan.Bloecke.Any(b => b.Terminal == t && !b.Abriss);
     }
 
     public void NimmZurueck() => Welt.Gib(new Befehl(BefehlArt.Rueckgaengig));

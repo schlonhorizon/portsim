@@ -46,40 +46,10 @@ public sealed partial class Hafen
             }
             _zugang[l] = [.. gut];
         }
+        UeberblickeStaende();
         _bereit = new string[_plan.Krane.Length];
         for (int k = 0; k < _bereit.Length; k++) _bereit[k] = Fehlt(_plan.Krane[k]);
         UeberblickeKanten();
-    }
-
-    private string Fehlt(Kranplatz p)
-    {
-        if (p.Abriss) return "Er wird abgerissen, sobald kein Schiff mehr hier liegt.";
-        if (p.Kante < 0) return $"Die Kaimauer ist hier zu kurz für ein Schiff. Es braucht {_v.SchiffLaenge / 1000} m gerade Kante.";
-        if (p.Greifer)
-        {
-            if (p.Halde < 0) return $"In Reichweite fehlt eine Halde. Der Greifer reicht {Hafenplan.Greifweite / 1000} m weit.";
-            return _plan.Halden[p.Halde].Abriss ? "Seine Halde wird abgerissen." : WasLagerFehlt(_plan.Lager(p.Halde));
-        }
-        if (p.Spur < 0) return "Neben ihm fehlt eine gerade Straße, die am Kai entlangführt.";
-        if (_plan.Netz.Strassen[_plan.Netz.Spuren[_plan.Netz.Spuren[p.Spur].Neben!.Von].Strasse].Abriss) return "Die Straße unter ihm wird abgerissen.";
-        bool zug = false, weg = false;
-        foreach (var z in _plan.Zugmaschinen) zug |= z.Terminal == p.Terminal && !z.Abriss;
-        if (!zug) return "Im Terminal fehlt eine Zugmaschine.";
-        foreach (var a in _plan.Abstellplaetze) weg |= a.Terminal == p.Terminal && !a.Abriss && _plan.Netz.Erreichbar(a.Spur, p.Spur);
-        if (!weg) return "Vom Abstellplatz führt kein Weg zum Kran.";
-        string grund = "Im Terminal fehlt ein Containerlager.";
-        for (int b = 0; b < _plan.Bloecke.Length; b++)
-        {
-            var block = _plan.Bloecke[b];
-            if (block.Terminal != p.Terminal || block.Abriss) continue;
-            int halt = block.Haltebuchten[0];
-            bool zurueck = false;
-            foreach (var a in _plan.Abstellplaetze) zurueck |= a.Terminal == p.Terminal && !a.Abriss && _plan.Netz.Erreichbar(halt, a.Spur);
-            if (!_plan.Netz.Erreichbar(p.Spur, halt) || !zurueck || !_plan.Netz.Erreichbar(halt, p.Spur)) { grund = "Vom Kran zum Lager und zurück führt kein Weg."; continue; }
-            grund = WasLagerFehlt(b);
-            if (grund.Length == 0) return "";
-        }
-        return grund;
     }
 
     // ------------------------------------------------------------- Zugmaschinen
@@ -112,7 +82,7 @@ public sealed partial class Hafen
         return false;
     }
 
-    /// <summary>Stellt eine neue Zugmaschine auf den Abstellplatz, der dem Ort am nächsten liegt.</summary>
+    /// <summary>Stellt eine neue Zugmaschine auf den Abstellplatz, der dem Ort am nächsten liegt. Ist nirgends Platz, kommt sie später.</summary>
     private void StelleHin(Geraet g)
     {
         var plaetze = new List<(int Weit, int Nr)>();
@@ -136,7 +106,22 @@ public sealed partial class Hafen
                 return;
             }
         }
-        throw new Baufehler("Auf den Abstellplätzen dieses Terminals ist gerade nichts frei.", g.Werk);
+    }
+
+    /// <summary>Gekaufte Zugmaschinen, für die bisher kein Stellplatz frei war, etwa weil es im Terminal noch keinen Fahrweg gab.</summary>
+    private void StelleAusstehende()
+    {
+        int da = 0;
+        foreach (var f in Verkehr.Fahrzeuge) if (f._werk != 0) da++;
+        if (da == _plan.Zugmaschinen.Length) return;
+        foreach (var g in _plan.Zugmaschinen) if (!g.Abriss && !IstDa(g.Werk)) StelleHin(g);
+    }
+
+    /// <summary>Steht diese Zugmaschine schon im Hafen, oder wartet sie noch auf einen Stellplatz?</summary>
+    public bool IstDa(int werk)
+    {
+        foreach (var f in Verkehr.Fahrzeuge) if (f._werk == werk) return true;
+        return false;
     }
 
     // ------------------------------------------------------------------ Umzug
@@ -182,6 +167,8 @@ public sealed partial class Hafen
             var f = Verkehr.Fahrzeuge[i];
             if (f._werk != 0 && !Array.Exists(neu.Zugmaschinen, z => z.Werk == f._werk)) Verkehr.Entferne(f);
         }
+        var da = new List<int>();
+        foreach (var f in Verkehr.Fahrzeuge) if (f._werk != 0) da.Add(f._werk);
         Verkehr.ZieheUm(neu, stapler, teile);
         foreach (var f in Verkehr.Fahrzeuge)
         {
@@ -214,15 +201,27 @@ public sealed partial class Hafen
             krane[kran[k]] = ich;
             ich._nr = kran[k];
             if (ich._halde >= 0) ich._halde = halde[ich._halde];
-            if (!p.Greifer && ich._fahrzeug == 0) (ich._lx, ich._ly) = p.Uebergabe;
+            var bahn = neu.Bahnen[p.Bahn];
+            if (alt.Kais[alt.Bahnen[alt.Krane[k].Bahn].Kai].Von != neu.Kais[bahn.Kai].Von || ich._x < bahn.Von || ich._x > bahn.Bis) throw new Baufehler($"Hier steht gerade {p.Name}.", p.Werk);
+            var frueher = ich._stand >= 0 ? alt.Staende[ich._stand] : null;
+            ich._stand = frueher == null ? -1 : Array.FindIndex(neu.Staende, s => s.Bahn == p.Bahn && s.X == frueher.X && s.Spur >= 0 == frueher.Spur >= 0);
+            if (frueher != null && ich._stand < 0)
+            {
+                if (!Kannweg(ich)) throw new Baufehler($"{p.Name} entlädt gerade ein Schiff und braucht das noch.", p.Werk);
+                ich._zielX = ich._x;
+            }
+            ich._zielX = Math.Clamp(ich._zielX, bahn.Von, bahn.Bis);
         }
-        for (int k = 0; k < krane.Length; k++) krane[k] ??= NeuerKran(neu.Krane[k], k);
         _krane.Clear();
-        foreach (var k in krane) _krane.Add(k!);
+        foreach (var k in krane) if (k != null) _krane.Add(k);
+        for (int k = 0; k < krane.Length; k++) if (krane[k] == null) _krane.Add(NeuerKran(neu, k, _krane));
+        _krane.Sort(static (a, b) => a._nr.CompareTo(b._nr));
 
+        var fertig = new List<int>(); // Schiffe, die bisher ganz entladen werden konnten
         foreach (var s in _schiffe)
         {
             if (s._platz < 0) continue;
+            if (WirdFertig(alt, s._platz, s._stelle)) fertig.Add(s._id);
             var a = alt.Kanten[s._platz];
             Liegekante? b = null;
             int nr = -1, stelle = 0;
@@ -252,33 +251,17 @@ public sealed partial class Hafen
         ZieheStaplerUm(neu, block, stapler);
 
         // Was ein Schiff am Kai noch zum Löschen braucht, bleibt so lange stehen
-        for (int k = 0; k < kran.Length; k++)
-        {
-            if (kran[k] < 0 || !Beliefert(alt, alt.Krane[k]) || Beliefert(neu, neu.Krane[kran[k]])) continue;
-            var p = neu.Krane[kran[k]];
-            bool gebraucht = _krane[kran[k]].Phase != Kranphase.Bereit;
-            foreach (var s in _schiffe) gebraucht |= Unterwegs(s) && s._platz == p.Kante && s.Phase < Schiffsphase.Losmachen && neu.ReichtAn(p, s._stelle);
-            if (gebraucht) throw new Baufehler($"{alt.Krane[k].Name} entlädt gerade ein Schiff und braucht das noch.", alt.Krane[k].Werk);
-        }
+        foreach (var s in _schiffe)
+            if (Unterwegs(s) && s.Phase < Schiffsphase.Losmachen && !s.Leer && fertig.Contains(s._id) && !WirdFertig(neu, s._platz, s._stelle)) throw new Baufehler($"{Schiffsname(s._id)} wird gerade entladen und braucht das noch.", neu.Kanten[s._platz].Werk);
+
+        if (OhneStellplatz(neu, da) > OhneStellplatz(alt, da)) throw new Baufehler("Damit fehlt den Zugmaschinen ein Stellplatz, und neben den Fahrwegen ist kein Platz mehr frei.");
 
         _plan = neu;
         foreach (var g in neu.Zugmaschinen)
         {
-            bool da = false;
-            foreach (var f in Verkehr.Fahrzeuge) da |= f._werk == g.Werk;
-            if (!da) StelleHin(g);
+            if (!g.Abriss && !IstDa(g.Werk)) StelleHin(g);
         }
         Ueberblicke();
-    }
-
-    /// <summary>Findet das, was dieser Kran vom Schiff hebt, einen Weg ins Lager und kommt die Zugmaschine zurück? Vorgemerktes zählt mit.</summary>
-    private static bool Beliefert(Hafenplan plan, Kranplatz p)
-    {
-        if (p.Greifer) return p.Halde >= 0;
-        if (p.Spur < 0) return false;
-        foreach (var b in plan.Bloecke)
-            if (b.Terminal == p.Terminal && plan.Netz.Weg(p.Spur, b.Haltebuchten[0]) != int.MaxValue && plan.Netz.Weg(b.Haltebuchten[0], p.Spur) != int.MaxValue) return true;
-        return false;
     }
 
     private static bool Gleich(Linie a, Linie b)
@@ -365,7 +348,7 @@ public sealed partial class Hafen
             bool leer = w.Art switch
             {
                 Werkart.Strasse => !Verkehr.Benutzt(w.Nr),
-                Werkart.Abstellplatz or Werkart.Stellplaetze => !Verkehr.Benutzt(w.Nr) && ParktWoanders(w.Nr),
+                Werkart.Abstellplatz or Werkart.Stellplaetze or Werkart.Parkplatz => !Verkehr.Benutzt(w.Nr),
                 Werkart.Tor => TorLeer(w.Nr),
                 Werkart.Kran => KranLeer(Array.FindIndex(_plan.Krane, k => k.Werk == w.Nr)),
                 Werkart.Halde => HaldeLeer(Array.FindIndex(_plan.Halden, h => h.Werk == w.Nr)),
@@ -396,15 +379,18 @@ public sealed partial class Hafen
         return 0;
     }
 
-    /// <summary>Haben alle Zugmaschinen des Terminals auch ohne diesen Abstellplatz noch einen Platz? Sonst stünden sie nach der Arbeit auf der Straße.</summary>
-    private bool ParktWoanders(int werk)
+    /// <summary>So viele dieser Zugmaschinen finden in ihrem Terminal keinen Stellplatz, gezählt über alle Terminals.</summary>
+    private static int OhneStellplatz(Hafenplan plan, List<int> da)
     {
-        int terminal = -1;
-        foreach (var a in _plan.Abstellplaetze) if (a.Werk == werk) terminal = a.Terminal;
-        int plaetze = 0;
-        foreach (var a in _plan.Abstellplaetze) if (a.Terminal == terminal && a.Werk != werk) plaetze += a.Plaetze;
-        foreach (var z in _plan.Zugmaschinen) if (z.Terminal == terminal) plaetze--;
-        return plaetze >= 0;
+        int ohne = 0;
+        for (int t = 0; t < plan.Terminals.Length; t++)
+        {
+            int hier = 0;
+            foreach (var z in plan.Zugmaschinen) if (z.Terminal == t && da.Contains(z.Werk)) hier++;
+            foreach (var a in plan.Abstellplaetze) if (a.Terminal == t) hier -= a.Plaetze;
+            ohne += Math.Max(0, hier);
+        }
+        return ohne;
     }
 
     private bool TorLeer(int werk)
@@ -420,15 +406,15 @@ public sealed partial class Hafen
         bool letzter = true; // solange an der Kante noch jemand liegt oder fährt, bleibt einer
         for (int p = 0; p < _krane.Count; p++) letzter &= p == kran || _plan.Krane[p].Kante != _plan.Krane[kran].Kante || _plan.Krane[p].Abriss;
         foreach (var s in _schiffe)
-            if (Unterwegs(s) && s._platz == _plan.Krane[kran].Kante && (letzter || s.Phase < Schiffsphase.Losmachen && Reicht(kran, s) && NurEr(kran, s))) return false;
-        foreach (var f in Verkehr.Fahrzeuge) if (f.Aufgabe == Aufgabe.ZumKran && f._kran == kran) return false;
-        return _plan.Krane[kran].Spur < 0 || !Verkehr.Benutzt(_plan.Krane[kran].Werk);
+            if (Unterwegs(s) && s._platz == _plan.Krane[kran].Kante && letzter) return false; // braucht ihn ein anderes Schiff noch, lehnt der Umzug ab
+        foreach (var f in Verkehr.Fahrzeuge) if (f.Aufgabe is Aufgabe.ZumKran or Aufgabe.LadenAmKran && f._kran == kran) return false;
+        return true;
     }
 
     private bool HaldeLeer(int halde)
     {
         if (_halden[halde].Menge != 0 || _lader[halde].Phase != Laderphase.Bereit || _lader[halde]._menge != 0) return false;
-        foreach (var k in _krane) if (k._menge != 0 && k._halde == halde || _plan.Krane[k._nr].Halde == halde && !KranLeer(k._nr)) return false;
+        foreach (var k in _krane) if (k._menge != 0 && k._halde == halde || Stand(k._nr)?.Halde == halde && !Kannweg(k)) return false;
         foreach (var f in Verkehr.Fahrzeuge) if (f._nutzlast > 0 && f._block == _plan.Lager(halde) && f.Aufgabe != Aufgabe.ZumRand) return false;
         return !Verkehr.Benutzt(_plan.Halden[halde].Werk);
     }

@@ -17,6 +17,10 @@ public enum BefehlArt
     Behalten = 7,
     Umbenennen = 8,
     Rueckgaengig = 9,
+    /// <summary>Eine Zugmaschine oder ein Reach Stacker für ein Terminal. Wert ist die Nummer des Terminals, in den Zahlen steht die <see cref="Werkart"/>. Einen Platz sucht sich das Gerät selbst.</summary>
+    Kaufen = 10,
+    /// <summary>Gibt das zuletzt gekaufte Gerät dieser Art wieder ab, sobald es nichts mehr zu tun hat. Angaben wie beim Kaufen.</summary>
+    Verkaufen = 11,
 }
 
 /// <summary>Jede Änderung am Hafen ist ein Befehl, egal ob von Spieler, Mitspieler oder Automatik.</summary>

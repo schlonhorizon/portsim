@@ -59,7 +59,7 @@ internal static class Hafenpruefung
             foreach (var f in h.Verkehr.Fahrzeuge)
             {
                 // Was Leon am 2026-12-29 beim Zusehen dumm fand
-                if (h.Krane.FirstOrDefault(k => plan.Krane[k.Nr].Spur == f.Spuren[0]) is { } dort && f.Container == 0 && f.Tempo == 0
+                if (h.Krane.FirstOrDefault(k => h.Stand(k.Nr)?.Spur == f.Spuren[0]) is { } dort && f.Container == 0 && f.Tempo == 0
                     && !h.Schiffe.Any(s => h.Reicht(dort.Nr, s) && s.Phase is Schiffsphase.Heran or Schiffsphase.Festmachen or Schiffsphase.Loeschen) && dort.Phase == Kranphase.Bereit) Fehler("Niemand wartet unter einem Kran ohne Schiff", $"Fahrzeug {f.Id}, Kran {dort.Nr}");
                 if (f.Tempo > 0 || f.Seit == 0) continue;
                 if (plan.Bloecke.Any(b => b.Spur == f.Spuren[0])) laengsterHalt = Math.Max(laengsterHalt, welt.Uhr.Takt - f.Seit);
@@ -386,6 +386,17 @@ internal static class Hafenpruefung
         }
     }
 
+    /// <summary>Eine Stelle, an der ein Weg so eng umbiegt, dass er neben sich selbst zurückläuft. Gewendet wird nur, wo es dafür einen eigenen Weg gibt.</summary>
+    public static string? Knick(Netz netz)
+    {
+        foreach (var s in netz.Spuren)
+        {
+            if (s.Wende) continue;
+            if (s.Linie.Kehre() is >= 0 and var ab) return $"{s.Name} nach {ab / 1000} m bei {s.Linie.Ort(ab).X / 1000}, {s.Linie.Ort(ab).Y / 1000}";
+        }
+        return null;
+    }
+
     public static void Strasse(Verkehr v, Action<string, string> fehler)
     {
         var teile = v.Fahrzeuge.Select(f => (F: f, T: v.Teile(f))).ToArray();
@@ -416,8 +427,15 @@ internal static class Hafenpruefung
     private static List<(int X, int Y)> Punkte(Verkehr v, Fahrzeug f)
     {
         var p = new List<(int, int)>();
-        foreach (var (spur, von, bis) in v.Teile(f))
+        // Die Kreise ragen über Front und Heck hinaus. Im Stand halten Fahrzeuge 2,5 m Abstand, zwei Kreise brauchen 2,6 m. Deshalb zählen die äußersten 10 cm nicht mit.
+        var teile = v.Teile(f).ToList();
+        for (int i = 0; i < teile.Count; i++)
+        {
+            var (spur, von, bis) = teile[i];
+            if (i == 0) bis -= 100;
+            if (i == teile.Count - 1) von += 100;
             for (int s = bis; s > von; s -= 1_300) p.Add(v.Netz.Spuren[spur].Linie.Ort(s));
+        }
         return p;
     }
 

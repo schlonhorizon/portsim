@@ -134,10 +134,14 @@ public enum Kranphase { Bereit, SenkenSchiff, Greifen, HebenSchiff, ZumLand, Ueb
 public sealed class Kran
 {
     internal int _nr, _phase, _ms, _dauer, _container, _menge, _hub, _grund, _fahrzeug, _schiff, _ziel, _bucht = -1, _halde = -1; // auf diese Halde kommt, was im Greifer ist
+    internal int _stand = -1, _x, _zielX; // Standplatz, und wo er am Kai gerade ist
     internal int _sx, _sy, _sz, _lx, _ly, _lz; // zwischen diesen beiden Punkten arbeitet er gerade
     internal long _arbeit, _warten;
 
     public int Nr => _nr;
+    /// <summary>Wo er auf seiner Bahn gerade ist, gemessen vom Anfang des Kaistücks.</summary>
+    public int X => _x;
+    public bool Faehrt => _x != _zielX;
 
     public Kranphase Phase => (Kranphase)_phase;
     public int Ms => _ms;
@@ -152,6 +156,8 @@ public sealed class Kran
     public Grund Grund => (Grund)_grund;
     /// <summary>Nummer des Schiffs, an dem er gerade arbeitet, sonst 0.</summary>
     public int Schiff => _schiff;
+    /// <summary>Das Fahrzeug, das er gerade belädt oder für das er schon greift, sonst 0.</summary>
+    public int Fahrzeug => _fahrzeug;
     /// <summary>Der Container, den er als Nächstes greift, sonst 0.</summary>
     public int Ziel => Phase is Kranphase.ZumSchiff or Kranphase.SenkenSchiff or Kranphase.Greifen ? _ziel : 0;
     /// <summary>Ladestelle, über der er gerade arbeitet, sonst -1.</summary>
@@ -173,6 +179,9 @@ public sealed class Kran
         a.Wert(ref _schiff);
         a.Wert(ref _ziel);
         a.Wert(ref _bucht);
+        a.Wert(ref _stand);
+        a.Wert(ref _x);
+        a.Wert(ref _zielX);
         a.Wert(ref _sx);
         a.Wert(ref _sy);
         a.Wert(ref _sz);
@@ -261,4 +270,4 @@ public sealed class Stapler
 }
 
 /// <summary>Neue Aufgaben nur hinten anfügen. Umlagern heißt: Eine Zugmaschine holt einen Container aus einem Block, der abgerissen wird.</summary>
-public enum Aufgabe { Keine, ZumKran, ZumLager, ZumTor, AmTor, Holen, ZumRand, Abstellen, Laden, Umlagern }
+public enum Aufgabe { Keine, ZumKran, ZumLager, ZumTor, AmTor, Holen, ZumRand, Abstellen, Laden, Umlagern, LadenAmKran }

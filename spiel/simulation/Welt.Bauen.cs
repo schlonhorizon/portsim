@@ -99,7 +99,7 @@ public sealed partial class Welt
     /// <summary>Rechnet ein Bauvorhaben durch, ohne etwas zu ändern. Am Ende zählt trotzdem, was beim Ausführen des Befehls gilt.</summary>
     public Vorschau Probiere(Werkart art, int[] zahlen) => Passt(Plane(art, zahlen)());
 
-    private static int Laenge(Werkart art) => art switch { Werkart.Strasse => 8, Werkart.Kaimauer => 4, Werkart.Containerlager or Werkart.Halde => 6, Werkart.Abstellplatz => 5, Werkart.Stellplaetze => 7, Werkart.Kran or Werkart.Licht => 3, _ => 2 };
+    private static int Laenge(Werkart art) => art switch { Werkart.Strasse => 8, Werkart.Kaimauer => 4, Werkart.Containerlager or Werkart.Halde => 6, Werkart.Abstellplatz => 5, Werkart.Stellplaetze or Werkart.Parkplatz => 7, Werkart.Kran or Werkart.Licht => 3, _ => 2 };
 
     /// <summary>Prüft die Angaben und ergänzt, was sich von selbst ergibt.</summary>
     private Bauwerk Neues(Werkart art, int[] zahlen, string name)
@@ -111,8 +111,13 @@ public sealed partial class Welt
         int grenze = 2 * Karte.Groesse;
         foreach (int z in zahlen) if (z < -grenze || z > grenze) throw new Baufehler("Das liegt außerhalb der Karte.");
         zahlen = (int[])zahlen.Clone();
-        if (art == Werkart.Strasse) (zahlen[4], zahlen[5], zahlen[6], zahlen[7]) = (zahlen[4] != 0 ? 1 : 0, Hafen!.Vorgaben.Strassentempo, 1, 0);
-        if (art is Werkart.Containerlager or Werkart.Halde or Werkart.Abstellplatz && zahlen[4] is not (1 or -1)) throw new Baufehler("Die Seite der Straße fehlt.");
+        if (art == Werkart.Strasse)
+        {
+            (zahlen[4], zahlen[5], zahlen[6], zahlen[7]) = (zahlen[4] != 0 ? 1 : 0, Hafen!.Vorgaben.Strassentempo, 1, 0);
+            var (a, b) = (Hafen.Plan.Angedockt((zahlen[0], zahlen[1])), Hafen.Plan.Angedockt((zahlen[2], zahlen[3])));
+            if (a != b) (zahlen[0], zahlen[1], zahlen[2], zahlen[3]) = (a.X, a.Y, b.X, b.Y);
+        }
+        if (art is Werkart.Containerlager or Werkart.Halde or Werkart.Abstellplatz or Werkart.Parkplatz && zahlen[4] is not (1 or -1)) throw new Baufehler("Die Seite der Straße fehlt.");
         if (art == Werkart.Stellplaetze && zahlen[6] is < 1 or > 40) throw new Baufehler("Die Zahl der Stellplätze stimmt nicht.");
         if (art == Werkart.Containerlager)
         {
@@ -136,6 +141,7 @@ public sealed partial class Welt
     {
         Hafen = Hafen!.Umgezogen(plan, teile);
         Karte.Setze(plan.Hoehen);
+        _abrissPause = 0; // jetzt ist etwas anders, vielleicht geht nun auch der Rest weg
     }
 
     private void Merke(Eingriff e)
@@ -155,7 +161,12 @@ public sealed partial class Welt
     {
         string name = b.Text.Trim();
         if (name.Length > NameLaenge) throw new Baufehler($"Der Name ist länger als {NameLaenge} Zeichen.");
-        var neu = Neues((Werkart)b.Wert, [.. b.Zahlen], name);
+        Baue((Werkart)b.Wert, [.. b.Zahlen], name);
+    }
+
+    private void Baue(Werkart art, int[] zahlen, string name = "")
+    {
+        var neu = Neues(art, zahlen, name);
         var plan = Hafenplan.Baue(Hafen!.Vorgaben, Karte, [.. Werke, neu]);
         PruefeTerminal(plan, neu);
         Uebernimm(plan);
@@ -163,6 +174,52 @@ public sealed partial class Welt
         var e = new Eingriff();
         e.Werke.Add((neu.Nr, null));
         Merke(e);
+    }
+
+    private (int Terminal, Werkart Art) Geraet(Befehl b)
+    {
+        if (b.Zahlen.Count != 1 || (Werkart)b.Zahlen[0] is not (Werkart.Zugmaschine or Werkart.Stapler)) throw new Baufehler("Die Angaben sind unvollständig.");
+        int t = Array.FindIndex(Hafen!.Plan.Terminals, t => t.Werk == b.Wert);
+        return t >= 0 ? (t, (Werkart)b.Zahlen[0]) : throw new Baufehler("Dieses Terminal gibt es nicht mehr.");
+    }
+
+    private void Kaufe(Befehl b)
+    {
+        var (t, art) = Geraet(b);
+        var plan = Hafen!.Plan;
+        if (art == Werkart.Zugmaschine)
+        {
+            var p = plan.Mittendrin(t);
+            Baue(art, [p.X, p.Y]);
+            return;
+        }
+        // Dorthin, wo bisher die wenigsten arbeiten
+        var gassen = new List<(int Schon, int Block)>();
+        for (int i = 0; i < plan.Bloecke.Length; i++)
+        {
+            if (plan.Bloecke[i].Terminal != t || plan.Bloecke[i].Abriss) continue;
+            int schon = 0;
+            foreach (var g in Hafen.Stapler) if (plan.Schritt(g.ZielBlock >= 0 ? g.ZielBlock : g.Block, i) >= 0) schon += plan.Bloecke[g.Block].Gasse == plan.Bloecke[i].Gasse ? 100 : 1;
+            gassen.Add((schon, i));
+        }
+        if (gassen.Count == 0) throw new Baufehler("Ein Reach Stacker arbeitet in einem Containerlager. In diesem Terminal steht noch keins.");
+        gassen.Sort();
+        for (int i = 0; ; i++)
+        {
+            var hier = plan.Bloecke[gassen[i].Block];
+            var p = hier.Achse.Welt((hier.VonX + hier.BisX) / 2, hier.GasseY);
+            try { Baue(art, [p.X, p.Y]); return; }
+            catch (Baufehler) when (i + 1 < gassen.Count) { }
+        }
+    }
+
+    private void Verkaufe(Befehl b)
+    {
+        var (t, art) = Geraet(b);
+        int nr = 0;
+        foreach (var g in art == Werkart.Stapler ? Hafen!.Plan.Stapler : Hafen!.Plan.Zugmaschinen) if (g.Terminal == t && !g.Abriss) nr = Math.Max(nr, g.Werk);
+        if (nr == 0) throw new Baufehler("In diesem Terminal gibt es keins mehr.");
+        Reisse(nr);
     }
 
     private void Benenne(Befehl b)
@@ -249,7 +306,7 @@ public sealed partial class Welt
         eingriff.Werke.Add((w.Nr, w));
         foreach (var (_, neu) in teile) eingriff.Werke.Add((neu, null));
         Merke(eingriff);
-        RaeumeAb(0, ohne);
+        RaeumeAb(ohne);
         return true;
     }
 
@@ -269,7 +326,7 @@ public sealed partial class Welt
         var neue = new List<Bauwerk>();
         foreach (var b in Werke) if (weg.Contains(b.Nr) && !b.Abriss) neue.Add(b with { Abriss = true });
         Ersetze(neue);
-        RaeumeAb(0, danach);
+        RaeumeAb(danach);
     }
 
     /// <summary>Was mit diesem Bauwerk zusammen weg muss.</summary>
@@ -291,21 +348,25 @@ public sealed partial class Welt
 
     /// <summary>Nimmt leere, vorgemerkte Bauwerke weg. Klappt es nicht mit allen zusammen, dann der Reihe nach einzeln.</summary>
     /// <param name="danach">Ein Plan, der schon gerechnet ist und passen könnte.</param>
-    private void RaeumeAb(long runde, Hafenplan? danach = null)
+    private void RaeumeAb(Hafenplan? danach = null)
     {
         bool etwas = false;
         foreach (var w in Werke) etwas |= w.Abriss;
-        if (!etwas) return;
+        if (!etwas) { _abrissPause = 0; return; }
         for (int mal = 0; mal < 4; mal++) // ist das eine weg, geht vielleicht auch das nächste
         {
             var weg = Hafen!.Abreissbar();
-            if (weg.Count == 0 || !Weg(weg, danach))
-            {
-                if (weg.Count > 1) Weg([weg[(int)(runde % weg.Count)]]);
-                return;
-            }
+            if (weg.Count == 0) return;
+            if (Weg(weg, danach) || weg.Count > 1 && Weg([weg[_abrissRunde++ % weg.Count]])) { _abrissPause = 0; continue; }
+            // Jeder Versuch plant den ganzen Hafen neu. Solange es nicht klappt, wird er seltener
+            _abrissPause = Math.Min(240, Math.Max(20, 2 * _abrissPause));
+            _abrissAb = Uhr.Takt + _abrissPause;
+            return;
         }
     }
+
+    private int _abrissPause, _abrissRunde;
+    private long _abrissAb;
 
     private bool Weg(List<int> nummern, Hafenplan? danach = null)
     {
@@ -316,10 +377,15 @@ public sealed partial class Welt
             bool passt = danach != null && danach.Werke.Count == rest.Count;
             for (int i = 0; passt && i < rest.Count; i++) passt = danach!.Werke[i] == rest[i];
             if (passt) Uebernimm(danach!); else Uebernimm(rest);
+            _abrissGrund = "";
             return true;
         }
-        catch (Baufehler) { return false; }
+        catch (Baufehler f) { _abrissGrund = f.Message; return false; }
     }
+
+    [NurHilfe] private string _abrissGrund = "";
+    /// <summary>Warum dieses Bauwerk noch steht, obwohl es niemand mehr benutzt. Leer, wenn es noch gebraucht wird oder gar nicht weg soll.</summary>
+    public string WasHaelt(int werk) => FindeWerk(werk) is { Abriss: true } && Hafen!.Abreissbar().Contains(werk) ? _abrissGrund : "";
 
     private void Behalte(int nr)
     {
@@ -370,6 +436,9 @@ public sealed partial class Welt
     {
         a.Bereich("Bauwerke");
         a.Wert(ref _letzteNr);
+        a.Wert(ref _abrissPause);
+        a.Wert(ref _abrissRunde);
+        a.Wert(ref _abrissAb);
         int anzahl = Werke.Count;
         a.Wert(ref anzahl);
         if (anzahl is < 0 or > 10_000) throw new InvalidDataException("Zu viele Bauwerke");

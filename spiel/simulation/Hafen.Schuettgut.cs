@@ -92,40 +92,65 @@ public sealed partial class Hafen
     {
         var p = _plan.Halden[halde];
         int rand = Hafenplan.Haldenrand(p), mitte = p.Breit / 2, j = Grat(p), voll = _halden[halde].Fuer(p.Hoechstens);
-        var (kx, ky) = kran >= 0 ? p.Achse.Hier(_plan.Krane[kran].Ort) : (0, 0);
+        var (kx, ky) = kran >= 0 ? p.Achse.Hier(Kranort(kran)) : (0, 0);
         if (kran >= 0) mitte = Math.Clamp((kx - p.X0) / Haldenplatz.Raster, rand, p.Breit - rand - 1);
         // Nimmt der Radlader auf einer Seite weg, wandert der Grat. Dann ist die Reihe daneben die höchste.
         bool Frei(int i) => _halden[halde].Feld(i, j - 1) < voll && _halden[halde].Feld(i, j) < voll && _halden[halde].Feld(i, j + 1) < voll;
         for (int weit = 0; weit <= p.Breit; weit++)
             foreach (int i in (ReadOnlySpan<int>)[mitte + weit, mitte - weit])
-                if (i >= rand && i < p.Breit - rand && Frei(i) && (kran < 0 || Portsim.Simulation.Linie.Abstand(kx, ky, p.X0 + i * Haldenplatz.Raster, p.GratY) <= Hafenplan.Greifweite)) return i;
+                if (i >= rand && i < p.Breit - rand && Frei(i) && !_halden[halde].AmRand(i, rand + 1) && (kran < 0 || Portsim.Simulation.Linie.Abstand(kx, ky, p.X0 + i * Haldenplatz.Raster, p.GratY) <= Hafenplan.Greifweite)) return i;
         return -1;
     }
 
+    /// <summary>Wohin der Greifer als Nächstes entladen könnte: in einen Kipper neben ihm oder auf die Halde.</summary>
     private bool SchuettgutVor(Kran k, Schiff s, int punkt, out Grund warum)
     {
         var p = _plan.Krane[k._nr];
-        warum = Grund.LagerVoll;
-        if (p.Halde < 0) { warum = Grund.Unfertig; return false; }
-        if (Abwurf(p.Halde, k._nr) < 0) return false;
+        var stand = _plan.Staende[k._stand];
+        warum = Grund.Keiner;
+        if (AmKran(k) == null)
+        {
+            if (stand.Halde >= 0 && Abwurf(stand.Halde, k._nr) < 0) { warum = Grund.LagerVoll; return false; }
+            if (stand.Halde < 0 && (stand.Spur < 0 || Versprochen(k._nr) == 0)) { warum = stand.Spur < 0 ? Grund.Unfertig : Grund.AufLkw; return false; }
+        }
         var raum = _v.Laderaum;
         k._hub++;
-        (k._sx, k._sy) = p.Bug.Ab(Liegeort(s), _plan.Ladepunkt(p.Ware, punkt), (k._hub % 3 - 1) * raum.Breite / 5);
-        k._sz = Fuellhoehe(s._menge, _plan.Halden[p.Halde].Gut);
+        (k._sx, k._sy) = _plan.Kanten[s._platz].Bug.Ab(Liegeort(s), _plan.Ladepunkt(p.Ware, punkt), (k._hub % 3 - 1) * raum.Breite / 5);
+        k._sz = Fuellhoehe(s._menge, _v.Gueter[0]);
         return true;
     }
 
     private bool GreifeSchuettgut(Kran k, Schiff s, out Grund warum)
     {
         warum = Grund.LagerVoll;
-        int halde = _plan.Krane[k._nr].Halde, i = halde < 0 ? -1 : Abwurf(halde, k._nr);
-        if (i < 0) return false;
-        var p = _plan.Halden[halde];
-        int voll = (int)((long)_v.Greifer.Liter * p.Gut.Dichte / 1000);
-        k._halde = halde;
+        var stand = _plan.Staende[k._stand];
+        if (AmKran(k) != null || stand.Halde < 0) ZumKipper(k);
+        else if (!ZurHalde(k)) return false;
+        int voll = (int)((long)_v.Greifer.Liter * _v.Gueter[0].Dichte / 1000);
         k._menge = Math.Min(s._menge, voll - ZufallFuer(s).Unter(voll / 8)); // mal ist er ganz voll, mal nicht
         s._menge -= k._menge;
         Verschiebe(Ort.Schiff, s._id, Ort.Kran, k._nr, k._menge);
+        return true;
+    }
+
+    /// <summary>Der Greifer schwenkt über die Haltebucht neben dem Kran.</summary>
+    private void ZumKipper(Kran k)
+    {
+        var stand = _plan.Staende[k._stand];
+        k._halde = -1;
+        (k._lx, k._ly) = Ladungsort(stand.Spur, _v.Kipper);
+        k._lz = Kaihoehe + Bordwand;
+    }
+
+    private const int Bordwand = 3_600; // Unterkante des Greifers, wenn er über der Mulde öffnet
+
+    /// <summary>Der Greifer schwenkt über die Halde. Falsch, wenn dort nichts mehr hinpasst.</summary>
+    private bool ZurHalde(Kran k)
+    {
+        int halde = _plan.Staende[k._stand].Halde, i = halde < 0 ? -1 : Abwurf(halde, k._nr);
+        if (i < 0) return false;
+        var p = _plan.Halden[halde];
+        k._halde = halde;
         (k._lx, k._ly) = p.Achse.Welt(p.X0 + i * Haldenplatz.Raster + Haldenplatz.Raster / 2, p.Y0 + Grat(p) * Haldenplatz.Raster + Haldenplatz.Raster / 2);
         k._lz = Kaihoehe + _halden[halde].Hoehe(i, Grat(p)) + _v.Greifer.Fallhoehe;
         return true;
@@ -136,6 +161,15 @@ public sealed partial class Hafen
     private void Schuette(Kran k)
     {
         int halde = k._halde;
+        if (halde < 0)
+        {
+            var f = Verkehr.Finde(k._fahrzeug)!;
+            int teil = Math.Min(k._menge, f._nutzlast - f._menge);
+            Verschiebe(Ort.Kran, k._nr, Ort.Fahrzeug, f._id, teil);
+            (f._menge, k._menge) = (f._menge + teil, k._menge - teil);
+            return;
+        }
+        k._halde = -1;
         var p = _plan.Halden[halde];
         Verschiebe(Ort.Kran, k._nr, Ort.Lager, halde, k._menge);
 #if PROBE_SCHWUND
@@ -172,9 +206,84 @@ public sealed partial class Hafen
         }
     }
 
+    /// <summary>Der Greifer ist wieder oben. Ist der Kipper voll oder kommt nichts mehr nach, fährt er los.</summary>
+    private void SchickeKipper(Kran k)
+    {
+        var f = Verkehr.Finde(k._fahrzeug)!;
+        k._fahrzeug = 0;
+        if (f._menge >= f._nutzlast || k._menge == 0 && Kommtnoch(k._nr) == 0) VonDerKarte(f, f._ausfahrt);
+    }
+
+    /// <summary>So viele kg hebt dieser Kran voraussichtlich noch aus Schiffen, die liegen oder gleich festmachen.</summary>
+    private long Kommtnoch(int kran)
+    {
+        long kg = _krane[kran]._menge;
+        foreach (var s in _schiffe)
+        {
+            if (!Erwartet(s) || s.Phase < Schiffsphase.Heran || !Reicht(kran, s)) continue;
+            int teilen = 0;
+            for (int k = 0; k < _krane.Count; k++) if (Reicht(k, s)) teilen++;
+            kg += (s._menge + teilen - 1) / teilen;
+        }
+        return kg;
+    }
+
+    /// <summary>So viele kg passen noch in die Kipper, die zu diesem Kran unterwegs sind oder neben ihm stehen.</summary>
+    private long Versprochen(int kran)
+    {
+        long kg = 0;
+        foreach (var f in Verkehr.Fahrzeuge) if (f._nutzlast > 0 && f._block < 0 && f._kran == kran && f.Aufgabe != Aufgabe.ZumRand) kg += f._nutzlast - f._menge;
+        return kg;
+    }
+
+    private const int KipperJeKran = 4; // so viele sind höchstens zugleich für einen Kran unterwegs
+
+    /// <summary>Liegt ein Schiff mit Schüttgut an einem Kran mit Haltebucht, kommen Kipper direkt dorthin. Ist nichts mehr für sie da, fahren sie wieder.</summary>
+    private void BestelleFuerKrane(long takt)
+    {
+        foreach (var k in _krane)
+        {
+            if (!Schuettet(k)) continue;
+            int unterwegs = 0;
+            long rest = k._stand < 0 || _plan.Krane[k._nr].Abriss && Ersatz(k._nr) ? 0 : Kommtnoch(k._nr);
+            foreach (var f in Verkehr.Fahrzeuge)
+            {
+                if (f._nutzlast == 0 || f._block >= 0 || f._kran != k._nr || f.Aufgabe == Aufgabe.ZumRand) continue;
+                unterwegs++;
+                if (rest == 0 && f.Aufgabe == Aufgabe.LadenAmKran && k._fahrzeug != f._id)
+                {
+                    if (f._menge > 0) VonDerKarte(f, f._ausfahrt); else SchickeHeim(f);
+                }
+            }
+            if (rest == 0 || unterwegs >= KipperJeKran || _direkt[k._stand].Length == 0) continue;
+            long fehlt = rest - Versprochen(k._nr);
+            if (fehlt <= 0) continue;
+            var zufall = _wetter[Array.FindIndex(_v.Linien, f => f.Ware == _plan.Krane[k._nr].Ware)];
+            int zufahrt = _direkt[k._stand][zufall.Unter(_direkt[k._stand].Length)];
+            if (Verkehr.Setze(_v.Kipper, zufahrt, _v.Arten[_v.Kipper].Laenge) is not { } neu) continue; // Zufahrt gerade belegt
+            neu._nutzlast = _v.Arten[_v.Kipper].Nutzlast - zufall.Unter(1_500);
+            (neu._block, neu._kran) = (-1, k._nr);
+            neu._ausfahrt = _plan.Ausfahrten[zufall.Unter(_plan.Ausfahrten.Length)];
+            ZumTorVor(neu, zufahrt, Kranspur(k._nr));
+        }
+    }
+
+    /// <summary>Zum Kran darf, wer dort noch in die Haltebucht passt.</summary>
+    private void LassZumKran(Fahrzeug f)
+    {
+        int spur = Kranspur(f._kran), da = 0;
+        if (Kommtnoch(f._kran) == 0 || spur < 0) { SchickeHeim(f); return; }
+        foreach (var g in Verkehr.Fahrzeuge) if (g != f && g._ziel == spur) da++;
+        if (da >= _plan.Netz.Spuren[spur].Neben!.Plaetze) return;
+        if (Verkehr.Fahrzeit(f, spur) == int.MaxValue) { SchickeHeim(f); return; }
+        f._aufgabe = (int)Aufgabe.LadenAmKran;
+        Verkehr.Schicke(f, spur);
+    }
+
     /// <summary>Durch das Tor darf, wer an der Halde einen freien Halteplatz bekommt.</summary>
     private void LassEin(Fahrzeug f)
     {
+        if (f._block < 0) { LassZumKran(f); return; }
         var p = _plan.Halden[f._block - _plan.Bloecke.Length];
         int halt = FreierHalt(p.Haltebuchten, p.Achse, p.X0);
         if (halt < 0) return;

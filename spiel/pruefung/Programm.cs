@@ -29,11 +29,13 @@ internal static class Programm
             case "zeit": foreach (var (was, gut, mehr) in Hafenpruefung.Rechenzeit()) Pruefe(was, gut, mehr); return Schluss();
             case "eingriff": foreach (var (was, gut, mehr) in Bauprobe.Eingriffszeit()) Pruefe(was, gut, mehr); return Schluss();
             case "wild" when a.Length >= 3: foreach (var (was, gut, mehr) in Bauprobe.WilderUmbau(int.Parse(a[1]), int.Parse(a[2]), a.Length > 3 ? uint.Parse(a[3]) : 1)) Pruefe(was, gut, mehr); return Schluss();
+            case "neuling" when a.Length >= 3: foreach (var (was, gut, mehr) in Neuling.Baue(int.Parse(a[1]), int.Parse(a[2]), a.Length > 3)) Pruefe(was, gut, mehr); return Schluss();
             case "laeufe": Laeufe(a.Length > 1 ? a[1] : "ergebnis"); return Schluss();
             case { } teil when Teile.TryGetValue(teil, out var nur): foreach (var (was, gut, mehr) in Sicher(nur)) Pruefe(was, gut, mehr); return Schluss();
+            case "grundriss" when a.Length >= 3: return Grundriss.Zeige(a[1], a[2], a.Length > 3 ? int.Parse(a[3]) : 0);
             case "vergleich" when a.Length >= 3: return Vergleich(a.Skip(1).ToArray());
             default:
-                Console.WriteLine($"Aufruf: sauber | alles [Ordner] | laeufe [Ordner] | {string.Join(" | ", Teile.Keys)} | wild Läufe Stunden [Startwert] | eingriff | zeit | netz Fahrzeuge | vergleich Ordner Ordner ...");
+                Console.WriteLine($"Aufruf: sauber | alles [Ordner] | laeufe [Ordner] | {string.Join(" | ", Teile.Keys)} | wild Läufe Stunden [Startwert] | eingriff | zeit | netz Fahrzeuge | neuling Startwert Häfen [genau] | grundriss Bauplan Ziel [Stunden] | vergleich Ordner Ordner ...");
                 return 2;
         }
     }
@@ -154,6 +156,7 @@ internal static class Programm
     {
         ["monat"] = Hafenpruefung.DreissigTage, ["regel"] = Hafenpruefung.Regelvergleich, ["enge"] = Hafenpruefung.EngesNetz,
         ["kreuzungen"] = Bauprobe.Kreuzungen, ["formen"] = Bauprobe.Formen, ["hand"] = Bauprobe.VonHand, ["abschnitte"] = Bauprobe.Abschnitte, ["tief"] = Bauprobe.TiefesLager, ["ecken"] = Bauprobe.Ecken, ["liegen"] = Bauprobe.Freiliegen, ["umbau"] = () => Bauprobe.WilderUmbau(4, 10),
+        ["eigene"] = () => [.. Neuling.Baue(9001, 24)], ["raeumung"] = () => [.. Raeumung.Laeufe(3)],
     };
 
     /// <summary>Bricht ein Teil ab, ist das ein Fehler wie jeder andere. Die übrigen Teile sollen trotzdem berichten.</summary>

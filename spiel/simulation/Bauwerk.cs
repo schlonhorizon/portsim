@@ -4,7 +4,7 @@ using System.IO;
 namespace Portsim.Simulation;
 
 /// <summary>Was sich bauen lässt. Neue Arten nur hinten anfügen: Die Nummern stehen in Spielständen.</summary>
-public enum Werkart { Strasse = 1, Kaimauer, Terminal, Containerlager, Halde, Abstellplatz, Stellplaetze, Kran, Zugmaschine, Stapler, Tor, Licht, Gebaeude }
+public enum Werkart { Strasse = 1, Kaimauer, Terminal, Containerlager, Halde, Abstellplatz, Stellplaetze, Kran, Zugmaschine, Stapler, Tor, Licht, Gebaeude, Parkplatz }
 
 /// <summary>Das Gebaute passt nicht hierhin. Die Meldung ist für den Spieler gedacht.</summary>
 public sealed class Baufehler(string grund, int werk = 0) : Exception(grund)
@@ -22,6 +22,7 @@ public sealed class Baufehler(string grund, int werk = 0) : Exception(grund)
 /// Punkte und Angaben in mm. Bei Straße: Anfang, Ende, Einbahn, Tempo, Rang, fest vorgegeben, dazu bei Kurven zwei Griffe.
 /// Kaimauer: Anfang, Ecken, Ende, das Wasser liegt rechts. Terminal: die Ecken gegen den Uhrzeigersinn.
 /// Containerlager, Halde und Abstellplatz: Anfang und Ende auf der Straßenmitte, Seite (1 links, -1 rechts), dahinter Lagen und Reihen, Tiefe oder nichts. Beim Containerlager kommt zuletzt noch sein Koordinatenkreuz.
+/// Parkplatz: Anfang und Ende auf dem Fahrweg davor, Seite, Plätze je Reihe, Reihen.
 /// Stellplätze: der erste von Straße zu Straße, Schritt zum nächsten, Anzahl. Kran: Punkt auf der Kaikante, 1 für Greifer. Licht: Punkt, 1 für Laterne statt Mast. Alles andere: ein Punkt.
 /// </param>
 /// <param name="Abriss">Vorgemerkt: Es wird geleert und verschwindet dann.</param>
@@ -46,6 +47,10 @@ public sealed record Bauwerk(int Nr, Werkart Art, string Name, int[] Zahlen, boo
     /// <summary>Containerreihen von der Straße nach hinten.</summary>
     public int Reihen => Zahlen.Length > 6 ? Zahlen[6] : Block.Reihen;
 
+    /// <summary>Stellplätze nebeneinander und Reihen hintereinander.</summary>
+    public int Parkplaetze => Zahlen[5];
+    public int Parkreihen => Zahlen[6];
+
     public bool Greifer => Zahlen[2] != 0;
     public bool Laterne => Zahlen[2] != 0;
 
@@ -58,7 +63,8 @@ public sealed record Bauwerk(int Nr, Werkart Art, string Name, int[] Zahlen, boo
             string name = art switch
             {
                 Werkart.Strasse => $"Straße {n}", Werkart.Kaimauer => $"Kai {n}", Werkart.Terminal => $"Terminal {n}", Werkart.Containerlager => $"Block {buchstabe}", Werkart.Halde => $"Halde {n}",
-                Werkart.Abstellplatz or Werkart.Stellplaetze => $"Abstellplatz {n}", Werkart.Kran => $"Mobilkran {n}", Werkart.Zugmaschine => $"Zugmaschine {n}", Werkart.Stapler => $"Reach Stacker {n}", Werkart.Tor => $"Tor {n}",
+                Werkart.Abstellplatz or Werkart.Stellplaetze => $"Abstellplatz {n}", Werkart.Kran => zahlen[2] != 0 ? $"Greiferkran {n}" : $"Mobilkran {n}", Werkart.Zugmaschine => $"Zugmaschine {n}", Werkart.Stapler => $"Reach Stacker {n}", Werkart.Tor => $"Tor {n}",
+                Werkart.Parkplatz => $"Parkplatz {n}",
                 Werkart.Licht => zahlen[2] != 0 ? $"Laterne {n}" : $"Lichtmast {n}", _ => $"Gebäude {n}",
             };
             bool frei = true;

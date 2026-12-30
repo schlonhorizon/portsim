@@ -104,6 +104,18 @@ public sealed class Halde
     /// <summary>kg, die ein Feld um einen Meter erhöhen.</summary>
     private int JeMeter => _platz.Gut.Dichte * (Haldenplatz.Raster / 1000) * (Haldenplatz.Raster / 1000);
 
+    /// <summary>Reicht der Fuß des Bergs in der Nähe dieser Spalte schon bis neben ein Randfeld? Noch eine Ladung könnte bis auf den Rand rutschen.</summary>
+    internal bool AmRand(int i, int weit)
+    {
+        int genug = (int)((long)_platz.Gut.Boeschung * Haldenplatz.Raster / 1000 * JeMeter / 1000) * 3 / 4;
+        for (int u = Math.Max(1, i - weit); u <= Math.Min(_breit - 2, i + weit); u++)
+        {
+            if (Feld(u, 1) > genug || Feld(u, _tief - 2) > genug) return true;
+            if (u == 1 || u == _breit - 2) for (int j = 1; j < _tief - 1; j++) if (Feld(u, j) > genug) return true;
+        }
+        return false;
+    }
+
     /// <summary>Verteilt eine Ladung auf ein Feld und seine acht Nachbarn, so breit öffnet der Greifer.</summary>
     internal void Schuette(int i, int j, int kg)
     {

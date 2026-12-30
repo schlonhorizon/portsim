@@ -239,7 +239,11 @@ internal static class Bauprobe
                     else if (fall < 10) (art, wert) = (BefehlArt.Behalten, werke.FirstOrDefault(x => x.Abriss)?.Nr ?? 0);
                     else art = BefehlArt.Rueckgaengig;
                     letzter = $"{art} {(art == BefehlArt.Bauen ? $"{(Werkart)wert} [{string.Join(", ", zahlen!)}]" : wert == 0 ? "" : $"{eins.Art} {wert}")}";
-                    if (s.Gib(art, wert, zahlen) == "") gebaut++;
+                    if (s.Gib(art, wert, zahlen) == "")
+                    {
+                        gebaut++;
+                        if (Hafenpruefung.Knick(welt.Hafen!.Plan.Netz) is { } knick) Fehler("Kein Weg knickt spitz um", knick);
+                    }
                 }
                 Programm.Schritt(welt);
             }
@@ -271,7 +275,7 @@ internal static class Bauprobe
         foreach (var k in h.Krane) zeilen.Add($"Kran {k.Nr} {k.Phase} {k.Grund} Container {k.Container}: {h.WasFehlt(k.Nr)}");
         foreach (var s in h.Schiffe) zeilen.Add($"Schiff {s.Id} {s.Phase} {s.Grund} Platz {s.Platz} Stelle {s.Stelle} an Bord {s.Ladung.Count}");
         foreach (var t in h.Stapler) zeilen.Add($"Stapler {t.Nr} {t.Phase} {t.Grund} auf {t.WartetAuf} Block {t.Block} bei {t.Von.X}");
-        foreach (var f in h.Verkehr.Fahrzeuge.OrderByDescending(f => f.Seit == 0 ? 0 : welt.Uhr.Takt - f.Seit).Take(24))
+        foreach (var f in h.Verkehr.Fahrzeuge.OrderByDescending(f => f.Seit == 0 ? 0 : welt.Uhr.Takt - f.Seit).Take(44))
         {
             var c = h.FindeContainer(f.Container != 0 ? f.Container : Hafen.Bestellt(f));
             zeilen.Add($"{f.Id} {f.Aufgabe} {f.Grund} auf {f.WartetAuf} Block {f.Block} steht {(f.Seit == 0 ? 0 : welt.Uhr.Takt - f.Seit)} Spur {string.Join(",", f.Spuren.Select(x => $"{x}:{h.Plan.Netz.Spuren[x].Name.Art}/{h.Plan.Netz.Spuren[x].Name.A}/{h.Plan.Netz.Spuren[x].Name.B}"))} bei {f.Stelle / 1000} nach {f.Ziel}, Container {c?.Id} {c?.Ort} {c?.Halter} {c?.Bucht}/{c?.Reihe}/{c?.Lage}");
@@ -400,7 +404,7 @@ internal static class Bauprobe
             aus.Add(($"Ein Lager mit {reihen} Reihen läuft drei Tage", fehlt == "" && h.Ausgeliefert > 300 && h.Ausgeliefert * 100 >= flach * 95 && (reihen == 2 || nachbar || meiste > 20) && laengster * Uhr.TaktMs < 30 * 60_000,
                 fehlt != "" ? fehlt : $"{plaetze} Plätze, {h.Ausgeliefert} abgeholt, {h.Abgefertigt} Schiffe, bis zu {meiste} Container in hinteren Gassen, {h.Umgestapelt} umgestapelt, längstes Warten {laengster * Uhr.TaktMs / 60_000.0:0.0} min"));
             if (fehlt != "") continue;
-            if (laengster * Uhr.TaktMs >= 30 * 60_000 || h.Ausgeliefert < flach) Console.WriteLine(Lage(welt));
+            if (laengster * Uhr.TaktMs >= 30 * 60_000 || h.Ausgeliefert * 100 < flach * 95) Console.WriteLine(Lage(welt));
             if (!nachbar) foreach (var k in welt.Werke.Where(w => w.Art == Werkart.Kran).ToArray()) s.Gib(BefehlArt.Abreissen, k.Nr);
             int lager = s.Nr("Block A");
             string grund = s.Gib(BefehlArt.Abreissen, lager);
@@ -502,17 +506,24 @@ internal static class Bauprobe
         aus.Add(("Bremst das Lager nicht, löschen zwei Krane ein Schiff mindestens ein Drittel schneller als einer", berichte[1].Gemeinsam > 0 && berichte[1].Stunden > 0 && berichte[1].Stunden * 3 <= berichte[0].Stunden * 2, $"{berichte[1].Stunden:0.00} h statt {berichte[0].Stunden:0.00} h"));
         aus.Add(("Schiffe liegen dort, wo Platz ist, auch mehrere zugleich", berichte[2].Zugleich >= 2 && berichte[2].Stellen >= 2 && berichte[3].Zugleich >= 2, $"{berichte[2].Stellen} Stellen, {berichte[2].Zugleich} zugleich, mit Ecken {berichte[3].Zugleich}"));
 
-        // Ein Kran ganz am Ende der Mauer erreicht nie ein ganzes Schiff. Er sagt das, und ein zweiter hilft ihm.
+        // Ein Kran ganz am Ende der Mauer fährt selbst dorthin, wo das Schiff liegt
         var e = new Spieler(Programm.Wiese(), (60_000, 880_000), (400_000, 960_000));
         Uferhafen(e, false, 29.5);
-        e.Baue(Werkart.Kran, [e.P(57, 0)], 0);
+        e.Baue(Werkart.Kran, [e.P(42, 0)], 0);
         e.Baue(Werkart.Zugmaschine, [e.P(120, 55)]);
-        e.Baue(Werkart.Stapler, [e.P(120, 124)]);
-        string allein = string.Join(" ", e.Abgelehnt.Concat(Enumerable.Range(0, e.Welt.Hafen!.Krane.Count).Select(e.Welt.Hafen.WasFehlt)));
-        aus.Add(("Allein am Rand sagt ein Kran, was ihm fehlt", allein.StartsWith("Kein Schiff"), allein));
-        e.Baue(Werkart.Kran, [e.P(130, 0)], 0);
-        string zuzweit = string.Join(" ", e.Abgelehnt.Concat(Enumerable.Range(0, e.Welt.Hafen!.Krane.Count).Select(e.Welt.Hafen.WasFehlt)).Where(f => f != ""));
-        aus.Add(("Mit einem zweiten Kran daneben ist auch er fertig", zuzweit == "", zuzweit));
+        foreach (int y in new[] { 124, 204 }) e.Baue(Werkart.Stapler, [e.P(120, y)]);
+        string allein = string.Join(" ", e.Abgelehnt.Concat(Enumerable.Range(0, e.Welt.Hafen!.Krane.Count).Select(e.Welt.Hafen.WasFehlt)).Where(f => f != ""));
+        int start = e.Welt.Hafen!.Krane[0].X;
+        for (int i = 0; i < 24 * Stunde && e.Welt.Hafen!.Abgefertigt < 1; i++) Programm.Schritt(e.Welt);
+        aus.Add(("Ein Kran am Rand fährt zum Schiff und löscht es allein", allein == "" && e.Welt.Hafen!.Abgefertigt == 1 && e.Welt.Hafen.Krane[0].X != start, $"{allein} von {start / 1000} m nach {e.Welt.Hafen!.Krane[0].X / 1000} m"));
+
+        // Krane kauft man, so viele nebeneinander passen. Sind es mehr als Arbeit, stehen sie einander nicht im Weg.
+        int gekauft = 1;
+        while (gekauft < 40 && e.Gib(BefehlArt.Bauen, (int)Werkart.Kran, [.. new[] { e.P(60 + gekauft * 16, 0) }.SelectMany(p => new[] { p.Item1, p.Item2 }), 0]) == "") gekauft++;
+        string eng = "";
+        long vorher = e.Welt.Hafen!.Abgefertigt;
+        for (int i = 0; i < 48 * Stunde; i++) { Programm.Schritt(e.Welt); if (i % 5 == 0) Krane(e.Welt.Hafen!, (was, genau) => { if (eng == "") eng = $"{was}: {genau}"; }); }
+        aus.Add(("Viele Krane am selben Kai stehen einander nicht im Weg", gekauft >= 12 && eng == "" && e.Welt.Hafen!.Abgefertigt - vorher >= 5, $"{gekauft} Krane, {e.Welt.Hafen!.Abgefertigt - vorher} Schiffe in zwei Tagen {eng}"));
         return aus;
     }
 
@@ -550,9 +561,17 @@ internal static class Bauprobe
     private static void Krane(Hafen h, Action<string, string> fehler)
     {
         foreach (var a in h.Krane)
+        {
             foreach (var b in h.Krane)
-                if (a.Nr < b.Nr && a.Schiff != 0 && a.Schiff == b.Schiff && a.Bucht >= 0 && b.Bucht >= 0
-                    && (Math.Abs(a.Bucht - b.Bucht) < 2 || h.Plan.Krane[a.Nr].Laengs < h.Plan.Krane[b.Nr].Laengs != a.Bucht < b.Bucht)) fehler("Krane kommen sich nicht in die Quere", $"{a.Bucht} und {b.Bucht} an Schiff {a.Schiff}");
+            {
+                if (a.Nr >= b.Nr) continue;
+                if (h.Plan.Krane[a.Nr].Bahn == h.Plan.Krane[b.Nr].Bahn && Math.Abs(a.X - b.X) < Hafenplan.Kranbreite) fehler("Krane stoßen nicht zusammen", $"{h.Plan.Krane[a.Nr].Name} und {h.Plan.Krane[b.Nr].Name} bei {a.X / 1000} und {b.X / 1000} m");
+                if (a.Schiff == 0 || a.Schiff != b.Schiff || a.Bucht < 0 || b.Bucht < 0) continue;
+                var kante = h.Plan.Kanten[h.Plan.Krane[a.Nr].Kante];
+                if (Math.Abs(a.Bucht - b.Bucht) < 2 || kante.Stelle(a.X) < kante.Stelle(b.X) != a.Bucht < b.Bucht) fehler("Krane kommen sich nicht in die Quere", $"{a.Bucht} und {b.Bucht} an Schiff {a.Schiff}");
+            }
+            if (a.Faehrt && (a.Phase != Kranphase.Bereit || a.Container != 0 || a.Menge != 0)) fehler("Ein Kran fährt nur ohne Last", $"{h.Plan.Krane[a.Nr].Name} {a.Phase}");
+        }
     }
 
     /// <summary>Eine lange Straße wird nur zwischen zwei Kreuzungen abgerissen, gerade oder als Kurve, auf freiem Feld und mitten im Verkehr.</summary>

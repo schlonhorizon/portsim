@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using Portsim.Simulation;
 
@@ -24,11 +25,13 @@ public partial class Oberflaeche : CanvasLayer
     private Label _name = null!, _datum = null!, _uhrzeit = null!, _messung = null!, _langsam = null!;
     private VBoxContainer _meldungen = null!, _seite = null!, _links = null!, _maengel = null!;
     private PanelContainer _maengelkasten = null!, _baukasten = null!;
-    private readonly List<Button> _werkzeuge = new(), _mangelzeilen = new();
-    private readonly List<int> _mangelwerke = new();
+    private readonly List<Button> _werkzeuge = new();
+    private readonly Dictionary<string, bool> _geklappt = new(); // was der Spieler selbst auf- oder zugeklappt hat
     private Label _bautitel = null!, _bauhinweis = null!, _zahl = null!;
-    private Button _raster = null!, _winkel = null!, _einrasten = null!, _oben = null!, _einbahn = null!, _kurve = null!, _zurueck = null!, _umbenennen = null!, _abreissen = null!;
+    private Button _raster = null!, _winkel = null!, _einrasten = null!, _oben = null!, _einbahn = null!, _kurve = null!, _zurueck = null!, _umbenennen = null!, _abreissen = null!, _drehen = null!;
     private HBoxContainer _zahlwahl = null!;
+    private GridContainer _kauf = null!;
+    private readonly List<(Werkart Art, Button Weniger, Label Zahl, Button Mehr)> _geraete = new();
     private LineEdit _neuerName = null!;
     private Hafenplan? _gemaengelt;
     private const int Leistenhoehe = 76;
@@ -90,6 +93,7 @@ public partial class Oberflaeche : CanvasLayer
         "Nicht einrasten    Strg halten\n" +
         "Rückgängig         Strg Z\n" +
         "Ausgewähltes abreißen   Entf\n" +
+        "Vorderseite drehen  X\n" +
         "Draufsicht         O\n" +
         "Raster             G\n" +
         "Schnell speichern  F5, laden F9\n" +
@@ -185,6 +189,20 @@ public partial class Oberflaeche : CanvasLayer
         var zu = new Button { Text = "Schließen", FocusMode = Control.FocusModeEnum.None, CustomMinimumSize = new Vector2(0, 38), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, TooltipText = "Esc" };
         zu.Pressed += () => _haupt.Waehle(default);
         reihe.AddChild(zu);
+        _kauf = new GridContainer { Columns = 4 };
+        _kauf.AddThemeConstantOverride("h_separation", 8);
+        spalte.AddChild(_kauf);
+        spalte.MoveChild(_kauf, _lage.GetIndex() + 1);
+        foreach (var (art, name, hilfe) in new[] { (Werkart.Zugmaschine, "Zugmaschinen", "Bringen Container vom Kran ins Lager. Zwei bis drei je Mobilkran halten ihn gut in Arbeit"), (Werkart.Stapler, "Reach Stacker", "Stapeln Container und beladen Lkw. Je Containerlager braucht es mindestens einen") })
+        {
+            _kauf.AddChild(new Label { Text = name, CustomMinimumSize = new Vector2(196, 0), TooltipText = hilfe, MouseFilter = Control.MouseFilterEnum.Stop });
+            var weniger = Schmal("−", "Eins abgeben. Es verschwindet, sobald es leer ist", () => _haupt.Kaufe(art, -1), _kauf);
+            var zahl = new Label { CustomMinimumSize = new Vector2(56, 0), HorizontalAlignment = HorizontalAlignment.Center };
+            _kauf.AddChild(zahl);
+            var mehr = Schmal("+", "Eins kaufen", () => _haupt.Kaufe(art, 1), _kauf);
+            weniger.CustomMinimumSize = mehr.CustomMinimumSize = new Vector2(44, 38);
+            _geraete.Add((art, weniger, zahl, mehr));
+        }
         // Die Wartekette steht ganz unten: Wird sie länger oder kürzer, bleibt darüber alles an seinem Platz
         _kette = new VBoxContainer();
         _kette.AddThemeConstantOverride("separation", 4);
@@ -212,6 +230,16 @@ public partial class Oberflaeche : CanvasLayer
         _abreissen.Visible = werk is { Fest: false };
         _folgen.Visible = _haupt.Gewaehlt.Art != Sache.Bauwerk; // Gebautes läuft nicht weg
         if (werk != null) _abreissen.Text = werk.Abriss ? "Doch behalten" : "Abreißen";
+        _kauf.Visible = werk is { Art: Werkart.Terminal, Abriss: false };
+        if (_kauf.Visible)
+            foreach (var (art, weniger, zahl, mehr) in _geraete)
+            {
+                int gekauft = _haupt.Geraete(werk!.Nr, art);
+                zahl.Text = gekauft.ToString();
+                weniger.Disabled = gekauft == 0;
+                mehr.Disabled = art == Werkart.Stapler && !_haupt.HatLager(werk.Nr);
+                mehr.TooltipText = mehr.Disabled ? "Dafür braucht das Terminal zuerst ein Containerlager" : "Eins kaufen";
+            }
         var titel = a.Titel.Split('\n');
         _titel.Text = titel[0];
         _unter.Text = titel.Length > 1 ? titel[1] : "";
@@ -412,14 +440,11 @@ public partial class Oberflaeche : CanvasLayer
         wahl.AddChild(new Control { CustomMinimumSize = new Vector2(16, 0) });
         _einbahn = Schmal("Einbahnstraße", "In der Richtung, in der du ziehst", () => bau.Einbahn = !bau.Einbahn, wahl, true);
         _kurve = Schmal("Kurve", "Drei Klicks: Anfang, wohin der Bogen zieht, Ende", () => bau.Kurve = !bau.Kurve, wahl, true);
+        _drehen = Schmal("Vorderseite drehen", "Ein Viertel weiter (Taste X). Vorn fahren die Lkw vor", bau.Drehe, wahl);
         _zahlwahl = new HBoxContainer();
         _zahlwahl.AddThemeConstantOverride("separation", 6);
         wahl.AddChild(_zahlwahl);
-        void Aendere(int um)
-        {
-            if (bau.Gewaehlt?.Art == Werkart.Halde) bau.Tiefe = Math.Clamp(bau.Tiefe + um * 2, 26, 60);
-            else bau.Lagen = Math.Clamp(bau.Lagen + um, 1, 5);
-        }
+        void Aendere(int um) => bau.Lagen = Math.Clamp(bau.Lagen + um, 1, 5);
         Schmal("−", "Weniger", () => Aendere(-1), _zahlwahl).CustomMinimumSize = new Vector2(38, 38);
         _zahl = new Label { CustomMinimumSize = new Vector2(120, 0), HorizontalAlignment = HorizontalAlignment.Center };
         _zahlwahl.AddChild(_zahl);
@@ -460,53 +485,87 @@ public partial class Oberflaeche : CanvasLayer
         _einbahn.Visible = _kurve.Visible = w.Art == Werkart.Strasse;
         _einbahn.SetPressedNoSignal(bau.Einbahn);
         _kurve.SetPressedNoSignal(bau.Kurve);
-        _zahlwahl.Visible = w.Art is Werkart.Containerlager or Werkart.Halde;
-        _zahl.Text = w.Art == Werkart.Halde ? $"{bau.Tiefe} m tief" : bau.Lagen == 1 ? "1 Lage" : $"{bau.Lagen} Lagen";
+        _zahlwahl.Visible = w.Art == Werkart.Containerlager;
+        _drehen.Visible = w.Art is Werkart.Containerlager or Werkart.Halde or Werkart.Parkplatz;
+        _winkel.Visible &= w.Art is Werkart.Strasse or Werkart.Kaimauer or Werkart.Terminal;
+        _zahl.Text = bau.Lagen == 1 ? "1 Lage" : $"{bau.Lagen} Lagen";
     }
 
-    // --------------------------------------------------------------- Mängel
+    // ------------------------------------------------------- Weg der Ladung
 
     private void Maengelkasten()
     {
         _maengelkasten = new PanelContainer { Visible = false, SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin };
         _links.AddChild(_maengelkasten);
         _maengel = new VBoxContainer();
-        _maengel.AddThemeConstantOverride("separation", 4);
+        _maengel.AddThemeConstantOverride("separation", 3);
         _maengelkasten.AddChild(_maengel);
-        var kopf = new Label { Text = "Hier fehlt noch etwas" };
-        kopf.AddThemeColorOverride("font_color", Leise);
-        _maengel.AddChild(kopf);
-        for (int i = 0; i < 5; i++)
-        {
-            int nr = i;
-            var k = Schmal("", "Dorthin springen", () => { if (_mangelwerke[nr] != 0) _haupt.GeheZuWerk(_mangelwerke[nr]); }, _maengel);
-            k.Alignment = HorizontalAlignment.Left;
-            k.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-            k.CustomMinimumSize = new Vector2(440, 38);
-            _mangelzeilen.Add(k);
-        }
     }
 
-    /// <summary>Die Liste ändert sich nur, wenn gebaut wird.</summary>
+    /// <summary>Was auf dem Weg vom Schiff bis zum Tor schon steht und was noch fehlt. Ändert sich nur, wenn gebaut wird.</summary>
     public void ZeigeMaengel(Hafen h)
     {
         if (h.Plan == _gemaengelt) return;
         _gemaengelt = h.Plan;
-        var liste = Auskunft.Maengel(h);
-        _maengelkasten.Visible = liste.Count > 0;
-        _mangelwerke.Clear();
-        for (int i = 0; i < _mangelzeilen.Count; i++)
+        foreach (var kind in _maengel.GetChildren()) { _maengel.RemoveChild(kind); kind.QueueFree(); }
+        var kopf = new Label { Text = "Vom Schiff bis zum Tor" };
+        kopf.AddThemeColorOverride("font_color", Leise);
+        _maengel.AddChild(kopf);
+        foreach (var weg in Ladungsweg.Alle(h))
         {
-            var k = _mangelzeilen[i];
-            k.Visible = i < liste.Count;
-            _mangelwerke.Add(k.Visible ? liste[i].Werk : 0);
-            if (!k.Visible) continue;
-            bool letzte = i == _mangelzeilen.Count - 1 && liste.Count > _mangelzeilen.Count;
-            k.Text = letzte ? $"… und {liste.Count - i} weitere" : liste[i].Text;
-            k.Disabled = letzte || liste[i].Werk == 0;
+            bool offen = _geklappt.TryGetValue(weg.Ware, out bool so) && !weg.Fertig ? so : weg.Offen;
+            int da = weg.Schritte.Count(s => s.Da && !s.Freiwillig), alle = weg.Schritte.Count(s => !s.Freiwillig);
+            string stand = weg.Fertig ? "vollständig" : weg.Hindernis.Length > 0 ? "noch nicht in Betrieb" : $"{da} von {alle}";
+            Zeile($"{(weg.Fertig ? "✓" : offen ? "▾" : "▸")}  {weg.Ware}: {stand}", weg.Fertig ? "Der Weg ist frei, Schiffe kommen von selbst" : "Auf- und zuklappen", weg.Fertig ? null : () => { _geklappt[weg.Ware] = !offen; _gemaengelt = null; });
+            if (!offen || weg.Fertig) continue;
+            var naechster = weg.Schritte.Find(s => !s.Da && !s.Freiwillig);
+            foreach (var s in weg.Schritte)
+            {
+                // Erklärt wird nur der nächste Schritt. Zu den anderen steht es in der Hilfe an der Zeile
+                bool dran = s == naechster;
+                var k = Zeile($"     {(s.Da ? "✓" : s.Freiwillig ? "–" : "○")}  {s.Name}{(s.Freiwillig ? " (freiwillig)" : "")}{(dran ? "\n" + Umbruch(s.Text, "          ") : "")}", (s.Da ? "" : s.Text + "\n") + (s.Werkzeug != null ? "Klick nimmt das Werkzeug" : s.Werk != 0 ? "Klick öffnet das Terminal" : ""),
+                    s.Werkzeug is { } w ? () => { if (_haupt.Bau.Gewaehlt != w) _haupt.Bau.Nimm(w); } : s.Werk != 0 ? () => { _haupt.Bau.Nimm(null); _haupt.Waehle((Sache.Bauwerk, s.Werk)); } : null);
+                k.AddThemeFontSizeOverride("font_size", 16);
+                foreach (string farbe in new[] { "font_color", "font_hover_color", "font_disabled_color" }) k.AddThemeColorOverride(farbe, dran ? Schrift : Leise);
+            }
+            if (weg.Hindernis.Length > 0) Zeile($"     !  {Umbruch(weg.Hindernis)}", "Dorthin springen", () => _haupt.GeheZuWerk(weg.HindernisWerk));
         }
+        // Einzelne Bauwerke, denen etwas fehlt, obwohl der Weg sonst steht
+        var maengel = Auskunft.Maengel(h);
+        for (int i = 0; i < Math.Min(4, maengel.Count); i++)
+        {
+            var (werk, text) = maengel[i];
+            Zeile(i == 3 && maengel.Count > 4 ? $"… und {maengel.Count - 3} weitere" : $"!  {Umbruch(text)}", "Dorthin springen", () => _haupt.GeheZuWerk(werk));
+        }
+        _maengelkasten.Visible = true;
         _maengelkasten.Size = Vector2.Zero;
+
+        Button Zeile(string text, string hilfe, Action? tu)
+        {
+            var k = Schmal(text, hilfe, tu ?? (() => { }), _maengel);
+            k.Alignment = HorizontalAlignment.Left;
+            k.CustomMinimumSize = new Vector2(400, 0);
+            foreach (string form in new[] { "normal", "disabled" }) k.AddThemeStyleboxOverride(form, Form(new Color(0, 0, 0, 0), new Color(0, 0, 0, 0), 8, 1));
+            k.Flat = true;
+            k.Disabled = tu == null;
+            k.AddThemeColorOverride("font_disabled_color", Schrift);
+            return k;
+        }
     }
+
+    private static string Umbruch(string text, string einzug = "")
+    {
+        string zeile = "", alles = einzug;
+        foreach (string wort in text.Split(' '))
+        {
+            if (zeile.Length + wort.Length > 44) { alles += zeile + "\n          "; zeile = ""; }
+            zeile += (zeile.Length > 0 ? " " : "") + wort;
+        }
+        return alles + zeile;
+    }
+
+    /// <summary>Was in der Liste steht. Für den Selbsttest.</summary>
+    public string Ladungsliste => string.Join("\n", _maengel.GetChildren().OfType<Button>().Select(k => k.Text));
 
     /// <param name="hoeher">So viel höher als sonst, damit die Bauleiste frei bleibt.</param>
     private void Verankere(Control c, Control.LayoutPreset wo, int abstand, int hoeher = 0)

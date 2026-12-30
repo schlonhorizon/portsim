@@ -24,22 +24,55 @@ public sealed partial class Verkehr
         foreach (var f in _fahrzeuge) kam.Add(Fahrzeit(f, f._ziel) != int.MaxValue);
         var konnte = new List<bool>();
         foreach (var f in _fahrzeuge) konnte.Add(KommtHinaus(_netz, f._ziel));
-        foreach (var f in _fahrzeuge) Versetze(f, plan, stapler);
+        // Wer leer auf seinem Stellplatz steht oder dorthin fährt, macht Platz: Er steht danach auf einem anderen
+        var weg = new List<Fahrzeug>();
+        foreach (var f in _fahrzeuge)
+        {
+            try { Versetze(f, plan, stapler); }
+            catch (Baufehler) when (Parkt(f)) { weg.Add(f); }
+        }
         for (int i = 0; i < _sperren.Count; i += 4)
         {
             int mitte = (_sperren[i + 1] + _sperren[i + 2]) / 2, halb = (_sperren[i + 2] - _sperren[i + 1]) / 2;
             if (Wo(neu, _strecken[_sperren[i]], mitte) is not { } p || neu.Spuren[p.Spur].Strasse < 0) throw new Baufehler("Hier fährt gerade ein Reach Stacker.");
             (_sperren[i], _sperren[i + 1], _sperren[i + 2], _sperren[i + 3]) = (p.Spur, p.Stelle - halb, p.Stelle + halb, stapler[_sperren[i + 3]]);
         }
+        for (int i = _fahrzeuge.Count - 1; i >= 0; i--)
+        {
+            if (!weg.Contains(_fahrzeuge[i])) continue;
+            _fahrzeuge.RemoveAt(i);
+            kam.RemoveAt(i);
+            konnte.RemoveAt(i);
+        }
         _netz = neu;
         (_strecken, _belegt, _vorn) = Listen(neu);
         _benutzt.Clear();
+        weg.Clear();
         for (int i = 0; i < _fahrzeuge.Count; i++)
         {
             var f = _fahrzeuge[i];
+            if (kam[i] && Parkt(f) && Fahrzeit(f, f._ziel) == int.MaxValue) { weg.Add(f); continue; }
             if (kam[i] && Fahrzeit(f, f._ziel) == int.MaxValue || !_arten[f._art].Eigen && konnte[i] && !KommtHinaus(neu, f._ziel)) throw new Baufehler("Hier müssen noch Fahrzeuge durch, die keinen anderen Weg haben.");
         }
+        foreach (var f in weg) _fahrzeuge.Remove(f);
+        // Eine Freigabe galt für das alte Netz. Wer noch vor der Kreuzung halten kann, fragt neu
+        foreach (var f in _fahrzeuge)
+        {
+            if (f._freigabe < 0 || neu.Spuren[f._freigabe].Kreuzung < 0 || Array.IndexOf(neu.Spuren[f._spuren[0]].Weiter, f._freigabe) < 0) continue;
+            if (neu.Spuren[f._spuren[0]].Laenge - f._s > Bremsweg(f) + f._tempo) { f._freigabe = f._umweg = -1; continue; }
+            // Die anderen fahren durch, auch wenn es jetzt einen kürzeren Weg gäbe. Sonst warten sie auf eine Freigabe, die sie längst haben
+            if (neu.Fahrzeit(f._freigabe, neu.Spuren[f._ziel].Neben?.Von ?? f._ziel) == int.MaxValue) throw Belegt();
+            if (Folge(f, f._spuren[0], f._s, 0).Weiter != f._freigabe) f._umweg = f._freigabe;
+        }
+        // Im neuen Netz können sich Wege kreuzen, die es vorher nicht taten
+        foreach (var f in _fahrzeuge)
+            for (int i = -1; i < f._spuren.Count; i++)
+                if ((i < 0 ? f._freigabe : f._spuren[i]) is >= 0 and var hier)
+                    foreach (int k in neu.Spuren[hier].Konflikte)
+                        foreach (var g in _fahrzeuge) if (g != f && (g._freigabe == k || g._spuren.Contains(k))) throw Belegt();
     }
+
+    private bool Parkt(Fahrzeug f) => _arten[f._art].Eigen && f.Aufgabe == Aufgabe.Abstellen && f._container == 0;
 
     private static bool KommtHinaus(Netz netz, int von)
     {

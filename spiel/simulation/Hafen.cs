@@ -58,7 +58,7 @@ public sealed partial class Hafen
     {
         _regel = (int)regel;
         foreach (var g in plan.Stapler) _stapler.Add(NeuerStapler(plan, g, _stapler));
-        foreach (var p in plan.Krane) _krane.Add(NeuerKran(p, _krane.Count));
+        foreach (var p in plan.Krane) _krane.Add(NeuerKran(plan, _krane.Count, _krane));
         for (int i = 0; i < plan.Halden.Length; i++) _lader.Add(NeuerRadlader(plan, i));
         foreach (var g in plan.Zugmaschinen) StelleHin(g);
         Ueberblicke();
@@ -102,7 +102,15 @@ public sealed partial class Hafen
         }
     }
 
-    private static Kran NeuerKran(Kranplatz p, int nr) => new() { _nr = nr, _grund = (int)Grund.AufSchiff, _sx = p.Liegeplatz.X, _sy = p.Liegeplatz.Y, _sz = Kaihoehe, _lx = p.Uebergabe.X, _ly = p.Uebergabe.Y, _lz = Kaihoehe + Ladehoehe };
+    private Kran NeuerKran(Hafenplan plan, int nr, List<Kran> schon)
+    {
+        var orte = new List<(int, int)>();
+        foreach (var a in schon) orte.Add((plan.Krane[a._nr].Bahn, a._x));
+        var k = new Kran { _nr = nr, _grund = (int)Grund.AufSchiff };
+        k._x = k._zielX = FreieStelle(plan, nr, orte);
+        Richte(k, plan);
+        return k;
+    }
 
     private Container Neu(int schiff, long termin)
     {
@@ -191,13 +199,16 @@ public sealed partial class Hafen
     {
         z._aufgabe = (int)Aufgabe.ZumKran;
         z._kran = kran;
-        Verkehr.Schicke(z, _plan.Krane[kran].Spur);
+        Verkehr.Schicke(z, Kranspur(kran));
     }
 
     internal void Schritt(long takt)
     {
         FuehreSchiffe(takt);
         if (takt % 20 == 7) HoleZugmaschinenZurueck();
+        if (takt % 20 == 13) StelleAusstehende();
+        if (takt % 20 == 1) VerteileKrane();
+        BewegeKrane();
         foreach (var k in _krane) FuehreKran(k, takt);
         FuehreFahrzeuge(takt);
         if (_raeumt && takt % 4 == 2) Raeume(takt);
@@ -291,11 +302,17 @@ public sealed partial class Hafen
         }
     }
 
-    /// <summary>So viele fertige Krane gibt es für diese Ware. Ohne einen kommt kein Schiff, und je mehr es sind, desto öfter kommt eins.</summary>
+    /// <summary>So viele Krane können für diese Ware zugleich arbeiten. Ohne einen kommt kein Schiff, und je mehr es sind, desto öfter kommt eins.</summary>
     private int Liegeplaetze(string ware)
     {
         int n = 0;
-        for (int p = 0; p < _krane.Count; p++) if (_bereit[p].Length == 0 && _plan.Krane[p].Ware == ware) n++;
+        for (int b = 0; b < _plan.Bahnen.Length; b++)
+        {
+            int krane = 0, plaetze = 0;
+            for (int p = 0; p < _krane.Count; p++) if (_bereit[p].Length == 0 && _plan.Krane[p].Ware == ware && _plan.Krane[p].Bahn == b) krane++;
+            foreach (int s in _plan.Bahnen[b].Plaetze) if (WasStandFehlt(s, ware != Vorgaben.Container).Length == 0) plaetze++;
+            n += Math.Min(krane, plaetze);
+        }
         return n;
     }
 
@@ -390,6 +407,7 @@ public sealed partial class Hafen
         {
             case Kranphase.Bereit:
                 k._ms = k._dauer = 0;
+                if (k.Faehrt) { k._grund = (int)Grund.Unterwegs; return; }
                 if (!Vorhaben(k, takt, out var warum)) { k._grund = (int)warum; return; }
                 k._grund = 0;
                 Weiter(k, Kranphase.ZumSchiff, Schwenk(k));
@@ -400,6 +418,9 @@ public sealed partial class Hafen
             case Kranphase.SenkenSchiff:
                 Weiter(k, Kranphase.Greifen, Schuettet(k) ? _v.Greifer.SchliessenMs : GreifenMs);
                 break;
+            case Kranphase.Greifen when Schuettet(k) && schiff is not { _menge: > 0 }: // der Nachbar hat das Letzte geholt
+                Weiter(k, Kranphase.HebenSchiff, Hub(k, k._sz, false));
+                break;
             case Kranphase.Greifen:
                 if (!(Schuettet(k) ? GreifeSchuettgut(k, schiff!, out var voll) : GreifeContainer(k, schiff!, takt, out voll))) { k._grund = (int)voll; k._ms = k._dauer; k._arbeit--; k._warten++; return; }
                 k._grund = 0;
@@ -409,17 +430,17 @@ public sealed partial class Hafen
                 k._bucht = -1; // jetzt ist über dem Schiff Platz für den nächsten Kran
                 Weiter(k, Kranphase.ZumLand, Schwenk(k));
                 break;
+            case Kranphase.ZumLand when k._container == 0 && k._menge == 0:
+                Weiter(k, Kranphase.Bereit, 0);
+                break;
             case Kranphase.ZumLand:
             case Kranphase.UeberFahrzeug:
-                if (!Schuettet(k))
-                {
-                    var z = AmKran(k);
-                    k._fahrzeug = z?._id ?? 0;
-                }
-                if (!Schuettet(k) && k._fahrzeug == 0)
+                if (k._halde < 0) k._fahrzeug = AmKran(k)?._id ?? 0;
+                if (k._halde < 0 && k._fahrzeug == 0 && Schuettet(k) && ZurHalde(k)) { Weiter(k, Kranphase.ZumLand, Schwenk(k)); return; }
+                if (k._halde < 0 && k._fahrzeug == 0)
                 {
                     Weiter(k, Kranphase.UeberFahrzeug, 0);
-                    k._grund = (int)Grund.AufZugmaschine;
+                    k._grund = (int)(Schuettet(k) ? Grund.AufLkw : Grund.AufZugmaschine);
                     k._ms = 0;
                     return;
                 }
@@ -434,7 +455,9 @@ public sealed partial class Hafen
                 Weiter(k, Kranphase.HebenLand, Hub(k, k._lz, false));
                 break;
             case Kranphase.HebenLand:
-                if (k._fahrzeug != 0) SchickeZumLager(k, takt);
+                if (k._fahrzeug != 0 && Schuettet(k)) SchickeKipper(k);
+                else if (k._fahrzeug != 0) SchickeZumLager(k, takt);
+                if (k._menge > 0) { Weiter(k, Kranphase.UeberFahrzeug, 0); break; } // der Rest kommt in den nächsten Kipper
                 if (Vorhaben(k, takt, out _)) Weiter(k, Kranphase.ZumSchiff, Schwenk(k));
                 else Weiter(k, Kranphase.Bereit, 0);
                 break;
@@ -450,7 +473,7 @@ public sealed partial class Hafen
     private bool GreifeContainer(Kran k, Schiff schiff, long takt, out Grund warum)
     {
         var c = FindeContainer(k._ziel)!;
-        int block = BesterBlock(c, _plan.Krane[k._nr].Spur, _plan.Krane[k._nr].Terminal, takt, out warum);
+        int block = BesterBlock(c, Kranspur(k._nr), _plan.Krane[k._nr].Terminal, takt, out warum);
         if (block < 0) return false;
         schiff._ladung.Remove(c._id);
         _angekuendigt[block]++;
@@ -508,14 +531,14 @@ public sealed partial class Hafen
 
     private int Schwenk(Kran k)
     {
-        var p = _plan.Krane[k._nr];
-        return SchwenkenMs + Math.Abs(p.Achse.Hier(k._sx - p.Liegeplatz.X, k._sy - p.Liegeplatz.Y).X) * 150 / 1000;
+        var (x, y) = Kranort(k._nr);
+        return SchwenkenMs + Math.Abs(_plan.Krane[k._nr].Achse.Hier((long)k._sx - x, (long)k._sy - y).X) * 150 / 1000;
     }
 
     private Fahrzeug? AmKran(Kran k)
     {
         foreach (var f in Verkehr.Fahrzeuge)
-            if (f.Aufgabe == Aufgabe.ZumKran && f._kran == k._nr && f._container == 0 && Verkehr.Angekommen(f)) return f;
+            if (f.Aufgabe is Aufgabe.ZumKran or Aufgabe.LadenAmKran && f._kran == k._nr && f._container == 0 && Verkehr.Angekommen(f)) return f;
         return null;
     }
 
@@ -712,7 +735,7 @@ public sealed partial class Hafen
             if (s.Leer || s.Phase is not (Schiffsphase.Heran or Schiffsphase.Festmachen or Schiffsphase.Loeschen) || !Reicht(kran, s)) continue;
             int seine = 0, krane = 0;
             for (int k = 0; k < _krane.Count; k++) if (Reicht(k, s)) krane++;
-            for (int i = 0; i < s._ladung.Count && seine < (genug - n) * krane; i++) if (_plan.Reicht(_plan.Krane[kran], s._stelle, FindeContainer(s._ladung[i])!._bucht)) seine++;
+            for (int i = 0; i < s._ladung.Count && seine < (genug - n) * krane; i++) if (_plan.Reicht(_krane[kran]._stand, s._platz, s._stelle, FindeContainer(s._ladung[i])!._bucht)) seine++;
             n += (seine + krane - 1) / krane;
         }
         return Math.Min(n, genug);
@@ -742,9 +765,9 @@ public sealed partial class Hafen
         long bestens = long.MaxValue;
         for (int k = 0; k < _krane.Count; k++)
         {
-            if (_plan.Krane[k].Spur < 0 || _plan.Krane[k].Terminal != TerminalVon(z)) continue; // schlägt nicht auf Fahrzeuge um oder gehört zu einem anderen Terminal
+            if (Kranspur(k) < 0 || _plan.Krane[k].Terminal != TerminalVon(z)) continue; // schlägt nicht auf Fahrzeuge um oder gehört zu einem anderen Terminal
             if (Stockt(k)) continue;
-            var spur = _plan.Netz.Spuren[_plan.Krane[k].Spur];
+            var spur = _plan.Netz.Spuren[Kranspur(k)];
             int da = Zugeteilt(k, z);
             if (da >= spur.Neben!.Plaetze || Rest(k, da + 1) <= da) continue;
             int hin = Verkehr.Fahrzeit(z, spur.Id);
@@ -762,7 +785,7 @@ public sealed partial class Hafen
         z._stapler = -1;
         int k = Vorgemerkt(z) ? -1 : WaehleKran(z);
 #if PROBE_ABSTELLEN
-        if (k < 0) k = 0; // absichtlicher Fehler: Sie warten wieder unter dem Kran, auch ohne Schiff
+        for (int i = 0; i < _krane.Count && k < 0; i++) if (Kranspur(i) is >= 0 and var spur && Verkehr.Fahrzeit(z, spur) != int.MaxValue) k = i; // absichtlicher Fehler: Sie warten wieder unter dem Kran, auch ohne Schiff
 #endif
         if (k >= 0) { ZumKran(z, k); return; }
         z._aufgabe = (int)Aufgabe.Abstellen;
@@ -896,6 +919,7 @@ public sealed partial class Hafen
         {
             BestelleLkw(takt);
             BestelleKipper(takt);
+            BestelleFuerKrane(takt);
         }
         if (takt % 4 == 0) RufeAb();
         for (int i = Verkehr.Fahrzeuge.Count - 1; i >= 0; i--)
@@ -922,6 +946,7 @@ public sealed partial class Hafen
 #else
                     f._grund = (int)Grund.AufEinlass;
 #endif
+                    if ((takt - f._seit) * Uhr.TaktMs > GeduldMs && takt % 40 == 0 && Verkehr.Versperrt(f, takt)) { SchickeHeim(f); break; }
                     if (f._nutzlast > 0) { LassEin(f); break; }
                     var c = FindeContainer(f._bestellt)!;
                     if (c.Ort != Ort.Lager) break; // wird gerade umgestapelt
@@ -953,6 +978,9 @@ public sealed partial class Hafen
                 case Aufgabe.Holen:
                     f._grund = (int)Grund.AufStapler;
                     break;
+                case Aufgabe.LadenAmKran:
+                    f._grund = (int)Grund.AufKran;
+                    break;
                 case Aufgabe.Laden:
                     f._grund = (int)Grund.AufLader;
                     break;
@@ -981,12 +1009,20 @@ public sealed partial class Hafen
         return false;
     }
 
-    /// <summary>Ist ein Container fällig, kommt am Kartenrand ein leerer Lkw auf die Straße.</summary>
+    private const int LkwImAnmarsch = 6; // je Lkw-Platz am Lager. Mehr bekommen keinen Termin, sonst reicht die Schlange bis zum Kartenrand
+
+    /// <summary>
+    /// Ist ein Container fällig, kommt am Kartenrand ein leerer Lkw auf die Straße. Kommt das Lager nicht hinterher, wird sein Termin verschoben.
+    /// </summary>
     private void BestelleLkw(long takt)
     {
+        Span<int> wartet = stackalloc int[_plan.Bloecke.Length]; // je Block am ersten seines Lagers
+        foreach (var g in Verkehr.Fahrzeuge)
+            if (g._bestellt != 0 && g.Aufgabe is Aufgabe.ZumTor or Aufgabe.AmTor && FindeContainer(g._bestellt) is { Ort: Ort.Lager } b) wartet[_plan.Bloecke[b._halter].Vorn]++;
         Container? faellig = null;
         foreach (var c in _container)
-            if (c._lkw == 0 && c._abholung <= takt && c.Ort == Ort.Lager && _zugang[c._halter].Length > 0 && (faellig == null || c._abholung < faellig._abholung)) faellig = c;
+            if (c.Ort == Ort.Lager && wartet[_plan.Bloecke[c._halter].Vorn] >= LkwImAnmarsch * _plan.Bloecke[c._halter].Lkw) continue;
+            else if (c._lkw == 0 && c._abholung <= takt && c.Ort == Ort.Lager && _zugang[c._halter].Length > 0 && (faellig == null || c._abholung < faellig._abholung)) faellig = c;
         if (faellig == null) return;
         var zufahrten = _zugang[faellig._halter];
         int zufahrt = zufahrten[faellig._id % zufahrten.Length];
@@ -997,14 +1033,16 @@ public sealed partial class Hafen
     }
 
     /// <summary>Schickt einen Lkw von der Landstraße zu dem Tor, durch das er am schnellsten zu seinem Lager kommt. Wartende vor einem Tor zählen mit.</summary>
-    private void ZumTor(Fahrzeug f, int zufahrt, int lager)
+    private void ZumTor(Fahrzeug f, int zufahrt, int lager) => ZumTorVor(f, zufahrt, Haltebuchten(lager)[0]);
+
+    private void ZumTorVor(Fahrzeug f, int zufahrt, int ziel)
     {
         Torplatz? beste = null;
         long bestens = long.MaxValue;
         foreach (var t in _plan.Tore)
         {
-            if (!Fuehrt(zufahrt, t, lager)) continue;
-            long kosten = (long)_plan.Netz.Weg(zufahrt, t.Spur) + _plan.Netz.Weg(t.Spur, Haltebuchten(lager)[0]);
+            if (t.Abriss || !_plan.Netz.Erreichbar(zufahrt, t.Spur) || !_plan.Netz.Erreichbar(t.Spur, ziel)) continue;
+            long kosten = (long)_plan.Netz.Weg(zufahrt, t.Spur) + _plan.Netz.Weg(t.Spur, ziel);
             foreach (var g in Verkehr.Fahrzeuge) if (g != f && g._tor == t.Werk && g.Aufgabe is Aufgabe.ZumTor or Aufgabe.AmTor) kosten += _v.TorMs;
             if (kosten >= bestens) continue;
             bestens = kosten;

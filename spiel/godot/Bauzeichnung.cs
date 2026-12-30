@@ -11,11 +11,15 @@ public partial class Bauzeichnung : Node3D
 {
     /// <param name="Linie">Gesetzte Punkte und der Zeiger.</param>
     /// <param name="Vorschau">Null, solange noch Punkte fehlen oder die Antwort aussteht.</param>
-    /// <param name="Reichweiten">Zeigt, wie weit die Greiferkrane reichen.</param>
+    /// <param name="Text">Steht neben dem Zeiger: Maße, woran er einrastet und was das Bauwerk bringt.</param>
     /// <param name="Werk">Bauwerk, das hervorgehoben wird: was im Weg ist oder was abgerissen würde.</param>
     /// <param name="Abschnitt">Nur dieses Straßenstück des Bauwerks hervorheben, -1 heißt: alles.</param>
     /// <param name="Hilfen">Hilfslinien: von dem, woran der Zeiger ausgerichtet ist, bis zu ihm.</param>
-    public sealed record Entwurf(List<(int X, int Y)> Linie, Vorschau? Vorschau, string Masse, string Fang, bool Gefangen, int Werk, bool Pfeile, bool Reichweiten, int Abschnitt, List<((int X, int Y) Von, (int X, int Y) Bis)> Hilfen);
+    /// <param name="Rahmen">Ein aufgezogenes Rechteck. Zwischen den ersten beiden Ecken ist vorn.</param>
+    /// <param name="Schiffe">So liegen Schiffe an der Mauer, die gerade gezogen wird.</param>
+    /// <param name="Naechstes">Das nächste Schiff, für das der Platz noch nicht reicht.</param>
+    public sealed record Entwurf(List<(int X, int Y)> Linie, Vorschau? Vorschau, string Text, bool Gefangen, int Werk, bool Pfeile, Werkzeug? Werkzeug, int Abschnitt, List<((int X, int Y) Von, (int X, int Y) Bis)> Hilfen,
+        (int X, int Y)[]? Rahmen, List<(int X, int Y)[]> Schiffe, (int X, int Y)[]? Naechstes);
 
     private static readonly Color Geht = new(0.55f, 0.82f, 1f), Nicht = new(1f, 0.66f, 0.15f), Ruhig = new(0.92f, 0.94f, 0.95f), Hilfe = new(0.98f, 0.93f, 0.62f);
 
@@ -71,7 +75,8 @@ public partial class Bauzeichnung : Node3D
     }
 
     private static bool Gleich(Entwurf? a, Entwurf? b) =>
-        a == b || a != null && b != null && a.Vorschau == b.Vorschau && a.Masse == b.Masse && a.Fang == b.Fang && a.Gefangen == b.Gefangen && a.Werk == b.Werk && a.Pfeile == b.Pfeile && a.Reichweiten == b.Reichweiten && a.Abschnitt == b.Abschnitt && a.Hilfen.SequenceEqual(b.Hilfen) && a.Linie.SequenceEqual(b.Linie);
+        a == b || a != null && b != null && a.Vorschau == b.Vorschau && a.Text == b.Text && a.Gefangen == b.Gefangen && a.Werk == b.Werk && a.Pfeile == b.Pfeile && a.Werkzeug == b.Werkzeug && a.Abschnitt == b.Abschnitt
+        && a.Hilfen.SequenceEqual(b.Hilfen) && a.Linie.SequenceEqual(b.Linie) && (a.Rahmen ?? []).SequenceEqual(b.Rahmen ?? []) && a.Schiffe.SelectMany(s => s).SequenceEqual(b.Schiffe.SelectMany(s => s)) && (a.Naechstes ?? []).SequenceEqual(b.Naechstes ?? []);
 
     private static Bauwerk? Finde(Hafenplan plan, int nr)
     {
@@ -82,10 +87,31 @@ public partial class Bauzeichnung : Node3D
     private void Zeichne(Entwurf v)
     {
         bool schlecht = v.Vorschau is { Grund.Length: > 0 };
-        if (v.Reichweiten) foreach (var k in _plan.Krane) if (k.Greifer) Reichweite(k, Ruhig);
         var farbe = schlecht ? Nicht : Geht;
+        var danach = v.Vorschau?.Plan;
+        if (v.Werkzeug is { Art: Werkart.Kran } or { Art: Werkart.Halde }) Kranbahnen(danach ?? _plan, v.Werkzeug.Art == Werkart.Halde);
         if (v.Werk != 0 && Finde(_plan, v.Werk) is { } weg) Umriss(_plan, weg, Nicht, gefuellt: true, abschnitt: v.Abschnitt);
-        if (v.Vorschau?.Plan is { } plan && Finde(plan, v.Vorschau.Nr) is { } neu) Umriss(plan, neu, farbe, gefuellt: true);
+        if (danach != null && Finde(danach, v.Vorschau!.Nr) is { } neu)
+        {
+            Umriss(danach, neu, farbe, gefuellt: true);
+            Fahrwege(danach);
+        }
+        foreach (var schiff in v.Schiffe)
+        {
+            Flaeche(schiff, Ruhig with { A = 0.22f });
+            Vieleck(schiff, Ruhig with { A = 0.9f }, 0.7f);
+        }
+        if (v.Naechstes != null) Vieleck(v.Naechstes, Nicht with { A = 0.85f }, 0.7f, gestrichelt: true);
+        if (v.Rahmen is { } rahmen)
+        {
+            // Die Vorderseite ist dicker und hat Pfeile nach außen: Dort fahren die Lkw vor
+            Vieleck(rahmen, farbe, 0.8f, schlecht);
+            Strich(rahmen[0], rahmen[1], farbe, 2.2f);
+            var r = Achse.Von(rahmen[0], rahmen[1]);
+            long lang = Linie.Abstand(rahmen[0].X, rahmen[0].Y, rahmen[1].X, rahmen[1].Y);
+            int seite = Geometrie.Kreuz(rahmen[0], rahmen[1], rahmen[2]) > 0 ? -1 : 1;
+            foreach (int teil in new[] { 1, 3 }) Spitze(r.Ab(rahmen[0], lang * teil / 4, seite * 1_500), seite > 0 ? r.Links : r.Links.Umgekehrt, farbe);
+        }
         foreach (var (von, bis) in v.Hilfen)
         {
             Strich(von, bis, Hilfe, 0.55f, gestrichelt: true);
@@ -99,7 +125,7 @@ public partial class Bauzeichnung : Node3D
         }
         for (int i = 0; i < v.Linie.Count; i++) Ring(v.Linie[i], i + 1 == v.Linie.Count && v.Gefangen ? 7 : 4, i + 1 == v.Linie.Count ? farbe : Ruhig);
         if (v.Linie.Count == 0) return;
-        string text = string.Join("\n", new[] { v.Masse, v.Fang, schlecht ? "!  " + Umbruch(v.Vorschau!.Grund) : "" }.Where(t => t.Length > 0));
+        string text = string.Join("\n", new[] { v.Text, schlecht ? "!  " + Umbruch(v.Vorschau!.Grund) : "" }.Where(t => t.Length > 0));
         _text.Visible = text.Length > 0;
         _text.Text = text;
         _text.Modulate = schlecht ? Nicht : Ruhig;
@@ -169,6 +195,47 @@ public partial class Bauzeichnung : Node3D
         }
     }
 
+    private void Spitze((int X, int Y) p, Achse hin, Color f)
+    {
+        int gross = (int)(_breit * 6_000);
+        Dreieck(Ort(hin.Ab(p, gross, 0)), Ort(hin.Ab(p, 0, gross)), Ort(hin.Ab(p, 0, -gross)), f);
+    }
+
+    private void Vieleck(IReadOnlyList<(int X, int Y)> form, Color f, float dick, bool gestrichelt = false)
+    {
+        for (int i = 0; i < form.Count; i++) Strich(form[i], form[(i + 1) % form.Count], f, dick, gestrichelt);
+    }
+
+    /// <summary>Fahrwege, die durch das Vorhaben neu entstehen.</summary>
+    private void Fahrwege(Hafenplan danach)
+    {
+        static ((int, int), (int, int)) Enden(Netz n, Strasse s) => ((n.Knoten[s.Von].X, n.Knoten[s.Von].Y), (n.Knoten[s.Nach].X, n.Knoten[s.Nach].Y));
+        var schon = _plan.Netz.Strassen.Where(s => s.Fahrweg != 0).Select(s => Enden(_plan.Netz, s)).ToHashSet();
+        foreach (var s in danach.Netz.Strassen)
+        {
+            if (s.Fahrweg == 0 || schon.Contains(Enden(danach.Netz, s))) continue;
+            var ((ax, ay), (bx, by)) = Enden(danach.Netz, s);
+            var r = Achse.Von((ax, ay), (bx, by));
+            foreach (int quer in new[] { -Hafenplan.Strassenhalb, Hafenplan.Strassenhalb }) Strich(r.Ab((ax, ay), 0, quer), r.Ab((bx, by), 0, quer), Geht with { A = 0.6f }, 0.5f);
+        }
+    }
+
+    /// <summary>Der Streifen, auf dem Krane fahren, und die Stellen, an denen sie arbeiten. Für Halden dazu, wie weit ein Greifer ins Land reicht.</summary>
+    private void Kranbahnen(Hafenplan plan, bool greifer)
+    {
+        foreach (var b in plan.Bahnen)
+        {
+            var k = plan.Kais[b.Kai];
+            Strich(k.Achse.Ab(k.Von, b.Von, Hafenplan.KranVomKai), k.Achse.Ab(k.Von, b.Bis, Hafenplan.KranVomKai), Ruhig with { A = 0.6f }, 0.5f);
+            if (greifer)
+            {
+                const int weit = Hafenplan.KranVomKai + Hafenplan.Greifweite;
+                Strich(k.Achse.Ab(k.Von, b.Von, weit), k.Achse.Ab(k.Von, b.Bis, weit), Hilfe with { A = 0.8f }, 0.6f, gestrichelt: true);
+            }
+            else foreach (int s in b.Plaetze) Ring(plan.Staende[s].Ort, 6, Ruhig with { A = 0.8f });
+        }
+    }
+
     private void Flaeche(IReadOnlyList<(int X, int Y)> ecken, Color f)
     {
         var p = ecken.Select(e => new Vector2(e.X / 1000f, e.Y / 1000f)).ToArray();
@@ -179,7 +246,7 @@ public partial class Bauzeichnung : Node3D
     private void Umriss(Hafenplan plan, Bauwerk w, Color f, bool gefuellt = false, bool gestrichelt = false, int abschnitt = -1)
     {
         var formen = new List<IReadOnlyList<(int X, int Y)>>();
-        foreach (var k in plan.Koerper) if (k.Werk == w.Nr && (abschnitt < 0 || k.Nr == abschnitt)) formen.Add(k.Ecken);
+        foreach (var k in plan.Koerper) if (k.Werk == w.Nr && k.Art == w.Art && (abschnitt < 0 || k.Nr == abschnitt)) formen.Add(k.Ecken); // Fahrwege tragen die Nummer ihres Terminals
         foreach (var t in plan.Terminals) if (t.Werk == w.Nr) formen.Add(t.Rand);
         foreach (var k in plan.Kais) if (k.Werk == w.Nr) formen.Add([k.Von, k.Bis, k.Achse.Ab(k.Bis, 0, 14_000), k.Achse.Ab(k.Von, 0, 14_000)]);
         // Geräte haben keine Grundfläche, sie sind an ihrem Bauplatz zu sehen
@@ -191,25 +258,14 @@ public partial class Bauzeichnung : Node3D
         foreach (var form in formen)
         {
             if (gefuellt) Flaeche(form, f with { A = 0.28f });
-            for (int i = 0; i < form.Count; i++) Strich(form[i], form[(i + 1) % form.Count], f with { A = 0.9f }, 0.7f, gestrichelt);
+            Vieleck(form, f with { A = 0.9f }, 0.7f, gestrichelt);
         }
-        // An der Kaimauer steht, wo Schiffe liegen können, beim Kran, wie weit er am Kai entlang reicht
-        foreach (var k in plan.Krane)
-        {
-            if (k.Werk != w.Nr || gestrichelt) continue;
-            int vorn = Hafenplan.LiegeplatzVomKai - plan.Vorgaben.SchiffBreite / 2, hinten = vorn + plan.Vorgaben.SchiffBreite;
-            (int X, int Y)[] reich = [k.Achse.Ab(k.Ort, -Hafenplan.Kranreich, -Hafenplan.KranVomKai - vorn), k.Achse.Ab(k.Ort, -Hafenplan.Kranreich, -Hafenplan.KranVomKai - hinten), k.Achse.Ab(k.Ort, Hafenplan.Kranreich, -Hafenplan.KranVomKai - hinten), k.Achse.Ab(k.Ort, Hafenplan.Kranreich, -Hafenplan.KranVomKai - vorn)];
-            for (int i = 0; i < reich.Length; i++) Strich(reich[i], reich[(i + 1) % reich.Length], f with { A = 0.7f }, 0.7f);
-            if (k.Greifer) Reichweite(k, f);
-        }
+        foreach (var k in plan.Krane) if (k.Werk == w.Nr && !gestrichelt) Kreis(k.Ort, k.Greifer ? Hafenplan.Greifweite : Hafenplan.Kranbreite / 2, f with { A = 0.6f }, gestrichelt: k.Greifer);
     }
 
-    private void Reichweite(Kranplatz k, Color f)
+    private void Kreis((int X, int Y) m, int radius, Color f, bool gestrichelt)
     {
-        for (int i = 0; i < 36; i += 2)
-        {
-            (int X, int Y) P(int n) => (k.Ort.X + (int)(Math.Cos(n * Math.PI / 18) * Hafenplan.Greifweite), k.Ort.Y + (int)(Math.Sin(n * Math.PI / 18) * Hafenplan.Greifweite));
-            Strich(P(i), P(i + 1), f with { A = 0.6f }, 0.6f);
-        }
+        (int X, int Y) P(int n) => (m.X + (int)(Math.Cos(n * Math.PI / 18) * radius), m.Y + (int)(Math.Sin(n * Math.PI / 18) * radius));
+        for (int i = 0; i < 36; i += gestrichelt ? 2 : 1) Strich(P(i), P(i + 1), f, 0.6f);
     }
 }

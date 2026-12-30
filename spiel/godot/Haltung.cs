@@ -29,8 +29,8 @@ internal sealed class Haltung
     // Geräte sind unter der Nummer ihres Bauwerks zu finden, der Radlader unter der seiner Halde. Die bleibt beim Umbauen gleich.
     /// <summary>Je Stapler: Stand, Ausladung und Höhe der Unterkante des Containers über dem Boden.</summary>
     public readonly Dictionary<int, (Stand Stand, float Aus, float Hoch)> Stapler = new();
-    /// <summary>Winkel gegen die Kaikante (gegen den Uhrzeiger), Ausladung, Höhe der Unterkante der Last über Wasser und wie weit ein Greifer offen ist.</summary>
-    public readonly Dictionary<int, (float Winkel, float Aus, float Hoch, float Offen)> Krane = new();
+    /// <summary>Winkel gegen die Kaikante (gegen den Uhrzeiger), Ausladung, Höhe der Unterkante der Last über Wasser und wie weit ein Greifer offen ist. Dazu, wo der Kran am Kai gerade steht.</summary>
+    public readonly Dictionary<int, (float Winkel, float Aus, float Hoch, float Offen, Vector3 Ort)> Krane = new();
     /// <summary>Je Radlader: Stand, Hub des Arms und Neigung der Schaufel von -1 (angekippt) bis 1 (ausgekippt).</summary>
     public readonly Dictionary<int, (Stand Stand, float Hub, float Kipp)> Lader = new();
 
@@ -54,7 +54,7 @@ internal sealed class Haltung
         var k = welt.Karte;
         foreach (var f in h.Verkehr.Fahrzeuge) Fahrzeuge[f.Id] = Fahrzeug(k, h, f);
         foreach (var s in h.Schiffe) Schiffe[s.Id] = Schiff(k, h, s);
-        for (int i = 0; i < h.Krane.Count; i++) Krane[h.Plan.Krane[i].Werk] = Kranhaltung(h, h.Krane[i], h.Plan.Krane[i]);
+        for (int i = 0; i < h.Krane.Count; i++) Krane[h.Plan.Krane[i].Werk] = Kranhaltung(k, h, h.Krane[i], h.Plan.Krane[i]);
         for (int i = 0; i < h.Radlader.Count; i++) Lader[h.Plan.Halden[i].Werk] = Laderhaltung(k, h.Plan, h.Plan.Halden[i].Achse, h.Radlader[i]);
         for (int i = 0; i < h.Stapler.Count; i++) Stapler[h.Plan.Stapler[i].Werk] = Staplerhaltung(k, h, h.Stapler[i]);
 
@@ -63,7 +63,7 @@ internal sealed class Haltung
             Kisten[c.Id] = c.Ort switch
             {
                 Ort.Schiff => AufSchiff(h, Schiffe[c.Halter], c),
-                Ort.Kran => AmHaken(k, h.Plan.Krane[Kranvon(h, c.Id)], Krane[h.Plan.Krane[Kranvon(h, c.Id)].Werk]),
+                Ort.Kran => AmHaken(h.Plan.Krane[Kranvon(h, c.Id)], Krane[h.Plan.Krane[Kranvon(h, c.Id)].Werk]),
                 Ort.Fahrzeug => AufFahrzeug(h, h.Verkehr.Finde(c.Halter)!, Fahrzeuge[c.Halter].Anhaenger),
                 Ort.Lager => ImLager(k, h.Plan.Bloecke[c.Halter], c.Bucht, c.Reihe, c.Lage),
                 _ => AmGreifer(Stapler[h.Plan.Stapler[c.Halter].Werk]),
@@ -169,19 +169,20 @@ internal sealed class Haltung
 
     // ------------------------------------------------------------------ Kran
 
-    private static (float, float, float, float) Kranhaltung(Hafen h, Kran kr, Kranplatz p)
+    private static (float, float, float, float, Vector3) Kranhaltung(Karte k, Hafen h, Kran kr, Kranplatz p)
     {
+        var hier = h.Kranort(kr.Nr);
         (float W, float R) Zu(int x, int y)
         {
             // Gegen die Kaikante gerechnet: Das Land liegt immer links, der Schwenk geht immer vorn herum
-            var (hx, hy) = p.Achse.Hier((long)x - p.Ort.X, (long)y - p.Ort.Y);
+            var (hx, hy) = p.Achse.Hier((long)x - hier.X, (long)y - hier.Y);
             float dx = hx / 1000f, dy = hy / 1000f;
             return (Mathf.Atan2(dy, dx), Mathf.Sqrt(dx * dx + dy * dy));
         }
         var land = Zu(kr.Landpunkt.X, kr.Landpunkt.Y);
         var schiff = Zu(kr.Schiffspunkt.X, kr.Schiffspunkt.Y);
-        float oben = (Hafen.Hakenhoehe - h.Lasthoehe(kr.Nr)) / 1000f, fahrzeug = p.Halde < 0 ? Boden + Kopf : kr.Landpunkt.Hoehe / 1000f;
-        float unten = kr.Schiffspunkt.Hoehe / 1000f - (p.Halde < 0 ? 0 : 0.7f), t = kr.Dauer == 0 ? 1 : Sanft(0, 1, Mathf.Clamp((float)kr.Ms / kr.Dauer, 0, 1));
+        float oben = (Hafen.Hakenhoehe - h.Lasthoehe(kr.Nr)) / 1000f, fahrzeug = p.Greifer ? kr.Landpunkt.Hoehe / 1000f : Boden + Kopf;
+        float unten = kr.Schiffspunkt.Hoehe / 1000f - (p.Greifer ? 0.7f : 0), t = kr.Dauer == 0 ? 1 : Sanft(0, 1, Mathf.Clamp((float)kr.Ms / kr.Dauer, 0, 1));
         (float, float, float) Schwenk(float s) => (Mathf.Lerp(land.W, schiff.W, s), Mathf.Lerp(land.R, schiff.R, s), oben);
         float offen = kr.Phase switch { Kranphase.Greifen => 1 - t, Kranphase.Loesen => t, Kranphase.HebenSchiff or Kranphase.ZumLand or Kranphase.UeberFahrzeug or Kranphase.SenkenLand => 0, _ => 1 };
         var (w, r, hoch) = kr.Phase switch
@@ -196,13 +197,13 @@ internal sealed class Haltung
             Kranphase.HebenLand => (land.W, land.R, Mathf.Lerp(fahrzeug, oben, t)),
             _ => (land.W, land.R, oben),
         };
-        return (w, r, hoch, offen);
+        return (w, r, hoch, offen, k.Ort(hier, 0));
     }
 
-    public static Stand AmHaken(Karte k, Kranplatz p, (float Winkel, float Aus, float Hoch, float Offen) kran)
+    public static Stand AmHaken(Kranplatz p, (float Winkel, float Aus, float Hoch, float Offen, Vector3 Ort) kran)
     {
         float w = kran.Winkel + p.Achse.Winkel();
-        return new Stand(k.Ort(p.Ort, kran.Hoch + Hoch / 2) + new Vector3(Mathf.Cos(w) * kran.Aus, 0, -Mathf.Sin(w) * kran.Aus), p.Achse.Dreh());
+        return new Stand(kran.Ort + new Vector3(Mathf.Cos(w) * kran.Aus, kran.Hoch + Hoch / 2, -Mathf.Sin(w) * kran.Aus), p.Achse.Dreh());
     }
 
     // -------------------------------------------------------------- Radlader

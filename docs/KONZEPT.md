@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 32 · 2026-12-30 · Arbeitstitel
+Entwurf 33 · 2026-12-30 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -403,6 +403,16 @@ Leons Fragen zu den Abläufen in echten Häfen sind in [R19](research/R19-fuhrpa
 **Vorgabe für die Arbeit**
 
 - **Umfassender denken:** näher an den Vorgaben bleiben, das Ziel des ganzen Spiels im Kopf haben und überlegen, was Spieler für sinnvolle Entscheidungen brauchen. Nachfragen und Widerspruch sind erwünscht.
+
+**Entschieden für die dritte Fassung** (Vorschlag von Claude, Zustimmung von Leon 2026-12-30)
+
+- **Das Terminal ist eine befahrbare Fläche.** Lager, Halden und Parkplätze zieht man darin frei auf, mit mehreren Reihen. Fahrwege entstehen von selbst. Eine Straße braucht nur der Anschluss nach draußen.
+- **Fahrzeuge fahren auf diesen Fahrwegen,** nicht völlig frei über die Fläche.
+- **Straßen passen sich an, statt abzulehnen.** Abgelehnt wird nur, was wirklich nicht geht, zum Beispiel durch ein Gebäude oder Wasser.
+- **Krane fahren am Kai zum Schiff.** Man kauft so viele, wie nebeneinander passen, und sieht vorher, wie viele zugleich an einem Schiff arbeiten.
+- **Der Kai erklärt sich beim Ziehen,** und eine Liste zeigt den ganzen Weg der Ladung vom Schiff bis zum Tor.
+- **Fahrzeuge kauft man im Menü des Terminals.**
+- **Kies geht auch direkt in den Kipper,** die Halde wird zum Puffer. Container gehen vorerst immer über das Lager.
 
 ## 2. Worum es im Spiel geht
 

@@ -157,7 +157,7 @@ public sealed class Anfang
             string art = b.GetProperty("art").GetString() ?? "";
             var werk = art switch
             {
-                "strasse" => Werkart.Strasse, "kaimauer" => Werkart.Kaimauer, "terminal" => Werkart.Terminal, "containerlager" => Werkart.Containerlager, "halde" => Werkart.Halde, "abstellplatz" => Werkart.Abstellplatz, "stellplaetze" => Werkart.Stellplaetze,
+                "strasse" => Werkart.Strasse, "kaimauer" => Werkart.Kaimauer, "terminal" => Werkart.Terminal, "containerlager" => Werkart.Containerlager, "halde" => Werkart.Halde, "abstellplatz" => Werkart.Abstellplatz, "stellplaetze" => Werkart.Stellplaetze, "parkplatz" => Werkart.Parkplatz,
                 "kran" => Werkart.Kran, "zugmaschine" => Werkart.Zugmaschine, "reachstacker" => Werkart.Stapler, "tor" => Werkart.Tor, "licht" => Werkart.Licht, "gebaeude" => Werkart.Gebaeude, _ => throw new InvalidDataException($"Bauwerk {art} gibt es nicht"),
             };
             if (werk == Werkart.Terminal) foreach (var e in b.GetProperty("ecken").EnumerateArray()) foreach (var z in e.EnumerateArray()) zahlen.Add(Vorgaben.Mm(z));
@@ -169,6 +169,7 @@ public sealed class Anfang
                 case Werkart.Containerlager: zahlen.AddRange([Zahl("seite", 1), Zahl("lagen", 3), Zahl("reihen", Block.Reihen)]); break;
                 case Werkart.Halde: zahlen.AddRange([Zahl("seite", 1), Vorgaben.Mm(b.GetProperty("tiefe"))]); break;
                 case Werkart.Abstellplatz: zahlen.Add(Zahl("seite", 1)); break;
+                case Werkart.Parkplatz: zahlen.AddRange([Zahl("seite", 1), Zahl("plaetze", 1), Zahl("reihen", 1)]); break;
                 case Werkart.Stellplaetze: P("schritt"); zahlen.Add(Zahl("anzahl", 1)); break;
                 case Werkart.Kran: zahlen.Add(Ja("greifer") ? 1 : 0); break;
                 case Werkart.Licht: zahlen.Add(Ja("laterne") ? 1 : 0); break;

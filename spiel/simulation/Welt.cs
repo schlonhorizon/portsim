@@ -63,7 +63,7 @@ public sealed partial class Welt
         FuehreAus();
         Uhr.Schritt();
         Hafen?.Schritt(Uhr.Takt);
-        if (Hafen != null && Uhr.Takt % 20 == 5) RaeumeAb(Uhr.Takt / 20);
+        if (Hafen != null && Uhr.Takt % 20 == 5 && (_abrissPause == 0 || Uhr.Takt >= _abrissAb)) RaeumeAb();
     }
 
     private string Wende(Befehl b)
@@ -94,6 +94,8 @@ public sealed partial class Welt
             case BefehlArt.Behalten: return Versuche(() => Behalte(b.Wert));
             case BefehlArt.Umbenennen: return Versuche(() => Benenne(b));
             case BefehlArt.Rueckgaengig: return Versuche(NimmZurueck);
+            case BefehlArt.Kaufen: return Versuche(() => Kaufe(b));
+            case BefehlArt.Verkaufen: return Versuche(() => Verkaufe(b));
             default:
                 return "Unbekannter Befehl.";
         }
