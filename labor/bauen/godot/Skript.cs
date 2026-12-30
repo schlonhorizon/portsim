@@ -12,13 +12,16 @@ namespace Portsim.Labor.Bild;
 /// Jede Zeile ist ein Schritt, Orte in Metern ab der Südwestecke der Karte:
 /// fenster B H · kamera X Y ABSTAND GIER NEIGUNG · zeit STUNDE · raster an|aus · neu · werkzeug NAME · option NAME WERT ·
 /// maus X Y · zeiger weg · klick [X Y] · fertig · zurueck · taste NAME · rueckgaengig · wiederholen · umbauen ART · abreissen ·
-/// bild NAME · still an|aus · merke NAME · differenz A B NAME · warte BILDER · ende
+/// bild NAME · still an|aus · merke NAME · differenz A B NAME · warte BILDER · ende · lade DATEI ·
+/// szene NAME · nah X Y ABSTAND GIER NEIGUNG · weit X Y ABSTAND GIER NEIGUNG · halte a|c|d · vorschau
+/// „halte“ legt das Werkzeug weg und nimmt die Szene zweimal auf: von oben ohne Oberfläche für den Vergleich, aus der Nähe als Bild.
 /// „merke“ hält das Bild ohne Oberfläche fest, „differenz“ legt ein Bild ab, in dem jeder veränderte Bildpunkt grell ist, und nennt ihre Zahl.
 /// </summary>
 public partial class Skript : Node
 {
     private readonly Haupt _haupt;
-    private readonly string[] _zeilen;
+    private readonly List<string> _zeilen;
+    private string _szene = "", _nah = "", _weit = "";
     private readonly string _ordner, _datei;
     private int _zeile, _warten = 20;
     private string? _bild, _merke;
@@ -29,8 +32,8 @@ public partial class Skript : Node
         _haupt = haupt;
         _datei = datei;
         _ordner = ordner;
-        _zeilen = File.Exists(datei) ? File.ReadAllLines(datei) : [];
-        if (_zeilen.Length == 0) GD.PrintErr($"Skript {datei} fehlt oder ist leer.");
+        _zeilen = File.Exists(datei) ? [.. File.ReadAllLines(datei)] : [];
+        if (_zeilen.Count == 0) GD.PrintErr($"Skript {datei} fehlt oder ist leer.");
         Directory.CreateDirectory(ordner);
         DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
         DisplayServer.WindowSetSize(new Vector2I(1600, 900));
@@ -52,11 +55,12 @@ public partial class Skript : Node
         {
             _gemerkt[_merke] = GetViewport().GetTexture().GetImage();
             _haupt.Oberflaeche.Sichtbar = true;
+            _haupt.Werkzeug.Visible = true;
             _merke = null;
             _warten = 2;
             return;
         }
-        while (_zeile < _zeilen.Length)
+        while (_zeile < _zeilen.Count)
         {
             string zeile = _zeilen[_zeile++].Trim();
             if (zeile.Length == 0 || zeile.StartsWith('#')) continue;
@@ -113,10 +117,37 @@ public partial class Skript : Node
                 _warten = 5;
                 return false;
             case "kamera":
-                _haupt.Kamera.Stelle(Stelle(w[1], w[2]), Z(w[3]), Z(w[4]), Z(w[5]));
+                // Der Blickpunkt liegt immer auf Landhöhe, nicht auf dem Gelände: Sonst verrutscht das Bild, sobald dort gebaut wird
+                _haupt.Kamera.Stelle(Lage.V(new P(Mathf.RoundToInt(Z(w[1]) * 1000), Mathf.RoundToInt(Z(w[2]) * 1000)), Lage.Kai), Z(w[3]), Z(w[4]), Z(w[5]));
+                _haupt.Kamera.FesteHoehe = true;
                 _haupt.Kamera.Sofort();
                 return true;
             case "zeit": _haupt.Stunde = Z(w[1]); return true;
+            case "lade":
+                _zeilen.InsertRange(_zeile, File.ReadAllLines(Path.Combine(Path.GetDirectoryName(_datei) ?? "", w[1] + ".txt")));
+                return true;
+            case "szene":
+                _szene = w[1];
+                _gemerkt.Clear();
+                GD.Print($"Szene {_szene}");
+                return true;
+            case "nah":
+                _nah = string.Join(' ', w[1..]);
+                _zeilen.Insert(_zeile, "kamera " + _nah);
+                return true;
+            case "weit": _weit = string.Join(' ', w[1..]); return true;
+            case "vorschau": _zeilen.Insert(_zeile, $"bild {_szene}-b"); return true;
+            case "halte":
+            {
+                // Werkzeug weglegen, von oben ohne Oberfläche festhalten, dann das Bild aus der Nähe. Ab dem zweiten Mal mit Differenz zum ersten
+                werkzeug.Waehle(Werkzeugart.Auswahl);
+                werkzeug.Waehle(0);
+                werkzeug.ZeigerWeg();
+                var folge = new List<string> { "kamera " + _weit, "merke " + w[1], "kamera " + _nah, $"bild {_szene}-{w[1]}" };
+                if (w[1] != "a") folge.Add($"differenz a {w[1]} {_szene}-diff-a{w[1]}");
+                _zeilen.InsertRange(_zeile, folge);
+                return true;
+            }
             case "raster": _haupt.Grund.Raster = w[1] == "an"; return true;
             case "neu": _haupt.Leere(); return true;
             case "werkzeug": werkzeug.Waehle(Enum.Parse<Werkzeugart>(w[1], true)); return true;
@@ -131,6 +162,7 @@ public partial class Skript : Node
             case "merke":
                 _merke = w[1];
                 _haupt.Oberflaeche.Sichtbar = false;
+                _haupt.Werkzeug.Visible = false;
                 _warten = 16;
                 return false;
             case "differenz":
@@ -153,7 +185,7 @@ public partial class Skript : Node
                 _warten = int.Parse(w[1]);
                 return false;
             case "ende":
-                _zeile = _zeilen.Length;
+                _zeile = _zeilen.Count;
                 return true;
             default:
                 throw new ArgumentException("unbekannter Schritt");

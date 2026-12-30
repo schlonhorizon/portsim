@@ -1,0 +1,16 @@
+# Eine Kaimauer bauen und wieder abreißen: Das Naturufer ist danach genau wie vorher
+still an
+neu
+szene kai-abreissen
+weit 410 440 420 0 89
+nah 410 420 240 0 42
+halte a
+werkzeug kai
+klick 300 455
+klick 520 378
+fertig
+werkzeug abreissen
+maus 400 422
+vorschau
+klick 400 422
+halte c

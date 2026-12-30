@@ -1,0 +1,22 @@
+# Leons Szene 4: eine schräge Kaimauer am Naturufer ziehen
+still an
+neu
+szene leon4
+weit 410 440 420 0 89
+nah 410 420 240 0 42
+halte a
+werkzeug kai
+klick 300 455
+maus 520 378
+vorschau
+klick 520 378
+fertig
+halte c
+kamera 300 455 45 -60 20
+bild leon4-ende-west
+kamera 520 378 45 60 20
+bild leon4-ende-ost
+kamera 410 418 110 0 10
+bild leon4-vom-wasser
+rueckgaengig
+halte d

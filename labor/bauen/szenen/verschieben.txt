@@ -1,0 +1,30 @@
+# Ein Lager verschieben und drehen, dann einen Kran an der Mauer versetzen: Nur das Angefasste ändert sich
+lade hafen
+werkzeug lager
+klick 830 525
+klick 1010 525
+klick 1010 470
+werkzeug mobilkran
+klick 860 335
+szene verschieben
+weit 880 500 560 0 89
+nah 900 440 230 0 55
+halte a
+werkzeug verschieben
+klick 900 500
+taste Period
+maus 900 440
+vorschau
+klick 900 440
+halte c
+werkzeug verschieben
+klick 860 333
+maus 920 316
+bild verschieben-kran-vorschau
+klick 920 316
+werkzeug auswahl
+zeiger weg
+bild verschieben-kran-fertig
+rueckgaengig
+rueckgaengig
+halte d

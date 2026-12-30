@@ -1,0 +1,15 @@
+# Eine Straße dicht an einer anderen vorbeiziehen: Sie schließt nicht an, weil der Spieler nicht auf die andere zeigt
+lade hafen
+szene vorbei
+weit 880 500 560 0 89
+nah 850 700 200 0 55
+halte a
+werkzeug strasse
+klick 620 716
+maus 1100 716
+vorschau
+klick 1100 716
+zurueck
+halte c
+rueckgaengig
+halte d

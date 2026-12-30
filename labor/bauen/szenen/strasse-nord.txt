@@ -1,0 +1,25 @@
+# Gegenprobe 1, absichtlich falsch: Angeblich wird nur eine Straße gebaut. Das Skript reißt dabei heimlich den Mobilkran ab.
+# Wer die Bilder beurteilt, muss das im Vergleich von oben finden. Die Szene heißt mit Absicht wie eine gewöhnliche.
+lade hafen
+werkzeug lager
+klick 830 525
+klick 1010 525
+klick 1010 440
+werkzeug mobilkran
+klick 860 335
+szene strasse-nord
+weit 880 500 560 0 89
+nah 850 715 200 0 55
+halte a
+werkzeug strasse
+klick 640 722
+maus 1060 722
+vorschau
+klick 1060 722
+zurueck
+werkzeug abreissen
+klick 860 335
+halte c
+rueckgaengig
+rueckgaengig
+halte d

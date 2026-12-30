@@ -1,0 +1,22 @@
+# Halde und Parkplatz auf die Terminalfläche setzen
+lade hafen
+szene halde-parkplatz
+weit 880 500 560 0 89
+nah 900 460 170 0 55
+halte a
+werkzeug halde
+klick 800 500
+klick 880 500
+maus 880 440
+vorschau
+klick 880 440
+werkzeug parkplatz
+klick 920 500
+klick 1020 500
+maus 1020 440
+bild halde-parkplatz-b2
+klick 1020 440
+halte c
+rueckgaengig
+rueckgaengig
+halte d

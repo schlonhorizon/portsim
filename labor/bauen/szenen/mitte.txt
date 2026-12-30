@@ -1,0 +1,20 @@
+# Das mittlere von drei Straßenstücken abreißen: Die beiden anderen bleiben, wie sie sind
+lade hafen
+werkzeug strasse
+klick 700 640
+klick 700 760
+zurueck
+klick 1000 640
+klick 1000 760
+zurueck
+szene mitte
+weit 880 500 560 0 89
+nah 850 700 210 0 55
+halte a
+werkzeug abreissen
+maus 850 700
+vorschau
+klick 850 700
+halte c
+rueckgaengig
+halte d

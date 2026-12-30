@@ -1,0 +1,17 @@
+# Die Art einer Straße nachträglich ändern: aus zwei Spuren werden vier
+lade hafen
+werkzeug strasse
+klick 700 640
+klick 700 760
+zurueck
+szene typ
+weit 880 500 560 0 89
+nah 800 700 170 0 55
+halte a
+werkzeug auswahl
+klick 900 700
+bild typ-b
+umbauen vier
+halte c
+rueckgaengig
+halte d

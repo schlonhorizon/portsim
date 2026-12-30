@@ -425,6 +425,10 @@ public static partial class Regeln
             if (Zahl.Enthaelt(r.Ecken, p)) return r.Id;
         foreach (var t in z.Terminals.Values.Reverse())
             if (Zahl.Enthaelt(t.Punkte, p)) return t.Id;
+        // Der Boden hinter einer Mauer gehört zur Mauer: Auch dort ist sie zu fassen, solange nichts anderes darauf liegt
+        foreach (var kai in z.Kais.Values.Reverse())
+            foreach (var f in Boden.Kaiflaechen(kai).Fuellung)
+                if (Zahl.Enthaelt(f.Ecken, p)) return kai.Id;
         return 0;
     }
 }

@@ -1,0 +1,32 @@
+# Eine Kaimauer mit zwei Ecken: ein Bauwerk mit den Abschnitten 1a, 1b, 1c. Am kurzen Abschnitt steht, dass kein Schiff anlegen kann
+still an
+neu
+szene kai-ecken
+weit 900 400 520 0 89
+nah 900 340 230 0 45
+halte a
+werkzeug kai
+klick 740 365
+klick 900 310
+klick 960 310
+maus 1100 380
+vorschau
+klick 1100 380
+fertig
+halte c
+kamera 930 312 120 0 10
+bild kai-ecken-vom-wasser
+kamera 930 330 80 0 50
+bild kai-ecken-knick
+werkzeug mobilkran
+klick 930 312
+werkzeug greiferkran
+klick 820 340
+werkzeug auswahl
+zeiger weg
+kamera 900 340 150 0 45
+bild kai-ecken-krane
+rueckgaengig
+rueckgaengig
+rueckgaengig
+halte d

@@ -1,0 +1,14 @@
+# Hilfslinie: Sie erscheint nur, solange der Zeiger einrastet, und reicht nur vom Zeiger bis zu ihrem Ursprung
+lade hafen
+szene hilfslinie
+weit 880 500 560 0 89
+nah 700 655 140 0 60
+halte a
+werkzeug strasse
+klick 700 700
+maus 701 620
+bild hilfslinie-rastet
+maus 716 622
+bild hilfslinie-frei
+zurueck
+halte c

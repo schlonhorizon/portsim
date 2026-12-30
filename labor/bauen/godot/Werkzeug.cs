@@ -323,10 +323,8 @@ public partial class Werkzeug : Node3D
         // Ruht der Zeiger kurz, zeigt die Vorschau auch den Boden so, wie er nach dem Bau wäre
         if (!_bodenGezeigt && _ruhe > 0.12 && _plan is { Geht: true } plan && Bodenbereich(plan) is { IstLeer: false } bereich)
         {
-            var uhr = System.Diagnostics.Stopwatch.StartNew();
             _haupt.Grund.Vorschau(plan.Danach!.Boden(Karte), bereich);
             _haupt.Werke.Vorschau(plan, bereich);
-            if (OS.HasEnvironment("LABOR_ZEIT")) GD.Print($"Bodenvorschau {uhr.ElapsedMilliseconds} ms");
             _bodenGezeigt = true;
         }
     }
@@ -832,9 +830,7 @@ public partial class Werkzeug : Node3D
     private void Erneuere()
     {
         _schmutzig = false;
-        var uhr = System.Diagnostics.Stopwatch.StartNew();
-        try { Zeichne(); }
-        finally { if (OS.HasEnvironment("LABOR_ZEIT") && uhr.ElapsedMilliseconds > 3) GD.Print($"Vorschau {uhr.ElapsedMilliseconds} ms"); }
+        Zeichne();
     }
 
     private void Zeichne()

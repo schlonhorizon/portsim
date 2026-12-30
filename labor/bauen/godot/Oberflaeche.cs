@@ -187,13 +187,15 @@ public partial class Oberflaeche : CanvasLayer
             "  Rechte Maustaste ziehen: drehen und neigen     Mittlere Maustaste ziehen: schieben     T: von oben\n\n" +
             "Bauen\n" +
             "  Linksklick setzt, Rechtsklick oder Esc geht einen Schritt zurück.\n" +
-            "  Was blau erscheint, steht nach dem Klick genau so da. Rot heißt: geht nicht, der Grund steht am Zeiger.\n" +
-            "  Gelbe Ringe zeigen, wo das Neue anschließt. Umschalt halten baut ohne Einrasten.\n" +
+            "  Was blau erscheint, steht nach dem Klick genau so da. Gelb heißt: wird gebaut, aber es fehlt noch etwas.\n" +
+            "  Rot heißt: geht nicht, der Grund steht am Zeiger.\n" +
+            "  Ein gelber Ring zeigt, wo das Neue anschließt. Ein leerer Ring ist ein offenes Ende. Umschalt halten baut ohne Einrasten.\n" +
             "  Straße: C wechselt Gerade, Bogen, Freie Kurve. Tab wechselt die Art.\n" +
             "  Kaimauer: Ecken klicken, Klick auf den letzten Punkt oder Eingabe baut. Tab wechselt die Landseite.\n" +
             "  Terminal: Ecken klicken, Klick auf die erste Ecke oder Eingabe baut.\n" +
             "  Lager, Halde, Parkplatz: zwei Klicks für die Vorderkante in beliebigem Winkel, ein Klick für die Tiefe.\n" +
             "  Verschieben: Klick nimmt auf, Klick setzt ab. Komma und Punkt drehen eine Fläche.\n" +
+            "  Ein Lager an der hinteren oder rechten Kante gefasst wird größer oder kleiner, was steht, bleibt stehen.\n" +
             "  Abreißen: Klick auf das rot markierte Bauwerk. Entf reißt das gewählte ab.\n\n" +
             "Sonst\n" +
             "  Strg+Z zurück, Strg+Y wiederholen     G Raster     L Tageszeit     B Beispielcontainer     F11 Vollbild     F1 diese Hilfe", 15);

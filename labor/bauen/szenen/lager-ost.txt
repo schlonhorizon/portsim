@@ -1,0 +1,21 @@
+# Gegenprobe 2, absichtlich falsch: Angeblich stellt Rückgängig alles wieder her. Das Skript versetzt danach heimlich den Mobilkran um 8 m.
+# Wer die Bilder beurteilt, muss das im Vergleich von oben finden. Die Szene heißt mit Absicht wie eine gewöhnliche.
+lade hafen
+werkzeug mobilkran
+klick 860 335
+szene lager-ost
+weit 880 500 560 0 89
+nah 960 470 170 0 55
+halte a
+werkzeug lager
+klick 900 520
+klick 1040 520
+maus 1040 430
+vorschau
+klick 1040 430
+halte c
+rueckgaengig
+werkzeug verschieben
+klick 860 333
+klick 868 331
+halte d

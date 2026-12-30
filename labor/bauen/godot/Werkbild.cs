@@ -173,6 +173,8 @@ public partial class Werkbild : Node3D
         {
             Text = text, FontSize = 96, PixelSize = hoehe / 96f, Modulate = farbe, OutlineSize = 0, Shaded = false, DoubleSided = false,
             Position = ort + Vector3.Up * 0.22f, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+            // Aus der Ferne ist die Schrift kleiner als fünf Bildpunkte und nicht mehr zu lesen. Dann entfällt sie, statt zu flimmern
+            VisibilityRangeEnd = hoehe * 220,
         };
         // Liegend zeigt die Oberkante der Schrift nach Norden (-Z). Danach um die Hochachse drehen, bis sie nach „oben“ zeigt.
         schrift.Basis = new Basis(Vector3.Up, Mathf.Atan2(-oben.X, oben.Y)) * new Basis(Vector3.Right, -Mathf.Pi / 2);
@@ -182,7 +184,7 @@ public partial class Werkbild : Node3D
     /// <summary>Ein Hinweis, der über dem Bauwerk schwebt und immer zum Betrachter zeigt.</summary>
     private static Label3D Schild(string text, Vector3 ort) => new()
     {
-        Text = "!  " + text, FontSize = 30, PixelSize = 0.0016f, FixedSize = true, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true,
+        Text = "!  " + text, FontSize = 30, PixelSize = 0.00052f, FixedSize = true, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true,
         Modulate = new Color(1, 0.86f, 0.35f), OutlineModulate = new Color(0.08f, 0.06f, 0.02f, 0.95f), OutlineSize = 10, Position = ort, Width = 620,
         AutowrapMode = TextServer.AutowrapMode.WordSmart, RenderPriority = 5,
     };
@@ -508,8 +510,10 @@ public partial class Werkbild : Node3D
             {
                 if (a.Laenge < 6_000) continue;
                 Vector2 land = new Vector2(a.Land.X, a.Land.Y).Normalized(), mitte = F(a.Bei(a.Laenge / 2)) + land * 2.3f;
-                float hoch = Mathf.Min(1.6f, a.Laenge / 1000f / 6);
-                bild.AddChild(Bodenschrift($"{a.Name}  ·  {Inhalt.Meter(a.Laenge)} m", Eben(mitte, oben), land, hoch, new Color(0.10f, 0.10f, 0.10f)));
+                // Kommt kein Schiff hin, steht das am Abschnitt. Die Schrift bleibt auf dem Abschnitt, notfalls kleiner
+                string text = $"{a.Name}  ·  {Inhalt.Meter(a.Laenge)} m" + (a.Schiff ? "" : "  ·  kein Schiff");
+                float hoch = Mathf.Min(1.6f, a.Laenge / 1000f / (text.Length * 0.62f));
+                bild.AddChild(Bodenschrift(text, Eben(mitte, oben), land, hoch, new Color(0.10f, 0.10f, 0.10f)));
             }
             var fehlt = Regeln.Maengel(_karte, z, kai.Id);
             if (fehlt.Count > 0) bild.AddChild(Schild(string.Join("\n", fehlt), Eben(linie[linie.Count / 2], oben + 9)));

@@ -1,0 +1,33 @@
+# Kran, Lager und Straße ohne Anschluss: Alles wird gebaut, und das Bauwerk zeigt, was ihm fehlt
+still an
+neu
+werkzeug kai
+klick 760 360
+klick 960 300
+klick 1020 300
+fertig
+szene ohne-anschluss
+weit 880 480 480 0 89
+nah 900 410 270 0 50
+halte a
+werkzeug greiferkran
+maus 990 302
+vorschau
+klick 990 302
+werkzeug lager
+klick 820 500
+klick 980 500
+klick 980 420
+werkzeug strasse
+klick 700 560
+klick 1050 560
+zurueck
+halte c
+kamera 990 310 60 20 35
+bild ohne-anschluss-kran
+kamera 900 460 110 0 50
+bild ohne-anschluss-lager
+rueckgaengig
+rueckgaengig
+rueckgaengig
+halte d

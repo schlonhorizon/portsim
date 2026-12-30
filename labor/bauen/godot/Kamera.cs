@@ -69,6 +69,9 @@ public partial class Kamera : Camera3D
     /// <summary>Geht näher heran oder weiter weg, ohne den Blick zu drehen.</summary>
     public void Naehere(float abstand) => _abstandZiel = Mathf.Clamp(abstand, Naechster, Weitester);
 
+    /// <summary>Der Blickpunkt folgt nicht dem Gelände. Für Bilder, die Punkt für Punkt verglichen werden.</summary>
+    public bool FesteHoehe { get; set; }
+
     public void Sofort()
     {
         _blick = _blickZiel;
@@ -161,7 +164,7 @@ public partial class Kamera : Camera3D
         }
         else
         {
-            _blickZiel.Y = _boden(_blickZiel.X, _blickZiel.Z);
+            if (!FesteHoehe) _blickZiel.Y = _boden(_blickZiel.X, _blickZiel.Z);
             _blick = _blick.Lerp(_blickZiel, g);
         }
         _abstand = Mathf.Lerp(_abstand, _abstandZiel, g);

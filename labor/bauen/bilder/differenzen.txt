@@ -1,0 +1,74 @@
+﻿Szene anschliessen
+Differenz anschliessen-diff-ac: 3411 Bildpunkte, zwischen (122,58) und (1356,237)
+Differenz anschliessen-diff-ad: 0 Bildpunkte
+Szene auswahl
+Differenz auswahl-diff-ac: 133347 Bildpunkte, zwischen (509,401) und (1189,899)
+Szene bogen
+Differenz bogen-diff-ac: 2673 Bildpunkte, zwischen (1415,0) und (1556,73)
+Differenz bogen-diff-ad: 0 Bildpunkte
+Szene halde-parkplatz
+Differenz halde-parkplatz-diff-ac: 41443 Bildpunkte, zwischen (644,450) und (1071,567)
+Differenz halde-parkplatz-diff-ad: 0 Bildpunkte
+Szene hilfslinie
+Differenz hilfslinie-diff-ac: 0 Bildpunkte
+Szene kai-abreissen
+Differenz kai-abreissen-diff-ac: 0 Bildpunkte
+Szene kai-ecken
+Differenz kai-ecken-diff-ac: 179059 Bildpunkte, zwischen (402,393) und (1263,754)
+Differenz kai-ecken-diff-ad: 0 Bildpunkte
+Szene knoten
+Differenz knoten-diff-ac: 40553 Bildpunkte, zwischen (68,0) und (1415,202)
+Differenz knoten-diff-ad: 0 Bildpunkte
+Szene kreuzen
+Differenz kreuzen-diff-ac: 3944 Bildpunkte, zwischen (122,0) und (1356,183)
+Differenz kreuzen-diff-ad: 0 Bildpunkte
+Szene lager-klein
+Differenz lager-klein-diff-ac: 0 Bildpunkte
+Szene lager-laenger
+Differenz lager-laenger-diff-ac: 45007 Bildpunkte, zwischen (703,402) und (1062,624)
+Differenz lager-laenger-diff-ad: 0 Bildpunkte
+Szene lager-ost
+Differenz lager-ost-diff-ac: 48227 Bildpunkte, zwischen (838,411) und (1119,585)
+Differenz lager-ost-diff-ad: 2683 Bildpunkte, zwischen (734,740) und (823,848)
+Szene lager-schraeg
+Differenz lager-schraeg-diff-ac: 87433 Bildpunkte, zwischen (548,398) und (1010,786)
+Differenz lager-schraeg-diff-ad: 0 Bildpunkte
+Szene leon1
+Differenz leon1-diff-ac: 8174 Bildpunkte, zwischen (331,174) und (689,514)
+Differenz leon1-diff-ad: 0 Bildpunkte
+Szene leon2
+Differenz leon2-diff-ac: 58457 Bildpunkte, zwischen (703,401) und (1062,566)
+Differenz leon2-diff-ad: 0 Bildpunkte
+Szene leon3
+Differenz leon3-diff-ac: 1437 Bildpunkte, zwischen (1043,799) und (1114,899)
+Differenz leon3-diff-ad: 0 Bildpunkte
+Szene leon4
+Differenz leon4-diff-ac: 171679 Bildpunkte, zwischen (470,296) und (1147,736)
+Differenz leon4-diff-ad: 0 Bildpunkte
+Szene mitte
+Differenz mitte-diff-ac: 9958 Bildpunkte, zwischen (461,35) und (1022,94)
+Differenz mitte-diff-ad: 0 Bildpunkte
+Szene nullprobe
+Differenz nullprobe-diff-ac: 0 Bildpunkte
+Szene ohne-anschluss
+Differenz ohne-anschluss-diff-ac: 87681 Bildpunkte, zwischen (394,260) und (1245,899)
+Differenz ohne-anschluss-diff-ad: 0 Bildpunkte
+Szene strasse-nord
+Differenz strasse-nord-diff-ac: 15255 Bildpunkte, zwischen (338,15) und (1146,843)
+Differenz strasse-nord-diff-ad: 0 Bildpunkte
+Szene typ
+Differenz typ-diff-ac: 17470 Bildpunkte, zwischen (444,1) und (1415,161)
+Differenz typ-diff-ad: 0 Bildpunkte
+Szene ueberbauen
+Differenz ueberbauen-diff-ac: 0 Bildpunkte
+Szene verschieben
+Differenz verschieben-diff-ac: 73076 Bildpunkte, zwischen (695,401) und (1066,667)
+Differenz verschieben-diff-ad: 0 Bildpunkte
+Szene vorbei
+Differenz vorbei-diff-ac: 15712 Bildpunkte, zwischen (299,26) und (1223,42)
+Differenz vorbei-diff-ad: 0 Bildpunkte
+Szene wasser
+Differenz wasser-diff-ac: 0 Bildpunkte
+Szene zehn
+Differenz zehn-diff-ac: 127208 Bildpunkte, zwischen (91,80) und (1396,780)
+Differenz zehn-diff-ad: 0 Bildpunkte

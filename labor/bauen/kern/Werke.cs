@@ -212,7 +212,7 @@ public sealed class Zustand
 
     public string Name(int id) => Finde(id) switch
     {
-        Kai k => $"Kai {k.Nummer}",
+        Kai k => $"Kaimauer {k.Nummer}",
         Terminal t => $"Terminal {t.Nummer}",
         Rechteck r => $"{Rechteck.Name(r.Art)} {r.Nummer}",
         Kran k => $"{Kran.Name(k.Art)} {k.Nummer}",

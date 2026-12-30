@@ -1,0 +1,54 @@
+# Zehn Dinge bauen, dann zehnmal Rückgängig: Danach steht alles wie vorher
+lade hafen
+szene zehn
+weit 780 500 760 0 89
+nah 800 500 420 0 55
+halte a
+werkzeug strasse
+klick 600 640
+klick 640 760
+zurueck
+klick 900 620
+klick 900 700
+zurueck
+werkzeug lager
+klick 830 525
+klick 1010 525
+klick 1010 440
+werkzeug halde
+klick 780 520
+klick 820 520
+klick 820 460
+werkzeug parkplatz
+klick 780 440
+klick 820 440
+klick 820 400
+werkzeug mobilkran
+klick 860 335
+werkzeug greiferkran
+klick 1010 302
+werkzeug kai
+klick 300 455
+klick 520 378
+fertig
+werkzeug terminal
+klick 310 470
+klick 520 396
+klick 520 520
+klick 310 520
+fertig
+werkzeug auswahl
+klick 1100 700
+umbauen vier
+halte c
+rueckgaengig
+rueckgaengig
+rueckgaengig
+rueckgaengig
+rueckgaengig
+rueckgaengig
+rueckgaengig
+rueckgaengig
+rueckgaengig
+rueckgaengig
+halte d

@@ -1,0 +1,25 @@
+# Der Hafen, in dem die meisten Szenen spielen. Wird mit „lade hafen“ geholt.
+# Kaimauer mit Knick (Abschnitt 1a schräg, 1b gerade), Terminalfläche dahinter, eine Straße im Terminal, eine Landstraße im Norden.
+still an
+neu
+werkzeug kai
+klick 760 360
+klick 960 300
+klick 1060 300
+fertig
+werkzeug terminal
+klick 760 370
+klick 960 310
+klick 1060 310
+klick 1060 560
+klick 760 560
+fertig
+werkzeug strasse
+klick 500 700
+klick 1200 700
+zurueck
+klick 800 540
+klick 1040 540
+zurueck
+werkzeug auswahl
+zeiger weg

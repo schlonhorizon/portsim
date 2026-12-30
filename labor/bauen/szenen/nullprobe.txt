@@ -1,0 +1,7 @@
+# Nullprobe: zweimal dasselbe aufnehmen, ohne etwas zu tun. Das Differenzbild muss leer sein
+lade hafen
+szene nullprobe
+weit 880 500 560 0 89
+nah 880 500 330 0 55
+halte a
+halte c

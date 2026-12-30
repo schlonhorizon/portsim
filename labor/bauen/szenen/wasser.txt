@@ -1,0 +1,13 @@
+# Was körperlich nicht geht, wird abgelehnt: eine Straße ins Wasser. Die Meldung nennt Ort und Abhilfe, die Stelle ist markiert
+lade hafen
+szene wasser
+weit 880 500 560 0 89
+nah 650 390 200 0 50
+halte a
+werkzeug strasse
+klick 620 520
+maus 660 330
+vorschau
+klick 660 330
+bild wasser-c-meldung
+halte c

@@ -1,0 +1,21 @@
+# Leons Szene 1: eine schräge Straße von links ins Terminal ziehen
+lade hafen
+werkzeug lager
+klick 900 520
+klick 1040 520
+klick 1040 420
+werkzeug mobilkran
+klick 860 335
+szene leon1
+weit 880 500 560 0 89
+nah 800 520 230 0 52
+halte a
+werkzeug strasse
+klick 640 640
+maus 820 470
+vorschau
+klick 820 470
+zurueck
+halte c
+rueckgaengig
+halte d

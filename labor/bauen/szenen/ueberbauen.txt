@@ -1,0 +1,18 @@
+# Was körperlich nicht geht, wird abgelehnt: ein Lager über ein anderes Lager. Die Meldung nennt Ort und Abhilfe
+lade hafen
+werkzeug lager
+klick 830 525
+klick 1010 525
+klick 1010 440
+szene ueberbauen
+weit 880 500 560 0 89
+nah 920 470 170 0 55
+halte a
+werkzeug halde
+klick 960 480
+klick 1040 480
+maus 1040 400
+vorschau
+klick 1040 400
+bild ueberbauen-c-meldung
+halte c

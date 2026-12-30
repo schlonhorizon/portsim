@@ -1,0 +1,29 @@
+# Eine Kreuzung verschieben und danach ein Straßenstück biegen: Die Straßen daran gehen mit, alles andere bleibt
+lade hafen
+werkzeug strasse
+klick 700 630
+klick 700 770
+zurueck
+szene knoten
+weit 880 500 560 0 89
+nah 720 700 170 0 55
+halte a
+werkzeug verschieben
+maus 700 700
+bild knoten-griff
+klick 700 700
+maus 725 685
+vorschau
+klick 725 685
+halte c
+werkzeug verschieben
+klick 600 694
+maus 600 670
+bild knoten-biegen-vorschau
+klick 600 670
+werkzeug auswahl
+zeiger weg
+bild knoten-biegen-fertig
+rueckgaengig
+rueckgaengig
+halte d
