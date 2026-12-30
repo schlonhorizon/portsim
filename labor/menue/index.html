@@ -65,6 +65,32 @@ td,th{text-align:left;padding:9px;border-bottom:1px solid var(--edge)}
 @media(max-width:1450px){.cards,.overview .cards{grid-template-columns:repeat(4,1fr)}.overview{inset:3% 6%}}
 @media(max-width:960px){.cards,.overview .cards,.index{grid-template-columns:repeat(2,1fr)}.overview{inset:1%}}
 @media(max-width:540px){.cards,.overview .cards,.index{grid-template-columns:1fr}}
+
+#routes{position:absolute;inset:0;display:flex;flex-direction:column;min-width:920px;background:#e2e8e4}
+#controls{display:flex;align-items:center;gap:12px;padding:18px 3vw;background:var(--paper)}
+#controls strong{margin-right:12px}
+#plan{position:relative;flex:1;min-height:620px}
+#diagram{position:absolute;inset:0;width:100%;height:100%}
+.destination,.route,.crane{position:absolute;transform:translate(-50%,-50%)}
+.destination{width:21%;background:#fbfcf9;border:1px solid #9fb6b5;padding:16px 20px;border-radius:10px;box-shadow:0 3px 8px #18384010}
+.destination h3{margin:0 0 5px;font-size:19px}
+.destination label{display:flex;align-items:center;gap:10px;margin-top:8px}
+.destination input[type=range]{accent-color:var(--sea);width:100%;min-width:0}
+.destination output{white-space:nowrap;min-width:54px;text-align:right}
+.destination canvas{float:right;width:68px;height:44px;margin-left:10px}
+.route{width:14%;text-align:center;pointer-events:none}
+.route button{pointer-events:auto;font-weight:600;background:white}
+.route button.on{background:var(--sea)}
+.route button:hover{background:#c9e6de;color:var(--ink)}
+.route .missing{display:block;color:#763f10;background:#fff3dc;margin:5px auto;padding:6px;border-color:#d6b98f;font-size:14px}
+.route .blocked{border:2px dashed #7b5651;color:#783c36}
+.crane{width:18%;text-align:center;background:#f8faf7;padding:15px;border:1px solid #aebebd;border-radius:10px}
+.crane canvas{display:block;margin:auto;width:80px;height:66px}
+.crane strong{font-size:19px}
+#reason{padding:18px 3vw;background:#153740;color:white;font-size:19px;min-height:66px}
+#reason b{color:#b6f0d7}
+#controls small{margin-left:auto}
+@media(max-width:1250px){.destination{padding:10px}.route button{font-size:14px;padding:6px}.destination h3{font-size:16px}}
 </style>
 <div id="view">
 <header><b>PORTSIM</b><button id="build" class="on">Baumenü</button><button id="links">Verbindungen</button>
@@ -81,6 +107,25 @@ td,th{text-align:left;padding:9px;border-bottom:1px solid var(--edge)}
 <span id="count"></span>
 </div>
 <div id="catalog"></div>
+</section>
+
+<section id="routes" hidden>
+ <div id="controls">
+  <strong>Fracht am Kran</strong>
+  <button id="gravel" class="on">Kies</button><button id="containers">Container</button>
+  <button id="resetRoutes">Zurücksetzen</button>
+  <small>Linie anklicken, um den Vorrang zu ändern</small>
+ </div>
+ <div id="plan">
+  <canvas id="diagram" aria-label="Wege vom Hafenmobilkran zu den Lagern und zum Kunden"></canvas>
+  <div class="crane" style="left:50%;top:50%">
+   <canvas width="80" height="66" id="craneIcon"></canvas>
+   <strong>Hafenmobilkran</strong><br><span id="gear"></span>
+  </div>
+  <div id="destinations"></div>
+  <div id="lines"></div>
+ </div>
+ <div id="reason" role="status"></div>
 </section>
 </main>
 </div>
@@ -215,7 +260,7 @@ const aliases = {
  F10:"Mobilkran Greiferkran Kran", B20:"STS Schiffskran", B43:"Transportband Fördergurt",
  B86:"Gate Einfahrt Lastwagen", B75:"Schiene Eisenbahn", B48:"Öl Flüssigkeit",
  B106:"Absperrung", B108:"Flutlicht Beleuchtung", B01:"Kaje Hafenmauer Quay",
- N03:"Hoffläche Pflaster", B88:"Parkplatz", "B88, B113":"Parkplatz Lkw Pkw",
+ N03:"Hoffläche Pflaster", "B88, B113":"Parkplatz Lkw Pkw",
  S02:"Straße zweispurig", S03:"Straße vierspurig", S01:"Einbahnstraße"
 };
 const layouts = ["Bodenleiste","Seitenleiste","Übersicht"];
@@ -270,14 +315,15 @@ function icon(canvas,e){
  }
 }
 function card(e){
- const locked=$("level").selectedIndex===0 && !e.gate.startsWith("Start");
+ const partial=e.id==="B88, B113" && $("level").selectedIndex===0;
+ const locked=$("level").selectedIndex===0 && !partial && !e.gate.startsWith("Start");
  const gate=e.gate.replace(/M(\d)/g,"Meilenstein $1").replace("je Skill","jeweils Skill");
  const extra=({B59:"Autohof ab Meilenstein 4",B24:"Band oder Silo, Silo ab Meilenstein 3",B45:"Gleis ab Meilenstein 3",B56:"Gleis ab Meilenstein 3",B98:"Umspannwerk ab Meilenstein 3",B91:"Umspannwerk ab Meilenstein 3"})[e.id];
  return `<button class="card ${locked?"lock":""} ${picked===e.id?"chosen":""}" data-id="${e.id}">
  <span class="title"><canvas width="40" height="40"></canvas>${e.name}</span>
  <span>Bedarf · ${e.needs==="–"?"Keine Voraussetzung":e.needs}</span>
  <span>Setzen · ${e.method}</span>
- <span class="price">${locked?(e.id==="B88, B113"?"Pkw frei · Lkw ab Meilenstein 2":"Gesperrt · "+gate):"Preis · —"}${locked&&extra?" · "+extra:""}</span></button>`;
+ <span class="price">${locked?"Gesperrt · "+gate:"Preis · —"}${partial?" · Pkw frei, Lkw ab Meilenstein 2":""}${locked&&extra?" · "+extra:""}</span></button>`;
 }
 function render(){
  $("menu").className=["bottom","side","overview"][layout];
@@ -348,6 +394,7 @@ function navigate(b){
   return;
  }
  render();
+ if(layout===1)$("catalog").querySelector(".subgroup.on, .group.on")?.scrollIntoView({block:"nearest"});
 }
 $("catalog").onclick=e=>{const b=e.target.closest("button");if(b)navigate(b)};
 $("layouts").onclick=e=>{if(e.target.dataset.layout!==undefined){layout=Number(e.target.dataset.layout);reset()}};
@@ -451,12 +498,159 @@ function drawPort(){
 }
 new ResizeObserver(drawPort).observe($("field"));
 function showLinks(show){
- $("menu").hidden=show;$("layouts").hidden=show;$("start").hidden=show;
+ $("routes").hidden=!show;$("menu").hidden=show;$("layouts").hidden=show;$("start").hidden=show;
  $("build").className=active(!show);$("links").className=active(show);
  $("note").hidden=show;
 }
 $("links").onclick=()=>showLinks(true);
 $("build").onclick=()=>showLinks(false);
 render();
+
+const paths=[
+ {name:"Reach-Stacker-Lager",kind:"Container",x:14,y:24,distance:140,needs:["Zugmaschine","Reach Stacker"]},
+ {name:"Portalhubwagen-Lager",kind:"Container",x:14,y:76,distance:220,needs:["Portalhubwagen"]},
+ {name:"Halde 1",kind:"Kies",x:81,y:16,distance:35,needs:[]},
+ {name:"Kunden-Lkw",kind:"Kies",x:86,y:50,distance:20,needs:[]},
+ {name:"Halde 2",kind:"Kies",x:88,y:84,distance:140,needs:["Muldenkipper"]}
+];
+const switches=["Erlaubt","Bevorzugt","Gesperrt"];
+const initialFleet={"Zugmaschine":0,"Reach Stacker":0,"Portalhubwagen":1,"Muldenkipper":0,"Radlader":0};
+let fleet,freight,waiting,chosen;
+function position(x,y){return 'left:'+x+'%;top:'+y+'%'}
+function vehicleIcon(c,type){
+ c.lineWidth=2;c.strokeStyle="#234952";
+ const box=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h);c.strokeRect(x,y,w,h)};
+ if(type==="crane"){
+  box(20,25,40,39,"#d4ac58");box(33,2,14,60,"#ecc86c");box(25,27,30,22,"#668c93");
+ }else if(type==="Container"){
+  for(let i=0;i<3;i++)box(3,3+i*15,62,9,["#bd8d6a","#7ba59b","#7c9ca3"][i]);
+ }else if(type==="pile"){
+  c.beginPath();c.moveTo(2,36);c.lineTo(22,9);c.lineTo(44,5);c.lineTo(66,36);c.closePath();c.fillStyle="#d2b88a";c.fill();c.stroke();
+  for(let i=0;i<14;i++)box(23+i%5*6,16+Math.floor(i/5)*7,2,2,"#b58c54");
+ }else{
+  box(3,9,42,26,type==="truck"?"#92b9c9":"#dfaf59");box(48,12,17,20,"#c8d6d5");box(57,14,5,16,"#65838a");
+ }
+}
+function resetPaths(){
+ freight="Kies";waiting=true;fleet={...initialFleet};
+ paths.forEach(p=>{p.state=0;p.fill=0});
+ $("destinations").innerHTML=paths.map((p,i)=>`<section class="destination" style="${position(p.x,p.y)}">
+ <canvas width="68" height="44"></canvas><h3>${p.name}</h3>
+ ${i===3?'<button id="waiting"></button>':`<span>${i===2?"In Reichweite":p.distance+" Meter vom Kran"}${i===4?" · eigener Muldenkipper":""}</span>
+ <label>Füllstand <input type="range" min="0" max="100" value="0" data-fill="${i}" aria-label="Füllstand ${p.name}"><output id="fill${i}">0 %</output></label>`}
+ ${i===2||i===4?'<div class="loader"></div>':""}
+ </section>`).join("");
+ $("destinations").querySelectorAll("canvas").forEach((el,i)=>vehicleIcon(el.getContext("2d"),["Container","Container","pile","truck","pile"][i]));
+ $("waiting").onclick=()=>{waiting=!waiting;updatePaths()};
+ updatePaths();
+}
+function problem(p){
+ if(p.state===2)return "gesperrt";
+ if(p===paths[3]&&!waiting)return "kein Lkw wartet";
+ if(p.fill===100)return "voll";
+ const missing=p.needs.filter(v=>!fleet[v]);
+ return missing.length?"fehlt "+missing.join(" und "):"";
+}
+function priority(p){
+ return (p.state===1?0:1000)+(p===paths[3]?0:p.distance);
+}
+function explanation(options){
+ const unavailable=options.filter(p=>problem(p)).map(p=>p.name+" · "+problem(p));
+ if(!chosen)return "<b>Der Kran wartet.</b> "+unavailable.join(" · ");
+ let why;
+ if(chosen.state===1)why="Die Linie ist bevorzugt"+(options.filter(p=>p.state===1&&!problem(p)).length>1?", der Weg hat unter den bevorzugten Vorrang":"")+".";
+ else if(chosen===paths[3])why="Der wartende Kunden-Lkw hat Vorrang vor den Halden.";
+ else if(chosen===paths[2])why="Die Halde liegt in Reichweite. Der Kran schüttet direkt darauf.";
+ else if(chosen===paths[4])why="Der eigene Muldenkipper bringt den Kies zur entfernten Halde.";
+ else why="Das nächste erreichbare Containerlager hat Platz.";
+ return "<b>"+chosen.name+"</b> · "+why+(unavailable.length?" "+unavailable.join(" · ")+".":"");
+}
+function updatePaths(){
+ $("gravel").className=active(freight==="Kies");
+ $("containers").className=active(freight==="Container");
+ $("gear").textContent=freight==="Kies"?"Mit Greifer":"Mit Containerrahmen";
+ $("waiting").textContent=waiting?"Wartet · Lkw wegschicken":"Abwesend · Lkw rufen";
+ $("destinations").querySelectorAll(".loader").forEach(el=>{
+  el.innerHTML=fleet["Radlader"]?"Radlader für die Abfahrt bereit":button("Radlader für die Abfahrt kaufen","buy","Radlader");
+ });
+ const options=paths.filter(p=>p.kind===freight);
+ chosen=options.filter(p=>!problem(p)).sort((a,b)=>priority(a)-priority(b))[0];
+ $("reason").innerHTML=explanation(options);
+ $("lines").innerHTML=paths.map((p,i)=>{
+  const mode=p===paths[3]||p===paths[2]?"Direkt":p.needs[0];
+  const state=switches[p.state];
+  const label=mode+" · "+state;
+  const missing=p.needs.filter(v=>!fleet[v]).map(v=>button(v+" fehlt · Kaufen","buy",v,"missing")).join("");
+  const style=p.state===2?"blocked":active(chosen===p);
+  return `<div class="route" style="${position(p.x<50?33:p===paths[2]?62:67,50+(p.y-50)*.47)}">
+   ${i===4?'<canvas width="68" height="44" style="display:block;margin:auto"></canvas>':""}${button(label,"path",i,style)}${missing}</div>`;
+ }).join("");
+ vehicleIcon($("lines").querySelector("canvas").getContext("2d"),"tipper");
+ drawRoutes();
+}
+$("routes").onclick=e=>{
+ const b=e.target.closest("button");
+ if(!b)return;
+ if(b.dataset.buy)fleet[b.dataset.buy]++;
+ else if(b.dataset.path!==undefined){
+  const p=paths[b.dataset.path];p.state=(p.state+1)%3;
+ }else if(b.id==="gravel"||b.id==="containers")freight=b.id==="gravel"?"Kies":"Container";
+ else return;
+ updatePaths();
+};
+$("destinations").oninput=e=>{
+ const i=e.target.dataset.fill;
+ paths[i].fill=Number(e.target.value);
+ $("fill"+i).textContent=e.target.value+" %";
+ updatePaths();
+};
+$("resetRoutes").onclick=resetPaths;
+function drawRoutes(){
+ const canvas=$("diagram"),c=canvas.getContext("2d");
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const cx=w/2,cy=h/2;
+ c.fillStyle="#d3ddda";c.fillRect(0,0,w,h);
+ c.fillStyle="#abcbd0";c.fillRect(w*.44,0,w*.12,h);
+ c.fillStyle="#8ca7a9";c.fillRect(w*.44,0,6,h);c.fillRect(w*.56,0,6,h);
+ c.strokeStyle="#829b9a";c.lineWidth=2;c.setLineDash([6,8]);
+ c.beginPath();c.arc(cx,cy,Math.hypot(w*.22,h*.34),0,2*Math.PI);c.stroke();
+ for(const p of paths){
+  const x=w*p.x/100,y=h*p.y/100;
+  c.beginPath();c.moveTo(cx,cy);c.lineTo(x,y);
+  c.setLineDash(p.state===2?[12,8]:[]);
+  c.lineWidth=p===chosen?6:2;
+  c.strokeStyle=p===chosen?"#007d68":p.state===2?"#92554a":p.kind===freight?"#42686e":"#869c9d";
+  c.stroke();
+ }
+}
+function animate(time){
+ if(!$("routes").hidden&&chosen){
+  const c=$("diagram").getContext("2d"),w=c.canvas.width,h=c.canvas.height;
+  drawRoutes();
+  c.fillStyle="#f8c858";
+  for(let i=0;i<8;i++){
+   const t=(time/2600+i/8)%1;
+   c.beginPath();c.arc(w*(.5+t*(chosen.x/100-.5)),h*(.5+t*(chosen.y/100-.5)),5,0,Math.PI*2);c.fill();
+  }
+ }
+ requestAnimationFrame(animate);
+}
+$("diagram").onclick=e=>{
+ const w=e.target.clientWidth,h=e.target.clientHeight;
+ const x=e.offsetX-w/2,y=e.offsetY-h/2;
+ for(const p of paths){
+  const dx=w*(p.x/100-.5),dy=h*(p.y/100-.5);
+  const t=(dx*x+dy*y)/(dx*dx+dy*dy);
+  if(t>0&&t<1&&Math.hypot(x-dx*t,y-dy*t)<14){
+   p.state=(p.state+1)%3;updatePaths();break;
+  }
+ }
+};
+vehicleIcon($("craneIcon").getContext("2d"),"crane");
+resetPaths();
+new ResizeObserver(drawRoutes).observe($("plan"));
+requestAnimationFrame(animate);
+
 </script>
 </html>
