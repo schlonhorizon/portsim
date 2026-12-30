@@ -324,6 +324,8 @@ ZUSAMMENSPIEL.md ist unverändert. Alles hier ist 💬 und wartet auf Leon.
 
 Sieben Entscheidungen, die nur du treffen kannst. Die ersten drei braucht die nächste Demo.
 
+**1 bis 3 sind entschieden (Leon, 2026-12-30),** Wortlaut und Einzelheiten in [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md), Abschnitt 1. Bei 3 ist Leon strenger als die Empfehlung: Ohne freies Lager geht das Räumen nicht. 4 bis 7 sind offen.
+
 **1. Was zählt als „wartendes Fahrzeug“, das vor jeder Halde drankommt?**
 Du hast entschieden, dass Kies auch direkt in den Kipper darf. Es gibt aber zwei: den Lkw des Kunden, der abfährt, und deinen Muldenkipper, der nur zur zweiten Halde bringt.
 Empfehlung: **Vorrang hat nur der Lkw des Kunden.** Dann gilt immer: erst wartender Lkw, dann Halde in Reichweite, dann per Muldenkipper zur Halde weiter weg. Sonst springt der Weg, sobald ein Muldenkipper frei ist.

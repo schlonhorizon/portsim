@@ -29,7 +29,8 @@ Stand 18 Uhr, gelesen und an den Bildern geprüft von Claude im Projektchat. **L
 | D [Look-Probe](../labor/look/ERGEBNIS.md) | Eine Hafenecke bei Tag, Abend und Nacht, auch mit 20.000 Containern über 60 Bilder je Sekunde auf Leons Rechner. **Leon: „gefällt mir sehr, sehr gut“**, Einzelheiten in [LOOK.md](LOOK.md) |
 | E [Modellwerkstatt](../labor/werkstatt/ERGEBNIS.md) | Ablauf funktioniert, vier Modelle. Sie sehen schlichter aus als die aus D |
 | F [Steckbriefe](../labor/steckbriefe/ERGEBNIS.md) | Fertig (20:30 Uhr): zwölf Vorbilder und die Flottenliste Evergreen. Stichproben aus vier Quellen stimmten. Welche Werte gelten, wenn es zwei Steckbriefe gibt, steht in [MODELLE.md](MODELLE.md), Abschnitt 5 |
-| J [Verfahrenskatalog](VERFAHREN.md) | Fertig: Alle 37 Ketten passen in vier Bausteine, wenn diese etwas weiter gefasst werden. Dazu das [Baumenü](BAUMENUE.md) mit 117 Einträgen. **Sieben Entscheidungen warten auf Leon,** drei davon braucht die nächste Demo |
+| J [Verfahrenskatalog](VERFAHREN.md) | Fertig: Alle 37 Ketten passen in vier Bausteine, wenn diese etwas weiter gefasst werden. Dazu das [Baumenü](BAUMENUE.md) mit 117 Einträgen. Die drei Entscheidungen für die nächste Demo hat Leon getroffen, vier sind offen |
+| I [Modelle](../labor/modelle/ERGEBNIS.md) | Fertig: 22 Modelle und 18 Container-Gestaltungen im Aussehen der Look-Probe, langsamster Blick 73 Bilder je Sekunde. Schwach sind noch Menschen aus der Nähe und einzelne Lichter bei Nacht. **Leons Urteil steht aus** |
 | G Reedereien | 36 Reedereien mit Namen, Farben und Bildern, liegen bei Leon und warten auf seine Auswahl |
 
 ## Noch nichts Endgültiges

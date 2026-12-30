@@ -1,6 +1,6 @@
 # PORTSIM: Konzept
 
-Entwurf 38 · 2026-12-30 · Arbeitstitel
+Entwurf 39 · 2026-12-30 · Arbeitstitel
 
 **Lesehilfe:** Abschnitt 1 enthält nur, was von Leon kommt. Alles danach ist Vorschlag (Claude), bis Leon zustimmt.
 
@@ -290,7 +290,7 @@ Bei Widersprüchen gilt dieser Teil vor den beiden oberen.
 
 **Entschieden**
 
-- **Abriss mit Inhalt:** vormerken, leeren, dann abreißen. Es geht nie etwas verloren, Leeres verschwindet sofort.
+- **Abriss mit Inhalt:** vormerken, leeren, dann abreißen. Geleert wird in freie Lager, ohne freien Platz geht es nicht (Leon, 2026-12-30). Es geht nie etwas verloren, Leeres verschwindet sofort.
 - **Die drei technischen Tests dürfen starten.** Auftrag in [TESTS.md](TESTS.md). Das ist Wegwerfcode, Spielcode bleibt gesperrt.
 
 ### Nachtrag zu den technischen Tests 2026-12-29 (Leon)
@@ -448,6 +448,8 @@ Einzelheiten stehen in [MODELLE.md](MODELLE.md).
 - **Lagersysteme stehen einzeln im Baumenü,** über Tabs und Untertabs. Eine Entscheidung, ein Preis.
 - **Reichweite der Krane und Verbindungslinien** sind angenommen, Platzvorschläge nicht.
 - **Die nächste Demo testet nur das Zusammenspiel.** Demos für einzelne Aspekte sind erwünscht.
+- **Wegwahl:** Nur der Lkw des Kunden kommt vor der Halde dran. Über die Verbindungslinie stellt man Wege auf bevorzugt, erlaubt oder gesperrt, das auf Probe.
+- **Volle Lager werden vor Abriss oder Umrüsten geräumt,** in freie Lager. Ist keins frei, geht es nicht. Vorbild sind die Müllhalden in Cities: Skylines.
 
 Alles Weitere in [ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md).
 

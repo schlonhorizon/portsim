@@ -1,6 +1,6 @@
 # Zusammenspiel: Wie Verfahren, Flächen, Krane und Fahrzeuge ineinandergreifen
 
-**Entwurf 2 · 2026-12-30.** Anlass ist Leons Feedback zum Baulabor. Abschnitt 1 ist von Leon. In Abschnitt 2 bis 4 steht dabei, was er entschieden hat, alles andere ist 💬 Vorschlag (Claude). Auftrag J ([NACHT.md](NACHT.md)) prüft sie an allen Frachtarten.
+**Entwurf 3 · 2026-12-30.** Anlass ist Leons Feedback zum Baulabor. Abschnitt 1 ist von Leon. In Abschnitt 2 bis 4 steht dabei, was er entschieden hat, alles andere ist 💬 Vorschlag (Claude). Auftrag J ([NACHT.md](NACHT.md)) prüft sie an allen Frachtarten.
 
 ## 1. Die offene Frage (Leon, 2026-12-30)
 
@@ -21,6 +21,14 @@
 - **Die nächste Demo testet nur das Zusammenspiel:** zwei Lagersysteme für Container, zwei Wege für Kies. Kernfragen: Wie wählt das Spiel zwischen zwei Wegen, welchen Einfluss hat der Spieler, und wie klar ist ihm das? Demos, die nur einen Aspekt testen, sind ausdrücklich erwünscht.
 - **Eine Übersicht des Baumenüs wird nebenbei gepflegt,** rein als Struktur: Was steht am Ende wo?
 
+### Entschieden (Leon, 2026-12-30, dritte Runde)
+
+Antworten auf die ersten drei Fragen aus [VERFAHREN.md](VERFAHREN.md), Abschnitt 10.
+
+- **Vorrang vor der Halde hat nur der Lkw des Kunden,** der eigene Muldenkipper nicht. „Erstmal so machen.“
+- **Die Linie ist der Schalter:** bevorzugt, erlaubt, gesperrt. **Auf Probe,** Leon ist noch nicht sicher, ob es sinnvoll ist. Die nächste Demo soll es zeigen.
+- **Ein volles Lager wird vor Abriss oder Umrüsten geräumt,** wie die Müllhalden in Cities: Skylines. Fahrzeuge bringen alles in freie Lager. **Ist keins frei, geht es nicht.**
+
 **Offene Fragen von Leon:** Wann sagt das Spiel, dass Reach Stacker, Zugmaschinen oder Portalhubwagen fehlen? Woher weiß man, wie viele man braucht? Antworten als Vorschlag in 2.6.
 
 ## 2. Fünf Bausteine statt vieler Sonderfälle
@@ -35,7 +43,11 @@ Lager → Container → Reach-Stacker-Lager, Portalhubwagen-Lager, Portalkran-La
 | Portalkran | dichter Block, der Kran spannt darüber. Breite in festen Schritten | Spur unter oder neben dem Kran | Fläche und erster Kran, weitere kauft man am Lager dazu |
 | Automatischer Block | fester Block mit Zaun | nur an den beiden Enden | Fläche und alle Krane |
 
-💬 **Umrüsten heißt darüberbauen.** Zieht man ein anderes Lager über ein bestehendes, bietet die Vorschau „Ersetzen“ an, mit dem neuen Preis. Umriss und Name bleiben, vorher wird geleert. Es gibt also weiter nur einen Ort zum Auswählen.
+💬 **Umrüsten heißt darüberbauen.** Zieht man ein anderes Lager über ein bestehendes, bietet die Vorschau „Ersetzen“ an, mit dem neuen Preis. Umriss und Name bleiben. Es gibt also weiter nur einen Ort zum Auswählen.
+
+**Räumen (entschieden):** Ist das Lager nicht leer, bringen Fahrzeuge zuerst alles in freie Lager, die diese Ware annehmen dürfen. Reicht der Platz dort nicht, lässt sich das Räumen nicht starten. Dasselbe gilt für den Abriss.
+
+💬 **Dazu:** Die Meldung nennt, was fehlt („Es fehlt Platz für 120 Container“). Wer kein zweites Lager hat, kann die **Annahme stoppen.** Dann kommt nichts Neues hinein, und das Lager leert sich mit der normalen Abfahrt von selbst. Anders als Müll wird Hafenladung ohnehin abgeholt.
 
 ### 2.2 Reichweite statt Vorschrift (entschieden)
 Jeder Kran zeigt beim Setzen, **wie weit er reicht**. Daraus folgt, was möglich ist:
@@ -48,10 +60,10 @@ Jeder Kran zeigt beim Setzen, **wie weit er reicht**. Daraus folgt, was möglich
 
 Alle drei sind erlaubt. Die Halde ist ein Puffer und keine Pflicht.
 
-### 2.3 Verbindungen sieht man (entschieden) und kann sie steuern (💬)
+### 2.3 Verbindungen sieht man (entschieden) und kann sie steuern (auf Probe entschieden)
 Beim Setzen und beim Anklicken zeigen Linien, wer mit wem arbeitet: „Greiferkran 1 → Halde 1: direkt“ oder „Halde 2: per Lkw, 140 m“. Fehlt ein Glied der Kette, steht es dort.
 
-💬 **Die Linie ist zugleich der Schalter.** Sind mehrere Wege möglich, wählt das Spiel selbst: zuerst direkt in ein wartendes Fahrzeug, dann in das nächste Lager mit Platz, dann in ein weiter entferntes. Ein Klick auf die Linie ändert das: **bevorzugt, erlaubt oder gesperrt.** Wer nichts anklickt, bekommt trotzdem einen Hafen, der läuft.
+**Die Linie ist zugleich der Schalter.** Sind mehrere Wege möglich, wählt das Spiel selbst: zuerst direkt in einen wartenden Lkw des Kunden, dann in das nächste Lager mit Platz, dann in ein weiter entferntes. Der eigene Muldenkipper hat keinen Vorrang. Ein Klick auf die Linie ändert das: **bevorzugt, erlaubt oder gesperrt.** Wer nichts anklickt, bekommt trotzdem einen Hafen, der läuft.
 
 ### 2.4 Anschlüsse
 Alles mit eigenen Fahrwegen hat sichtbare Ein- und Ausfahrten: Lagergassen, Parkplätze, Tore, Ladestreifen. Eine Straße rastet dort ein und geht ohne Kante über. Ohne Straße fährt man über die Terminalfläche.
