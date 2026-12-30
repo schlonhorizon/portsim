@@ -53,6 +53,7 @@ public partial class Szene : Node3D
         _lager = new Containerlager();
         AddChild(_lager);
         Stapel.Fuelle(_lager);
+        Stapel.Schauwand(_lager);
         var umland = new Umland();
         AddChild(umland);
         umland.Baue(this, _lager);

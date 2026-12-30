@@ -29,7 +29,7 @@ public partial class Umland : Node3D
                     int hoch = Math.Clamp(stand + zufall.Next(-1, 2), 0, 5);
                     for (int l = 0; l < hoch; l++)
                     {
-                        lager.Setze(Containerlager.Typ.Hoch40, new Transform3D(Basis.Identity, new Vector3(x0 + b * 12.75f, y, z0 - r * 2.6f)), zufall.Next(0, 8), (float)zufall.NextDouble());
+                        lager.Setze(Containerlager.Typ.Hoch40, new Transform3D(Basis.Identity, new Vector3(x0 + b * 12.75f, y, z0 - r * 2.6f)), Gestaltungen.Ziehe(zufall, false), (float)zufall.NextDouble());
                         y += Containermodell.Hoch;
                     }
                 }
@@ -75,7 +75,7 @@ public partial class Umland : Node3D
                         if (ort.X is > -62 and < 78 && ort.Z > -76) continue; // die ausgearbeitete Ecke
                         int hoch = zufall.Next(3, 6);
                         for (int l = 0; l < hoch && lager.Anzahl < ziel; l++, ort.Y += Containermodell.Hoch)
-                            lager.Setze(Containerlager.Typ.Hoch40, new Transform3D(Basis.Identity, ort), zufall.Next(0, 8), (float)zufall.NextDouble());
+                            lager.Setze(Containerlager.Typ.Hoch40, new Transform3D(Basis.Identity, ort), Gestaltungen.Ziehe(zufall, false), (float)zufall.NextDouble());
                     }
     }
 

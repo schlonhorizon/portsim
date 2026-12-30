@@ -5,34 +5,52 @@ uniform float staubhoehe = 1.1; // bis hier spritzt Straßendreck hoch
 uniform float wasserhoehe = -3.6;
 
 #ifdef CONTAINER
-uniform sampler2DArray seiten : repeat_disable, filter_linear_mipmap_anisotropic; // Aufschrift, eine Ebene je Reederei
+uniform sampler2DArray seiten : repeat_disable, filter_linear_mipmap_anisotropic; // rot: Schrift, grün: zweite Farbe, eine Ebene je Gestaltung
 uniform sampler2D zeichen : repeat_disable, filter_linear_mipmap_anisotropic; // 0 bis 9, A bis Z
 uniform sampler2D tuerschild : repeat_disable, filter_linear_mipmap_anisotropic;
-uniform vec3 schriftfarbe[9] : source_color;
-uniform int kuerzel[36];
+uniform sampler2DArray tueren : repeat_disable, filter_linear_mipmap_anisotropic;
+uniform vec3 schriftfarbe[18] : source_color;
+uniform vec3 zweitfarbe[18] : source_color;
+uniform int kuerzel[72];
+uniform int art[4]; // Größencode, zum Beispiel 45G1
 uniform vec3 halb = vec3(6.096, 2.896, 1.219); // halbe Länge, ganze Höhe, halbe Breite
 uniform bool glatt = false; // mittlere und ferne Stufe: Sicken nur als Schattierung
-varying flat vec4 eigen; // Lack, dazu Reederei und Zufallszahl
+varying flat vec4 eigen; // Lack, dazu Gestaltung und Zufallszahl
+varying flat int ziffern; // sechsstellige Nummer
+varying flat int pruefziffer;
 
 float wuerfel(float n) { return fract(sin(n * 78.233 + 12.9898) * 43758.5453); }
 
-// Containernummer als eine Zeile, p in Metern ab links oben
-float nummer(vec2 p, float hoehe, int reederei, float zahl, vec2 gx, vec2 gy) {
-	float b = hoehe * 0.80;
-	if (p.y < 0.0 || p.y > hoehe || p.x < 0.0) return 0.0;
-	float platz = p.x / b;
-	float n = floor(platz);
-	int z;
-	if (n < 4.0) z = kuerzel[reederei * 4 + int(n)];
-	else {
-		platz -= 0.5; n = floor(platz);
-		if (n < 4.0) return 0.0;
-		if (n < 10.0) z = int(floor(wuerfel(zahl * 91.7 + n) * 10.0));
-		else { platz -= 0.5; n = floor(platz); if (n < 10.0 || n > 10.0) return 0.0; z = int(floor(wuerfel(zahl * 13.1) * 10.0)); }
-	}
-	vec2 uv = vec2((float(z) + clamp(fract(platz), 0.02, 0.98)) / 36.0, p.y / hoehe);
+// Wert eines Zeichens nach ISO 6346: A ist 10, Vielfache von 11 werden übersprungen
+int zeichenwert(int i) { if (i < 10) return i; int n = i - 10; return i + (n >= 1 ? 1 : 0) + (n >= 11 ? 1 : 0) + (n >= 21 ? 1 : 0); }
+
+float zeichnen(int z, float teil, float hoch, float b, float hoehe, vec2 gx, vec2 gy) {
+	vec2 uv = vec2((float(z) + clamp(teil, 0.02, 0.98)) / 36.0, hoch / hoehe);
 	vec2 k = vec2(1.0 / (36.0 * b), 1.0 / hoehe);
 	return textureGrad(zeichen, uv, gx * k, gy * k).r;
+}
+
+// Containernummer, p in Metern ab links oben. Darunter der Größencode
+float nummer(vec2 p, float hoehe, int reederei, vec2 gx, vec2 gy) {
+	float b = hoehe * 0.80;
+	if (p.x < 0.0 || p.y < 0.0) return 0.0;
+	if (p.y > hoehe) {
+		p -= vec2(5.0 * b, hoehe * 1.35); // zweite Zeile, eingerückt
+		float n = floor(p.x / b);
+		if (p.y < 0.0 || p.y > hoehe || n < 0.0 || n > 3.0) return 0.0;
+		return zeichnen(art[int(n)], fract(p.x / b), p.y, b, hoehe, gx, gy);
+	}
+	float platz = p.x / b;
+	float n = floor(platz);
+	if (n < 4.0) return zeichnen(kuerzel[reederei * 4 + int(n)], fract(platz), p.y, b, hoehe, gx, gy);
+	platz -= 0.5; n = floor(platz);
+	if (n < 4.0) return 0.0;
+	if (n < 10.0) return zeichnen((ziffern / int(pow(10.0, 9.0 - n) + 0.5)) % 10, fract(platz), p.y, b, hoehe, gx, gy);
+	platz -= 0.5; n = floor(platz);
+	if (n != 10.0) return 0.0;
+	// Die Prüfziffer steht in einem Kästchen
+	float teil = fract(platz);
+	return max(zeichnen(pruefziffer, teil, p.y, b, hoehe, gx, gy), 1.0 - step(0.06, min(min(teil, 1.0 - teil), min(p.y, hoehe - p.y) / hoehe)));
 }
 #endif
 
@@ -61,6 +79,13 @@ void vertex() {
 	extra = CUSTOM0.w;
 #ifdef CONTAINER
 	eigen = INSTANCE_CUSTOM;
+	int wer = int(floor(eigen.a));
+	ziffern = 100000 + int(wuerfel(fract(eigen.a) * 91.7) * 899999.0);
+	int summe = 0, zwei = 1;
+	for (int i = 0; i < 4; i++) { summe += zeichenwert(kuerzel[wer * 4 + i]) * zwei; zwei *= 2; }
+	int teiler = 100000;
+	for (int i = 0; i < 6; i++) { summe += ((ziffern / teiler) % 10) * zwei; zwei *= 2; teiler /= 10; }
+	pruefziffer = (summe % 11) % 10;
 #endif
 }
 
@@ -97,26 +122,25 @@ void fragment() {
 	float alter = smoothstep(0.35, 1.0, wuerfel(zufall * 53.0)); // die meisten sind gepflegt, wenige alt
 	if (stoff == 0) {
 		farbe = pow(eigen.rgb, vec3(2.2));
-		float schrift = 0.0;
-		vec3 mal = schriftfarbe[reederei];
-		if (abs(lokal.z) > halb.z - 0.075 && a.y < 0.6 && (a.z > 0.3)) {
+		vec2 schrift = vec2(0.0);
+		if (abs(lokal.z) > halb.z - 0.075 && a.y < 0.6 && a.z > 0.3) {
 			float s = sign(lokal.z);
 			vec2 q = vec2(halb.x + s * lokal.x, halb.y - lokal.y);
 			vec2 qx = vec2(s * lx.x, -lx.y), qy = vec2(s * ly.x, -ly.y);
-			if (halb.x > 5.0) {
-				vec2 k = vec2(1.0 / 12.192, 1.0 / 2.896);
-				schrift = textureGrad(seiten, vec3(q * k, float(reederei)), qx * k, qy * k).r;
-			}
-			schrift = max(schrift, nummer(q - vec2(halb.x * 2.0 - 2.62, 0.33), 0.20, reederei, zufall, qx, qy));
+			vec2 k = vec2(0.5 / halb.x, 1.0 / halb.y);
+			schrift = textureGrad(seiten, vec3(q * k, float(reederei)), qx * k, qy * k).rg;
+			schrift.r = max(schrift.r, nummer(q - vec2(halb.x * 2.0 - 2.62, 0.33), 0.20, reederei, qx, qy));
 		} else if (lokal.x > halb.x - 0.08 && a.x > 0.6) {
 			vec2 q = vec2(halb.z - lokal.z, halb.y - lokal.y), qx = vec2(-lx.z, -lx.y), qy = vec2(-ly.z, -ly.y);
-			schrift = textureGrad(tuerschild, vec2(q.x + 0.231, q.y) / 2.9, qx / 2.9, qy / 2.9).r;
-			schrift = max(schrift, nummer(q - vec2(1.33, 0.30), 0.105, reederei, zufall, qx, qy));
+			schrift = textureGrad(tueren, vec3(q / 2.9, float(reederei)), qx / 2.9, qy / 2.9).rg;
+			schrift.r = max(schrift.r, textureGrad(tuerschild, vec2(q.x + 0.231, q.y) / 2.9, qx / 2.9, qy / 2.9).r);
+			schrift.r = max(schrift.r, nummer(q - vec2(1.33, 0.30), 0.105, reederei, qx, qy));
 		} else if (lokal.y > halb.y - 0.05 && a.y > 0.6 && halb.x - lokal.x < 1.0) {
-			schrift = nummer(vec2(1.0 - lokal.z, lokal.x - halb.x + 0.85), 0.20, reederei, zufall, lx.zx * vec2(-1.0, 1.0), ly.zx * vec2(-1.0, 1.0));
+			schrift.r = nummer(vec2(1.0 - lokal.z, lokal.x - halb.x + 0.85), 0.20, reederei, lx.zx * vec2(-1.0, 1.0), ly.zx * vec2(-1.0, 1.0));
 		}
 		schrift *= 1.0 - smoothstep(0.62, 0.80, fein.b * 0.7 + grob.r * 0.35) * (0.3 + 0.7 * alter);
-		farbe = mix(farbe, mal, schrift * 0.92);
+		farbe = mix(farbe, zweitfarbe[reederei], schrift.g * 0.94);
+		farbe = mix(farbe, schriftfarbe[reederei], schrift.r * 0.94);
 	}
 	if (glatt && stoff == 0) {
 		// Sicken als Schattierung. Wird es zu klein für den Bildschirm, bleibt nur ihre mittlere Helligkeit

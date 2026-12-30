@@ -1,0 +1,1 @@
+{"klasse":"fahrzeug","teile":{"kasten":[[0,-0,0],null]},"punkte":{"ladepunkt":[[0,-0,2.591],"kasten"],"ecke_stirn_rechts":[[-2.94,1.138,2.591],"kasten"],"ecke_stirn_links":[[-2.94,-1.138,2.591],"kasten"],"ecke_tuer_rechts":[[2.94,1.138,2.591],"kasten"],"ecke_tuer_links":[[2.94,-1.138,2.591],"kasten"]},"netze":[["kasten"],["kasten"],["kasten"]]}

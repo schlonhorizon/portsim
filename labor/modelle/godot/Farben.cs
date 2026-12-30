@@ -27,8 +27,8 @@ public static class Farben
 public static class Stoffe
 {
     public static ShaderMaterial Lack = null!, Fahrzeug = null!, Kai = null!, Glas = null!, Gitter = null!, Boden = null!, Wasser = null!;
-    private static Texture2D _muster = null!, _zeichen = null!, _tuer = null!;
-    private static Texture2DArray _seiten = null!;
+    private static Texture2D _muster = null!;
+    private static Gestaltungen.Bilder _bilder = null!;
 
     private static ShaderMaterial Neu(string name, params (string, Variant)[] werte)
     {
@@ -38,20 +38,25 @@ public static class Stoffe
     }
 
     /// <summary>Material für Container einer Größe.</summary>
-    public static ShaderMaterial Container(float laenge, float hoehe, bool glatt)
+    public static ShaderMaterial Container(Containerlager.Typ typ, bool glatt)
     {
-        var m = Neu("container", ("muster", _muster), ("staubhoehe", 0.35f), ("seiten", _seiten), ("zeichen", _zeichen), ("tuerschild", _tuer), ("halb", new Vector3(laenge / 2, hoehe, Containermodell.B / 2)), ("glatt", glatt));
-        m.SetShaderParameter("schriftfarbe", System.Array.ConvertAll(Reedereien.Alle, r => r.Schrift));
+        float laenge = Containerlager.Laenge(typ), hoehe = Containerlager.Hoehe(typ);
+        bool lang = laenge > 7;
+        var m = Neu("container", ("muster", _muster), ("staubhoehe", 0.35f), ("seiten", lang ? _bilder.Lang : _bilder.Kurz), ("tueren", _bilder.Tueren), ("zeichen", _bilder.Zeichen), ("tuerschild", _bilder.Tafeln[(int)typ]), ("halb", new Vector3(laenge / 2, hoehe, Containermodell.B / 2)), ("glatt", glatt));
+        m.SetShaderParameter("schriftfarbe", System.Array.ConvertAll(Gestaltungen.Alle, r => r.Schrift));
+        m.SetShaderParameter("zweitfarbe", System.Array.ConvertAll(Gestaltungen.Alle, r => r.Zweit));
+        string art = typ switch { Containerlager.Typ.Hoch40 => "45G1", Containerlager.Typ.Normal40 => "42G1", Containerlager.Typ.Normal20 => "22G1", _ => "45R1" };
+        m.SetShaderParameter("art", System.Array.ConvertAll(art.ToCharArray(), c => c <= '9' ? c - '0' : c - 'A' + 10));
         var k = new System.Collections.Generic.List<int>();
-        foreach (var r in Reedereien.Alle) foreach (char c in r.Kuerzel) k.Add(c - 'A' + 10);
+        foreach (var r in Gestaltungen.Alle) foreach (char c in r.Kuerzel) k.Add(c - 'A' + 10);
         m.SetShaderParameter("kuerzel", k.ToArray());
         return m;
     }
 
-    public static void Lade(Texture2D muster, Texture2D zeichnung, (Texture2DArray, Texture2D, Texture2D) schriften)
+    public static void Lade(Texture2D muster, Texture2D zeichnung, Gestaltungen.Bilder bilder)
     {
         _muster = muster;
-        (_seiten, _zeichen, _tuer) = schriften;
+        _bilder = bilder;
         Lack = Neu("lack", ("muster", muster));
         Fahrzeug = Neu("lack", ("muster", muster), ("staubhoehe", 1.0f));
         Kai = Neu("kai", ("muster", muster), ("staubhoehe", 0.0f), ("wasserhoehe", Mass.Wasser));

@@ -18,7 +18,7 @@ public static class Containermodell
     /// <param name="stufe">0 nah (jede Sicke einzeln), 1 mittel (Rahmen und glatte Wand), 2 fern (Kasten).</param>
     public static Werkstueck Baue(float l, float h, int stufe, Art art = Art.Trocken)
     {
-        var w = new Werkstueck { Farbe = Colors.White, Stoff = Stoff.Lack, Schmutz = 0.5f };
+        var w = new Werkstueck { Farbe = Werkstueck.Wahl(1), Stoff = Stoff.Lack, Schmutz = 0.5f };
         float x = l / 2, z = B / 2;
         if (stufe == 2)
         {
@@ -48,13 +48,13 @@ public static class Containermodell
         {
             float y = oben == 1 ? h - 0.059f : 0.059f;
             var m = new Vector3(sx * (x - 0.089f), y, sz * (z - 0.081f));
-            w.Quader(m, new Vector3(0.178f, 0.118f, 0.162f), nah ? 0.010f : 0);
+            w.Quader(m, new Vector3(0.178f, 0.118f, 0.162f) - Vector3.One * (nah ? 0.002f : 0), nah ? 0.010f : 0);
             if (!nah) continue;
             using (w.Aus(Farben.Schwarz, Stoff.Matt, 0))
             {
-                Loch(w, m + new Vector3(0, 0, sz * 0.0815f), Vector3.Back * sz, 0.040f, 0.026f);
-                Loch(w, m + new Vector3(sx * 0.0895f, 0, 0), Vector3.Right * sx, 0.026f, 0.034f);
-                if (oben == 1) Loch(w, m + new Vector3(0, 0.0595f, 0), Vector3.Up, 0.062f, 0.032f);
+                Loch(w, m + new Vector3(0, 0, sz * 0.0800f), Vector3.Back * sz, 0.040f, 0.026f);
+                Loch(w, m + new Vector3(sx * 0.0880f, 0, 0), Vector3.Right * sx, 0.026f, 0.034f);
+                if (oben == 1) Loch(w, m + new Vector3(0, 0.0580f, 0), Vector3.Up, 0.062f, 0.032f);
             }
         }
         float u0 = 0.165f, u1 = h - 0.085f;
@@ -84,8 +84,20 @@ public static class Containermodell
         if (art == Art.Kuehl) Kuehlgeraet(w, -x, h, z, nah);
         else if (!nah) w.Viereck(new(-x + 0.02f, u0, -z + 0.09f), new(-x + 0.02f, u0, z - 0.09f), new(-x + 0.02f, u1, z - 0.09f), new(-x + 0.02f, u1, -z + 0.09f), Vector3.Left);
         else Sicken(w, B - 0.2f, 0.25f, 0.5f, p => new Vector3(-x + 0.012f + 0.045f * p.Y, 0, p.X - z + 0.10f), new Vector3(0, u0, 0), new Vector3(0, u1, 0), Vector3.Left);
-        Tueren(w, x, h, z, nah);
+        Tueren(w, x - 0.016f, h, z, nah);
         return w;
+    }
+
+    /// <summary>Als Modell für die GLB-Ausgabe. Aufschriften liegen als eigene Bilder daneben.</summary>
+    public static Modell Modell(Containerlager.Typ typ)
+    {
+        float l = Containerlager.Laenge(typ), h = Containerlager.Hoehe(typ);
+        bool kuehl = typ == Containerlager.Typ.Kuehl40;
+        var m = new Modell { Id = l < 7 ? "container-20" : kuehl ? "container-40-kuehl" : "container-40", Name = l < 7 ? "Container 20 Fuß" : kuehl ? "Kühlcontainer 40 Fuß" : "Container 40 Fuß, hoch", Klasse = Klasse.Fahrzeug, Farben = new[] { Gestaltungen.Alle[kuehl ? 16 : 0].Lack, Farben.Weiss, Farben.Weiss } };
+        m.Mit("kasten", null, Vector3.Zero, s => Baue(l, h, s, kuehl ? Art.Kuehl : Art.Trocken));
+        m.Punkt("ladepunkt", "kasten", new Vector3(0, h, 0));
+        foreach (int x in new[] { -1, 1 }) foreach (int z in new[] { -1, 1 }) m.Punkt($"ecke_{(x < 0 ? "stirn" : "tuer")}_{(z < 0 ? "rechts" : "links")}", "kasten", new Vector3(x * (l / 2 - 0.089f), h, z * (B / 2 - 0.081f)));
+        return m;
     }
 
     private static void Loch(Werkstueck w, Vector3 m, Vector3 n, float a, float b)
@@ -160,8 +172,9 @@ public static class Containermodell
                     foreach (float y in new[] { 0.10f, h - 0.065f }) w.Quader(new Vector3(x - 0.006f, y, zz), new Vector3(0.028f, 0.062f, 0.085f), 0.006f);
                     foreach (float y in new[] { 0.34f, 0.95f, 1.75f, h - 0.32f }) w.Quader(new Vector3(x - 0.010f, y, zz), new Vector3(0.040f, 0.05f, 0.13f), 0.006f);
                     float g = r < 0.5f ? 1.12f : 1.30f;
-                    w.Quader(new Vector3(x + 0.002f, g, zz + s * 0.20f), new Vector3(0.012f, 0.036f, 0.44f), 0.004f);
-                    w.Quader(new Vector3(x - 0.008f, g, zz + s * 0.36f), new Vector3(0.034f, 0.095f, 0.06f), 0.005f);
+                    float zg = r < 0.5f ? s : -s; // Griffe liegen zur Türmitte hin
+                    w.Quader(new Vector3(x + 0.002f, g, zz + zg * 0.20f), new Vector3(0.012f, 0.036f, 0.44f), 0.004f);
+                    w.Quader(new Vector3(x - 0.008f, g, zz + zg * 0.36f), new Vector3(0.034f, 0.095f, 0.06f), 0.005f);
                 }
             }
         }
@@ -187,120 +200,6 @@ public static class Containermodell
         w.Quader(x + 0.028f, x + 0.06f, h - 1.62f, h - 0.68f, 0.48f, 1.02f, 0.012f);
         using (w.Aus(new Color(0.10f, 0.22f, 0.12f), Stoff.Leuchte, 0, 0.12f)) w.Quader(new Vector3(x + 0.026f, h - 0.95f, 0.75f), new Vector3(0.006f, 0.07f, 0.24f), 0);
         using (w.Aus(Farben.StahlDunkel, Stoff.Matt)) { w.Quader(new Vector3(x + 0.026f, h - 1.2f, 0.75f), new Vector3(0.006f, 0.22f, 0.30f), 0.002f); w.Quader(x + 0.03f, x + 0.06f, 0.24f, 0.86f, 0.60f, 1.02f, 0.01f); }
-    }
-}
-
-/// <summary>Erfundene Reedereien. Der vierte Buchstabe X kommt in echten Containernummern nicht vor.</summary>
-public static class Reedereien
-{
-    public record Reederei(string Name, string Kuerzel, Color Lack, Color Schrift, float Gewicht);
-
-    public static readonly Reederei[] Alle =
-    {
-        new("TARNHOLM", "TNHX", new(0.110f, 0.195f, 0.320f), new(0.90f, 0.91f, 0.90f), 5),
-        new("KORVANT", "KRVX", new(0.500f, 0.165f, 0.125f), new(0.92f, 0.90f, 0.86f), 5),
-        new("ELVARO", "ELVX", new(0.130f, 0.370f, 0.355f), new(0.92f, 0.93f, 0.90f), 4),
-        new("MIRANTO", "MRTX", new(0.760f, 0.350f, 0.130f), new(0.95f, 0.94f, 0.90f), 3),
-        new("SUNDERLY", "SDLX", new(0.690f, 0.705f, 0.705f), new(0.10f, 0.20f, 0.42f), 3),
-        new("OSTRAVIN", "OSVX", new(0.130f, 0.280f, 0.180f), new(0.93f, 0.86f, 0.55f), 3),
-        new("", "CTLX", new(0.420f, 0.175f, 0.120f), new(0.88f, 0.87f, 0.84f), 5),
-        new("", "UBLX", new(0.360f, 0.435f, 0.490f), new(0.90f, 0.90f, 0.88f), 3),
-        new("NORDFRISCH", "NFKX", new(0.860f, 0.870f, 0.865f), new(0.05f, 0.30f, 0.45f), 0),
-    };
-
-    /// <summary>Aufschriften aller Reedereien, eine Ebene je Reederei, dazu Zeichen für die Nummern und Schilder für die Tür.</summary>
-    public static async Task<(Texture2DArray Seiten, Texture2D Zeichen, Texture2D Tuer)> Male(Node wurzel)
-    {
-        var schrift = ThemeDB.FallbackFont;
-        var breit = new FontVariation { BaseFont = schrift, VariationEmbolden = 1.1f, SpacingGlyph = 6 };
-        void Text(CanvasItem c, Font f, string t, float x, float y, float hoehe, HorizontalAlignment wie = HorizontalAlignment.Left)
-        {
-            int g = Mathf.RoundToInt(hoehe / 0.715f);
-            float b = f.GetStringSize(t, HorizontalAlignment.Left, -1, g).X;
-            c.DrawString(f, new(wie == HorizontalAlignment.Right ? x - b : wie == HorizontalAlignment.Center ? x - b / 2 : x, y + hoehe), t, HorizontalAlignment.Left, -1, g, Colors.White);
-        }
-        const float m = 2048 / Containermodell.L40; // Pixel je Meter
-        var bilder = new Godot.Collections.Array<Image>();
-        for (int i = 0; i < Alle.Length; i++)
-        {
-            int nr = i;
-            var r = Alle[i];
-            bilder.Add(await Zeichenfeld.Male(wurzel, new Vector2I(2048, 512), c =>
-            {
-                if (r.Name.Length > 0)
-                {
-                    float h = r.Name.Length > 8 ? 0.95f : 1.18f;
-                    float bb = breit.GetStringSize(r.Name, HorizontalAlignment.Left, -1, Mathf.RoundToInt(h * m / 0.715f)).X / m;
-                    float x0 = 1.9f + (nr % 3) * 0.4f;
-                    // Lange Namen kleiner und weiter links, damit sie aufs Blech passen
-                    if (x0 + 1.05f + bb > 11.4f) { x0 = 1.1f; float eng = Mathf.Min(1, (11.4f - x0 - 1.05f) / bb); h *= eng; bb *= eng; }
-                    Zeichen(c, nr, new Vector2(x0 * m, 1.42f * m), 0.62f * m);
-                    Text(c, breit, r.Name, (x0 + 1.05f) * m, (1.42f - h / 2) * m, h * m);
-                    if (nr == 1) c.DrawRect(new Rect2((x0 + 1.05f) * m, 2.18f * m, bb * m, 0.07f * m), Colors.White);
-                }
-                else Text(c, breit, nr == 6 ? "CTL" : "UNIBLOCK", 0.75f * m, 0.35f * m, (nr == 6 ? 0.42f : 0.26f) * m);
-                Text(c, schrift, nr == 8 ? "45R1" : "45G1", 11.25f * m, 0.63f * m, 0.11f * m, HorizontalAlignment.Right);
-                Text(c, schrift, "9'6\"  2,9 m", 11.25f * m, 2.35f * m, 0.09f * m, HorizontalAlignment.Right);
-            }));
-        }
-        var seiten = new Texture2DArray();
-        foreach (var b in bilder) { b.Convert(Image.Format.R8); b.GenerateMipmaps(); }
-        seiten.CreateFromImages(bilder);
-        // 36 Zeichen nebeneinander
-        const string alle = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        var z = await Zeichenfeld.Male(wurzel, new Vector2I(36 * 48, 64), c =>
-        {
-            for (int i = 0; i < alle.Length; i++) Text(c, schrift, alle[i].ToString(), i * 48 + 24, 9, 46, HorizontalAlignment.Center);
-        });
-        z.Convert(Image.Format.R8);
-        z.GenerateMipmaps();
-        var t = await Zeichenfeld.Male(wurzel, new Vector2I(1024, 1024), c =>
-        {
-            const float q = 1024 / 2.9f;
-            string[] zeilen = { "MAX. GROSS   32.500 KG", "                      71.650 LB", "TARE               3.900 KG", "                       8.600 LB", "NET               28.600 KG", "CU. CAP.          76,3 CBM" };
-            for (int i = 0; i < zeilen.Length; i++) Text(c, schrift, zeilen[i], (1.45f + 0.16f) * q, (1.02f + i * 0.105f) * q, 0.052f * q);
-            Text(c, schrift, "45G1", (1.45f + 0.62f) * q, 0.62f * q, 0.10f * q);
-            c.DrawRect(new Rect2((1.45f - 0.95f) * q, 1.95f * q, 0.5f * q, 0.16f * q), Colors.White, false, 5);
-            Text(c, schrift, "VORSICHT 2,9 m HOCH", (1.45f - 0.92f) * q, 2.0f * q, 0.035f * q);
-        });
-        t.Convert(Image.Format.R8);
-        t.GenerateMipmaps();
-        return (seiten, ImageTexture.CreateFromImage(z), ImageTexture.CreateFromImage(t));
-    }
-
-    /// <summary>Einfache Bildzeichen aus Kreisen und Flächen.</summary>
-    private static void Zeichen(CanvasItem c, int nr, Vector2 m, float r)
-    {
-        Vector2 P(float x, float y) => m + new Vector2(x, y) * r;
-        switch (nr)
-        {
-            case 0: // zwei Segel
-                c.DrawColoredPolygon(new[] { P(-0.05f, -0.95f), P(-0.05f, 0.45f), P(-0.8f, 0.45f) }, Colors.White);
-                c.DrawColoredPolygon(new[] { P(0.08f, -0.6f), P(0.75f, 0.45f), P(0.08f, 0.45f) }, Colors.White);
-                c.DrawRect(new Rect2(P(-0.85f, 0.58f), new Vector2(1.7f, 0.18f) * r), Colors.White);
-                break;
-            case 1: // Winkel
-                foreach (float y in new[] { -0.75f, -0.2f, 0.35f }) c.DrawColoredPolygon(new[] { P(-0.8f, y + 0.35f), P(0, y - 0.1f), P(0.8f, y + 0.35f), P(0.8f, y + 0.65f), P(0, y + 0.2f), P(-0.8f, y + 0.65f) }, Colors.White);
-                break;
-            case 2: // Ring mit Welle
-                c.DrawArc(m, r * 0.78f, 0, Mathf.Tau, 64, Colors.White, r * 0.2f, true);
-                c.DrawPolyline(Enumerable.Range(0, 30).Select(i => P(-0.7f + i * 1.4f / 29, 0.18f * Mathf.Sin(i * 0.43f))).ToArray(), Colors.White, r * 0.2f, true);
-                break;
-            case 3: // halbe Sonne
-                c.DrawColoredPolygon(Enumerable.Range(0, 33).Select(i => P(-Mathf.Cos(i * Mathf.Pi / 32) * 0.55f, 0.35f - Mathf.Sin(i * Mathf.Pi / 32) * 0.55f)).ToArray(), Colors.White);
-                for (int i = 0; i < 7; i++) { float a = Mathf.Pi * (i + 0.5f) / 7; c.DrawLine(P(-Mathf.Cos(a) * 0.68f, 0.35f - Mathf.Sin(a) * 0.68f), P(-Mathf.Cos(a) * 0.95f, 0.35f - Mathf.Sin(a) * 0.95f), Colors.White, r * 0.11f, true); }
-                c.DrawRect(new Rect2(P(-0.95f, 0.5f), new Vector2(1.9f, 0.14f) * r), Colors.White);
-                break;
-            case 4: // Raute
-                c.DrawColoredPolygon(new[] { P(0, -0.95f), P(0.7f, 0), P(0, 0.95f), P(-0.7f, 0) }, Colors.White);
-                break;
-            case 5: // drei Balken
-                for (int i = 0; i < 3; i++) c.DrawColoredPolygon(new[] { P(-0.8f + i * 0.55f, 0.8f), P(-0.45f + i * 0.55f, 0.8f), P(-0.15f + i * 0.55f, -0.8f), P(-0.5f + i * 0.55f, -0.8f) }, Colors.White);
-                break;
-            default: // Eiskristall
-                for (int i = 0; i < 3; i++) { var d = Vector2.Right.Rotated(i * Mathf.Pi / 3 + 0.5236f) * r * 0.9f; c.DrawLine(m - d, m + d, Colors.White, r * 0.16f, true); }
-                break;
-        }
     }
 }
 

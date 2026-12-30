@@ -45,7 +45,7 @@ public partial class Himmel : Node3D
             SsrEnabled = true, SsrMaxSteps = 48, SsrFadeIn = 0.1f, SsrFadeOut = 2, SsrDepthTolerance = 0.4f,
             SdfgiEnabled = true, SdfgiCascades = 4, SdfgiMinCellSize = 0.35f, SdfgiUseOcclusion = true, SdfgiReadSkyLight = true, SdfgiBounceFeedback = 0.4f, SdfgiEnergy = 1.75f,
             VolumetricFogEnabled = false, VolumetricFogDensity = 0.0016f, VolumetricFogAlbedo = new Color(0.9f, 0.93f, 1f), VolumetricFogLength = 160, VolumetricFogDetailSpread = 1.6f, VolumetricFogAmbientInject = 0, VolumetricFogGIInject = 0, VolumetricFogSkyAffect = 0, VolumetricFogAnisotropy = 0.35f, VolumetricFogTemporalReprojectionEnabled = true,
-            AdjustmentEnabled = true, AdjustmentContrast = 1.07f, AdjustmentSaturation = 1.10f,
+            AdjustmentEnabled = true, AdjustmentContrast = 1.11f, AdjustmentSaturation = 1.18f,
         };
         AddChild(new WorldEnvironment { Environment = _umgebung });
     }
@@ -100,7 +100,7 @@ public partial class Himmel : Node3D
         _bild.SetShaderParameter("nacht", Dunkelheit);
         _bild.SetShaderParameter("bedeckung", 0.50f);
 
-        _umgebung.TonemapExposure = 1.06f + 0.62f * glut + 0.45f * Dunkelheit;
+        _umgebung.TonemapExposure = 0.98f + 0.66f * glut + 0.75f * Dunkelheit;
         _umgebung.AmbientLightEnergy = 1;
         _umgebung.SdfgiEnergy = Mathf.Lerp(1.0f, 1.75f, tag); // hellt Schatten am Tag auf
         _umgebung.VolumetricFogEnabled = Lampen > 0.3f;

@@ -24,7 +24,7 @@ public partial class Containerlager : Node3D
         if (_netze.TryGetValue((t, stufe), out var fertig)) return fertig;
         var w = Containermodell.Baue(Laenge(t), Hoehe(t), stufe, t == Typ.Kuehl40 ? Containermodell.Art.Kuehl : Containermodell.Art.Trocken);
         if (stufe == 0) GD.Print($"Container {t}: {w.Dreiecke} Dreiecke nah");
-        return _netze[(t, stufe)] = w.Netz(Stoffe.Container(Laenge(t), Hoehe(t), stufe > 0));
+        return _netze[(t, stufe)] = w.Netz(Stoffe.Container(t, stufe > 0));
     }
 
     /// <param name="lage">Unten in der Mitte.</param>
@@ -41,8 +41,8 @@ public partial class Containerlager : Node3D
     /// <summary>Lack mit kleiner Abweichung je Container. Im vierten Wert stecken Reederei und Zufallszahl.</summary>
     public static Color Lack(int reederei, float zufall)
     {
-        var c = Reedereien.Alle[reederei].Lack;
-        float hell = 0.90f + 0.22f * (zufall * 7.31f % 1);
+        var c = Gestaltungen.Alle[reederei].Lack;
+        float hell = 0.92f + 0.14f * (zufall * 7.31f % 1);
         return new Color(c.R * hell, c.G * hell, c.B * hell, reederei + Mathf.Clamp(zufall, 0.01f, 0.99f));
     }
 
@@ -90,19 +90,25 @@ public partial class Containerlager : Node3D
 
 public static partial class Stapel
 {
+    public const float WandX = -94, WandZ = -52;
+    /// <summary>Eine Reihe, in der jede Gestaltung einmal steht, dazu vier kurze Container. Vorn ist die Seite zum Kai.</summary>
+    public static void Schauwand(Containerlager lager)
+    {
+        for (int i = 0; i < Gestaltungen.Alle.Length + 2; i++)
+        {
+            var ort = new Vector3(WandX + i % 4 * 12.75f, i / 4 * Containermodell.Hoch, WandZ);
+            if (i < Gestaltungen.Alle.Length)
+                lager.Setze(Gestaltungen.Alle[i].Kuehl ? Containerlager.Typ.Kuehl40 : Containerlager.Typ.Hoch40, new Transform3D(Basis.Identity, ort), i, (i * 0.377f + 0.21f) % 1);
+            else foreach (int s in new[] { -1, 1 })
+                lager.Setze(Containerlager.Typ.Normal20, new Transform3D(new Basis(Vector3.Up, s < 0 ? Mathf.Pi : 0), ort + new Vector3(s * 3.07f, 0, 0)), i % 2 == 0 ? (s < 0 ? 0 : 3) : (s < 0 ? 6 : 8), 0.4f + 0.1f * s);
+        }
+    }
+
     /// <summary>Füllt den Block unterschiedlich hoch, wie nach ein paar Tagen Betrieb.</summary>
     public static void Fuelle(Containerlager lager)
     {
         int[,] hoch = { { 3, 4, 4, 5, 5, 4 }, { 4, 5, 5, 5, 4, 5 }, { 2, 3, 5, 5, 5, 5 }, { 2, 3, 3, 4, 4, 3 } };
         var zufall = new Random(20261230);
-        float gesamt = 0;
-        foreach (var r in Reedereien.Alle) gesamt += r.Gewicht;
-        int Reederei()
-        {
-            double w = zufall.NextDouble() * gesamt;
-            for (int i = 0; i < Reedereien.Alle.Length; i++) { w -= Reedereien.Alle[i].Gewicht; if (w < 0) return i; }
-            return 0;
-        }
         for (int b = 0; b < Buchten; b++)
             for (int r = 0; r < Reihen; r++)
             {
@@ -112,13 +118,13 @@ public static partial class Stapel
                 {
                     bool kuehl = b == 3;
                     var typ = kuehl ? Containerlager.Typ.Kuehl40 : kurz ? Containerlager.Typ.Normal20 : zufall.NextDouble() < 0.62 ? Containerlager.Typ.Hoch40 : Containerlager.Typ.Normal40;
-                    int wer = kuehl ? (zufall.NextDouble() < 0.7 ? 8 : 4) : Reederei();
+                    int wer = Gestaltungen.Ziehe(zufall, kuehl);
                     foreach (float dx in kurz ? new[] { -3.07f, 3.07f } : new[] { 0f })
                     {
                         // Niemand setzt auf den Millimeter ab
                         float dreh = (float)(zufall.NextDouble() - 0.5) * 0.004f + (kuehl ? Mathf.Pi : zufall.NextDouble() < 0.5 ? Mathf.Pi : 0);
                         var ort = new Vector3(BuchtX(b) + dx + (float)(zufall.NextDouble() - 0.5) * 0.05f, y, ReiheZ(r) + (float)(zufall.NextDouble() - 0.5) * 0.04f);
-                        lager.Setze(typ, new Transform3D(new Basis(Vector3.Up, dreh), ort), kurz ? Reederei() : wer, (float)zufall.NextDouble());
+                        lager.Setze(typ, new Transform3D(new Basis(Vector3.Up, dreh), ort), kurz ? Gestaltungen.Ziehe(zufall, false) : wer, (float)zufall.NextDouble());
                     }
                     y += Containerlager.Hoehe(typ);
                 }

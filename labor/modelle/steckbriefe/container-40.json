@@ -1,0 +1,72 @@
+{
+ "id": "container-40",
+ "art": "container",
+ "vorbild": "ISO-Container 40 Fuß, 9 Fuß 6 Zoll hoch (45G1)",
+ "masse": {
+  "laenge": {
+   "wert": 12.192,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R02 und R23; ISO 668, Baureihe 1"
+  },
+  "breite": {
+   "wert": 2.438,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R02 und R23; ISO 668, Baureihe 1"
+  },
+  "hoehe": {
+   "wert": 2.896,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R02 und R23; ISO 668, Baureihe 1"
+  },
+  "sickenteilung": {
+   "wert": 0.278,
+   "einheit": "m",
+   "art": "geschaetzt",
+   "quelle": "docs/research/R02 und R23; ISO 668, Baureihe 1"
+  }
+ },
+ "silhouette": [
+  "Kasten mit umlaufendem Rahmen",
+  "Acht Eckbeschläge mit Löchern",
+  "Trapezsicken an Seiten, Dach und Stirn",
+  "Zwei Türflügel mit vier Verschlussstangen",
+  "Glatte Randfelder am Dach"
+ ],
+ "bauteile": [
+  {
+   "name": "Kasten",
+   "beschreibung": "Rahmen, Wände, Dach, Boden, Türen",
+   "beweglich": "als Ganzes",
+   "grenzen": "Türen bleiben zu",
+   "knoten": [
+    "kasten"
+   ]
+  }
+ ],
+ "pflichtpunkte": [
+  "ladepunkt",
+  "ecke_stirn_links",
+  "ecke_stirn_rechts",
+  "ecke_tuer_links",
+  "ecke_tuer_rechts"
+ ],
+ "farben": "Eine Firmenfarbe. Schrift und zweite Farbe liegen als eigene Bilder „aufschrift-*.png“ neben den Modellen, im Programm als eigene Ebene im Shader. Nummer, Prüfziffer und Größencode setzt der Shader je Container.",
+ "varianten": [
+  "18 Gestaltungen, davon 9 mit kleiner oder ohne Schrift",
+  "40 Fuß in normaler Höhe (42G1)"
+ ],
+ "ansichten": [
+  {
+   "blick": "masse",
+   "link": "https://www.hapag-lloyd.com/content/dam/website/downloads/press_and_media/publications/15211_Container_Specification_engl_Gesamt_web.pdf"
+  }
+ ],
+ "fehlt": [
+  "Geöffnete Türen",
+  "Zoll- und Prüfplaketten im Einzelnen"
+ ],
+ "hinweis": "Der vierte Buchstabe der Nummer ist X, das kommt bei echten Containern nicht vor. Gebaut von Claude Opus 5.6 mit eigenem C#-Baukasten, keine fremden Modelle oder Schriftarten in den Schriftzügen."
+}

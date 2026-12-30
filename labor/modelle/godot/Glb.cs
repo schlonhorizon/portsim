@@ -167,6 +167,7 @@ public static class Glb
                 ["netze"] = Enumerable.Range(0, 3).Select(s => m.Teile.Where(t => m.Stueck(t, s) is { } w && (w.Hat(Blatt.Fest) || w.Hat(Blatt.Glas) || w.Hat(Blatt.Gitter))).Select(t => t.Name).ToArray()).ToArray(),
             };
             File.WriteAllText(Path.Combine(ordner, m.Id + ".soll.json"), JsonSerializer.Serialize(soll));
+            if (m.Id == "container-40") foreach (var g in Gestaltungen.Alle) Gestaltungen.Zeichne(g, Containermodell.L40, 1024, 256).Farbbild(g.Schrift, g.Zweit).SavePng(Path.Combine(ordner, $"aufschrift-{g.Id}.png"));
             GD.Print($"GLB {m.Id}: {m.Dreiecke(0)} / {m.Dreiecke(1)} / {m.Dreiecke(2)} Dreiecke, {new FileInfo(Path.Combine(ordner, m.Id + ".glb")).Length / 1024} kB, Umriss {m.Umriss(0).Size}");
         }
     }

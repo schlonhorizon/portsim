@@ -55,7 +55,7 @@ public partial class Haupt : Node3D
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             var muster = Texturen.Muster();
             var zeichnung = await Bodenzeichnung.Male(this);
-            Stoffe.Lade(muster, zeichnung, await Reedereien.Male(this));
+            Stoffe.Lade(muster, zeichnung, await Gestaltungen.Male(this));
             GD.Print($"Texturen {uhr.ElapsedMilliseconds} ms");
             Himmel.Baue(muster);
             AddChild(Himmel);

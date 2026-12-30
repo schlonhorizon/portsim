@@ -11,6 +11,7 @@ public static class Katalog
     public static IEnumerable<Modell> Alle()
     {
         foreach (var m in Kranmass.Alle) yield return Bruecke.Modell(m);
+        foreach (var t in new[] { Containerlager.Typ.Hoch40, Containerlager.Typ.Normal20, Containerlager.Typ.Kuehl40 }) yield return Containermodell.Modell(t);
     }
 
     /// <summary>--pruefen: zählt Dreiecke, misst und klappt alle Brücken. Rückgabe 0 heißt bestanden.</summary>
