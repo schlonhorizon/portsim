@@ -1,0 +1,3 @@
+warm, Spielstunde 1: 500 Fahrzeuge, 118 unterwegs. Von 1000 ms bei Faktor 30: Mittel 136 ms (13.6 % eines Kerns), mittlere 133 ms, schlechteste Sekunde 389 ms, alle Kerne zusammen 136 ms, neue Suchen 443
+warm, Spielstunde 2: 500 Fahrzeuge, 98 unterwegs. Von 1000 ms bei Faktor 30: Mittel 132 ms (13.2 % eines Kerns), mittlere 125 ms, schlechteste Sekunde 254 ms, alle Kerne zusammen 132 ms, neue Suchen 905
+  Aufbau 10.6 s, Speicher 2182 MB, bekannte Wege 342120

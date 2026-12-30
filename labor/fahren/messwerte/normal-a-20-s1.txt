@@ -1,0 +1,14 @@
+Tag 1: 6357d2dd578d5adc, Umschläge 164, Zusammenstöße 0, längster Stillstand 1346.3 min, 151 s
+Tag 2: 1fbf61e0fc1c4825, Umschläge 164, Zusammenstöße 0, längster Stillstand 2786.3 min, 320 s
+Tag 3: ef941ed4d8b7fe26, Umschläge 164, Zusammenstöße 0, längster Stillstand 4226.3 min, 484 s
+== normal-ausweichen-20-s1-h72: 3.0 Tage, 484 s gerechnet
+   auf der Fläche 20 (Reach Stacker 3, Zugmaschinen 6, Lkw 11), davon fahren 1.6, unterwegs angehalten 14.1
+   Umschläge je Stunde 2, Fahrten je Stunde 17
+   längster Stillstand: unterwegs 4220.6 min, wartet auf Weg oder Platz 10.2 min, auf Reach Stacker 4226.3 min, auf Kran 0.0 min
+     länger als 30 min standen: unterwegs 11, vor Weg oder Platz 0, bei Reach Stacker 3, bei Kran 0
+     unterwegs: Zugmaschine 7 WillZumKran bei 335/113, Tag 4 | Platz: Lkw 79 WillInsLager bei 173/169, Tag 1 | Stapler: Lkw 67 AmLager bei 334/91, Tag 4
+   Zusammenstöße 0, mit Hindernis 0, Sprünge 0, zu schnell 0, aufgetaucht 0, verschwunden 0, geprüfte Lagen 868,944
+   kein Zeitplan 0, ausgewichen 129, zurückgesetzt 16989, Ringe 253251, umsonst gewartet 369, vom Hof gefahren ohne Platz 0, eigene Wege 3, Wege im Speicher 68424
+   Prüfsumme ef941ed4d8b7fe26
+
+Ende 0

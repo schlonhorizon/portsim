@@ -1,0 +1,40 @@
+Tag 1: 3dc7cd982357e910, Umschläge 1423, Zusammenstöße 0, längster Stillstand 34.3 min, 8 s
+Tag 2: 38dd75acd83e196d, Umschläge 2831, Zusammenstöße 0, längster Stillstand 34.3 min, 16 s
+Tag 3: 5521c15934ec780e, Umschläge 4246, Zusammenstöße 0, längster Stillstand 34.3 min, 26 s
+Tag 4: 2c433ba938cd86bd, Umschläge 5677, Zusammenstöße 0, längster Stillstand 34.3 min, 35 s
+Tag 5: fb27d387750d8d6b, Umschläge 7110, Zusammenstöße 0, längster Stillstand 34.3 min, 43 s
+Tag 6: 68d4aae639c2f8cc, Umschläge 8534, Zusammenstöße 0, längster Stillstand 34.3 min, 50 s
+Tag 7: c8bba372ccac3e1c, Umschläge 9963, Zusammenstöße 0, längster Stillstand 34.3 min, 57 s
+Tag 8: 8e507363eeecfba5, Umschläge 11374, Zusammenstöße 0, längster Stillstand 34.3 min, 65 s
+Tag 9: cb5de404dbdaade3, Umschläge 12793, Zusammenstöße 0, längster Stillstand 34.3 min, 72 s
+Tag 10: b8fea9deb46f015d, Umschläge 14210, Zusammenstöße 0, längster Stillstand 34.3 min, 80 s
+Tag 11: a0219ff728c4d742, Umschläge 15614, Zusammenstöße 0, längster Stillstand 34.3 min, 87 s
+Tag 12: 83abe97c945913c3, Umschläge 17030, Zusammenstöße 0, längster Stillstand 34.3 min, 94 s
+Tag 13: 6725dfa5ac0c0a4a, Umschläge 18447, Zusammenstöße 0, längster Stillstand 34.3 min, 102 s
+Tag 14: e9e45054a2f0dcd7, Umschläge 19861, Zusammenstöße 0, längster Stillstand 34.3 min, 110 s
+Tag 15: e53a8c1a0140bb99, Umschläge 21272, Zusammenstöße 0, längster Stillstand 34.3 min, 117 s
+Tag 16: 0faef4b402b088f2, Umschläge 22711, Zusammenstöße 0, längster Stillstand 34.3 min, 125 s
+Tag 17: d81ce8a1e7f93b85, Umschläge 24123, Zusammenstöße 0, längster Stillstand 34.3 min, 132 s
+Tag 18: 1692639038915252, Umschläge 25549, Zusammenstöße 0, längster Stillstand 34.3 min, 139 s
+Tag 19: 304cfb731e4a5c64, Umschläge 26969, Zusammenstöße 0, längster Stillstand 34.3 min, 147 s
+Tag 20: 95e2e9353e3e01b7, Umschläge 28401, Zusammenstöße 0, längster Stillstand 34.3 min, 154 s
+Tag 21: 2cbe8f51da6b9b71, Umschläge 29806, Zusammenstöße 0, längster Stillstand 34.3 min, 161 s
+Tag 22: 17abcceaa207c3ae, Umschläge 31230, Zusammenstöße 0, längster Stillstand 34.3 min, 169 s
+Tag 23: b18d82f90d7240b7, Umschläge 32640, Zusammenstöße 0, längster Stillstand 34.3 min, 176 s
+Tag 24: 07df418328985916, Umschläge 34064, Zusammenstöße 0, längster Stillstand 34.3 min, 183 s
+Tag 25: 9b96f2f82e123b00, Umschläge 35488, Zusammenstöße 0, längster Stillstand 34.3 min, 191 s
+Tag 26: c8f4d05c4bc8f38a, Umschläge 36895, Zusammenstöße 0, längster Stillstand 34.3 min, 198 s
+Tag 27: c4200e914e7567e2, Umschläge 38314, Zusammenstöße 0, längster Stillstand 34.3 min, 205 s
+Tag 28: 8ff82c4621601ba1, Umschläge 39723, Zusammenstöße 0, längster Stillstand 34.3 min, 213 s
+Tag 29: 423f6d3c5a43caeb, Umschläge 41140, Zusammenstöße 0, längster Stillstand 34.3 min, 221 s
+Tag 30: c6eb83375aa5528b, Umschläge 42557, Zusammenstöße 0, längster Stillstand 34.3 min, 228 s
+== eng-zeitfenster-20-s2-h720: 30.0 Tage, 228 s gerechnet
+   auf der Fläche 20 (Reach Stacker 3, Zugmaschinen 6, Lkw 11), davon fahren 3.7, unterwegs angehalten 0.3
+   Umschläge je Stunde 59, Fahrten je Stunde 221
+   längster Stillstand: unterwegs 1.6 min, wartet auf Weg oder Platz 29.2 min, auf Reach Stacker 15.3 min, auf Kran 34.3 min
+     länger als 30 min standen: unterwegs 0, vor Weg oder Platz 0, bei Reach Stacker 0, bei Kran 3
+     unterwegs: Lkw 1374 WillInsLager bei 49/23, Tag 27 | Platz: Lkw 552 WillHinaus bei 47/50, Tag 26 | Stapler: Lkw 1347 AmLager bei 47/88, Tag 17
+   Zusammenstöße 0, mit Hindernis 0, Sprünge 0, zu schnell 0, aufgetaucht 0, verschwunden 0, geprüfte Lagen 19,336,115
+   kein Zeitplan 123, ausgewichen 0, zurückgesetzt 0, Ringe 0, umsonst gewartet 115, vom Hof gefahren ohne Platz 6, eigene Wege 1928, Wege im Speicher 5276
+   Prüfsumme c6eb83375aa5528b
+
