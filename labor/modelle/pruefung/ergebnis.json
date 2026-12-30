@@ -178,17 +178,27 @@
  },
  "containeranhaenger-40": {
   "bestanden": true,
+  "abgleich_auftrag_f": {
+   "laenge_anhaenger": [
+    12.5002,
+    12.5
+   ],
+   "breite_anhaenger": [
+    2.445,
+    2.45
+   ]
+  },
   "steckbrief": "modelle/steckbriefe/containeranhaenger-40.json",
   "stufen": [
    {
-    "dreiecke": 6688,
+    "dreiecke": 6744,
     "materialien": [
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 223076,
+    "bytes": 225188,
     "masse": [
-     12.5357,
+     12.5002,
      2.8178,
      1.7645
     ]
@@ -199,22 +209,22 @@
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 82788,
+    "bytes": 83600,
     "masse": [
-     12.5357,
+     12.5002,
      2.8156,
      1.7645
     ]
    },
    {
-    "dreiecke": 348,
+    "dreiecke": 372,
     "materialien": [
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 21684,
+    "bytes": 23268,
     "masse": [
-     12.5357,
+     12.5002,
      2.8156,
      1.7645
     ]
@@ -226,14 +236,14 @@
   "steckbrief": "modelle/steckbriefe/containerbruecke-40.json",
   "stufen": [
    {
-    "dreiecke": 27942,
+    "dreiecke": 59106,
     "materialien": [
      "Firmenfarbe",
      "Gitter",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 1061900,
+    "bytes": 2117060,
     "masse": [
      86.122,
      27.0,
@@ -275,14 +285,14 @@
   "steckbrief": "modelle/steckbriefe/containerbruecke-55.json",
   "stufen": [
    {
-    "dreiecke": 36206,
+    "dreiecke": 71290,
     "materialien": [
      "Firmenfarbe",
      "Gitter",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 1419976,
+    "bytes": 2593328,
     "masse": [
      106.122,
      27.0,
@@ -324,14 +334,14 @@
   "steckbrief": "modelle/steckbriefe/containerbruecke-70.json",
   "stufen": [
    {
-    "dreiecke": 38460,
+    "dreiecke": 75168,
     "materialien": [
      "Firmenfarbe",
      "Gitter",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 1498428,
+    "bytes": 2716732,
     "masse": [
      128.122,
      27.0,
@@ -373,12 +383,12 @@
   "steckbrief": "modelle/steckbriefe/containerfeeder.json",
   "stufen": [
    {
-    "dreiecke": 23701,
+    "dreiecke": 22492,
     "materialien": [
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 891904,
+    "bytes": 852840,
     "masse": [
      187.0,
      28.7,
@@ -386,12 +396,12 @@
     ]
    },
    {
-    "dreiecke": 6328,
+    "dreiecke": 5770,
     "materialien": [
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 291968,
+    "bytes": 273636,
     "masse": [
      187.0,
      28.7,
@@ -418,14 +428,14 @@
   "steckbrief": "modelle/steckbriefe/hafenmobilkran.json",
   "stufen": [
    {
-    "dreiecke": 36514,
+    "dreiecke": 50778,
     "materialien": [
      "Firmenfarbe",
      "Gitter",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 1148136,
+    "bytes": 1651520,
     "masse": [
      50.343,
      15.4,
@@ -779,94 +789,294 @@
  },
  "muldenkipper": {
   "bestanden": true,
+  "abgleich_auftrag_f": {
+   "laenge": [
+    10.344,
+    10.344
+   ],
+   "hoehe": [
+    3.406,
+    3.406
+   ],
+   "breite": [
+    2.991,
+    2.991
+   ],
+   "radstand_achse_1_2": [
+    4.264,
+    4.264
+   ],
+   "radstand_tandem": [
+    1.69,
+    1.69
+   ],
+   "abstand_vorderachse_knickgelenk": [
+    1.21,
+    1.21
+   ],
+   "vorderueberhang": [
+    2.762,
+    2.762
+   ],
+   "hinterueberhang": [
+    1.628,
+    1.628
+   ]
+  },
   "steckbrief": "modelle/steckbriefe/muldenkipper.json",
   "stufen": [
    {
-    "dreiecke": 8914,
+    "dreiecke": 9242,
     "materialien": [
      "Firmenfarbe",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 301828,
+    "bytes": 312256,
     "masse": [
-     10.2,
-     2.9,
-     3.4
+     10.344,
+     3.457,
+     3.406
     ]
    },
    {
-    "dreiecke": 2218,
+    "dreiecke": 2266,
     "materialien": [
      "Firmenfarbe",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 107144,
+    "bytes": 109540,
     "masse": [
-     10.2,
-     2.9,
-     3.4
+     10.344,
+     3.457,
+     3.406
     ]
    },
    {
-    "dreiecke": 466,
+    "dreiecke": 478,
     "materialien": [
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 34300,
+    "bytes": 35084,
     "masse": [
-     10.2,
-     2.9,
-     3.4
+     10.344,
+     3.457,
+     3.406
+    ]
+   }
+  ]
+ },
+ "portalhubwagen-3": {
+  "bestanden": true,
+  "abgleich_auftrag_f": {
+   "laenge": [
+    10.3,
+    10.3
+   ],
+   "breite": [
+    4.87,
+    4.87
+   ],
+   "hoehe": [
+    12.5,
+    12.5
+   ],
+   "radstand_innen": [
+    3.7,
+    3.7
+   ],
+   "radstand_aussen": [
+    7.7,
+    7.7
+   ]
+  },
+  "steckbrief": "modelle/steckbriefe/portalhubwagen-3.json",
+  "stufen": [
+   {
+    "dreiecke": 22892,
+    "materialien": [
+     "Firmenfarbe",
+     "Gitter",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 816216,
+    "masse": [
+     10.3,
+     4.87,
+     12.5
+    ]
+   },
+   {
+    "dreiecke": 4454,
+    "materialien": [
+     "Firmenfarbe",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 214656,
+    "masse": [
+     10.3,
+     4.87,
+     12.5
+    ]
+   },
+   {
+    "dreiecke": 912,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 66376,
+    "masse": [
+     10.3,
+     4.87,
+     12.5
+    ]
+   }
+  ]
+ },
+ "portalhubwagen-4": {
+  "bestanden": true,
+  "abgleich_auftrag_f": {
+   "laenge": [
+    10.3,
+    10.3
+   ],
+   "breite": [
+    4.87,
+    4.87
+   ],
+   "hoehe_4_hoch": [
+    15.7,
+    15.7
+   ],
+   "radstand_innen": [
+    3.7,
+    3.7
+   ],
+   "radstand_aussen": [
+    7.7,
+    7.7
+   ]
+  },
+  "steckbrief": "modelle/steckbriefe/portalhubwagen-4.json",
+  "stufen": [
+   {
+    "dreiecke": 23638,
+    "materialien": [
+     "Firmenfarbe",
+     "Gitter",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 840996,
+    "masse": [
+     10.3,
+     4.87,
+     15.7
+    ]
+   },
+   {
+    "dreiecke": 4330,
+    "materialien": [
+     "Firmenfarbe",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 211512,
+    "masse": [
+     10.3,
+     4.87,
+     15.7
+    ]
+   },
+   {
+    "dreiecke": 968,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 68636,
+    "masse": [
+     10.3,
+     4.87,
+     15.7
     ]
    }
   ]
  },
  "radlader": {
   "bestanden": true,
+  "abgleich_auftrag_f": {
+   "laenge": [
+    9.9802,
+    9.98
+   ],
+   "hoehe": [
+    3.74,
+    3.74
+   ],
+   "breite_schaufel": [
+    3.43,
+    3.43
+   ],
+   "breite": [
+    3.25,
+    3.25
+   ],
+   "radstand": [
+    3.9,
+    3.9
+   ],
+   "hubarm_laenge": [
+    3.1495,
+    3.15
+   ]
+  },
   "steckbrief": "modelle/steckbriefe/radlader.json",
   "stufen": [
    {
-    "dreiecke": 7754,
+    "dreiecke": 7938,
     "materialien": [
      "Firmenfarbe",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 277560,
+    "bytes": 283584,
     "masse": [
-     10.0002,
-     3.4,
-     3.7
+     9.9802,
+     3.43,
+     3.74
     ]
    },
    {
-    "dreiecke": 2040,
+    "dreiecke": 2044,
     "materialien": [
      "Firmenfarbe",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 98848,
+    "bytes": 99352,
     "masse": [
-     10.0,
-     3.4,
-     3.7
+     9.98,
+     3.43,
+     3.74
     ]
    },
    {
-    "dreiecke": 456,
+    "dreiecke": 460,
     "materialien": [
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 34252,
+    "bytes": 34760,
     "masse": [
-     10.0,
-     3.4,
-     3.7
+     9.98,
+     3.43,
+     3.74
     ]
    }
   ]
@@ -988,34 +1198,64 @@
  },
  "zugmaschine-terminal": {
   "bestanden": true,
+  "abgleich_auftrag_f": {
+   "laenge_zugmaschine": [
+    5.66,
+    5.66
+   ],
+   "hoehe": [
+    3.21,
+    3.21
+   ],
+   "breite": [
+    2.499,
+    2.5
+   ],
+   "radstand_zugmaschine": [
+    3.48,
+    3.48
+   ],
+   "vorderueberhang_zugmaschine": [
+    1.28,
+    1.28
+   ],
+   "hinterueberhang_zugmaschine": [
+    0.9,
+    0.9
+   ],
+   "sattelplatte_vorlauf_hinterachse": [
+    0.14,
+    0.14
+   ]
+  },
   "steckbrief": "modelle/steckbriefe/zugmaschine-terminal.json",
   "stufen": [
    {
-    "dreiecke": 9844,
+    "dreiecke": 9888,
     "materialien": [
      "Firmenfarbe",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 303532,
+    "bytes": 307760,
     "masse": [
-     5.39,
-     2.895,
-     3.35
+     5.66,
+     2.8334,
+     3.21
     ]
    },
    {
-    "dreiecke": 2308,
+    "dreiecke": 2320,
     "materialien": [
      "Firmenfarbe",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 104344,
+    "bytes": 105980,
     "masse": [
-     5.39,
-     2.895,
-     3.3515
+     5.66,
+     2.8334,
+     3.2114
     ]
    },
    {
@@ -1024,11 +1264,11 @@
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 25416,
+    "bytes": 25552,
     "masse": [
-     5.39,
-     2.895,
-     3.35
+     5.66,
+     2.8331,
+     3.21
     ]
    }
   ]
