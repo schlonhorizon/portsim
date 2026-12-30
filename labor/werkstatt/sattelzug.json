@@ -1,0 +1,206 @@
+{
+  "id": "sattelzug",
+  "art": "fahrzeug",
+  "vorbild": "Volvo FH 13 4×2 mit KRONE Box Liner SDC 27 eLTU6 und ISO-Standardcontainer 40 Fuß mit Tunnel",
+  "masse": {
+    "laenge": {
+      "wert": 15.94,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "4,49 m Sattelposition + 11,45 m bis Heckschutz (geschätzt mit 212 mm Überstand hinter dem Container)"
+    },
+    "breite": {
+      "wert": 2.96,
+      "einheit": "m",
+      "art": "geschaetzt",
+      "quelle": "Spiegel überstehen die Kabine je 23 cm nach dem Pressefoto"
+    },
+    "hoehe": {
+      "wert": 3.851,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "1,130 m Aufsattelhöhe + 0,130 m Bauhöhe + 2,591 m Kasten"
+    },
+    "kabinenbreite": {
+      "wert": 2.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf#page=1"
+    },
+    "kabinenhoehe": {
+      "wert": 3.504,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf#page=1"
+    },
+    "radstand": {
+      "wert": 3.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf#page=1"
+    },
+    "vorderachse": {
+      "wert": 1.365,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf#page=1"
+    },
+    "sattelversatz": {
+      "wert": 0.375,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf#page=1"
+    },
+    "wendekreis": {
+      "wert": 12.7,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf#page=1"
+    },
+    "reifenbreite": {
+      "wert": 0.315,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf#page=1"
+    },
+    "aufsattelhoehe": {
+      "wert": 1.13,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.krone-trailer.com/fileadmin/media/downloads/Datenblaetter/Box_Liner/Box_Liner_SDC_27_eLTU6_DE.pdf"
+    },
+    "bauhoehe": {
+      "wert": 0.13,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.krone-trailer.com/fileadmin/media/downloads/Datenblaetter/Box_Liner/Box_Liner_SDC_27_eLTU6_DE.pdf"
+    },
+    "zapfen": {
+      "wert": 0.954,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.krone-trailer.com/fileadmin/media/downloads/Datenblaetter/Box_Liner/Box_Liner_SDC_27_eLTU6_DE.pdf"
+    },
+    "aggregatabstand": {
+      "wert": 8.115,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.krone-trailer.com/fileadmin/media/downloads/Datenblaetter/Box_Liner/Box_Liner_SDC_27_eLTU6_DE.pdf"
+    },
+    "achsabstand1": {
+      "wert": 1.41,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.krone-trailer.com/fileadmin/media/downloads/Datenblaetter/Box_Liner/Box_Liner_SDC_27_eLTU6_DE.pdf"
+    },
+    "achsabstand2": {
+      "wert": 1.31,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.krone-trailer.com/fileadmin/media/downloads/Datenblaetter/Box_Liner/Box_Liner_SDC_27_eLTU6_DE.pdf"
+    },
+    "containerlaenge": {
+      "wert": 12.192,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.hapag-lloyd.com/content/dam/website/downloads/press_and_media/publications/15211_Container_Specification_engl_Gesamt_web.pdf#page=4"
+    },
+    "containerbreite": {
+      "wert": 2.438,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.hapag-lloyd.com/content/dam/website/downloads/press_and_media/publications/15211_Container_Specification_engl_Gesamt_web.pdf#page=4"
+    },
+    "containerhoehe": {
+      "wert": 2.591,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.hapag-lloyd.com/content/dam/website/downloads/press_and_media/publications/15211_Container_Specification_engl_Gesamt_web.pdf#page=4"
+    },
+    "lenkwinkel": {
+      "wert": 48.46,
+      "einheit": "Grad",
+      "art": "abgeleitet",
+      "quelle": "Innenrad, aus 12,7 m Bordsteindurchmesser, 3,50 m Radstand, 2,04 m Spur und 315 mm Reifenbreite"
+    }
+  },
+  "silhouette": [
+    "Hohe Frontlenkerkabine",
+    "V-förmige Tagfahrlichter",
+    "Dachspoiler",
+    "Gekröpftes Skelett mit drei Achsen",
+    "Gesickter Kasten mit Doppeltür"
+  ],
+  "bauteile": [
+    {
+      "name": "Lenkung",
+      "beschreibung": "Vorderräder",
+      "beweglich": "dreht um Z",
+      "grenzen": "Innenrad laut Lenkwinkel",
+      "knoten": [
+        "lenkung_links",
+        "lenkung_rechts"
+      ]
+    },
+    {
+      "name": "Auflieger",
+      "beschreibung": "Dreiachsiges Chassis",
+      "beweglich": "dreht um Z",
+      "grenzen": "Kollisionsgrenze offen",
+      "knoten": [
+        "auflieger"
+      ]
+    },
+    {
+      "name": "Container",
+      "beschreibung": "40 Fuß mit vier Eckbeschlägen",
+      "beweglich": "abnehmbar",
+      "grenzen": "leer oder beladen",
+      "knoten": [
+        "ladung"
+      ]
+    }
+  ],
+  "pflichtpunkte": [
+    "kupplung",
+    "ladepunkt",
+    "fahrersitz",
+    "lampe_vorn_links",
+    "lampe_vorn_rechts",
+    "lampe_hinten_links",
+    "lampe_hinten_rechts"
+  ],
+  "farben": "Petrol, Anthrazit, Glas, helles Metall. Der Kasten hat eine eigene Farbe.",
+  "varianten": [
+    "20 Fuß",
+    "High Cube"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite",
+      "link": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf#page=1"
+    },
+    {
+      "blick": "front",
+      "link": "https://www.volvotrucks.com/en-en/news-stories/press-releases/2020/feb/pr-200227-fh.html"
+    },
+    {
+      "blick": "heck",
+      "link": "https://www.hapag-lloyd.com/content/dam/website/downloads/press_and_media/publications/15211_Container_Specification_engl_Gesamt_web.pdf#page=4"
+    },
+    {
+      "blick": "oben",
+      "link": "https://www.krone-trailer.com/fileadmin/media/downloads/Datenblaetter/Box_Liner/Box_Liner_SDC_27_eLTU6_DE.pdf"
+    },
+    {
+      "blick": "schraeg",
+      "link": "https://www.volvotrucks.com/en-en/news-stories/press-releases/2020/feb/pr-200227-fh.html"
+    }
+  ],
+  "fehlt": [
+    "Spiegelweite, Achsspur und genaue Aufliegerüberhänge",
+    "Hinteransicht des gekuppelten Zugs",
+    "Schleppkurve des Gespanns"
+  ],
+  "hinweis": "Wendekreis der Zugmaschine von Bordstein zu Bordstein. Die Werte der Zeichnung beziehen sich auf die gewählte Radstandvariante. Die Kombination ist eine Modellannahme."
+}

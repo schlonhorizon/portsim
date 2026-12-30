@@ -1,0 +1,112 @@
+"""Liest die tatsächlich exportierten GLB-Daten samt Hierarchie."""
+import json
+import struct
+from math import hypot, radians, tan
+import numpy as np
+from mathutils import Matrix, Quaternion, Vector
+
+BUDGET = {
+    'fahrzeug': (15000, 3000, 500, 3),
+    'geraet': (40000, 8000, 1000, 4),
+    'klein': (30000, 6000, 800, 4),
+    'gross': (80000, 15000, 2000, 5),
+}
+
+
+def pruefe(wahr, grund):
+    if not wahr:
+        raise ValueError(grund)
+
+
+def glb(datei):
+    daten = datei.read_bytes()
+    pruefe(len(daten) <= 5000000, "GLB über 5 MB")
+    magic, version, laenge, n, typ = struct.unpack_from('<4sIII4s', daten)
+    pruefe((magic, version, laenge, typ) == (b'glTF', 2, len(daten), b'JSON'), "GLB-Kopf")
+    doc = json.loads(daten[20:20+n])
+    pruefe(daten[24+n:28+n] == b'BIN\0', "BIN fehlt")
+    block = daten[28+n:]
+
+    def lesen(i):
+        a = doc['accessors'][i]
+        v = doc['bufferViews'][a['bufferView']]
+        typ = {5126:'<f4', 5125:'<u4', 5123:'<u2', 5121:'u1'}[a['componentType']]
+        dim = {'SCALAR':1, 'VEC3':3}[a['type']]
+        offset = v.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return np.frombuffer(block, typ, a['count']*dim, offset).reshape(-1, dim)
+
+    knoten, flaechen, materialien = {}, [], set()
+    dreiecke = 0
+
+    def besuch(i, welt, parent):
+        nonlocal dreiecke
+        node = doc['nodes'][i]
+        name = node['name']
+        pruefe(name not in knoten, f"Doppelter Knoten {name}")
+        x,y,z,w = node.get('rotation', [0,0,0,1])
+        lokal = Matrix.LocRotScale(Vector(node.get('translation', [0]*3)),
+                                   Quaternion((w,x,y,z)), Vector(node.get('scale', [1]*3)))
+        if 'matrix' in node:
+            lokal = Matrix(np.array(node['matrix']).reshape(4,4).T)
+        welt = welt @ lokal
+        pos = welt.translation
+        knoten[name] = dict(pos=[pos.x, -pos.z, pos.y], parent=parent, netz='mesh' in node)
+        if 'mesh' in node:
+            for prim in doc['meshes'][node['mesh']]['primitives']:
+                pruefe(prim.get('mode',4) == 4, "Dreiecke erwartet")
+                materialien.add(doc['materials'][prim['material']]['name'])
+                v = lesen(prim['attributes']['POSITION'])
+                idx = lesen(prim['indices']).ravel() if 'indices' in prim else np.arange(len(v))
+                pruefe(len(idx)%3 == 0 and idx.max() < len(v), "Ungültige Indizes")
+                dreiecke += len(idx)//3
+                p = v[idx] @ np.array(welt.to_3x3()).T + np.array(pos)
+                flaechen.append(np.stack((p[:,0], -p[:,2], p[:,1]), axis=1))
+        for kind in node.get('children', []):
+            besuch(kind, welt, name)
+
+    for i in doc['scenes'][doc['scene']]['nodes']:
+        besuch(i, Matrix.Identity(4), None)
+    v = np.concatenate(flaechen)
+    pruefe(np.isfinite(v).all(), "Ungültige Koordinaten")
+    return v, knoten, dreiecke, sorted(materialien)
+
+
+def messen(datei, brief, bau, stufe, klasse):
+    v, knoten, tris, mat = glb(datei)
+    budget = BUDGET[klasse]
+    pruefe(tris <= budget[stufe], f"{tris} Dreiecke > {budget[stufe]}")
+    pruefe(len(mat) <= budget[3], f"Zu viele Materialien {mat}")
+    pruefe("Firmenfarbe" in mat, "Farbfläche fehlt")
+    unten, oben = v.min(axis=0), v.max(axis=0)
+    pruefe(abs(unten[2]) < .001, "Boden oder Kiel versetzt")
+    masse = brief['masse']
+    for name, ist in zip(('laenge','breite','hoehe'), oben-unten):
+        soll = masse[name]['wert']
+        pruefe(abs(ist-soll) < .002, f"{name} {ist:.4f} statt {soll} ({unten}, {oben})")
+    for name in brief['pflichtpunkte']:
+        pruefe(name in knoten and name in bau.punkte, f"Fehlender Punkt {name}")
+    for name, (pos, parent) in {**bau.teile, **bau.punkte}.items():
+        pruefe(name in knoten, f"Knoten fehlt {name}")
+        eintrag = knoten[name]
+        pruefe(eintrag['parent'] == parent and np.linalg.norm(np.array(eintrag['pos'])-pos) < .001,
+               f"Drehpunkt oder Elternteil falsch {name}")
+        pruefe(eintrag['netz'] == (name in bau.netze), f"Geometrie fehlt {name}")
+        pruefe(name == 'Grund' or np.all(np.array(pos) >= unten-.002) and np.all(np.array(pos) <= oben+.002), f"Außerhalb {name}")
+    for teil in brief['bauteile']:
+        for name in teil.get('knoten', []):
+            pruefe(name in bau.teile, f"Bauteil fehlt {name}")
+    result = dict(dreiecke=tris, materialien=mat, bytes=datei.stat().st_size,
+                  masse=np.round(oben-unten, 4).tolist(), knoten=knoten)
+    if 'wendekreis' in masse:
+        achse = knoten['drehachse']['pos'][0]
+        rad = knoten['lenkung_links']['pos']
+        spur = abs(rad[1])
+        abstand = abs(rad[0]-achse)
+        radius = abstand/tan(radians(masse['lenkwinkel']['wert'])) + spur
+        pruefe(radius > 0, "Ungültiger Lenkradius")
+        result['wendekreis'] = round(2*hypot(abstand, radius+spur+masse['reifenbreite']['wert']/2),3)
+        result['lenkwinkel'] = [round(np.degrees(np.arctan(abstand/(radius+s*spur))),2) for s in (-1,1)]
+        pruefe(abs(result['wendekreis']-masse['wendekreis']['wert']) < .005, "Wendekreis")
+    if 'tiefgang' in masse:
+        pruefe(abs(knoten['wasserlinie']['pos'][2]-masse['tiefgang']['wert']) < .001, "Wasserlinie")
+    return result

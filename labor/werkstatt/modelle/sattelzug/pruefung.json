@@ -1,0 +1,710 @@
+{
+  "agent": "OpenAI Codex",
+  "blender": "4.5.9 LTS",
+  "profil": "sattelzug",
+  "verschleiss": 0.3,
+  "stufen": {
+    "nah": {
+      "dreiecke": 12196,
+      "materialien": [
+        "Firmenfarbe",
+        "Glas",
+        "Stahl"
+      ],
+      "bytes": 659724,
+      "masse": [
+        15.939,
+        2.96,
+        3.851
+      ],
+      "knoten": {
+        "Grund": {
+          "pos": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": null,
+          "netz": true
+        },
+        "auflieger": {
+          "pos": [
+            4.489999771118164,
+            -0.0,
+            1.1299999952316284
+          ],
+          "parent": "Grund",
+          "netz": true
+        },
+        "ladepunkt": {
+          "pos": [
+            9.631999969482422,
+            -0.0,
+            1.2599999904632568
+          ],
+          "parent": "auflieger",
+          "netz": false
+        },
+        "ladung": {
+          "pos": [
+            9.631999969482422,
+            -0.0,
+            1.2599999904632568
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "lampe_hinten_links": {
+          "pos": [
+            15.9399995803833,
+            0.949999988079071,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": false
+        },
+        "lampe_hinten_rechts": {
+          "pos": [
+            15.9399995803833,
+            -0.949999988079071,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": false
+        },
+        "rad_auflieger0_links": {
+          "pos": [
+            11.194999694824219,
+            1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger0_rechts": {
+          "pos": [
+            11.194999694824219,
+            -1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger1_links": {
+          "pos": [
+            12.604999542236328,
+            1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger1_rechts": {
+          "pos": [
+            12.604999542236328,
+            -1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger2_links": {
+          "pos": [
+            13.914999961853027,
+            1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger2_rechts": {
+          "pos": [
+            13.914999961853027,
+            -1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "drehachse": {
+          "pos": [
+            4.864999771118164,
+            -0.0,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "fahrersitz": {
+          "pos": [
+            0.9900000095367432,
+            0.5199999809265137,
+            1.7799999713897705
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "kupplung": {
+          "pos": [
+            4.489999771118164,
+            -0.0,
+            1.1299999952316284
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_vorn_links": {
+          "pos": [
+            0.014000000432133675,
+            0.9700000286102295,
+            0.8199999928474426
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_vorn_rechts": {
+          "pos": [
+            0.014000000432133675,
+            -0.9700000286102295,
+            0.8199999928474426
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lenkung_links": {
+          "pos": [
+            1.3650000095367432,
+            1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "rad_links": {
+          "pos": [
+            1.3650000095367432,
+            1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "lenkung_links",
+          "netz": true
+        },
+        "lenkung_rechts": {
+          "pos": [
+            1.3650000095367432,
+            -1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "rad_rechts": {
+          "pos": [
+            1.3650000095367432,
+            -1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "lenkung_rechts",
+          "netz": true
+        },
+        "rad_antrieb_links": {
+          "pos": [
+            4.864999771118164,
+            1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": true
+        },
+        "rad_antrieb_rechts": {
+          "pos": [
+            4.864999771118164,
+            -1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": true
+        },
+        "rad_zwilling_-1": {
+          "pos": [
+            4.864999771118164,
+            -0.6800000071525574,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": true
+        },
+        "rad_zwilling_1": {
+          "pos": [
+            4.864999771118164,
+            0.6800000071525574,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": true
+        }
+      },
+      "wendekreis": 12.7,
+      "lenkwinkel": [
+        48.46,
+        34.25
+      ]
+    },
+    "mittel": {
+      "dreiecke": 2312,
+      "materialien": [
+        "Firmenfarbe",
+        "Glas",
+        "Stahl"
+      ],
+      "bytes": 157676,
+      "masse": [
+        15.939,
+        2.96,
+        3.851
+      ],
+      "knoten": {
+        "Grund": {
+          "pos": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": null,
+          "netz": true
+        },
+        "auflieger": {
+          "pos": [
+            4.489999771118164,
+            -0.0,
+            1.1299999952316284
+          ],
+          "parent": "Grund",
+          "netz": true
+        },
+        "ladepunkt": {
+          "pos": [
+            9.631999969482422,
+            -0.0,
+            1.2599999904632568
+          ],
+          "parent": "auflieger",
+          "netz": false
+        },
+        "ladung": {
+          "pos": [
+            9.631999969482422,
+            -0.0,
+            1.2599999904632568
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "lampe_hinten_links": {
+          "pos": [
+            15.9399995803833,
+            0.949999988079071,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": false
+        },
+        "lampe_hinten_rechts": {
+          "pos": [
+            15.9399995803833,
+            -0.949999988079071,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": false
+        },
+        "rad_auflieger0_links": {
+          "pos": [
+            11.194999694824219,
+            1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger0_rechts": {
+          "pos": [
+            11.194999694824219,
+            -1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger1_links": {
+          "pos": [
+            12.604999542236328,
+            1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger1_rechts": {
+          "pos": [
+            12.604999542236328,
+            -1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger2_links": {
+          "pos": [
+            13.914999961853027,
+            1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger2_rechts": {
+          "pos": [
+            13.914999961853027,
+            -1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "drehachse": {
+          "pos": [
+            4.864999771118164,
+            -0.0,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "fahrersitz": {
+          "pos": [
+            0.9900000095367432,
+            0.5199999809265137,
+            1.7799999713897705
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "kupplung": {
+          "pos": [
+            4.489999771118164,
+            -0.0,
+            1.1299999952316284
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_vorn_links": {
+          "pos": [
+            0.014000000432133675,
+            0.9700000286102295,
+            0.8199999928474426
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_vorn_rechts": {
+          "pos": [
+            0.014000000432133675,
+            -0.9700000286102295,
+            0.8199999928474426
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lenkung_links": {
+          "pos": [
+            1.3650000095367432,
+            1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "rad_links": {
+          "pos": [
+            1.3650000095367432,
+            1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "lenkung_links",
+          "netz": true
+        },
+        "lenkung_rechts": {
+          "pos": [
+            1.3650000095367432,
+            -1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "rad_rechts": {
+          "pos": [
+            1.3650000095367432,
+            -1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "lenkung_rechts",
+          "netz": true
+        },
+        "rad_antrieb_links": {
+          "pos": [
+            4.864999771118164,
+            1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": true
+        },
+        "rad_antrieb_rechts": {
+          "pos": [
+            4.864999771118164,
+            -1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": true
+        }
+      },
+      "wendekreis": 12.7,
+      "lenkwinkel": [
+        48.46,
+        34.25
+      ]
+    },
+    "fern": {
+      "dreiecke": 472,
+      "materialien": [
+        "Firmenfarbe",
+        "Stahl"
+      ],
+      "bytes": 37900,
+      "masse": [
+        15.94,
+        2.96,
+        3.851
+      ],
+      "knoten": {
+        "Grund": {
+          "pos": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": null,
+          "netz": true
+        },
+        "auflieger": {
+          "pos": [
+            4.489999771118164,
+            -0.0,
+            1.1299999952316284
+          ],
+          "parent": "Grund",
+          "netz": true
+        },
+        "ladepunkt": {
+          "pos": [
+            9.631999969482422,
+            -0.0,
+            1.2599999904632568
+          ],
+          "parent": "auflieger",
+          "netz": false
+        },
+        "ladung": {
+          "pos": [
+            9.631999969482422,
+            -0.0,
+            1.2599999904632568
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "lampe_hinten_links": {
+          "pos": [
+            15.9399995803833,
+            0.949999988079071,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": false
+        },
+        "lampe_hinten_rechts": {
+          "pos": [
+            15.9399995803833,
+            -0.949999988079071,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": false
+        },
+        "rad_auflieger0_links": {
+          "pos": [
+            11.194999694824219,
+            1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger0_rechts": {
+          "pos": [
+            11.194999694824219,
+            -1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger1_links": {
+          "pos": [
+            12.604999542236328,
+            1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger1_rechts": {
+          "pos": [
+            12.604999542236328,
+            -1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger2_links": {
+          "pos": [
+            13.914999961853027,
+            1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "rad_auflieger2_rechts": {
+          "pos": [
+            13.914999961853027,
+            -1.0149999856948853,
+            0.5
+          ],
+          "parent": "auflieger",
+          "netz": true
+        },
+        "drehachse": {
+          "pos": [
+            4.864999771118164,
+            -0.0,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "fahrersitz": {
+          "pos": [
+            0.9900000095367432,
+            0.5199999809265137,
+            1.7799999713897705
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "kupplung": {
+          "pos": [
+            4.489999771118164,
+            -0.0,
+            1.1299999952316284
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_vorn_links": {
+          "pos": [
+            0.014000000432133675,
+            0.9700000286102295,
+            0.8199999928474426
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lampe_vorn_rechts": {
+          "pos": [
+            0.014000000432133675,
+            -0.9700000286102295,
+            0.8199999928474426
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "lenkung_links": {
+          "pos": [
+            1.3650000095367432,
+            1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "rad_links": {
+          "pos": [
+            1.3650000095367432,
+            1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "lenkung_links",
+          "netz": true
+        },
+        "lenkung_rechts": {
+          "pos": [
+            1.3650000095367432,
+            -1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": false
+        },
+        "rad_rechts": {
+          "pos": [
+            1.3650000095367432,
+            -1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "lenkung_rechts",
+          "netz": true
+        },
+        "rad_antrieb_links": {
+          "pos": [
+            4.864999771118164,
+            1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": true
+        },
+        "rad_antrieb_rechts": {
+          "pos": [
+            4.864999771118164,
+            -1.0199999809265137,
+            0.5299999713897705
+          ],
+          "parent": "Grund",
+          "netz": true
+        }
+      },
+      "wendekreis": 12.7,
+      "lenkwinkel": [
+        48.46,
+        34.25
+      ]
+    }
+  },
+  "sekunden": 15.76
+}
