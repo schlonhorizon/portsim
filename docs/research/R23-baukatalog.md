@@ -126,7 +126,7 @@ Gezählt: 56 einzeln, 29 Zubehör, 22 aufziehen, 11 Linie.
 | B48 | **Tank** | Lagern und vermieten. Am Tank verdient man, nicht am Umschlag | Volumen am Werkzeug: 1.000 bis 120.000 m³ (bis 84 m Durchmesser, 21 m hoch). Ausführung normal oder beheizt | Rohr; Auffangwanne und 15 m Abstand kommen mit | einzeln | M2 | 10.000 m³: 0,35 A, 120.000 m³: 4,2 A; beheizt das Dreifache | R06 §3.3, §11, §15 |
 | B49 | **Tiefkalttank** | flüssiges Erdgas, Flüssiggas, Ammoniak | nach Stoff: Erdgas 86 m Durchmesser, 180.000 m³; Flüssiggas 50.000 bis 135.000 m³; Ammoniak 15.000 bis 60.000 t | 200 m Abstand, Ammoniak 500 m | einzeln | M6 | bis 30 B | R06 §3.3, §5.5, §11 |
 | B50 | **Drucktank** | kleine Mengen Gas | Kugel 18,5 m Durchmesser für 3.300 m³ oder liegend unter Erde | Abstand | einzeln | M4 | 0,5 S | R06 §3.3 |
-| B51 | **Tank mit zweiter Wand** | braucht keine Wanne, spart über die Hälfte der Fläche | 0,4 statt 0,9 bis 1,4 ha je großem Tank | Tank | Zubehör | Skilltree, 2 | +25 % S | R06 §3.3 |
+| B51 | **Tank mit zweiter Wand** | braucht keine Wanne, spart über die Hälfte der Fläche | 0,4 statt 0,9 bis 1,4 ha je Tank mit 25.000 m³ | Tank | Zubehör | Skilltree, 2 | +25 % S | R06 §3.3 |
 | B52 | **Rohrleitung** | verbindet Anleger, Tank und Betrieb | 3 Stärken: 1.000, 4.000, 12.000 m³/h; über oder unter der Erde | Anfang und Ende | Linie | M2 | je 100 m 0,02 S, unter der Erde das Dreifache S | R06 §4, §15 |
 | B53 | **Molchleitung** | ein Rohr für mehrere Stoffe, weniger Verlust | Ausrüstung am Rohr | Rohrleitung | Zubehör | Skilltree, 1 | +30 % S | R06 §4 |
 | B54 | **Pumpenhaus** | bestimmt, wie schnell Tank und Lkw gefüllt werden | eine Größe, stellt sich mit dem ersten Tank dazu | Tank | Zubehör | automatisch | im Tank enthalten | R06 §5 |
@@ -521,7 +521,8 @@ Auswahl: Jede der fünf Ketten Container, Schüttgut, Stückgut, Flüssiggut und
 | Drohne / Drohnenbox | R18 / R23, B102 | die Drohne fliegt, die Box steht |
 | Museumsschiff | R23, B117 | fährt nicht mehr |
 | Schwebefähre | R23, B118 | hängt an ihrer Brücke |
-| Brücken und Rampen für Straßen | R22 | Straßenstücke. Nur die beweglichen Brücken B116 stehen hier |
+| Brücken und Rampen für Straßen | R22 | Straßenstücke |
+| Klappbrücke | beide, B116 | R22 §8.3 führt sie als Straßenart „später“, hier steht sie auch für die Bahn. 💬 Ein Bauwerk, eine Karte, der Weg darauf ist Straße oder Gleis |
 
 ## 11. Widersprüche und wie ich sie auflöse
 
@@ -537,7 +538,7 @@ Auswahl: Jede der fünf Ketten Container, Schüttgut, Stückgut, Flüssiggut und
 | Containerbrücke am Start (KONZEPT §5, „Kran“) oder im Skilltree | Kein Widerspruch: Am Start gibt es Hafenmobilkran und Schienendrehkran. In der Demo ist die Brücke ohne Skilltree kaufbar (DEMO.md) |
 | Skilltree „Portalkrane für das Lager“ mischt Schienen- und Reifenkran | so lassen. Der Spieler bekommt beide zusammen. Der Reifenkran steht in R18, der Schienenkran hier |
 | Zonen bekommen Gassen (BAUEN) und Lichtmasten als Grundausstattung (KONZEPT §8), aber nichts erscheint ungefragt (BAUEN) | Gassen gehören zum Lager. Lichtmasten nur mit einem Haken am Werkzeug, der sichtbar vor dem Setzen steht |
-| Leuchten an der Straße: Bauteil oder Ausstattung? | Straßenlaternen hängen an der Straße (R22 §4). B109 ist nur für Plätze und Gebäude |
+| Leuchten an der Straße: Bauteil oder Ausstattung? | Straßenlaternen sind ein Schalter an der Straße (R22 §4, §8). B109 ist nur für Plätze und Gebäude |
 | Preis einer Brücke: R14 nennt 11,5 Mio. € ohne Größe | gilt hier für die große. Kleine waren in Hull und Immingham halb so teuer [Q8b, Q8c]. Greenock widerspricht mit 12,5 Mio. £ für eine mittlere Brücke [Q8d]. Die Verhältnisse im Spiel folgen deshalb der Größe, nicht einem Jahrgang |
 
 ## 12. Fürs Spiel
@@ -606,7 +607,7 @@ Auswahl: Jede der fünf Ketten Container, Schüttgut, Stückgut, Flüssiggut und
 - **Schienendrehkran nur in einer Größe** und schon am Start.
 - **Schwimmendes LNG-Terminal** als Bauwerk gezählt.
 - **Die Ausschreibung aus Gdynia** wurde auf einer Sammelseite für Verträge gelesen, nicht beim Hafen selbst.
-- **R22 lag beim Schreiben erst als Zwischenstand vor.** Wie viele Straßenkarten dazukommen, ist offen. Neben Tor, Lkw-Parkplatz, Aufstellspuren und Aufliegerplatz ist Platz für acht.
+- **Knopf „Straßen“:** R22 §8.3 nennt für Demo und erste Version zusammen acht Straßenarten. Mit Tor, Lkw-Parkplatz, Aufstellspuren und Aufliegerplatz sind das genau zwölf Karten. Rampe und Brücke zähle ich als Betriebsart des Straßenwerkzeugs, nicht als Karte. Für Wendeplatz, Kreisverkehr und die Arten „später“ ist dann kein Platz mehr. Abhilfe: beide Einbahnstraßen auf eine Karte legen, die Zahl der Spuren am Werkzeug wählen.
 
 ### Gegenprobe
 
