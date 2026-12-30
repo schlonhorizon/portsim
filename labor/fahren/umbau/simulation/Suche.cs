@@ -389,7 +389,7 @@ public sealed class Suche(Flaeche f, Werkbank b)
         var stuecke = new List<Stueck>();
         for (int k = besterKnoten; b.Vor[k] >= 0; k = b.Vor[k]) stuecke.Add(Bewegung(a, b.Art[k]));
         stuecke.Reverse();
-        return Glaette(von, stuecke, besterSchluss);
+        return Beruhige(von, Glaette(von, stuecke, besterSchluss));
     }
 
     private void Neu(int x, int y, int r, int h, int g, int vor, int art, int rest)
@@ -644,5 +644,95 @@ public sealed class Suche(Flaeche f, Werkbank b)
         if (Fahre(ref x, ref y, ref r, ref h, schluss, int.MaxValue) == int.MaxValue || a.Zuglaenge > 0 && Math.Abs(Zahl.Diff(r, h)) > Schief) return alt;
         neu.AddRange(schluss);
         return neu.Count == 0 ? alt : neu;
+    }
+
+    /// <summary>
+    /// Nimmt die Knicke heraus, die an den Nahtstellen des Glättens bleiben: Von der Mitte einer Geraden zur Mitte einer späteren Geraden führt eine einzige weite Kurve,
+    /// wenn dort Platz ist und der Weg kaum länger wird. Jede Lenkbewegung zählt, eine kleine und enge doppelt.
+    /// </summary>
+    private List<Stueck> Beruhige(in Lage von, List<Stueck> alt)
+    {
+        var a = _a;
+        // Knoten: Anfang, Mitten der Geraden, Ende
+        var s = new List<Stueck>();
+        var knoten = new List<int> { 0 };
+        foreach (var st in alt)
+        {
+            if (st.Drehung != 0 || st.Zurueck || st.Laenge < 2000) { s.Add(st); if (st.Zurueck) knoten.Add(-s.Count); continue; }
+            s.Add(st with { Laenge = st.Laenge / 2 });
+            knoten.Add(s.Count);
+            s.Add(st with { Laenge = st.Laenge - st.Laenge / 2 });
+        }
+        knoten.Add(s.Count);
+        var lage = new (int X, int Y, int R)[s.Count + 1];
+        lage[0] = (von.X, von.Y, von.Richtung);
+        for (int i = 0; i < s.Count; i++) lage[i + 1] = Vorn(lage[i].X, lage[i].Y, lage[i].R, s[i]);
+        var neu = new List<Stueck>();
+        var (versuch, beste) = (b.Versuch, new List<Stueck>());
+        int h = von.Hinten;
+        for (int k = 0; k < knoten.Count - 1;)
+        {
+            int ab = knoten[k];
+            if (ab < 0) { k++; continue; }
+            var (x, y, r) = lage[ab];
+            int weiter = -1, nachH = h;
+            for (int j = Math.Min(knoten.Count - 1, k + 7); j > k && weiter < 0; j--)
+            {
+                int bis = knoten[j];
+                bool rueckwaerts = bis < 0;
+                for (int q = k; q <= j; q++) rueckwaerts |= knoten[q] < 0;
+                if (rueckwaerts) continue;
+                int laenge = 0, unruhe = Unruhe(s, ab, bis);
+                for (int q = ab; q < bis; q++) laenge += s[q].Laenge;
+                int xx = x, yy = y, rr = r, hh = h, bisher = Fahre(ref xx, ref yy, ref rr, ref hh, s.GetRange(ab, bis - ab), int.MaxValue);
+                if (bisher == int.MaxValue) continue;
+                int ziel = bisher + unruhe;
+                if (j == k + 1 && unruhe == 0) break;
+                for (int mal = 12; mal >= 1; mal = mal > 3 ? mal / 2 : mal - 1)
+                    for (int wort = 0; wort < 4; wort++)
+                    {
+                        if (!Kurve(x, y, r, lage[bis].X, lage[bis].Y, lage[bis].R, a.Weit * mal, wort, versuch)) continue;
+                        int lang = 0;
+                        foreach (var st in versuch) lang += st.Laenge;
+                        if (lang > laenge + laenge / 50 + 500) continue;
+                        int u = Unruhe(versuch, 0, versuch.Count);
+                        if (u >= ziel) continue;
+                        (xx, yy, rr, hh) = (x, y, r, h);
+                        int kosten = Fahre(ref xx, ref yy, ref rr, ref hh, versuch, ziel - u);
+                        if (kosten == int.MaxValue || a.Zuglaenge > 0 && Math.Abs(Zahl.Diff(rr, hh)) > (bis == s.Count ? Schief : 2000)) continue;
+                        ziel = kosten + u;
+                        (weiter, nachH) = (j, hh);
+                        beste.Clear();
+                        beste.AddRange(versuch);
+                    }
+            }
+            if (weiter > 0)
+            {
+                neu.AddRange(beste);
+                (k, h) = (weiter, nachH);
+                continue;
+            }
+            int e = k + 1;
+            while (knoten[e] < 0) e++;
+            for (int q = ab; q < knoten[e]; q++)
+            {
+                (x, y, r, h) = Weiter(a, x, y, r, h, s[q]);
+                neu.Add(s[q]);
+            }
+            k = e;
+        }
+        // Geraden wieder zusammenlegen
+        for (int i = neu.Count - 1; i > 0; i--)
+            if (neu[i].Drehung == 0 && neu[i - 1].Drehung == 0 && neu[i].Zurueck == neu[i - 1].Zurueck) { neu[i - 1] = neu[i - 1] with { Laenge = neu[i - 1].Laenge + neu[i].Laenge }; neu.RemoveAt(i); }
+        // Der Anhänger läuft jetzt anders nach. Passt es irgendwo nicht mehr, bleibt der alte Weg.
+        var (px, py, pr, ph) = (von.X, von.Y, von.Richtung, von.Hinten);
+        return Fahre(ref px, ref py, ref pr, ref ph, neu, int.MaxValue) == int.MaxValue || a.Zuglaenge > 0 && Math.Abs(Zahl.Diff(pr, ph)) > Schief ? alt : neu;
+
+        static int Unruhe(List<Stueck> s, int ab, int bis)
+        {
+            int u = 0;
+            for (int i = ab; i < bis; i++) if (s[i].Drehung != 0) u += Math.Abs(s[i].Drehung) < 2200 && s[i].Laenge < 5000 ? 3000 : 1500;
+            return u;
+        }
     }
 }

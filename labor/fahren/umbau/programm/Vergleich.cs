@@ -83,7 +83,7 @@ internal static class Vergleich
         return d;
     }
 
-    /// <summary>Wie ruhig ein Weg ist. Ein Knick ist eine kleine Lenkbewegung unter 12 Grad, die mitten in der Fahrt steht: davor und danach geht es vorwärts weiter.</summary>
+    /// <summary>Wie ruhig ein Weg ist. Ein Knick ist eine kleine, schnelle Lenkbewegung mitten in der Fahrt: unter 12 Grad auf unter 6 m.</summary>
     private sealed class Mass
     {
         public long Laenge, Wege, Knicke, Schlenker, Drehung, Kurven, Zurueck;
@@ -107,7 +107,7 @@ internal static class Vergleich
                 if (s[i].D == 0) continue;
                 Kurven++;
                 Drehung += Math.Abs(s[i].D);
-                if (Math.Abs(s[i].D) < 12 * 65536 / 360 && i > 0 && i < s.Count - 1) Knicke++;
+                if (Math.Abs(s[i].D) < 12 * 65536 / 360 && s[i].L < 6000 && i > 0 && i < s.Count - 1) Knicke++;
                 // Schlenker: gleich wieder in die andere Richtung
                 if (letzte != 0 && Math.Sign(letzte) != Math.Sign(s[i].D) && Math.Min(Math.Abs(letzte), Math.Abs(s[i].D)) < 20 * 65536 / 360) Schlenker++;
                 letzte = s[i].D;
