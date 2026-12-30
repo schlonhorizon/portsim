@@ -1,8 +1,8 @@
 # R21 Baumodus: Wie sich Bauen gut anfühlt
 
-**Etappe 1 von 2** · Stand 2026-12-30 · Bearbeitet von Claude · Auftrag: [AUFTRAEGE.md](AUFTRAEGE.md), Regeln: [README](README.md)
+**Etappe 2 von 2, vollständig** · Stand 2026-12-30 · Bearbeitet von Claude · Auftrag: [AUFTRAEGE.md](AUFTRAEGE.md), Regeln: [README](README.md)
 
-Diese Etappe enthält, was das Baulabor zuerst braucht: das Urteil zu den neun Grundregeln, fehlende Regeln, Flächen mit Innenleben und Startwerte zum Programmieren. Vergleich je Spiel, Uferkante, Baumenü und Prüfliste folgen in Etappe 2.
+**Zum Bauen zuerst lesen:** Abschnitt 2 (die neun Regeln), 3 (fehlende Regeln), 4 (Lager und andere Flächen), 5 (Startwerte) und 10 (Uferkante). **Zum Abnehmen:** Abschnitt 13. Die Abschnitte 2 bis 5 standen schon in Etappe 1 und haben ihre Nummern behalten.
 
 **Lesehilfe**
 
@@ -17,10 +17,11 @@ Diese Etappe enthält, was das Baulabor zuerst braucht: das Urteil zu den neun G
 - **Die neun Grundregeln halten im Kern.** Vier sind bestätigt (2, 4, 5, 7), fünf brauchen eine genauere Fassung (1, 3, 6, 8, 9). Verworfen ist keine.
 - **Der wichtigste Zusatz ist Besitz.** Jedes sichtbare Teil gehört genau einem Bauwerk. Wo das in anderen Spielen unklar ist, entstehen Mods zum Aufräumen und Fehler, die Änderungen des Spielers überschreiben [Q2, Q6].
 - **„Verbunden wird, worauf der Spieler zeigt“ ist die am besten belegte Regel.** Factorio hat seine Strommasten genau darauf umgestellt: Gezogen wird zum letzten eigenen Mast, egal welche anderen in der Nähe stehen [Q3].
-- **Ablehnen in drei Stufen statt ja oder nein.** Satisfactory trennt seit 2021 zwischen „überlappt, aber erlaubt“ und „geht nicht“ und zeigt beides in eigener Farbe [Q8, Q9].
-- **Abreißen und Rückgängig sind zwei verschiedene Dinge.** Rückgängig stellt genau her, was vorher war. Abreißen kann das nicht versprechen, sobald nebenan weitergebaut wurde.
-- **Abreißen muss immer gehen.** In Cities: Skylines 2 ließen sich Gebäude zeitweise nicht entfernen, weil die übrig gebliebenen sich dann leicht überlappt hätten [Q2]. Diese Regel fehlt in BAUEN.
-- **Aufgezogene Flächen brauchen eine feste Ausrichtung.** Der Inhalt richtet sich nach der zuerst gezogenen Kante und springt beim Ziehen nicht um. Lange Reihen entlang der langen Seite bringen am meisten [Q16].
+- **Ablehnen in drei Stufen statt ja oder nein:** frei, mit Hinweis, unmöglich. Satisfactory macht es seit 2021 ähnlich [Q8, Q9].
+- **Abreißen muss immer gehen, Rückgängig muss genau sein.** Das sind zwei Regeln. In den meisten verglichenen Aufbauspielen war kein Rückgängig zu finden, Factorio ist das Vorbild (Abschnitt 6).
+- **Aufgezogene Flächen brauchen eine feste Ausrichtung.** Reihen laufen entlang der zuerst gezogenen Kante und springen nie um. Lange Reihen entlang der langen Seite bringen am meisten [Q16].
+- **Der Sand an der Kaimauer kommt vom groben Gelände.** Zwischen zwei Höhenpunkten entsteht eine Schräge von bis zu 10 m. Feinere Punkte helfen nur halb, das Gelände muss an der Mauer zerschnitten werden (Abschnitt 10).
+- **Größen gehören ans Werkzeug, nicht ins Menü.** So bleibt das Baumenü klein, auch mit vielen Containerbrücken (Abschnitt 11).
 
 ## 2. Die neun Grundregeln geprüft
 
@@ -41,7 +42,7 @@ Diese Etappe enthält, was das Baulabor zuerst braucht: das Urteil zu den neun G
 | | |
 |---|---|
 | **Beispiel** | Cities: Skylines 2 zeigt seit Version 1.7 (2026-12-02) die Zeichen beim Setzen und Abreißen nur noch an Gebäuden, die der Eingriff wirklich betrifft [Q2]. Transport Fever 3 färbt betroffene Gebäude vor dem Klick gelb und rechnet ihren Abriss in den Preis [Q4, Q5] |
-| **Gegenbeispiel** | Transport Fever 3 reißt Stadthäuser von selbst ab, wenn eine verbreiterte Straße nicht mehr passt [Q5]. Spieler zu Planet Zoo: Beim Austauschen eines Trafos an einem Weg verformte sich der Weg stark und ließ sich nicht mehr in die alte Form bringen [Q20]. Genau das ist Leon passiert |
+| **Gegenbeispiel** | Transport Fever 3 reißt Stadthäuser von selbst ab, wenn eine verbreiterte Straße nicht mehr passt [Q5]. Spieler zu Planet Zoo: Beim Austauschen eines Trafos an einem Weg verformte sich der Weg stark und ließ sich nicht mehr in die alte Form bringen [Q20]. Das ähnelt Leons Fall |
 | **Warum geändert** | Ganz ohne Folgen geht es nicht. Wer eine Straße an eine andere anschließt, verändert deren Rand. Ohne aufgezählte Ausnahmen entscheidet jeder Programmierer neu, was noch „direkt“ ist |
 
 💬 **Neue Fassung:** Ein Eingriff ändert das neue Bauwerk und höchstens diese Nachbarn, jeweils vor dem Klick markiert:
@@ -128,7 +129,7 @@ Die Liste „unmöglich“ steht an einer Stelle im Code und wird nur mit Leon e
 
 | | |
 |---|---|
-| **Beispiel** | Transport Fever 3 zeigt Linien für 45 und 90 Grad nur, wenn man ein vorhandenes Stück verlängert. Bewegt man die Maus weiter, ist jeder Winkel möglich [Q15]. AutoCAD zeigt eine Hilfslinie erst, wenn der Zeiger über ihren Verlauf fährt, und merkt sich dafür höchstens sieben Punkte [Q28] |
+| **Beispiel** | Transport Fever 3 zeigt bei Straßen Linien für 45 und 90 Grad nur, wenn man ein vorhandenes Stück verlängert. Bewegt man die Maus weiter, ist jeder Winkel möglich [Q15]. AutoCAD zeigt eine Hilfslinie erst, wenn der Zeiger über ihren Verlauf fährt, und merkt sich dafür höchstens sieben Punkte [Q28] |
 | **Gegenbeispiel** | Cities: Skylines 2 hat Hilfslinien ab Werk an. Das Wiki sagt selbst, sie störten beim Bauen im Raster oft [Q1]. Spieler raten, sie ganz auszuschalten und nur für Kurven zu nutzen. Einer schaltet das Einrasten zwischen erstem und zweitem Klick um [Q27] |
 | **Warum geändert** | „Je Richtung“ ist nicht zählbar, denn bei schrägen Kaimauern gibt es beliebig viele Richtungen. Und das Hin- und Herspringen zwischen zwei Linien regelt die Fassung in BAUEN nicht |
 
@@ -139,7 +140,7 @@ Die Liste „unmöglich“ steht an einer Stelle im Code und wird nur mit Leon e
 | | |
 |---|---|
 | **Beispiel** | Factorio nennt als Grundsatz, dass Rückgängig *alles* zurücknimmt, was die Handlung getan hat, auch Drähte, Drehungen und überschriebene Einstellungen. Beim Drücken steht kurz da, was zurückgenommen wurde. Liegt die Handlung länger zurück, fragt das Spiel nach und zeigt eine Vorschau [Q29] |
-| **Gegenbeispiel** | In den Patchnotizen zu Cities: Skylines 2 von Version 1.0 bis 1.7 kommt „undo“ nicht vor [Q2], Spieler vermissen es seit dem ersten Tag [Q30]. Transport Fever 3 zeigt laut einem Ratgeber ebenfalls keine Taste dafür. Ersatz: Wer binnen 60 Sekunden Spielzeit abreißt, bekommt 75 % zurück [Q25], eine Quelle |
+| **Gegenbeispiel** | In den Patchnotizen zu Cities: Skylines 2 von Version 1.0 bis 1.7 kommt „undo“ nicht vor [Q2], Spieler vermissen es seit dem ersten Tag [Q30]. Transport Fever 3 zeigt laut einem Ratgeber ebenfalls keine Taste dafür. Ersatz: Wer binnen 60 Sekunden Spielzeit abreißt, bekommt 75 % des aktuellen Preises zurück [Q25], eine Quelle |
 | **Warum geändert** | Beim Abreißen stellt Transport Fever 3 das Gelände „so weit wie möglich“ wieder her [Q5]. Mehr geht nicht, wenn inzwischen ein Nachbar dieselbe Böschung benutzt. BAUEN verspricht hier zu viel |
 
 💬 **Neue Fassung, zwei Regeln:**
@@ -155,7 +156,7 @@ Die Liste „unmöglich“ steht an einer Stelle im Code und wird nur mit Leon e
 |---|---|---|
 | 10 | **Jedes Teil hat genau einen Besitzer,** und der ändert es nie hinter dem Rücken des Spielers | Bekannter Fehler in Cities: Skylines 2, Version 1.7: Steigt ein Gebäude auf, sind alle Änderungen des Spielers an seinen Belägen weg [Q2] |
 | 11 | **Abreißen geht immer.** Es scheitert nie daran, dass der Rest danach nicht mehr passt | Cities: Skylines 2, behoben in 1.6.2f1 [Q2] |
-| 12 | **Anschluss ist sichtbar, vor und nach dem Bauen.** Auch „kein Anschluss“ | Anno 117 zeigt die Verbindung zwischen Straße und Gebäude mit einem eigenen blauen Stück [Q32]. Gegenbeispiel Planet Zoo 2, siehe Regel 5 |
+| 12 | **Anschluss ist sichtbar, vor und nach dem Bauen.** Auch „kein Anschluss“ | Anno 117 zeigt die Verbindung zwischen Straße und Gebäude mit einem eigenen Stück [Q32]. Gegenbeispiel Planet Zoo 2, siehe Regel 5 |
 | 13 | **Ändern statt neu bauen.** Ecken ziehen, Typ tauschen, verschieben. Name, Einstellungen und Inhalt bleiben | Transport Fever 3 behält beim Tausch des Straßentyps Busspuren und Tramgleise [Q15]. Factorio behält beim Aufwerten den Inhalt von Kisten [Q33]. Gegenbeispiel: In Transport Fever 3 müssen Häfen für manche Änderung neu gebaut werden ([R04](R04-vergleichsspiele.md), Abschnitt 10) |
 | 14 | **Rechtsklick oder Esc geht genau einen Schritt zurück,** nicht gleich ganz hinaus | Cities: Skylines 2 bricht mit der rechten Taste den jeweiligen Schritt ab [Q34] |
 | 15 | **Das Werkzeug bleibt in der Hand** und merkt sich die letzten Einstellungen, auch nach einem Wechsel. Pipette: Taste über einem Bauwerk nimmt dessen Art und Einstellungen auf | Satisfactory kopiert mit der mittleren Maustaste ein Gebäude samt Einstellungen [Q7]. Spieler zu Cities: Skylines 2: ärgerlich, dass sich Optionen zwischen Straßen ändern [Q27] |
@@ -187,11 +188,11 @@ Die Liste „unmöglich“ steht an einer Stelle im Code und wird nur mit Leon e
 
 ### Wie Gassen am besten liegen
 
-Eine Studie an der Universität Oxford hat das für Parkhäuser mit unregelmäßigem Grundriss untersucht [Q16]:
+Eine Studiengruppe mit dem Ingenieurbüro Arup hat das 2013 für Parkplätze mit unregelmäßigem Grundriss untersucht [Q16]:
 
 - Senkrecht zur Fahrgasse parken, in **langen** Gassen, ist am dichtesten.
 - Rechteck von 96 × 48 m, Gassen 6 m: Gassen entlang der langen Seite ergeben 211 Plätze, entlang der kurzen 195, also rund 8 % weniger (Ableitung).
-- In einem Grundriss mit abgeschnittener Ecke lag das beste von vier Netzen rund 15 % über dem schlechtesten.
+- In einem Grundriss, dem zwei Ecken fehlen, lag das beste von vier Netzen rund 15 % über dem schlechtesten.
 - Gassen ohne Umfahrung (Sackgassen) bringen 5 bis 10 % mehr Plätze, dafür schlechteren Verkehr.
 - Die Autoren bezweifeln, dass ein einfaches Verfahren den Blick eines Architekten schlägt. Für ein Spiel ist das eine gute Nachricht: Der Spieler soll die Richtung wählen, nicht der Rechner.
 
@@ -229,11 +230,346 @@ Das sind Autos und keine Container. Übertragbar ist die Richtung des Ergebnisse
 | Rückgängig | mindestens 50 Schritte je Spieler | Ein anderes Parkspiel begrenzt auf 30 [Q44]. Factorio fragt nach, wenn die Handlung einige Minuten her ist [Q29] |
 | Rechenzeit der Vorschau | unter 8 ms je Bild, sonst halbe Genauigkeit nur beim Zeichnen, nie beim Ergebnis | bei 60 Bildern je Sekunde sind es knapp 17 ms je Bild (Ableitung) |
 
-## 6. Etappe 2
+## 6. Ablauf je Spiel
 
-Folgt in dieser Datei: Ablauf je Spiel von der Auswahl bis Rückgängig, Verhalten der Nachbarn, Hilfslinien im Vergleich, Bauwerke an der Uferkante, Baumenü, Hafenspiele, Prüfliste für die Beurteilung an Bildern, Nicht gefunden mit Gegenprobe.
+„nicht gefunden“ heißt: in den gelesenen Quellen steht nichts dazu. Klicks zählen vom gewählten Werkzeug bis zum fertigen Bauwerk.
 
-## 7. Quellen
+### Auswählen, einrasten, drehen, setzen
+
+| Spiel | Auswählen | Einrasten | Drehen | Setzen, Klicks |
+|---|---|---|---|---|
+| **Cities: Skylines 2** | Leiste unten, dann Karten. Suche erst per Mod [Q61] | sieben Schalter, ab Werk alle an [Q1] | nicht gefunden | gerade Straße 2, einfache Kurve 3, doppelte Kurve 4 [Q1] |
+| **Cities: Skylines 1** | nicht gefunden | Winkel und Länge in Zahlen erst per Mod, dort 5-Grad-Schritte und Hilfslinien nur auf Tastendruck [Q67] | nicht gefunden | nicht gefunden |
+| **Anno 1800** | Taste B öffnet das Menü. Eigene Tasten für Straße, Wohnhaus und Lagerhaus [Q45] | Raster | Komma und Punkt [Q45] | Blaupause mit V, kostenlos und später auf einmal gebaut [Q45, Q62] |
+| **Anno 117** | Taste C kopiert [Q47] | Raster mit Vierteln, rastet an naher Straße und dreht sich dorthin [Q32] | Komma und Punkt, 45 Grad inklusive [Q46] | Straßen beginnen immer schräg und enden gerade, weil Raten unzuverlässig war [Q32] |
+| **Planet Zoo** | Verdoppeln mit Strg+D, mehrere Teile auswählen [Q48] | Winkel, Oberfläche und Raster einzeln schaltbar [Q48] | Z um 90 Grad, X für freies Drehen [Q48] | nicht gefunden |
+| **Planet Zoo 2, Wege** | vier Arten: Linie, Kurve, Zeichnen, Stempel [Q71] | Winkel in 11,25 oder 90 Grad [Q71] | | Punkte bleiben nach dem Bauen ziehbar [Q71] |
+| **Planet Coaster 2** | Verdoppeln mit Strg+D [Q49] | Winkel, per Schalter [Q49] | Z [Q49] | Wege: Linie, Raster, freies Zeichnen [Q49] |
+| **Transport Fever 2** | nicht gefunden | C schaltet es aus [Q50] | nicht gefunden | nicht gefunden |
+| **Transport Fever 3** | Menü mit Vorgaben für Länge und Gleise [Q4] | an Gleis, Straße und Küste. Umschalt verkleinert den Bereich [Q4, Q15] | Tasten M und N, mit Umschalt feiner. Umschalt und Ziehen dreht frei [Q4] | Straße 2. Auf Wunsch Entwurf, der bis zur Bestätigung verschiebbar bleibt [Q15] |
+| **Workers & Resources** | nicht gefunden | Raster mit F1 [Q35] | R oder Mausrad, Strg für feinere Schritte. Spieler nennen 3 Grad oder rund 128 Stufen je Umdrehung [Q35] | nicht gefunden |
+| **Factorio** | Kopieren, Ausschneiden, Einfügen [Q33] | Raster | R [Q29] | 1. Ziehen setzt Reihen [Q3] |
+| **Satisfactory** | Q für das Menü, Leertaste zum Suchen, mittlere Maustaste nimmt ein gebautes Teil auf [Q53] | Strg zeigt Hilfslinien [Q7, Q53] | Mausrad, 45 oder 90 Grad, mit Strg 10 Grad [Q7] | 1. Ziehen setzt bis zu zehn auf einmal [Q7] |
+| **Manor Lords** | nicht gefunden | nicht gefunden | bei Grundstücken nach dem Setzen der Ecken [Q38] | Grundstücke 4 Punkte plus Bestätigung [Q38] |
+| **Two Point Museum** | nicht gefunden | Raster, Tab schaltet auf frei [Q51] | Z und X [Q51] | nicht gefunden |
+
+### An der Maus, ändern, verschieben, abreißen, rückgängig
+
+| Spiel | An der Maus und in der Vorschau | Ändern | Verschieben | Abreißen | Rückgängig |
+|---|---|---|---|---|---|
+| **Cities: Skylines 2** | Länge an der Straße, Preis an der Maus, Zeichen an betroffenen Gebäuden [Q2] | über die Straße fahren ersetzt den Typ [Q1] | ja. An dieselbe Stelle seit 1.2.5f1 kostenlos [Q2] | Bagger, seit 1.1.5f1 auch für Nebengebäude [Q2] | nicht gefunden, Spieler vermissen es [Q30] |
+| **Cities: Skylines 1** | Zahlen per Mod [Q67] | per Mod | Mod „Move It“ mit über 26.000 Bewertungen (R04, Abschnitt 10) | nicht gefunden | per Mod [Q67] |
+| **Anno 1800** | nicht gefunden | U wertet auf, Umschalt+U alles [Q45] | M, auch mehrere zugleich [Q45, Q62] | D [Q45] | nicht gefunden |
+| **Anno 117** | Verbindung zur Straße als eigenes Stück [Q32] | nicht gefunden | G, kostenlos [Q46, Q47] | X [Q47] | nicht gefunden |
+| **Planet Zoo** | nicht gefunden | in der Gruppe [Q48] | M grob, X genau [Q48] | Entf [Q48] | **Strg+Z und Strg+Y** [Q48] |
+| **Planet Coaster 2** | nicht gefunden | Teilstücke von Wegen löschbar [Q49] | M und X [Q49] | Entf [Q49] | **Strg+Z und Strg+Y** [Q49] |
+| **Transport Fever 3** | Preis samt Abriss, Einzugsgebiet, gelbe Gebäude [Q4]. Beim Bagger Erstattung und Warnung [Q25] | Umbaumodus mit Modulen [Q4] | nicht gefunden | Rückfrage bei Stationen und Depots, Ziehen räumt Flächen ohne Rückfrage [Q5] | keine Taste gefunden [Q25] |
+| **Workers & Resources** | nicht gefunden | Spieler: Ausbau einer Straße lässt sich nach Beginn nicht zurücknehmen [Q69] | nicht gefunden | mit eigenem Abrissbüro und Arbeitern [Q69] | nicht gefunden |
+| **Factorio** | Vorschau ändert sich mit den Werten [Q17] | Drüberbauen wertet auf, Inhalt bleibt [Q33] | ausschneiden und einfügen [Q33] | auch als Fläche | **ja, mit Wiederherstellen und Anzeige** [Q29] |
+| **Satisfactory** | drei Farben: frei, Hinweis, unmöglich [Q7] | Umwandeln am Ort über Varianten | nur vor dem Setzen: festhalten, dann in 1 m oder 0,5 m rücken [Q7] | eine Sekunde halten, volle Erstattung, bis 50 auf einmal [Q7] | nicht gefunden |
+| **Manor Lords** | Zeichen für Hof und Anbau [Q38] | nicht gefunden | nicht für alle, Grundstücke gar nicht [Q54] | laut Ratgebern volle Erstattung [Q54] | nicht gefunden |
+| **Two Point Museum** | nicht gefunden | nicht gefunden | Fachpresse, 2024: Wände in der Gruppe verschieben ging nicht [Q70] | Spieler löschten beim Klick auf eine Tür das ganze Museum. Danach kam eine doppelte Rückfrage [Q52] | Spieler wünschen es [Q52] |
+
+**Was auffällt**
+
+- **Für die meisten Aufbauspiele war kein Rückgängig zu finden.** Ersatz sind Mods, Erstattungen und Rückfragen. Vorbilder sind Factorio und Planet Zoo.
+- **Two Point Museum zeigt, warum Besitz sichtbar sein muss.** Wer auf die Tür klickte, traf das Gebäude. Das Studio behob zweierlei: Türen wählen nicht mehr das Gebäude aus, und der Verkauf fragt zweimal nach [Q52]. Für PORTSIM reicht: deutlich hervorheben, was getroffen wird, und Rückgängig.
+- **Verschieben kostet in Anno 117 nichts** [Q46]. Das lädt zum Verbessern ein.
+- **Tasten nicht doppelt belegen.** Spieler zu Workers & Resources: Der Rechtsklick ebnete das Gelände ein und brach zugleich ab [Q35a].
+
+💬 **Ablauf für PORTSIM:**
+
+| Schritt | Verhalten |
+|---|---|
+| Auswählen | Knopf unten, Karte. Oder Pipette über einem vorhandenen Bauwerk |
+| Vorschau | hängt sofort am Zeiger, auch vor dem ersten Klick |
+| Einrasten | an, Taste gedrückt halten setzt es aus |
+| Drehen | übernimmt die Kante, an der es einrastet. Sonst Taste in 15-Grad-Schritten, mit Umschalt 1 Grad |
+| Setzen | Kran, Tor, Gebäude 1 Klick. Straße und Kaimauer 2, weitere Ecken je 1. Fläche 3 |
+| Danach | Werkzeug bleibt mit denselben Einstellungen. Rechtsklick legt es weg |
+| Ändern | Klick wählt aus. Ecken und Kanten werden ziehbar, das Fenster zeigt Art und Größe |
+| Verschieben | Taste, dann läuft alles wie beim Setzen. Rechtsklick stellt es zurück an den alten Platz |
+| Abreißen | Entf bei Auswahl oder Abrisswerkzeug. Vorher rot, was verschwindet |
+| Rückgängig | Strg+Z und Strg+Y, mit kurzer Zeile: „Rückgängig: Lager 2 verschoben“ |
+
+## 7. Nachbarn und Besitz
+
+| Was entsteht mit | Gehört wem | Einzeln entfernbar? | Quelle |
+|---|---|---|---|
+| Module einer Station (Transport Fever 3) | der Station | ja, aber nur im Umbaumodus | [Q4] |
+| Nebengebäude (Cities: Skylines 2) | dem Hauptgebäude | seit 1.1.5f1 | [Q2] |
+| Zäune, Bäume, Beläge am Gebäude (Cities: Skylines 2) | dem Gebäude | nur per Mod, manches wächst nach | [Q6] |
+| Trampelpfade (Foundation) | niemandem | nein, verschwinden bei Nichtgebrauch langsam | [Q11] |
+| Drähte zwischen Masten (Factorio) | beiden Masten, gespeichert | ja, und Rückgängig stellt sie her | [Q3, Q29] |
+
+**Was sich bei Nachbarn ändert**
+
+- *Üblich:* die getroffene Straße wird geteilt, Gelände passt sich an, Bäume weichen.
+- *Umstritten:* Häuser verschwinden beim Verbreitern [Q5]. Es ist vertretbar, weil sie in diesen Spielen nicht dem Spieler gehören (Ableitung).
+- *In keiner Quelle als gewollt beschrieben:* dass ein eigenes Bauwerk des Spielers anderswo auf der Karte seine Form ändert. Wo so etwas vorkam, steht es als Fehler in den Patchnotizen, etwa die zurückgesetzten Beläge [Q2].
+
+💬 **Für den Code:** Jedes erzeugte Teil trägt die Nummer seines Besitzers. Die Prüfung aus BAUEN, Abschnitt 8 vergleicht dann nicht nur Bauwerke, sondern findet auch Teile ohne Besitzer. Erlaubt sind null.
+
+## 8. Ablehnen oder bauen lassen?
+
+| Spiel | Weg | Wirkung |
+|---|---|---|
+| Satisfactory | Überschneidung von Deko und Bändern erlaubt, mit Hinweis | mehr Freiheit war das erklärte Ziel [Q8] |
+| Factorio | Spieler wählt selbst, wie stark gebaut wird [Q13] | Hindernisse werden sichtbar zum Abriss vorgemerkt |
+| Cities: Skylines 2 | viele Regeln beim Setzen, fehlender Anschluss wird danach als Zeichen gezeigt [Q63] | Bei „Overlapping items“ rät das Wiki nur, die Lage anzupassen [Q63]. Die Mod „Anarchy“ schaltet 18 Prüfungen ab [Q23] |
+| Workers & Resources | lehnt Steigungen ab | Spieler umgehen es mit vielen kurzen Stücken [Q22] |
+| Two Point Museum | Gebäude ließ sich nicht fertigstellen, solange ein Gegenstand ungültig war | War zeitweise fehlerhaft, der Grund konnte herumliegender Müll sein [Q52] |
+
+**Muster:** Körperliche Unmöglichkeit lehnen alle ab. Fehlenden Anschluss zeigen die meisten erst danach. Ärger entsteht dazwischen, wenn ein Spiel etwas ablehnt, das der Spieler als möglich ansieht, und den Grund nicht nennt.
+
+💬 **Prüffrage für jede neue Ablehnung:** Könnte der Spieler die Stelle anschauen und selbst sehen, dass es nicht geht? Wenn nein, wird daraus ein Hinweis.
+
+| Leons Fälle | Stufe |
+|---|---|
+| Zwei Krane dichter, als Schiffe nebeneinander liegen können | mit Hinweis |
+| Kran überschneidet Kran | unmöglich |
+| Kreuzung dicht an der nächsten | frei, die Form passt sich an (R22) |
+| Lager ohne Straße | mit Hinweis |
+| Lager überdeckt eine Straße | unmöglich, Straße umrandet |
+| Kaimauer an Land ohne Wasser davor | mit Hinweis: „Hier kommt kein Schiff hin.“ Wer später baggert, hat sie schon |
+| Mauer zu flach für das Schiff | mit Hinweis |
+
+## 9. Hilfslinien im Vergleich
+
+| Spiel oder Programm | Wie viele, wann | Abschalten |
+|---|---|---|
+| Cities: Skylines 2 | ein Schalter für Hilfslinien unter sieben, ab Werk an. Eine Höchstzahl ist nicht genannt [Q1] | je Art einzeln |
+| Transport Fever 3 | 45 und 90 Grad, nur beim Verlängern einer Straße [Q15] | Umschalt |
+| Satisfactory | nur solange Strg gedrückt ist [Q53] | loslassen |
+| Precision Engineering, Mod | nur solange Alt gedrückt ist [Q67] | loslassen |
+| AutoCAD | nur beim Überfahren, bis sieben Bezugspunkte [Q28] | je Art |
+
+- **Ab wann stören sie?** Eine gemessene Zahl gibt es nicht. Die Klagen richten sich gegen drei Dinge: Der Fang zieht an die falsche Stelle, kleinste Abweichungen bleiben unbemerkt, und das Umschalten kostet Handgriffe [Q27, Q68].
+- **Unsichtbar schief ist schlimmer als frei schief.** Spieler zu Cities: Skylines 2: Das Raster war minimal verschoben, obwohl 90 Grad angezeigt wurden [Q68]. 💬 Deshalb: Eingerastet ist genau eingerastet, und die Anzeige sagt nur dann „90°“, wenn es stimmt. Sonst „89,6°“.
+- **Forschung:** Einrasten verhindert, etwas knapp neben die Linie zu setzen, deshalb braucht es einen Weg, es auszuschalten [Q72].
+
+💬 **Leons Wunsch „bis zur Flucht mit dem Anfang“:**
+
+```text
+   Anfang o------------------+
+          :                  |
+          :                  |   Straße läuft zurück
+          :                  |
+          o- - - - - - - - - +
+          ^ Punkt rastet ein, gestrichelt nur diese eine Linie
+            an der Maus: „62 m · in Flucht mit dem Anfang“
+```
+
+Der eigene Anfangspunkt und die letzte Ecke sind immer Bezugspunkte. Sie haben Vorrang vor fremden Bauwerken.
+
+## 10. Bauwerke an der Uferkante
+
+| Spiel | So geht es | Wo es hakt |
+|---|---|---|
+| Cities: Skylines 2, Kaimauern | erkennen kleinste Höhenunterschiede, setzen eine Wand auf die niedrige Seite und drücken dort das Gelände nach unten. Einrasten am Ufer ab Werk an, hält feste Höhe über Wasser [Q55] | für Stufen übereinander mindestens 10 m Höhenunterschied [Q55]. Spieler: Mauern schneiden Löcher in Hänge und verformen das Naturufer im flachen Wasser. Gewünscht wird Abtragen *und* Auffüllen [Q56] |
+| Cities: Skylines 2, Hafen | Tor zuerst, Größe danach nicht mehr änderbar, Module bis 1 km ([R20](R20-oberflaeche-zonen-texte.md), Abschnitt 13) | wer falsch wählt, baut neu |
+| Transport Fever 3 | drei Teile: Anleger im tiefen Wasser, Gebäude über Land und Wasser, Zufahrt auf festem Land. Rastet an der Küste ein, Gelände passt sich an [Q4] | keine freie Kaimauer |
+| Workers & Resources | Häfen stehen quer zum Ufer und halten Wasser davor frei | Spieler: passt an die meisten Flüsse nicht, man gräbt sie in die Böschung [Q57] |
+| Anno 117 | Raster | Spieler: Nach dem Drehen passt der Grundriss schlecht an eine gerade Küste [Q32] |
+
+**Ursache bei uns, nachgerechnet (Ableitung).** BAUEN vermutet, dass die Höhenpunkte im Abstand von 10 m zu grob sind. Die Rechnung stützt das:
+
+- Eine Wand ist von der Sohle bis zur Oberkante etwa so hoch wie die Wassertiefe plus 5 m ([R12](R12-wasser-und-hafenbau.md), Kosten der Kaimauer). Bei 15 m Tiefe sind das 20 m.
+- Liegt ein Höhenpunkt oben an Land und der nächste auf der Sohle, verbindet das Gelände beide mit einer Schräge: 20 m Höhe auf 10 m Strecke, also rund 63 Grad statt 90.
+- Diese Schräge liegt bis zu 10 m vor oder hinter der Mauer, in der Diagonale bis 14 m. Das ist der Sand an der Kaimauer.
+- **Feinere Punkte lösen es nicht ganz.** Auch bei 1 m bleibt an einer schrägen Mauer ein Streifen von bis zu 1,4 m und ein Zackenrand. Cities: Skylines 2 hat rund 3,5 m, Teil 1 rund 16 m [Q59], und Spieler sehen in Teil 2 weiter Fehler am Ufer [Q56].
+- Ein Gelände aus Höhenpunkten kann keine senkrechte Wand darstellen. Üblich ist ein eigenes Bauteil für die Wand [Q58].
+
+💬 **Lösung für das Baulabor:**
+
+1. **Gelände an der Mauerlinie zerschneiden.** Betroffene Dreiecke werden entlang der Mauer geteilt. Die Landseite bekommt an der Schnittkante die Höhe der Oberkante, die Wasserseite die Höhe der Sohle. Godot bringt Werkzeuge mit, um Vielecke zu schneiden und in Dreiecke zu zerlegen [Q58].
+2. **Die Wand ist ein eigenes Bauteil** und reicht von der Oberkante bis 1 m unter die Sohle. Sie verdeckt die Naht.
+3. **Streifen dahinter** wird bis zur Oberkante aufgefüllt oder abgetragen und läuft dann in einer Böschung ins natürliche Gelände aus. Die Vorschau zeigt den Rand dieses Streifens. So entsteht das Abtragen und Auffüllen, das Spieler bei Cities: Skylines 2 vermissen.
+4. **Enden:** Die Mauer bekommt eine kurze Flügelwand, die schräg ins Ufer läuft. Alternativ schließt sie an eine vorhandene Mauer an, dann ohne Fuge und ohne Flügel.
+5. **Ecken:** auf der Wasserseite eine gemeinsame Kante, kein Spalt. An Teil 1 von Cities: Skylines bemängelten Spieler genau diese Lücken (nur Auszug aus Mod-Kommentaren).
+6. **Abreißen** fügt das Gelände aus den Höhenpunkten wieder zusammen. Diese werden durch die Mauer also nie überschrieben, sie wirkt nur als Schicht darüber. Damit gilt Regel 9 ohne Sonderfall.
+
+| Härtefall | 💬 Verhalten |
+|---|---|
+| Mauer quert eine Landzunge zweimal | Land davor wird abgetragen und in der Vorschau markiert, Hinweis mit Menge |
+| Mauer liegt ganz im Wasser | erlaubt. Dahinter wird aufgeschüttet, der Streifen ist sichtbar |
+| Mauer liegt ganz an Land | erlaubt mit Hinweis, das Gelände davor bleibt |
+| spitzer Winkel unter 30 Grad | abgelehnt, Stelle rot. Zahl ist geraten, im Labor prüfen |
+| zwei Mauern fast parallel mit schmalem Becken | erlaubt, Meldung am Abschnitt: „Für Schiffe zu schmal“ |
+| Naturufer läuft fast parallel zur Mauer | Übergang der Böschung wird lang. Genau diese Szene gehört in die Bilder |
+
+## 11. Baumenü
+
+**Was belegt ist**
+
+- **Breit schlägt tief.** Eine Übersicht mehrerer Studien zu Menüs nennt rund 16 Einträge auf der ersten Ebene und dann zwei bis drei weitere als günstig. Derselbe Verlag riet früher zu 18 bis 24 in Gruppen mit höchstens zehn [Q60]. Es ging um Webseiten, nicht um Spiele.
+- **Ordnung zählt mehr als Menge.** 64 nach Funktion gruppierte Einträge waren leichter zu bedienen als dieselbe Menge durcheinander [Q60].
+- **Ein Objekt, ein Ort.** Cities: Skylines 2 führte die schmale Kaimauer im Menü für Gelände, die breiten unter Straßen [Q55]. Mit 1.7 wanderten Wege aus dem Geländemenü zu den Straßen [Q2].
+- **Suche wird vermisst, wo sie fehlt.** Für Cities: Skylines 2 rüstete eine Mod Suche nach Name, Art und Schlagwort nach [Q61]. Satisfactory hat sie eingebaut [Q53].
+- **Varianten gehören ans Werkzeug.** In Satisfactory wechselt Tippen auf E zur nächsten Variante, Halten öffnet ein Rad mit der ganzen Gruppe [Q53]. Das Menü bleibt dadurch klein.
+
+💬 **Vorschlag fürs Baumenü**
+
+| Ebene | Menge | Inhalt |
+|---|---|---|
+| Knöpfe unten | höchstens 8 | Ufer und Wasser, Krane, Lagerflächen, Straßen, Bahn, Gebäude, Leitungen und Energie, Deko |
+| Karten je Knopf | höchstens 12 sichtbar, ohne Scrollen | ein Eintrag je *Art*, nie je Größe |
+| Größe und Stufe | am Werkzeug, nicht im Menü | Containerbrücke ist **ein** Eintrag. Reichweite wählt man mit Tasten oder Leiste, an der Maus steht: „Reichweite 60 m · bis 22 Reihen“ (Muster, Zahlen aus R02 nehmen) |
+| Suche | ab der ersten Fassung mit mehr als 30 Einträgen | findet auch Alltagswörter und das Englische |
+| Zuletzt benutzt | 6 | ganz links, dazu die Pipette |
+
+8 Knöpfe mit je 12 Karten sind 96 Arten (Ableitung). Das reicht weit über das heutige Konzept hinaus. Noch gesperrte Einträge stehen grau mit einem Satz, wie man sie bekommt.
+
+## 12. Hafenspiele
+
+- **Portscape** war am 2026-12-30 nicht erschienen („Coming soon“). Angekündigt sind Straßen und Gleise zum Selberlegen, die Kai, Lager, Tor und Bahn verbinden [Q65].
+- **Port Control** ist für 2027 angekündigt, mit Kaimauern, Liegeplätzen, Kranen, Lagern und Straßen [Q66].
+- **Beide lassen sich beim Bauen nicht beurteilen.** Auf den gelesenen Seiten steht nichts zu Vorschau, Einrasten oder Rückgängig. Sobald eine Demo da ist, lohnt sich die Tabelle aus Abschnitt 6 dafür.
+
+## 13. Prüfliste für die Beurteilung an Bildern
+
+Für einen Agenten, der weder den Code noch die Absicht kennt. Er bekommt nur die Bilder, diese Liste und zu jeder Szene einen Satz, was der Spieler getan hat.
+
+### So entstehen die Bilder
+
+1. **Vier Bilder je Szene,** gleiche Kamera, gleiche Größe:
+   - **A** vorher
+   - **B** Vorschau, kurz vor dem letzten Klick, Zeiger im Bild sichtbar
+   - **C** direkt nach dem Klick, ohne Maus darüber, Werkzeug abgelegt
+   - **D** nach Rückgängig, Werkzeug ebenfalls abgelegt
+2. **Alles steht still:** Pause, feste Uhrzeit, Wetter und Wellen aus, keine Fahrzeuge.
+3. **Dazu zwei Differenzbilder,** A gegen C und A gegen D, veränderte Bildpunkte grell auf Grau.
+4. **Zwei Ausschnitte:** ganzer Hafen von oben, und nah an der Stelle. Fehler weit weg sieht man nur auf dem ersten.
+5. **Nullprobe zuerst:** zweimal dasselbe Bild ohne Eingriff. Ist das Differenzbild nicht leer, taugt die Aufnahme nicht.
+6. **Zwei eingebaute Fehler:** In mindestens zwei Szenen wird absichtlich etwas verfälscht, etwa eine Straße weit weg verschoben. Findet der Prüfer sie nicht, zählt sein Urteil nicht. Er weiß, dass es solche Szenen gibt, aber nicht welche.
+
+### Die Punkte
+
+Antwort je Punkt nur: **bestanden**, **durchgefallen** (mit Bild und Stelle) oder **nicht erkennbar**. „Nicht erkennbar“ zählt nicht als bestanden.
+
+| Nr. | Frage | Bilder | Durchgefallen, wenn | Regel |
+|---|---|---|---|---|
+| 1 | Hat sich nur etwas an der Baustelle geändert? | A gegen C, ganzer Hafen | außerhalb des neuen Bauwerks und seiner Anschlussstelle ist etwas eingefärbt | 1 |
+| 2 | Gibt es etwas Neues, das nicht in der Vorschau war? | B, C | in C liegt ein Weg, Zaun, Schild oder Strich, der in B fehlt | 2, 4 |
+| 3 | Sieht das Ergebnis aus wie die Vorschau? | B, C nah | Lage, Winkel, Länge, Zahl der Reihen oder Form der Kreuzung weichen ab | 4 |
+| 4 | Zeigt die Vorschau, was verschwindet? | A, B, C | in C fehlt ein Baum, eine Mauer oder eine Straße, ohne dass B es markiert | 4, 17 |
+| 5 | Ist der Anschluss vor dem Klick erkennbar? | B nah | man kann nicht sagen, ob und womit verbunden wird | 5, 12 |
+| 6 | Ist er danach ebenso? | C nah | Bild B verspricht Anschluss, C zeigt eine Lücke, oder umgekehrt | 5, 12 |
+| 7 | Bleibt eine Straße, die nur vorbeiführt, getrennt? | B, C | sie hat sich mit einer Straße verbunden, auf die der Zeiger nicht zeigt | 5 |
+| 8 | Wird etwas Unvollständiges gebaut und gekennzeichnet? | B, C | es wurde nicht gebaut, oder es steht ohne Zeichen da | 6 |
+| 9 | Versteht man eine Ablehnung ohne Vorwissen? | B der abgelehnten Szene | Was, wo oder Abhilfe fehlt. Oder es sind zwei Bauwerke mit gleichem Namen genannt | 7 |
+| 10 | Sind höchstens zwei Hilfslinien zu sehen? | B | drei oder mehr. Oder eine Linie, an der nichts liegt | 8 |
+| 11 | Ist nach dem Bauen alles Hilfsmaterial weg? | C | Linien, Punkte, Umrisse oder Maße sind noch da | 8 |
+| 12 | Stellt Rückgängig alles her? | A gegen D | das Differenzbild ist nicht leer | 9 |
+| 13 | Trifft der Klick das ganze Bauwerk? | Zusatzbild: Zeiger über einer Gasse, einer Reihe, einer Laterne | es leuchtet nur ein Teil, etwas Fremdes oder nichts | 3, 10 |
+| 14 | Hinterlässt Abreißen Reste? | A, C, dann Bild nach Abriss | Böschung, Straßenstummel, Beschriftung oder Schatten bleiben | 9, 11 |
+| 15 | Liegt das Innenleben ganz im Umriss? | C nah | Gasse, Container oder Schrift ragt hinaus oder liegt auf einer Straße | Abschnitt 4 |
+| 16 | Kommt man in jede Reihe? | C nah | ein Block grenzt an keine Gasse, oder keine Gasse erreicht den Rand | Abschnitt 4 |
+| 17 | Bleibt beim Vergrößern alles stehen? | Lager klein, Lager groß | alte Reihen sind verschoben oder gedreht | 21 |
+| 18 | Ist die Kaimauer sauber? | C von der Wasserseite, von oben, beide Enden | Sand oder Land vor der Mauer, Loch, Zacken, sichtbare Naht oder Mauer frei in der Luft | Abschnitt 10 |
+| 19 | Bleibt Schrift an der Maus im Bild und lesbar? | B am Bildrand | abgeschnitten, unter dem Zeiger oder über der wichtigen Stelle | 16 |
+| 20 | Kann man sagen, was der Spieler getan hat? | A und C, *ohne* den Satz zur Szene | der Prüfer rät falsch | alle |
+
+**Punkt 20 zuerst beantworten,** bevor der Satz zur Szene gelesen wird.
+
+### Mindestsatz an Szenen
+
+| Szene | Punkte |
+|---|---|
+| Schräge Straße links ins Terminal (Leon) | 1 bis 7, 10 bis 12, 20 |
+| Straße nah an einer anderen vorbei, ohne Anschluss | 1, 5, 6, 7 |
+| Containerlager neben eine Straße (Leon) | 1, 2, 3, 10, 12, 15, 16, 20 |
+| Lager mit 30 Grad Drehung an schräger Kante | 3, 13, 15, 16 |
+| Lager zu klein gezogen | 9, 19 |
+| Lager nachträglich verlängern | 1, 12, 17 |
+| Greiferkran an geknickte Mauer (Leon) | 1, 8, 9, 13, 18 |
+| Schräge Kaimauer am Naturufer (Leon) | 3, 4, 12, 14, 18 |
+| Mittleres von drei Straßenstücken abreißen | 1, 12, 14 |
+| Kran, Lager und Straße ohne jeden Anschluss | 6, 8 |
+| Zehn Bauwerke bauen, zehnmal Rückgängig | 12 |
+
+**Grenzen:** Bilder zeigen kein Springen beim Ziehen, keine Ruckler und nicht, ob es Spaß macht. 💬 Fürs Springen eignet sich eine Reihe von zehn Vorschaubildern, bei denen der Zeiger je einen Bildpunkt weiterrückt. Durchgefallen, wenn die Vorschau zwischen zwei Lagen hin und her wechselt. Den Spaß beurteilt Leon.
+
+## 14. Fürs Spiel
+
+### Was sofort in BAUEN übernommen werden kann
+
+💬 In dieser Reihenfolge, weil jeder Punkt den nächsten leichter macht:
+
+1. Besitzer für jedes Teil (Regeln 3 und 10).
+2. Vorschau und Bau aus derselben Rechnung (Regel 4), Rückgängig über den gespeicherten Zustand davor (Regel 9).
+3. Fang mit festem Rang und Abstand zum Loslassen (Regeln 5, 8 und 16).
+4. Drei Stufen statt Ablehnung (Regel 6) und die eine Liste der Verbote.
+5. Gelände als Schicht über den Höhenpunkten (Abschnitt 10).
+
+### Härtefälle
+
+| Fall | 💬 Verhalten |
+|---|---|
+| Rückgängig, nachdem Container im Lager stehen | Bauwerk verschwindet nicht einfach mit Ware. Rückfrage: „12 Container sind darin.“ Danach Abriss wie sonst |
+| Zwei Spieler: einer nimmt zurück, worauf der andere gebaut hat | Der Schritt wird übersprungen und genannt: „Geht nicht mehr, Lager 3 steht jetzt dort.“ Jeder nimmt nur Eigenes zurück ([R04](R04-vergleichsspiele.md), Abschnitt zum Mehrspieler) |
+| Abreißen, während ein Fahrzeug darauf fährt | sofort gesperrt, verschwindet, wenn es frei ist |
+| Straße abreißen, an der ein Lager hängt | geht. Das Lager bekommt „kein Anschluss“, seine Einfahrt bleibt |
+| Zwei Einfahrten gegenüber derselben Stelle | beide leuchten nicht zugleich, es gewinnt die näher am Zeiger |
+| Bauwerk ragt über den Kartenrand | rot, mit Meterangabe |
+| Sehr weit herausgezoomt | Fang höchstens 8 m, sonst rastet alles an allem |
+
+### Für Leon zu entscheiden
+
+| Frage | 💬 Empfehlung |
+|---|---|
+| Kostet Verschieben Geld? | nein, solange nichts darin ist. Es fördert das Umbauen |
+| Bekommt man beim Abreißen Geld zurück? | Rückgängig ja, voll. Abreißen später nur einen Teil, Zahl beim Geld festlegen |
+| Soll das Spiel sagen „quer wären es 12 mehr“? | ja, als stiller Hinweis im Fenster, nicht an der Maus |
+| Teilen sich zwei Lager eine Gasse? | nein, siehe Abschnitt 4 |
+
+## 15. Nicht gefunden, unsicher, Gegenprobe
+
+### Nicht gefunden
+
+- Eine gemessene Zahl, ab wie vielen Hilfslinien Spieler sich gestört fühlen.
+- Fangabstände in Pixeln für die genannten Spiele. Nur AutoCAD nennt eine Zahl.
+- Eine Taste für Rückgängig in Anno 1800, Anno 117, Transport Fever 2, Workers & Resources, Satisfactory und Manor Lords. Das ist kein Beleg, dass es sie nicht gibt.
+- Wie Spiele Gassen in Lagerhöfen berechnen. Keines der Spiele lässt nach den gelesenen Quellen ein Containerlager frei aufziehen, das sich selbst mit Gassen füllt.
+- Wie Cities: Skylines 2 das Gelände an Kaimauern technisch schneidet.
+- Zahl der Einträge in den Baumenüs von Cities: Skylines 2 und Anno, und eine Studie zu Baumenüs in Spielen.
+- Wie Hafenbauten in Transport Fever 2 und Anno 1800 am Ufer genau einrasten.
+- Baumodus von Portscape und Port Control (Abschnitt 12).
+
+### Unsicher
+
+- **Cities: Skylines 2** stammt aus einer Kopie des Wikis, das Original ließ sich nicht laden. Der Abschnitt über das Bauen ist dort für Version 1.0 geprüft, Neueres steht in den Patchnotizen.
+- **Transport Fever 3:** Die Erstattung (75 %, 60 Sekunden) nennt nur ein Ratgeber. Gemeint sind 75 % des heutigen Preises, nicht des bezahlten.
+- **Satisfactory:** Das Wiki widerspricht sich bei Strommasten, mal weich, mal hart. Hier nicht verwendet.
+- **Foundation:** Die Beiträge sind von 2019, inzwischen kann sich das geändert haben.
+- **Tastenlisten** (Q45 bis Q51) stammen von Ratgeberseiten. Für Anno 117 widersprechen sie sich beim Drehen.
+- **Parkhausstudie:** ein Verfahren, zwei Grundrisse, Autos statt Container.
+- **Spielerstimmen** sind einzelne Beiträge.
+
+### Selbst entschieden
+
+- Zwei Etappen in einer Datei. Die Nummern der Regeln aus Etappe 1 sind unverändert.
+- Foundation und AutoCAD sind dazugenommen, weil sie das beste Gegenbeispiel zu Regel 2 und die einzige Zahl zum Fang liefern.
+- Kreuzungen, Breiten und Kurven stehen in R22.
+
+### Gegenprobe
+
+Zehn Aussagen am 2026-12-30 ein zweites Mal in der Quelle geöffnet:
+
+| Nr. | Aussage | Ergebnis |
+|---|---|---|
+| 1 | Factorio verbindet beim Ziehen nur mit dem letzten Mast, wiederhergestellte Masten behalten ihre Verbindungen [Q3] | stimmt |
+| 2 | Factorio: Rückgängig nimmt alles zurück, zeigt es an und fragt bei älteren Handlungen nach [Q29] | stimmt. Ausnahme: Drehen von Hand mit R gehört nicht dazu |
+| 3 | Satisfactory trennt seit 0.5 zwischen weich und hart, 1.0 lockerte die Abstände [Q9] | stimmt |
+| 4 | Transport Fever 3: Linien für 45 und 90 Grad nur beim Verlängern [Q15] | stimmt für Straßen. Für Gleise nennt die Seite keinen Zeitpunkt |
+| 5 | Transport Fever 3 stellt Gelände nach Abriss so weit wie möglich her und reißt beim Verbreitern Stadthäuser ab [Q5] | stimmt |
+| 6 | Transport Fever 3: 75 % binnen 60 Sekunden Spielzeit [Q25] | korrigiert: 75 % des aktuellen Neupreises |
+| 7 | Cities: Skylines 2: Abriss scheiterte an Überlappung der Übrigen (1.6.2f1), Beläge gehen beim Aufstieg verloren (1.7) [Q2] | stimmt, in der Kopie |
+| 8 | Parkhaus 96 × 48 m: 211 gegen 195 Plätze, 15 % zwischen bestem und schlechtestem Netz, 5 bis 10 % durch Sackgassen [Q16] | Zahlen stimmen. Korrigiert: Die Studiengruppe ist in Oxford nur archiviert, und dem zweiten Grundriss fehlen zwei Ecken |
+| 9 | Manor Lords: vier Eckpunkte, Anzahl mit Plus und Minus, Zeichen für Anbau [Q38] | stimmt |
+| 10 | Anno 117: Raten der Straßenführung war unzuverlässig, Felder füllen auch Teilfelder [Q32] | stimmt. Korrigiert: Die Farbe des Verbindungsstücks steht nicht im Text |
+
+## 16. Quellen
 
 Alle abgerufen am 2026-12-30. **Seite:** selbst geöffnet, teils über ein Werkzeug, das den Text der Seite zusammenfasst. **Kopie:** gelesen über die öffentliche Sammlung [Cities2-MCP](https://github.com/mayor-modder/Cities2-MCP), verlinkt ist das Original. **Auszug:** nur Text aus der Suche.
 
@@ -255,7 +591,7 @@ Alle abgerufen am 2026-12-30. **Seite:** selbst geöffnet, teils über ein Werkz
 | Q13 | [Friday Facts 383](https://cf-www.factorio.com/blog/post/fff-383), [Fehlerliste zum Bandziehen](https://forums.factorio.com/119798) | Wube 2023, Forum 2024 | erste Seite, zweite Auszug |
 | Q14 | [Dev Blog 3: Infrastructure](https://www.transportfever3.com/news/dev-blog-episode-3-infrastructure/) | Urban Games, 2026 | Seite |
 | Q15 | [Transport Fever 3: Streets and Tracks](https://wiki.transportfever3.com/doku.php?id=gamemanual:infrastructure:streetstracks) | Urban Games, Handbuch, 2026 | Seite |
-| Q16 | [Optimisation of Car Park Designs](https://miis.maths.ox.ac.uk/726/1/ESGI91-Arup_CaseStudy.pdf) | Studiengruppe ESGI91 mit Arup, Archiv der Universität Oxford | Seite, Textfassung nach Stichworten |
+| Q16 | [Optimisation of Car Park Designs](https://miis.maths.ox.ac.uk/726/1/ESGI91-Arup_CaseStudy.pdf) | Studiengruppe ESGI91 mit Arup, 2013, Archiv der Universität Oxford | Seite, Textfassung nach Stichworten |
 | Q17 | [Friday Facts 392](https://factorio.com/blog/post/fff-392) | Wube, 2024 | Seite |
 | Q18 | wie Q13, erste Quelle | | Seite |
 | Q20 | [Wegewerkzeug in Planet Zoo](https://steamcommunity.com/app/703080/discussions/0/3342162929528196258) | Spieler, November und Dezember 2019 | Seite |
@@ -282,3 +618,31 @@ Alle abgerufen am 2026-12-30. **Seite:** selbst geöffnet, teils über ein Werkz
 | Q42 | [Parking Lot Roads](https://steamcommunity.com/sharedfiles/filedetails/?id=1285201733), [Parking Lot Snapping](https://steamcommunity.com/sharedfiles/filedetails/?id=2594569657) | Modder zu Cities: Skylines 1 | Auszug |
 | Q43 | [Transport Fever 3: Warehouses](https://wiki.transportfever3.com/doku.php?id=gamemanual:infrastructure:warehouses) | Urban Games, Handbuch, 2026 | Seite |
 | Q44 | [Park Beyond, Patch 1.4.0](https://media-center.bandainamcoent.eu/games/park-beyond/patch-notes/PB-1.4.0-Patchnotes-steam.pdf) | Bandai Namco | Auszug |
+| Q35a | [Rechtsklick und Einebnen in Workers & Resources](https://steamcommunity.com/app/784150/discussions/0/4335357576654943152) | Spieler | Seite |
+| Q45 | [Tasten in Anno 1800](https://shacknews.com/article/111231/pc-controls-and-keyboard-shortcuts-in-anno-1800) | Shacknews, 2019 | Seite |
+| Q46 | [Drehen in Anno 117](https://www.gamespew.com/2025/11/how-to-rotate-buildings-in-anno-117-pax-romana/) | GameSpew, 2025 | Seite |
+| Q47 | [Tasten in Anno 117](https://www.magicgameworld.com/?p=119327) | Magic Game World | Seite |
+| Q48 | [Tasten in Planet Zoo](https://magicgameworld.com/?p=42718) | Magic Game World | Seite |
+| Q49 | Planet Coaster 2: [Tasten](https://www.magicgameworld.com/planet-coaster-2-pc-keyboard-controls-shortcuts-guide/), [Wege](https://planetcoaster.com/player-guides/building-your-park) | Magic Game World, Frontier | Auszug |
+| Q50 | [Tasten in Transport Fever 2](https://www.defkey.com/transport-fever-2-shortcuts) | DefKey | Seite |
+| Q51 | [Drehen und Setzen in Two Point Museum](https://gamerblurb.com/articles/how-to-rotate-stuff-in-two-point-museum) | GamerBlurb | Seite |
+| Q52 | Two Point Museum: [ganzes Museum gelöscht](https://steamcommunity.com/app/2185060/discussions/0/603024176009246240), [Patchnotizen](https://community.twopointcounty.com/two-point-studios/two-point-museum/forums/15-release-notes/threads/2290-steam-update-1-0-release-notes?page=1) | Spieler und Two Point Studios, März 2025 | Seite |
+| Q53 | [Steuerung in Satisfactory](https://satisfactory.wiki.gg/wiki/Controls) | Wiki zu Satisfactory | Seite, letzter Teil nicht gelesen |
+| Q54 | [Gebäude verschieben und abreißen in Manor Lords](https://dotesports.com/manor-lords/news/how-to-move-buildings-and-structures-in-manor-lords) und weitere Ratgeber derselben Suche | Fachpresse, 2024 | Auszug |
+| Q55 | [Quays and Piers Patch](https://www.paradoxinteractive.com/games/cities-skylines-ii/news/quays-and-piers-patch) | Paradox, 2025 | Seite |
+| Q56 | [Kritik an Kaimauern in Cities: Skylines 2](https://forum.paradoxplaza.com/forum/threads/quay-wall-functionality-concerns-suggestions.1855280) | Spieler, Paradox-Forum | Auszug |
+| Q57 | [Flussschiffe in Workers & Resources](https://steamcommunity.com/app/784150/discussions/0/2788244087234441417) | Spieler, 2020 | Seite |
+| Q58 | Senkrechte Wände im Gelände: [Unigine-Forum](https://developer.unigine.com/forum/topic/1995-solved-suggestions-needed-terrain-height-painting/). Vielecke schneiden: [Godot, Geometry2D](https://docs.godotengine.org/en/stable/classes/class_geometry2d.html) | Unigine, Godot | erste Auszug, zweite Seite |
+| Q59 | Auflösung des Geländes: [Teil 2](https://admin-forum.paradoxplaza.com/forum/threads/cities-skylines-2-map-size.1603586/post-29634017), [Teil 1](https://wiki.biligame.com/csl/?curid=693) | Rechnung eines Spielers, Wiki | Auszug |
+| Q60 | [Breadth vs. Depth](https://www.humanfactors.com/newsletters/breadth_vs_depth_we_revisit_this_question.asp) | Human Factors International, Übersicht mehrerer Studien | Seite |
+| Q61 | [Mod FindStuff](https://www.pcgamesn.com/cities-skylines-2/ui-menu-mod) | PCGamesN, 2024 | Seite |
+| Q62 | [Anno 1800, Game Update 17](http://www.anno-union.com/?p=17840) | Ubisoft, 2023. Zur Blaupause weitere Ratgeber | Seite, Kosten der Blaupause Auszug |
+| Q63 | [Notifications](https://cs2.paradoxwikis.com/index.php?title=Notifications&oldid=7022) | Wiki zu Cities: Skylines 2 | Kopie |
+| Q65 | [Portscape](https://store.steampowered.com/app/5334580/Portscape/) | Steam-Seite | Seite |
+| Q66 | [Port Control](https://store.steampowered.com/app/2051160/Port_Control/) | Steam-Seite | Seite |
+| Q67 | Mods zu Cities: Skylines 1: [Precision Engineering](https://github.com/Simie/PrecisionEngineering), [Undo It!](https://steamcommunity.com/sharedfiles/filedetails/?id=1890830956) | Modder | erste Seite, zweite Auszug |
+| Q68 | [Raster leicht verschoben](https://steamcommunity.com/app/949230/discussions/0/3877095833484298980) | Spieler zu Cities: Skylines 2 | Auszug |
+| Q69 | Workers & Resources: [Ausbau zurücknehmen](https://steamcommunity.com/app/784150/discussions/0/597388550651022074), [Abriss](https://hoodedhorse.com/wiki/Workers_Resources_Soviet_Republic/Demolition) | Spieler, Wiki des Verlags | Auszug |
+| Q70 | [Two Point Museum angespielt](https://www.pcgamer.com/games/sim/it-turns-out-two-point-museum-is-so-perfect-for-my-sims-decorator-addled-brain-that-i-forgot-it-was-supposed-to-be-a-management-sim) | PC Gamer, Dezember 2024, vor Erscheinen | Auszug |
+| Q71 | [Wege in Planet Zoo 2](https://prodigygamers.com/?p=37407) | Prodigy Gamers, 2026, eine Quelle | Seite |
+| Q72 | [Snap-and-go](https://www.microsoft.com/en-us/research/?p=154188) | Baudisch und andere, Microsoft Research, 2005 | Auszug |
