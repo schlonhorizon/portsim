@@ -11,6 +11,7 @@ Auftrag I aus [docs/NACHT.md](../../docs/NACHT.md), fertig am 2026-12-30. Alle s
 - **Containernummern** zerfallen bei sehr flachem Blick. Auf dem Deck des Mobilkrans bleiben feine Schattenstreifen.
 - **Spiegelungen** springen kaum noch, aber nicht nie: 2,0 % der Werte in der Ferne um mehr als ein Viertel, im Wasser der Probe 11,1 % ([Messung](pruefung/flackern.txt), Wellen dabei angehalten).
 - **Klein:** harter Rand am Erdhaufen, gezackte Ladungskante im Kipper, flache Hecköffnungen der A-Klasse.
+- **Zugmaschine:** Der Radstand ist mit 2,95 m geschätzt, das Datenblatt aus Auftrag F nennt 3,48 m. Das kam erst nach dem Bau und ist nicht eingearbeitet. Radlader und Kipper sind ebenfalls noch nicht mit F abgeglichen.
 - Nichts fährt. Drehpunkte sind da und geprüft, bewegt wird in der Szene nur der Ausleger.
 - Nur auf Leons Rechner gemessen (RTX 4070).
 
