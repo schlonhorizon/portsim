@@ -9,7 +9,7 @@
 
 ## Was geht
 
-- **Alle 12 Vorbilder** liegen als gepruefte JSON-Dateien im Schema aus `docs/MODELLE.md`, Abschnitt 5, vor (0 Fehler, 216 Messwerte gesamt: **198 belegt**, **18 abgeleitet**, **0 geschaetzt**).
+- **Alle 12 Vorbilder** liegen als gepruefte JSON-Dateien im Schema aus `docs/MODELLE.md`, Abschnitt 5, vor (0 Fehler, 216 Messwerte gesamt: **197 belegt**, **19 abgeleitet**, **0 geschaetzt**).
 - **Reach Stacker (`reach-stacker-45t.json`)** wurde als Erstes direkt aus dem Liebherr-LRS-545-Datenblatt erstellt und sofort auf `main` gepusht, damit Auftrag E starten konnte.
 - **Gegenprobe abgeschlossen:** Bei jedem der 12 Steckbriefe wurden die 5 wichtigsten Werte erneut direkt in den geoeffneten Hersteller-PDFs bzw. Originalquellen geprueft und im Feld `gegenprobe` protokolliert (8 offizielle Hersteller-PDFs mit Masszeichnungen direkt ausgewertet).
 - **Evergreen-Flottenliste** liegt lesbar in [flotte-evergreen.md](flotte-evergreen.md) und als maschinenlesbare Vorlage fuer weitere Reedereien in [flotte-evergreen.json](flotte-evergreen.json) vor (17 aktive Klassen, 6 Neubauklassen, 9 historische Klassen). Die Formmerkmale der Hauptklassen (Zwei-Insel vs. Ein-Insel, Brueckenkante, Schornsteine, Bug-Windabweiser) wurden direkt an Fotos gegengeprueft.

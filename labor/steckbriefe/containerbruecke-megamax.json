@@ -60,8 +60,8 @@
     "hoehe": {
       "wert": 95.0,
       "einheit": "m",
-      "art": "belegt",
-      "quelle": "https://www.jadeweserport.de/wp-content/uploads/2024/11/JWP-Tiefgang-DE-Ausgabe20-255x370-07.pdf (S. 3: knapp 100 m hoch; CTA-Bruecken laut R02 Q15/Q21 80 bis 83 m)"
+      "art": "abgeleitet",
+      "quelle": "https://www.jadeweserport.de/wp-content/uploads/2024/11/JWP-Tiefgang-DE-Ausgabe20-255x370-07.pdf (S. 3: knapp 100 m hoch; 95 m daraus gewaehlt, berichtigt 2026-12-30; CTA-Bruecken laut R02 Q15/Q21 80 bis 83 m)"
     },
     "hoehe_ausleger_hochgeklappt": {
       "wert": 130.0,

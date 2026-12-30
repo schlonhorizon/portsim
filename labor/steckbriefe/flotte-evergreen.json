@@ -220,6 +220,7 @@
     },
     {
       "klasse": "Ever O-Klasse",
+      "masse_hinweis": "Laenge, Breite und Tiefgang sind nur ungefaehre Werte",
       "anzahl_schiffe": 14,
       "laenge_m": 195.0,
       "breite_m": 32.0,

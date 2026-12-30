@@ -98,3 +98,9 @@ Eine JSON-Datei je Vorbild. Jeder Messwert hat dieselben vier Felder:
 ```
 
 `art` eines Werts ist `belegt`, `abgeleitet` oder `geschaetzt`. Geschätzte Werte nennen statt der Quelle den Grund.
+
+**Zwei Ordner, eine Regel (2026-12-30).** Steckbriefe liegen in `labor/steckbriefe/` (Auftrag F) und in `labor/modelle/steckbriefe/` (Auftrag I, gleichzeitig entstanden).
+
+- **Fahrzeuge und Schiffe:** Es gelten die Werte aus Auftrag F, sie kommen aus Datenblättern. Auftrag I hat Radstände geschätzt. Bei der Zugmaschine liegen sie weit auseinander (2,95 m geschätzt, 3,48 m am Kalmar TT612d), beim nächsten Überarbeiten prüfen.
+- **Containerbrücken:** Es gelten [R23](research/R23-baukatalog.md) und Auftrag I mit 40, 55 und 70 m und überall 30 m Spur. Die zwei Brücken aus F haben 20 und 30,5 m Spur, die große ist aus mehreren echten Kranen zusammengesetzt. Sie dienen nur zum Nachschlagen.
+- **Containerfeeder:** zwei verschiedene Schiffe (168 und 187 m), beide brauchbar.
