@@ -21,7 +21,12 @@ public sealed class Fahrzeugart
     public required Teil[] Teile { get; init; }
     public required Kreis[] Kreise { get; init; }
     /// <summary>Sattelplatte bis Achse des Anhängers. 0 heißt: kein Anhänger.</summary>
-    public required int Zuglaenge { get; init; }
+    public required int Zuglaenge { get => _zuglaenge; init { _zuglaenge = value; Nachlauf = value == 0 ? 0 : (int)((Zahl.JeBogenTausend << 12) / 1000 / value); } }
+    private readonly int _zuglaenge;
+    /// <summary>Winkelteile je mm Seitenversatz, mal 4096: wie schnell sich der Anhänger ausrichtet.</summary>
+    public int Nachlauf { get; private init; }
+    /// <summary>So viel Luft braucht schon der Bezugspunkt allein.</summary>
+    public int Mindestfrei => Kreise[0].Radius + 100;
     /// <summary>Engster und normaler Kurvenradius des Bezugspunkts.</summary>
     public required int Eng { get; init; }
     public required int Weit { get; init; }
@@ -104,7 +109,7 @@ public static class Tempo
     public const int Hoechste = 38;
     /// <summary>mm/s je Stufe.</summary>
     public static readonly int[] V = Baue();
-    /// <summary>Millisekunden für einen Meter von Stufe a nach Stufe b.</summary>
+    /// <summary>Millisekunden für einen Meter von Stufe a nach Stufe b. Von 0 nach 0 heißt: anfahren und gleich wieder halten.</summary>
     public static readonly int[] Dauer = BaueDauer();
 
     private static int[] Baue()
@@ -118,7 +123,7 @@ public static class Tempo
     {
         var d = new int[(Hoechste + 1) * (Hoechste + 1)];
         for (int a = 0; a <= Hoechste; a++)
-            for (int b = 0; b <= Hoechste; b++) d[a * (Hoechste + 1) + b] = a + b == 0 ? 0 : 2_000_000 / (V[a] + V[b]);
+            for (int b = 0; b <= Hoechste; b++) d[a * (Hoechste + 1) + b] = a + b == 0 ? 2100 : 2_000_000 / (V[a] + V[b]);
         return d;
     }
 

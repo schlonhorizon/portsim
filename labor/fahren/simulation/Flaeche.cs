@@ -35,13 +35,15 @@ public sealed class Halteplatz
     public int Partner { get; internal set; } = -1;
     /// <summary>Plätze, die nicht zugleich besetzt sein können, weil sie sich überdecken.</summary>
     public Menge Konflikt;
+    /// <summary>Lagerplätze, die dem Reach Stacker hier im Weg wären oder denen er im Weg wäre.</summary>
+    public Menge Stoert;
 
     public bool Nimmt(int art) => Art switch
     {
         Platzart.Kran or Platzart.Kranschlange => art == Fahrzeugart.Zug,
         Platzart.Lager or Platzart.Stellplatz => art != Fahrzeugart.Stapler,
         Platzart.Stapler or Platzart.Staplerheim => art == Fahrzeugart.Stapler,
-        Platzart.Einfahrt => art == Fahrzeugart.Lkw,
+        Platzart.Einfahrt => art != Fahrzeugart.Stapler,
         _ => true,
     };
 
@@ -75,6 +77,37 @@ public sealed class Flaeche
     public byte[] Aufschlag { get; private set; } = [];
     /// <summary>Hier gilt langsam: Gassen, Krane, Stellplätze.</summary>
     public bool[] Langsam { get; private set; } = [];
+    /// <summary>
+    /// Je Zelle die vier nächsten Halteplätze mit Abstand, ohne die Arbeitsplätze der Reach Stacker. Wer unterwegs ist, fährt um alle Plätze herum,
+    /// auch um leere: Dann ist es egal, ob später jemand darauf steht. Nur der eigene Start und das eigene Ziel zählen nicht.
+    /// </summary>
+    private const int Nahe = 4;
+    private short[] _nah = [], _wer = [];
+
+    /// <summary>Ist ein fremder Halteplatz näher als erlaubt?</summary>
+    public bool PlatzNah(int x, int y, int naeher, in Menge ohne, int dicht1, int dicht2)
+    {
+        int ab = ZelleBei(x, y) * Nahe;
+        for (int i = ab; i < ab + Nahe; i++)
+        {
+            int w = _wer[i], d = _nah[i];
+            if (w < 0 || d > naeher + 360) return false;
+            if (ohne.Hat(w)) continue;
+            if (w == dicht1 || w == dicht2)
+            {
+                if (_umrisse[w].Abstand(x, y) < naeher - 600) return true;
+                continue;
+            }
+            // Knapp? Dann genau nachmessen statt mit der Zellmitte
+            if (d < naeher - 360 || _umrisse[w].Abstand(x, y) < naeher) return true;
+        }
+        return false;
+    }
+    private Rechteck[] _umrisse = [];
+
+    /// <summary>Welcher Platz ist hier so nah, dass man ihn beim Darüberfahren berührt? -1 heißt keiner.</summary>
+    public int PlatzBei(int zelle, int naeher) => _nah[zelle * Nahe] < naeher ? _wer[zelle * Nahe] : -1;
+
     /// <summary>Welche Plätze liegen auf der Zelle? Verweis in Zellplaetze, -1 heißt keiner.</summary>
     private int[] _platzkopf = [];
     private readonly List<(int Platz, int Weiter)> _platzkette = [];
@@ -122,7 +155,7 @@ public sealed class Flaeche
             Hindernisse.Add(new Rechteck(sx, sy, w, laenge / 2 - 3000, stapelbreiten[i] / 2, "Stapel"));
             unterkante += stapelbreiten[i];
             if (i == stapelbreiten.Length - 1) break;
-            const int spur = 1200 + 1275, stapler = spur + 1275 + 700 + 4500;
+            const int spur = 1200 + 1275, stapler = spur + 1275 + 1200 + 4500;
             foreach (int u in plaetze) Paar(Welt(u, unterkante + spur), w, Welt(u, unterkante + stapler), w - Zahl.Viertel, nr);
             foreach (int u in plaetze) Paar(Welt(-u, unterkante + gasse - spur), w + Zahl.Halb, Welt(-u, unterkante + gasse - stapler), w + Zahl.Viertel, nr);
             unterkante += gasse;
@@ -181,15 +214,18 @@ public sealed class Flaeche
     public static Flaeche Normal()
     {
         var f = new Flaeche("normal", 400_000, 300_000);
-        int[] plaetze = [-26_000, 0, 26_000];
+        int[] plaetze = [-32_000, 0, 32_000];
         foreach (int y in new[] { 100_000, 198_000 })
-            foreach (int x in new[] { 72_000, 197_000, 322_000 })
-                if (y > 150_000 || x < 300_000) f.NeuesLager(x, y, 0, 100_000, [7000, 12000, 7000], 25_000, plaetze);
-        f.NeuesLager(322_000, 100_000, 12, 92_000, [8000, 8000], 25_000, [-22_000, 4_000]);
+            foreach (int x in new[] { 74_000, 200_000, 326_000 })
+                if (y > 150_000 || x < 300_000) f.NeuesLager(x, y, 0, 108_000, [7000, 8000, 7000], 27_000, plaetze);
+        f.NeuesLager(322_000, 100_000, 12, 92_000, [8000, 8000], 27_000, [-24_000, 5_000]);
         foreach (int x in new[] { 90_000, 200_000, 310_000 })
-            f.NeuerKran(x, 300_000, [281_000, 276_500], [(-44_000, 268_000), (-44_000, 263_500), (-63_000, 268_000), (-63_000, 263_500)]);
-        for (int i = 0; i < 60; i++) f.Platz(Platzart.Stellplatz, 32_000 + i * 5200, 22_500, Grad(60));
-        for (int i = 0; i < 18; i++) f.Platz(Platzart.Staplerheim, i < 9 ? 7_000 : 393_000, 172_000 + i % 9 * 8000, i < 9 ? Zahl.Halb : 0);
+            f.NeuerKran(x, 300_000, [281_000, 276_500], [(-50_000, 268_000), (-50_000, 263_500), (-50_000, 259_000), (-50_000, 254_500)]);
+        // Drei Reihen zu 19 mit Durchfahrten dazwischen
+        for (int i = 0; i < 57; i++) f.Platz(Platzart.Stellplatz, 34_000 + i * 5000 + i / 19 * 18_000, 30_000, Grad(60));
+        // Reach Stacker stehen längs am Rand, mit genug Lücke zum Ein- und Ausfahren
+        foreach (int y in new[] { 42_000, 66_000, 90_000, 114_000, 186_000, 210_000, 234_000, 258_000 }) f.Platz(Platzart.Staplerheim, 5000, y, -Zahl.Viertel);
+        foreach (int y in new[] { 80_000, 104_000, 128_000, 152_000, 176_000, 200_000, 224_000, 248_000 }) f.Platz(Platzart.Staplerheim, 395_000, y, Zahl.Viertel);
         f.Einzaeunen([149_000], [50_000]);
         f.Fertig();
         return f;
@@ -230,7 +266,44 @@ public sealed class Flaeche
                 Frei[z * Spalten + s] = frei;
             }
         PlaetzeEintragen();
+        foreach (var p in Plaetze)
+            foreach (var q in Plaetze)
+                if (p != q && p.Art == Platzart.Lager && q.Art == Platzart.Lager && (Plaetze[p.Partner].Konflikt.Hat(q.Nummer) || Plaetze[q.Partner].Konflikt.Hat(p.Nummer))) p.Stoert.Setze(q.Nummer);
+        NahePlaetze();
         Aufschlaege();
+    }
+
+    private void NahePlaetze()
+    {
+        _nah = new short[Spalten * Zeilen * Nahe];
+        _wer = new short[Spalten * Zeilen * Nahe];
+        Array.Fill(_nah, (short)10_000);
+        Array.Fill(_wer, (short)-1);
+        _umrisse = new Rechteck[Plaetze.Count];
+        foreach (var p in Plaetze)
+        {
+            var r = _umrisse[p.Nummer] = Umriss(p);
+            if (p.Art is Platzart.Stapler or Platzart.Ausfahrt) continue;
+            int s0 = Math.Max(0, (p.X + Rand - 21_000) / Zelle), s1 = Math.Min(Spalten - 1, (p.X + Rand + 21_000) / Zelle);
+            int z0 = Math.Max(0, (p.Y + Rand - 21_000) / Zelle), z1 = Math.Min(Zeilen - 1, (p.Y + Rand + 21_000) / Zelle);
+            for (int z = z0; z <= z1; z++)
+                for (int s = s0; s <= s1; s++)
+                {
+                    int c = (z * Spalten + s) * Nahe, d = r.Abstand(s * Zelle + Zelle / 2 - Rand, z * Zelle + Zelle / 2 - Rand);
+                    if (d >= _nah[c + Nahe - 1]) continue;
+                    int i = c + Nahe - 1;
+                    for (; i > c && _nah[i - 1] > d; i--) (_nah[i], _wer[i]) = (_nah[i - 1], _wer[i - 1]);
+                    (_nah[i], _wer[i]) = ((short)d, (short)p.Nummer);
+                }
+        }
+    }
+
+    /// <summary>Der Umriss des größten Fahrzeugs, das dort stehen darf.</summary>
+    public static Rechteck Umriss(Halteplatz p)
+    {
+        bool stapler = p.Art is Platzart.Stapler or Platzart.Staplerheim;
+        int vorn = stapler ? 4500 : 10_200, hinten = stapler ? -7300 : -6300, m = (vorn + hinten) / 2;
+        return new Rechteck(p.X + Zahl.Mal(m, Zahl.Cos(p.Winkel)), p.Y + Zahl.Mal(m, Zahl.Sin(p.Winkel)), p.Winkel, (vorn - hinten) / 2, stapler ? 3025 : 1275, "Platz");
     }
 
     private void PlaetzeEintragen()

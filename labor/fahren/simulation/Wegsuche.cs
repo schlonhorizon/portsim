@@ -14,10 +14,10 @@ public sealed class Wegsuche
     private const int Schief = 546, Knick = 11_833;
 
     private readonly Flaeche _f;
-    private readonly Wegbauer _bauer;
     private readonly int _gs, _gz;
     private readonly int[] _zu;
     private readonly int[] _frei2;
+    private readonly short[] _platz2;
     private int _nr;
 
     // Knoten der laufenden Suche
@@ -32,18 +32,35 @@ public sealed class Wegsuche
     /// <summary>Zusätzliche Hindernisse nur für diese Suche: stehende Fahrzeuge.</summary>
     public List<Rechteck> Stehende { get; } = [];
 
+    // Gilt für die laufende Suche: um alle Halteplätze herum, außer um diese
+    private bool _umPlaetze;
+    private Menge _ohne;
+    private int _dicht1, _dicht2;
+
+    private static Menge Ohne(Fahrzeugart a, Halteplatz p)
+    {
+        var m = p.Konflikt;
+        if (p.Art != Platzart.Ausfahrt) m.Setze(p.Nummer);
+        return m;
+    }
+
     /// <summary>Zähler fürs Messen.</summary>
     public long Suchen { get; private set; }
     public long Knoten { get; private set; }
+    public int LetzterRest { get; private set; }
+    public long Felder { get; private set; }
+    public long Vergeblich { get; private set; }
 
     public Wegsuche(Flaeche f)
     {
         _f = f;
-        _bauer = new Wegbauer(f);
         (_gs, _gz) = (f.GrobSpalten, f.GrobZeilen);
         _zu = new int[_gs * _gz * Richtungen * 2];
         // Je Feld von 2 m zählt die freieste Stelle. Die Schätzung darf zu gut sein, aber keinen möglichen Weg ausschließen.
         _frei2 = new int[Spalten2 * Zeilen2];
+        _platz2 = new short[Spalten2 * Zeilen2];
+        for (int z = 0; z < Zeilen2; z++)
+            for (int k = 0; k < Spalten2; k++) _platz2[z * Spalten2 + k] = (short)f.PlatzBei((4 * z + 2) * f.Spalten + 4 * k + 2, 1600);
         for (int z = 0; z < Zeilen2 * 4; z++)
             for (int k = 0; k < Spalten2 * 4; k++)
             {
@@ -65,6 +82,7 @@ public sealed class Wegsuche
             if (!_f.Drin(px, py)) return false;
             // 360 mm: Der Punkt liegt irgendwo in der Zelle, gemessen wurde aus der Mitte
             if (_f.Frei[_f.ZelleBei(px, py)] < k.Radius + 200 + 360) return false;
+            if (_umPlaetze && _f.PlatzNah(px, py, k.Radius + 800, _ohne, _dicht1, _dicht2)) return false;
             foreach (var h in Stehende) if (Math.Abs(h.X - px) < 14_000 && Math.Abs(h.Y - py) < 14_000 && h.Abstand(px, py) < k.Radius + 700) return false;
         }
         return true;
@@ -89,20 +107,25 @@ public sealed class Wegsuche
     private int Stellung(int x, int y, int r) => ((y + Flaeche.Rand) / 2000 * Spalten2 + (x + Flaeche.Rand) / 2000) * 16 + ((r + 2048 & 65535) >> 12);
 
     /// <summary>Wie weit ist es von jeder Stellung bis zum Ziel, in Dezimetern samt Aufschlägen? Rückwärts vom Ziel aus gerechnet.</summary>
-    private ushort[] Feld(Fahrzeugart a, Halteplatz ziel)
+    private ushort[] Feld(Fahrzeugart a, Halteplatz ziel, bool umPlaetze)
     {
-        int schluessel = ziel.Nummer * Fahrzeugart.Anzahl + a.Nummer;
+        int schluessel = (ziel.Nummer * Fahrzeugart.Anzahl + a.Nummer) * 2 + (umPlaetze ? 1 : 0);
         if (_felder.TryGetValue(schluessel, out var fertig)) return fertig;
+        Felder++;
         int mindestens = a.Nummer == Fahrzeugart.Stapler ? 2700 : 2000, s2 = Spalten2, z2 = Zeilen2;
         var d = new ushort[s2 * z2 * 16];
         Array.Fill(d, Nie);
         var l = ziel.Lage(a);
+        var ohne = Ohne(a, ziel);
+        if (a.Rueckwaerts && ziel.Partner >= 0) ohne.Setze(ziel.Partner);
         int offen = 0;
-        for (int s = 0; s <= a.Anlauf; s += 2000)
+        // Schräg auf den Parkplatz braucht ein Zug länger, bis der Anhänger gerade steht
+        int anlauf = ziel.Art == Platzart.Stellplatz ? a.Anlauf + 6000 : a.Anlauf, ab = ziel.Art == Platzart.Stellplatz ? 14_000 : a.Anlauf / 2;
+        for (int s = 0; s <= anlauf; s += 2000)
         {
             int q = Stellung(l.X - Zahl.Mal(s, Zahl.Cos(l.Richtung)), l.Y - Zahl.Mal(s, Zahl.Sin(l.Richtung)), l.Richtung);
             if (d[q] == Nie) d[q] = (ushort)(s / 100);
-            if (s + 2000 > a.Anlauf) { _eimer[d[q] & 255].Add(q); offen++; }
+            if (s >= ab || s + 2000 > anlauf) { _eimer[d[q] & 255].Add(q); offen++; }
         }
         for (int stand = 0; offen > 0; stand++)
         {
@@ -113,6 +136,8 @@ public sealed class Wegsuche
                 offen--;
                 if (d[q] != stand) continue;
                 int feld = q >> 4, nachher = q & 15, z = feld / s2, s = feld % s2;
+                int platz = umPlaetze ? _platz2[feld] : -1;
+                if (platz >= 0 && ohne.Hat(platz)) platz = -1;
                 // Wer mit Richtung „nachher“ hier ankommt, fuhr den letzten Schritt mit einer der drei Nachbarrichtungen
                 for (int m = 0; m < (a.Rueckwaerts ? 6 : 3); m++)
                 {
@@ -123,10 +148,12 @@ public sealed class Wegsuche
                     if (a.Zuglaenge > 0)
                     {
                         if ((r & 3) == 2) (dx, dy, lang) = (2 * dx, 2 * dy, 2 * lang);
-                        if (m % 3 != 1) luft = 3000;
+                        if (m % 3 != 1 && stand > 300) luft = 3000;
                     }
                     int zz = z - dy, ss = s - dx;
                     if (zz < 0 || ss < 0 || zz >= z2 || ss >= s2) continue;
+                    // Von einem Platz herunter geht es immer, über ihn hinweg nicht
+                    if (platz >= 0 && _platz2[zz * s2 + ss] != platz) continue;
                     if (_frei2[zz * s2 + ss] < luft || _frei2[(zz + z) / 2 * s2 + (ss + s) / 2] < luft) continue;
                     int grob = (2 * zz * _gs + 2 * ss) * 8, fahrt = zurueck ? r + 8 & 15 : r;
                     int prozent = 100 + (_f.Aufschlag[grob + (fahrt >> 1)] + _f.Aufschlag[grob + (fahrt + 1 >> 1 & 7)]) / 2 + (m % 3 == 1 ? 0 : 12) + (zurueck ? 180 : 0);
@@ -139,7 +166,7 @@ public sealed class Wegsuche
             }
             e.Clear();
         }
-        if (_reihenfolge.Count >= 60) _felder.Remove(_reihenfolge.Dequeue());
+        if (_reihenfolge.Count >= 320) _felder.Remove(_reihenfolge.Dequeue());
         _felder[schluessel] = d;
         _reihenfolge.Enqueue(schluessel);
         return d;
@@ -199,15 +226,31 @@ public sealed class Wegsuche
     /// <summary>
     /// Von einer beliebigen Lage bis zu einem Halteplatz. Null, wenn es nicht geht.
     /// </summary>
-    public Weg? Suche(Fahrzeugart a, in Lage von, Halteplatz nach, int variante, int grenze = GrenzeKnoten)
+    /// <param name="start">Platz, von dem es losgeht, oder -1.</param>
+    /// <param name="besetzt">Statt um alle nur um diese Plätze herum.</param>
+    /// <param name="umPlaetze">Um alle Halteplätze herum, auch um leere?</param>
+    public List<Stueck>? Suche(Fahrzeugart a, in Lage von, int start, Halteplatz nach, int variante, bool umPlaetze, int grenze = GrenzeKnoten, Menge? besetzt = null)
     {
         Suchen++;
+        _umPlaetze = umPlaetze;
+        // Plätze, die mit Anfang oder Ziel nie zugleich besetzt sind, stören nicht. 
+        // Dicht vor dem Lkw, den er bedient, darf der Reach Stacker stehen, aber ihn nicht streifen.
+        _ohne = Ohne(a, nach);
+        if (start >= 0) _ohne.Vereinige(Ohne(a, _f.Plaetze[start]));
+        if (besetzt is Menge b)
+        {
+            // Nur um die herum, die wirklich besetzt sind
+            _umPlaetze = true;
+            _ohne.Vereinige(b.Gegenteil());
+        }
+        (_dicht1, _dicht2) = a.Rueckwaerts ? (start >= 0 ? _f.Plaetze[start].Partner : -1, nach.Partner) : (-1, -1);
         var ziel = nach.Lage(a);
-        var feld = Feld(a, nach);
+        var feld = Feld(a, nach, umPlaetze);
         _nr++;
         _anzahl = 0;
         _hoch = 0;
         int h0 = Rest(feld, von.X, von.Y, von.Richtung);
+        LetzterRest = h0;
         if (h0 == int.MaxValue) h0 = 100_000;
         Neu(von.X, von.Y, von.Richtung, von.Hinten, 0, -1, 0, h0);
         int beste = int.MaxValue, besterKnoten = -1, seit = 0, zaehler = 0;
@@ -225,9 +268,9 @@ public sealed class Wegsuche
             Knoten++;
             zaehler++;
             int bis = (f - _g[k]) * 2 / 3;
-            if (zaehler % (bis < 40_000 ? 3 : 24) == 1)
+            if (zaehler % (bis < 40_000 ? 8 : 40) == 1)
             {
-                int kosten = Schluss(a, k, ziel, schluss, besterSchluss == null ? int.MaxValue : beste - _g[k]);
+                int kosten = Schluss(a, k, ziel, schluss, besterSchluss == null ? int.MaxValue : beste - _g[k], bis * 2 + 15_000);
                 if (kosten < int.MaxValue && _g[k] + kosten < beste)
                 {
                     beste = _g[k] + kosten;
@@ -247,6 +290,17 @@ public sealed class Wegsuche
                 bool zurueck = m >= 5;
                 if (_zu[(g * Richtungen + rr) * 2 + (zurueck ? 1 : 0)] == _nr) continue;
                 if (!Passt(a, x, y, r, h)) continue;
+                if (a.Rueckwaerts && st.Drehung != 0)
+                {
+                    // Beim engen Drehen schwenkt der Greifrahmen weit aus, deshalb auch unterwegs nachsehen
+                    bool frei = true;
+                    for (int i = 1; i < 4 && frei; i++)
+                    {
+                        var (zx, zy, zr, _) = Weiter(a, _x[k], _y[k], _r[k], _h[k], new Stueck(st.Laenge * i / 4, st.Drehung * i / 4, st.Zurueck));
+                        frei = Passt(a, zx, zy, zr, zr);
+                    }
+                    if (!frei) continue;
+                }
                 int kosten = Kosten(g, r, st, variante);
                 if (_vor[k] >= 0 || k != 0)
                 {
@@ -258,12 +312,12 @@ public sealed class Wegsuche
                 Neu(x, y, r, h, _g[k] + kosten, k, m, rest);
             }
         }
-        if (besterSchluss == null) return null;
+        if (besterSchluss == null) { Vergeblich++; return null; }
         var stuecke = new List<Stueck>();
         for (int k = besterKnoten; _vor[k] >= 0; k = _vor[k]) stuecke.Add(Bewegung(a, _art[k]));
         stuecke.Reverse();
         stuecke.AddRange(besterSchluss);
-        return _bauer.Baue(a, von, ziel, stuecke);
+        return stuecke;
     }
 
     private void Neu(int x, int y, int r, int h, int g, int vor, int art, int rest)
@@ -294,12 +348,21 @@ public sealed class Wegsuche
             for (int i = 0; i < teile; i++)
             {
                 long mitte = ((long)r << 8) + ((long)st.Drehung << 8) * (2 * i + 1) / (2 * teile);
-                hh += ((long)d << 8) / teile * Zahl.Sin((int)((mitte - hh) >> 8)) / (1L << Zahl.Bits) * Zahl.JeBogenTausend / 1000 / a.Zuglaenge;
+                hh += (((long)d << 8) / teile * Zahl.Sin((int)((mitte - hh) >> 8)) >> Zahl.Bits) * a.Nachlauf >> 12;
             }
             h = (int)(hh >> 8) & 65535;
         }
         r = (r + st.Drehung) & 65535;
         return (x, y, r, a.Zuglaenge > 0 ? h : r);
+    }
+
+    /// <summary>Nur der Bezugspunkt, ohne Anhänger: Ende eines ganzen Bogens.</summary>
+    private static (int X, int Y, int R) Vorn(int x, int y, int r, in Stueck st)
+    {
+        int nach = r + st.Drehung;
+        if (st.Drehung == 0) return (x + Zahl.Mal(st.Laenge, Zahl.Cos(r)), y + Zahl.Mal(st.Laenge, Zahl.Sin(r)), r);
+        long radius = st.Laenge * Zahl.JeBogenTausend / 1000 / st.Drehung;
+        return (x + Zahl.Mal(radius, Zahl.Sin(nach) - Zahl.Sin(r)), y - Zahl.Mal(radius, Zahl.Cos(nach) - Zahl.Cos(r)), nach);
     }
 
     private int Kosten(int g, int r, in Stueck st, int variante)
@@ -316,7 +379,7 @@ public sealed class Wegsuche
 
     private readonly List<Stueck> _probe = [];
 
-    private int Schluss(Fahrzeugart a, int k, in Lage ziel, List<Stueck> ergebnis, int hoechstens)
+    private int Schluss(Fahrzeugart a, int k, in Lage ziel, List<Stueck> ergebnis, int hoechstens, int laengstens)
     {
         int beste = hoechstens;
         ergebnis.Clear();
@@ -343,6 +406,9 @@ public sealed class Wegsuche
                         if (!Kurve(_x[k], _y[k], _r[k], vx, vy, vr, radius, wort, _probe)) continue;
                         if (aus > 0) _probe.Add(new Stueck((int)(Math.Abs(zuviel) * (long)a.Eng * 1000 / Zahl.JeBogenTausend), -zuviel, false));
                         _probe.Add(new Stueck(anlauf, 0, false));
+                        int lang = 0;
+                        foreach (var st in _probe) lang += st.Laenge;
+                        if (lang > laengstens) continue;
                         int kosten = Pruefe(a, k, _probe, beste);
                         if (kosten >= beste) continue;
                         beste = kosten;
@@ -387,9 +453,22 @@ public sealed class Wegsuche
     private int Pruefe(Fahrzeugart a, int k, List<Stueck> stuecke, int hoechstens)
     {
         int x = _x[k], y = _y[k], r = _r[k], h = _h[k], kosten = _art[k] >= 5 ? 5000 : 0;
+        // Zuerst grob: Steht der Zug an den Enden der Stücke in einem Hindernis, ist die Kurve gleich erledigt
+        int vx = x, vy = y, vr = r;
         foreach (var st in stuecke)
         {
-            int n = Math.Max(1, (st.Laenge + 500) / 1000), gewesen = 0, gedreht = 0;
+            int n = Math.Max(1, st.Laenge / 2500);
+            for (int i = 1; i <= n; i++)
+            {
+                var (px, py, _) = Vorn(vx, vy, vr, new Stueck((int)((long)st.Laenge * i / n), (int)((long)st.Drehung * i / n), false));
+                if (!_f.Drin(px, py) || _f.Frei[_f.ZelleBei(px, py)] < a.Mindestfrei) return int.MaxValue;
+                if (_umPlaetze && _f.PlatzNah(px, py, a.Mindestfrei, _ohne, _dicht1, _dicht2)) return int.MaxValue;
+            }
+            (vx, vy, vr) = Vorn(vx, vy, vr, st);
+        }
+        foreach (var st in stuecke)
+        {
+            int teil0 = a.Rueckwaerts ? 400 : 1000, n = Math.Max(1, (st.Laenge + teil0 / 2) / teil0), gewesen = 0, gedreht = 0;
             for (int i = 1; i <= n; i++)
             {
                 int l = (int)((long)st.Laenge * i / n), d = (int)((long)st.Drehung * i / n);

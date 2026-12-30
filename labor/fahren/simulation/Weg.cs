@@ -27,9 +27,37 @@ public sealed class Weg
     public required ushort[] Rein { get; init; }
     public required ushort[] Raus { get; init; }
     /// <summary>Dieselben Zellen in der Reihenfolge, in der sie frei werden.</summary>
-    public required int[] NachRaus { get; init; }
+    public int[] NachRaus => _nachRaus ??= Ordne();
+    private int[]? _nachRaus;
+
+    private int[] Ordne()
+    {
+        var nachRaus = new int[Zellen.Length];
+        var beginn = new int[Schritte + 1];
+        foreach (ushort r in Raus) beginn[r + 1]++;
+        for (int i = 1; i <= Schritte; i++) beginn[i] += beginn[i - 1];
+        for (int i = 0; i < Raus.Length; i++) nachRaus[beginn[Raus[i]]++] = i;
+        return nachRaus;
+    }
+
     /// <summary>Halteplätze, die der Weg berührt, auch Anfang und Ziel.</summary>
     public required Menge Beruehrt { get; init; }
+
+    private int _freifahrt = -1;
+    /// <summary>Millisekunden bis zum Ziel, wenn niemand im Weg ist.</summary>
+    public int Freifahrt
+    {
+        get
+        {
+            if (_freifahrt >= 0) return _freifahrt;
+            var k = new int[Schritte + 1];
+            for (int i = 1; i <= Schritte; i++) k[i] = Math.Min(Stufe[i], k[i - 1] + 1);
+            for (int i = Schritte - 1; i >= 0; i--) k[i] = Math.Min(k[i], k[i + 1] + 2);
+            int t = 0;
+            for (int i = 0; i < Schritte; i++) t += Tempo.Zeit(k[i], k[i + 1]) * SchrittLaenge(i) / Schritt;
+            return _freifahrt = t;
+        }
+    }
 
     public int Laenge => (Schritte - 1) * Schritt + LetzterSchritt;
     public int SchrittLaenge(int i) => i == Schritte - 1 ? LetzterSchritt : Schritt;
@@ -56,7 +84,7 @@ public sealed class Wegbauer(Flaeche flaeche)
     private readonly List<ushort> _rein = [], _raus = [];
     private readonly List<(Lage Lage, int Radius, bool Zurueck)> _fein = [];
 
-    public Weg Baue(Fahrzeugart art, in Lage von, in Lage nach, List<Stueck> stuecke)
+    public Weg Baue(Fahrzeugart art, in Lage von, in Lage nach, IReadOnlyList<Stueck> stuecke)
     {
         // 1. Abfahren
         _fein.Clear();
@@ -145,16 +173,10 @@ public sealed class Wegbauer(Flaeche flaeche)
                 else _raus[_platz[c]] = (ushort)Math.Max(_raus[_platz[c]], b);
             }
         }
-        var nachRaus = new int[_zellen.Count];
-        var beginn = new int[schritte + 1];
-        foreach (ushort r in _raus) beginn[r + 1]++;
-        for (int i = 1; i <= schritte; i++) beginn[i] += beginn[i - 1];
-        for (int i = 0; i < _raus.Count; i++) nachRaus[beginn[_raus[i]]++] = i;
-
         return new Weg
         {
             Schritte = schritte, LetzterSchritt = (alle - (schritte - 1) * je) * Fein, Lagen = lagen, Zurueck = zurueck, Stufe = stufe,
-            Zellen = _zellen.ToArray(), Rein = _rein.ToArray(), Raus = _raus.ToArray(), NachRaus = nachRaus, Beruehrt = beruehrt,
+            Zellen = _zellen.ToArray(), Rein = _rein.ToArray(), Raus = _raus.ToArray(), Beruehrt = beruehrt,
         };
     }
 }

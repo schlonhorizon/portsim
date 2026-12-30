@@ -132,5 +132,13 @@ public struct Menge
         switch (i >> 6) { case 0: _a &= b; break; case 1: _b &= b; break; case 2: _c &= b; break; case 3: _d &= b; break; case 4: _e &= b; break; }
     }
     public readonly bool Hat(int i) => ((i >> 6) switch { 0 => _a, 1 => _b, 2 => _c, 3 => _d, _ => _e } >> (i & 63) & 1) != 0;
+    /// <summary>Die kleinste gemeinsame Nummer, -1 wenn es keine gibt.</summary>
+    public readonly int Gemeinsam(in Menge m)
+    {
+        for (int i = 0; i < Groesse; i++) if (Hat(i) && m.Hat(i)) return i;
+        return -1;
+    }
+    public readonly Menge Gegenteil() => new() { _a = ~_a, _b = ~_b, _c = ~_c, _d = ~_d, _e = ~_e };
+    public void Vereinige(in Menge m) { _a |= m._a; _b |= m._b; _c |= m._c; _d |= m._d; _e |= m._e; }
     public readonly bool Trifft(in Menge m) => ((_a & m._a) | (_b & m._b) | (_c & m._c) | (_d & m._d) | (_e & m._e)) != 0;
 }
