@@ -243,7 +243,8 @@ public partial class Werkbild : Node3D
     {
         var schrift = new Label3D
         {
-            Text = text, FontSize = 96, PixelSize = hoehe / 96f, Modulate = farbe, OutlineSize = 0, Shaded = false, DoubleSided = false,
+            // Der Rand in der Farbe der Schrift macht die Buchstaben kräftiger: Dünne Striche verschwinden aus der Ferne
+            Text = text, FontSize = 96, PixelSize = hoehe / 96f, Modulate = farbe, OutlineModulate = farbe, OutlineSize = 7, Shaded = false, DoubleSided = false,
             Position = ort + Vector3.Up * 0.22f, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             // Aus der Ferne ist die Schrift kleiner als fünf Bildpunkte und nicht mehr zu lesen. Dann entfällt sie, statt zu flimmern
             VisibilityRangeEnd = hoehe * 220,
@@ -378,8 +379,12 @@ public partial class Werkbild : Node3D
     }
 
     /// <summary>Ein Band entlang des Verlaufs, von links bis rechts der Mitte (positiv ist links). Mit strich und luecke wird es gestrichelt.</summary>
-    private void Band(Netz netz, Boden boden, List<(Vector2 Ort, Vector2 Richtung, float Weg)> verlauf, float von, float bis, Color farbe, float strich = 0, float luecke = 0)
+    private void Band(Netz netz, Boden boden, List<(Vector2 Ort, Vector2 Richtung, float Weg)> verlauf, float von, float bis, Color farbe, float strich = 0, float luecke = 0,
+        float endeVon = float.NaN, float endeBis = float.NaN)
     {
+        // Wo die Striche enden. Ohne Angabe an den Enden des Verlaufs
+        if (float.IsNaN(endeVon)) endeVon = verlauf[0].Weg;
+        if (float.IsNaN(endeBis)) endeBis = verlauf[^1].Weg;
         for (int i = 0; i + 1 < verlauf.Count; i++)
         {
             var (p, rp, wp) = verlauf[i];
@@ -394,7 +399,7 @@ public partial class Werkbild : Node3D
                     float w0 = Mathf.Max(anfang, wp), w1 = Mathf.Min(anfang + strich, wq);
                     if (w1 - w0 < 0.01f) continue;
                     // Schneidet das Ende des Stücks einen Strich auf weniger als die Hälfte, entfällt er: Vor einer Kreuzung liegt kein Krümel
-                    if (Mathf.Min(anfang + strich, verlauf[^1].Weg) - Mathf.Max(anfang, verlauf[0].Weg) < strich / 2) continue;
+                    if (Mathf.Min(anfang + strich, endeBis) - Mathf.Max(anfang, endeVon) < strich / 2) continue;
                     float t0 = (w0 - wp) / (wq - wp), t1 = (w1 - wp) / (wq - wp);
                     Vector2 o0 = p.Lerp(q, t0), o1 = p.Lerp(q, t1), l0 = Links(rp.Lerp(rq, t0).Normalized()), l1 = Links(rp.Lerp(rq, t1).Normalized());
                     netz.Viereck(Auf(boden, o0 + l0 * von), Auf(boden, o0 + l0 * bis), Auf(boden, o1 + l1 * bis), Auf(boden, o1 + l1 * von), farbe, Vector3.Up);
@@ -438,12 +443,35 @@ public partial class Werkbild : Node3D
             Band(farbe, boden, verlauf, -halb + rand, -halb + rand + 0.15f, Weiss);
         }
         // Zwischen zwei Kreuzungen, die zu einer Form gehören, liegt nur Belag: keine Mittelstriche, keine Pfeile, keine Haltelinien
+        // Die durchgehende Straße behält ihre Mittelstriche, auch über die Kreuzung hinweg: So bleibt keine große leere Fläche, und man sieht, wer durchfährt
         bool innen = z.Form.IstInnen(s);
-        switch (innen ? 0 : s.Typ)
+        Arm? vorn = z.Form.ArmVon(s, true), hinten = z.Form.ArmVon(s, false);
+        bool durchVorn = vorn is { Durch: true } && z.Form.Form(s.Von).Kreuzung, durchHinten = hinten is { Durch: true } && z.Form.Form(s.Nach).Kreuzung;
+        switch (innen && !(durchVorn && durchHinten) ? 0 : s.Typ)
         {
             case Strassentyp.ZweiSpuren:
-                Band(farbe, boden, fein, -0.075f, 0.075f, Weiss, 3, 6);
+            {
+                var striche = fein;
+                if (durchVorn || durchHinten)
+                {
+                    striche = new List<(Vector2 Ort, Vector2 Richtung, float Weg)>();
+                    if (durchVorn)
+                        for (double w = 0; w < vorn!.Schnitt - 0.05; w += 1)
+                        {
+                            var (ort, richtung) = vorn.Bei(w);
+                            striche.Add((F(ort), F(richtung), verlauf[0].Weg - (float)(vorn.Schnitt - w)));
+                        }
+                    striche.AddRange(fein);
+                    if (durchHinten)
+                        for (double w = Math.Ceiling(hinten!.Schnitt - 0.05) - 1; w >= -0.5; w -= 1)
+                        {
+                            var (ort, richtung) = hinten.Bei(Math.Max(0, w));
+                            striche.Add((F(ort), -F(richtung), verlauf[^1].Weg + (float)(hinten.Schnitt - Math.Max(0, w))));
+                        }
+                }
+                Band(farbe, boden, striche, -0.075f, 0.075f, Weiss, 3, 6, durchVorn ? float.NegativeInfinity : verlauf[0].Weg, durchHinten ? float.PositiveInfinity : verlauf[^1].Weg);
                 break;
+            }
             case Strassentyp.VierSpuren:
                 Band(farbe, boden, verlauf, 0.10f, 0.25f, Weiss);
                 Band(farbe, boden, verlauf, -0.25f, -0.10f, Weiss);
@@ -881,9 +909,10 @@ public partial class Werkbild : Node3D
             {
                 // Der Zweck steht in jeder Gasse und hinten in der Umfahrt, so oft, wie der Platz lang ist
                 string zweck = Stellflaeche.Kurz(r.Zweck);
-                float gross = Mathf.Min(r.Zweck == Parkzweck.Autos ? 1.5f : 2.4f, (L - 2 * teile.Ring / 1000f) / (zweck.Length * 0.62f));
+                float gross = Mathf.Min(r.Zweck == Parkzweck.Autos ? 2.2f : 2.4f, (L - 2 * teile.Ring / 1000f) / (zweck.Length * 0.62f));
                 int mal = Mathf.Max(1, Mathf.RoundToInt(L / 90));
-                var zeilen = teile.Gassen.Select(g => (g.V0 + g.V1) / 2000f).Append(T - teile.Ring / 2000f).ToList();
+                // In der Gasse steht die Schrift in einer der beiden Spuren, nicht auf dem Strich dazwischen
+                var zeilen = teile.Gassen.Select(g => (g.V0 * 3 + g.V1) / 4000f).Append(T - teile.Ring / 2000f).ToList();
                 if (gross >= 0.6f)
                     foreach (float v in zeilen)
                         for (int k = 0; k < mal; k++) bild.AddChild(Bodenschrift(zweck, O(L * (k + 0.5f) / mal, v), lesbar, gross, hell));
@@ -1003,7 +1032,15 @@ public partial class Werkbild : Node3D
         {
             bild.AddChild(Bodenschrift(z.Name(k.Id), Eben(mitte + land * (Kran.Tiefe / 2000f + 1.4f), oben), land, 1.1f, new Color(0.10f, 0.10f, 0.10f)));
             var fehlt = Regeln.Maengel(_karte, z, k.Id);
-            if (fehlt.Count > 0 && TraegtSchild(z, k)) bild.AddChild(Schild(string.Join("\n", fehlt), m + Vector3.Up * 46));
+            if (fehlt.Count > 0 && TraegtSchild(z, k))
+            {
+                string text = string.Join("\n", fehlt);
+                // Stehen nur Krane einander im Weg, nennt das eine Schild alle beim Namen: So ist klar, dass es für jeden von ihnen gilt
+                var eng = Inhalt.ImWendekreis(z, k);
+                if (fehlt.Count == 1 && eng.Count > 0 && eng.All(z.Krane.ContainsKey))
+                    text = $"{z.Name(k.Id)} und {string.Join(" und ", eng.Select(z.Name))} stehen einander im Wendekreis und können sich nicht frei drehen. Rück einen weg: Um jede Mitte müssen {Kran.Wenderadius(k.Art) / 1000} m frei bleiben.";
+                bild.AddChild(Schild(text, m + Vector3.Up * 46));
+            }
         }
         return bild;
     }
@@ -1120,7 +1157,7 @@ public partial class Werkbild : Node3D
 
     /// <summary>Die Flächen, mit denen eine Kaimauer den Boden formt: dahinter aufgefüllt, davor das Becken. Für die Vorschau.</summary>
     /// <summary>Was mit einer Mauer verschwindet: der Boden dahinter, soweit keine Terminalfläche ihn hält, und das Becken davor.</summary>
-    public void KaiWeg(Netz netz, Zustand z, Kai kai)
+    public void KaiWeg(Netz netz, Zustand z, Kai kai, Zustand? danach = null)
     {
         var (f, b) = Boden.Kaiflaechen(kai);
         foreach (var x in f)
@@ -1138,6 +1175,25 @@ public partial class Werkbild : Node3D
             }
         }
         foreach (var x in b) foreach (var teil in x.Teile) netz.Vieleck(teil.Select(p => Eben(F(p), 0.05f)).ToList(), Colors.White, Vector3.Up);
+        if (danach == null) return;
+        // Auch die Steinschüttung an den Mauerenden und der Hang hinter der Auffüllung fallen weg: überall dort, wo der Boden danach anders liegt.
+        // Die Fläche liegt auf dem Boden von vorher, über Wasser
+        Boden vorher = z.Boden(_karte), nachher = danach.Boden(_karte);
+        var rahmen = Rahmen.Leer;
+        foreach (var x in f.Concat(b)) rahmen = rahmen.Mit(Rahmen.Um(x.Ecken));
+        rahmen = rahmen.Weiter(Boden.Reichweite + 4_000);
+        const int zelle = 2_000;
+        float Hoch(P p) => Mathf.Max(vorher.Hoehe(p), 0) / 1000f + 0.15f;
+        for (int y = rahmen.Y0 / zelle * zelle; y < rahmen.Y1; y += zelle)
+            for (int x0 = rahmen.X0 / zelle * zelle; x0 < rahmen.X1; x0 += zelle)
+            {
+                P mitte = new(x0 + zelle / 2, y + zelle / 2);
+                int alt = vorher.Hoehe(mitte), neu = nachher.Hoehe(mitte);
+                if (Math.Abs(alt - neu) < 200 || (alt <= 0 && neu <= 0)) continue;
+                if (f.Concat(b).Any(x => x.Teile.Any(teil => Zahl.Enthaelt(teil, mitte)))) continue;
+                P p0 = new(x0, y), p1 = new(x0 + zelle, y), p2 = new(x0 + zelle, y + zelle), p3 = new(x0, y + zelle);
+                netz.Viereck(Eben(F(p0), Hoch(p0)), Eben(F(p1), Hoch(p1)), Eben(F(p2), Hoch(p2)), Eben(F(p3), Hoch(p3)), Colors.White, Vector3.Up);
+            }
     }
 
     public void Bodenflaechen(Netz fuellung, Netz becken, Kai kai)

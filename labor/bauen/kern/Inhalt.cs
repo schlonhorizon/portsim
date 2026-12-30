@@ -507,8 +507,8 @@ public static class Inhalt
         var plaetze = new List<P[]>();
         var linien = new List<P[]> { h.ToArray() };
         var schrift = new List<(P, P, int)>();
-        // Wie oft der Zweck am Boden steht: bei Autos in jedem sechsten Platz, sonst in jedem zweiten
-        int jeder = zweck == Parkzweck.Autos ? 6 : 2;
+        // Wie oft der Zweck am Boden steht: bei Autos in jedem vierten Platz, sonst in jedem zweiten
+        int jeder = zweck == Parkzweck.Autos ? 4 : 2;
         for (int k = 0; k <= zahl; k++)
         {
             linien.Add([v[k * teile], h[k * teile]]);
@@ -520,7 +520,7 @@ public static class Inhalt
             // Autos stehen quer zur Straße, die Schrift liest man von der Straße aus. Sonst steht sie längs im Platz
             P lese = zweck == Parkzweck.Autos ? (seite > 0 ? b - a : a - b) : b - a;
             if (zweck != Parkzweck.Autos && lese.X < 0) lese = -lese;
-            schrift.Add((mitte, lese.Auf(Rechteck.Eins), zweck == Parkzweck.Autos ? 800 : 1_400));
+            schrift.Add((mitte, lese.Auf(Rechteck.Eins), zweck == Parkzweck.Autos ? 1_150 : 1_400));
         }
         var umriss = new List<P>(v);
         for (int k = h.Count - 1; k >= 0; k--) umriss.Add(h[k]);
@@ -603,7 +603,7 @@ public static class Inhalt
             return new Stellbild { Mangel = $"Zu klein für einen Stellplatz für {Stellflaeche.Name(zweck)}: Er braucht {Meter(m.Lang)} × {Meter(m.Breit)} m, quer zur ersten Kante.", Kurz = "kein Platz für Stellplätze" };
         var gassen = new List<P[]>();
         P lese = e.X < 0 ? -e : e;
-        int hoch = zweck == Parkzweck.Autos ? 1_200 : 2_400;
+        int hoch = zweck == Parkzweck.Autos ? 2_600 : 2_400;
         foreach (int g in gassenV)
         {
             // Die Gasse reicht so weit wie die Reihen an ihren beiden Seiten
@@ -617,12 +617,12 @@ public static class Inhalt
         if (schrift.Count == 0)
         {
             // Ohne Gasse steht der Zweck in den Plätzen selbst
-            int jeder = zweck == Parkzweck.Autos ? 6 : 2;
+            int jeder = zweck == Parkzweck.Autos ? 4 : 2;
             for (int k = (plaetze.Count > jeder ? jeder / 2 : 0); k < plaetze.Count; k += jeder)
             {
                 var r = plaetze[k];
                 P mitte = new((int)(((long)r[0].X + r[1].X + r[2].X + r[3].X) / 4), (int)(((long)r[0].Y + r[1].Y + r[2].Y + r[3].Y) / 4));
-                schrift.Add((mitte, zweck == Parkzweck.Autos ? lese : (q.X < 0 ? -q : q), zweck == Parkzweck.Autos ? 800 : 1_400));
+                schrift.Add((mitte, zweck == Parkzweck.Autos ? lese : (q.X < 0 ? -q : q), zweck == Parkzweck.Autos ? 1_150 : 1_400));
             }
         }
         return new Stellbild

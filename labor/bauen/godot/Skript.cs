@@ -264,12 +264,18 @@ public partial class Skript : Node
                     string aufschrift = w[2].Replace('_', ' ');
                     var knopf = GetTree().Root.FindChildren("*", "Button", true, false).OfType<Button>().FirstOrDefault(b => b.Text == aufschrift && b.IsVisibleInTree())
                         ?? throw new ArgumentException("kein Knopf mit dieser Aufschrift");
+                    werkzeug.NurMaus = knopf.GetGlobalRect().GetCenter();
                     _echt = GetViewport().GetFinalTransform() * knopf.GetGlobalRect().GetCenter();
                     Input.ParseInputEvent(new InputEventMouseMotion { Position = _echt, GlobalPosition = _echt });
                     _warten = 4;
                     return false;
                 }
-                if (w.Length >= 4) _echt = GetViewport().GetFinalTransform() * _haupt.Kamera.UnprojectPosition(Stelle(w[2], w[3]));
+                if (w.Length >= 4)
+                {
+                    // Nur diese Stelle gilt: Liegt die Maus des Rechners gerade über dem Fenster, verschöbe sie sonst den Zeiger mitten in der Aufnahme
+                    werkzeug.NurMaus = _haupt.Kamera.UnprojectPosition(Stelle(w[2], w[3]));
+                    _echt = GetViewport().GetFinalTransform() * werkzeug.NurMaus.Value;
+                }
                 void Maus(MouseButton taste, bool unten) => Input.ParseInputEvent(new InputEventMouseButton
                     { Position = _echt, GlobalPosition = _echt, ButtonIndex = taste, Pressed = unten, ButtonMask = unten ? (taste == MouseButton.Left ? MouseButtonMask.Left : MouseButtonMask.Right) : 0 });
                 switch (w[1])

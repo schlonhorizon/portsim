@@ -1,12 +1,5 @@
 # Grenzfälle an den Einfahrten: abreißen, umwidmen und wegnehmen, während eine Straße anschließt
 lade hafen
-werkzeug lager
-klick 830 525
-klick 1010 525
-klick 1010 440
-werkzeug strasse
-klick 827 517
-klick 785 517
 werkzeug parkplatz
 option zweck zug
 klick 850 730
@@ -17,6 +10,13 @@ klick 925 731
 werkzeug strasse
 klick 925 729
 klick 925 702
+werkzeug lager
+klick 830 525
+klick 1010 525
+klick 1010 440
+werkzeug strasse
+klick 827 517
+klick 785 517
 werkzeug auswahl
 zeiger weg
 

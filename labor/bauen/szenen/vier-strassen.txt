@@ -17,7 +17,7 @@ vorschau
 klick 750 745
 zurueck
 halte c
-kamera 703 700 60 0 89
+kamera 703 700 85 0 89
 bild vier-strassen-oben
 rueckgaengig
 rueckgaengig

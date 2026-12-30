@@ -122,6 +122,8 @@ public sealed class Netzform
     private readonly Dictionary<int, Knotenform> _knoten = new();
     private readonly Dictionary<int, List<(V Ort, V Richtung, double Weg)>> _linien = new();
     private readonly Dictionary<int, List<V[]>> _flaechen = new();
+    private readonly Dictionary<int, List<int>> _verbund = new();
+    private readonly Dictionary<int, HashSet<(int Stueck, bool AmAnfang)>> _durch = new();
 
     internal Netzform(Zustand z) => _z = z;
 
@@ -149,7 +151,12 @@ public sealed class Netzform
         f.Fertig = true;
         int n = f.Arme.Count;
         if (n < 2) return f;
-        Vorfahrt(f);
+        if (n == 2) f.Arme[0].Durch = f.Arme[1].Durch = true;
+        else
+        {
+            var durch = Durchfahrt(knoten);
+            foreach (var a in f.Arme) a.Durch = durch.Contains((a.Stueck.Id, a.AmAnfang));
+        }
         foreach (var a in f.Arme)
         {
             a.Innen = n >= 3 && IstInnen(a.Stueck);
@@ -394,32 +401,91 @@ public sealed class Netzform
         f.Fertig = true;
     }
 
+    /// <summary>Die Kreuzungen, die mit dieser eine gemeinsame Form bilden, sie selbst eingeschlossen.</summary>
+    public IReadOnlyList<int> Verbund(int knoten)
+    {
+        if (_verbund.TryGetValue(knoten, out var fertig)) return fertig;
+        var liste = new List<int> { knoten };
+        if (_z.Knoten.ContainsKey(knoten) && Roh(knoten).Arme.Count >= 3)
+            for (int i = 0; i < liste.Count; i++)
+                foreach (var arm in Roh(liste[i]).Arme)
+                {
+                    int fern = arm.AmAnfang ? arm.Stueck.Nach : arm.Stueck.Von;
+                    if (!liste.Contains(fern) && IstInnen(arm.Stueck)) liste.Add(fern);
+                }
+        liste.Sort();
+        foreach (int k in liste) _verbund[k] = liste;
+        return liste;
+    }
+
     /// <summary>
-    /// Wer fährt durch, wer wartet? Durch geht das Paar von Armen, das am ehesten eine Straße ist: fast gerade gegenüber,
-    /// zuerst die breitere Straße, dann die als eine Linie gezogene, dann die geradere, zuletzt die ältere. Alle anderen warten.
+    /// Wer fährt durch, wer wartet? Kreuzungen, die eine gemeinsame Form bilden, zählen dabei als eine: Durch geht ein einziges Paar von Armen,
+    /// die aus der Form herausführen, und der Weg zwischen ihnen. Es ist das Paar, das am ehesten eine Straße ist: fast gerade gegenüber und auf einer Achse,
+    /// zuerst die breitere Straße, dann die als eine Linie gezogene, dann die geradere, zuletzt die ältere. Alle anderen Arme, die herausführen, warten.
     /// Gibt es kein solches Paar, warten alle.
     /// </summary>
-    private static void Vorfahrt(Knotenform f)
+    private HashSet<(int Stueck, bool AmAnfang)> Durchfahrt(int knoten)
     {
-        var arme = f.Arme;
-        int n = arme.Count;
-        if (n == 2) { arme[0].Durch = arme[1].Durch = true; return; }
+        if (_durch.TryGetValue(knoten, out var fertig)) return fertig;
+        var durch = new HashSet<(int, bool)>();
+        var verbund = Verbund(knoten);
+        foreach (int k in verbund) _durch[k] = durch;
+        var aussen = new List<(int Knoten, Arm Arm)>();
+        foreach (int k in verbund)
+            foreach (var arm in Roh(k).Arme)
+                if (verbund.Count == 1 || !IstInnen(arm.Stueck)) aussen.Add((k, arm));
         (int Breite, int Linie, double Gerade, int Alter) bestes = default;
         int ai = -1, bi = -1;
-        for (int i = 0; i < n; i++)
-            for (int j = i + 1; j < n; j++)
+        for (int i = 0; i < aussen.Count; i++)
+            for (int j = i + 1; j < aussen.Count; j++)
             {
-                Arm a = arme[i], b = arme[j];
+                var (ka, a) = aussen[i];
+                var (kb, b) = aussen[j];
                 if (a.Stueck.Id == b.Stueck.Id) continue;
+                bool eine = a.Stueck.Kurve == b.Stueck.Kurve;
                 double gerade = -a.Richtung.Mal(b.Richtung);
-                if (gerade < 0.866) continue; // mehr als 30 Grad Knick: keine durchgehende Straße
+                // Mehr als 30 Grad Knick: keine durchgehende Straße. Eine als eine Linie gezogene bleibt es bis 60 Grad
+                if (gerade < (eine ? 0.5 : 0.866)) continue;
+                if (ka != kb)
+                {
+                    // Über mehrere Kreuzungen hinweg nur, wenn die eine hinter der anderen auf derselben Achse liegt
+                    V weg = V.Aus(_z.Knoten[kb].Ort) - V.Aus(_z.Knoten[ka].Ort);
+                    if (weg.Mal(a.Richtung) > 0 || Math.Abs(weg.Kreuz(a.Richtung)) > Math.Max(a.Halb, b.Halb)) continue;
+                }
                 var wert = (Math.Min(a.Halb, b.Halb) > 0 ? (int)Math.Round(Math.Min(a.Halb, b.Halb) * 1000) : 0,
-                    a.Stueck.Kurve == b.Stueck.Kurve ? 1 : 0, Math.Round(gerade, 4), -Math.Min(a.Stueck.Kurve, b.Stueck.Kurve));
+                    eine ? 1 : 0, Math.Round(gerade, 4), -Math.Min(a.Stueck.Kurve, b.Stueck.Kurve));
                 if (ai >= 0 && wert.CompareTo(bestes) <= 0) continue;
                 bestes = wert; ai = i; bi = j;
             }
-        if (ai < 0) return;
-        arme[ai].Durch = arme[bi].Durch = true;
+        if (ai < 0) return durch;
+        durch.Add((aussen[ai].Arm.Stueck.Id, aussen[ai].Arm.AmAnfang));
+        durch.Add((aussen[bi].Arm.Stueck.Id, aussen[bi].Arm.AmAnfang));
+        int start = aussen[ai].Knoten, ziel = aussen[bi].Knoten;
+        if (start == ziel) return durch;
+        // Der kürzeste Weg durch die Form, über die Stücke zwischen ihren Kreuzungen
+        var weit = verbund.ToDictionary(k => k, _ => double.MaxValue);
+        var ueber = new Dictionary<int, (int Knoten, Stueck Stueck)>();
+        var offen = new HashSet<int>(verbund);
+        weit[start] = 0;
+        while (offen.Count > 0)
+        {
+            int hier = offen.MinBy(k => weit[k]);
+            offen.Remove(hier);
+            if (hier == ziel || weit[hier] == double.MaxValue) break;
+            foreach (var arm in Roh(hier).Arme)
+            {
+                int fern = arm.AmAnfang ? arm.Stueck.Nach : arm.Stueck.Von;
+                if (!offen.Contains(fern) || !IstInnen(arm.Stueck) || weit[hier] + arm.Lang >= weit[fern]) continue;
+                weit[fern] = weit[hier] + arm.Lang;
+                ueber[fern] = (hier, arm.Stueck);
+            }
+        }
+        for (int k = ziel; k != start && ueber.TryGetValue(k, out var schritt); k = schritt.Knoten)
+        {
+            durch.Add((schritt.Stueck.Id, true));
+            durch.Add((schritt.Stueck.Id, false));
+        }
+        return durch;
     }
 
     /// <summary>Eine Linie, um ein Maß nach links versetzt, das vom Anfang zum Ende gleichmäßig wechselt.</summary>
@@ -433,6 +499,13 @@ public sealed class Netzform
             neu[k] = kette[k] + r.Einheit.Links * mass;
         }
         return neu;
+    }
+
+    /// <summary>Wo die Randlinie eines Arms an der Kreuzung endet, links oder rechts vom Knoten weg gesehen.</summary>
+    private static V Randpunkt(Arm a, bool links)
+    {
+        var (ort, richtung) = a.Bei(a.Schnitt);
+        return ort + richtung.Links * ((links ? 1 : -1) * (a.Halb - a.Rand - 0.075));
     }
 
     private static void Linien(Knotenform f)
@@ -452,10 +525,12 @@ public sealed class Netzform
         if (n < 3) return;
         for (int j = 0; j < n; j++)
         {
-            // Vor einem wartenden Arm läuft der Rand der durchgehenden Straße unterbrochen weiter
+            // Vor jedem Arm, der in die durchgehende Straße mündet, läuft ihr Rand unterbrochen weiter
             int i = (j + n - 1) % n, k = (j + 1) % n;
-            if (!arme[j].Wartet || arme[i].Wartet || arme[k].Wartet || innen[i].Length < 2 || innen[j].Length < 2) continue;
-            f.Linien.Add(new Farblinie([innen[i][0], innen[j][^1]], 0.25, true));
+            if (arme[j].Durch || !arme[i].Durch || !arme[k].Durch) continue;
+            // Fehlt der Rand an einer Seite, weil die Nachbarkreuzung ihn verschluckt, beginnt die Linie an der Randlinie des durchgehenden Arms
+            V von = innen[i].Length >= 2 ? innen[i][0] : Randpunkt(arme[i], true), bis = innen[j].Length >= 2 ? innen[j][^1] : Randpunkt(arme[k], false);
+            if (von.Bis(bis) > 0.5) f.Linien.Add(new Farblinie([von, bis], 0.25, true));
         }
     }
 
@@ -474,6 +549,9 @@ public sealed class Netzform
         if (bis - von < 0.05) return verlauf;
         // Der Weg zählt ab dem Anfang der gezogenen Straße, nicht ab dem Stück. Wird sie geteilt, bleiben Striche und Pfeile, wo sie sind
         double basis = s.T0 == 0 ? 0 : s.Form.Ausschnitt(0, s.T0).Laenge / 1000.0;
+        // Auf einer geraden Straße zählt der Ort ab ihrem Anfang, nicht ab dem Stück: So ist er vor und nach einer Teilung derselbe
+        bool gerade = s.Form.Gerade && linie.Count == 2;
+        V anfang = V.Aus(s.Form.Von), achse = (V.Aus(s.Form.Nach) - anfang).Einheit;
         for (int i = 0; i + 1 < linie.Count; i++)
         {
             double lang = linie[i].Bis(linie[i + 1]);
@@ -482,12 +560,16 @@ public sealed class Netzform
             double a = Math.Max(von, weg), b = Math.Min(bis, weg + lang);
             if (b > a)
             {
-                int teile = Math.Max(1, (int)Math.Ceiling((b - a) / 3));
-                for (int t = verlauf.Count == 0 ? 0 : 1; t <= teile; t++)
+                // Punkte an festen Stellen des Wegs, alle 3 m ab dem Anfang der gezogenen Straße, dazu die beiden Enden.
+                // Wird eine Straße geteilt, liegen die Punkte ihrer Stücke deshalb, wo sie vorher lagen, und fern der Teilung ändert sich im Bild nichts
+                if (verlauf.Count == 0) verlauf.Add((linie[i] + richtung * (a - weg), richtung, basis + a));
+                for (double stelle = Math.Ceiling((basis + a) / 3) * 3; stelle < basis + b - 0.05; stelle += 3)
                 {
-                    double hier = a + (b - a) * t / teile;
-                    verlauf.Add((linie[i] + richtung * (hier - weg), richtung, basis + hier));
+                    if (stelle < basis + a + 0.05) continue;
+                    V ort = gerade ? anfang + achse * stelle : linie[i] + richtung * (stelle - basis - weg);
+                    verlauf.Add((ort, richtung, stelle));
                 }
+                verlauf.Add((linie[i] + richtung * (b - weg), richtung, basis + b));
             }
             weg += lang;
         }
@@ -670,6 +752,10 @@ public sealed class Netzform
                         foreach (var k in z.Knoten.Values)
                             if (k.Ort.Bis(tor.Ort) <= Inhalt.Torfang) knoten.Add(k.Id);
             }
+        // Kreuzungen in einer gemeinsamen Form teilen sich die Vorfahrt: Ändert sich eine, kann an jeder eine Haltelinie wechseln
+        foreach (var z in new[] { davor, danach })
+            foreach (int k in knoten.ToList())
+                if (z.Knoten.ContainsKey(k)) foreach (int nachbar in z.Form.Verbund(k)) knoten.Add(nachbar);
         // An einer Kreuzung hängt die Form jedes Arms von den anderen ab
         foreach (int k in knoten)
         {

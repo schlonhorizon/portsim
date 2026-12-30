@@ -171,6 +171,9 @@ public partial class Werkzeug : Node3D
     /// <summary>Ab jetzt gilt wieder die echte Maus. Für Skripte, die Mausereignisse durch denselben Weg schicken wie ein Spieler.</summary>
     public void Echt() => _skript = false;
 
+    /// <summary>Für Aufnahmen mit echten Ereignissen: Nur Mausbewegungen an diese Stelle zählen, die Maus des Rechners nicht.</summary>
+    public Vector2? NurMaus;
+
     /// <summary>Der Zeiger ist nicht über der Karte. Für Bilder ohne Vorschau.</summary>
     public void ZeigerWeg()
     {
@@ -289,6 +292,7 @@ public partial class Werkzeug : Node3D
         switch (e)
         {
             case InputEventMouseMotion bewegung:
+                if (NurMaus is { } nur && bewegung.Position.DistanceTo(nur) > 2) break;
                 _maus = bewegung.Position;
                 _ruhe = 0;
                 break;
@@ -1049,7 +1053,7 @@ public partial class Werkzeug : Node3D
                     _haupt.Werke.Toene(_plan.Weg.Where(id => z.Finde(id) is not (Stueck or Knoten)));
                     foreach (int id in _plan.Weg)
                         // Mit der Mauer gehen der Boden dahinter und das Becken davor
-                        if (z.Finde(id) is Kai mauer) _haupt.Werke.KaiWeg(N("wegunten"), z, mauer);
+                        if (z.Finde(id) is Kai mauer) _haupt.Werke.KaiWeg(N("wegunten"), z, mauer, _plan.Danach);
                     Zeigertext = z.Name(_plan.Befehl.Wert) + " abreißen" + (_plan.Hinweis.Length > 0 ? ", " + _plan.Hinweis : "");
                     // Endet das Stück an einer Kreuzung, ändert die sich mit: Sie ist hell markiert, und der Hinweis sagt, was aus ihr wird
                     if (z.Finde(_plan.Befehl.Wert) is Stueck stueck)
@@ -1092,6 +1096,8 @@ public partial class Werkzeug : Node3D
                     var w = danach.Finde(id)!;
                     // Eingefärbt ist nur, was neu entsteht. Ein Stück, das nur geteilt wird, bleibt, wie es aussieht
                     if (w is Knoten || (w is Stueck teil && alteKurven.Contains(teil.Kurve) && _plan.Befehl.Art == BefehlArt.StrasseBauen)) continue;
+                    // Ein Stummel zwischen zwei Kreuzungen einer gemeinsamen Form ist Kreuzungsfläche: Als blauer Balken mitten im Belag sähe er aus wie etwas, das es danach nicht gibt
+                    if (w is Stueck stummel && danach.Form.IstInnen(stummel)) continue;
                     _haupt.Werke.Umriss(N(ZeigertextGelb ? "hinweis" : "neu"), danach, w, Colors.White);
                     if (w is Kai kai) _haupt.Werke.Bodenflaechen(N("fuellung"), N("becken"), kai);
                 }

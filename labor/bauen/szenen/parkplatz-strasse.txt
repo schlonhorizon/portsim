@@ -16,6 +16,9 @@ maus 925 731
 vorschau
 klick 925 731
 halte c
+rueckgaengig
+halte d
+wiederholen
 
 szene parkplatz-strasse
 weit 925 740 330 0 89

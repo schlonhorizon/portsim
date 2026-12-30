@@ -499,7 +499,10 @@ public static partial class Regeln
             case Rechteck r:
                 var teile = Inhalt.Teile(r);
                 if (teile.Mangel.Length > 0) liste.Add(teile.Mangel);
-                if (r.Art == Rechteckart.Parkplatz && r.Einfahrten.Length == 0) liste.Add("Keine Einfahrt. Setz mit dem Werkzeug Einfahrt eine an den Rand.");
+                if (r.Art == Rechteckart.Parkplatz && r.Einfahrten.Length == 0) liste.Add("Keine Einfahrt. Wähl unter Parken die Art „Einfahrt“ und klick auf den Rand.");
+                // Eine Einfahrt, die weder auf eine Terminalfläche noch auf eine Straße führt, erreicht niemand
+                else if (r.Art == Rechteckart.Parkplatz && !Inhalt.Tore(r).Any(tor => z.Terminals.Values.Any(t => Zahl.Enthaelt(t.Punkte, tor.Ort)) || z.Knoten.Values.Any(k => k.Ort.Bis(tor.Ort) <= Inhalt.Torfang)))
+                    liste.Add("An keiner Einfahrt endet eine Straße. Zieh eine Straße bis an eine Einfahrt.");
                 if (r.Art != Rechteckart.Parkplatz)
                 {
                     P[] proben = [r.Mitte, r.Ort(r.Laenge / 10, r.Tiefe / 10), r.Ort(r.Laenge * 9 / 10, r.Tiefe / 10), r.Ort(r.Laenge * 9 / 10, r.Tiefe * 9 / 10), r.Ort(r.Laenge / 10, r.Tiefe * 9 / 10)];
@@ -508,6 +511,12 @@ public static partial class Regeln
                 break;
             case Stellflaeche { Art: Stellart.Streifen } f:
                 if (!AnStrasse(z, f)) liste.Add("Liegt nicht an einer Straße. Zieh eine Straße an der offenen Seite entlang.");
+                break;
+            case Stellflaeche flaeche:
+                // Eine Abstellfläche erreicht man über die Terminalfläche, auf der sie liegt, oder von einer Straße an ihrem Rand
+                var umriss = Inhalt.Teile(flaeche).Umriss;
+                if (umriss.Length >= 3 && !umriss.Any(p => z.Terminals.Values.Any(t => Zahl.Enthaelt(t.Punkte, p))) && !AmRand(z, umriss))
+                    liste.Add("Keine Zufahrt: Die Fläche liegt weder auf einer Terminalfläche noch an einer Straße. Zieh eine Straße an ihren Rand.");
                 break;
             case Kran k when z.Kais.TryGetValue(k.Kai, out var kai):
                 var a = Inhalt.Abschnitte(kai)[k.Abschnitt];
@@ -528,6 +537,27 @@ public static partial class Regeln
     }
 
     /// <summary>Liegt vor der offenen Seite des Parkstreifens überall eine Fahrbahn?</summary>
+    /// <summary>Läuft eine Straße an diesem Umriss entlang oder endet an ihm, höchstens 3 m daneben?</summary>
+    private static bool AmRand(Zustand z, P[] umriss)
+    {
+        var rahmen = Rahmen.Um(umriss).Weiter(3_000);
+        foreach (var s in z.Stuecke.Values)
+        {
+            if (!Rahmen.Um(Inhalt.Linie(s, z)).Weiter(s.Halbe).Trifft(rahmen)) continue;
+            for (int i = 0; i < umriss.Length; i++)
+            {
+                P a = umriss[i], b = umriss[(i + 1) % umriss.Length];
+                int schritte = Math.Max(1, a.Bis(b) / 4_000);
+                for (int k = 0; k <= schritte; k++)
+                {
+                    Inhalt.Naechster(s, z, a + (b - a).Bruch(k, schritte), out _, out int d);
+                    if (d <= s.Halbe + 3_000) return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private static bool AnStrasse(Zustand z, Stellflaeche f)
     {
         var linie = f.Linie;

@@ -1,0 +1,21 @@
+# Leons Auslöser: eine Einmündung abreißen. Die Kreuzung fällt weg, die zwei Stücke der Landstraße werden wieder eins.
+# Rot ist nur die Seitenstraße mit ihrer Trompete, die Landstraße bleibt, wie sie aussieht
+lade hafen
+werkzeug strasse
+klick 650 620
+klick 650 700
+werkzeug auswahl
+zeiger weg
+szene abriss-einmuendung
+weit 650 680 260 0 89
+nah 650 690 95 0 60
+halte a
+werkzeug abreissen
+maus 650 660
+vorschau
+klick 650 660
+halte c
+kamera 650 690 70 0 89
+bild abriss-einmuendung-oben
+rueckgaengig
+halte d
