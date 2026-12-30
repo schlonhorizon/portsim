@@ -1,0 +1,165 @@
+{
+  "id": "bahnkran",
+  "art": "geraet",
+  "vorbild": "DB / DUSS Intermodal-Portalkran Ulm-Dornstadt Modul 2 (vollautomatisierter Bahnkran über 4 Gleisen, 48 m Spannweite)",
+  "masse": {
+    "breite": {
+      "wert": 48.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.deutschebahn.com/de/presse/presse-regional/pr-stuttgart-de/aktuell/presseinformationen/Fuer-mehr-Gueter-auf-der-Schiene-DB-montiert-drei-neue-vollautomatisierte-Krananlagen-im-Umschlagterminal-Ulm-Dornstadt-14070506 (Spannweite von 48 Metern über vier neuen, jeweils 720 m langen kranbaren Umschlaggleisen)"
+    },
+    "hoehe": {
+      "wert": 26.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.deutschebahn.com/de/presse/presse-regional/pr-stuttgart-de/aktuell/presseinformationen/Fuer-mehr-Gueter-auf-der-Schiene-DB-montiert-drei-neue-vollautomatisierte-Krananlagen-im-Umschlagterminal-Ulm-Dornstadt-14070506 (Höhe von rund 26 Metern)"
+    },
+    "gewicht_gesamt": {
+      "wert": 360,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.deutschebahn.com/de/presse/presse-regional/pr-stuttgart-de/aktuell/presseinformationen/Fuer-mehr-Gueter-auf-der-Schiene-DB-montiert-drei-neue-vollautomatisierte-Krananlagen-im-Umschlagterminal-Ulm-Dornstadt-14070506 (Gesamtgewicht eines Krans liegt bei etwa 360 Tonnen)"
+    },
+    "tragkraft": {
+      "wert": 41,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.deutschebahn.com/de/presse/presse-regional/pr-stuttgart-de/aktuell/presseinformationen/Fuer-mehr-Gueter-auf-der-Schiene-DB-montiert-drei-neue-vollautomatisierte-Krananlagen-im-Umschlagterminal-Ulm-Dornstadt-14070506 (bewegt Container mit einem Gewicht von bis zu 41 Tonnen)"
+    },
+    "gleise_ueberspannt": {
+      "wert": 4,
+      "einheit": "Gleise",
+      "art": "belegt",
+      "quelle": "https://www.deutschebahn.com/de/presse/presse-regional/pr-stuttgart-de/aktuell/presseinformationen/Fuer-mehr-Gueter-auf-der-Schiene-DB-montiert-drei-neue-vollautomatisierte-Krananlagen-im-Umschlagterminal-Ulm-Dornstadt-14070506 (vier neue, jeweils 720 m lange kranbare Umschlaggleise)"
+    },
+    "kranbahn_nutzlaenge": {
+      "wert": 720,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.deutschebahn.com/de/presse/presse-regional/pr-stuttgart-de/aktuell/presseinformationen/Fuer-mehr-Gueter-auf-der-Schiene-DB-montiert-drei-neue-vollautomatisierte-Krananlagen-im-Umschlagterminal-Ulm-Dornstadt-14070506 (vier jeweils 720 Meter lange kranbare Umschlaggleise)"
+    }
+  },
+  "silhouette": [
+    "Weit gespanntes, mächtiges Schienenportal (48 m Spannweite, rund 26 m hoch, ca. 360 t) über vier parallelen Ganzzug-Umschlaggleisen, Lkw-Ladespuren und Container-Zwischenabstellspuren",
+    "Kräftiger, hoher Doppel-Kastenträger (bzw. Fachwerk-/Kasten-Brückenträger) auf zwei weit auseinanderstehenden, A-förmigen Portalstützenpaaren mit optionalen seitlichen Kragarmen über äußere Lkw-Spuren",
+    "Aufgesetztes, geschlossenes E-Haus (Schaltschrank- und Transformatorraum) oben auf der Brücke nahe einer Portalstütze sowie durchgehender, beidseitig umwehrter Brücken-Laufsteg",
+    "Außenliegender Treppenturm mit Zwischenpodesten an einer Portalstütze und große Mittelspannungs-Kabeltrommel unten am Fahrwerksträger neben dem Schienenkanal",
+    "Hoch laufende Maschinen-Laufkatze mit schwingungsgedämpftem 8-Seil-Hubwerk und Intermodal-Greifrahmen (Spreader mit klappbaren Greifzangen) – in Ulm-Dornstadt erstmals ohne bemannte Krankabine (vollautomatisiert mit Fernsteuerstand)"
+  ],
+  "bauteile": [
+    {
+      "name": "brueckentraeger_und_portalstuetzen",
+      "beschreibung": "48 m weit gespannter Haupt-Brückenträger (26 m Gesamthöhe) auf zwei schweren A-förmigen Portalstützen-Paaren und unteren Fahrwerksträgern über vier parallelen Gleisen (Gleisabstand 4,5 m nach R13) sowie Lkw- und Abstellspuren. Durchgehender Wartungs-Laufsteg mit Geländer oben über die gesamte Brückenlänge",
+      "beweglich": "fährt elektrisch auf den beiden parallelen Kranschienen entlang der 720-m-Ladegleise",
+      "grenzen": "gesamte Kranbahn (720 m), Endpuffer an den Bahnenden"
+    },
+    {
+      "name": "schienenfahrwerke_und_kabeltrommel",
+      "beschreibung": "Vier schwere Mehrrad-Schienenfahrwerke (Bogies) auf ebenerdig eingedeckten Kranschienen mit Endpuffern, Sturmverriegelungen, Anti-Kollisions-Lasersensoren (für den Mehrkranbetrieb mit drei Kranen auf einer Bahn) und gelben Blitzleuchten plus akustischem Anfahrsignal. Unten an einem Fahrwerksträger sitzt eine große motorgetriebene Stromkabeltrommel mit Führung in den Schienenkanal",
+      "beweglich": "Stahlräder drehen auf den Schienen, Kabeltrommel wickelt synchron auf/ab",
+      "grenzen": "geführt auf fester Kranbahn"
+    },
+    {
+      "name": "treppenturm_und_podeste",
+      "beschreibung": "Durchgehender, feuerverzinkter Zickzack-Treppenturm mit Zwischenpodesten und Handläufen außen an einer Portalstütze vom unteren Fahrwerksträger bis auf das obere Brücken-Laufstegdeck sowie Wartungspodeste an E-Haus und Laufkatze",
+      "beweglich": "starr am Portalrahmen",
+      "grenzen": "starr"
+    },
+    {
+      "name": "e_haus_schaltanlage_und_trafo",
+      "beschreibung": "Geschlossenes, klimatisiertes Schaltschrank- und Transformatorhaus (E-Haus) oben auf dem Brückenträger neben der treppenseitigen Portalstütze, begehbar über den oberen Laufsteg; enthält Antriebs-Umrichter, Automatisierungs-SPS und Sensorik-Auswertung",
+      "beweglich": "starr auf dem Brückenträger",
+      "grenzen": "starr"
+    },
+    {
+      "name": "laufkatze_und_remote_sensorik",
+      "beschreibung": "Elektrische Laufkatze auf dem Brückenträger mit Hubwerk, Seilrollen und Kameras/Lasersensoren für Soft-Landing und automatisierte Container-Erkennung. In Ulm-Dornstadt ohne bemannte Krankabine (Not- und Ausnahmebedienung per Fernsteuerstand); bei klassischen bemannten DUSS-Bahnkranen hängt unter der Laufkatze eine rundum verglaste, mitfahrende Fahrerkabine mit Blick längs über die Gleise",
+      "beweglich": "fährt quer über die gesamte 48-m-Brücke",
+      "grenzen": "zwischen den Portalstützen (und bei Kragarm-Ausführung darüber hinaus)"
+    },
+    {
+      "name": "intermodal_spreader_mit_greifzangen",
+      "beschreibung": "41-t-Teleskopspreader (20/30/40/45 Fuß) mit vier Twistlocks für ISO-Container sowie vier klappbaren unteren Greifarmen (Piggyback-/Zangenarme) zum seitlichen Untergreifen von Wechselbrücken und kranbaren Sattelaufliegern, inkl. Soft-Landing-Steuerung zur Lärmreduktion",
+      "beweglich": "hebt/senkt vertikal, teleskopiert, optional drehbar (bei Drehlaufkatze), Greifzangen klappen ein/aus",
+      "grenzen": "Tragkraft bis 41 t, lichte Höhe über Schiene mind. 5,30 m im Betrieb (R13 §5.1)"
+    },
+    {
+      "name": "beleuchtung_und_scheinwerfer",
+      "beschreibung": "Durchgehende Reihe nach unten gerichteter LED-Flutlichter unter dem Brückenträger über allen vier Gleisen und Lkw-Spuren, gezielte Arbeitsscheinwerfer an der Laufkatze für die Waggon-Containerzapfen, rote Hindernisfeuer oben am Portal sowie gelbe Warn-Blitzleuchten an allen vier Schienenfahrwerken",
+      "beweglich": "Brückenleuchten starr, Katzleuchten fahren mit der Laufkatze",
+      "grenzen": "starr am Portal bzw. an der Laufkatze"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt",
+    "fahrersitz_optional_kabine",
+    "scheinwerfer_traeger_1",
+    "scheinwerfer_traeger_2",
+    "scheinwerfer_traeger_3",
+    "scheinwerfer_traeger_4",
+    "scheinwerfer_traeger_5",
+    "scheinwerfer_katze",
+    "warnleuchte_fahrwerk_vl",
+    "warnleuchte_fahrwerk_vr",
+    "warnleuchte_fahrwerk_hl",
+    "warnleuchte_fahrwerk_hr",
+    "hindernisfeuer_oben",
+    "kabelanschluss_trommel",
+    "einstieg_treppe"
+  ],
+  "farben": "Betreiberabhängig (bei DB/DUSS klassisch Verkehrsrot oder Blau/Grau für Portal und Träger, Weiß/Hellgrau für E-Haus, Gelb oder Rot mit schwarz-gelben Warnstreifen an Fahrwerken, Endpuffern und Spreader); Treppen, Podeste und Geländer feuerverzinkt silbergrau",
+  "varianten": [
+    "Bemannte Ausführung klassischer KV-Terminals (z. B. DUSS Kornwestheim: 43 m breit über 4 Gleise, 27 m hoch, 350 t, 41 t Traglast; DUSS Berlin-Großbeeren: 45 m breit, 24 m hoch, 320 t) mit unter der Laufkatze hängender verglaster Fahrerkabine",
+    "Ausführung mit ein- oder beidseitigen Kragarmen (bis 18 m nach R23 §5.1) über äußere Lkw-Spuren oder Abstellflächen",
+    "Seehafen-Bahnhofskran über 5 Gleise (z. B. HHLA Burchardkai) mit identischem Grundportal nach R23 §5.2"
+  ],
+  "ansichten": [
+    {
+      "blick": "pressemeldung_ulm_dornstadt",
+      "link": "https://www.deutschebahn.com/de/presse/presse-regional/pr-stuttgart-de/aktuell/presseinformationen/Fuer-mehr-Gueter-auf-der-Schiene-DB-montiert-drei-neue-vollautomatisierte-Krananlagen-im-Umschlagterminal-Ulm-Dornstadt-14070506"
+    },
+    {
+      "blick": "vergleich_intermodal_rmg_aufbau",
+      "link": "https://www.konecranes.com/system/files/2024-03/7520_konecranes_rmg_tech_document_newbrand_v2.pdf"
+    }
+  ],
+  "fehlt": [
+    "Exakte Gesamtlänge in Kranfahrtrichtung (Puffer-zu-Puffer) und lichte Weite zwischen den Portalbeinen speziell für Ulm-Dornstadt (nicht in der DB-Pressemeldung genannt; bei vergleichbaren Intermodal-RMG z. B. Kalmar RMG 25,3–28,19 m Puffer-zu-Puffer und 15–18 m lichte Beinweite)",
+    "Exakte Kragarmlängen (sofern vorhanden) und exakte Hubhöhe unter Spreader in Metern (in der DB-Pressemeldung nur Gesamthöhe rund 26 m und 48 m Spannweite genannt)",
+    "Exakte Hub-, Katz- und Kranfahrgeschwindigkeiten sowie Radanzahl und Radlasten speziell für Ulm-Dornstadt (Herstellerdatenblatt der konkreten Ausschreibung nicht öffentlich)",
+    "Exakter Herstellername der drei neuen Ulm-Dornstadt-Krane (in der DB-Pressemeldung nicht genannt)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "breite (Spannweite) = 48.0 m, hoehe = 26.0 m (rund 26 m)",
+      "quelle": "https://www.deutschebahn.com/de/presse/presse-regional/pr-stuttgart-de/aktuell/presseinformationen/Fuer-mehr-Gueter-auf-der-Schiene-DB-montiert-drei-neue-vollautomatisierte-Krananlagen-im-Umschlagterminal-Ulm-Dornstadt-14070506",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (DB-Pressemeldung direkt geöffnet: 'Höhe von rund 26 Metern und einer Spannweite von 48 Metern')"
+    },
+    {
+      "wert": "gewicht_gesamt = 360 t (etwa 360 t)",
+      "quelle": "https://www.deutschebahn.com/de/presse/presse-regional/pr-stuttgart-de/aktuell/presseinformationen/Fuer-mehr-Gueter-auf-der-Schiene-DB-montiert-drei-neue-vollautomatisierte-Krananlagen-im-Umschlagterminal-Ulm-Dornstadt-14070506",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (DB-Pressemeldung direkt geöffnet: 'Gesamtgewicht eines Krans liegt bei etwa 360 Tonnen')"
+    },
+    {
+      "wert": "tragkraft = 41 t",
+      "quelle": "https://www.deutschebahn.com/de/presse/presse-regional/pr-stuttgart-de/aktuell/presseinformationen/Fuer-mehr-Gueter-auf-der-Schiene-DB-montiert-drei-neue-vollautomatisierte-Krananlagen-im-Umschlagterminal-Ulm-Dornstadt-14070506",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (DB-Pressemeldung direkt geöffnet: 'Container mit einem Gewicht von bis zu 41 Tonnen')"
+    },
+    {
+      "wert": "gleise_ueberspannt = 4, kranbahn_nutzlaenge = 720 m",
+      "quelle": "https://www.deutschebahn.com/de/presse/presse-regional/pr-stuttgart-de/aktuell/presseinformationen/Fuer-mehr-Gueter-auf-der-Schiene-DB-montiert-drei-neue-vollautomatisierte-Krananlagen-im-Umschlagterminal-Ulm-Dornstadt-14070506",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (DB-Pressemeldung direkt geöffnet: 'vier neuen, jeweils 720 Meter langen kranbaren Umschlaggleisen')"
+    },
+    {
+      "wert": "Vollautomatisiert ohne Krankabinen (Fernsteuerstand für Notbedienung)",
+      "quelle": "https://www.deutschebahn.com/de/presse/presse-regional/pr-stuttgart-de/aktuell/presseinformationen/Fuer-mehr-Gueter-auf-der-Schiene-DB-montiert-drei-neue-vollautomatisierte-Krananlagen-im-Umschlagterminal-Ulm-Dornstadt-14070506",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (DB-Pressemeldung direkt geöffnet: 'Portalkrane eingesetzt, die ohne Krankabinen auskommen ... Im Falle einer Notbedienung gibt es einen Fernsteuerstand')"
+    }
+  ]
+}
