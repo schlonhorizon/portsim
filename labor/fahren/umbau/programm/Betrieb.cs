@@ -10,6 +10,7 @@ internal sealed record Auftrag(string Flaeche, int Fahrzeuge, long Startwert)
 {
     /// <summary>Takte vom Beginn der Rechnung bis zur Übernahme: 3 s Echtzeit bei Faktor 30.</summary>
     public int Vorlauf { get; init; } = 180;
+    public int Nachlauf { get; init; } = 1800;
     public int Kerne { get; init; } = Mehrkern.Ueblich;
 
     /// <summary>Reach Stacker, Fahrzeuge für die Krane, Lkw.</summary>
@@ -52,7 +53,7 @@ internal sealed class Betrieb
         var l = laeufer ?? new Mehrkern(a.Kerne);
         var f = Grundriss.Baue(a.Flaeche, _nummern, l);
         var (s, z, lk) = a.Flotte();
-        Welt = new Welt(f, Netz.Baue(f, l), l, hintergrund ?? Hintergrund, s, z, lk, a.Startwert);
+        Welt = new Welt(f, Netz.Baue(f, l), l, hintergrund ?? Hintergrund, s, z, lk, a.Startwert) { Nachlauf = a.Nachlauf };
         _bau = new Bauzufall(new Zufall(a.Startwert * 1009), _nummern, f);
         _wann = new Zufall(a.Startwert * 2003);
     }
@@ -147,6 +148,7 @@ internal static class Laufen
             var fest = b.Fertig.Where(x => x.Umbau.Dazu != null).Select(x => (x.FestUm - x.Seit) / 2.0).ToList();
             Console.WriteLine($"   {b.Fertig.Count} Umbauten ({b.Ohne}-mal passte nichts): {string.Join(", ", b.Arten.OrderBy(x => x.Key).Select(x => $"{x.Key} {x.Value}"))}");
             Console.WriteLine($"   Wege wieder da: Mitte {P(d, 50):0} ms, 95 % {P(d, 95):0} ms, längste {P(d, 100):0} ms. Baubefehl: Mitte {P(b.Befehl, 50):0.0} ms, längster {P(b.Befehl, 100):0.0} ms. Takt der Übernahme: Mitte {P(b.Uebernahme, 50):0.0} ms, 95 % {P(b.Uebernahme, 95):0.0} ms, längster {P(b.Uebernahme, 100):0.0} ms");
+            Console.WriteLine($"   Kürzere Wege übernommen {w.Zaehler.Nachgebessert}-mal, sonst kam vorher der nächste Umbau. Rechnung dafür: längste {P(b.Hintergrund.Nachbessern, 100):0} ms. Auf Rechnungen gewartet insgesamt {b.Hintergrund.Gewartet / 1000:0} s");
             Console.WriteLine($"   Spielzeit bis neue Mauern stehen: Mitte {P(fest, 50):0} s, 95 % {P(fest, 95):0} s, längste {P(fest, 100):0} s. Bis ein Bauwerk vor dem Abriss leer ist: Mitte {P(leer, 50):0} s, 95 % {P(leer, 95):0} s, längste {P(leer, 100):0} s");
         }
         Console.WriteLine($"   Prüfsumme {kette.Ergebnis:x16}");

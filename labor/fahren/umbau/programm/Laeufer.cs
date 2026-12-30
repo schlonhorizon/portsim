@@ -31,16 +31,21 @@ internal sealed class Mehrkern(int kerne) : ILaeufer
 internal sealed class Nebenher : IHintergrund
 {
     private Task _arbeit = Task.CompletedTask;
-    public readonly List<double> Dauer = [];
+    public readonly List<double> Dauer = [], Nachbessern = [];
     /// <summary>So lange stand die Simulation, weil die Wege noch nicht fertig waren.</summary>
     public double Gewartet;
 
-    public void Starte(Action arbeit) => _arbeit = Task.Factory.StartNew(() =>
+    public void Starte(Action arbeit, bool nachbessern)
     {
-        long t = Stopwatch.GetTimestamp();
-        arbeit();
-        Dauer.Add(Stopwatch.GetElapsedTime(t).TotalMilliseconds);
-    }, TaskCreationOptions.LongRunning);
+        // Eine abgebrochene Rechnung läuft noch kurz aus. Das zählt zur Dauer der nächsten dazu.
+        var (vorher, t) = (_arbeit, Stopwatch.GetTimestamp());
+        _arbeit = Task.Factory.StartNew(() =>
+        {
+            vorher.GetAwaiter().GetResult();
+            arbeit();
+            (nachbessern ? Nachbessern : Dauer).Add(Stopwatch.GetElapsedTime(t).TotalMilliseconds);
+        }, TaskCreationOptions.LongRunning);
+    }
 
     public void Warte()
     {

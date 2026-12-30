@@ -33,6 +33,13 @@ public sealed class Route
     public required Menge Beruehrt { get; init; }
     /// <summary>Ausgeschriebene Wege je Fahrzeugart, solange sie jemand braucht.</summary>
     internal readonly Weg?[] Voll = new Weg?[Fahrzeugart.Anzahl];
+    internal bool UeberPlaetze { get { foreach (var s in Strecken) if (s.UeberPlaetze) return true; return false; } }
+    internal bool Selbe(Route r)
+    {
+        if (r.Strecken.Length != Strecken.Length) return false;
+        for (int i = 0; i < Strecken.Length; i++) if (r.Strecken[i] != Strecken[i]) return false;
+        return true;
+    }
     internal bool Gleich(Route r)
     {
         if (r.Strecken.Length != Strecken.Length) return false;
@@ -40,6 +47,9 @@ public sealed class Route
         return true;
     }
 }
+
+/// <summary>Sagt einer Rechnung im Hintergrund, dass niemand mehr auf sie wartet. Ihr Ergebnis wird dann verworfen, deshalb darf es vom Zeitpunkt abhängen.</summary>
+public sealed class Abbruch { public volatile bool Ja; }
 
 /// <summary>
 /// Verfahren 1: Jedes Bauwerk bringt die Wege in seinem Inneren mit. Frei gesucht wird nur von Tor zu Tor.
@@ -50,17 +60,18 @@ public sealed class Netz
     public const int Varianten = 2;
     private const int Grenze = 39_000;
     public Flaeche Flaeche { get; }
-    private readonly Dictionary<long, Strecke?> _frei = [];
+    private Dictionary<long, Strecke?> _frei = [];
     /// <summary>Je Bauwerk die Strecken im Inneren, in der Reihenfolge von Bauwerk.Innen.</summary>
     private readonly Dictionary<int, Strecke?[]> _innen = [];
     // Je Platz, wie es hinein und hinaus geht: Tornummer und Strecke
     private readonly List<(int Tor, Strecke S)>?[] _hinein = new List<(int, Strecke)>?[Menge.Groesse], _hinaus = new List<(int, Strecke)>?[Menge.Groesse];
-    private readonly Dictionary<int, Strecke> _direkt = [];
-    private readonly Dictionary<int, Route?[]> _routen = [];
-    private Dictionary<int, Route?[]>? _vorher;
-
-    /// <summary>Bei der Übernahme: Wege, die gleich geblieben sind, müssen nicht noch einmal ausgeschrieben werden.</summary>
-    public void Folge(Netz alt) { _vorher = alt._routen; alt._vorher = null; }
+    private Dictionary<int, Strecke> _direkt = [];
+    /// <summary>Alle Wege, die im Betrieb vorkommen. Steht nach dem Bau fest.</summary>
+    private Dictionary<int, Route?[]> _routen = [];
+    /// <summary>Was darüber hinaus gefragt wird.</summary>
+    private readonly Dictionary<int, Route?[]> _seltene = [];
+    /// <summary>Paare, für die der Umweg über die Tore zu lang war und die deshalb einen eigenen Weg haben.</summary>
+    private Dictionary<int, Strecke> _eigen = [];
 
     /// <summary>Zähler für den Bericht: neu gerechnete, übernommene und unmögliche Strecken.</summary>
     public int Gerechnet { get; private set; }
@@ -95,6 +106,11 @@ public sealed class Netz
     private static Lage Platzlage(Halteplatz p, int klasse, bool hinaus) => p.Lage(klasse != Fahrzeugart.Gespann ? Fahrzeugart.Suchart(klasse) : Fahrzeugart.Alle[hinaus ? Fahrzeugart.Lkw : Fahrzeugart.Zug]);
 
     private static int Klasse(Halteplatz p) => p.Nimmt(Fahrzeugart.Stapler) ? Fahrzeugart.KlasseStapler : p.Nimmt(Fahrzeugart.Autonom) ? Fahrzeugart.KlasseAutonom : Fahrzeugart.Gespann;
+
+    /// <summary>Verfahren 2 rechnet nur Paare, die im Betrieb vorkommen. Von Stellplatz zu Stellplatz fährt niemand.</summary>
+    public static bool Gebraucht(Halteplatz x, Halteplatz y) => x != y && (x.Arten & y.Arten) != 0 && x.Art != Platzart.Ausfahrt && y.Art != Platzart.Einfahrt
+        && !(x.Art == y.Art && x.Art is Platzart.Stellplatz or Platzart.Staplerheim or Platzart.Kranschlange or Platzart.Kran) && !(x.Art == Platzart.Kran && y.Art == Platzart.Kranschlange);
+    private static bool Gebraucht(Flaeche f, in Tor von, in Tor nach) => von.Platz < 0 || nach.Platz < 0 || Gebraucht(f.Platz(von.Platz), f.Platz(nach.Platz));
 
     /// <param name="alt">Netz der Fassung davor. Ohne wird alles gerechnet.</param>
     public static Netz Baue(Flaeche f, ILaeufer laeufer, Netz? alt = null, Bauwerk? dazu = null, Bauwerk? weg = null)
@@ -139,7 +155,7 @@ public sealed class Netz
 
         // 3. Wer über die gewöhnlichen Tore nicht zu erreichen ist, bekommt eigene Wege bis vor seinen Platz
         var (rein2, raus2) = (new List<(Bauwerk W, int Tor, Tor T)>(), new List<(Bauwerk W, int Tor, Tor T)>());
-        n.Reserven(raus, rein, raus2, rein2);
+        if (!f.Einzeln) n.Reserven(raus, rein, raus2, rein2);
         if (rein2.Count + raus2.Count > 0)
         {
             Verbinde(raus, rein2);
@@ -148,6 +164,8 @@ public sealed class Netz
             Erledige();
         }
         n.Verknuepfe();
+        if (!f.Einzeln) n.Setze1(laeufer, alt, dazu, weg, hier, dort, Ohne);
+        else foreach (var x in f.Alle) foreach (var y in f.Alle) if (Gebraucht(x, y)) n._routen[x.Nummer * Menge.Groesse + y.Nummer] = n.Setze(x.Nummer, y.Nummer);
         return n;
 
         void Verbinde(List<(Bauwerk W, int Tor, Tor T)> vonTore, List<(Bauwerk W, int Tor, Tor T)> nachTore)
@@ -157,7 +175,7 @@ public sealed class Netz
                 int nach = Tornummer(wz, iz);
                 foreach (var (wv, iv, tv) in vonTore)
                 {
-                    if (tv.Klasse != tz.Klasse) continue;
+                    if (tv.Klasse != tz.Klasse || f.Einzeln && !Gebraucht(f, tv, tz)) continue;
                     long s = Schluessel(Tornummer(wv, iv), nach);
                     Strecke? da = null;
                     if (alt != null && alt._frei.TryGetValue(s, out da) && (weg == null || da != null && !Lohnt(da, dort)))
@@ -205,9 +223,9 @@ public sealed class Netz
                 {
                     var (s, klasse, _, _, _) = zuPruefen[i];
                     var art = Fahrzeugart.Suchart(klasse);
-                    if (!su.Gilt(art, s.Regel, s.Von, s.Stuecke)) continue;
+                    if (!su.Gilt(art, s.Regel, s.Von, s.Stuecke, hier)) continue;
                     // Führt sie jetzt über neue Halteplätze?
-                    gilt[i] = dazu!.Plaetze.Count == 0 ? s : s.Mit(Beruehrung(f, art, s, bank));
+                    gilt[i] = dazu!.Plaetze.Count == 0 ? s : MitNeuen(f, art, s, hier, bank);
                 }
             });
             n.Geprueft += zuPruefen.Count;
@@ -429,7 +447,196 @@ public sealed class Netz
         }
     }
 
-    private static Menge Beruehrung(Flaeche f, Fahrzeugart art, Strecke s, Werkbank bank) => Fertig(f, art, s.Von, s.Nach, [.. s.Stuecke], s.Rueckwaerts, s.Regel, bank).Beruehrt;
+    /// <summary>Führt eine Strecke jetzt über neue Halteplätze? Nachgesehen wird nur im Kasten des Neuen.</summary>
+    private static Strecke MitNeuen(Flaeche f, Fahrzeugart a, Strecke s, in (int X0, int Y0, int X1, int Y1) k, Werkbank bank)
+    {
+        const int um = 16_000;
+        var beruehrt = s.Beruehrt;
+        var (x, y, r, h) = (s.Von.X, s.Von.Y, s.Von.Richtung, s.Von.Hinten);
+        foreach (var st in s.Stuecke)
+        {
+            int n = Math.Max(1, st.Laenge / 500), gewesen = 0, gedreht = 0;
+            for (int i = 1; i <= n; i++)
+            {
+                int l = (int)((long)st.Laenge * i / n), d = (int)((long)st.Drehung * i / n);
+                (x, y, r, h) = Suche.Weiter(a, x, y, r, h, new Stueck(l - gewesen, d - gedreht, st.Zurueck));
+                (gewesen, gedreht) = (l, d);
+                if (x < k.X0 - um || x > k.X1 + um || y < k.Y0 - um || y > k.Y1 + um || !f.PlaetzeNah(x, y)) continue;
+                bank.Raster.Clear();
+                f.Raster(a, new Lage(x, y, r, h), Weg.Rand, bank.Raster);
+                foreach (int c in bank.Raster) f.Belege(c, ref beruehrt);
+            }
+        }
+        return Flaeche.Gleich(beruehrt, s.Beruehrt) ? s : s.Mit(beruehrt);
+    }
+
+    // ---------------------------------------------------------------- Nachbessern
+
+    /// <summary>Setzt alle Wege zusammen und merkt sich, bei welchen Paaren es vielleicht deutlich kürzer ginge.</summary>
+    private void Setze1(ILaeufer laeufer, Netz? alt, Bauwerk? dazu, Bauwerk? weg, (int X0, int Y0, int X1, int Y1) hier, (int X0, int Y0, int X1, int Y1) dort, Func<Strecke, Strecke> ohne)
+    {
+        var f = Flaeche;
+        // 1. Was es schon gab, bleibt, soweit es noch gilt
+        if (alt != null)
+        {
+            var pruefen = new List<(int S, Strecke W, int Klasse)>();
+            foreach (var x in f.Alle)
+                foreach (var y in f.Alle)
+                {
+                    int s = x.Nummer * Menge.Groesse + y.Nummer;
+                    if (dazu != null && (x.Werk == dazu.Nummer || y.Werk == dazu.Nummer) || !alt._eigen.TryGetValue(s, out var w)) continue;
+                    if (dazu != null && Trifft(w.Kasten, hier)) pruefen.Add((s, w, Klasse(x.Nimmt(Fahrzeugart.Stapler) ? x : y))); else _eigen[s] = weg != null ? ohne(w) : w;
+                }
+            var gut = new Strecke?[pruefen.Count];
+            const int je = 16;
+            laeufer.Alle((pruefen.Count + je - 1) / je, (k, bank) =>
+            {
+                var su = new Suche(f, bank);
+                for (int i = k * je; i < Math.Min(pruefen.Count, (k + 1) * je); i++)
+                {
+                    var (_, w, klasse) = pruefen[i];
+                    var art = Fahrzeugart.Suchart(klasse);
+                    if (su.Gilt(art, w.Regel, w.Von, w.Stuecke, hier)) gut[i] = dazu!.Plaetze.Count == 0 ? w : MitNeuen(f, art, w, hier, bank);
+                }
+            });
+            for (int i = 0; i < gut.Length; i++) if (gut[i] is { } g) _eigen[pruefen[i].S] = g;
+        }
+
+        // 2. Zusammensetzen und verdächtige Paare sammeln. Nach einem Umbau sind das die, deren Weg sich geändert hat oder kürzer werden könnte,
+        // und alle, bei denen zum Nachbessern noch keine Zeit war.
+        var offenAlt = new HashSet<int>();
+        if (alt != null) foreach (var a in alt._offen) foreach (var (s, _, _) in a.Paare) offenAlt.Add(s);
+        var alle = new (int S, Route?[] R)[f.Alle.Count][];
+        var listen = new List<(int, Halteplatz, int)>?[f.Alle.Count * 3];
+        laeufer.Alle(f.Alle.Count, (i, _) =>
+        {
+            var y = f.Alle[i];
+            var hin = new List<(int, Route?[])>();
+            foreach (var x in f.Alle)
+            {
+                if (!Gebraucht(x, y)) continue;
+                int s = x.Nummer * Menge.Groesse + y.Nummer;
+                var r = Setze(x.Nummer, y.Nummer);
+                // Unveränderte Wege behalten ihr Objekt und damit alles, was schon ausgeschrieben ist
+                Route?[]? bisher = null;
+                if (alt != null && alt._routen.TryGetValue(s, out bisher)) for (int v = 0; v < Varianten; v++) if (r[v] != null && bisher[v] != null && r[v]!.Selbe(bisher[v]!)) r[v] = bisher[v];
+                hin.Add((s, r));
+                bool neu = bisher == null || dazu != null && (x.Werk == dazu.Nummer || y.Werk == dazu.Nummer) || offenAlt.Contains(s) || r[0] == null != (bisher[0] == null) || r[0] != null && !r[0]!.Gleich(bisher[0]!);
+                if (r[0] is not { } da) { if (!neu && weg == null) continue; }
+                else
+                {
+                    int lang = 0;
+                    foreach (var t in da.Strecken) lang += t.Laenge;
+                    if (!neu && (weg == null || Weit(x, dort) + Weit(y, dort) >= lang)) continue;
+                    long dx = x.X - y.X, dy = x.Y - y.Y;
+                    if (!da.UeberPlaetze && Zahl.Wurzel(dx * dx + dy * dy) * 108 / 100 + 10_000 > lang) continue;
+                }
+                int klasse = Klasse(x.Nimmt(Fahrzeugart.Stapler) ? x : y);
+                if (f.Verbunden(klasse, x.X, x.Y, y.X, y.Y)) (listen[i * 3 + klasse] ??= []).Add((s, x, r[0]?.Kosten ?? int.MaxValue));
+            }
+            alle[i] = hin.ToArray();
+        });
+        for (int i = 0; i < alle.Length; i++)
+        {
+            foreach (var (s, r) in alle[i]) _routen[s] = r;
+            for (int k = 0; k < 3; k++) if (listen[i * 3 + k] is { } liste) _offen.Add((f.Alle[i], k, liste));
+        }
+
+        static long Weit(Halteplatz p, in (int X0, int Y0, int X1, int Y1) k)
+        {
+            long dx = Math.Max(0, Math.Max(k.X0 - p.X, p.X - k.X1)), dy = Math.Max(0, Math.Max(k.Y0 - p.Y, p.Y - k.Y1));
+            return Zahl.Wurzel(dx * dx + dy * dy);
+        }
+    }
+
+    private readonly List<(Halteplatz Nach, int Klasse, List<(int S, Halteplatz Von, int Kosten)> Paare)> _offen = [];
+    /// <summary>So viele Paare könnten kürzere Wege bekommen.</summary>
+    public int Offen { get { int n = 0; foreach (var a in _offen) n += a.Paare.Count; return n; } }
+
+    /// <summary>
+    /// Liegen die Tore ungünstig, etwa dicht am Zaun, macht der zusammengesetzte Weg Schleifen.
+    /// Wo die Schätzung sagt, dass es deutlich kürzer geht, wird das Paar zusätzlich einzeln gesucht. Ergebnis ist ein neues Netz, das alte bleibt, wie es ist.
+    /// </summary>
+    public Netz Bessere(ILaeufer laeufer, Abbruch? abbruch = null)
+    {
+        var n = new Netz(Flaeche) { Gerechnet = Gerechnet, Uebernommen = Uebernommen, Unmoeglich = Unmoeglich, Geprueft = Geprueft };
+        foreach (var w in Flaeche.Werke) n._innen[w.Nummer] = _innen[w.Nummer];
+        n._frei = _frei;
+        n._direkt = _direkt;
+        Array.Copy(_hinein, n._hinein, _hinein.Length);
+        Array.Copy(_hinaus, n._hinaus, _hinaus.Length);
+        n._eigen = new Dictionary<int, Strecke>(_eigen);
+        n._routen = new Dictionary<int, Route?[]>(_routen);
+        n.Bessere1(laeufer, _offen, abbruch);
+        return n;
+    }
+
+    private void Bessere1(ILaeufer laeufer, List<(Halteplatz Nach, int Klasse, List<(int S, Halteplatz Von, int Kosten)> Paare)> offen, Abbruch? abbruch)
+    {
+        var f = Flaeche;
+        var arbeiten = new List<(Halteplatz Nach, int Klasse, List<(int S, Halteplatz Von, int Kosten)> Paare)>(offen);
+        arbeiten.Sort((a, b) => a.Paare.Count != b.Paare.Count ? b.Paare.Count.CompareTo(a.Paare.Count) : a.Nach.Nummer != b.Nach.Nummer ? a.Nach.Nummer.CompareTo(b.Nach.Nummer) : a.Klasse.CompareTo(b.Klasse));
+
+        var fertig = new List<(int S, Strecke W)>[arbeiten.Count];
+        laeufer.Alle(arbeiten.Count, (i, bank) => fertig[i] = Suche1(f, arbeiten[i].Nach, arbeiten[i].Klasse, arbeiten[i].Paare, bank, abbruch));
+        foreach (var a in arbeiten) Verdaechtig += a.Paare.Count;
+        foreach (var liste in fertig)
+            foreach (var (s, w) in liste)
+            {
+                _eigen[s] = w;
+                _routen[s] = Setze(s / Menge.Groesse, s % Menge.Groesse);
+                Gebessert++;
+            }
+    }
+
+    /// <summary>Zähler für den Bericht: Paare, bei denen nachgesehen wurde, und solche, die einen eigenen Weg bekamen.</summary>
+    public int Verdaechtig { get; private set; }
+    public int Gebessert { get; private set; }
+    public int Eigene => _eigen.Count;
+
+    private static List<(int S, Strecke W)> Suche1(Flaeche f, Halteplatz nach, int klasse, List<(int S, Halteplatz Von, int Kosten)> paare, Werkbank bank, Abbruch? abbruch)
+    {
+        if (abbruch?.Ja == true) return [];
+        var ergebnis = new List<(int, Strecke)>();
+        var (art, su, ziel) = (Fahrzeugart.Suchart(klasse), new Suche(f, bank), Platzlage(nach, klasse, false));
+        var (regeln, lagen, alle) = (new Regel[paare.Count], new Lage[paare.Count], new Regel(0));
+        for (int i = 0; i < lagen.Length; i++)
+        {
+            lagen[i] = Platzlage(paare[i].Von, klasse, true);
+            Menge o = default, d = default;
+            foreach (var p in new[] { paare[i].Von, nach })
+            {
+                o.Setze(p.Nummer);
+                o.Vereinige(p.Konflikt);
+                // Im eigenen Lager darf es an anderen Arbeitsplätzen vorbeigehen. Sind sie besetzt, bleibt der Weg über die Tore.
+                if (p.Art is Platzart.Lager or Platzart.Stapler) foreach (var q in f.Werk(p.Werk)!.Plaetze) o.Setze(q.Nummer);
+                if (p.Art == Platzart.Stapler) d.Setze(p.Partner);
+            }
+            foreach (var p in new[] { paare[i].Von, nach }) if (p.Art == Platzart.Stapler) o.Loesche(p.Partner);
+            regeln[i] = new Regel(0, o, d);
+            var (ao, ad) = (alle.Ohne, alle.Dicht);
+            ao.Vereinige(o);
+            ad.Vereinige(d);
+            alle = alle with { Ohne = ao, Dicht = ad };
+        }
+        su.Stelle(art, regeln[0]);
+        if (!su.Offen(ziel)) return ergebnis;
+        su.Zu(art, ziel, nach.Art == Platzart.Stellplatz ? Anfahrt.Schraeg : Anfahrt.Frei, alle, lagen);
+        int umsonst = 0, vergebens = 0;
+        for (int i = 0; i < lagen.Length && umsonst < 3 && abbruch?.Ja != true; i++)
+        {
+            var l = lagen[i];
+            su.Stelle(art, regeln[i]);
+            int rest = su.Rest(l.X, l.Y, l.Richtung);
+            if (rest == int.MaxValue || paare[i].Kosten != int.MaxValue && (long)rest * 112 / 100 + 8000 > paare[i].Kosten) continue;
+            var st = su.Passt(l.X, l.Y, l.Richtung, l.Hinten) ? su.Von(l, Grenze, vergebens > 2 ? 3000 : paare[i].Kosten / 3 * 2 > rest ? 30_000 : 14_000) : null;
+            if (st == null) { if (su.Aufgegeben) { umsonst++; vergebens++; } continue; }
+            umsonst = -1000;
+            var w = Fertig(f, art, l, ziel, st, false, regeln[i], bank, rest);
+            if (paare[i].Kosten == int.MaxValue || (long)w.Kosten * 106 / 100 < paare[i].Kosten) ergebnis.Add((paare[i].S, w));
+        }
+        return ergebnis;
+    }
 
     // ---------------------------------------------------------------- Zusammensetzen
 
@@ -453,12 +660,7 @@ public sealed class Netz
     public Route? Hole(int von, int nach, int variante)
     {
         int s = von * Menge.Groesse + nach;
-        if (!_routen.TryGetValue(s, out var r)) 
-        {
-            _routen[s] = r = Setze(von, nach);
-            if (_vorher != null && _vorher.TryGetValue(s, out var alt))
-                foreach (var neu in r) foreach (var a in alt) if (neu != null && a != null && neu.Gleich(a)) Array.Copy(a.Voll, neu.Voll, neu.Voll.Length);
-        }
+        if (!_routen.TryGetValue(s, out var r) && !_seltene.TryGetValue(s, out r)) _seltene[s] = r = Setze(von, nach);
         return r[variante];
     }
 
@@ -466,6 +668,7 @@ public sealed class Netz
     {
         var r = new Route?[Varianten];
         if (_direkt.TryGetValue(von * Menge.Groesse + nach, out var d)) r[0] = Aus(d);
+        if (_eigen.TryGetValue(von * Menge.Groesse + nach, out var e)) { r[1] = r[0]; r[0] = Aus(e); if (r[1] != null && r[1]!.Kosten < r[0]!.Kosten) (r[0], r[1]) = (r[1], r[0]); }
         if (_hinaus[von] is not { } hinaus || _hinein[nach] is not { } hinein) return r;
         foreach (var (t1, a) in hinaus)
             foreach (var (t2, c) in hinein)

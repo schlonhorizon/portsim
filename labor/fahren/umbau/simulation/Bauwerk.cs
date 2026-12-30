@@ -126,6 +126,26 @@ public sealed class Bauwerk
         return new Rechteck(x, y, _w, (u1 - u0) / 2, (v1 - v0) / 2, was);
     }
 
+    /// <summary>
+    /// Für Verfahren 2: dasselbe Bauwerk ohne mitgebrachte Wege. Jeder Halteplatz hat dann nur noch sein eigenes Tor, und gesucht wird jeder Weg einzeln von Platz zu Platz.
+    /// Rampen, in die man rückwärts einsetzt, behalten ihr Stück.
+    /// </summary>
+    public Bauwerk Einzeln()
+    {
+        foreach (var i in Innen) if (i.Rueckwaerts) return this;
+        var b = new Bauwerk { Nummer = Nummer, Art = Art, Zugleich = Zugleich, Hintereinander = Hintereinander, VomKran = VomKran, VonDraussen = VonDraussen, Nochmal = Nochmal, _x = _x, _y = _y, _w = _w };
+        b.Fest.AddRange(Fest);
+        b.Umrisse.AddRange(Umrisse);
+        b.Gassen.AddRange(Gassen);
+        b.Plaetze.AddRange(Plaetze);
+        for (int i = 0; i < Plaetze.Count; i++)
+        {
+            var p = Plaetze[i];
+            b.Direkt(i, p.Nimmt(Fahrzeugart.Stapler) ? Fahrzeugart.KlasseStapler : p.Nimmt(Fahrzeugart.Autonom) ? Fahrzeugart.KlasseAutonom : Fahrzeugart.Gespann, p.Art != Platzart.Ausfahrt, p.Art != Platzart.Einfahrt);
+        }
+        return b;
+    }
+
     private int Platz(Platzart art, int u, int v, int winkel, int arten)
     {
         var (x, y) = Welt(u, v);

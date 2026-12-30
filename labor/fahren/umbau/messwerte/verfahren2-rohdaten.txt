@@ -1,0 +1,6 @@
+hafen-b Verfahren 2: alles neu 25628 ms, 10762 Strecken
+hafen-b: 10 Umbauten, 8 Kerne. Fläche und Netz zusammen: Mitte 5152 ms, 95 % 7796 ms, längste 7796 ms (nur Fläche: Mitte 6, längste 16). Längste 1: Eigenlager abreißen, gerechnet 7269, unmöglich 2057, übernommen 1403
+normal Verfahren 2: alles neu 29724 ms, 22278 Strecken
+normal: 10 Umbauten, 8 Kerne. Fläche und Netz zusammen: Mitte 9642 ms, 95 % 30020 ms, längste 30020 ms (nur Fläche: Mitte 9, längste 31). Längste 3: Lager abreißen, gerechnet 8440, unmöglich 0, übernommen 4430
+hafen-c Verfahren 2: alles neu 6796 ms, 8812 Strecken
+hafen-c: 10 Umbauten, 8 Kerne. Fläche und Netz zusammen: Mitte 730 ms, 95 % 1149 ms, längste 1149 ms (nur Fläche: Mitte 9, längste 11). Längste 9: Eigenlager setzen, gerechnet 297, unmöglich 63, übernommen 8147

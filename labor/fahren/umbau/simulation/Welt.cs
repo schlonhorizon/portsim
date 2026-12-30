@@ -46,13 +46,13 @@ public sealed class Fahrzeug
 /// <summary>Zähler für den Bericht. Sie beeinflussen nichts.</summary>
 public sealed class Zaehler
 {
-    public long Umschlag, Fahrten, KeinPlan, Umsonst, Aufgegeben, Abgeschleppt, Zugebaut, Umbauten;
+    public long Umschlag, Fahrten, KeinPlan, Umsonst, Aufgegeben, Abgeschleppt, Zugebaut, Umbauten, Nachgebessert;
 }
 
 /// <summary>Rechnet etwas nebenher. Die Simulation kennt keine Threads, das Programm reicht ihr so etwas herein.</summary>
 public interface IHintergrund
 {
-    void Starte(Action arbeit);
+    void Starte(Action arbeit, bool nachbessern = false);
     /// <summary>Kehrt zurück, wenn die Arbeit fertig ist.</summary>
     void Warte();
 }
@@ -60,7 +60,7 @@ public interface IHintergrund
 /// <summary>Rechnet sofort. Für Prüfungen.</summary>
 public sealed class Sofort : IHintergrund
 {
-    public void Starte(Action arbeit) => arbeit();
+    public void Starte(Action arbeit, bool nachbessern = false) => arbeit();
     public void Warte() { }
 }
 
@@ -264,6 +264,7 @@ public sealed class Welt
     public bool Baue(Umbau u, int vorlauf)
     {
         if (Baustelle != null || u.Dazu != null && !Bauzufall.Geht(Flaeche, u.Dazu)) return false;
+        if (_besserUm >= 0) { _abbruch!.Ja = true; _besserUm = -1; }
         var b = Baustelle = new Baustelle { Umbau = u, Seit = Takt, Vorlauf = vorlauf };
         if (u.Weg != null) foreach (var p in u.Weg.Plaetze) _gesperrt.Setze(p.Nummer);
         if (u.Weg != null) Ordne();
@@ -286,6 +287,28 @@ public sealed class Welt
         });
     }
 
+    /// <summary>Takte, nach denen kürzere Wege die ersten zusammengesetzten ablösen: 30 s Echtzeit bei Faktor 30. Gehört in den Spielstand.</summary>
+    public int Nachlauf { get; init; } = 1800;
+    private long _besserUm = -1;
+    private Netz? _besser;
+    private Abbruch? _abbruch;
+
+    /// <summary>Nach einem Umbau in Ruhe kürzere Wege suchen. Kommt vorher der nächste Umbau, wird das verworfen und danach mit erledigt.</summary>
+    private void Nachbessern()
+    {
+        if (Takt == _besserUm)
+        {
+            _hintergrund.Warte();
+            Netz = _besser!;
+            _besserUm = -1;
+            Zaehler.Nachgebessert++;
+        }
+        if (_besserUm >= 0 || Baustelle != null || Netz.Offen == 0) return;
+        _besserUm = Takt + Nachlauf;
+        var (n, l, a) = (Netz, _laeufer, _abbruch = new Abbruch());
+        _hintergrund.Starte(() => _besser = n.Bessere(l, a), true);
+    }
+
     private void Bauarbeit()
     {
         if (Baustelle is not { } b) return;
@@ -296,8 +319,7 @@ public sealed class Welt
         if (b.Los >= 0 && !b.Uebernommen && Takt >= b.Los + b.Vorlauf)
         {
             _hintergrund.Warte();
-            b.Netz!.Folge(Netz);
-            (Flaeche, Netz) = (b.Flaeche!, b.Netz);
+            (Flaeche, Netz) = (b.Flaeche!, b.Netz!);
             if (b.Umbau.Weg is { } w)
             {
                 foreach (var p in w.Plaetze) { _gesperrt.Loesche(p.Nummer); for (int a = 0; a < Fahrzeugart.Anzahl; a++) _ruhe.Remove(p.Nummer * Fahrzeugart.Anzahl + a); }
@@ -366,6 +388,7 @@ public sealed class Welt
     {
         Takt++;
         Bauarbeit();
+        Nachbessern();
         if (Takt % 60 == 0) Schleppe();
         Felder.Takt();
         for (int i = 0; i < Fahrzeuge.Count; i++)

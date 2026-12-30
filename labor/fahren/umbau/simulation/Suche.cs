@@ -522,12 +522,24 @@ public sealed class Suche(Flaeche f, Werkbank b)
         return _a.Zuglaenge == 0 || Math.Abs(Zahl.Diff(r, h)) <= Schief ? kosten : int.MaxValue;
     }
 
-    /// <summary>Gilt ein fertiges Stück auf dieser Fläche noch? Fährt es einmal ab.</summary>
-    public bool Gilt(Fahrzeugart a, Regel regel, Lage von, IReadOnlyList<Stueck> stuecke)
+    /// <summary>Gilt ein fertiges Stück noch, nachdem im Kasten etwas gebaut wurde? Nur dort wird nachgemessen, sonst hat sich nichts geändert.</summary>
+    public bool Gilt(Fahrzeugart a, Regel regel, Lage von, IReadOnlyList<Stueck> stuecke, in (int X0, int Y0, int X1, int Y1) k)
     {
+        const int um = 16_000;
         Stelle(a, regel);
         int x = von.X, y = von.Y, r = von.Richtung, h = von.Hinten;
-        return Fahre(ref x, ref y, ref r, ref h, stuecke, int.MaxValue) != int.MaxValue;
+        foreach (var st in stuecke)
+        {
+            int teil = a.Rueckwaerts ? 400 : 1000, n = Math.Max(1, (st.Laenge + teil / 2) / teil), gewesen = 0, gedreht = 0;
+            for (int i = 1; i <= n; i++)
+            {
+                int l = (int)((long)st.Laenge * i / n), d = (int)((long)st.Drehung * i / n);
+                (x, y, r, h) = Weiter(a, x, y, r, h, new Stueck(l - gewesen, d - gedreht, st.Zurueck));
+                (gewesen, gedreht) = (l, d);
+                if (x > k.X0 - um && x < k.X1 + um && y > k.Y0 - um && y < k.Y1 + um && !Passt(x, y, r, h)) return false;
+            }
+        }
+        return true;
     }
 
     /// <summary>Fährt die Stücke ab und zählt die Kosten zusammen. Unendlich, wenn etwas im Weg ist.</summary>

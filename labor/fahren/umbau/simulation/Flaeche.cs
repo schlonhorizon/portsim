@@ -94,6 +94,16 @@ public sealed class Flaeche
 
     // ---------------------------------------------------------------- Aufbau
 
+    /// <summary>Verfahren 2: Jeder Weg wird einzeln von Platz zu Platz gesucht.</summary>
+    public bool Einzeln { get; private set; }
+
+    public Flaeche AlsEinzeln(ILaeufer l)
+    {
+        var f = Neu(Name, Breite, Hoehe, Werke.ConvertAll(w => w.Einzeln()), l);
+        f.Einzeln = true;
+        return f;
+    }
+
     public static Flaeche Neu(string name, int breite, int hoehe, IEnumerable<Bauwerk> werke, ILaeufer l)
     {
         var f = new Flaeche { Name = name, Breite = breite, Hoehe = hoehe, Spalten = (breite + 2 * Rand + 1999) / 2000 * 4, Zeilen = (hoehe + 2 * Rand + 1999) / 2000 * 4 };
@@ -118,7 +128,7 @@ public sealed class Flaeche
     {
         var f = new Flaeche
         {
-            Name = Name, Breite = Breite, Hoehe = Hoehe, Spalten = Spalten, Zeilen = Zeilen, Frei = (ushort[])Frei.Clone(), FreiPlatz = (ushort[])FreiPlatz.Clone(),
+            Name = Name, Einzeln = Einzeln, Breite = Breite, Hoehe = Hoehe, Spalten = Spalten, Zeilen = Zeilen, Frei = (ushort[])Frei.Clone(), FreiPlatz = (ushort[])FreiPlatz.Clone(),
             Frei2 = (ushort[])Frei2.Clone(), FreiPlatz2 = (ushort[])FreiPlatz2.Clone(), Aufschlag = (byte[])Aufschlag.Clone(), Langsam = (bool[])Langsam.Clone(),
             _belegt = (ushort[])_belegt.Clone(), _belegung = [.. _belegung],
         };
@@ -256,11 +266,12 @@ public sealed class Flaeche
         if (_belegung.Count >= ushort.MaxValue) throw new InvalidOperationException("Zu viele Belegungen");
         _belegung.Add(m);
         return (ushort)(_zuletzt = _belegung.Count - 1);
-        static bool Gleich(in Menge a, in Menge b)
-        {
-            for (int i = 0; i < Menge.Groesse; i += 64) if (a.Teil(i >> 6) != b.Teil(i >> 6)) return false;
-            return true;
-        }
+    }
+
+    internal static bool Gleich(in Menge a, in Menge b)
+    {
+        for (int i = 0; i < Menge.Groesse; i += 64) if (a.Teil(i >> 6) != b.Teil(i >> 6)) return false;
+        return true;
     }
 
     private void Ruhezellen(Halteplatz p, List<int> zellen)
