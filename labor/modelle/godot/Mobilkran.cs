@@ -70,10 +70,11 @@ public static class Mobilkran
         var w = new Werkstueck { Schmutz = 0.5f };
         bool nah = stufe == 0, mittel = stufe <= 1;
         const float l = Laenge / 2;
+        if (!mittel) using (w.Aus(Werkstueck.Wahl(2), Stoff.Lack, 0.5f)) w.Quader(-l + 0.001f, l - 0.001f, 1.05f, 2.15f, -1.55f, 1.55f, 0);
         using (w.Aus(Werkstueck.Wahl(2), Stoff.Lack, 0.55f))
         {
             // Längskasten, an den Enden flacher
-            w.Prisma(new Vector2[] { new(-l + 0.05f, 1.42f), new(-l + 0.9f, 1.05f), new(l - 0.9f, 1.05f), new(l - 0.05f, 1.42f), new(l - 0.05f, 1.95f), new(3.4f, 2.18f), new(-3.4f, 2.18f), new(-l + 0.05f, 1.95f) }, -1.55f, 1.55f, 0.05f);
+            if (mittel) w.Prisma(new Vector2[] { new(-l + 0.05f, 1.42f), new(-l + 0.9f, 1.05f), new(l - 0.9f, 1.05f), new(l - 0.05f, 1.42f), new(l - 0.05f, 1.95f), new(3.4f, 2.18f), new(-3.4f, 2.18f), new(-l + 0.05f, 1.95f) }, -1.55f, 1.55f, 0.05f);
             foreach (float x in StuetzX) { w.Quader(x - 0.78f, x + 0.78f, 0.98f, 2.10f, -Breite / 2, Breite / 2, 0.05f); }
             w.Rohr(new(0, 2.15f, 0), new(0, DrehY - 0.14f, 0), 1.95f, nah ? 40 : 14);
         }

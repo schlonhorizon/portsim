@@ -37,7 +37,7 @@ public partial class Umland : Node3D
         // Zwei Schwestern der Brücke, eine davon hochgeklappt, dazu drei am anderen Ufer
         const float kz = (Mass.SchieneWasser + Mass.SchieneLand) / 2;
         void Ferne(Kranmass m, Vector3 ort, float drehung, bool hoch, Color? farbe = null) { var k = Modelle.Kran.Stelle(m, this, ort, drehung, farbe, seile: false); if (hoch) k.Klappe(true); k.ProcessMode = ProcessModeEnum.Disabled; }
-        Ferne(Kranmass.Mittel, new(205, 0, kz), 0, true);
+        Ferne(Kranmass.Gross, new(212, 0, kz), 0, true);
         Ferne(Kranmass.Gross, new(330, 0, kz), 0, false);
         Ferne(Kranmass.Klein, new(-290, 0, kz), 0, true);
         // Lichtmasten

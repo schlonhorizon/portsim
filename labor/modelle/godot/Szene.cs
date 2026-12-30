@@ -8,6 +8,7 @@ namespace Portsim.Modelle;
 /// <summary>Die Ecke selbst: stellt alle Modelle auf und schaltet die Lampen.</summary>
 public partial class Szene : Node3D
 {
+    private readonly List<Exemplar> _fahrend = new();
     private readonly List<(Light3D Licht, float Kraft)> _lampen = new();
 
     public MeshInstance3D Stelle(Mesh netz, Vector3 ort, float drehung = 0, uint ebene = 1)
@@ -53,12 +54,41 @@ public partial class Szene : Node3D
         Stapel.Fuelle(_lager);
         Stapel.Schauwand(_lager);
         Fahrzeuge(_lager);
+        if (Haupt.Wert("ohneschiffe") == null) Flotte(_lager);
         var umland = new Umland();
         AddChild(umland);
         umland.Baue(this, _lager);
         Kleinteile();
         Beleuchtung();
         _lager.Schliesse();
+    }
+
+    public Exemplar? Feeder { get; private set; }
+    public Exemplar? Riese { get; private set; }
+
+    /// <summary>Der Feeder liegt unter den ersten beiden Brücken und dem Mobilkran, der Riese östlich davon. Bug nach Osten.</summary>
+    private void Flotte(Containerlager lager)
+    {
+        Feeder = Exemplar.Stelle(Schiffe.Modell(Schiffe.Klein), this, new Vector3(-95, Mass.Wasser - Schiffe.Klein.T, 2.3f + Schiffe.Klein.B / 2));
+        Riese = Exemplar.Stelle(Schiffe.Modell(Schiffe.Gross), this, new Vector3(277, Mass.Wasser - Schiffe.Gross.T, 2.5f + Schiffe.Gross.B / 2), 0, new Color(0.0f, 0.215f, 0.13f));
+        // Unter der kleinen Brücke wird gerade gelöscht, die Reihen zum Kai hin sind schon leer
+        Schiffe.Belade(Schiffe.Klein, lager, Feeder.Transform, 7, (f, i) => f == 8 ? (i < 5 ? 1 : 4) : f == 7 ? 3 : f == 5 ? 2 : 9);
+        Schiffe.Belade(Schiffe.Gross, lager, Riese.Transform, 11, (_, _) => 9, z => z.NextDouble() < 0.55 ? 0 : Gestaltungen.Ziehe(z, false));
+        Leinen(Feeder); Leinen(Riese);
+    }
+
+    /// <summary>Festmacherleinen von den Pflichtpunkten zum Kai, mit etwas Durchhang.</summary>
+    private void Leinen(Exemplar schiff)
+    {
+        var w = new Werkstueck { Farbe = new Color(0.66f, 0.63f, 0.52f), Stoff = Stoff.Seil, Schmutz = 0.2f };
+        Vector3 bug = schiff.Punkt("festmachen_bug_links"), heck = schiff.Punkt("festmachen_heck_links");
+        foreach (var (von, dx) in new[] { (bug, 26f), (bug, 21f), (bug, 3f), (bug, -24f), (heck, -26f), (heck, -21f), (heck, -3f), (heck, 24f) })
+        {
+            var nach = new Vector3(Mathf.Clamp(von.X + dx, -540, 540), 0.45f, -0.75f); float l = von.DistanceTo(nach);
+            w.Leitung(Enumerable.Range(0, 13).Select(i => { float t = i / 12f; return von.Lerp(nach, t) + Vector3.Down * (l * 0.035f * 4 * t * (1 - t)); }).ToList(), 0.05f, 5);
+            using (w.Aus(Farben.Schwarz, Stoff.Lack, 0.6f)) { w.Rohr(nach + Vector3.Down * 0.45f, nach + Vector3.Up * 0.05f, 0.19f, 10); w.Rohr(nach + Vector3.Up * 0.05f, nach + Vector3.Up * 0.17f, 0.30f, 10); }
+        }
+        AddChild(new MeshInstance3D { Mesh = w.Netz(Stoffe.Lack), VisibilityRangeEnd = 700 });
     }
 
     private void Fahrzeuge(Containerlager lager)
@@ -81,6 +111,7 @@ public partial class Szene : Node3D
         lager.Setze(Containerlager.Typ.Normal40, new Transform3D(new Basis(Vector3.Up, Mathf.Pi), new Vector3(-22, 0, -43.1f) + Sattelzug.Ladepunkt), 8, 0.37f);
         Mensch.Fahrer(last, Vector3.Right, true, Mensch.Blau, Mensch.HelmWeiss, 1);
         Mensch.Fahrer(_zug, Vector3.Right, true, Mensch.Gelb, Mensch.HelmGelb, 0);
+        _fahrend.AddRange(new[] { rs, rl, kp, last });
     }
 
     private Containerlager _lager = null!;
@@ -151,7 +182,27 @@ public partial class Szene : Node3D
         foreach (int s in new[] { -1, 1 }) Lampe(new OmniLight3D { Position = zug + new Vector3(-12.95f, 0.85f, s * 0.92f), OmniRange = 4, LightColor = Farben.LichtRot }, 0.9f);
         _rundum = new OmniLight3D { Position = zug + new Vector3(1.30f, 3.45f, -0.55f), OmniRange = 11, LightColor = Farben.LichtGelb, OmniAttenuation = 1.4f };
         AddChild(_rundum);
+        if (Feeder != null) Schiffslicht(Feeder, Schiffe.Klein);
+        if (Riese != null) Schiffslicht(Riese, Schiffe.Gross);
+        // Fahrzeuge: je ein Kegel für beide Scheinwerfer
+        foreach (var e in _fahrend) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; Strahler(p + v * 0.2f, p + v * 14 + Vector3.Down * p.Y, 32, 32, Farben.LichtKalt, 16, false, dunst: 1.2f); }
         Lampe(new OmniLight3D { Position = new Vector3(-47.25f, 2.35f, -50.75f), OmniRange = 7, LightColor = Farben.LichtWarm }, 1.6f);
+    }
+
+    /// <summary>Flutlicht vom Deckshaus nach vorn und hinten, Licht an den Wohndecks und auf der Back.</summary>
+    private void Schiffslicht(Exemplar schiff, Schiffe.Riss r)
+    {
+        float g = r.L > 300 ? 2.2f : 1, oben = r.D + r.Decks * 2.8f + 3.4f, l = r.HausLang / 2 + 0.6f;
+        foreach (int s in new[] { -1, 1 })
+        {
+            Strahler(new(r.Haus + l, oben, s * r.HausBreit * 0.4f), new(r.Haus + l + 38 * g, r.D + 14 * g, s * r.B * 0.3f), 85 * g, 50, Farben.LichtKalt, 40 * g, false, schiff, 0.3f);
+            Strahler(new(r.Haus - l, oben, s * r.HausBreit * 0.4f), new(r.Haus - l - 26 * g, r.D + 12 * g, s * r.B * 0.3f), 70 * g, 50, Farben.LichtKalt, 30 * g, false, schiff, 0.3f);
+            Lampe(new OmniLight3D { Position = new(r.Haus, r.D + 9, s * (r.B / 2 + 3.5f)), OmniRange = 19 * Mathf.Sqrt(g), OmniAttenuation = 1.1f, LightColor = Farben.LichtWarm, LightVolumetricFogEnergy = 0.2f }, 3.0f * g, schiff);
+        }
+        float mx = Mathf.Lerp(r.VorX, r.L / 2, 0.35f);
+        Strahler(new(mx - 1, r.D + r.Back + 8, 0), new(mx + 5, r.D + r.Back - 1.2f, 0), 26 * g, 62, Farben.LichtWarm, 12 * g, false, schiff, 0.2f);
+        if (g < 2) return;
+        foreach (float x in new[] { 212f, 330f }) { Lampe(new OmniLight3D { Position = new(x, 17, -18), OmniRange = 46, OmniAttenuation = 0.9f, LightColor = Farben.LichtKalt, LightVolumetricFogEnergy = 0 }, 7); if (x > 300) foreach (float z in new[] { 14f, 46f }) Strahler(new(x, Kranmass.Gross.TraegerU - 1, z), new(x, 0, z + 1), 75, 52, Farben.LichtKalt, 60, false); }
     }
 
     /// <summary>Lampen einer Brücke: unter dem Portal, am Ausleger, an der Katze, dazu Licht auf Bock und Beine.</summary>

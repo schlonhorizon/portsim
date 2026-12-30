@@ -1,0 +1,139 @@
+{
+ "id": "containerfeeder",
+ "art": "schiff",
+ "vorbild": "Containerfeeder, 20.000 dwt, etwa 1.600 TEU, Bauart ohne Marke",
+ "masse": {
+  "laenge": {
+   "wert": 187.0,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R16-schiffe-und-reedereien.md, Abschnitt Schiffsgrößen"
+  },
+  "breite": {
+   "wert": 28.7,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R16-schiffe-und-reedereien.md, Abschnitt Schiffsgrößen"
+  },
+  "tiefgang": {
+   "wert": 10.4,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R16-schiffe-und-reedereien.md, Abschnitt Schiffsgrößen"
+  },
+  "hoehe": {
+   "wert": 46.0,
+   "einheit": "m",
+   "art": "geschaetzt",
+   "quelle": "Verhältnis von Mast zu Rumpf bei Schiffen dieser Größe"
+  },
+  "deck": {
+   "wert": 16.0,
+   "einheit": "m",
+   "art": "geschaetzt",
+   "quelle": "Freibord 5,6 m"
+  },
+  "reihen": {
+   "wert": 11,
+   "einheit": "Stück",
+   "art": "abgeleitet",
+   "quelle": "28,7 m durch 2,52 m"
+  },
+  "felder": {
+   "wert": 10,
+   "einheit": "Stück",
+   "art": "abgeleitet",
+   "quelle": "Länge der Ladefläche durch 14 m"
+  },
+  "lagen": {
+   "wert": 5,
+   "einheit": "Stück",
+   "art": "geschaetzt",
+   "quelle": "übliche Decksladung"
+  }
+ },
+ "silhouette": [
+  "Aufbauten weit hinten, ein Feld dahinter",
+  "Schmaler Turm mit Nocken über die volle Breite",
+  "Schornstein direkt hinter dem Deckshaus",
+  "Erhöhte Back mit Wellenbrecher",
+  "Keine Bordkrane"
+ ],
+ "bauteile": [
+  {
+   "name": "Rumpf",
+   "beschreibung": "Haut, Deck, Wulst, Schraube, Ruder",
+   "beweglich": "als Ganzes",
+   "grenzen": "",
+   "knoten": [
+    "rumpf",
+    "vorschiff",
+    "heck"
+   ]
+  },
+  {
+   "name": "Aufbauten",
+   "beschreibung": "Deckshaus mit Brücke, Maschinenhaus",
+   "beweglich": "fest",
+   "grenzen": "",
+   "knoten": [
+    "deckshaus",
+    "maschinenhaus"
+   ]
+  },
+  {
+   "name": "Luken",
+   "beschreibung": "Zwei Deckel je Feld",
+   "beweglich": "heben",
+   "grenzen": "Hubweg des Krans",
+   "knoten": [
+    "luke_01_l",
+    "luke_01_r",
+    "luke_10_l",
+    "luke_10_r"
+   ]
+  },
+  {
+   "name": "Laschbrücken",
+   "beschreibung": "Gestelle zwischen den Feldern",
+   "beweglich": "fest",
+   "grenzen": "",
+   "knoten": [
+    "laschbruecken"
+   ]
+  },
+  {
+   "name": "Radar",
+   "beschreibung": "Balken am Mast",
+   "beweglich": "dreht um die Hochachse",
+   "grenzen": "360 Grad",
+   "knoten": [
+    "radar"
+   ]
+  }
+ ],
+ "pflichtpunkte": [
+  "festmachen_bug_links",
+  "festmachen_bug_rechts",
+  "festmachen_heck_links",
+  "festmachen_heck_rechts",
+  "ladepunkt",
+  "lampe_vorn_links",
+  "lampe_vorn_rechts",
+  "lampe_hinten",
+  "lampe_topp",
+  "wasserlinie"
+ ],
+ "farben": "Rumpf grünblau, Schornsteinband wie der Rumpf, Aufbauten hell. Farbe 1 Rumpf, 3 Aufbauten. Der Schriftzug liegt auf einem eigenen Netz und lässt sich weglassen.",
+ "varianten": [
+  "Mit Bordkranen (R16)",
+  "Kleiner Feeder 147 m"
+ ],
+ "ansichten": [],
+ "fehlt": [
+  "Linienriss",
+  "Innenraum der Brücke",
+  "Laderaum unter den Luken"
+ ],
+ "hinweis": "Nach dem Budget für große Schiffe gebaut (80.000/15.000/2.000). Container stellt das Spiel darauf. Gebaut von Claude Opus 5.6 aus eigenem C#-Baukasten, keine fremden Modelle."
+}

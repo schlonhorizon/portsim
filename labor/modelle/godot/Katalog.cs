@@ -19,6 +19,8 @@ public static class Katalog
         yield return Mobilkran.Modell();
         yield return Baumaschinen.Radlader();
         yield return Baumaschinen.Kipper();
+        yield return Schiffe.Modell(Schiffe.Klein);
+        yield return Schiffe.Modell(Schiffe.Gross);
         foreach (var h in Mensch.Haltungen) yield return Mensch.Modell(h.Id);
     }
 
