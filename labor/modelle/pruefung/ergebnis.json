@@ -1,0 +1,1036 @@
+{
+ "a-klasse": {
+  "bestanden": true,
+  "steckbrief": "werkstatt/a-klasse.json",
+  "stufen": [
+   {
+    "dreiecke": 50026,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 2181820,
+    "masse": [
+     399.9,
+     61.5006,
+     76.0
+    ]
+   },
+   {
+    "dreiecke": 9070,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 485868,
+    "masse": [
+     399.9,
+     61.5,
+     76.0
+    ]
+   },
+   {
+    "dreiecke": 1518,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 134952,
+    "masse": [
+     399.9,
+     61.5,
+     76.0
+    ]
+   }
+  ]
+ },
+ "container-20": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/container-20.json",
+  "stufen": [
+   {
+    "dreiecke": 4938,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 179024,
+    "masse": [
+     6.0576,
+     2.4376,
+     2.5898
+    ]
+   },
+   {
+    "dreiecke": 252,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 16384,
+    "masse": [
+     6.058,
+     2.438,
+     2.591
+    ]
+   },
+   {
+    "dreiecke": 12,
+    "materialien": [
+     "Firmenfarbe"
+    ],
+    "bytes": 2444,
+    "masse": [
+     6.058,
+     2.438,
+     2.591
+    ]
+   }
+  ]
+ },
+ "container-40-kuehl": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/container-40-kuehl.json",
+  "stufen": [
+   {
+    "dreiecke": 6120,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 209064,
+    "masse": [
+     12.1916,
+     2.4376,
+     2.8948
+    ]
+   },
+   {
+    "dreiecke": 252,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 16392,
+    "masse": [
+     12.192,
+     2.438,
+     2.896
+    ]
+   },
+   {
+    "dreiecke": 12,
+    "materialien": [
+     "Firmenfarbe"
+    ],
+    "bytes": 2456,
+    "masse": [
+     12.192,
+     2.438,
+     2.896
+    ]
+   }
+  ]
+ },
+ "container-40": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/container-40.json",
+  "stufen": [
+   {
+    "dreiecke": 5800,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 222556,
+    "masse": [
+     12.1916,
+     2.4376,
+     2.8948
+    ]
+   },
+   {
+    "dreiecke": 252,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 16392,
+    "masse": [
+     12.192,
+     2.438,
+     2.896
+    ]
+   },
+   {
+    "dreiecke": 12,
+    "materialien": [
+     "Firmenfarbe"
+    ],
+    "bytes": 2456,
+    "masse": [
+     12.192,
+     2.438,
+     2.896
+    ]
+   }
+  ]
+ },
+ "containeranhaenger-40": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/containeranhaenger-40.json",
+  "stufen": [
+   {
+    "dreiecke": 6688,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 223076,
+    "masse": [
+     12.5357,
+     2.8178,
+     1.7645
+    ]
+   },
+   {
+    "dreiecke": 1712,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 82788,
+    "masse": [
+     12.5357,
+     2.8156,
+     1.7645
+    ]
+   },
+   {
+    "dreiecke": 348,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 21684,
+    "masse": [
+     12.5357,
+     2.8156,
+     1.7645
+    ]
+   }
+  ]
+ },
+ "containerbruecke-40": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/containerbruecke-40.json",
+  "stufen": [
+   {
+    "dreiecke": 27942,
+    "materialien": [
+     "Firmenfarbe",
+     "Gitter",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 1061900,
+    "masse": [
+     86.122,
+     27.0,
+     50.0
+    ]
+   },
+   {
+    "dreiecke": 6348,
+    "materialien": [
+     "Firmenfarbe",
+     "Gitter",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 275188,
+    "masse": [
+     86.122,
+     27.0,
+     50.0
+    ]
+   },
+   {
+    "dreiecke": 938,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 54672,
+    "masse": [
+     86.122,
+     27.0,
+     50.0
+    ]
+   }
+  ]
+ },
+ "containerbruecke-55": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/containerbruecke-55.json",
+  "stufen": [
+   {
+    "dreiecke": 36206,
+    "materialien": [
+     "Firmenfarbe",
+     "Gitter",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 1419976,
+    "masse": [
+     106.122,
+     27.0,
+     70.0
+    ]
+   },
+   {
+    "dreiecke": 7930,
+    "materialien": [
+     "Firmenfarbe",
+     "Gitter",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 356224,
+    "masse": [
+     106.122,
+     27.0,
+     70.0
+    ]
+   },
+   {
+    "dreiecke": 922,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 59148,
+    "masse": [
+     106.122,
+     27.0,
+     70.0
+    ]
+   }
+  ]
+ },
+ "containerbruecke-70": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/containerbruecke-70.json",
+  "stufen": [
+   {
+    "dreiecke": 38460,
+    "materialien": [
+     "Firmenfarbe",
+     "Gitter",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 1498428,
+    "masse": [
+     128.122,
+     27.0,
+     85.0
+    ]
+   },
+   {
+    "dreiecke": 7956,
+    "materialien": [
+     "Firmenfarbe",
+     "Gitter",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 353224,
+    "masse": [
+     128.122,
+     27.0,
+     85.0
+    ]
+   },
+   {
+    "dreiecke": 858,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 56064,
+    "masse": [
+     128.122,
+     27.0,
+     85.0
+    ]
+   }
+  ]
+ },
+ "containerfeeder": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/containerfeeder.json",
+  "stufen": [
+   {
+    "dreiecke": 23701,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 891904,
+    "masse": [
+     187.0,
+     28.7,
+     46.0
+    ]
+   },
+   {
+    "dreiecke": 6328,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 291968,
+    "masse": [
+     187.0,
+     28.7,
+     46.0
+    ]
+   },
+   {
+    "dreiecke": 882,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 69384,
+    "masse": [
+     187.0,
+     28.7,
+     46.0
+    ]
+   }
+  ]
+ },
+ "hafenmobilkran": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/hafenmobilkran.json",
+  "stufen": [
+   {
+    "dreiecke": 36514,
+    "materialien": [
+     "Firmenfarbe",
+     "Gitter",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 1148136,
+    "masse": [
+     50.343,
+     15.4,
+     58.7593
+    ]
+   },
+   {
+    "dreiecke": 5794,
+    "materialien": [
+     "Firmenfarbe",
+     "Gitter",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 240936,
+    "masse": [
+     50.3429,
+     15.4,
+     58.7593
+    ]
+   },
+   {
+    "dreiecke": 976,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 65388,
+    "masse": [
+     50.3429,
+     15.4,
+     58.7593
+    ]
+   }
+  ]
+ },
+ "mensch-einweisend": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/mensch-einweisend.json",
+  "stufen": [
+   {
+    "dreiecke": 9867,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 198940,
+    "masse": [
+     0.409,
+     1.3004,
+     2.1005
+    ]
+   },
+   {
+    "dreiecke": 1900,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 46004,
+    "masse": [
+     0.3803,
+     1.241,
+     2.0422
+    ]
+   },
+   {
+    "dreiecke": 212,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 11076,
+    "masse": [
+     0.378,
+     1.2706,
+     2.0812
+    ]
+   }
+  ]
+ },
+ "mensch-funkgeraet": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/mensch-funkgeraet.json",
+  "stufen": [
+   {
+    "dreiecke": 9791,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 199076,
+    "masse": [
+     0.4627,
+     0.6495,
+     1.8325
+    ]
+   },
+   {
+    "dreiecke": 1963,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 48364,
+    "masse": [
+     0.4628,
+     0.6207,
+     1.8326
+    ]
+   },
+   {
+    "dreiecke": 212,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 11184,
+    "masse": [
+     0.4171,
+     0.6378,
+     1.8311
+    ]
+   }
+  ]
+ },
+ "mensch-gehend": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/mensch-gehend.json",
+  "stufen": [
+   {
+    "dreiecke": 9867,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 199012,
+    "masse": [
+     1.0447,
+     0.6834,
+     1.8081
+    ]
+   },
+   {
+    "dreiecke": 1959,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 47004,
+    "masse": [
+     1.0447,
+     0.6442,
+     1.8039
+    ]
+   },
+   {
+    "dreiecke": 212,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 11020,
+    "masse": [
+     1.0542,
+     0.665,
+     1.8032
+    ]
+   }
+  ]
+ },
+ "mensch-klemmbrett": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/mensch-klemmbrett.json",
+  "stufen": [
+   {
+    "dreiecke": 9960,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 205332,
+    "masse": [
+     0.7371,
+     0.6594,
+     1.8103
+    ]
+   },
+   {
+    "dreiecke": 2072,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 53800,
+    "masse": [
+     0.7371,
+     0.6184,
+     1.8125
+    ]
+   },
+   {
+    "dreiecke": 224,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 11692,
+    "masse": [
+     0.6971,
+     0.6239,
+     1.8138
+    ]
+   }
+  ]
+ },
+ "mensch-sitzend-lenkrad": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/mensch-sitzend-lenkrad.json",
+  "stufen": [
+   {
+    "dreiecke": 9728,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 197316,
+    "masse": [
+     0.9636,
+     0.5423,
+     1.4153
+    ]
+   },
+   {
+    "dreiecke": 1990,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 47836,
+    "masse": [
+     0.9595,
+     0.5352,
+     1.4141
+    ]
+   },
+   {
+    "dreiecke": 212,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 10900,
+    "masse": [
+     0.9551,
+     0.5212,
+     1.4112
+    ]
+   }
+  ]
+ },
+ "mensch-sitzend-pult": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/mensch-sitzend-pult.json",
+  "stufen": [
+   {
+    "dreiecke": 9789,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 198164,
+    "masse": [
+     0.9249,
+     0.9318,
+     1.4341
+    ]
+   },
+   {
+    "dreiecke": 1921,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 46420,
+    "masse": [
+     0.9208,
+     0.9222,
+     1.4366
+    ]
+   },
+   {
+    "dreiecke": 212,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 10996,
+    "masse": [
+     0.8965,
+     0.9247,
+     1.4381
+    ]
+   }
+  ]
+ },
+ "mensch-stehend": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/mensch-stehend.json",
+  "stufen": [
+   {
+    "dreiecke": 9613,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 194768,
+    "masse": [
+     0.4231,
+     0.6267,
+     1.8315
+    ]
+   },
+   {
+    "dreiecke": 1873,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 45880,
+    "masse": [
+     0.419,
+     0.6168,
+     1.8289
+    ]
+   },
+   {
+    "dreiecke": 212,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 11056,
+    "masse": [
+     0.3902,
+     0.6233,
+     1.825
+    ]
+   }
+  ]
+ },
+ "muldenkipper": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/muldenkipper.json",
+  "stufen": [
+   {
+    "dreiecke": 8914,
+    "materialien": [
+     "Firmenfarbe",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 301828,
+    "masse": [
+     10.2,
+     2.9,
+     3.4
+    ]
+   },
+   {
+    "dreiecke": 2218,
+    "materialien": [
+     "Firmenfarbe",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 107144,
+    "masse": [
+     10.2,
+     2.9,
+     3.4
+    ]
+   },
+   {
+    "dreiecke": 466,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 34300,
+    "masse": [
+     10.2,
+     2.9,
+     3.4
+    ]
+   }
+  ]
+ },
+ "radlader": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/radlader.json",
+  "stufen": [
+   {
+    "dreiecke": 7754,
+    "materialien": [
+     "Firmenfarbe",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 277560,
+    "masse": [
+     10.0002,
+     3.4,
+     3.7
+    ]
+   },
+   {
+    "dreiecke": 2040,
+    "materialien": [
+     "Firmenfarbe",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 98848,
+    "masse": [
+     10.0,
+     3.4,
+     3.7
+    ]
+   },
+   {
+    "dreiecke": 456,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 34252,
+    "masse": [
+     10.0,
+     3.4,
+     3.7
+    ]
+   }
+  ]
+ },
+ "reach-stacker-45t": {
+  "bestanden": true,
+  "steckbrief": "steckbriefe/reach-stacker-45t.json",
+  "stufen": [
+   {
+    "dreiecke": 10644,
+    "materialien": [
+     "Firmenfarbe",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 366644,
+    "masse": [
+     11.8,
+     6.05,
+     4.98
+    ],
+    "fahrzeugbreite": 4.49,
+    "greifrahmenbreite": 6.05
+   },
+   {
+    "dreiecke": 2592,
+    "materialien": [
+     "Firmenfarbe",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 126276,
+    "masse": [
+     11.8,
+     6.05,
+     4.98
+    ],
+    "fahrzeugbreite": 4.49,
+    "greifrahmenbreite": 6.05
+   },
+   {
+    "dreiecke": 492,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 37968,
+    "masse": [
+     11.8,
+     6.05,
+     4.98
+    ],
+    "fahrzeugbreite": 4.49,
+    "greifrahmenbreite": 6.05
+   }
+  ]
+ },
+ "sattelzug": {
+  "bestanden": true,
+  "steckbrief": "werkstatt/sattelzug.json",
+  "stufen": [
+   {
+    "dreiecke": 14179,
+    "materialien": [
+     "Firmenfarbe",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 492652,
+    "masse": [
+     15.939,
+     2.96,
+     3.851
+    ],
+    "wendekreis": 12.7,
+    "lenkwinkel": [
+     48.46,
+     34.25
+    ]
+   },
+   {
+    "dreiecke": 2948,
+    "materialien": [
+     "Firmenfarbe",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 131856,
+    "masse": [
+     15.939,
+     2.96,
+     3.851
+    ],
+    "wendekreis": 12.7,
+    "lenkwinkel": [
+     48.46,
+     34.25
+    ]
+   },
+   {
+    "dreiecke": 500,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 31892,
+    "masse": [
+     15.94,
+     2.96,
+     3.851
+    ],
+    "wendekreis": 12.7,
+    "lenkwinkel": [
+     48.46,
+     34.25
+    ]
+   }
+  ]
+ },
+ "zugmaschine-terminal": {
+  "bestanden": true,
+  "steckbrief": "modelle/steckbriefe/zugmaschine-terminal.json",
+  "stufen": [
+   {
+    "dreiecke": 9844,
+    "materialien": [
+     "Firmenfarbe",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 303532,
+    "masse": [
+     5.39,
+     2.895,
+     3.35
+    ]
+   },
+   {
+    "dreiecke": 2308,
+    "materialien": [
+     "Firmenfarbe",
+     "Glas",
+     "Oberflaeche"
+    ],
+    "bytes": 104344,
+    "masse": [
+     5.39,
+     2.895,
+     3.3515
+    ]
+   },
+   {
+    "dreiecke": 380,
+    "materialien": [
+     "Firmenfarbe",
+     "Oberflaeche"
+    ],
+    "bytes": 25416,
+    "masse": [
+     5.39,
+     2.895,
+     3.35
+    ]
+   }
+  ]
+ }
+}

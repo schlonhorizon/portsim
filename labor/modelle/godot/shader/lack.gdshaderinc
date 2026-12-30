@@ -122,7 +122,7 @@ void fragment() {
 #ifdef CONTAINER
 	float alter = smoothstep(0.35, 1.0, wuerfel(zufall * 53.0)); // die meisten sind gepflegt, wenige alt
 	if (stoff == 0) {
-		farbe = pow(eigen.rgb, vec3(2.2));
+		farbe = pow(abs(eigen.rgb), vec3(2.2));
 		vec2 schrift = vec2(0.0);
 		if (abs(lokal.z) > halb.z - 0.075 && a.y < 0.6 && a.z > 0.3) {
 			float s = sign(lokal.z);
@@ -142,6 +142,7 @@ void fragment() {
 		schrift *= 1.0 - smoothstep(0.62, 0.80, fein.b * 0.7 + grob.r * 0.35) * (0.3 + 0.7 * alter);
 		farbe = mix(farbe, zweitfarbe[reederei], schrift.g * 0.94);
 		farbe = mix(farbe, schriftfarbe[reederei], schrift.r * 0.94);
+		if (eigen.r < 0.0 && lokal.y > halb.y - 0.05 && r.y > 0.4) farbe *= 0.04; // darüber steht ein Container, in die Fuge fällt kein Licht
 	}
 	if (glatt && stoff == 0) {
 		// Sicken als Schattierung. Wird es zu klein für den Bildschirm, bleibt nur ihre mittlere Helligkeit
@@ -150,7 +151,7 @@ void fragment() {
 		float teil = dach ? 0.209 : 0.278;
 		float w = fract(weg / teil + 0.5);
 		float breit = length(vec2(dFdx(weg), dFdy(weg))) / teil;
-		float da = (1.0 - smoothstep(0.10, 0.30, breit)) * (dach ? 0.35 : 1.0);
+		float da = (1.0 - smoothstep(0.06, 0.20, breit)) * (dach ? 0.35 : 1.0);
 		float kw = max(breit * 0.6, 0.01); // Kanten so weich wie ein Bildpunkt
 		vec3 zumRand = vec3(halb.x - abs(lokal.x), min(lokal.y - 0.165, halb.y - 0.085 - lokal.y), halb.z - abs(lokal.z));
 		float feld = step(0.13, lange || dach ? zumRand.x : zumRand.z) * (dach ? 1.0 : step(0.0, zumRand.y));

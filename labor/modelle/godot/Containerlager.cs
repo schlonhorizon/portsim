@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 namespace Portsim.Modelle;
@@ -48,6 +49,10 @@ public partial class Containerlager : Node3D
 
     public void Schliesse()
     {
+        // Steht auf einem Container ein anderer, wird sein Rotwert negativ. Der Shader macht dann das Dach in der Fuge dunkel
+        static Vector3I Ort(Vector3 o, float hoch = 0) => new(Mathf.RoundToInt(o.X), Mathf.RoundToInt((o.Y + hoch) * 4), Mathf.RoundToInt(o.Z * 2));
+        var belegt = _gruppen.Values.SelectMany(l => l).Select(c => Ort(c.Item1.Origin)).ToHashSet();
+        bool Verdeckt(Vector3 o, float hoch) { var k = Ort(o, hoch); for (int x = -1; x < 2; x++) for (int y = -1; y < 2; y++) for (int z = -1; z < 2; z++) if (belegt.Contains(k + new Vector3I(x, y, z))) return true; return false; }
         foreach (var ((feld, t), liste) in _gruppen)
         {
             var mitte = Vector3.Zero;
@@ -61,7 +66,8 @@ public partial class Containerlager : Node3D
                     var l = liste[i].Item1;
                     l.Origin -= mitte;
                     mm.SetInstanceTransform(i, l);
-                    mm.SetInstanceCustomData(i, liste[i].Item2);
+                    var c = liste[i].Item2;
+                    mm.SetInstanceCustomData(i, Verdeckt(liste[i].Item1.Origin, Hoehe(t)) ? new Color(-Mathf.Max(c.R, 0.004f), c.G, c.B, c.A) : c);
                 }
                 AddChild(new MultiMeshInstance3D
                 {

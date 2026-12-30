@@ -25,7 +25,7 @@ public partial class Himmel : Node3D
         {
             ShadowEnabled = true, DirectionalShadowMode = DirectionalLight3D.ShadowMode.Parallel4Splits, DirectionalShadowMaxDistance = 320,
             DirectionalShadowSplit1 = 0.07f, DirectionalShadowSplit2 = 0.18f, DirectionalShadowSplit3 = 0.45f,
-            DirectionalShadowBlendSplits = true, LightAngularDistance = 0.22f, LightVolumetricFogEnergy = 0.12f, ShadowBias = 0.03f, ShadowNormalBias = 1.0f, ShadowBlur = 1.0f,
+            DirectionalShadowBlendSplits = true, LightAngularDistance = 0.10f, LightVolumetricFogEnergy = 0.12f, ShadowBias = 0.03f, ShadowNormalBias = 1.0f, ShadowBlur = 0.8f,
         };
         _mond = new DirectionalLight3D { LightColor = new Color(0.60f, 0.72f, 1f), ShadowEnabled = false, SkyMode = DirectionalLight3D.SkyModeEnum.LightOnly };
         AddChild(_sonne);
@@ -86,7 +86,7 @@ public partial class Himmel : Node3D
         _sonne.LightColor = new Color(1, 0.955f, 0.885f).Lerp(new Color(1, 0.50f, 0.22f), warm * 0.85f);
         _mond.LightEnergy = 0.13f * Dunkelheit;
         _mond.Visible = Dunkelheit > 0.01f;
-        _streu.LightEnergy = 0.17f * Dunkelheit;
+        _streu.LightEnergy = 0.24f * Dunkelheit;
         _streu.Visible = Dunkelheit > 0.01f;
 
         var zenit = new Color(0.052f, 0.076f, 0.150f).Lerp(new Color(0.200f, 0.400f, 0.680f), tag);

@@ -79,7 +79,7 @@ public static class Baumaschinen
                 for (int i = 0; i < 3; i++) w.Quader(-1.50f, -1.00f, 0.50f + i * 0.33f, 0.54f + i * 0.33f, s * 1.34f, s * 1.56f, 0);
             }
             using (w.Aus(Farben.Gelb, Stoff.Lack, 0.3f)) w.Gelaender(new Vector3[] { new(-1.72f, 1.56f, s * 1.42f), new(-1.55f, 1.56f, s * 1.42f) }, 1.0f, 1, 0.02f, false, nah ? 6 : 3);
-            if (nah) w.Schrift("L 22", Seite(new Vector3(-4.47f, 1.80f, s * 1.045f), s), 0.15f, Farben.Schwarz);
+            if (nah) w.Schrift("L 22", Seite(new Vector3(-4.47f, 1.62f, s * 1.045f), s), 0.13f, Farben.Schwarz);
         }
         Kabine(w, stufe, -1.78f, -0.02f, 0.80f, 1.56f, 3.70f, lack, LaderSitz, 0.10f);
         if (mittel) Rundumlicht(w, new Vector3(-2.05f, 2.50f, 0.62f), nah);
@@ -299,7 +299,7 @@ public static class Baumaschinen
         }
         w.Traeger(new(1.25f, 2.98f, -1.4f), new(1.25f, 2.98f, 1.4f), 0.10f, 0.10f, 0);
         if (mittel) { using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.5f)) w.Prisma(new Vector2[] { new(1.22f, 3.02f), new(1.80f, 3.16f), new(1.80f, 3.11f), new(1.22f, 2.92f) }, -1.2f, 1.2f, 0); }
-        if (nah) foreach (int s in PM) w.Schrift("OSTKAI", Seite(new Vector3(-1.5f, 2.42f, s * 1.4498f), s), 0.29f, Farben.Schwarz);
+        if (nah) foreach (int s in PM) w.Schrift("OSTKAI", Seite(new Vector3(-1.5f, 2.42f, s * 1.4498f), s), 0.22f, Farben.Schwarz);
         return w;
     }
 

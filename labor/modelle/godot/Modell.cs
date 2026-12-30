@@ -111,10 +111,10 @@ public partial class Exemplar : Node3D
                         Mesh = n, VisibilityRangeBegin = s == 0 ? 0 : s == 1 ? m.Grenzen.Nah : m.Grenzen.Mittel, VisibilityRangeEnd = s == 0 ? m.Grenzen.Nah : s == 1 ? m.Grenzen.Mittel : 0,
                         GIMode = still ? GeometryInstance3D.GIModeEnum.Static : GeometryInstance3D.GIModeEnum.Disabled,
                     };
-                    // Bei Kränen und Schiffen wirft in der Nähe die mittlere Stufe den Schatten. Geländer und Seile wären sonst Punktlinien auf dem Boden
+                    // Bei Kränen und Schiffen wirft bis zur mittleren Grenze die ferne Stufe den Schatten. Geländer und Seile wären sonst Punktlinien auf dem Boden
                     bool grob = m.Klasse is Klasse.Geraet or Klasse.Klein or Klasse.Gross;
-                    if (liste == e._schriften || t.Name.EndsWith("seile") || grob && s == 0) g.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
-                    else if (grob && s == 1) k.AddChild(new MeshInstance3D { Mesh = n, VisibilityRangeEnd = m.Grenzen.Nah, CastShadow = GeometryInstance3D.ShadowCastingSetting.ShadowsOnly, GIMode = GeometryInstance3D.GIModeEnum.Disabled });
+                    if (liste == e._schriften || t.Name.EndsWith("seile") || grob && s < 2) g.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+                    else if (grob) k.AddChild(new MeshInstance3D { Mesh = n, VisibilityRangeEnd = m.Grenzen.Mittel, CastShadow = GeometryInstance3D.ShadowCastingSetting.ShadowsOnly, GIMode = GeometryInstance3D.GIModeEnum.Disabled });
                     k.AddChild(g);
                     liste.Add(g);
                 }

@@ -38,7 +38,7 @@ public static class Mensch
 
     public static readonly Color Orange = new(0.90f, 0.33f, 0.07f), Gelb = new(0.80f, 0.87f, 0.13f), Rot = new(0.72f, 0.12f, 0.09f), Blau = new(0.13f, 0.24f, 0.40f);
     public static readonly Color HelmWeiss = new(0.90f, 0.90f, 0.88f), HelmGelb = new(0.95f, 0.76f, 0.08f), HelmBlau = new(0.12f, 0.33f, 0.62f), HelmRot = new(0.75f, 0.13f, 0.10f);
-    public static readonly Color[] Haut = { new(0.87f, 0.68f, 0.56f), new(0.76f, 0.55f, 0.42f), new(0.55f, 0.37f, 0.26f), new(0.36f, 0.24f, 0.17f) };
+    public static readonly Color[] Haut = { new(0.93f, 0.76f, 0.65f), new(0.85f, 0.65f, 0.52f), new(0.70f, 0.50f, 0.37f), new(0.52f, 0.36f, 0.26f) };
 
     private static readonly Dictionary<string, Modell> _fertig = new();
     public static Modell Modell(string id)

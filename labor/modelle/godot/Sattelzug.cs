@@ -15,7 +15,7 @@ public static class Sattelzug
     public const float Laenge = 15.94f, Breite = 2.96f, Kabine = 2.5f, Hoch = 3.504f, Vorderachse = 1.365f, Radstand = 3.5f, Versatz = 0.375f, Aufsattel = 1.13f, Bauhoehe = 0.13f, Zapfen = 0.954f, Aggregat = 8.115f;
     private const float Hinten = Vorderachse + Radstand, Kupplung = Hinten - Versatz, Start = Kupplung - Zapfen, Platte = Aufsattel + Bauhoehe, R = 0.53f, RA = 0.5f;
     private static float X(float v) => Laenge / 2 - v;
-    public static readonly Vector3 Sitz = new(X(1.38f), 1.85f, -0.62f);
+    public static readonly Vector3 Sitz = new(X(1.24f), 1.78f, -0.62f);
     public static Vector3 Ladepunkt => new(X(Start + 6.096f), Platte, 0);
 
     private static Modell? _m;
@@ -104,12 +104,17 @@ public static class Sattelzug
         {
             using (w.Bei(NachVorn(Vector3.Zero)))
             {
-                // Umriss in z und y, von vorn gesehen
-                w.Prisma(new Vector2[] { new(-0.52f, 0.47f), new(0.52f, 0.47f), new(0.60f, 1.02f), new(0.78f, 1.66f), new(-0.78f, 1.66f), new(-0.60f, 1.02f) }, X(0.08f), X(0.024f), mittel ? 0.008f : 0);
-                if (nah) using (w.Aus(new Color(0.66f, 0.67f, 0.68f), Stoff.Stahl, 0.2f)) { var u = new Vector2[] { new(-0.52f, 0.47f), new(-0.60f, 1.02f), new(-0.78f, 1.66f), new(0.78f, 1.66f), new(0.60f, 1.02f), new(0.52f, 0.47f) }; for (int i = 0; i < 5; i++) w.Traeger(new(u[i].X, u[i].Y, X(0.024f)), new(u[i + 1].X, u[i + 1].Y, X(0.024f)), 0.022f, 0.022f, 0); }
-                if (nah) for (int i = 0; i < 7; i++) { float y = 0.62f + i * 0.155f, h = y < 1.02f ? Mathf.Lerp(0.52f, 0.60f, (y - 0.47f) / 0.55f) : Mathf.Lerp(0.60f, 0.78f, (y - 1.02f) / 0.64f); using (w.Aus(new Color(0.30f, 0.31f, 0.32f), Stoff.Kunststoff, 0.3f)) w.Traeger(new(-h + 0.05f, y, X(0.022f)), new(h - 0.05f, y, X(0.022f)), 0.03f, 0.018f, 0); }
+                // Umriss in z und y, von vorn gesehen. Das Feld liegt fast bündig, der Rahmen in Wagenfarbe steht davor
+                Vector2[] halb = { new(0.44f, 0.47f), new(0.53f, 0.54f), new(0.57f, 1.00f), new(0.64f, 1.52f), new(0.60f, 1.61f), new(0.52f, 1.64f) };
+                var u = halb.Concat(halb.Reverse().Select(p => new Vector2(-p.X, p.Y))).ToArray();
+                w.Prisma(mittel ? u : new[] { halb[0], halb[3], halb[5], u[6], u[8], u[11] }, X(0.08f), X(0.026f), 0);
+                if (nah)
+                {
+                    using (w.Aus(lack, Stoff.Lack, 0.3f)) for (int i = 0; i < u.Length; i++) { var a = u[i]; var b = u[(i + 1) % u.Length]; w.Traeger(new(a.X, a.Y, X(0.026f)), new(b.X, b.Y, X(0.026f)), 0.045f, 0.026f, 0, Vector3.Back); }
+                    using (w.Aus(new Color(0.30f, 0.31f, 0.32f), Stoff.Kunststoff, 0.3f)) for (int i = 0; i < 7; i++) { float y = 0.60f + i * 0.15f, h = Mathf.Lerp(0.53f, 0.64f, (y - 0.54f) / 0.98f); w.Traeger(new(-h + 0.03f, y, X(0.024f)), new(h - 0.03f, y, X(0.024f)), 0.03f, 0.018f, 0); }
+                }
             }
-            if (mittel) { w.Traeger(new(X(0.16f), 3.03f, -1.02f), new(X(0.16f), 3.03f, 1.02f), 0.02f, 0.15f, 0, new Vector3(-0.75f, 1, 0).Normalized()); w.Quader(X(0.30f), X(0.16f), 0.36f, 0.42f, -1.0f, 1.0f, 0.01f); }
+            if (mittel) { w.Traeger(new(X(0.20f), 3.08f, -1.02f), new(X(0.20f), 3.08f, 1.02f), 0.02f, 0.10f, 0, new Vector3(-0.75f, 1, 0).Normalized()); w.Quader(X(0.30f), X(0.16f), 0.36f, 0.42f, -1.0f, 1.0f, 0.01f); }
         }
         foreach (int s in PM)
         {
