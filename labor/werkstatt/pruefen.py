@@ -107,6 +107,19 @@ def messen(datei, brief, bau, stufe, klasse):
         result['wendekreis'] = round(2*hypot(abstand, radius+spur+masse['reifenbreite']['wert']/2),3)
         result['lenkwinkel'] = [round(np.degrees(np.arctan(abstand/(radius+s*spur))),2) for s in (-1,1)]
         pruefe(abs(result['wendekreis']-masse['wendekreis']['wert']) < .005, "Wendekreis")
+    if hasattr(bau,'sperren'):
+        felder = []
+        for name,(v_luke,_,_) in bau.netze.items():
+            if not name.startswith('luke_') or not name.endswith('_l'):
+                continue
+            x = np.asarray(v_luke)[:,0]
+            felder.append((x.min(),x.max()))
+        pruefe(len(felder) == masse['felder']['wert'], "Feldzahl")
+        for a,b in felder:
+            pruefe(b-a >= 12.192, "Luke kürzer als ein 40-Fuß-Container")
+            pruefe(all(b < u or a > w for u,w in bau.sperren), "Luke überlappt Aufbau")
+        pruefe(all(b < c for (_,b),(c,_) in zip(felder,felder[1:])), "Luken überlappen")
+        result['luken'] = len(felder)*2
     if 'tiefgang' in masse:
         pruefe(abs(knoten['wasserlinie']['pos'][2]-masse['tiefgang']['wert']) < .001, "Wasserlinie")
     return result

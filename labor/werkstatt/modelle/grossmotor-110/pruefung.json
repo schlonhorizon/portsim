@@ -5,14 +5,14 @@
   "verschleiss": 0.3,
   "stufen": {
     "nah": {
-      "dreiecke": 5440,
+      "dreiecke": 5656,
       "materialien": [
         "Aufbau",
         "Firmenfarbe",
         "Glas",
         "Stahl"
       ],
-      "bytes": 406476,
+      "bytes": 422664,
       "masse": [
         110.0,
         11.45,
@@ -130,14 +130,14 @@
       }
     },
     "mittel": {
-      "dreiecke": 2040,
+      "dreiecke": 2100,
       "materialien": [
         "Aufbau",
         "Firmenfarbe",
         "Glas",
         "Stahl"
       ],
-      "bytes": 152344,
+      "bytes": 157024,
       "masse": [
         110.0,
         11.45,
@@ -262,7 +262,7 @@
         "Glas",
         "Stahl"
       ],
-      "bytes": 33204,
+      "bytes": 33180,
       "masse": [
         110.0,
         11.45,
@@ -380,5 +380,5 @@
       }
     }
   },
-  "sekunden": 16.22
+  "sekunden": 14.95
 }

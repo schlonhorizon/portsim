@@ -64,7 +64,7 @@
       "quelle": "Abstand vom Bug zum Schornstein geteilt durch Schiffslänge im Seitenbild des Hamburger Hafens"
     },
     "felder": {
-      "wert": 26,
+      "wert": 25,
       "einheit": "Stück",
       "art": "geschaetzt",
       "quelle": "Längsaufteilung aus Seitenbild und 40-Fuß-Raster, einschließlich Heckfelder"
@@ -81,8 +81,20 @@
       "art": "abgeleitet",
       "quelle": "Geschätzte nutzbare Raumhöhe von 29 m geteilt durch 2,591 m"
     },
+    "felder_vorn": {
+      "wert": 6,
+      "einheit": "Stück",
+      "art": "geschaetzt",
+      "quelle": "Seitenansicht, Abstand zum Brückenturm"
+    },
+    "felder_mitte": {
+      "wert": 14,
+      "einheit": "Stück",
+      "art": "geschaetzt",
+      "quelle": "Freie Länge zwischen Brückenturm und Schornstein"
+    },
     "abstand": {
-      "wert": 13.35,
+      "wert": 13.15,
       "einheit": "m",
       "art": "geschaetzt",
       "quelle": "40-Fuß-Container plus Spielraum für Laschbrücken"

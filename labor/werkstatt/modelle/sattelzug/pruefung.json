@@ -5,13 +5,13 @@
   "verschleiss": 0.3,
   "stufen": {
     "nah": {
-      "dreiecke": 12196,
+      "dreiecke": 12600,
       "materialien": [
         "Firmenfarbe",
         "Glas",
         "Stahl"
       ],
-      "bytes": 659724,
+      "bytes": 689232,
       "masse": [
         15.939,
         2.96,
@@ -251,13 +251,13 @@
       ]
     },
     "mittel": {
-      "dreiecke": 2312,
+      "dreiecke": 2356,
       "materialien": [
         "Firmenfarbe",
         "Glas",
         "Stahl"
       ],
-      "bytes": 157676,
+      "bytes": 160820,
       "masse": [
         15.939,
         2.96,
@@ -706,5 +706,5 @@
       ]
     }
   },
-  "sekunden": 15.76
+  "sekunden": 20.13
 }

@@ -89,13 +89,16 @@ def kabine(b, m):
     b.profil([ring(.015,2.37,1.16,w),ring(.05,2.37,2.06,w),
               ring(.21,2.37,3.04,w-.12),ring(.39,2.37,h,w-.22)], FARBE)
     b.kasten(.205,0,.73,.39,w,.75,FARBE,.1)
+    if b.mittel:
+        b.profil([ring(.35,2.1,h-.07,2.2),ring(.99,2.14,h+.09,2.02),
+                  ring(1.82,2.21,h+.27,1.88)],FARBE)
     b.kasten(.84,0,1.06,1.54,1.26,.45)
     b.kasten(.03,0,1.22,.052,1.47,1.31,STAHL)
     b.kasten(.068,0,2.04,.1,1.92,.1,GLAS)
     b.profil([ring(.035,.46,2.10,w-.02),ring(.184,.46,2.99,w-.12)],GLAS)
     b.kasten(.31,0,3.057,.34,2.33,.105,STAHL,.11)
     if b.nah:
-        b.kasten(1.27,0,3.49,.6,1.06,.023,STAHL,.11)
+        b.kasten(1.74,0,3.751,.28,1.06,.023,STAHL,.11)
         b.kasten(.025,0,.47,.045,.58,.13,GLAS)
         for i in range(8):
             b.kasten(.015,0,.68+i*.155,.026,1.43,.045,GLAS)
@@ -104,14 +107,19 @@ def kabine(b, m):
             b.kasten(.35,s*1.12,2.59,.05,.1,.79,FARBE)
     for s, seite in ((1,'links'),(-1,'rechts')):
         b.punkt('lampe_vorn_'+seite,(.014,s*.97,.82))
-        b.kasten(.077,s*.98,.82,.14,.37,.45,STAHL)
-        b.kasten(.015,s*.97,.83,.028,.23,.09,GLAS)
+        b.kasten(.077,s*1.024,.82,.14,.37,.45,STAHL)
+        b.kasten(.015,s*1.024,.83,.028,.23,.09,GLAS)
         if b.mittel:
             for j in (-1,1):
-                b.stab((.021,s*.97,.68),(.021,s*(.97+j*.135),1.01),.02,GLAS)
+                b.stab((.021,s*1.024,.68),(.021,s*(1.024+j*.135),1.01),.02,GLAS)
             b.kasten(.81,s*1.213,2.59,.85,.063,.76,STAHL,.027)
             b.kasten(.83,s*1.235,2.62,.76,.03,.66,GLAS,.013)
             b.kasten(1.38,s*1.251,1.73,.27,.03,.06,STAHL)
+            if b.nah:
+                b.stab((.58,s*1.261,2.25),(1.24,s*1.261,2.37),.02,FARBE)
+                b.stab((.36,s*1.261,2.13),(.67,s*1.261,1.17),.012,STAHL)
+                b.stab((.67,s*1.261,1.17),(1.46,s*1.261,1.26),.012,STAHL)
+                b.kasten(.46,s*1.261,1.48,.18,.035,.086,GLAS)
             b.kasten(.53,s*1.17,.54,.42,.16,.28,STAHL)
             b.kasten(.51,s*1.17,.37,.46,.16,.06,GLAS)
             b.kasten(1.44,s*1.247,1.86,.017,.017,1.29,STAHL)
@@ -171,6 +179,14 @@ def sattelzug(b,m):
                 b.kasten(start+3.59+i*1.1,s*1.12,.87,.084,.085,.69)
     for pos in (start+.08,start+m['containerlaenge']-.08):
         b.kasten(pos,0,platte-.075,.15,2.44,.15)
+        if b.nah:
+            for s in (-1,1):
+                b.kasten(pos,s*1.14,platte-.045,.19,.16,.09,GLAS)
+    if b.nah:
+        for i in range(8):
+            b.kasten(start+2.9+i*1.25,0,platte-.19,.11,1.92,.17)
+        for s in (-1,1):
+            b.kasten(ende-2.1,s*.61,platte-.23,3.2,.11,.14,GLAS)
     mitte = x+m['aggregatabstand']
     for i, pos in enumerate((mitte-m['achsabstand1'],mitte,mitte+m['achsabstand2'])):
         achse(b,'auflieger'+str(i)+'_',pos,1.015,.5,.385,'auflieger')
