@@ -1,0 +1,19 @@
+# Verbunden wird nur, worauf der Spieler zeigt: Endet die Straße knapp neben einer anderen, bleibt ihr Ende offen
+lade hafen
+szene daneben
+weit 880 520 780 0 89
+nah 700 670 110 0 55
+halte a
+werkzeug strasse
+klick 700 630
+maus 700 688
+bild daneben-offen
+maus 700 698
+bild daneben-trifft
+maus 700 688
+vorschau
+klick 700 688
+zurueck
+halte c
+rueckgaengig
+halte d

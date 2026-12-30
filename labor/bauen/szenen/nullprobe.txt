@@ -1,7 +1,19 @@
 # Nullprobe: zweimal dasselbe aufnehmen, ohne etwas zu tun. Das Differenzbild muss leer sein
 lade hafen
 szene nullprobe
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 880 500 330 0 55
 halte a
 halte c
+# Und die Gegenrichtung: Ein Kran rückt um 1 m. So wenig muss der Vergleich zeigen
+werkzeug mobilkran
+klick 860 335
+szene empfindlich
+nah 870 340 100 0 50
+halte a
+werkzeug verschieben
+klick 860 334
+klick 861 334
+halte c
+rueckgaengig
+halte d

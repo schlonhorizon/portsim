@@ -20,6 +20,19 @@ Die Bilder von oben sind ohne Oberfläche und ohne Zeiger aufgenommen, das Wasse
 Wie viele Bildpunkte sich geändert haben, steht in `differenzen.txt`. Weitere Bilder einer Szene sind unten genannt.
 
 Der Hafen, in dem die meisten Szenen spielen: eine Kaimauer mit Knick (Abschnitt 1a schräg, 1b gerade), dahinter eine Terminalfläche mit einer eigenen Straße, im Norden eine Landstraße.
+Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-a` bis `-d`.
+
+## Was man zum Lesen der Bilder wissen muss
+
+- **Farben der Vorschau.** Blau: wird so gebaut. Gelb: wird gebaut, aber dem Bauwerk fehlt etwas. Rot: geht nicht, oder wird abgerissen.
+- **Gelbe Schilder mit Ausrufezeichen** schweben über einem Bauwerk und sagen, was ihm fehlt. Sie gehören zum Bauwerk und erscheinen deshalb auch in den Vergleichsbildern von oben, in fester Größe.
+- **Die beiden Straßen des Hafens** sind mit keiner anderen verbunden und tragen deshalb von Anfang an das Schild „Kein Anschluss“.
+- **Ring am Straßenende.** Gefüllt und leuchtend: Hier schließt die Straße an. Leer: Das Ende bleibt offen.
+- **Gradzahl am Zeiger:** der Winkel zwischen der neuen Straße und der, an der sie beginnt.
+- **Die Leiste oben in der Mitte** zeigt die letzte Meldung, bis die nächste kommt.
+- **Container im Lager** sind Beispiele zur Ansicht. Ein Lager, dem etwas fehlt, bleibt leer.
+- **Becken, Böschung und Steinschüttung** neben einer Kaimauer oder Terminalfläche gehören zu diesem Bauwerk. Ein Klick darauf fasst das Bauwerk.
+- **Eine Kreuzung** ist die Fläche, an der drei oder mehr Stücke enden. Ein Stück reicht von Kreuzung zu Kreuzung.
 
 ## Die Szenen
 
@@ -41,8 +54,11 @@ Der Hafen, in dem die meisten Szenen spielen: eine Kaimauer mit Knick (Abschnitt
 | `anschliessen` | Eine Straße an die Landstraße anschließen. Der Anschlusspunkt leuchtet vor dem Klick. |
 | `mitte` | Das mittlere von drei Straßenstücken abreißen. Die beiden anderen bleiben. |
 | `typ` | Die Art einer Straße ändern, aus zwei Spuren werden vier. `-b` zeigt die Auswahl mit den Knöpfen. |
-| `bogen` | Eine Straße im Bogen weiterführen. Weitere Bilder: `-kurve-vorschau`, `-kurve-fertig` für die freie Kurve. |
-| `knoten` | Eine Kreuzung verschieben, die Straßen daran gehen mit. Weitere Bilder: `-griff`, `-biegen-vorschau`, `-biegen-fertig` für ein gebogenes Stück. |
+| `daneben` | Eine Straße knapp vor der Landstraße enden lassen. `-offen`: Der Zeiger steht daneben, das Ende bleibt offen. `-trifft`: Der Zeiger steht auf der Landstraße, der Anschlusspunkt leuchtet. Gebaut wird die Straße mit offenem Ende, die Landstraße bleibt unberührt. |
+| `bogen` | Eine Straße im Bogen aus dem Ende der Landstraße weiterführen. |
+| `bogen-kurve` | Eine freie Kurve mit Leitpunkt von der Landstraße weg ziehen. |
+| `knoten` | Eine Kreuzung verschieben, die Straßen daran gehen mit. Weiteres Bild: `-griff`. |
+| `knoten-biegen` | Ein gerades Straßenstück an einer Kreuzung zur Kurve biegen. Die Kreuzung passt sich dem gebogenen Arm an. |
 | `hilfslinie` | `-rastet`: Der Zeiger rastet im rechten Winkel ein, die Hilfslinie ist da. `-frei`: Der Zeiger steht daneben, keine Hilfslinie. Gebaut wird nichts. |
 | `strasse-nord` | Eine Straße nördlich der Landstraße ziehen. Es entsteht nur diese Straße. |
 
@@ -52,11 +68,13 @@ Der Hafen, in dem die meisten Szenen spielen: eine Kaimauer mit Knick (Abschnitt
 |---|---|
 | `kai-ecken` | Eine Kaimauer mit zwei Ecken ziehen: ein Bauwerk mit den Abschnitten 1a, 1b, 1c. Weitere Bilder: `-vom-wasser`, `-knick`, `-krane` (je ein Kran an 1a und am kurzen 1b). |
 | `kai-abreissen` | Eine Kaimauer bauen und wieder abreißen. `-b` zeigt die gebaute Mauer vor dem Abreißen. Das Ufer ist danach wie vorher. |
-| `ohne-anschluss` | Ein Greiferkran an einem Abschnitt, der für ein Schiff zu kurz ist, ein Lager ohne Terminalfläche, eine Straße ohne Anschluss. Alles wird gebaut, und das Bauwerk zeigt, was fehlt. Weitere Bilder: `-kran`, `-lager`. |
+| `ohne-anschluss` | Ein Greiferkran an einem Abschnitt, der für ein Schiff zu kurz ist, ein Lager ohne Terminalfläche, eine Straße ohne Anschluss. Alles wird gebaut, und das Bauwerk zeigt, was fehlt. Weitere Bilder: `-kran`, `-lager`, `-strasse`. |
 | `wasser` | Eine Straße ins Wasser ziehen. Das wird abgelehnt. `-c-meldung` zeigt Meldung und Markierung direkt nach dem Klick. |
-| `auswahl` | Alles Sichtbare anklicken: `-strasse`, `-kreuzung`, `-kaimauer`, `-terminal`, `-lager`, `-kran`. Danach abreißen: `-abreissen-kran`, `-abreissen-lager`, `-abreissen-kaimauer` zeigen jeweils die Vorschau, `-abreissen-kaimauer-danach` das Ergebnis. |
+| `auswahl` | Alles Sichtbare anklicken: `-strasse`, `-kreuzung`, `-kaimauer`, `-becken` (das Becken gehört zur Mauer), `-terminal`, `-lager`, `-kran`. Danach abreißen: `-abreissen-kran`, `-abreissen-lager`, `-abreissen-kaimauer`, `-abreissen-kreuzung` zeigen jeweils die Vorschau. `-abreissen-kaimauer-danach` und `-terminal-kante` zeigen, was nach dem Abriss der Mauer bleibt: Die Terminalfläche hält ihren Boden selbst, am Rand liegt eine Steinschüttung. Mit der Kreuzung gehen alle vier Stücke, die an ihr enden. |
+| `abreissen` | Lager, Halde, Parkplatz, Kaimauer mit zwei Kranen und Terminalfläche nacheinander abreißen, dann fünfmal Rückgängig. Weitere Bilder: `-wahl-greiferkran`, `-wahl-halde`, `-wahl-parkplatz` (angeklickt), `-lager-vorschau`, `-halde-vorschau`, `-parkplatz-vorschau`, `-kaimauer-vorschau`, `-terminal-vorschau` (rot ist, was der Klick wegnimmt). |
 | `zehn` | Zehn Dinge bauen, dann zehnmal Rückgängig. |
 | `nullprobe` | Nichts tun und zweimal aufnehmen. |
+| `empfindlich` | Einen Kran um 1 m versetzen. So wenig muss der Vergleich von oben zeigen. |
 | `teil1-…` | Die leere Karte: Übersicht, schräges Ufer, nah am Wasser, Draufsicht mit Raster, Abend. |
 
 ### Lager, Halde, Parkplatz
@@ -68,5 +86,12 @@ Der Hafen, in dem die meisten Szenen spielen: eine Kaimauer mit Knick (Abschnitt
 | `lager-laenger` | Ein Containerlager nachträglich verlängern. `-griff` zeigt die gefasste Kante. Was steht, bleibt stehen. |
 | `halde-parkplatz` | Eine Halde und einen Parkplatz auf die Terminalfläche setzen. `-b` ist die Vorschau der Halde, `-b2` die des Parkplatzes. |
 | `ueberbauen` | Eine Halde über ein Lager ziehen. Das wird abgelehnt. `-c-meldung` zeigt Meldung und Markierung direkt nach dem Klick. |
-| `verschieben` | Ein Lager verschieben und drehen. Weitere Bilder: `-kran-vorschau`, `-kran-fertig` für einen versetzten Kran. |
+| `verschieben` | Ein Lager verschieben und drehen. |
+| `verschieben-kran` | Einen Mobilkran an der Mauer versetzen. |
 | `lager-ost` | Ein Containerlager im Osten der Terminalfläche bauen, dann Rückgängig. Danach steht alles wie vorher. |
+
+### Bedienung
+
+| Szene | Was der Spieler tut und was gelten soll |
+|---|---|
+| `echte-maus-…` | Dieselben Schritte mit echten Maus- und Tastenereignissen statt Skriptaufrufen: Straße, Lager und Kran bauen, abreißen, auswählen. Zeigt, dass der Weg vom Fenster bis zum Werkzeug geht. |

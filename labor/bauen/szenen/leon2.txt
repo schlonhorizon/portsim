@@ -1,7 +1,7 @@
 # Leons Szene 2: ein Containerlager neben eine Straße setzen
 lade hafen
 szene leon2
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 920 490 170 0 52
 halte a
 werkzeug lager

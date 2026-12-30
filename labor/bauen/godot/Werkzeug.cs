@@ -796,8 +796,8 @@ public partial class Werkzeug : Node3D
                 break;
 
             case Werkzeugart.Abreissen:
-                Anleitung = "Klick reißt das rot markierte Bauwerk ab. Jedes Straßenstück einzeln.";
-                if (Regeln.Treffer(z, _roh) is var id and not 0) _befehl = Befehl.Abreissen(id);
+                Anleitung = "Klick reißt ab, was rot markiert ist. Jedes Straßenstück einzeln, eine Kreuzung mit allem, was an ihr endet.";
+                if (Unter(z, _roh) is var id and not 0) _befehl = Befehl.Abreissen(id);
                 break;
         }
     }
@@ -865,7 +865,13 @@ public partial class Werkzeug : Node3D
                 // Rot ist genau das, was der Klick wegnimmt
                 if (_plan.Geht)
                 {
-                    foreach (int id in _plan.Weg) if (z.Finde(id) is { } w and not Knoten) _haupt.Werke.Umriss(N("weg"), z, w, Colors.White);
+                    foreach (int id in _plan.Weg)
+                    {
+                        if (z.Finde(id) is not { } w || (w is Knoten && id != _plan.Befehl.Wert)) continue;
+                        _haupt.Werke.Umriss(N("weg"), z, w, Colors.White);
+                        // Mit der Mauer gehen der Boden dahinter und das Becken davor
+                        if (w is Kai mauer) _haupt.Werke.KaiWeg(N("weg"), z, mauer);
+                    }
                     Zeigertext = z.Name(_plan.Befehl.Wert) + " abreißen" + (_plan.Hinweis.Length > 0 ? ", " + _plan.Hinweis : "");
                 }
                 else if (z.Finde(_plan.Befehl.Wert) is { } w) _haupt.Werke.Umriss(N("schuld"), z, w, Colors.White);
@@ -896,7 +902,9 @@ public partial class Werkzeug : Node3D
                 if (_plan.Befehl.Art == BefehlArt.StrasseBauen)
                     foreach (var ende in new[] { _punkte[0], _ziel })
                         if (!_plan.Anschluesse.Any(p => p.Bis(ende) < 3_000)) Ring(N("punkt"), ende, 1.9f * Mathf.Max(1, mass), 1.45f * Mathf.Max(1, mass));
-                Zeigertext = _plan.Hinweis + Winkeltext();
+                // Der Winkel gehört zur ersten Zeile, der Hinweis, was fehlt, steht darunter
+                var zeilen = _plan.Hinweis.Split('\n', 2);
+                Zeigertext = zeilen[0] + Winkeltext() + (zeilen.Length > 1 ? "\n" + zeilen[1] : "");
             }
             if (!_plan.Geht)
             {
@@ -918,7 +926,7 @@ public partial class Werkzeug : Node3D
         if (zeigt)
         {
             // Was der Zeiger gerade trifft
-            if (Art is Werkzeugart.Auswahl && Regeln.Treffer(z, _roh) is var unter and not 0 && unter != Gewaehlt) _haupt.Werke.Umriss(N("zeigen"), z, z.Finde(unter)!, Colors.White);
+            if (Art is Werkzeugart.Auswahl && Unter(z, _roh) is var unter and not 0 && unter != Gewaehlt) _haupt.Werke.Umriss(N("zeigen"), z, z.Finde(unter)!, Colors.White);
             if (Art is Werkzeugart.Verschieben && _traegt == 0 && Regeln.Treffer(z, _roh, true) is var greifbar and not 0)
             {
                 var w = z.Finde(greifbar)!;
@@ -954,6 +962,14 @@ public partial class Werkzeug : Node3D
         if (_stoerung is { } s) Marke(s.Ort, mass);
 
         foreach (var (name, bild) in _bilder) bild.Mesh = _netze.TryGetValue(name, out var netz) ? netz.Baue(bild.MaterialOverride) : null;
+    }
+
+    /// <summary>Was an dieser Stelle zu fassen ist: zuerst die Kreuzung, dann jedes Bauwerk, zuletzt sein Becken und seine Böschung.</summary>
+    private int Unter(Zustand z, P p)
+    {
+        int kran = Regeln.Treffer(z, p);
+        if (z.Finde(kran) is Kran) return kran;
+        return Werkbild.KreuzungBei(z, p) is var kreuzung and not 0 ? kreuzung : Regeln.Treffer(z, p, false, Karte);
     }
 
     /// <summary>Der Winkel der neuen Straße zu der, an der sie beginnt. Glatt heißt genau: „90°“ steht nur da, wenn es stimmt.</summary>
@@ -1007,7 +1023,7 @@ public partial class Werkzeug : Node3D
         switch (Art)
         {
             case Werkzeugart.Auswahl:
-                Gewaehlt = Regeln.Treffer(z, _roh);
+                Gewaehlt = Unter(z, _roh);
                 break;
 
             case Werkzeugart.Strasse:

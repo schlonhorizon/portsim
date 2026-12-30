@@ -1,7 +1,7 @@
 # Bogen und freie Kurve: Die Straße geht im Bogen aus der Richtung der vorigen weiter, die freie Kurve hat einen Leitpunkt
 lade hafen
 szene bogen
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 1180 760 200 0 55
 halte a
 werkzeug strasse
@@ -12,19 +12,20 @@ vorschau
 klick 1280 760
 zurueck
 halte c
-option form kurve
+rueckgaengig
+halte d
+szene bogen-kurve
+nah 900 760 260 0 55
+halte a
 werkzeug strasse
 option form kurve
-klick 1280 760
-klick 1300 840
-maus 1200 860
-bild bogen-kurve-vorschau
-klick 1200 860
+klick 800 700
+klick 820 790
+maus 960 800
+vorschau
+klick 960 800
 zurueck
 option form gerade
-werkzeug auswahl
-zeiger weg
-bild bogen-kurve-fertig
-rueckgaengig
+halte c
 rueckgaengig
 halte d

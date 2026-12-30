@@ -1,8 +1,8 @@
 # Eine Straße dicht an einer anderen vorbeiziehen: Sie schließt nicht an, weil der Spieler nicht auf die andere zeigt
 lade hafen
 szene vorbei
-weit 880 500 560 0 89
-nah 850 700 200 0 55
+weit 880 520 780 0 89
+nah 860 690 330 0 55
 halte a
 werkzeug strasse
 klick 620 716

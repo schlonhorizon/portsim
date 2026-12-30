@@ -147,13 +147,14 @@ public partial class Grund : Node3D
         int x0 = kx * Kachel, y0 = ky * Kachel;
         // Höhen mit einem Punkt Rand, für die Neigung an der Kachelkante
         var hoch = new float[breit * breit];
-        var kunst = new bool[breit * breit];
+        var kunst = new float[breit * breit];
         for (int j = 0; j < breit; j++)
             for (int i = 0; i < breit; i++)
             {
                 int h = _boden.Aussen(new P(x0 + (i - 1) * Zelle, y0 + (j - 1) * Zelle), out int natur);
                 hoch[j * breit + i] = h / 1000f;
-                kunst[j * breit + i] = h != natur;
+                // Je höher aufgeschüttet oder tiefer abgegraben, desto mehr Stein. So gibt es am Rand keine Stufen im Bild
+                kunst[j * breit + i] = Mathf.Clamp(Mathf.Abs(h - natur) / 700f, 0, 1);
             }
         var schnitte = new List<P[]>();
         var rahmen = new Rahmen(x0, y0, x0 + Kachel, y0 + Kachel);
@@ -168,7 +169,7 @@ public partial class Grund : Node3D
             int m = (j + 1) * breit + i + 1;
             return new Vector3(hoch[m - 1] - hoch[m + 1], 2 * Zelle / 1000f, hoch[m + breit] - hoch[m - breit]).Normalized();
         }
-        Color Farbe(int i, int j) => kunst[(j + 1) * breit + i + 1] ? Boeschung : Natur;
+        Color Farbe(int i, int j) => Natur.Lerp(Boeschung, kunst[(j + 1) * breit + i + 1]);
 
         var stuecke = new List<List<D2>>();
         var naechste = new List<List<D2>>();
@@ -216,7 +217,7 @@ public partial class Grund : Node3D
         int h = _boden.Aussen(mm, out int natur);
         const int d = 1_000;
         var n = new Vector3(_boden.Aussen(mm + new P(-d, 0)) - _boden.Aussen(mm + new P(d, 0)), 2 * d, _boden.Aussen(mm + new P(0, d)) - _boden.Aussen(mm + new P(0, -d))).Normalized();
-        return (Lage.V(p.X, p.Y, h / 1000f), n, h != natur ? Boeschung : Natur);
+        return (Lage.V(p.X, p.Y, h / 1000f), n, Natur.Lerp(Boeschung, Mathf.Clamp(Mathf.Abs(h - natur) / 700f, 0, 1)));
     }
 
     /// <summary>Was von einem konvexen Stück außerhalb der konvexen Fläche (gegen den Uhrzeigersinn) liegt, in konvexen Teilen.</summary>

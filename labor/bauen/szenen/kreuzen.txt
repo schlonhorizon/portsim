@@ -1,7 +1,7 @@
 # Eine Straße quer über eine andere ziehen: Am Treffpunkt entsteht eine Kreuzung, die alte Straße endet dort
 lade hafen
 szene kreuzen
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 780 700 130 0 55
 halte a
 werkzeug strasse

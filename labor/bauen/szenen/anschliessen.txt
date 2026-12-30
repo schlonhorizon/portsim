@@ -1,7 +1,7 @@
 # Eine Straße an eine andere anschließen: Der Zeiger steht auf der Landstraße, der Anschlusspunkt leuchtet vor dem Klick
 lade hafen
 szene anschliessen
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 900 670 110 0 55
 halte a
 werkzeug strasse

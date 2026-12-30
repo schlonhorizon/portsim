@@ -8,8 +8,8 @@ klick 1010 440
 werkzeug mobilkran
 klick 860 335
 szene strasse-nord
-weit 880 500 560 0 89
-nah 850 715 200 0 55
+weit 880 520 780 0 89
+nah 860 690 330 0 55
 halte a
 werkzeug strasse
 klick 640 722

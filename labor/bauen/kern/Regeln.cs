@@ -83,7 +83,7 @@ public static partial class Regeln
                 if (o is Rechteck ro && !Rahmen.Um(ro.Ecken).Trifft(ra)) continue;
                 var bTeile = Inhalt.Koerper(z, o);
                 if (Zahl.Ueberlappung(a, bTeile, out P mitte) <= 250_000) continue;
-                l.Nein(w is Stueck ? $"Die Straße führt hier durch {Artikel(z, o.Id, true)}." : $"Hier steht schon {Artikel(z, o.Id)}.", mitte, o.Id);
+                l.Nein(w is Stueck ? $"Die Straße führt hier durch {Artikel(z, o.Id, true)}. Führ sie daran vorbei oder reiß erst ab, was im Weg ist." : $"Hier steht schon {Artikel(z, o.Id)}. Bau daneben oder reiß erst ab, was im Weg ist.", mitte, o.Id);
                 return false;
             }
         }
@@ -127,11 +127,11 @@ public static partial class Regeln
                     }
                 return true;
             case Kran k:
-                if (!z.Kais.TryGetValue(k.Kai, out var kai) || k.Abschnitt < 0 || k.Abschnitt >= kai.Punkte.Length - 1) { l.Nein("Hier ist keine Kaimauer.", null, k.Id); return false; }
+                if (!z.Kais.TryGetValue(k.Kai, out var kai) || k.Abschnitt < 0 || k.Abschnitt >= kai.Punkte.Length - 1) { l.Nein("Hier ist keine Kaimauer. Ein Kran steht an der Kante einer Kaimauer.", null, k.Id); return false; }
                 foreach (P p in Inhalt.Kranflaeche(Inhalt.Abschnitte(kai)[k.Abschnitt], k.Stelle))
                 {
                     if (boden.Eben(p)) continue;
-                    l.Nein(selbst ? "Der Boden hinter der Kante ist hier nicht eben." : $"Dann stünde {Artikel(z, k.Id)} nicht mehr auf ebenem Boden.", p, k.Id);
+                    l.Nein(selbst ? "Der Boden hinter der Kante ist hier nicht eben. Setz den Kran weiter weg vom Ende der Mauer." : $"Dann stünde {Artikel(z, k.Id)} nicht mehr auf ebenem Boden. Reiß ihn zuerst ab oder versetz ihn.", p, k.Id);
                     return false;
                 }
                 return true;
@@ -159,7 +159,7 @@ public static partial class Regeln
     private static bool AufDerKarte(Lauf l, IEnumerable<P> punkte)
     {
         foreach (P p in punkte)
-            if (!l.Karte.Innen(p)) { l.Nein("Hier endet die Karte.", p); return false; }
+            if (!l.Karte.Innen(p)) { l.Nein("Hier endet die Karte. Setz den Punkt weiter innen.", p); return false; }
         return true;
     }
 
@@ -169,7 +169,7 @@ public static partial class Regeln
     private static Zustand? KaiBauen(Lauf l, Kai kai, Zustand z)
     {
         var p = kai.Punkte;
-        if (p.Length < 2) return l.Nein("Eine Kaimauer braucht mindestens zwei Punkte.");
+        if (p.Length < 2) return l.Nein("Eine Kaimauer braucht mindestens zwei Punkte. Setz einen weiteren.");
         if (p.Length > 20) return l.Nein("Eine Kaimauer hat höchstens 20 Punkte. Bau die nächste direkt daran an.", p[^1]);
         if (!AufDerKarte(l, p)) return null;
         long gesamt = 0;
@@ -177,13 +177,13 @@ public static partial class Regeln
         {
             int lang = p[i].Bis(p[i + 1]);
             gesamt += lang;
-            if (lang < 5_000) return l.Nein("Zwischen zwei Ecken braucht die Mauer mindestens 5 m.", p[i + 1]);
-            if (i > 0 && (p[i] - p[i - 1]).Mal(p[i + 1] - p[i]) < 0) return l.Nein("Diese Ecke ist spitzer als 90°. Eine Kaimauer knickt höchstens rechtwinklig ab.", p[i]);
+            if (lang < 5_000) return l.Nein("Zwischen zwei Ecken braucht die Mauer mindestens 5 m. Setz die Ecke weiter weg.", p[i + 1]);
+            if (i > 0 && (p[i] - p[i - 1]).Mal(p[i + 1] - p[i]) < 0) return l.Nein("Diese Ecke ist spitzer als 90°. Eine Kaimauer knickt höchstens rechtwinklig ab: Setz den Punkt flacher.", p[i]);
         }
-        if (gesamt > 2_000_000) return l.Nein("Eine Kaimauer ist höchstens 2.000 m lang.", p[^1]);
+        if (gesamt > 2_000_000) return l.Nein("Eine Kaimauer ist höchstens 2.000 m lang. Schließ sie ab und bau die nächste daran an.", p[^1]);
         for (int i = 0; i + 1 < p.Length; i++)
             for (int j = i + 2; j + 1 < p.Length; j++)
-                if (Zahl.Schnitt(p[i], p[i + 1], p[j], p[j + 1], out P ort, out _, out _)) return l.Nein("Die Mauer kreuzt sich hier selbst.", ort);
+                if (Zahl.Schnitt(p[i], p[i + 1], p[j], p[j + 1], out P ort, out _, out _)) return l.Nein("Die Mauer kreuzt sich hier selbst. Führ sie so, dass sie sich nicht schneidet.", ort);
 
         var (fuellung, becken) = Boden.Kaiflaechen(kai);
         foreach (var f in fuellung)
@@ -214,15 +214,15 @@ public static partial class Regeln
 
     private static Zustand? TerminalBauen(Lauf l, Terminal t, Zustand z)
     {
-        if (t.Punkte.Length < 3) return l.Nein("Eine Fläche braucht mindestens drei Ecken.");
+        if (t.Punkte.Length < 3) return l.Nein("Eine Fläche braucht mindestens drei Ecken. Setz eine weitere.");
         if (t.Punkte.Length > 40) return l.Nein("Eine Fläche hat höchstens 40 Ecken. Bau die nächste direkt daran an.", t.Punkte[^1]);
         if (!AufDerKarte(l, t.Punkte)) return null;
         for (int i = 0; i < t.Punkte.Length; i++)
-            if (t.Punkte[i].Bis(t.Punkte[(i + 1) % t.Punkte.Length]) < 1_000) return l.Nein("Zwei Ecken liegen fast aufeinander.", t.Punkte[i]);
+            if (t.Punkte[i].Bis(t.Punkte[(i + 1) % t.Punkte.Length]) < 1_000) return l.Nein("Zwei Ecken liegen fast aufeinander. Setz die Ecke weiter weg.", t.Punkte[i]);
         if (!Zahl.Einfach(t.Punkte)) return l.Nein("Die Fläche überschneidet sich selbst. Setz die Ecken der Reihe nach um die Fläche herum.", t.Punkte[^1]);
         t = t with { Punkte = [.. Zahl.GegenUhr(t.Punkte)] };
         long flaeche = Zahl.Flaeche2(t.Punkte) / 2;
-        if (flaeche < 100_000_000) return l.Nein("Die Fläche ist kleiner als 100 m².", t.Punkte[0]);
+        if (flaeche < 100_000_000) return l.Nein("Die Fläche ist kleiner als 100 m². Zieh sie größer.", t.Punkte[0]);
         var neu = new Flaeche(t.Id, true, t.Punkte);
         foreach (var o in z.Terminals.Values)
         {
@@ -251,7 +251,7 @@ public static partial class Regeln
     {
         if (!Enum.IsDefined(r.Art)) return l.Nein("Dieses Bauwerk gibt es nicht.");
         if (r.Laenge < 4_000 || r.Tiefe < 4_000) return l.Nein("Das ist kleiner als 4 × 4 m. Zieh die Fläche weiter auf.", r.Mitte);
-        if (r.Laenge > 600_000 || r.Tiefe > 600_000) return l.Nein("Eine Fläche ist höchstens 600 m lang und tief.", r.Mitte);
+        if (r.Laenge > 600_000 || r.Tiefe > 600_000) return l.Nein("Eine Fläche ist höchstens 600 m lang und tief. Bau zwei nebeneinander.", r.Mitte);
         if (!AufDerKarte(l, r.Ecken)) return null;
         // Unter der Mindestgröße entsteht nichts, und die Meldung nennt das fehlende Maß (R21, Abschnitt 4)
         var teile = Inhalt.Teile(r);
@@ -269,10 +269,10 @@ public static partial class Regeln
     private static Zustand? KranSetzen(Lauf l, Kran k, Zustand z)
     {
         if (!Enum.IsDefined(k.Art)) return l.Nein("Diesen Kran gibt es nicht.");
-        if (!z.Kais.TryGetValue(k.Kai, out var kai)) return l.Nein("Ein Kran steht an einer Kaimauer. Hier ist keine.");
+        if (!z.Kais.TryGetValue(k.Kai, out var kai)) return l.Nein("Ein Kran steht an einer Kaimauer. Hier ist keine: Bau erst eine Kaimauer.");
         if (k.Abschnitt < 0 || k.Abschnitt >= kai.Punkte.Length - 1) return l.Nein("Diesen Abschnitt gibt es nicht.");
         var a = Inhalt.Abschnitte(kai)[k.Abschnitt];
-        if (a.Laenge < Kran.Breite) return l.Nein($"Abschnitt {a.Name} ist nur {Inhalt.Meter(a.Laenge)} m lang. Ein Kran braucht {Kran.Breite / 1000} m gerade Kante.", a.Bei(a.Laenge / 2));
+        if (a.Laenge < Kran.Breite) return l.Nein($"Abschnitt {a.Name} ist nur {Inhalt.Meter(a.Laenge)} m lang. Ein Kran braucht {Kran.Breite / 1000} m gerade Kante. Setz ihn an einen längeren Abschnitt.", a.Bei(a.Laenge / 2));
         if (k.Stelle < Kran.Breite / 2 || k.Stelle > a.Laenge - Kran.Breite / 2) return l.Nein($"Der Kran stünde über das Ende von Abschnitt {a.Name} hinaus. Rück ihn {Kran.Breite / 2000} m vom Ende weg.", a.Bei(Math.Clamp(k.Stelle, 0, a.Laenge)));
         var z2 = z.Mit(k);
         if (!Standfest(l, z2, k, true) || !Koerperfrei(l, z2, [k.Id])) return null;
@@ -308,8 +308,22 @@ public static partial class Regeln
             }
             case Rechteck or Kran:
                 return z.Ohne(id);
-            case Knoten:
-                return l.Nein("Ein Knoten verschwindet mit seinen Straßen. Reiß die Straßen ab.");
+            case Knoten k:
+            {
+                // Eine Kreuzung geht mit allen Stücken, die an ihr enden. Was an deren anderem Ende liegt, bleibt
+                var an = z.AnKnoten(k.Id);
+                if (an.Count < 3) return l.Nein("Hier ist keine Kreuzung. Klick die Straße an und reiß sie ab.", k.Ort);
+                var z2 = z;
+                foreach (var s in an) z2 = z2.Ohne(s.Id);
+                z2 = Aufraeumen(z2, k.Id);
+                foreach (var s in an)
+                {
+                    if (s.Von != k.Id) z2 = Aufraeumen(z2, s.Von);
+                    if (s.Nach != k.Id) z2 = Aufraeumen(z2, s.Nach);
+                }
+                l.Hinweis = $"mit {an.Count} Straßenstücken";
+                return z2;
+            }
             default:
                 return l.Nein("Das gibt es nicht mehr.");
         }
@@ -352,12 +366,16 @@ public static partial class Regeln
                 if (r.Art != Rechteckart.Parkplatz)
                 {
                     P[] proben = [r.Mitte, r.Ort(r.Laenge / 10, r.Tiefe / 10), r.Ort(r.Laenge * 9 / 10, r.Tiefe / 10), r.Ort(r.Laenge * 9 / 10, r.Tiefe * 9 / 10), r.Ort(r.Laenge / 10, r.Tiefe * 9 / 10)];
-                    if (!proben.All(p => z.Terminals.Values.Any(t => Zahl.Enthaelt(t.Punkte, p)))) liste.Add("Liegt nicht ganz auf einer Terminalfläche.");
+                    if (!proben.All(p => z.Terminals.Values.Any(t => Zahl.Enthaelt(t.Punkte, p)))) liste.Add("Liegt nicht ganz auf einer Terminalfläche. Bau eine Terminalfläche darunter oder schieb es ganz auf eine.");
                 }
                 break;
             case Kran k when z.Kais.TryGetValue(k.Kai, out var kai):
                 var a = Inhalt.Abschnitte(kai)[k.Abschnitt];
                 if (!a.Schiff) liste.Add($"An Abschnitt {a.Name} legt kein Schiff an: {Inhalt.Meter(a.Laenge)} m gerade Kante, gebraucht werden {Mass.Schiffskante / 1000} m.");
+                break;
+            case Stueck s:
+                // Eine Straße, die an beiden Enden offen ist, erreicht kein Fahrzeug
+                if (z.AnKnoten(s.Von).Count == 1 && z.AnKnoten(s.Nach).Count == 1) liste.Add("Kein Anschluss an eine andere Straße. Zieh eine Straße bis auf diese.");
                 break;
             case Kai kai:
                 if (!Inhalt.Abschnitte(kai).Any(x => x.Schiff)) liste.Add($"Kein Abschnitt ist lang genug für ein Schiff ({Mass.Schiffskante / 1000} m gerade Kante).");
@@ -383,6 +401,12 @@ public static partial class Regeln
                 zeilen.Add(krane == 0 ? "kein Kran" : krane == 1 ? "1 Kran" : $"{krane} Krane");
                 zeilen.Add($"Becken davor: {Mass.Sohle / 1000} m tief");
                 break;
+            case Knoten k:
+                var arme = z.AnKnoten(k.Id);
+                zeilen.Add($"{arme.Count} Arme");
+                zeilen.Add("Abreißen nimmt alle Stücke mit, die hier enden.");
+                zeilen.Add("Ein einzelnes Stück: anklicken und abreißen.");
+                break;
             case Terminal t:
                 zeilen.Add(Flaechentext(Zahl.Flaeche2(t.Punkte) / 2) + $", {t.Punkte.Length} Ecken");
                 break;
@@ -399,7 +423,7 @@ public static partial class Regeln
     }
 
     /// <summary>Das oberste Bauwerk an dieser Stelle. Alles Sichtbare lässt sich so treffen.</summary>
-    public static int Treffer(Zustand z, P p, bool mitKnoten = false)
+    public static int Treffer(Zustand z, P p, bool mitKnoten = false, Karte? karte = null)
     {
         foreach (var k in z.Krane.Values)
             if (z.Kais.TryGetValue(k.Kai, out var kai) && Zahl.Enthaelt(Inhalt.Kranflaeche(Inhalt.Abschnitte(kai)[k.Abschnitt], k.Stelle), p)) return k.Id;
@@ -429,6 +453,19 @@ public static partial class Regeln
         foreach (var kai in z.Kais.Values.Reverse())
             foreach (var f in Boden.Kaiflaechen(kai).Fuellung)
                 if (Zahl.Enthaelt(f.Ecken, p)) return kai.Id;
-        return 0;
+        if (karte == null) return 0;
+        // Auch das Becken vor der Mauer und die Böschung neben einer Fläche gehören zu ihrem Bauwerk
+        var boden = z.Boden(karte);
+        foreach (var b in boden.Becken.Reverse())
+            if (Zahl.Enthaelt(b.Ecken, p)) return b.Werk;
+        if (boden.Aussen(p, out int natur) == natur) return 0;
+        int naechste = 0, weit = int.MaxValue;
+        foreach (var f in boden.Fuellungen.Concat(boden.Becken))
+        {
+            if (!f.Rahmen.Weiter(Boden.Reichweite).Enthaelt(p)) continue;
+            int d = Zahl.AbstandZumRand(f.Ecken, p);
+            if (d < weit) { weit = d; naechste = f.Werk; }
+        }
+        return naechste;
     }
 }

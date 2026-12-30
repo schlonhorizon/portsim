@@ -176,6 +176,21 @@ internal static class Nebenbei
                             yield return $"Abreißen eines Stücks hat {vor.Name(id)} {id} verändert";
                     }
                 }
+                else if (vor.Finde(b.Wert) is Knoten kreuzung)
+                {
+                    // Eine Kreuzung geht mit ihren Armen. Am fernen Ende eines Arms darf ein Knoten verschwinden und dürfen zwei Stücke wieder eins werden
+                    var arme = vor.AnKnoten(kreuzung.Id);
+                    var fern = new HashSet<int>();
+                    foreach (var arm in arme) { fern.Add(arm.Von); fern.Add(arm.Nach); }
+                    foreach (int id in plan.Weg)
+                        if (id != kreuzung.Id && !arme.Any(arm => arm.Id == id) && !fern.Contains(id) && !(vor.Finde(id) is Stueck s && (fern.Contains(s.Von) || fern.Contains(s.Nach))))
+                            yield return $"Abreißen einer Kreuzung hat {vor.Name(id)} {id} entfernt";
+                    foreach (var arm in arme)
+                        if (nach.Finde(arm.Id) != null) yield return $"Abreißen einer Kreuzung hat Arm {arm.Id} stehen lassen";
+                    foreach (int id in plan.Geaendert)
+                        if (vor.Finde(id) is not Stueck a || nach.Finde(id) is not Stueck n || a.Form != n.Form || a.Kurve != n.Kurve || a.T0 != n.T0 || a.Von != n.Von || a.Typ != n.Typ || !fern.Contains(a.Nach))
+                            yield return $"Abreißen einer Kreuzung hat {vor.Name(id)} {id} verändert";
+                }
                 else
                 {
                     var erlaubt = new HashSet<int> { b.Wert };

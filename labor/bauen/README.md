@@ -67,6 +67,7 @@ Ein Skript ist eine Textdatei, jede Zeile ein Schritt, Orte in Metern ab der Sü
 Das Labor nimmt ein Skript auch direkt: `Baulabor.exe -- --skript=<Datei> --bilder=<Ordner>`.
 
 `halte a`, `halte c` und `halte d` nehmen eine Szene vorher, nachher und nach Rückgängig auf: einmal aus der Nähe, einmal senkrecht von oben ohne Oberfläche. Aus den Bildern von oben entsteht das Differenzbild, in dem jeder veränderte Bildpunkt grell ist.
+`echt maus`, `echt klick`, `echt rechts` und `echt taste` schicken echte Eingabeereignisse durch Fenster und Oberfläche statt das Werkzeug direkt zu rufen (Szene `echte-maus`).
 `strasse-nord` und `lager-ost` sind Gegenproben: Dort macht das Skript mit Absicht heimlich etwas falsch. Wer die Bilder beurteilt, muss das finden.
 
 ## Selbst entschieden
@@ -79,7 +80,7 @@ Wo `docs/BAUEN.md` nichts sagt, habe ich gewählt, was ihm am nächsten kommt. D
 - Ein Abschnitt ist mindestens 5 m lang, Ecken dürfen bis 90 Grad knicken. Schmale Finger und Schlitze einer Mauer werden abgelehnt.
 - An den Enden hält eine Flügelwand den Boden, daneben läuft eine Steinschüttung ins Naturufer aus.
 - Ein Schiff braucht 100 m gerade Kante. An kürzeren Abschnitten steht „kein Schiff“, Krane dürfen trotzdem dorthin.
-- Der Boden hinter der Mauer gehört zur Mauer und ist dort anzuklicken, solange nichts anderes darauf liegt.
+- Der Boden hinter der Mauer, das Becken davor und die Böschung daneben gehören zur Mauer und sind dort anzuklicken, solange nichts anderes darauf liegt. Ebenso die Böschung einer Terminalfläche.
 - Eine Kaimauer lässt sich abreißen, auch wenn eine Terminalfläche dahinter liegt. Abgelehnt wird es nur, wenn danach ein Lager, eine Halde, ein Parkplatz oder eine Straße nicht mehr auf ebenem Boden stünde. Krane gehen mit der Mauer.
 
 **Terminal, Lager, Halde, Parkplatz**
@@ -87,12 +88,16 @@ Wo `docs/BAUEN.md` nichts sagt, habe ich gewählt, was ihm am nächsten kommt. D
 - Lager, Halde und Parkplatz außerhalb einer Terminalfläche werden gebaut und zeigen den Hinweis „Liegt nicht ganz auf einer Terminalfläche“.
 - Die Vorderkante ist die Kante, die der Spieler zuerst zieht. Die Einteilung beginnt dort und wächst nur nach hinten.
 - Größer ziehen geht an der hinteren und an der rechten Kante, die Vorderkante und die erste Ecke bleiben liegen.
+- Ein Parkplatz beginnt vorn mit einer Reihe: Reihe, Gasse, Reihe, Reihe, Gasse, Reihe. Jede Gasse bedient zwei Reihen.
+- Ein Lager, dem etwas fehlt, bleibt leer. Sonst stehen Beispielcontainer darin, nur zur Ansicht.
 - Die Schrift am Boden steht so, dass sie von Süden zu lesen ist, und entfällt, wenn sie kleiner als fünf Bildpunkte würde.
 
 **Straßen**
 - Eine Straße ist ein Stück einer gezogenen Kurve. Wird sie gekreuzt, endet das Stück am Kreuzungspunkt, die Kurve bleibt. Reißt man die Querstraße ab, wachsen die Stücke wieder zusammen.
 - „Bogen“ führt die vorige Straße in ihrer Richtung weiter, „Freie Kurve“ hat einen Leitpunkt (drei Klicks).
 - Straßen, die am Anschluss fast aufeinanderliegen oder längs auf einer anderen liegen, ohne anzuschließen, werden abgelehnt.
+- Eine Kreuzung ist ein eigenes Ding: die Fläche, an der drei oder mehr Stücke enden. Man kann sie anklicken. Reißt man sie ab, gehen alle Stücke mit, die an ihr enden. Die Vorschau zeigt das in Rot.
+- Eine Straße, die an beiden Enden offen ist, wird gebaut und trägt das Schild „Kein Anschluss“. Die Vorschau ist dann gelb.
 - Angeschlossen wird, wenn der Zeiger auf der Fahrbahn steht oder höchstens 12 Bildpunkte daneben, nie mehr als 4 m. Der Befehl trägt den Ort, der Kern schließt nach der Lage an.
 
 **Aus R21 und R22 übernommen**

@@ -10,7 +10,7 @@ klick 500 950
 fertig
 szene lager-schraeg
 weit 680 800 420 0 89
-nah 690 770 250 0 55
+nah 690 730 300 0 55
 halte a
 werkzeug lager
 klick 623 670

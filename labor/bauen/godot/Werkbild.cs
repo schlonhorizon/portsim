@@ -140,7 +140,7 @@ public partial class Werkbild : Node3D
     /// <param name="schrift">Namen und Hinweise dazu. Die Vorschau zeigt sie selbst am Zeiger.</param>
     public Node3D? Baue(Zustand z, IWerk w, bool schrift) => w switch
     {
-        Stueck s => Strasse(z, s),
+        Stueck s => Strasse(z, s, schrift),
         Knoten k => Kreuzung(z, k),
         Kai k => Kaimauer(z, k, schrift),
         Terminal t => Terminalflaeche(z, t, schrift),
@@ -191,7 +191,25 @@ public partial class Werkbild : Node3D
 
     // ------------------------------------------------------------------ Straßen
 
-    private readonly record struct Arm(Stueck Stueck, Vector2 Richtung, float Halb, float Lang);
+    private readonly record struct Arm(Stueck Stueck, Vector2 Richtung, float Halb, float Lang, Vector2[] Linie)
+    {
+        /// <summary>Ort und Richtung der Mittellinie in diesem Abstand vom Knoten. Bei einer Kurve liegt das neben der Tangente.</summary>
+        public (Vector2 Ort, Vector2 Richtung) Bei(float weg)
+        {
+            for (int i = 0; i + 1 < Linie.Length; i++)
+            {
+                float lang = Linie[i].DistanceTo(Linie[i + 1]);
+                if (lang < 1e-4f) continue;
+                Vector2 r = (Linie[i + 1] - Linie[i]) / lang;
+                if (weg <= lang || i + 2 == Linie.Length) return (Linie[i] + r * weg, r);
+                weg -= lang;
+            }
+            return (Linie[0], Richtung);
+        }
+
+        public Vector2 Links(float weg) { var (o, r) = Bei(weg); return o + new Vector2(-r.Y, r.X) * Halb; }
+        public Vector2 Rechts(float weg) { var (o, r) = Bei(weg); return o - new Vector2(-r.Y, r.X) * Halb; }
+    }
 
     /// <summary>
     /// Wie weit jeder Arm an diesem Knoten zurückgeschnitten wird und welche Fläche die Kreuzung dazwischen füllt.
@@ -206,8 +224,9 @@ public partial class Werkbild : Node3D
         foreach (var s in z.AnKnoten(k.Id))
         {
             float lang = Inhalt.Laenge(s, z) / 1000f;
-            if (s.Von == k.Id) { var weg = s.Form.Richtung(s.T0); arme.Add(new Arm(s, new Vector2(weg.X, weg.Y).Normalized(), s.Halbe / 1000f, lang)); }
-            if (s.Nach == k.Id) { var weg = -s.Form.Richtung(s.T1); arme.Add(new Arm(s, new Vector2(weg.X, weg.Y).Normalized(), s.Halbe / 1000f, lang)); }
+            var linie = Inhalt.Linie(s, z).Select(F).ToArray();
+            if (s.Von == k.Id) { var weg = s.Form.Richtung(s.T0); arme.Add(new Arm(s, new Vector2(weg.X, weg.Y).Normalized(), s.Halbe / 1000f, lang, linie)); }
+            if (s.Nach == k.Id) { var weg = -s.Form.Richtung(s.T1); arme.Add(new Arm(s, new Vector2(weg.X, weg.Y).Normalized(), s.Halbe / 1000f, lang, [.. linie.Reverse()])); }
         }
         var schnitt = new Dictionary<int, float>();
         var flaeche = new List<Vector2>();
@@ -250,13 +269,13 @@ public partial class Werkbild : Node3D
             int j = (i + 1) % n;
             Arm a = arme[i], b = arme[j];
             Vector2 la0 = mitte + Links(a.Richtung) * a.Halb, rb0 = mitte - Links(b.Richtung) * b.Halb;
-            Vector2 ra = mitte - Links(a.Richtung) * a.Halb + a.Richtung * weit[i], la = la0 + a.Richtung * weit[i], rb = rb0 + b.Richtung * weit[j];
-            flaeche.Add(ra);
-            flaeche.Add(la);
+            // Die Fläche endet genau dort, wo die Fahrbahn des Arms beginnt, auch wenn der Arm eine Kurve ist
+            flaeche.Add(a.Rechts(weit[i]));
+            flaeche.Add(a.Links(weit[i]));
             if (ecke[i] is { } e)
             {
                 // Ausgerundete Ecke: vom Rand dieses Arms über die Ecke zum Rand des Nachbarn
-                Vector2 von = la0 + a.Richtung * Mathf.Min(weit[i], rundA[i]), nach = rb0 + b.Richtung * Mathf.Min(weit[j], rundB[i]);
+                Vector2 von = a.Links(Mathf.Min(weit[i], rundA[i])), nach = b.Rechts(Mathf.Min(weit[j], rundB[i]));
                 for (int t = 0; t <= 8; t++)
                 {
                     float f = t / 8f;
@@ -347,19 +366,45 @@ public partial class Werkbild : Node3D
             var (q, rq, wq) = verlauf[i + 1];
             if (strich > 0)
             {
-                float takt = strich + luecke, in0 = wp % takt;
-                if (in0 >= strich) continue;
+                // Jeder Strich liegt genau an seiner Stelle des Wegs, gleich wo das Stück beginnt oder wie es unterteilt ist
+                float takt = strich + luecke;
+                if (wq - wp < 1e-4f) continue;
+                for (float anfang = Mathf.Floor(wp / takt) * takt; anfang < wq; anfang += takt)
+                {
+                    float w0 = Mathf.Max(anfang, wp), w1 = Mathf.Min(anfang + strich, wq);
+                    if (w1 - w0 < 0.01f) continue;
+                    float t0 = (w0 - wp) / (wq - wp), t1 = (w1 - wp) / (wq - wp);
+                    Vector2 o0 = p.Lerp(q, t0), o1 = p.Lerp(q, t1), l0 = Links(rp.Lerp(rq, t0).Normalized()), l1 = Links(rp.Lerp(rq, t1).Normalized());
+                    netz.Viereck(Auf(boden, o0 + l0 * von), Auf(boden, o0 + l0 * bis), Auf(boden, o1 + l1 * bis), Auf(boden, o1 + l1 * von), farbe, Vector3.Up);
+                }
+                continue;
             }
             Vector2 a = p + Links(rp) * von, b = p + Links(rp) * bis, c = q + Links(rq) * bis, d = q + Links(rq) * von;
             netz.Viereck(Auf(boden, a), Auf(boden, b), Auf(boden, c), Auf(boden, d), farbe, Vector3.Up);
         }
     }
 
-    private Node3D? Strasse(Zustand z, Stueck s)
+    /// <summary>Die Mittellinie eines Stücks zwischen seinen beiden Kreuzungen.</summary>
+    private static List<(Vector2 Ort, Vector2 Richtung, float Weg)> Zwischen(Zustand z, Stueck s) =>
+        Verlauf(z, s, Kreuzungsform(z, z.Knoten[s.Von]).Schnitt.GetValueOrDefault(s.Id), Kreuzungsform(z, z.Knoten[s.Nach]).Schnitt.GetValueOrDefault(s.Id));
+
+    /// <summary>Die Kreuzung, auf deren Fläche dieser Punkt liegt, oder 0. Eine Kreuzung hat mindestens drei Arme.</summary>
+    public static int KreuzungBei(Zustand z, P p)
+    {
+        Vector2 ort = F(p);
+        foreach (var k in z.Knoten.Values)
+        {
+            if (k.Ort.Bis(p) > 60_000 || z.AnKnoten(k.Id).Count < 3) continue;
+            var flaeche = Kreuzungsform(z, k).Flaeche;
+            if (flaeche.Count >= 3 && Geometry2D.IsPointInPolygon(ort, [.. flaeche])) return k.Id;
+        }
+        return 0;
+    }
+
+    private Node3D? Strasse(Zustand z, Stueck s, bool schrift)
     {
         var boden = z.Boden(_karte);
-        float vorn = Kreuzungsform(z, z.Knoten[s.Von]).Schnitt.GetValueOrDefault(s.Id), hinten = Kreuzungsform(z, z.Knoten[s.Nach]).Schnitt.GetValueOrDefault(s.Id);
-        var verlauf = Verlauf(z, s, vorn, hinten);
+        var verlauf = Zwischen(z, s);
         if (verlauf.Count < 2) return null;
         float halb = s.Halbe / 1000f;
         var belag = new Netz();
@@ -417,7 +462,14 @@ public partial class Werkbild : Node3D
                 farbe.Viereck(Auf(boden, o + l * von + r * 0.3f), Auf(boden, o + l * bis + r * 0.3f), Auf(boden, o + l * bis + r * 0.8f), Auf(boden, o + l * von + r * 0.8f), Weiss, Vector3.Up);
             }
         }
-        return Knoten3D((belag, Asphalt.Value), (farbe, Farbe.Value));
+        var bild = Knoten3D((belag, Asphalt.Value), (farbe, Farbe.Value));
+        if (schrift)
+        {
+            // Was der Straße fehlt, steht an ihr
+            var fehlt = Regeln.Maengel(_karte, z, s.Id);
+            if (fehlt.Count > 0) bild.AddChild(Schild(string.Join("\n", fehlt), Auf(boden, verlauf[verlauf.Count / 2].Ort) + Vector3.Up * 7));
+        }
+        return bild;
     }
 
     // ------------------------------------------------------------------ Kaimauer
@@ -542,7 +594,8 @@ public partial class Werkbild : Node3D
             // Der Name steht innen an der längsten Kante
             int laengste = Enumerable.Range(0, p.Count).MaxBy(i => p[i].DistanceTo(p[(i + 1) % p.Count]));
             Vector2 a = p[laengste], b = p[(laengste + 1) % p.Count], innen = Links((b - a).Normalized());
-            bild.AddChild(Bodenschrift($"{z.Name(t.Id)}  ·  {Regeln.Flaechentext(Zahl.Flaeche2(t.Punkte) / 2)}", Eben((a + b) / 2 + innen * 2.6f, oben), innen, 2.0f, new Color(0.16f, 0.16f, 0.15f)));
+            // Von Süden zu lesen, wie alle Schrift am Boden
+            bild.AddChild(Bodenschrift($"{z.Name(t.Id)}  ·  {Regeln.Flaechentext(Zahl.Flaeche2(t.Punkte) / 2)}", Eben((a + b) / 2 + innen * 2.6f, oben), innen.Y < -0.01f ? -innen : innen, 2.0f, new Color(0.16f, 0.16f, 0.15f)));
         }
         return bild;
     }
@@ -559,6 +612,8 @@ public partial class Werkbild : Node3D
     private Node3D Rechteckbild(Zustand z, Rechteck r, bool schrift)
     {
         var teile = Inhalt.Teile(r);
+        // Solange dem Lager etwas fehlt, steht nichts darin
+        bool leer = Regeln.Maengel(_karte, z, r.Id).Count > 0;
         var boden = new Netz();
         var farbe = new Netz();
         var fest = new Netz();
@@ -606,7 +661,7 @@ public partial class Werkbild : Node3D
                             float u = (teile.U0 + platz * teile.SchrittU) / 1000f, v = (b.V0 + reihe * teile.SchrittV) / 1000f;
                             float lang = teile.PlatzU / 1000f, breit = teile.PlatzV / 1000f;
                             Rand(u, v, u + lang, v + breit, 0.10f, Gelb);
-                            if (!Container) continue;
+                            if (!Container || leer) continue;
                             // Beispielcontainer: je Platz null bis drei, immer dieselben für dasselbe Lager
                             uint w = Wuerfel((uint)r.Id, (uint)(b.V0 + reihe), (uint)platz);
                             int hoch = (int)(w % 100) switch { < 22 => 0, < 50 => 1, < 80 => 2, _ => 3 };
@@ -774,11 +829,14 @@ public partial class Werkbild : Node3D
         switch (w)
         {
             case Stueck s:
-                var verlauf = Verlauf(z, s, 0, 0);
+                // Das Stück reicht von Kreuzung zu Kreuzung. Die Kreuzung selbst ist ein eigenes Ding
+                var verlauf = Zwischen(z, s);
                 Band(netz, boden, verlauf, -s.Halbe / 1000f, s.Halbe / 1000f, farbe);
                 break;
             case Knoten k:
-                Scheibe(netz, Auf(boden, F(k.Ort)), 2.2f, farbe);
+                var kreuzung = Kreuzungsform(z, k).Flaeche;
+                if (z.AnKnoten(k.Id).Count < 3 || kreuzung.Count < 3) { Scheibe(netz, Auf(boden, F(k.Ort)), 2.2f, farbe); break; }
+                for (int i = 0; i < kreuzung.Count; i++) netz.Dreieck(Auf(boden, F(k.Ort)), Auf(boden, kreuzung[i]), Auf(boden, kreuzung[(i + 1) % kreuzung.Count]), farbe, Vector3.Up);
                 break;
             case Kai kai:
                 var vorn = Versetzt(kai, -0.6f);
@@ -807,7 +865,7 @@ public partial class Werkbild : Node3D
         switch (w)
         {
             case Stueck s:
-                var verlauf = Verlauf(z, s, 0, 0);
+                var verlauf = Zwischen(z, s);
                 if (verlauf.Count < 2) return;
                 float halb = s.Halbe / 1000f;
                 Band(netz, boden, verlauf, halb - breite, halb, Colors.White);
@@ -819,8 +877,10 @@ public partial class Werkbild : Node3D
                 }
                 return;
             case Knoten k:
-                Scheibe(netz, Auf(boden, F(k.Ort)), 2.2f + breite, Colors.White, 2.2f);
-                return;
+                var kreuzung = Kreuzungsform(z, k).Flaeche;
+                if (z.AnKnoten(k.Id).Count < 3 || kreuzung.Count < 3) { Scheibe(netz, Auf(boden, F(k.Ort)), 2.2f + breite, Colors.White, 2.2f); return; }
+                ecken = kreuzung;
+                break;
             case Kai kai:
                 ecken = Versetzt(kai, -0.6f);
                 ecken.AddRange(Enumerable.Reverse(Versetzt(kai, 3.2f)));
@@ -855,6 +915,27 @@ public partial class Werkbild : Node3D
     }
 
     /// <summary>Die Flächen, mit denen eine Kaimauer den Boden formt: dahinter aufgefüllt, davor das Becken. Für die Vorschau.</summary>
+    /// <summary>Was mit einer Mauer verschwindet: der Boden dahinter, soweit keine Terminalfläche ihn hält, und das Becken davor.</summary>
+    public void KaiWeg(Netz netz, Zustand z, Kai kai)
+    {
+        var (f, b) = Boden.Kaiflaechen(kai);
+        foreach (var x in f)
+        {
+            var reste = new List<Vector2[]> { x.Ecken.Select(F).ToArray() };
+            foreach (var t in z.Terminals.Values)
+            {
+                var terminal = t.Punkte.Select(F).ToArray();
+                reste = reste.SelectMany(r => Geometry2D.ClipPolygons(r, terminal)).Where(r => r.Length >= 3 && !Geometry2D.IsPolygonClockwise(r)).ToList();
+            }
+            foreach (var r in reste)
+            {
+                var d = Geometry2D.TriangulatePolygon(r);
+                for (int i = 0; i + 2 < d.Length; i += 3) netz.Dreieck(Eben(r[d[i]], Lage.Kai), Eben(r[d[i + 1]], Lage.Kai), Eben(r[d[i + 2]], Lage.Kai), Colors.White, Vector3.Up);
+            }
+        }
+        foreach (var x in b) foreach (var teil in x.Teile) netz.Vieleck(teil.Select(p => Eben(F(p), 0.05f)).ToList(), Colors.White, Vector3.Up);
+    }
+
     public void Bodenflaechen(Netz fuellung, Netz becken, Kai kai)
     {
         var (f, b) = Boden.Kaiflaechen(kai);

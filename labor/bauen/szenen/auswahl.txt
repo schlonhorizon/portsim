@@ -1,4 +1,4 @@
-# Alles Sichtbare lässt sich anklicken und abreißen: Straße, Kreuzung, Kaimauer, Terminalfläche, Lager, Kran
+# Alles Sichtbare lässt sich anklicken und abreißen: Straße, Kreuzung, Kaimauer mit Becken und Böschung, Terminalfläche, Lager, Kran
 lade hafen
 werkzeug strasse
 klick 700 640
@@ -11,7 +11,7 @@ klick 1010 440
 werkzeug mobilkran
 klick 860 335
 szene auswahl
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 870 470 470 0 64
 halte a
 werkzeug auswahl
@@ -21,6 +21,8 @@ klick 700 700
 bild auswahl-kreuzung
 klick 900 322
 bild auswahl-kaimauer
+klick 900 290
+bild auswahl-becken
 klick 790 450
 bild auswahl-terminal
 klick 920 480
@@ -38,4 +40,18 @@ maus 900 322
 bild auswahl-abreissen-kaimauer
 klick 900 322
 bild auswahl-abreissen-kaimauer-danach
+kamera 900 330 130 0 45
+werkzeug auswahl
+zeiger weg
+bild auswahl-terminal-kante
+werkzeug abreissen
+kamera 720 690 150 0 55
+maus 700 700
+bild auswahl-abreissen-kreuzung
+klick 700 700
 halte c
+rueckgaengig
+rueckgaengig
+rueckgaengig
+rueckgaengig
+halte d

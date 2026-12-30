@@ -4,7 +4,7 @@ lade hafen
 werkzeug mobilkran
 klick 860 335
 szene lager-ost
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 960 470 170 0 55
 halte a
 werkzeug lager

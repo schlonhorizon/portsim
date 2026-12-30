@@ -1,8 +1,8 @@
 # Halde und Parkplatz auf die Terminalfläche setzen
 lade hafen
 szene halde-parkplatz
-weit 880 500 560 0 89
-nah 900 460 170 0 55
+weit 880 520 780 0 89
+nah 910 465 230 0 55
 halte a
 werkzeug halde
 klick 800 500

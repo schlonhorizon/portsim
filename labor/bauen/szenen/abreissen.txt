@@ -1,0 +1,52 @@
+# Abreißen stellt den Zustand davor her: Lager, Halde, Parkplatz, Kaimauer mit zwei Kranen und Terminalfläche, eins nach dem anderen
+lade hafen
+werkzeug lager
+klick 800 500
+klick 880 500
+klick 880 440
+werkzeug halde
+klick 900 500
+klick 960 500
+klick 960 450
+werkzeug parkplatz
+klick 980 510
+klick 1040 510
+klick 1040 450
+werkzeug mobilkran
+klick 860 335
+werkzeug greiferkran
+klick 1010 302
+szene abreissen
+weit 880 520 780 0 89
+nah 910 380 360 0 58
+halte a
+werkzeug auswahl
+klick 1010 304
+bild abreissen-wahl-greiferkran
+klick 930 475
+bild abreissen-wahl-halde
+klick 1010 480
+bild abreissen-wahl-parkplatz
+werkzeug abreissen
+maus 840 470
+bild abreissen-lager-vorschau
+klick 840 470
+maus 930 475
+bild abreissen-halde-vorschau
+klick 930 475
+maus 1010 480
+bild abreissen-parkplatz-vorschau
+klick 1010 480
+maus 900 322
+bild abreissen-kaimauer-vorschau
+klick 900 322
+maus 800 420
+bild abreissen-terminal-vorschau
+klick 800 420
+halte c
+rueckgaengig
+rueckgaengig
+rueckgaengig
+rueckgaengig
+rueckgaengig
+halte d

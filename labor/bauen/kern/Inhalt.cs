@@ -238,8 +238,8 @@ public static class Inhalt
     }
 
     /// <summary>
-    /// Stellplätze für Zugmaschinen mit Auflieger, quer zur Gasse. Derselbe feste Aufbau ab der Vorderkante:
-    /// Gasse, Reihe, Reihe, Gasse, Reihe, Reihe. Jede Reihe liegt an einer Gasse.
+    /// Stellplätze für Zugmaschinen mit Auflieger, quer zur Gasse. Ein fester Aufbau ab der Vorderkante:
+    /// Reihe, Gasse, Reihe, Reihe, Gasse, Reihe. Jede Reihe liegt an einer Gasse, und jede Gasse bedient zwei Reihen.
     /// </summary>
     private static Einteilung Parkplatz(int laenge, int tiefe)
     {
@@ -249,18 +249,16 @@ public static class Inhalt
         var gassen = new List<Streifen>();
         if (ende - v >= Gasse + ParkLang && plaetze > 0)
         {
-            gassen.Add(new Streifen(v, v + Gasse));
-            v += Gasse;
-            while (ende - v >= ParkLang)
+            // Eine Reihe mit ihrer Gasse dahinter, dann die Reihe auf der anderen Seite der Gasse
+            while (ende - v >= ParkLang + Gasse)
             {
-                bloecke.Add(new Block($"P{bloecke.Count + 1}", v, 1));
-                v += ParkLang;
-                // Die nächste Reihe braucht eine eigene Gasse dahinter
-                if (ende - v < ParkLang + Gasse) break;
                 bloecke.Add(new Block($"P{bloecke.Count + 1}", v, 1));
                 v += ParkLang;
                 gassen.Add(new Streifen(v, v + Gasse));
                 v += Gasse;
+                if (ende - v < ParkLang) break;
+                bloecke.Add(new Block($"P{bloecke.Count + 1}", v, 1));
+                v += ParkLang;
             }
         }
         if (bloecke.Count == 0)

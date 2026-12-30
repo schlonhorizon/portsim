@@ -1,7 +1,7 @@
 # Ein Containerlager aufziehen, das zu klein ist: Es wird abgelehnt, die Meldung nennt das fehlende Maß
 lade hafen
 szene lager-klein
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 840 500 70 0 55
 halte a
 werkzeug lager

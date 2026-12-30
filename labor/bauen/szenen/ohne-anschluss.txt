@@ -7,8 +7,8 @@ klick 960 300
 klick 1020 300
 fertig
 szene ohne-anschluss
-weit 880 480 480 0 89
-nah 900 410 270 0 50
+weit 880 470 640 0 89
+nah 900 400 340 0 55
 halte a
 werkzeug greiferkran
 maus 990 302
@@ -27,6 +27,8 @@ kamera 990 310 60 20 35
 bild ohne-anschluss-kran
 kamera 900 460 110 0 50
 bild ohne-anschluss-lager
+kamera 875 545 130 0 50
+bild ohne-anschluss-strasse
 rueckgaengig
 rueckgaengig
 rueckgaengig

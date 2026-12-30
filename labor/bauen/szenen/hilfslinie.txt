@@ -1,7 +1,7 @@
 # Hilfslinie: Sie erscheint nur, solange der Zeiger einrastet, und reicht nur vom Zeiger bis zu ihrem Ursprung
 lade hafen
 szene hilfslinie
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 700 655 140 0 60
 halte a
 werkzeug strasse

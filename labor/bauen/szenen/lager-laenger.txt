@@ -5,7 +5,7 @@ klick 830 525
 klick 1010 525
 klick 1010 470
 szene lager-laenger
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 920 455 210 0 55
 halte a
 werkzeug verschieben

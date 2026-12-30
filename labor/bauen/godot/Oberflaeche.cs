@@ -196,7 +196,8 @@ public partial class Oberflaeche : CanvasLayer
             "  Lager, Halde, Parkplatz: zwei Klicks für die Vorderkante in beliebigem Winkel, ein Klick für die Tiefe.\n" +
             "  Verschieben: Klick nimmt auf, Klick setzt ab. Komma und Punkt drehen eine Fläche.\n" +
             "  Ein Lager an der hinteren oder rechten Kante gefasst wird größer oder kleiner, was steht, bleibt stehen.\n" +
-            "  Abreißen: Klick auf das rot markierte Bauwerk. Entf reißt das gewählte ab.\n\n" +
+            "  Abreißen: Klick auf das rot markierte Bauwerk. Entf reißt das gewählte ab.\n" +
+            "  Eine Kreuzung geht mit allen Straßenstücken, die an ihr enden.\n\n" +
             "Sonst\n" +
             "  Strg+Z zurück, Strg+Y wiederholen     G Raster     L Tageszeit     B Beispielcontainer     F11 Vollbild     F1 diese Hilfe", 15);
         _hilfe = Feld(text, new Color(0.05f, 0.07f, 0.09f, 0.94f));
@@ -254,6 +255,9 @@ public partial class Oberflaeche : CanvasLayer
             BefehlArt.KaiBauen => "Kaimauer gebaut" + dazu,
             BefehlArt.TerminalBauen => "Terminalfläche gebaut" + dazu,
             BefehlArt.RechteckBauen or BefehlArt.KranSetzen => (plan.Neu.Count > 0 ? plan.Danach!.Name(plan.Neu[0]) : "Bauwerk") + " gebaut" + dazu,
+            BefehlArt.StueckBiegen => "Straße gebogen" + dazu,
+            BefehlArt.RechteckLegen => plan.Danach!.Name(plan.Befehl.Wert) + " jetzt" + dazu,
+            BefehlArt.KranVersetzen => plan.Danach!.Name(plan.Befehl.Wert) + " versetzt" + dazu,
             _ => "Verschoben" + dazu,
         }, false);
     }
@@ -300,6 +304,9 @@ public partial class Oberflaeche : CanvasLayer
             Vector2 g = _amZeigerRahmen.Size, ort = maus + new Vector2(22, 26);
             if (ort.X + g.X > groesse.X - 10) ort.X = maus.X - g.X - 16;
             if (ort.Y + g.Y > groesse.Y - 120) ort.Y = maus.Y - g.Y - 14;
+            // Immer ganz im Bild und nie über der Werkzeugleiste
+            ort.X = Mathf.Clamp(ort.X, 10, Mathf.Max(10, groesse.X - g.X - 10));
+            ort.Y = Mathf.Clamp(ort.Y, 60, Mathf.Max(60, groesse.Y - 120 - g.Y));
             _amZeigerRahmen.Position = ort;
         }
     }

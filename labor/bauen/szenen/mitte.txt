@@ -8,7 +8,7 @@ klick 1000 640
 klick 1000 760
 zurueck
 szene mitte
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 850 700 210 0 55
 halte a
 werkzeug abreissen

@@ -1,7 +1,7 @@
 # Was körperlich nicht geht, wird abgelehnt: eine Straße ins Wasser. Die Meldung nennt Ort und Abhilfe, die Stelle ist markiert
 lade hafen
 szene wasser
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 650 390 200 0 50
 halte a
 werkzeug strasse

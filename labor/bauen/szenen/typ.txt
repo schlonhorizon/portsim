@@ -5,7 +5,7 @@ klick 700 640
 klick 700 760
 zurueck
 szene typ
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 800 700 170 0 55
 halte a
 werkzeug auswahl

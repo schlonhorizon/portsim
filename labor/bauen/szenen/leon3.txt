@@ -1,7 +1,7 @@
 # Leons Szene 3: einen Greiferkran an die geknickte Mauer stellen, auf den kurzen Abschnitt 1b
 lade hafen
 szene leon3
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 985 330 110 25 38
 halte a
 werkzeug greiferkran

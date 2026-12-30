@@ -7,7 +7,7 @@ klick 1010 470
 werkzeug mobilkran
 klick 860 335
 szene verschieben
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 900 440 230 0 55
 halte a
 werkzeug verschieben
@@ -17,14 +17,16 @@ maus 900 440
 vorschau
 klick 900 440
 halte c
+rueckgaengig
+halte d
+szene verschieben-kran
+nah 890 340 120 0 50
+halte a
 werkzeug verschieben
 klick 860 333
 maus 920 316
-bild verschieben-kran-vorschau
+vorschau
 klick 920 316
-werkzeug auswahl
-zeiger weg
-bild verschieben-kran-fertig
-rueckgaengig
+halte c
 rueckgaengig
 halte d

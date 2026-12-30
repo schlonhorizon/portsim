@@ -133,7 +133,7 @@ public static partial class Regeln
             z2 = z2.Mit(st);
             neue.Add(st.Id);
         }
-        if (neue.Count == 0) return l.Nein("Hier liegt schon eine Straße.", form.Nach);
+        if (neue.Count == 0) return l.Nein("Hier liegt schon eine Straße. Zieh die neue woanders hin.", form.Nach);
 
         foreach (int id in neue)
             if (!Standfest(l, z2, z2.Stuecke[id], true)) return null;
@@ -143,6 +143,8 @@ public static partial class Regeln
             if (folge[i].Knoten != 0 || folge[i].Stueck != 0) l.Anschluesse.Add(z2.Knoten[knoten[i]].Ort);
         long laenge = neue.Sum(id => (long)Inhalt.Laenge(z2.Stuecke[id], z2));
         l.Hinweis = $"{Inhalt.Meter(laenge)} m" + (l.Anschluesse.Count == 1 ? ", 1 Anschluss" : l.Anschluesse.Count > 1 ? $", {l.Anschluesse.Count} Anschlüsse" : "");
+        var fehlt = neue.SelectMany(id => Maengel(l.Karte, z2, id)).Distinct().ToList();
+        if (fehlt.Count > 0) l.Hinweis += "\nWird gebaut, aber: " + string.Join(" ", fehlt);
         return z2;
     }
 
@@ -158,7 +160,7 @@ public static partial class Regeln
     private static bool FormGeht(Lauf l, Bogen form, Strassentyp typ, P[] pts)
     {
         foreach (P p in pts)
-            if (!l.Karte.Innen(p)) { l.Nein("Hier endet die Karte.", p); return false; }
+            if (!l.Karte.Innen(p)) { l.Nein("Hier endet die Karte. Setz den Punkt weiter innen.", p); return false; }
         if (form.Gerade) return true;
         int weit = Math.Max(1, (pts.Length - 1) / 40);
         for (int i = weit; i + weit < pts.Length; i++)
@@ -341,7 +343,7 @@ public static partial class Regeln
             neue.Add(s.Id);
             if (!FormGeht(l, form, s.Typ, Abtasten(form, 1_000, 3000))) return null;
         }
-        if (!l.Karte.Innen(ort)) return l.Nein("Hier endet die Karte.", ort);
+        if (!l.Karte.Innen(ort)) return l.Nein("Hier endet die Karte. Setz den Punkt weiter innen.", ort);
         foreach (int n in neue)
             if (!Standfest(l, z2, z2.Stuecke[n], true)) return null;
         if (!Koerperfrei(l, z2, neue) || !Ueberlagert(l, z2, neue)) return null;

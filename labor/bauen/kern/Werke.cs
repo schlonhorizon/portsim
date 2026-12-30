@@ -217,7 +217,7 @@ public sealed class Zustand
         Rechteck r => $"{Rechteck.Name(r.Art)} {r.Nummer}",
         Kran k => $"{Kran.Name(k.Art)} {k.Nummer}",
         Stueck s => Stueck.Name(s.Typ),
-        Bauen.Knoten => "Straßenknoten",
+        Bauen.Knoten k => AnKnoten(k.Id).Count >= 3 ? "Kreuzung" : "Straßenknoten",
         _ => "",
     };
 }

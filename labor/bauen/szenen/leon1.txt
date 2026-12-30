@@ -7,7 +7,7 @@ klick 1040 420
 werkzeug mobilkran
 klick 860 335
 szene leon1
-weit 880 500 560 0 89
+weit 880 520 780 0 89
 nah 800 520 230 0 52
 halte a
 werkzeug strasse
