@@ -11,18 +11,20 @@ public static class Aufnahmen
 {
     private static async Task Bilder(Haupt h, int n) { for (int i = 0; i < n; i++) await h.ToSignal(h.GetTree(), SceneTree.SignalName.ProcessFrame); }
 
-    /// <summary>--bilder=Ordner [--blick=kai,mauer] [--zeit=tag,abend,nacht] [--frei=x,y,z,abstand,gier,neigung] [--breite=1920]</summary>
+    /// <summary>--bilder=Ordner [--blick=kai,mauer] [--zeit=tag,abend,nacht] [--freie=name:x,y,z,abstand,gier,neigung;...] [--breite=1920]</summary>
     public static async Task Mache(Haupt h, string ordner)
     {
         Directory.CreateDirectory(ordner);
         string[] zeiten = (Haupt.Wert("zeit") ?? "tag,abend,nacht").Split(',');
         string[]? nur = Haupt.Wert("blick")?.Split(',');
         var blicke = Haupt.Blicke.Where(b => nur == null || nur.Contains(b.Name)).ToList();
-        if (Haupt.Wert("frei") is { } frei)
-        {
-            float[] f = frei.Split(',').Select(float.Parse).ToArray();
-            blicke = new() { (Haupt.Wert("name") ?? "frei", new Vector3(f[0], f[1], f[2]), f[3], f[4], f[5]) };
-        }
+        if (Haupt.Wert("freie") is { } freie)
+            blicke = freie.Split(';').Select(t =>
+            {
+                string[] n = t.Split(':');
+                float[] f = n[1].Split(',').Select(float.Parse).ToArray();
+                return (n[0], new Vector3(f[0], f[1], f[2]), f[3], f[4], f[5]);
+            }).ToList();
         DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
         Engine.MaxFps = 0;
         await Bilder(h, 30);

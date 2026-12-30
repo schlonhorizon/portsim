@@ -16,6 +16,22 @@ public partial class Szene : Node3D
         return m;
     }
 
+    /// <summary>Stellt ein Modell in drei Detailstufen auf.</summary>
+    public Node3D Stufen(Func<int, Werkstueck> bau, Vector3 ort, string name, float nah = 45, float mittel = 190, float drehung = 0, Node3D? an = null)
+    {
+        var knoten = new Node3D { Position = ort, RotationDegrees = new Vector3(0, drehung, 0), Name = name };
+        (an ?? this).AddChild(knoten);
+        var zahlen = new int[3];
+        for (int k = 0; k < 3; k++)
+        {
+            var w = bau(k);
+            zahlen[k] = w.Dreiecke;
+            knoten.AddChild(new MeshInstance3D { Mesh = w.Netz(Stoffe.Lack, Stoffe.Glas, Stoffe.Gitter), VisibilityRangeBegin = k == 0 ? 0 : k == 1 ? nah : mittel, VisibilityRangeEnd = k == 0 ? nah : k == 1 ? mittel : 0, GIMode = GeometryInstance3D.GIModeEnum.Static });
+        }
+        GD.Print($"{name}: {string.Join(" / ", zahlen)} Dreiecke");
+        return knoten;
+    }
+
     public void Baue(Texture2D muster)
     {
         Stelle(new PlaneMesh { Size = new Vector2(1400, 420), Material = Stoffe.Boden }, new Vector3(0, 0, -210 - 1.4f));
@@ -28,7 +44,15 @@ public partial class Szene : Node3D
         Stelle(Kaimauer.Ausstattung(-81, 81).Netz(Stoffe.Kai), Vector3.Zero);
         var fender = Kaimauer.Fender().Netz(Stoffe.Kai);
         foreach (float x in new[] { -60f, -20, 20, 60 }) Stelle(fender, new Vector3(x, 0, 0));
+        Stufen(k => Zugmaschine.Baue(k), new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ), "Zugmaschine");
+        Stufen(k => Zugmaschine.Anhaenger(k), new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ), "Anhänger");
+        _lager = new Containerlager();
+        AddChild(_lager);
+        Stapel.Fuelle(_lager);
+        _lager.Schliesse();
     }
+
+    private Containerlager _lager = null!;
 
     public void AuslegerUm() { }
 

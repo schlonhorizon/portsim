@@ -1,0 +1,127 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+
+namespace Portsim.Look;
+
+/// <summary>
+/// Zeichnet beliebig viele Container. Gleiche Typen einer Gruppe liegen in einem Sammelnetz je Detailstufe, die Grafikkarte wechselt nach Entfernung.
+/// </summary>
+public partial class Containerlager : Node3D
+{
+    public enum Typ { Hoch40, Normal40, Normal20, Kuehl40 }
+
+    public static readonly float[] Grenzen = { 42, 170 }; // Meter, bis wohin Stufe 0 und 1 reichen
+    private static readonly Dictionary<(Typ, int), Mesh> _netze = new();
+    private readonly Dictionary<(Vector3I, Typ), List<(Transform3D, Color)>> _gruppen = new();
+    public int Anzahl { get; private set; }
+
+    public static float Hoehe(Typ t) => t is Typ.Hoch40 or Typ.Kuehl40 ? Containermodell.Hoch : Containermodell.Normal;
+    public static float Laenge(Typ t) => t == Typ.Normal20 ? Containermodell.L20 : Containermodell.L40;
+
+    public static Mesh Netz(Typ t, int stufe)
+    {
+        if (_netze.TryGetValue((t, stufe), out var fertig)) return fertig;
+        var w = Containermodell.Baue(Laenge(t), Hoehe(t), stufe, t == Typ.Kuehl40 ? Containermodell.Art.Kuehl : Containermodell.Art.Trocken);
+        GD.Print($"Container {t}, Stufe {stufe}: {w.Dreiecke} Dreiecke");
+        return _netze[(t, stufe)] = w.Netz(Stoffe.Container(Laenge(t), Hoehe(t), stufe > 0));
+    }
+
+    /// <param name="lage">Unten in der Mitte.</param>
+    public void Setze(Typ t, Transform3D lage, int reederei, float zufall)
+    {
+        const float feld = 26;
+        var o = lage.Origin;
+        var gruppe = (new Vector3I(Mathf.FloorToInt(o.X / feld), 0, Mathf.FloorToInt(o.Z / feld)), t);
+        if (!_gruppen.TryGetValue(gruppe, out var liste)) _gruppen[gruppe] = liste = new();
+        liste.Add((lage, Lack(reederei, zufall)));
+        Anzahl++;
+    }
+
+    /// <summary>Lack mit kleiner Abweichung je Container. Im vierten Wert stecken Reederei und Zufallszahl.</summary>
+    public static Color Lack(int reederei, float zufall)
+    {
+        var c = Reedereien.Alle[reederei].Lack;
+        float hell = 0.90f + 0.22f * (zufall * 7.31f % 1);
+        return new Color(c.R * hell, c.G * hell, c.B * hell, reederei + Mathf.Clamp(zufall, 0.01f, 0.99f));
+    }
+
+    public void Schliesse()
+    {
+        foreach (var ((feld, t), liste) in _gruppen)
+        {
+            var mitte = Vector3.Zero;
+            foreach (var (l, _) in liste) mitte += l.Origin;
+            mitte /= liste.Count;
+            for (int stufe = 0; stufe < 3; stufe++)
+            {
+                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseCustomData = true, Mesh = Netz(t, stufe), InstanceCount = liste.Count };
+                for (int i = 0; i < liste.Count; i++)
+                {
+                    var l = liste[i].Item1;
+                    l.Origin -= mitte;
+                    mm.SetInstanceTransform(i, l);
+                    mm.SetInstanceCustomData(i, liste[i].Item2);
+                }
+                AddChild(new MultiMeshInstance3D
+                {
+                    Multimesh = mm, Position = mitte, GIMode = stufe == 2 ? GeometryInstance3D.GIModeEnum.Static : GeometryInstance3D.GIModeEnum.Disabled,
+                    VisibilityRangeBegin = stufe == 0 ? 0 : Grenzen[stufe - 1], VisibilityRangeEnd = stufe == 2 ? 0 : Grenzen[stufe],
+                });
+            }
+        }
+        _gruppen.Clear();
+    }
+
+    /// <summary>Ein einzelner Container, der sich bewegen lässt.</summary>
+    public static Node3D Einzeln(Typ t, int reederei, float zufall)
+    {
+        var knoten = new Node3D();
+        for (int stufe = 0; stufe < 3; stufe++)
+        {
+            var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseCustomData = true, Mesh = Netz(t, stufe), InstanceCount = 1 };
+            mm.SetInstanceTransform(0, Transform3D.Identity);
+            mm.SetInstanceCustomData(0, Lack(reederei, zufall));
+            knoten.AddChild(new MultiMeshInstance3D { Multimesh = mm, GIMode = GeometryInstance3D.GIModeEnum.Dynamic, VisibilityRangeBegin = stufe == 0 ? 0 : Grenzen[stufe - 1], VisibilityRangeEnd = stufe == 2 ? 0 : Grenzen[stufe] });
+        }
+        return knoten;
+    }
+}
+
+public static partial class Stapel
+{
+    /// <summary>Füllt den Block unterschiedlich hoch, wie nach ein paar Tagen Betrieb.</summary>
+    public static void Fuelle(Containerlager lager)
+    {
+        int[,] hoch = { { 3, 4, 4, 5, 5, 4 }, { 4, 5, 5, 5, 4, 5 }, { 2, 3, 5, 5, 5, 5 }, { 2, 3, 3, 4, 4, 3 } };
+        var zufall = new Random(20261230);
+        float gesamt = 0;
+        foreach (var r in Reedereien.Alle) gesamt += r.Gewicht;
+        int Reederei()
+        {
+            double w = zufall.NextDouble() * gesamt;
+            for (int i = 0; i < Reedereien.Alle.Length; i++) { w -= Reedereien.Alle[i].Gewicht; if (w < 0) return i; }
+            return 0;
+        }
+        for (int b = 0; b < Buchten; b++)
+            for (int r = 0; r < Reihen; r++)
+            {
+                float y = 0;
+                bool kurz = b == 0 && r is 0 or 2 && b == 0;
+                for (int l = 0; l < hoch[b, r]; l++)
+                {
+                    bool kuehl = b == 3;
+                    var typ = kuehl ? Containerlager.Typ.Kuehl40 : kurz ? Containerlager.Typ.Normal20 : zufall.NextDouble() < 0.62 ? Containerlager.Typ.Hoch40 : Containerlager.Typ.Normal40;
+                    int wer = kuehl ? (zufall.NextDouble() < 0.7 ? 8 : 4) : Reederei();
+                    foreach (float dx in kurz ? new[] { -3.07f, 3.07f } : new[] { 0f })
+                    {
+                        // Niemand setzt auf den Millimeter ab
+                        float dreh = (float)(zufall.NextDouble() - 0.5) * 0.004f + (kuehl ? Mathf.Pi : zufall.NextDouble() < 0.5 ? Mathf.Pi : 0);
+                        var ort = new Vector3(BuchtX(b) + dx + (float)(zufall.NextDouble() - 0.5) * 0.05f, y, ReiheZ(r) + (float)(zufall.NextDouble() - 0.5) * 0.04f);
+                        lager.Setze(typ, new Transform3D(new Basis(Vector3.Up, dreh), ort), kurz ? Reederei() : wer, (float)zufall.NextDouble());
+                    }
+                    y += Containerlager.Hoehe(typ);
+                }
+            }
+    }
+}

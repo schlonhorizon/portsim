@@ -30,7 +30,7 @@ void sky() {
 	float mu = max(dot(d, sonne), 0.0);
 	vec3 c = mix(rand, zenit, pow(h, 0.45));
 	// Abendband zur Sonne hin, blasses Rosa gegenüber
-	c = mix(c, abendrot, glut * exp(-h * 5.5) * mix(0.16, 0.95, zur_sonne * zur_sonne));
+	c = mix(c, abendrot, glut * exp(-h * 5.5) * mix(0.10, 0.92, pow(zur_sonne, 2.5)));
 	c += sonnenlicht * (0.035 * pow(mu, 6.0) + 0.10 * pow(mu, 60.0) + 0.35 * pow(mu, 900.0));
 	if (nacht > 0.01) {
 		if (!AT_CUBEMAP_PASS) {
@@ -39,7 +39,7 @@ void sky() {
 			vec3 m = fract(d * 260.0) - 0.5;
 			c += vec3(0.8, 0.88, 1.0) * step(0.9975, s) * smoothstep(0.42, 0.05, length(m)) * 0.55 * nacht * smoothstep(0.05, 0.4, h) * fract(s * 7919.0);
 		}
-		c += vec3(0.115, 0.072, 0.036) * nacht * exp(-h * 6.5) * mix(0.35, 1.0, clamp(-rd.y * 0.5 + 0.5, 0.0, 1.0));
+		c += vec3(0.050, 0.034, 0.020) * nacht * exp(-h * 9.0) * mix(0.35, 1.0, clamp(-rd.y * 0.5 + 0.5, 0.0, 1.0));
 	}
 	// Wolken
 	if (d.y > 0.004) {
@@ -56,7 +56,7 @@ void sky() {
 		}
 		// Schleierwolken
 		float schleier = texture(muster, vec2(p.x * 0.09 + p.y * 0.03, p.y * 0.022)).g;
-		c = mix(c, c + sonnenlicht * 0.10 + abendrot * glut * 0.22, smoothstep(0.50, 0.75, schleier) * weg * 0.6 * (1.0 - nacht));
+		c = mix(c, c + sonnenlicht * 0.10 + abendrot * glut * 0.12, smoothstep(0.50, 0.75, schleier) * weg * 0.6 * (1.0 - nacht));
 		if (!AT_CUBEMAP_PASS) c += sonnenlicht * 45.0 * smoothstep(0.99995, 0.99998, dot(d, sonne)) * (1.0 - voll);
 	} else {
 		c = mix(c, c * 0.35, smoothstep(0.0, -0.25, d.y));

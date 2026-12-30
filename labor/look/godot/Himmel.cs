@@ -80,8 +80,8 @@ public partial class Himmel : Node3D
         _mond.Visible = Dunkelheit > 0.01f;
 
         var zenit = new Color(0.030f, 0.045f, 0.095f).Lerp(new Color(0.200f, 0.400f, 0.680f), tag);
-        var rand = new Color(0.085f, 0.105f, 0.150f).Lerp(new Color(0.700f, 0.800f, 0.885f), tag);
-        var rot = new Color(1.0f, 0.52f, 0.26f);
+        var rand = new Color(0.075f, 0.095f, 0.140f).Lerp(new Color(0.700f, 0.800f, 0.885f), tag);
+        var rot = new Color(0.98f, 0.60f, 0.36f);
         float kraft = _sonne.LightEnergy / 3.1f;
         var licht = new Vector3(_sonne.LightColor.R, _sonne.LightColor.G * _sonne.LightColor.G, _sonne.LightColor.B * _sonne.LightColor.B) * Mathf.Max(kraft, 0.35f * glut) * 1.25f;
         var schatten = new Vector3(0.30f, 0.345f, 0.41f) * Mathf.Lerp(0.035f, 1, tag) + new Vector3(0.085f, 0.060f, 0.075f) * glut;
@@ -97,7 +97,7 @@ public partial class Himmel : Node3D
 
         _umgebung.TonemapExposure = 1.0f + 0.35f * glut + 0.55f * Dunkelheit;
         _umgebung.AmbientLightEnergy = 1;
-        var nebel = rand.Lerp(rot, glut * 0.35f);
+        var nebel = rand.Lerp(rot, glut * 0.25f);
         foreach (var u in new[] { _umgebung, spiegel })
         {
             if (u == null) continue;

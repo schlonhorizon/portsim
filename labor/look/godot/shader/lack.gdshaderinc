@@ -4,6 +4,38 @@ uniform sampler2D muster : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float staubhoehe = 1.1; // bis hier spritzt Straßendreck hoch
 uniform float wasserhoehe = -3.6;
 
+#ifdef CONTAINER
+uniform sampler2DArray seiten : repeat_disable, filter_linear_mipmap_anisotropic; // Aufschrift, eine Ebene je Reederei
+uniform sampler2D zeichen : repeat_disable, filter_linear_mipmap_anisotropic; // 0 bis 9, A bis Z
+uniform sampler2D tuerschild : repeat_disable, filter_linear_mipmap_anisotropic;
+uniform vec3 schriftfarbe[9] : source_color;
+uniform int kuerzel[36];
+uniform vec3 halb = vec3(6.096, 2.896, 1.219); // halbe Länge, ganze Höhe, halbe Breite
+uniform bool glatt = false; // mittlere und ferne Stufe: Sicken nur als Schattierung
+varying flat vec4 eigen; // Lack, dazu Reederei und Zufallszahl
+
+float wuerfel(float n) { return fract(sin(n * 78.233 + 12.9898) * 43758.5453); }
+
+// Containernummer als eine Zeile, p in Metern ab links oben
+float nummer(vec2 p, float hoehe, int reederei, float zahl, vec2 gx, vec2 gy) {
+	float b = hoehe * 0.80;
+	if (p.y < 0.0 || p.y > hoehe || p.x < 0.0) return 0.0;
+	float platz = p.x / b;
+	float n = floor(platz);
+	int z;
+	if (n < 4.0) z = kuerzel[reederei * 4 + int(n)];
+	else {
+		platz -= 0.5; n = floor(platz);
+		if (n < 4.0) return 0.0;
+		if (n < 10.0) z = int(floor(wuerfel(zahl * 91.7 + n) * 10.0));
+		else { platz -= 0.5; n = floor(platz); if (n < 10.0 || n > 10.0) return 0.0; z = int(floor(wuerfel(zahl * 13.1) * 10.0)); }
+	}
+	vec2 uv = vec2((float(z) + clamp(fract(platz), 0.02, 0.98)) / 36.0, p.y / hoehe);
+	vec2 k = vec2(1.0 / (36.0 * b), 1.0 / hoehe);
+	return textureGrad(zeichen, uv, gx * k, gy * k).r;
+}
+#endif
+
 varying vec3 lokal;
 varying vec3 richtung;
 varying vec3 welt;
@@ -20,6 +52,9 @@ void vertex() {
 	kante = CUSTOM0.y;
 	schmutz = CUSTOM0.z;
 	extra = CUSTOM0.w;
+#ifdef CONTAINER
+	eigen = INSTANCE_CUSTOM;
+#endif
 }
 
 void fragment() {
@@ -34,12 +69,62 @@ void fragment() {
 	if (a.x > a.y && a.x > a.z) { uv = lokal.zy; gx = lx.zy; gy = ly.zy; }
 	else if (a.y > a.z) { uv = lokal.xz; gx = lx.xz; gy = ly.xz; }
 	else { uv = lokal.xy; gx = lx.xy; gy = ly.xy; }
-	vec4 grob = textureGrad(muster, uv / 3.7, gx / 3.7, gy / 3.7);
-	vec4 fein = textureGrad(muster, uv.yx / 0.9 + 0.37, gx.yx / 0.9, gy.yx / 0.9);
+	vec2 schub = vec2(0.0);
+#ifdef CONTAINER
+	int reederei = int(floor(eigen.a));
+	float zufall = fract(eigen.a);
+	schub = vec2(wuerfel(zufall * 17.0), wuerfel(zufall * 29.0)) * 7.0; // jeder Container hat andere Flecken
+#endif
+	vec4 grob = textureGrad(muster, uv / 3.7 + schub, gx / 3.7, gy / 3.7);
+	vec4 fein = textureGrad(muster, uv.yx / 0.9 + 0.37 + schub, gx.yx / 0.9, gy.yx / 0.9);
 	float senkrecht = 1.0 - smoothstep(0.3, 0.8, a.y);
 	float oben = smoothstep(0.5, 0.95, r.y);
 	float rau = 0.5, metall = 0.0, glanz = 0.5;
 	vec3 licht = vec3(0.0);
+
+#ifdef CONTAINER
+	float alter = smoothstep(0.35, 1.0, wuerfel(zufall * 53.0)); // die meisten sind gepflegt, wenige alt
+	if (stoff == 0) {
+		farbe = pow(eigen.rgb, vec3(2.2));
+		float schrift = 0.0;
+		vec3 mal = schriftfarbe[reederei];
+		if (abs(lokal.z) > halb.z - 0.075 && a.y < 0.6 && (a.z > 0.3)) {
+			float s = sign(lokal.z);
+			vec2 q = vec2(halb.x + s * lokal.x, halb.y - lokal.y);
+			vec2 qx = vec2(s * lx.x, -lx.y), qy = vec2(s * ly.x, -ly.y);
+			if (halb.x > 5.0) {
+				vec2 k = vec2(1.0 / 12.192, 1.0 / 2.896);
+				schrift = textureGrad(seiten, vec3(q * k, float(reederei)), qx * k, qy * k).r;
+			}
+			schrift = max(schrift, nummer(q - vec2(halb.x * 2.0 - 2.62, 0.33), 0.20, reederei, zufall, qx, qy));
+		} else if (lokal.x > halb.x - 0.08 && a.x > 0.6) {
+			vec2 q = vec2(halb.z - lokal.z, halb.y - lokal.y), qx = vec2(-lx.z, -lx.y), qy = vec2(-ly.z, -ly.y);
+			schrift = textureGrad(tuerschild, vec2(q.x + 0.231, q.y) / 2.9, qx / 2.9, qy / 2.9).r;
+			schrift = max(schrift, nummer(q - vec2(1.33, 0.30), 0.105, reederei, zufall, qx, qy));
+		} else if (lokal.y > halb.y - 0.05 && a.y > 0.6 && halb.x - lokal.x < 1.0) {
+			schrift = nummer(vec2(1.0 - lokal.z, lokal.x - halb.x + 0.85), 0.20, reederei, zufall, lx.zx * vec2(-1.0, 1.0), ly.zx * vec2(-1.0, 1.0));
+		}
+		schrift *= 1.0 - smoothstep(0.62, 0.80, fein.b * 0.7 + grob.r * 0.35) * (0.3 + 0.7 * alter);
+		farbe = mix(farbe, mal, schrift * 0.92);
+	}
+	if (glatt && stoff == 0) {
+		// Sicken als Schattierung. Wird es zu klein für den Bildschirm, bleibt nur ihre mittlere Helligkeit
+		bool lange = a.z > 0.6, dach = a.y > 0.6;
+		float weg = (lange || dach) ? lokal.x : lokal.z;
+		float teil = dach ? 0.209 : 0.278;
+		float w = fract(weg / teil + 0.5);
+		float breit = length(vec2(dFdx(weg), dFdy(weg))) / teil;
+		float da = (1.0 - smoothstep(0.18, 0.5, breit)) * (dach ? 0.35 : 1.0);
+		vec3 zumRand = vec3(halb.x - abs(lokal.x), min(lokal.y - 0.165, halb.y - 0.085 - lokal.y), halb.z - abs(lokal.z));
+		float feld = step(0.13, lange || dach ? zumRand.x : zumRand.z) * (dach ? 1.0 : step(0.0, zumRand.y));
+		if (richtung.x > 0.6) feld = 0.0;
+		float tief = smoothstep(0.14, 0.38, w) - smoothstep(0.62, 0.86, w);
+		float hang = (step(0.14, w) - step(0.38, w)) - (step(0.62, w) - step(0.86, w));
+		vec3 kipp = (lange || dach) ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0);
+		NORMAL = normalize(NORMAL + ((VIEW_MATRIX * MODEL_MATRIX * vec4(kipp, 0.0)).xyz) * hang * 0.55 * da * feld);
+		farbe *= 1.0 - feld * mix(0.10, 0.22 * tief, da) * (dach ? 0.4 : 1.0);
+	}
+#endif
 
 	if (stoff == 3) { // Leuchte
 		float an = smoothstep(0.25, 0.6, nacht);
@@ -82,6 +167,19 @@ void fragment() {
 		} else {
 			rau = 0.75; glanz = 0.35; farbe *= 0.92 + 0.14 * grob.r;
 		}
+#ifdef CONTAINER
+		if (stoff == 0) { // Beulen und wenig Rost, der vor allem unten und an Kanten sitzt
+			float unten = 1.0 - smoothstep(0.05, 0.6, lokal.y);
+			float rost = alter * smoothstep(0.66, 0.86, 0.55 * fein.b + 0.35 * grob.r + 0.16 * unten + 0.14 * kante + 0.10 * alter);
+			farbe = mix(farbe, vec3(0.135, 0.058, 0.030) * (0.7 + 0.6 * fein.g), rost * 0.85);
+			rau = mix(rau + 0.10 * alter, 0.85, rost);
+			farbe = mix(farbe, vec3(dot(farbe, vec3(0.33))) * 1.15 + 0.01, 0.16 * alter);
+			vec2 g = vec2(textureGrad(muster, (uv + vec2(0.12, 0.0)) / 5.2 + schub, gx, gy).r - textureGrad(muster, (uv - vec2(0.12, 0.0)) / 5.2 + schub, gx, gy).r,
+				textureGrad(muster, (uv + vec2(0.0, 0.12)) / 5.2 + schub, gx, gy).r - textureGrad(muster, (uv - vec2(0.0, 0.12)) / 5.2 + schub, gx, gy).r);
+			vec3 beule = a.z > 0.6 ? vec3(g.x, g.y, 0.0) : (a.y > 0.6 ? vec3(g.x, 0.0, g.y) : vec3(0.0, g.y, g.x));
+			NORMAL = normalize(NORMAL + (VIEW_MATRIX * MODEL_MATRIX * vec4(beule, 0.0)).xyz * (0.025 + 0.075 * alter));
+		}
+#endif
 		// Staub oben, Läufer an Wänden, Straßendreck unten. Alles sparsam.
 		vec3 dreck = vec3(0.105, 0.092, 0.075);
 		float staub = oben * (0.10 + 0.30 * fein.g) * (0.4 + schmutz);

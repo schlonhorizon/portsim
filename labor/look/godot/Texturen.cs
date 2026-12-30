@@ -123,9 +123,12 @@ public static class Texturen
     {
         float gross = Stufe(0.25f, 0.75f, Fbm(u, v, 4, 5, 3));
         float fein = Fbm(u, v, 28, 4, 71, 0.6f);
-        float wx = u + 0.012f * (Fbm(u, v, 16, 3, 7) - 0.5f), wy = v + 0.012f * (Fbm(u, v, 16, 3, 8) - 0.5f);
-        var (d, _, wer) = Zellen(wx, wy, 26, 31);
-        float platz = (1 - Stufe(0.10f, 0.42f, d + 0.25f * (fein - 0.5f))) * (wer > 0.55f ? 1 : 0.35f);
+        // Abplatzer: ausgefranste Flecken in sehr verschiedenen Größen, die meisten Felder bleiben leer
+        float wx = u + 0.030f * (Fbm(u, v, 40, 4, 7, 0.65f) - 0.5f), wy = v + 0.030f * (Fbm(u, v, 40, 4, 8, 0.65f) - 0.5f);
+        var (d, _, wer) = Zellen(wx, wy, 22, 31);
+        float gross2 = wer > 0.70f ? (wer - 0.70f) / 0.30f : 0;
+        float platz = gross2 > 0 ? 1 - Stufe(0.03f + 0.22f * gross2 * gross2, 0.14f + 0.42f * gross2, d) : 0;
+        platz = Math.Max(platz * (0.55f + 0.6f * fein), 0.75f * Stufe(0.60f, 0.78f, Fbm(u, v, 70, 3, 91, 0.6f)) * Stufe(0.45f, 0.7f, gross));
         float laeufer = Fbm(u, v, 48, 3, 55, 0.55f, 2) * 0.7f + Fbm(u, v, 9, 3, 56, 0.5f, 2) * 0.3f;
         return (gross, fein, platz, Stufe(0.3f, 0.72f, laeufer));
     });

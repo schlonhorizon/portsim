@@ -27,6 +27,8 @@ public static class Farben
 public static class Stoffe
 {
     public static ShaderMaterial Lack = null!, Fahrzeug = null!, Kai = null!, Glas = null!, Gitter = null!, Boden = null!, Wasser = null!;
+    private static Texture2D _muster = null!, _zeichen = null!, _tuer = null!;
+    private static Texture2DArray _seiten = null!;
 
     private static ShaderMaterial Neu(string name, params (string, Variant)[] werte)
     {
@@ -35,8 +37,21 @@ public static class Stoffe
         return m;
     }
 
-    public static void Lade(Texture2D muster, Texture2D zeichnung)
+    /// <summary>Material für Container einer Größe.</summary>
+    public static ShaderMaterial Container(float laenge, float hoehe, bool glatt)
     {
+        var m = Neu("container", ("muster", _muster), ("staubhoehe", 0.35f), ("seiten", _seiten), ("zeichen", _zeichen), ("tuerschild", _tuer), ("halb", new Vector3(laenge / 2, hoehe, Containermodell.B / 2)), ("glatt", glatt));
+        m.SetShaderParameter("schriftfarbe", System.Array.ConvertAll(Reedereien.Alle, r => r.Schrift));
+        var k = new System.Collections.Generic.List<int>();
+        foreach (var r in Reedereien.Alle) foreach (char c in r.Kuerzel) k.Add(c - 'A' + 10);
+        m.SetShaderParameter("kuerzel", k.ToArray());
+        return m;
+    }
+
+    public static void Lade(Texture2D muster, Texture2D zeichnung, (Texture2DArray, Texture2D, Texture2D) schriften)
+    {
+        _muster = muster;
+        (_seiten, _zeichen, _tuer) = schriften;
         Lack = Neu("lack", ("muster", muster));
         Fahrzeug = Neu("lack", ("muster", muster), ("staubhoehe", 1.0f));
         Kai = Neu("kai", ("muster", muster), ("staubhoehe", 0.0f), ("wasserhoehe", Mass.Wasser));
