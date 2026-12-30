@@ -82,7 +82,7 @@ public static class Schiffe
         var hinaus = rechts.Cross(hoch);
         return new(new Basis(rechts, hoch, hinaus), new Vector3(x, y, s * Halb(r, x, y)) + hinaus * ueber);
     }
-    /// <summary>Schrift, die Buchstabe für Buchstabe der Bordwand folgt.</summary>
+    /// <summary>Schrift, die Buchstabe für Buchstabe der Bordwand folgt. Der Feeder trägt keinen Namen, bis Leon einen gewählt hat.</summary>
     private static void Bordschrift(Werkstueck w, Riss r, string text, float x, float y, float hoehe, int s)
     {
         float B(char c) => hoehe * (c switch { 'I' or '1' => 0.42f, '-' or ' ' => 0.48f, 'M' or 'W' => 1.0f, _ => 0.78f });
@@ -183,7 +183,6 @@ public static class Schiffe
             using (w.Aus(Farben.Schwarz, Stoff.Matt, 0.5f)) for (float x = hinten + 5; x < mitte; x += 13.15f) Feld(w, r, x - 0.28f, x + 0.28f, r.D - 1.0f, r.D - 0.72f, s, 0.022f);
             // Lotsenpforte mit Rahmen
             { float x = r.Haus - r.HausLang * 0.9f, y = Mathf.Lerp(rot, r.D, 0.34f); using (w.Aus(Farben.Gelb, Stoff.Lack, 0.5f)) Feld(w, r, x - 1.15f, x + 1.15f, y - 0.12f, y + 2.35f, s, 0.016f); using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.8f)) Feld(w, r, x - 1.0f, x + 1.0f, y, y + 2.2f, s, 0.024f); }
-            if (!gross) Bordschrift(w, r, "X-PORT LOTTE", r.L / 2 - 0.066f * r.L, r.D + 2.75f, 1.05f, s);
         }
         if (mittel) foreach (int s in PM) for (int i = 0; i < 4; i++) foreach (bool bug in new[] { true, false }) // Klüsen
         {
@@ -198,7 +197,6 @@ public static class Schiffe
                 float von = -r.L * 0.36f, bis = r.VorX - 2.0f;
                 int teile = r.L > 300 ? 28 : 14; w.Gelaender(Enumerable.Range(0, teile + 1).Select(i => { float x = Mathf.Lerp(von, bis, (float)i / teile); return new Vector3(x, r.D, s * (Mathf.Min(r.B / 2, Halb(r, x, r.D)) - 0.12f)); }).ToArray(), 1.1f, r.L > 300 ? 5.2f : 2.6f, 0.03f, false, 3);
             }
-        if (r.L < 300 && mittel) foreach (int s in PM) w.Schrift("X-PORT FEEDERS", Seite(new Vector3(-6, (rot + r.D) / 2 + 0.05f, s * (r.B / 2 - 0.002f)), s), 2.9f, Farben.Weiss);
         return w;
     }
 
@@ -444,7 +442,6 @@ public static class Schiffe
             }
             if (nah && gross) foreach (int s in PM) for (int k = 0; k < 10; k++) w.Schrift($"{Mathf.Ceil(r.T + 1.2f) + k:0}", NachHinten(new Vector3(-3.985f, Mathf.Ceil(r.T + 1.2f) + k - r.D, s * 9.5f)), 0.60f, Farben.Weiss);
         }
-        if (nah) w.Schrift(r.L > 300 ? "" : "X-PORT LOTTE", NachHinten(new Vector3(-3.985f, -2.0f, 0)), 0.95f, Farben.Weiss);
         return w;
     }
 

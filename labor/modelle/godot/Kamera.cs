@@ -11,6 +11,8 @@ public partial class Kamera : Camera3D
 
     public float Abstand => _abstand;
     public bool Gesperrt { get; set; }
+    /// <summary>So schnell schieben die Tasten mindestens, in Metern je Sekunde, auch ganz nah am Boden.</summary>
+    public float MindestTempo { get; set; } = 40;
 
     public override void _Ready()
     {
@@ -86,13 +88,13 @@ public partial class Kamera : Camera3D
         if (!Gesperrt)
         {
             float Taste(Key a, Key b) => (Input.IsPhysicalKeyPressed(a) || Input.IsPhysicalKeyPressed(b)) ? 1 : 0;
-            float tempo = _abstandZiel * 0.9f * d * (Input.IsKeyPressed(Key.Shift) ? 2.5f : 1);
+            float schnell = d * (Input.IsKeyPressed(Key.Shift) ? 2.5f : 1), tempo = Mathf.Max(MindestTempo, _abstandZiel * 0.9f) * schnell;
             float rechts = Taste(Key.D, Key.Right) - Taste(Key.A, Key.Left), vor = Taste(Key.W, Key.Up) - Taste(Key.S, Key.Down);
             if (rechts != 0 || vor != 0) Schiebe(rechts * tempo, vor * tempo);
             _gierZiel += (Taste(Key.Q, Key.Q) - Taste(Key.E, Key.E)) * 1.4f * d;
             _neigungZiel = Mathf.Clamp(_neigungZiel + (Taste(Key.R, Key.R) - Taste(Key.F, Key.F)) * 1.0f * d, -0.5f, 1.54f);
             float hoch = Taste(Key.Pageup, Key.Y) - Taste(Key.Pagedown, Key.X);
-            if (hoch != 0) { _blickZiel.Y += hoch * tempo * 0.6f; Begrenze(); }
+            if (hoch != 0) { _blickZiel.Y += hoch * _abstandZiel * 0.54f * schnell; Begrenze(); }
         }
         float k = 1 - Mathf.Exp(-12 * d);
         _blick = _blick.Lerp(_blickZiel, k);

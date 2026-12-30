@@ -83,6 +83,7 @@ public partial class Haupt : Node3D
             Zeit(Tag, true);
             if (Wert("alter") is { } al) Bodenalter = float.Parse(al);
             _anzeige.Regler("Boden neu", "alt", Bodenalter, v => Bodenalter = v);
+            _anzeige.Regler("Kamera mindestens", "", Kamera.MindestTempo, v => Kamera.MindestTempo = v, 40, 200, 5, "m/s");
             Blicke_(0, true);
             GD.Print($"Bereit nach {uhr.ElapsedMilliseconds} ms");
             if (Wert("oben") != null) Szene.AuslegerUm(true);

@@ -169,7 +169,7 @@ public static class Aufnahmen
         foreach (var k in new[] { Key.Key2, Key.Key3, Key.Key1 }) await Taste(k, 3);
         foreach (var k in new[] { Key.T, Key.T, Key.B, Key.B, Key.Tab, Key.Tab, Key.Home, Key.F1, Key.F3, Key.C, Key.L, Key.L }) await Taste(k);
         for (int i = 0; i < 15; i++) await Taste(Key.Tab, 0.1);
-        await Taste(Key.C); await Taste(Key.C, 3);
+        await Taste(Key.C); await Taste(Key.C, 3); await Taste(Key.F1); // Hilfe samt Reglern im Bild
         if (Haupt.Wert("tasten") is { Length: > 0 } bild) h.GetViewport().GetTexture().GetImage().SaveJpg(bild, 0.88f);
         var mitte = h.GetViewport().GetVisibleRect().Size / 2;
         async Task Maus(string was, MouseButton knopf, Vector2 weg)
@@ -188,5 +188,18 @@ public static class Aufnahmen
         await h.ToSignal(h.GetTree().CreateTimer(1), SceneTreeTimer.SignalName.Timeout);
         Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = Key.W, Keycode = Key.W, Pressed = false });
         GD.Print($"W eine Sekunde: Kamera {h.Kamera.GlobalPosition:0.0}");
+        // Ganz nah am Boden darf es nicht langsamer als 40 m/s werden, auch mit verstelltem Regler
+        foreach (float tempo in new[] { 40f, 100f })
+        {
+            h.Kamera.MindestTempo = tempo;
+            h.Kamera.Stelle(new Vector3(-100, 1, -20), 3, 90, 20, true);
+            var von = h.Kamera.GlobalPosition; ulong start = Time.GetTicksUsec();
+            Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = Key.D, Keycode = Key.D, Pressed = true });
+            await h.ToSignal(h.GetTree().CreateTimer(0.6), SceneTreeTimer.SignalName.Timeout);
+            Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = Key.D, Keycode = Key.D, Pressed = false });
+            float dauer = (Time.GetTicksUsec() - start) / 1e6f;
+            await h.ToSignal(h.GetTree().CreateTimer(0.8), SceneTreeTimer.SignalName.Timeout);
+            GD.Print($"Kamera 3 m nah, Regler {tempo:0}: {h.Kamera.GlobalPosition.DistanceTo(von) / dauer:0.0} m/s");
+        }
     }
 }

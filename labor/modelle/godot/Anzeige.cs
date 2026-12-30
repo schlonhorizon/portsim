@@ -35,24 +35,28 @@ public partial class Anzeige : CanvasLayer
         return l;
     }
 
-    private Control _regler = null!;
+    private VBoxContainer _regler = null!;
 
-    /// <summary>Schieberegler unten rechts, von „links“ nach „rechts“.</summary>
-    public void Regler(string links, string rechts, float wert, System.Action<float> setze)
+    /// <summary>Schieberegler unten rechts, von „links“ nach „rechts“. Mehrere stehen untereinander. „einheit“ zeigt den Wert als Zahl dahinter.</summary>
+    public void Regler(string links, string rechts, float wert, System.Action<float> setze, float von = 0, float bis = 1, float schritt = 0.01f, string? einheit = null)
     {
-        var reihe = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore, GrowHorizontal = Control.GrowDirection.Begin, GrowVertical = Control.GrowDirection.Begin };
-        AddChild(reihe);
-        void Wort(string t) { var l = Text(t, 17); RemoveChild(l); reihe.AddChild(l); }
+        if (_regler == null)
+        {
+            _regler = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore, GrowHorizontal = Control.GrowDirection.Begin, GrowVertical = Control.GrowDirection.Begin, Visible = false };
+            AddChild(_regler);
+            _regler.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomRight, margin: 18);
+            _regler.OffsetTop -= 34; _regler.OffsetBottom -= 34;
+        }
+        var reihe = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore, Alignment = BoxContainer.AlignmentMode.End };
+        _regler.AddChild(reihe);
+        Label Wort(string t) { var l = Text(t, 17); RemoveChild(l); reihe.AddChild(l); return l; }
         Wort(links);
-        var s = new HSlider { MinValue = 0, MaxValue = 1, Step = 0.01, Value = wert, CustomMinimumSize = new Vector2(240, 26), SizeFlagsVertical = Control.SizeFlags.ShrinkCenter, FocusMode = Control.FocusModeEnum.None };
-        s.ValueChanged += v => setze((float)v);
+        var s = new HSlider { MinValue = von, MaxValue = bis, Step = schritt, Value = wert, CustomMinimumSize = new Vector2(240, 26), SizeFlagsVertical = Control.SizeFlags.ShrinkCenter, FocusMode = Control.FocusModeEnum.None };
         reihe.AddChild(s);
-        Wort(rechts);
+        string Zahl(double v) => einheit == null ? rechts : $"{v:0} {einheit}";
+        var ende = Wort(Zahl(wert));
+        s.ValueChanged += v => { setze((float)v); ende.Text = Zahl(v); };
         reihe.AddThemeConstantOverride("separation", 10);
-        reihe.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomRight, margin: 18);
-        reihe.OffsetTop -= 34; reihe.OffsetBottom -= 34;
-        reihe.Visible = false;
-        _regler = reihe;
     }
 
     public void Bereit() { _grund.Visible = _laden.Visible = false; _regler.Visible = _hilfe.Visible = Haupt.Wert("bilder") == null && Haupt.Wert("messen") == null; }

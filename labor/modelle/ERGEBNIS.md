@@ -4,6 +4,15 @@ Auftrag I aus [docs/NACHT.md](../../docs/NACHT.md), fertig am 2026-12-30. Alle s
 
 **Starten:** Doppelklick auf `G:\Coding Workspace\Portsim\labor-modelle\Modelle.exe`. Tab nächster Blick (erst 8 Szenen, dann 13 Modelle), 1 Tag, 2 Abend, 3 Nacht, T Zeit läuft, C andere Farbe, L Schriftzüge an und aus, B Ausleger klappen, F1 Hilfe, F3 Messwerte, Esc Ende. Neu bauen: `bauen.ps1`.
 
+## Auftrag L: Zwischenstand vom 2026-12-30, nicht fertig
+
+Noch in Arbeit. Der fertige Build in `labor-modelle` ist noch der von Auftrag I.
+
+- **Fertig:** Kamera schiebt nie langsamer als 40 m/s, der Regler dafür steht bei der Hilfe (F1) und geht bis 200 m/s (gemessen aus 3 m Nähe: 40,7 und 100,5 m/s). Der Feeder trägt keinen Schriftzug mehr, auch nicht in der GLB-Datei.
+- **Offen:** Spiegelungen, Licht bei Nacht, Krane, Portalhubwagen, Abgleich mit Auftrag F, Farben, Abnahme, neue Bildtafeln (`bilder/feeder.jpg` zeigt noch den alten Namen), neuer Build.
+- **Schon gefunden:** `freie_sicht` in `wasser.gdshader` prüft die Höhe am Austritt (`raus`) statt am Eintritt (`rein`) und kennt nur einen Kasten je Schiff. Alle Schiffslampen und die Masten im Umland haben keinen Schatten, darum scheinen sie durch Container. Taste C bricht in `Haupt.Umfaerben` bei den acht Szenenblicken sofort ab.
+- **Selbst entschieden:** Heben und Senken der Kamera hängt weiter am Abstand, sonst springt der Blick aus der Nähe.
+
 ## Mängel
 
 - **Menschen sind aus der Nähe noch Figuren:** dunkle Gesichter, kurzer Hals, feste Haltungen ohne Bewegung.
@@ -29,7 +38,7 @@ Auftrag I aus [docs/NACHT.md](../../docs/NACHT.md), fertig am 2026-12-30. Alle s
 
 ## Selbst entschieden
 
-- **Namen:** Terminal OSTKAI, Spedition NORDSPUR, Feeder „X-PORT LOTTE“. Ob es sie als Marke gibt, ist **nicht geprüft**. Kürzel in Containernummern enden auf X.
+- **Namen:** Terminal OSTKAI, Spedition NORDSPUR, der Feeder hat vorerst keinen. Ob es sie als Marke gibt, ist **nicht geprüft**. Kürzel in Containernummern enden auf X.
 - **A-Klasse:** in der Szene grün, ohne Namen und Schriftzug, wie im Auftrag. In der Datei ist sie graublau.
 - **Budget Mensch:** 10.000 / 2.200 / 300 Dreiecke, weil MODELLE.md dafür keines nennt. Jede Haltung ist ein eigenes Modell.
 - **Maße:** alle Brücken mit 30 m Spur. Achsen und Reifen des Mobilkrans sind geschätzt.
