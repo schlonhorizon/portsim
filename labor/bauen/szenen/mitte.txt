@@ -9,7 +9,7 @@ klick 1000 760
 zurueck
 szene mitte
 weit 880 520 780 0 89
-nah 850 700 210 0 55
+nah 850 700 330 0 55
 halte a
 werkzeug abreissen
 maus 850 700

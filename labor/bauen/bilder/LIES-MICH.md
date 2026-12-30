@@ -13,7 +13,7 @@ Jede Szene hat einen Namen, die Bilder dazu heißen `<Szene>-…`:
 | `-b` | die Vorschau vor dem Klick, mit Mauszeiger |
 | `-c` | nach dem Klick, Werkzeug weggelegt |
 | `-d` | nach Rückgängig |
-| `-diff-ac` | der ganze Hafen senkrecht von oben: grau ist, was zwischen vorher und nachher gleich blieb, grell rosa jeder Bildpunkt, der sich geändert hat |
+| `-diff-ac` | senkrecht von oben, der ganze Hafen oder bei den Szenen an der Landstraße (Abriss, Kreuzungen, Parken, Einfahrten) ein Ausschnitt von etwa 400 m um die Baustelle: grau ist, was zwischen vorher und nachher gleich blieb, grell rosa jeder Bildpunkt, der sich geändert hat |
 | `-diff-ad` | dasselbe zwischen vorher und nach Rückgängig |
 
 Die Bilder von oben sind ohne Oberfläche und ohne Zeiger aufgenommen, das Wasser steht dabei still.
@@ -25,7 +25,7 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 ## Was man zum Lesen der Bilder wissen muss
 
 - **Farben der Vorschau.** Blau: wird so gebaut. Gelb: wird gebaut, aber dem Bauwerk fehlt etwas. Rot: geht nicht, oder wird abgerissen.
-- **Weiß umrandet** ist beim Bauen die Straße, an die angeschlossen wird. Beim Abreißen gibt es das nicht: Was bleibt, steht in der Vorschau schon so da wie nach dem Klick, und am Zeiger steht, was aus einer Kreuzung wird („Die Kreuzung entfällt, die Straße läuft dort durch“).
+- **Hell getönt** ist beim Bauen die Straße, an die angeschlossen wird. Beim Abreißen gibt es das nicht: Was bleibt, steht in der Vorschau schon so da wie nach dem Klick, und am Zeiger steht, was aus einer Kreuzung wird („Die Kreuzung entfällt, die Straße läuft dort durch“).
 - **Vorschau beim Abreißen.** Bei Straßen und Kreuzungen ist rot genau der Belag, der nach dem Klick fehlt, nicht mehr und nicht weniger. Alles andere steht schon so da wie nach dem Klick: Eine Kreuzung hat ihre neue Form, ein Nachbarstück seine neue Länge, der Boden zeigt Ufer und Böschung von danach. Was sonst wegfällt (Lager, Halde, Parkplatz, Mauer, Terminal, Kran), bleibt stehen und ist rot getönt. Die rote Fläche vor und hinter einer Mauer ist das Becken und der aufgefüllte Boden, die mit ihr verschwinden. Wer `-b` (Vorschau) neben `-c` (nach dem Klick) legt, muss dort Gras sehen, wo es rot war, und nirgends sonst etwas anderes.
 - **Gelbe Schilder mit Ausrufezeichen** schweben über einem Bauwerk und sagen, was ihm fehlt. Sie gehören zum Bauwerk und erscheinen deshalb auch in den Vergleichsbildern von oben, in fester Größe.
 - **Die beiden Straßen des Hafens** sind mit keiner anderen verbunden und tragen deshalb von Anfang an das Schild „Kein Anschluss“.
@@ -36,7 +36,7 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 - **Becken, Böschung und Steinschüttung** neben einer Kaimauer oder Terminalfläche gehören zu diesem Bauwerk. Ein Klick darauf fasst das Bauwerk.
 - **Eine Kreuzung** ist die Fläche, an der drei oder mehr Stücke enden. Ein Stück reicht von Kreuzung zu Kreuzung. Liegen zwei Kreuzungen dicht beieinander, bilden sie eine gemeinsame Form ohne Engstelle dazwischen. Jede Form hat genau eine **durchgehende Straße**: die breiteste, bei gleicher Breite die ältere. Knickt sie an der Kreuzung um mehr als 30 Grad ab, gilt sie nicht mehr als durchgehend. Ihre Mittelstriche laufen durch die Kreuzung, ihre **Randlinie** läuft gestrichelt vor jeder Einmündung weiter. An allen anderen Armen wird gewartet, sie haben eine **Haltelinie** (dicker Querstrich). Die kurzen Stücke im Inneren einer gemeinsamen Form sind Kreuzungsfläche ohne eigene Markierung, in der Bau-Vorschau sind sie nicht blau. Die Ecken sind je nach Straßenart verschieden rund.
 - **Einfahrten.** Jede Gasse eines Containerlagers endet an beiden Seiten in einer Einfahrt, ein großer Parkplatz hat die Einfahrten, die der Spieler setzt. Zu sehen sind sie an der Lücke im Rand, zwei weißen Pfosten und zwei Pfeilen (hinein, hinaus). Beim Straßenbau leuchtet die Einfahrt, auf die der Zeiger zeigt, und am Zeiger steht, wo die Straße anschließt.
-- **Parken.** Drei Arten: Parkstreifen an einer Straße entlang, freie Abstellfläche mit beliebigen Ecken, großer Parkplatz mit Einfahrten. Jede hat einen Zweck, der am Boden steht: `ZUGMASCHINEN`, `LKW WARTEN`, `PKW`. Das Werkzeug heißt in der Leiste „7 Parken“, die Art (auch „Einfahrt“) wählt man in der Zeile darüber. Fehlt die Zufahrt, wird trotzdem gebaut, und ein Schild sagt, was fehlt. Die Vergleichsbilder von oben zeigen bei den Parkszenen den Ausschnitt um die Baustelle, nicht den ganzen Hafen.
+- **Parken.** Drei Arten: Parkstreifen an einer Straße entlang, freie Abstellfläche mit beliebigen Ecken, großer Parkplatz mit Einfahrten. Jede hat einen Zweck, der am Boden steht: `ZUGMASCHINEN`, `LKW WARTEN`, `PKW`. Das Werkzeug heißt in der Leiste „7 Parken“, die Art (auch „Einfahrt“) wählt man in der Zeile darüber. Fehlt die Zufahrt, wird trotzdem gebaut, und ein Schild sagt, was fehlt.
 - **Ringe am Kran.** Der dicke Kreis ist der Wendekreis: grün, solange nichts hineinragt, gelb, sobald sich etwas überschneidet. Ragt ein anderer Kran hinein, ist auch dessen Wendekreis gelb. Stehen zwei Krane einander im Weg, trägt einer das Schild, und es nennt beide beim Namen. Der dünne helle Kreis ist die Reichweite. Rot wird kein Ring: Rot ist nur der Standplatz, wenn er schon belegt ist.
 - **Wand am Beckenrand.** Am Ende einer Mauer, das an Land liegt, bleibt der Strand, wie er war. Wo er höher steht als die Sohle, hält eine Wand den Boden. Ihre Oberkante folgt dem Gelände und läuft unter Wasser aus. Endet eine Mauer im Wasser, liegt um ihr Ende eine Steinschüttung, die über die Kaikante hinausragt.
 
@@ -73,7 +73,7 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 |---|---|
 | `eckradius` | Einbahn, zwei Spuren und vier Spuren münden nebeneinander in die Landstraße. Jede Einmündung hat ihren eigenen Eckradius, Haltelinien nur an den einmündenden Straßen. Weiteres Bild: `-oben`. |
 | `parkstreifen` | Stellplätze für Autos an der Landstraße entlangziehen. `-anfang`: der erste Klick. Weiteres Bild: `-oben`. |
-| `parkstreifen-lkw` | Auf der anderen Straßenseite ein Streifen für wartende Lkw, längs zur Straße. |
+| `parkstreifen-lkw` | Ein Streifen für wartende Lkw an der Landstraße, längs zur Straße. Der Streifen für Autos aus der Szene davor ist dabei wieder zurückgenommen. |
 | `parkstreifen-bogen` | Ein Streifen an einer gebogenen Straße. Er folgt dem Bogen. |
 | `abstellflaeche` | Eine freie Abstellfläche mit vier schiefen Ecken für Zugmaschinen. `-wahl`: angeklickt, mit den Knöpfen für den Zweck. `-autos`: umgewidmet für Autos. |
 | `parkplatz-gross` | Ein großer Parkplatz für wartende Lkw. Ohne Einfahrt wird er gebaut und zeigt, was fehlt (`-c`). `-einfahrt-vorschau`, `-einfahrten` (zwei gesetzt), `-einfahrt-weg` (Vorschau beim Wegnehmen), `-wahl`, `-autos` (umgewidmet). |
@@ -84,7 +84,7 @@ Manche Dateien enthalten zwei Szenen hintereinander, jede mit eigenen Bildern `-
 | `einfahrt-lager-weg` | Ein Lager abreißen, an dessen Gasse eine Straße anschließt. Die Straße bleibt und zeigt, dass ihr der Anschluss fehlt. |
 | `einfahrt-strasse-weg` | Die Straße an der Lagergasse abreißen. Rot ist nur ihr Belag samt Übergang. |
 | `einfahrt-umwidmen` | Den Parkplatz für Autos umwidmen, während eine Straße an seiner Einfahrt endet. Die Einfahrt wird schmaler, die Straße bleibt. |
-| `einfahrt-besetzt` | Eine Einfahrt wegnehmen, an der eine Straße endet. Das wird abgelehnt, damit die Straße nicht ins Leere führt (selbst entschieden, steht so nicht in BAUEN.md). `-meldung` zeigt Ort und Abhilfe. |
+| `einfahrt-besetzt` | Eine Einfahrt wegnehmen, an der eine Straße endet. Das wird abgelehnt: Die Straße reicht bis in den Rand des Parkplatzes, ohne Einfahrt stünden beide ineinander. `-meldung` zeigt Ort und Abhilfe. Rot ist in `-b` die Straße, die im Weg ist. |
 
 ### Straßen
 

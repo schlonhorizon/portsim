@@ -1183,14 +1183,17 @@ public partial class Werkbild : Node3D
         foreach (var x in f.Concat(b)) rahmen = rahmen.Mit(Rahmen.Um(x.Ecken));
         rahmen = rahmen.Weiter(Boden.Reichweite + 4_000);
         const int zelle = 2_000;
-        float Hoch(P p) => Mathf.Max(vorher.Hoehe(p), 0) / 1000f + 0.15f;
+        // Wo aus dem Becken wieder Land wird, zeigt der Boden schon den Stand danach: Das Rot liegt auf dem höheren von beiden
+        float Hoch(P p) => Mathf.Max(Mathf.Max(vorher.Hoehe(p), nachher.Hoehe(p)), 0) / 1000f + 0.15f;
         for (int y = rahmen.Y0 / zelle * zelle; y < rahmen.Y1; y += zelle)
             for (int x0 = rahmen.X0 / zelle * zelle; x0 < rahmen.X1; x0 += zelle)
             {
                 P mitte = new(x0 + zelle / 2, y + zelle / 2);
                 int alt = vorher.Hoehe(mitte), neu = nachher.Hoehe(mitte);
                 if (Math.Abs(alt - neu) < 200 || (alt <= 0 && neu <= 0)) continue;
-                if (f.Concat(b).Any(x => x.Teile.Any(teil => Zahl.Enthaelt(teil, mitte)))) continue;
+                // Die Auffüllung und das Becken, soweit es Wasser bleibt, sind oben schon als Fläche rot
+                if (f.Any(x => x.Teile.Any(teil => Zahl.Enthaelt(teil, mitte)))) continue;
+                if (neu <= 0 && b.Any(x => x.Teile.Any(teil => Zahl.Enthaelt(teil, mitte)))) continue;
                 P p0 = new(x0, y), p1 = new(x0 + zelle, y), p2 = new(x0 + zelle, y + zelle), p3 = new(x0, y + zelle);
                 netz.Viereck(Eben(F(p0), Hoch(p0)), Eben(F(p1), Hoch(p1)), Eben(F(p2), Hoch(p2)), Eben(F(p3), Hoch(p3)), Colors.White, Vector3.Up);
             }

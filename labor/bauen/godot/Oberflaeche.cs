@@ -288,6 +288,9 @@ public partial class Oberflaeche : CanvasLayer
         }, false);
     }
 
+    /// <summary>Für Aufnahmen: Der gezeichnete Zeiger steht an dieser Stelle der Oberfläche, etwa auf einem Knopf.</summary>
+    public Vector2? ZeigerFest;
+
     public override void _Process(double delta)
     {
         if (_haupt == null) return;
@@ -316,7 +319,7 @@ public partial class Oberflaeche : CanvasLayer
 
         // Der Text steht neben dem Zeiger und bleibt im Bild
         Vector2 groesse = GetViewport().GetVisibleRect().Size;
-        Vector2 maus = Zeiger ? _haupt.Kamera.UnprojectPosition(Werkzeug.Zeigerort) : GetViewport().GetMousePosition();
+        Vector2 maus = ZeigerFest ?? (Zeiger ? _haupt.Kamera.UnprojectPosition(Werkzeug.Zeigerort) : GetViewport().GetMousePosition());
         _zeigerbild.Visible = Zeiger && Werkzeug.ZeigerAufKarte;
         _zeigerbild.Position = maus;
         bool text = Werkzeug.Zeigertext.Length > 0 && Werkzeug.ZeigerAufKarte && !Werkzeug.Abgelenkt;

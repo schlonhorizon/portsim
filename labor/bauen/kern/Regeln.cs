@@ -389,10 +389,11 @@ public static partial class Regeln
         var z = l.Z;
         if (!z.Rechtecke.TryGetValue(id, out var r) || r.Art != Rechteckart.Parkplatz) return l.Nein("Diesen Parkplatz gibt es nicht mehr.");
         if (!r.Einfahrten.Contains(e)) return l.Nein("Hier ist keine Einfahrt.", r.Mitte);
-        // Bestand geht vor: Solange eine Straße an der Einfahrt endet, bleibt sie
+        // Solange eine Straße an der Einfahrt endet, bleibt sie: Die Straße reicht bis in den Rand des Parkplatzes, ohne Einfahrt stünden beide ineinander.
+        // Versucht und verworfen: Mit Erlaubnis meldet die Prüfung „Straße und Parkplatz stehen ineinander“
         P ort = Inhalt.Tor(r, e, Inhalt.Platz(r.Zweck).Tor).Ort;
         foreach (var k in z.Knoten.Values)
-            if (k.Ort.Bis(ort) <= Inhalt.Torfang) return l.Nein("An dieser Einfahrt endet eine Straße. Reiß zuerst die Straße ab.", ort, z.AnKnoten(k.Id)[0].Id);
+            if (k.Ort.Bis(ort) <= Inhalt.Torfang) return l.Nein("An dieser Einfahrt endet eine Straße, ohne Einfahrt stünde sie im Rand des Parkplatzes. Reiß zuerst die Straße ab.", ort, z.AnKnoten(k.Id)[0].Id);
         var neu = r with { Einfahrten = r.Einfahrten.Remove(e) };
         l.Hinweis = neu.Einfahrten.Length == 0 ? "keine Einfahrt mehr" : neu.Einfahrten.Length == 1 ? "noch 1 Einfahrt" : $"noch {neu.Einfahrten.Length} Einfahrten";
         return z.Mit(neu);

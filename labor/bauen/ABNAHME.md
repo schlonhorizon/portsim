@@ -1,6 +1,134 @@
 # Abnahme des Baulabors
 
 Stand 2026-12-30. Geprüft nach `docs/BAUEN.md`, Abschnitt 8. Die Urteile stehen hier so, wie sie gefallen sind, auch die schlechten.
+Oben steht die zweite Runde (Auftrag K), darunter unverändert die Abnahme der ersten Runde (Auftrag A).
+
+# Zweite Runde (Auftrag K)
+
+**Kurz:** Die Prüfung im Kern hat 0 Abweichungen, auch die neue Flächenprüfung der Abriss-Vorschau. Die Bilder haben neun fremde Abnehmer in zwei Durchgängen beurteilt. Im letzten Urteil bestehen alle echten Szenen bis auf eine: **`vier-strassen` ist zweimal durchgefallen** und bleibt ein Mangel. Die beiden absichtlich falschen Szenen wurden in beiden Durchgängen gefunden. Nach dem letzten Urteil habe ich noch vier Kleinigkeiten geändert, die nur ich geprüft habe (siehe unten). Kein Mensch hat das Labor bedient.
+
+## 1. Prüfung mit zufälligen Eingriffen
+
+`Pruefung alles`, letzter Lauf nach allen Änderungen: „Alles in Ordnung“.
+
+| Teil | Ergebnis |
+|---|---|
+| `nebenbei` | 12.000 Eingriffe, davon 6.431 ausgeführt und geprüft, 637.578 Höhen verglichen, **0 Abweichungen** bei Unberührtem |
+| `flaechen` (neu) | 3.000 zufällige Netze, 31.365 Abrisse in der Vorschau (26.622 Stücke, 4.743 Kreuzungen), 8.154.900 Stellen verglichen, **0 Abweichungen** |
+| | 1.580.942 Stellen waren rot und danach wirklich ohne Belag. 3.562 Stücke haben beim Abriss ihre Nummer verloren, weil sie mit dem Nachbarn wieder eins wurden, keines davon war rot |
+| `formen` | 5.543 abgelehnt, 495 gebaut, kein Abbruch, 0 Fehler |
+| `szenen` | Leons vier Szenen nachgerechnet, 313 zufällige Mauern am Ufer mit 838.770 Stellen an Land daneben, keine abgegraben, 0 Fehler |
+
+`flaechen` vergleicht Flächen, nicht Nummern: An jeder Stelle eines Rasters wird gefragt, ob dort vor dem Abriss Belag lag und danach nicht mehr. Genau diese Stellen müssen rot sein, keine andere.
+
+Einmal hat die Prüfung einen Fehler von mir gefangen: Als ich nach einem Befund erlaubte, eine Einfahrt wegzunehmen, an der eine Straße endet, meldete sie 20-mal „Straße und Parkplatz stehen ineinander“. Die Änderung ist zurückgenommen.
+
+## 2. Selbst gesucht, vor der Bildabnahme
+
+- Zufallsklicker im laufenden Labor (`zufall N` im Szenenskript): 12.000 und noch einmal 6.000 zufällige Klicks durch alle Werkzeuge, kein Absturz, keine Fehlerzeile.
+- Alle Bilder selbst durchgesehen. Dabei gefunden und behoben: Markierungskrümel vor Kreuzungen, ein Zeichenvorrat der Bodenschrift, der nach „PKW“ sechs Bildpunkte verschob, ein zu kleiner Parkplatz in der Szene `zehn`.
+
+## 3. Bilder, beurteilt von Agenten ohne Kenntnis des Codes
+
+Die Abnehmer durften nur `docs/BAUEN.md`, `bilder/LIES-MICH.md`, `bilder/differenzen.txt` und die Bilder lesen. 425 Bilder zu 58 Szenen. Nach Rückgängig zeigt jeder Vergleich 0 Bildpunkte, außer in der Gegenprobe `lager-ost`.
+
+### Erster Durchgang: sechs Abnehmer, 57 Szenen (einzelne von zwei Abnehmern)
+
+| Abnehmer | bestanden | mit kleineren Mängeln | nicht bestanden |
+|---|---|---|---|
+| Abriss und Kreuzungen (6) | 3 | 2 | `vier-strassen` |
+| Einfahrten (9) | 1 | 8 | – |
+| Parken und Kranringe (6) | – | 6 | – |
+| Küste und Leons vier Szenen (11) | 6 | 5 | – |
+| Straßenregeln (13) | 6 | 6 | `strasse-nord` (mit Absicht falsch, gefunden) |
+| Lager, Auswahl, Bedienung (15) | 8 | 5 | `lager-ost` (mit Absicht falsch, gefunden), `echte-maus` als Beleg |
+
+Was nicht bestand oder schwer wog, und was daraus wurde:
+
+| Befund | Stand |
+|---|---|
+| `vier-strassen`: Markierung widersprüchlich, zwei Arme ohne Haltelinie, Randlinie nicht weitergeführt, 50 m ohne Mittellinie | Vorfahrt neu: Jede Kreuzungsform hat genau eine durchgehende Straße, an allen anderen Armen wird gewartet. Mittelstriche laufen durch, die Randlinie läuft gestrichelt vor jeder Einmündung. Im zweiten Durchgang trotzdem nicht bestanden, siehe unten |
+| `echte-maus`: Kranvorschau an Abschnitt 1a, gebaut an 1b | Ursache: Die Maus des Rechners lag bei der Aufnahme über dem Fenster. Sie zählt bei Aufnahmen nicht mehr. Im zweiten Durchgang bestanden |
+| Keine Szene, in der eine Kreuzung ganz wegfällt und zwei Stücke zusammenwachsen (Leons Auslöser) | neue Szene `abriss-einmuendung`, im zweiten Durchgang bestanden |
+| Einzelne geänderte Bildpunkte weit weg vom Eingriff (drei Abnehmer) | behoben: Die Randlinie einer geteilten Straße bekam andere Stützpunkte. Sie liegen jetzt fest alle 3 m |
+| Kaimauer abreißen: Steinschüttung verschwindet in der Vorschau, ohne rot zu sein | behoben: Rot ist auch der Boden, der danach anders liegt |
+| Biegt man einen Arm, wechselt die Vorfahrt | behoben: Die ältere Straße behält sie, solange sie nicht mehr als 30 Grad abknickt |
+| Nur ein Schild für zwei Krane, die einander im Weg stehen | Das eine Schild nennt jetzt beide beim Namen |
+| `PKW` am Boden klein und blass | größer, kräftiger, im Parkstreifen in jedem vierten Platz |
+| Abstellfläche ohne Zufahrt und Parkplatz mit Einfahrt auf die Wiese zeigen nichts (Regel 6) | Beide tragen jetzt ein Schild mit Abhilfe |
+| „Werkzeug Einfahrt“ gibt es in der Leiste nicht | Text nennt jetzt „Parken“ und die Art „Einfahrt“ |
+| Blaue Querbalken in der Vorschau von `vier-strassen` | Stücke im Inneren einer Kreuzungsform sind in der Vorschau nicht mehr blau |
+| Beschreibungen in `LIES-MICH.md` ungenau (`kai-abreissen -b`, „gelb umrandet“, „hell aufgehellt“, `mitte`, `vier-strassen`) | berichtigt |
+
+### Zweiter Durchgang: drei neue Abnehmer, 40 Szenen
+
+| Abnehmer | bestanden | mit kleineren Mängeln | nicht bestanden |
+|---|---|---|---|
+| Kreuzungen und Abriss (13) | 8 | 3 | `vier-strassen`, `strasse-nord` (mit Absicht falsch, gefunden) |
+| Parken, Einfahrten, Krane (16) | 8 | 6 | `einfahrt-besetzt`, `lager-ost` (mit Absicht falsch, gefunden) |
+| Küste, Kai, Bedienung (12) | 4 | 7 | `strasse-nord` (mit Absicht falsch, gefunden) |
+
+Die Abnehmer zu Leons Punkten aus Abschnitt 9:
+
+| Leons Punkt | Urteil |
+|---|---|
+| Beim Abreißen wird eine unbeteiligte Straße rot | **behoben.** In allen fünf Abriss-Szenen und in `mitte` ist nur rot, was danach fehlt |
+| Kreuzungen sind große leere Flächen, Markierungen ohne Sinn | **nur teilweise.** Einzelne Kreuzungen sind kompakt und eindeutig. `vier-strassen` und `abriss-neben-c` zeigen weiter große Flächen ohne Markierung |
+| Einschnitte in die Küste neben dem Kai | **behoben.** Kein Einschnitt mehr. „Glatt“ ist es wegen der Steinschüttung an Mauerenden im Wasser nicht ganz |
+| Straßen lassen sich nicht mit Lagergassen und Parkplätzen verbinden | **im Kern behoben.** Offen: eckiger Übergang im schrägen Fall |
+| Parkplatz: unklar, wofür, und zu starr | **Zweck behoben, Starrheit teilweise.** Streifen und freie Fläche gibt es, der große Parkplatz bleibt ein Rechteck |
+| Wenderadius der Krane | Farben wie verlangt. Die Ringe sind nur in Vorschau und Auswahl zu sehen, nach dem Bau zeigt das Schild die Enge |
+
+Nicht bestanden:
+
+| Szene | Befund | Stand |
+|---|---|---|
+| `vier-strassen` | Vorfahrt ist jetzt lesbar (Landstraße durch, sechs Haltelinien). Es bleiben aber zwei Asphaltkeile von rund 25 × 35 m ohne Markierung, die Haltelinien liegen bis 40 m vor der Landstraße | **offen.** Ursache: Treffen zwei Arme im spitzen Winkel (hier 45 Grad) aufeinander, teilen sie sich den Belag, bis ihre Ränder auseinanderlaufen. Die Haltelinie liegt erst dort. Abhilfe wäre ein Mindestwinkel zwischen Armen oder eine Sperrfläche. Das ist eine Entscheidung für Leon, ich habe keine der beiden gebaut |
+| `einfahrt-besetzt` | Eine Einfahrt, an der eine Straße endet, lässt sich nicht wegnehmen (Regel 6) | **bleibt, mit Grund.** Ich habe es erlaubt, die Prüfung meldete überlappende Bauwerke, ich habe es zurückgenommen. Die Meldung nennt jetzt den Grund |
+
+Weitere Befunde und was daraus wurde:
+
+| Befund | Stand |
+|---|---|
+| `echte-maus-6`: Zeiger steht nicht auf dem Knopf | behoben, nur von mir geprüft |
+| Abriss der Hafenmauer: Der Teil des Beckens, der wieder Land wird, war nicht rot | behoben, nur von mir geprüft |
+| `mitte`: Die Kreuzungen lagen am Bildrand | Ausschnitt größer, nur von mir geprüft |
+| Vergleichsbilder zeigen bei den Szenen an der Landstraße nur einen Ausschnitt | steht jetzt in `LIES-MICH.md` |
+| `abriss-neben-c`: An der rechten Kreuzung warten drei Arme, wer zuerst fährt, ist nicht erkennbar | offen. Eine Form hat nur eine durchgehende Straße, hier ist es die linke Querstraße |
+| Einbahn hat mit 12 m die größte Trompete | offen, Entscheidung für Leon (siehe „Für Leon“) |
+| Einfahrt schräg: Knick in der Randlinie, Zacke am Pfosten | offen |
+| Kranringe nach dem Bau nicht dauerhaft sichtbar, Schild liegt von oben quer über den Kranen | offen |
+| Steinschüttung an Mauerenden im Wasser ragt über die Kaikante, kleine Stufen in der Uferlinie (`leon4-ende-west`) | offen |
+| Eine Straße, die nur an einer Lagergasse hängt, trägt kein Schild, nach dem Abriss des Lagers schon | offen. Die Einfahrt zählt als Anschluss |
+| Fehlende Belege: Straße, die an einer Einfahrt endet statt beginnt. Abstellfläche mit Zufahrt. Großer Parkplatz in anderer Form als 150 × 70 m. Mauerende an Land von beiden Seiten. `einfahrt-umwidmen` ohne Vorschaubild | nicht aufgenommen |
+| Schilder überlappen Meldeleiste und Nachbarn, Auffüllung in der Vorschau beige statt grau | Mangel im Aussehen, wie in der ersten Runde |
+
+## 4. Leons vier Szenen und fünf Situationen
+
+**Vier Szenen** (`leon1` bis `leon4`): im Kern nachgerechnet, 0 Fehler. In beiden Durchgängen bestanden, `leon4` mit kleineren Mängeln (Stufe in der Uferlinie neben der Schüttung, gezackter Rand hinter der Auffüllung). `leon1` prüft nicht, ob eine nur leicht schräge Straße an die richtige anschließt.
+
+**Fünf Situationen:**
+
+| Situation | Szenen | Letztes Urteil |
+|---|---|---|
+| Straße neben einer Kreuzung abreißen | `abriss-neben`, `abriss-zwischen`, `abriss-arm`, `abriss-einmuendung` | bestanden, `abriss-neben` mit kleineren Mängeln |
+| Eine Kreuzung abreißen | `abriss-kreuzung` | bestanden |
+| Straße an einen Parkplatz | `parkplatz-einfahrt`, `parkplatz-strasse`, `parkplatz-schraeg` | bestanden, schräg mit kleineren Mängeln |
+| Straße an eine Lagergasse | `lagergasse`, `lagergasse-schraeg` | bestanden, schräg mit kleineren Mängeln |
+| Vier Straßen auf engem Raum | `vier-strassen` | **nicht bestanden** |
+
+## 5. Für Leon
+
+- **Spitze Winkel an Kreuzungen.** Soll das Labor Arme ablehnen, die im spitzen Winkel dicht an einer anderen Kreuzung einmünden, oder die leere Fläche als Sperrfläche markieren? Ohne Entscheidung bleibt `vier-strassen`, wie es ist.
+- **Eckradius an der Einbahn.** 12 m, weil ein Sattelzug dort nicht ausholen kann. Die schmalste Straße hat damit die größte Kreuzung.
+- **Einfahrt mit Straße.** Wegnehmen ist abgelehnt. Die Alternative wäre, die Straße mit abzureißen.
+- **Steinschüttung an Mauerenden im Wasser.** Sie ragt über die Kaikante. Der Strand selbst wird nicht mehr angeschnitten.
+
+# Erste Runde (Auftrag A)
+
+Unverändert übernommen. Zahlen und Urteile gelten für den Stand von Auftrag A.
+
+Stand 2026-12-30. Geprüft nach `docs/BAUEN.md`, Abschnitt 8. Die Urteile stehen hier so, wie sie gefallen sind, auch die schlechten.
 
 **Kurz:** Die Prüfung im Kern hat 0 Abweichungen. Die Bilder haben in vier Durchgängen acht fremde Abnehmer beurteilt. Im letzten Urteil zu jeder Szene besteht jede echte Szene, die meisten mit kleineren Mängeln. Die beiden absichtlich falschen Szenen wurden in jedem Durchgang gefunden. Drei Szenen (`mitte`, `auswahl`, `echte-maus`) haben sich nach ihrem letzten Urteil noch in Kleinigkeiten geändert, das habe nur ich geprüft. Offen für Leon bleibt eine Frage zu Regel 1, siehe unten „Für Leon“.
 
