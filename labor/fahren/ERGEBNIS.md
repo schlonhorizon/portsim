@@ -1,5 +1,7 @@
 # Auftrag B · Fahrversuch: freie Fläche · 2026-12-30
 
+**Nachtrag aus Auftrag H:** Neue Wege nach einem Umbau, Speicher und Windows gegen Linux sind inzwischen gelöst oder geprüft, siehe [Ergebnis](umbau/ERGEBNIS.md).
+
 **Mängel**
 
 - **Neue Wege sind teuer.** Eine Suche dauert 13 bis 14 ms. Die gute Rechenzeit gilt nur mit vorgerechneten Wegen. Das Vorrechnen dauert für die normale Fläche rund 150 s auf 8 Threads und wäre nach jedem Umbau neu nötig. Ohne Vorrat war bei 500 Fahrzeugen die erste Spielstunde nach über 8 Minuten nicht fertig. Bei Faktor 30 dürfte sie 4 Minuten dauern.

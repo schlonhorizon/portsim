@@ -69,6 +69,14 @@ internal sealed class Pruefer
         if (Meldungen.Count < 12) Meldungen.Add($"Takt {_w.Takt}: {was}");
     }
 
+    /// <summary>Der Abschleppwagen stellt es auf seinen Stammplatz. Von dort kann es noch im selben Takt losfahren.</summary>
+    private bool AmStammplatz(Fahrzeug f)
+    {
+        if (f.Heim < 0) return false;
+        var heim = _w.Flaeche.Platz(f.Heim).Lage(f.Art);
+        return Math.Abs(f.Lage.X - heim.X) < 1000 && Math.Abs(f.Lage.Y - heim.Y) < 1000;
+    }
+
     private static string Kurz(Fahrzeug f) => $"{f.Art.Name} {f.Nummer} ({f.Phase}{(f.Faehrt ? ", fährt" : "")}) bei {f.Lage.X / 1000}/{f.Lage.Y / 1000}";
 
     public void Takt()
@@ -92,7 +100,7 @@ internal sealed class Pruefer
             if (b.Bewegt) Setze(f, b);
             if (b.Neu)
             {
-                if (_w.Takt > 1 && !Draussen(f.Lage) && !(geschleppt && f.Ort == f.Heim)) Melde(ref Aufgetaucht, "taucht auf: " + Kurz(f));
+                if (_w.Takt > 1 && !Draussen(f.Lage) && !(geschleppt && AmStammplatz(f))) Melde(ref Aufgetaucht, "taucht auf: " + Kurz(f));
             }
             else if (b.Bewegt)
             {

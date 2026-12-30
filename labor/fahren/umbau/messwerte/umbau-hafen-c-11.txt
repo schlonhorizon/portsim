@@ -1,0 +1,9 @@
+== hafen-c, 60 Fahrzeuge (Reach Stacker 0, am Kran 20, Lkw 40), Startwert 11: 4.6 Stunden Spielzeit in 118 s
+   auf der Fläche 54, unterwegs 24.5, davon in Bewegung 21.6. Umschläge je Stunde 390, Fahrten je Stunde 917
+   Zusammenstöße 0, mit Hindernis 0, Sprünge 0, zu schnell 0, aufgetaucht 0, verschwunden 0, geprüfte Lagen 729,182
+   längster Stillstand: unterwegs 1.6 min, wartend 6.6 min (Autonomes Fahrzeug 13 WillZumKran auf Kran Grund 1), über 30 min 0. Vom Hof ohne Platz 10, abgeschleppt vor Abriss 0, zugebaut 0
+   100 Umbauten (0-mal passte nichts): Eigenlager abreißen 22, Eigenlager setzen 22, Hindernis abreißen 22, Hindernis setzen 23, Parkplatz abreißen 6, Parkplatz setzen 5
+   Wege wieder da: Mitte 652 ms, 95 % 1782 ms, längste 2258 ms. Baubefehl: Mitte 0.2 ms, längster 2.3 ms. Takt der Übernahme: Mitte 0.4 ms, 95 % 5.3 ms, längster 11.2 ms
+   Kürzere Wege übernommen 19-mal, sonst kam vorher der nächste Umbau. Rechnung dafür: längste 6671 ms. Auf Rechnungen gewartet insgesamt 93 s
+   Spielzeit bis neue Mauern stehen: Mitte 0 s, 95 % 67 s, längste 133 s. Bis ein Bauwerk vor dem Abriss leer ist: Mitte 1 s, 95 % 78 s, längste 104 s
+   Prüfsumme e0239f7a49006a26

@@ -1,0 +1,9 @@
+== eng, 20 Fahrzeuge (Reach Stacker 3, am Kran 6, Lkw 11), Startwert 11: 7.3 Stunden Spielzeit in 51 s
+   auf der Fläche 16, unterwegs 1.7, davon in Bewegung 1.6. Umschläge je Stunde 25, Fahrten je Stunde 115
+   Zusammenstöße 0, mit Hindernis 0, Sprünge 0, zu schnell 0, aufgetaucht 0, verschwunden 0, geprüfte Lagen 86,143
+   längster Stillstand: unterwegs 1.0 min, wartend 83.1 min (Lkw 29 WillInsLager auf Stellplatz Grund 3), über 30 min 38. Vom Hof ohne Platz 47, abgeschleppt vor Abriss 11, zugebaut 0
+   100 Umbauten (0-mal passte nichts): Hindernis abreißen 16, Hindernis setzen 16, Lager abreißen 34, Lager setzen 32, Parkplatz abreißen 1, Parkplatz setzen 1
+   Wege wieder da: Mitte 359 ms, 95 % 871 ms, längste 1442 ms. Baubefehl: Mitte 0.1 ms, längster 1.7 ms. Takt der Übernahme: Mitte 0.3 ms, 95 % 2.6 ms, längster 7.0 ms
+   Kürzere Wege übernommen 19-mal, sonst kam vorher der nächste Umbau. Rechnung dafür: längste 967 ms. Auf Rechnungen gewartet insgesamt 43 s
+   Spielzeit bis neue Mauern stehen: Mitte 0 s, 95 % 39 s, längste 52 s. Bis ein Bauwerk vor dem Abriss leer ist: Mitte 9 s, 95 % 1222 s, längste 1229 s
+   Prüfsumme 53acee5c8fe1c3ab

@@ -1,0 +1,9 @@
+== hafen-a, 14 Fahrzeuge (Reach Stacker 4, am Kran 3, Lkw 7), Startwert 12: 5.4 Stunden Spielzeit in 45 s
+   auf der Fläche 12, unterwegs 1.3, davon in Bewegung 1.3. Umschläge je Stunde 17, Fahrten je Stunde 86
+   Zusammenstöße 0, mit Hindernis 0, Sprünge 0, zu schnell 0, aufgetaucht 0, verschwunden 0, geprüfte Lagen 51,228
+   längster Stillstand: unterwegs 1.4 min, wartend 69.2 min (Lkw 30 WillInsLager auf Ausfahrt Grund 1), über 30 min 12. Vom Hof ohne Platz 25, abgeschleppt vor Abriss 1, zugebaut 1
+   100 Umbauten (7-mal passte nichts): Hindernis abreißen 29, Hindernis setzen 29, Lager abreißen 9, Lager setzen 8, Parkplatz abreißen 12, Parkplatz setzen 13
+   Wege wieder da: Mitte 330 ms, 95 % 782 ms, längste 1276 ms. Baubefehl: Mitte 0.1 ms, längster 1.7 ms. Takt der Übernahme: Mitte 0.2 ms, 95 % 1.1 ms, längster 1.8 ms
+   Kürzere Wege übernommen 16-mal, sonst kam vorher der nächste Umbau. Rechnung dafür: längste 1135 ms. Auf Rechnungen gewartet insgesamt 43 s
+   Spielzeit bis neue Mauern stehen: Mitte 0 s, 95 % 37 s, längste 60 s. Bis ein Bauwerk vor dem Abriss leer ist: Mitte 1 s, 95 % 243 s, längste 1206 s
+   Prüfsumme aa3e3c6a3043f226

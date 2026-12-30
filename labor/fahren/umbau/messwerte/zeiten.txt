@@ -1,0 +1,73 @@
+[Rechnerlast vorher 24 %]
+eng: alles neu 1387 ms, nachgebessert nach 2245 ms, 1100 Strecken, nachgesehen 1556, eigener Weg 623
+eng: 40 Umbauten, 8 Kerne. Fläche und Netz zusammen: Mitte 191 ms, 95 % 542 ms, längste 794 ms (nur Fläche: Mitte 3, längste 16) Nachbessern: Mitte 339, längstes 671 ms. Längste 35: Parkplatz setzen, gerechnet 363, unmöglich 36, übernommen 480, nachgesehen 366, gebessert 158
+[Rechnerlast vorher 43 %]
+hafen-a: alles neu 1609 ms, nachgebessert nach 2268 ms, 941 Strecken, nachgesehen 1984, eigener Weg 206
+hafen-a: 40 Umbauten, 8 Kerne. Fläche und Netz zusammen: Mitte 176 ms, 95 % 335 ms, längste 418 ms (nur Fläche: Mitte 2, längste 19) Nachbessern: Mitte 209, längstes 547 ms. Längste 15: Lager setzen, gerechnet 402, unmöglich 52, übernommen 373, nachgesehen 532, gebessert 50
+[Rechnerlast vorher 25 %]
+hafen-b: alles neu 959 ms, nachgebessert nach 5960 ms, 1150 Strecken, nachgesehen 10690, eigener Weg 2672
+hafen-b: 40 Umbauten, 8 Kerne. Fläche und Netz zusammen: Mitte 262 ms, 95 % 471 ms, längste 743 ms (nur Fläche: Mitte 6, längste 26) Nachbessern: Mitte 1646, längstes 3394 ms. Längste 13: Eigenlager setzen, gerechnet 445, unmöglich 201, übernommen 575, nachgesehen 4962, gebessert 409
+[Rechnerlast vorher 23 %]
+hafen-c: alles neu 6274 ms, nachgebessert nach 9622 ms, 9376 Strecken, nachgesehen 13346, eigener Weg 4092
+hafen-c: 40 Umbauten, 8 Kerne. Fläche und Netz zusammen: Mitte 587 ms, 95 % 1255 ms, längste 1333 ms (nur Fläche: Mitte 8, längste 20) Nachbessern: Mitte 520, längstes 1597 ms. Längste 0: Parkplatz setzen, gerechnet 302, unmöglich 100, übernommen 9376, nachgesehen 1106, gebessert 476
+[Rechnerlast vorher 35 %]
+normal: alles neu 3906 ms, nachgebessert nach 16961 ms, 6416 Strecken, nachgesehen 21069, eigener Weg 7148
+normal: 40 Umbauten, 8 Kerne. Fläche und Netz zusammen: Mitte 800 ms, 95 % 1648 ms, längste 2232 ms (nur Fläche: Mitte 5, längste 38) Nachbessern: Mitte 1325, längstes 4170 ms. Längste 24: Lager setzen, gerechnet 1724, unmöglich 118, übernommen 2244, nachgesehen 4328, gebessert 975
+  normal: 120 MB
+  eng: 18 MB
+  hafen-a: 17 MB
+  hafen-b: 85 MB
+  hafen-c: 188 MB
+Fünf Testflächen zusammen 430 MB, davon Werkbänke für die Suche 73 MB. Ganzes Programm 472 MB
+Spielstunde 1: 500 Fahrzeuge, 138 unterwegs. Von 1000 ms bei Faktor 30: Mittel 117 ms (11.7 % eines Kerns), Mitte 110 ms, schlechteste Sekunde 247 ms
+Spielstunde 2: 500 Fahrzeuge, 115 unterwegs. Von 1000 ms bei Faktor 30: Mittel 107 ms (10.7 % eines Kerns), Mitte 106 ms, schlechteste Sekunde 200 ms
+Spielstunde 3: 499 Fahrzeuge, 108 unterwegs. Von 1000 ms bei Faktor 30: Mittel 115 ms (11.5 % eines Kerns), Mitte 113 ms, schlechteste Sekunde 242 ms
+  fünfmal Fläche normal: Speicher 523 MB
+normal, ohne Umbau: 60 s in Echtzeit, 500 Fahrzeuge. Ein Takt aller fünf Flächen: Mitte 0.3 ms, 99 % 14.5 ms, 99,9 % 30.9 ms, längster 42.6 ms, über 50 ms 0
+  davon selbst gerechnet: Mitte 0.3 ms, 99 % 12.2 ms, längster 20.7 ms, im Mittel 10.7 % eines Kerns. Der Rest ist fremde Last auf dem Rechner.
+normal, mit Umbauten: 60 s in Echtzeit, 500 Fahrzeuge. Ein Takt aller fünf Flächen: Mitte 0.3 ms, 99 % 17.6 ms, 99,9 % 199.6 ms, längster 1216.4 ms, über 50 ms 8
+  davon selbst gerechnet: Mitte 0.2 ms, 99 % 11.7 ms, längster 25.3 ms, im Mittel 9.8 % eines Kerns. Der Rest ist fremde Last auf dem Rechner.
+  9 Umbauten, auf Wege gewartet 0 ms, Wege wieder da: Mitte 1069 ms, längste 1690 ms, große Speicherreinigungen 1
+hafen-c, ohne Umbau: 60 s in Echtzeit, 500 Fahrzeuge. Ein Takt aller fünf Flächen: Mitte 0.4 ms, 99 % 15.8 ms, 99,9 % 349.5 ms, längster 840.8 ms, über 50 ms 7
+  davon selbst gerechnet: Mitte 0.3 ms, 99 % 13.5 ms, längster 66.1 ms, im Mittel 12.9 % eines Kerns. Der Rest ist fremde Last auf dem Rechner.
+hafen-c, mit Umbauten: 60 s in Echtzeit, 500 Fahrzeuge. Ein Takt aller fünf Flächen: Mitte 0.3 ms, 99 % 22.0 ms, 99,9 % 58.9 ms, längster 230.0 ms, über 50 ms 4
+  davon selbst gerechnet: Mitte 0.3 ms, 99 % 13.2 ms, längster 149.7 ms, im Mittel 11.7 % eines Kerns. Der Rest ist fremde Last auf dem Rechner.
+  11 Umbauten, auf Wege gewartet 0 ms, Wege wieder da: Mitte 564 ms, längste 1981 ms, große Speicherreinigungen 1
+normal, zusammengesetzt gegen Wege aus Auftrag B: 22376 Paare, nur zusammengesetzt 20, nur einzeln 0
+  Länge im Ganzen +7.3 %, je Paar Mitte +2.7 %, 95 % +56.0 %, über 10 % länger 24.3 %
+  zusammengesetzt: je Weg 311 m, 11.0 Kurven, 3.14 Knicke unter 12 Grad, 4.68 Schlenker, gedreht 439 Grad, rückwärts 0.6 m
+  einzeln:         je Weg 290 m, 13.5 Kurven, 4.80 Knicke unter 12 Grad, 6.28 Schlenker, gedreht 466 Grad, rückwärts 0.7 m
+  Größter Versatz am Ende eines Wegstücks 261 mm
+eng, zusammengesetzt gegen Wege aus Auftrag B: 1506 Paare, nur zusammengesetzt 23, nur einzeln 0
+  Länge im Ganzen -1.7 %, je Paar Mitte +0.6 %, 95 % +22.4 %, über 10 % länger 13.1 %
+  zusammengesetzt: je Weg 199 m, 8.7 Kurven, 1.98 Knicke unter 12 Grad, 3.04 Schlenker, gedreht 401 Grad, rückwärts 1.5 m
+  einzeln:         je Weg 202 m, 9.9 Kurven, 2.67 Knicke unter 12 Grad, 3.58 Schlenker, gedreht 416 Grad, rückwärts 1.5 m
+  Größter Versatz am Ende eines Wegstücks 96 mm
+hafen-a, zusammengesetzt gegen einzeln gesucht: 1895 Paare, nur zusammengesetzt 109, nur einzeln 0
+  Länge im Ganzen +4.3 %, je Paar Mitte +1.6 %, 95 % +25.3 %, über 10 % länger 19.3 %
+  zusammengesetzt: je Weg 247 m, 10.3 Kurven, 2.87 Knicke unter 12 Grad, 4.49 Schlenker, gedreht 423 Grad, rückwärts 0.7 m
+  einzeln:         je Weg 237 m, 9.0 Kurven, 2.39 Knicke unter 12 Grad, 3.41 Schlenker, gedreht 393 Grad, rückwärts 1.1 m
+  Größter Versatz am Ende eines Wegstücks 133 mm
+hafen-b, zusammengesetzt gegen einzeln gesucht: 6936 Paare, nur zusammengesetzt 4044, nur einzeln 0
+  Länge im Ganzen +1.8 %, je Paar Mitte +0.0 %, 95 % +14.4 %, über 10 % länger 6.6 %
+  zusammengesetzt: je Weg 389 m, 8.0 Kurven, 2.41 Knicke unter 12 Grad, 3.56 Schlenker, gedreht 333 Grad, rückwärts 0.0 m
+  einzeln:         je Weg 382 m, 9.1 Kurven, 3.36 Knicke unter 12 Grad, 4.31 Schlenker, gedreht 324 Grad, rückwärts 0.0 m
+  Größter Versatz am Ende eines Wegstücks 254 mm
+hafen-c, zusammengesetzt gegen einzeln gesucht: 15554 Paare, nur zusammengesetzt 364, nur einzeln 0
+  Länge im Ganzen -1.3 %, je Paar Mitte +0.0 %, 95 % +2.4 %, über 10 % länger 4.1 %
+  zusammengesetzt: je Weg 370 m, 8.7 Kurven, 1.71 Knicke unter 12 Grad, 3.36 Schlenker, gedreht 371 Grad, rückwärts 22.2 m
+  einzeln:         je Weg 374 m, 9.4 Kurven, 1.50 Knicke unter 12 Grad, 3.65 Schlenker, gedreht 393 Grad, rückwärts 33.9 m
+  Größter Versatz am Ende eines Wegstücks 510 mm
+
+Verfahren 2, jeder Weg einzeln:
+eng Verfahren 2: alles neu 1892 ms, nachgebessert nach 1892 ms, 1730 Strecken, nachgesehen 0, eigener Weg 0
+eng: 12 Umbauten, 8 Kerne. Fläche und Netz zusammen: Mitte 454 ms, 95 % 709 ms, längste 709 ms (nur Fläche: Mitte 4, längste 20) Nachbessern: Mitte 0, längstes 0 ms. Längste 7: Lager abreißen, gerechnet 690, unmöglich 17, übernommen 160, nachgesehen 0, gebessert 0
+hafen-a Verfahren 2: alles neu 5179 ms, nachgebessert nach 5180 ms, 2063 Strecken, nachgesehen 0, eigener Weg 0
+hafen-a: 12 Umbauten, 8 Kerne. Fläche und Netz zusammen: Mitte 601 ms, 95 % 1027 ms, längste 1027 ms (nur Fläche: Mitte 6, längste 21) Nachbessern: Mitte 0, längstes 0 ms. Längste 6: Lager setzen, gerechnet 265, unmöglich 2, übernommen 886, nachgesehen 0, gebessert 0
+hafen-b Verfahren 2: alles neu 9180 ms, nachgebessert nach 9181 ms, 10762 Strecken, nachgesehen 0, eigener Weg 0
+hafen-b: 12 Umbauten, 8 Kerne. Fläche und Netz zusammen: Mitte 1798 ms, 95 % 3458 ms, längste 3458 ms (nur Fläche: Mitte 6, längste 8) Nachbessern: Mitte 0, längstes 0 ms. Längste 1: Eigenlager abreißen, gerechnet 7343, unmöglich 2289, übernommen 1329, nachgesehen 0, gebessert 0
+hafen-c Verfahren 2: alles neu 5394 ms, nachgebessert nach 5394 ms, 8812 Strecken, nachgesehen 0, eigener Weg 0
+hafen-c: 12 Umbauten, 8 Kerne. Fläche und Netz zusammen: Mitte 643 ms, 95 % 978 ms, längste 978 ms (nur Fläche: Mitte 9, längste 20) Nachbessern: Mitte 0, längstes 0 ms. Längste 9: Eigenlager setzen, gerechnet 302, unmöglich 63, übernommen 8142, nachgesehen 0, gebessert 0
+normal Verfahren 2: alles neu 20508 ms, nachgebessert nach 20509 ms, 22278 Strecken, nachgesehen 0, eigener Weg 0
+normal: 6 Umbauten, 8 Kerne. Fläche und Netz zusammen: Mitte 5716 ms, 95 % 8980 ms, längste 8980 ms (nur Fläche: Mitte 14, längste 31) Nachbessern: Mitte 0, längstes 0 ms. Längste 4: Lager setzen, gerechnet 9133, unmöglich 0, übernommen 8153, nachgesehen 0, gebessert 0
+ENDE
