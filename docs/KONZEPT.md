@@ -426,7 +426,7 @@ Leons Fragen zu den Abläufen in echten Häfen sind in [R19](research/R19-fuhrpa
 
 - **An den Abläufen für Modelle wird jetzt schon gearbeitet,** mit ChatGPT und Antigravity. Bestellt wird mit einem Satz, der Agent sucht Vorbilder und Maße selbst.
 - **Fahrzeuge und Schiffe dürfen getrennte Abläufe haben.**
-- **Bekannte Schiffe nach echtem Vorbild,** gefahren von einer erfundenen Reederei, die man halbwegs wiedererkennt, samt passenden Containern. Kleine Reedereien dürfen ganz erfunden sein.
+- **Bekannte Schiffe nach echtem Vorbild,** gefahren von einer Reederei mit dem Farbschema des Vorbilds und leicht veräppeltem Namen, samt passenden Containern (entschieden). Kleine Reedereien dürfen ganz erfunden sein.
 
 Einzelheiten stehen in [MODELLE.md](MODELLE.md).
 

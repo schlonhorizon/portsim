@@ -111,7 +111,7 @@ Es ist eine Probe, noch keine Festlegung auf einen Stil.
 
 ## G Reedereien
 
-Die Bestellung steht vollständig im Startbefehl, den Leon bekommt. Rollen und Farben kommen aus R16, Abschnitt 9. Leon wählt aus, erst danach kommt etwas ins Repo.
+Die Bestellung steht vollständig im Startbefehl, den Leon bekommt. Große Reedereien behalten das Farbschema des Vorbilds und bekommen einen veräppelten Namen (Leon, 2026-12-30, [MODELLE.md](MODELLE.md), Abschnitt 1). Die Farben stehen in R16, Abschnitt 5. Leon wählt aus, erst danach kommt etwas ins Repo.
 
 ## Hinweis zur Auswertung
 

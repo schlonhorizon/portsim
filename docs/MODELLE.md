@@ -9,6 +9,9 @@
 - **Fahrzeuge und Geräte** werden nach Typ bestellt, auch viele auf einmal: diese Containerbrücke, diese Zugmaschine, dieser Lkw. Sie dürfen einen eigenen Ablauf haben.
 - **Schiffe** werden nach echtem Vorbild bestellt, zum Beispiel „Evergreen A-Klasse“. Dazu entsteht eine erfundene Reederei, die man halbwegs wiedererkennt. Danach folgen ihre übrigen Schiffe.
 - **Containerfarben** gehören zur selben Reederei.
+- **Große Reedereien folgen echten Vorbildern** (entschieden 2026-12-30): Evergreen, ONE, MSC, Hapag-Lloyd und weitere, die man oft auf Containern sieht. **Das Farbschema bleibt gleich, der Name wird leicht veräppelt.** Beispiele von Leon: ONE wird zu „Two“, MSC zu einer anderen Abkürzung mit drei Buchstaben, bei Evergreen vielleicht „Nevergreen“, falls das nicht zu nah dran ist.
+- **Der Grund:** Schiffsbegeisterte sollen Schiffe und Container wiedererkennen und sich darüber freuen.
+- **Dazu gibt es Container ohne Aufdruck** und von reinen Fantasiefirmen.
 - **Wiedererkennen zählt vor allem bei den bekannten Großen,** also Containerriesen und Kreuzfahrtschiffen. Kleine Reedereien dürfen ganz erfunden sein, Flussschiffe entstehen nach einem beliebigen Vorbild.
 
 ## 2. Drei getrennte Teile
@@ -19,7 +22,7 @@
 | **Modell** | die Form, ohne Firma | ein Schiff kann für mehrere Reedereien fahren |
 | **Firma** | Name, Zeichen, Farben für Schiff und Container | lässt sich austauschen, falls ein Name Ärger macht |
 
-**Vorbild und Erfindung:** Die Form folgt echten Maßen. Name, Zeichen und Schriftzug sind neu erfunden. Die Grundfarbe darf an das Vorbild erinnern. So bleibt die große grüne Reederei erkennbar, und zwei der drei Merkmale sind trotzdem anders, wie es [R16](research/R16-schiffe-und-reedereien.md), Abschnitt 9, vorschlägt. Vor einer Veröffentlichung prüft das jemand mit Fachkenntnis.
+**Vorbild und Erfindung:** Die Form folgt echten Maßen, die Farben folgen der echten Reederei, der Name spielt auf sie an (Leon, Abschnitt 1). 💬 Vorschlag dazu: Zeichen und Schriftzug sind immer eigene Entwürfe, und der Name spielt mit der Bedeutung, statt nur Buchstaben zu tauschen. Damit weicht PORTSIM bewusst von den vorsichtigeren Regeln 1 und 2 in [R16](research/R16-schiffe-und-reedereien.md), Abschnitt 9, ab. **Vor einer Veröffentlichung muss das rechtlich geprüft werden.** Weil jede Firma eine eigene Datei ist, lassen sich Name und Farben dann noch tauschen, ohne ein Modell anzufassen.
 
 ## 3. Der Ablauf
 
