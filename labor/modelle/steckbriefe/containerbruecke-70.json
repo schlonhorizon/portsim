@@ -1,0 +1,190 @@
+{
+ "id": "containerbruecke-70",
+ "art": "geraet",
+ "vorbild": "Containerbrücke mit 70 m Auslage, eigene Zusammenstellung nach Fotos aus Hamburg und Bremerhaven",
+ "masse": {
+  "laenge": {
+   "wert": 128.122,
+   "einheit": "m",
+   "art": "abgeleitet",
+   "quelle": "docs/research/R23, Abschnitt 4: Rückausleger 22 m, Spur 30 m, Auslage 70 m, dazu Bühnen an beiden Enden"
+  },
+  "breite": {
+   "wert": 27.0,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R23, Abschnitt 4: Breite am Kai, Puffer bis Puffer"
+  },
+  "hoehe": {
+   "wert": 85.0,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R23, Abschnitt 4: Gesamthöhe mit flachem Ausleger"
+  },
+  "hoehe_hochgeklappt": {
+   "wert": 130.0,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R23, Abschnitt 4"
+  },
+  "auslage": {
+   "wert": 70.0,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R23, Abschnitt 4"
+  },
+  "containerreihen": {
+   "wert": 24,
+   "einheit": "Stück",
+   "art": "belegt",
+   "quelle": "docs/research/R23, Abschnitt 4"
+  },
+  "hoehe_unter_greifrahmen": {
+   "wert": 52.0,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R23, Abschnitt 4"
+  },
+  "spurweite": {
+   "wert": 30.0,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R23, Abschnitt 4"
+  },
+  "rueckausleger": {
+   "wert": 22.0,
+   "einheit": "m",
+   "art": "belegt",
+   "quelle": "docs/research/R23, Abschnitt 4"
+  },
+  "katzschiene": {
+   "wert": 55.7,
+   "einheit": "m",
+   "art": "abgeleitet",
+   "quelle": "Höhe unter dem Greifrahmen plus Seilflasche und Katze"
+  },
+  "klappwinkel": {
+   "wert": 85.9,
+   "einheit": "Grad",
+   "art": "abgeleitet",
+   "quelle": "ergibt sich aus der Gesamthöhe mit hochgeklapptem Ausleger"
+  },
+  "tragkraft": {
+   "wert": 65.0,
+   "einheit": "t",
+   "art": "geschaetzt",
+   "quelle": "übliche Größenordnung der Klasse"
+  }
+ },
+ "silhouette": [
+  "Ein breiter Kasten, die Katze hängt darunter",
+  "Wuchtige Beine mit V-Streben auf dem Portal",
+  "Großes Maschinenhaus weit hinten",
+  "Acht große Räder je Ecke",
+  "Rot-weiße Auslegerspitze"
+ ],
+ "bauteile": [
+  {
+   "name": "Gestell",
+   "beschreibung": "Fahrwerke, Beine, Portal, fester Träger, Bock, Maschinenhaus, Treppe, Kabeltrommel",
+   "beweglich": "fährt auf der Kaischiene",
+   "grenzen": "entlang der Schiene",
+   "knoten": [
+    "gestell"
+   ]
+  },
+  {
+   "name": "Ausleger",
+   "beschreibung": "klappbarer Träger über dem Wasser",
+   "beweglich": "dreht um das Gelenk über der wasserseitigen Schiene",
+   "grenzen": "0 bis 85.9 Grad",
+   "knoten": [
+    "ausleger"
+   ]
+  },
+  {
+   "name": "Klappstreben",
+   "beschreibung": "je zwei Glieder mit Bolzen am Bock, am Knick und auf dem Ausleger. Der Knick fällt beim Klappen zwischen Bock und Ausleger",
+   "beweglich": "drehen oben und am Knick",
+   "grenzen": "folgen dem Ausleger, Winkel aus den beiden Gliedlängen",
+   "knoten": [
+    "strebe_innen_oben",
+    "strebe_innen_unten",
+    "strebe_aussen_oben",
+    "strebe_aussen_unten"
+   ]
+  },
+  {
+   "name": "Seile",
+   "beschreibung": "Klappseile vom Maschinenhaus über den Bock zum Ausleger, Hubseile von der Katze zum Greifrahmen. In der Datei in Ruhelage, im Programm zwischen den Rollen gespannt",
+   "beweglich": "Länge folgt den Rollen",
+   "grenzen": "keine",
+   "knoten": [
+    "klappseile",
+    "hubseile"
+   ]
+  },
+  {
+   "name": "Katze",
+   "beschreibung": "Laufkatze mit Fahrerkabine",
+   "beweglich": "fährt auf den Katzschienen",
+   "grenzen": "vom Rückausleger bis zur Auslegerspitze",
+   "knoten": [
+    "katze"
+   ]
+  },
+  {
+   "name": "Greifrahmen",
+   "beschreibung": "40 Fuß, mit Seilflasche und Eckklappen",
+   "beweglich": "hebt und senkt",
+   "grenzen": "0 bis 52 m Unterkante",
+   "knoten": [
+    "greifrahmen"
+   ]
+  }
+ ],
+ "pflichtpunkte": [
+  "ladepunkt",
+  "fahrersitz",
+  "kabelfuehrung",
+  "lampe_vorn_links",
+  "lampe_vorn_rechts",
+  "lampe_portal_links",
+  "lampe_portal_rechts",
+  "hindernisfeuer"
+ ],
+ "farben": "Stahlbau in Firmenfarbe 1 (Blau als Beispiel), Häuser in Firmenfarbe 2, Geländer gelb, Schriftzug „OSTKAI“ auf eigener Ebene",
+ "varianten": [
+  "Greifrahmen 20 Fuß",
+  "Betreiber und Nummer",
+  "Schienenbreite 30 m ist für alle Größen gleich"
+ ],
+ "ansichten": [
+  {
+   "blick": "schraeg",
+   "link": "https://commons.wikimedia.org/wiki/File:Container-Terminal_Bremerhaven_02.jpg"
+  },
+  {
+   "blick": "seite",
+   "link": "https://commons.wikimedia.org/wiki/File:Containerbrücken.jpg"
+  },
+  {
+   "blick": "ueberblick",
+   "link": "https://commons.wikimedia.org/wiki/Category:Container_cranes"
+  },
+  {
+   "blick": "hochgeklappt",
+   "link": "https://www.liftech.net/wp-content/uploads/2022/10/Ports-22_Paper_Liftech_Lee_Balance-Crane_Final_Web.pdf"
+  },
+  {
+   "blick": "einkasten",
+   "link": "https://www.konecranes.com/system/files/2024-04/7593_sts_monobox_technical_doc_v2.pdf"
+  }
+ ],
+ "fehlt": [
+  "Zeichnung eines bestimmten Krans",
+  "Genaue Gliedlängen der Klappstreben, sie sind aus der Geometrie gerechnet",
+  "Windfang und Sturmverriegelung"
+ ],
+ "hinweis": "Von vorn heißt: vom Wasser aus. Der Ausleger zeigt in der Datei nach -X. Gebaut von Claude Opus 5.6 mit eigenem C#-Baukasten in Godot, keine fremden Modelle."
+}
