@@ -1,0 +1,248 @@
+{
+  "id": "tankwagen",
+  "art": "fahrzeug",
+  "vorbild": "Volvo FH 13 4×2 Sattelzugmaschine (FH 42T 3A) + Schwarzmüller 3-Achs Aluminium Tanksattelanhänger (Prod.-Nr. 521956, 40.000 l)",
+  "masse": {
+    "laenge_zugmaschine": {
+      "wert": 6.08,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Overall chassis length A = 6.080 mm bei Radstand 3.700 mm)"
+    },
+    "radstand_zugmaschine": {
+      "wert": 3.7,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Wheelbase = 3.700 mm; alternativ 3.500 mm)"
+    },
+    "vorderueberhang_zugmaschine": {
+      "wert": 1.365,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Front overhang = 1.365 mm)"
+    },
+    "hinterueberhang_zugmaschine": {
+      "wert": 1.015,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Rear overhang N = 825 bis 1.015 mm, bei 6.080 mm Gesamtlänge = 1.015 mm)"
+    },
+    "breite_zugmaschine": {
+      "wert": 2.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Cab width = 2.500 mm)"
+    },
+    "hoehe_zugmaschine": {
+      "wert": 3.505,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Cab height Sleeper = 3.505 mm)"
+    },
+    "sattelplatte_vorlauf_hinterachse": {
+      "wert": 0.375,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Fifth wheel position F = 375 mm vor Hinterachsmitte)"
+    },
+    "wendekreis_zugmaschine_aussen": {
+      "wert": 14.7,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Turning circle wall-to-wall = 14.700 mm, kerb-to-kerb = 13.400 mm bei Radstand 3.700 mm)"
+    },
+    "gewicht_zugmaschine": {
+      "wert": 6.795,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Kerb weight = 6.795 kg bei Radstand 3.700 mm)"
+    },
+    "laenge_auflieger": {
+      "wert": 11.135,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://schwarzmueller.com/wp-content/uploads/2024/09/521956_3-Achs-Tanksattel.pdf (S. 1: Maße Gesamtlänge ca. 11.135 mm)"
+    },
+    "breite": {
+      "wert": 2.55,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://schwarzmueller.com/wp-content/uploads/2024/09/521956_3-Achs-Tanksattel.pdf (S. 1: Maße Gesamtbreite ca. 2.550 mm)"
+    },
+    "hoehe": {
+      "wert": 3.519,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://schwarzmueller.com/wp-content/uploads/2024/09/521956_3-Achs-Tanksattel.pdf (S. 1: Maße Gesamthöhe ca. 3.519 mm)"
+    },
+    "laenge": {
+      "wert": 14.1,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Abgeleitet aus Zugmaschinen-Vorderachse bis Sattelplatte (1,365 + 3,700 − 0,375 = 4,69 m) plus Auflieger-Länge (11,135 m) abzüglich ca. 1,70 m Auflieger-Vorbau vor dem Königszapfen (EU-Standard-Vorbau ca. 1,60–1,80 m für 2,04 m Durchschwenkradius) = ca. 14,1 m Gesamtzuglänge (deutlich unter der EU-Höchstgrenze von 16,50 m)"
+    },
+    "tankvolumen_brutto": {
+      "wert": 40.0,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://schwarzmueller.com/wp-content/uploads/2024/09/521956_3-Achs-Tanksattel.pdf (S. 1: Brutto-Füllmenge ca. 40.000 l, aufgeteilt in 5 Kammern: 8.350 / 11.550 / 4.450 / 7.300 / 8.350 l)"
+    },
+    "gewicht_auflieger": {
+      "wert": 6.3,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://schwarzmueller.com/wp-content/uploads/2024/09/521956_3-Achs-Tanksattel.pdf (S. 1: Leergewicht ca. 6,3 t)"
+    },
+    "gesamtgewicht_zug_max": {
+      "wert": 40.0,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 1: Plated GCW = 40.000 kg, Design GCW = 44.000 kg)"
+    },
+    "nutzlast_zug_40t": {
+      "wert": 26.9,
+      "einheit": "t",
+      "art": "abgeleitet",
+      "quelle": "40,0 t zulässiges Gesamtzuggewicht minus 6,795 t Zugmaschine minus 6,3 t Auflieger = 26,905 t Nutzlast (entspricht ca. 32.000–36.000 l Diesel/Benzin je nach Dichte)"
+    },
+    "motorleistung": {
+      "wert": 309,
+      "einheit": "kW",
+      "art": "belegt",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf (S. 2: D13-Motor 420 PS = 309 kW; optional 460/500/560 PS)"
+    },
+    "tempo_max": {
+      "wert": 80,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "Gesetzliche Höchstgeschwindigkeit für schwere Sattelzüge über 7,5 t in Deutschland (§ 3 StVO; Lkw-Geschwindigkeitsbegrenzer 89 km/h)"
+    }
+  },
+  "silhouette": [
+    "Kompakter, glänzender Aluminium-Tankauflieger in Doppel-Keilform (Koffer-/Kofferraumquerschnitt, vorn etwas höher über dem Schwanenhals, mittig tief liegender Schwerpunkt)",
+    "Durchlaufende Domwanne mit Überrollschutz-Wulst auf dem gesamten Tankscheitel und seitlichem klappbarem Laufsteg-Geländer links oben",
+    "Großer, geschlossener Aluminium-Armaturenschrank auf der rechten Fahrzeugseite zwischen Stützwinden und Dreiachs-Aggregat für Mess- und Pumpenanlage",
+    "Aufstiegsleiter vorn am Tankauflieger hinter der Zugmaschinen-Kabine sowie runde/ovale Schlauchrohre längs im Fahrgestell",
+    "Standard-4×2-Fernverkehrs-Sattelzugmaschine (Volvo FH) mit ADR-Warntafeln vorn und hinten sowie hochgesetztem Leuchtenträger am oberen Heckscheitel des Tanks"
+  ],
+  "bauteile": [
+    {
+      "name": "zugmaschine_chassis_und_kabine",
+      "beschreibung": "Volvo FH 13 4×2 Sattelzugmaschine (6,08 m lang, 2,50 m breit, 3,505 m hoch, Radstand 3,70 m) mit Fernverkehrs-Schlafkabine, ADR2-Ausrüstung (Batteriehauptschalter, Warntafel vorn), Aluminium-Laufsteg und Trittstufe direkt hinter der Kabine über den Batteriekästen sowie 330-l-Dieseltank rechts",
+      "beweglich": "nein (Wartungskippung der Kabine im Betrieb starr)",
+      "grenzen": "starr"
+    },
+    {
+      "name": "zugmaschine_raeder",
+      "beschreibung": "Zwei Achsen (Radstand 3,70 m) mit Bereifung 315/80 R 22,5; Vorderachse einzelbereift und gelenkt, Hinterachse luftgefedert mit Zwillingsbereifung angetrieben",
+      "beweglich": "Räder drehen um Querachse, Vorderräder lenken um Hochachse",
+      "grenzen": "Wendekreis außen 14,70 m (Zugmaschine solo)"
+    },
+    {
+      "name": "sattelplatte_und_koenigszapfen",
+      "beschreibung": "2-Zoll-Sattelplatte 0,375 m vor der Zugmaschinen-Hinterachse mit elastischer Auflagerung und geschraubtem 2-Zoll-Königszapfen am Tankauflieger samt Luft-/Strom-/ABS-Wendelleitungen",
+      "beweglich": "Auflieger knickt um Hochachse am Königszapfen und nickt leicht um Querachse",
+      "grenzen": "Knickwinkel ca. -85 bis +85 Grad"
+    },
+    {
+      "name": "tankkoerper_und_domwanne",
+      "beschreibung": "Selbsttragender Aluminium-Doppelkeil-Tankkörper (11,135 m lang, 2,55 m breit, 3,519 m hoch, 40.000 l in 5 Kammern) mit oberer Domwanne, 5 Mannlochdeckeln mit Gaspendel-/Belüftungsarmaturen, seitlichem Laufrost und pneumatisch aufstellbarem Absturzgeländer auf dem Tankdach sowie steiler Aluminium-Aufstiegsleiter vorn am Tank",
+      "beweglich": "nein (Absturzgeländer bei Be-/Entladung oben hochklappbar)",
+      "grenzen": "starr (Geländer 0 bis 90 Grad klappbar)"
+    },
+    {
+      "name": "armaturenschrank_und_schlauchrohre",
+      "beschreibung": "Großer durchgehender Aluminium-Geräte- und Armaturenschrank mittig rechts zwischen Stützwinden und Achsen für Pumpen-, Zähl- und Messanlage (Bottom-Loading-Kupplungen mit Gasrückführung), dazu im Rahmen integrierte zylindrische Schlauchrohre beidseitig, seitlicher Anfahrschutz, Feuerlöscherkästen und klappbare orangefarbene Gefahrgut-Warntafeln (ADR)",
+      "beweglich": "Schranktüren/Rollläden im Stand zu öffnen",
+      "grenzen": "im Fahrbetrieb geschlossen"
+    },
+    {
+      "name": "auflieger_dreiachsaggregat",
+      "beschreibung": "Drei SAF-9-t-Achsen mit Luftfederung, Scheibenbremsen (Ø 430 mm), Liftachse vorn und Einzelbereifung 385/65 R 22,5 auf Alcoa-Leichtmetallfelgen; manuelle Kurbelstützwinden vorn unter dem Tank",
+      "beweglich": "Räder drehen um Querachse, erste Achse leer anhebbar",
+      "grenzen": "endlos"
+    },
+    {
+      "name": "beleuchtung_und_signalisierung",
+      "beschreibung": "LED-Hauptscheinwerfer und Begrenzungsleuchten an der Zugmaschine, Arbeitsscheinwerfer an der Kabinenrückwand, schwenkbare LED-Umfeldbeleuchtung oben an der Domwanne des Aufliegers, seitliche gelbe Markierungsleuchten, Heck-Leuchtenträger unten am Unterfahrschutz sowie zusätzlicher oberer Leuchtenträger am Tankheck samt Rückfahrkamera und orangefarbenem Warnblinker/Rundumleuchte",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    }
+  ],
+  "pflichtpunkte": [
+    "kupplung_sattelplatte",
+    "kupplung_koenigszapfen",
+    "befuellanschluss_bottom_loading_rechts",
+    "domdeckel_oben_reihe",
+    "aufstiegsleiter_vorn",
+    "armaturenschrank_rechts",
+    "fahrersitz",
+    "scheinwerfer_vorn_links",
+    "scheinwerfer_vorn_rechts",
+    "umfeldleuchte_domwanne",
+    "rueckleuchte_unten_links",
+    "rueckleuchte_unten_rechts",
+    "rueckleuchte_oben_links",
+    "rueckleuchte_oben_rechts",
+    "warntafel_adr_vorn",
+    "warntafel_adr_hinten"
+  ],
+  "farben": "Tankkörper naturbelassenes blankes/gebürstetes Aluminium (Silbermetallik) oder teilweise Weiß lackiert (RAL 9010) mit Firmenstreifen; Fahrgestell, Stoßfänger und Achsaggregat Tiefschwarz/Anthrazit (RAL 9005 / RAL 7021); Alufelgen poliert; Zugmaschinen-Kabine Weiß (RAL 9010), Verkehrsrot (RAL 3020) oder Blau als eigene Farbfläche; orangefarbene ADR-Gefahrguttafeln (RAL 2009) mit schwarzem Rand und roten/weißen Gefahrzetteln (Klasse 3, entzündbare Flüssigkeiten) seitlich und am Heck",
+  "varianten": [
+    "Chemie-Edelstahl-Tanksattelanhänger (runder zylindrischer Drucktank, isoliert mit Edelstahl-Außenmantel, 30.000–35.000 l, Heck-Armaturenkasten statt Seitenkasten)",
+    "Bitumen- oder Schweröl-Tankauflieger (wärmeisoliert, runder Querschnitt, Heizschlangen, Heckauslauf)",
+    "3-Achs-Tankwagen solo (Motorwagen, ca. 18.000–20.000 l) für enge Hafengassen und Bunker-Kleinmengen",
+    "Flüssiggas-Tankauflieger (LPG/LNG-Druckbehälter, zylindrisch mit halbkugelförmigen Böden, weiß lackiert wegen Sonnenschutz)"
+  ],
+  "ansichten": [
+    {
+      "blick": "schraeg_seite_und_heck_auflieger",
+      "link": "https://schwarzmueller.com/wp-content/uploads/2024/09/521956_3-Achs-Tanksattel.pdf"
+    },
+    {
+      "blick": "masszeichnung_zugmaschine",
+      "link": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf"
+    },
+    {
+      "blick": "fotosammlung",
+      "link": "https://commons.wikimedia.org/wiki/Category:Tank_semi-trailer_trucks"
+    }
+  ],
+  "fehlt": [
+    "Exakter Achsabstand des Dreiachs-Aggregats, exakter Königszapfen-Abstand zur ersten Aufliegerachse und genaue Abmessungen des rechten Armaturenschranks fehlen im 1-seitigen Schwarzmüller-Produktblatt (typische EU-Werte für Dreiachs-Sattelauflieger: Achsabstand 2 × 1,31 m, Königszapfen-Mittelachse ca. 6,3–6,7 m)",
+    "Exakte Gesamtzuglänge im gekoppelten Zustand (14,1 m wurde aus Volvo-Maßzeichnung und Aufliegerlänge unter Annahme eines Standard-Vorbaus von 1,7 m abgeleitet)",
+    "Maßstäbliche Dreiseiten-Zeichnung des Schwarzmüller-Tankaufliegers nicht im PDF enthalten (nur Fotos von schräg rechts, Heck und Domwanne)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge_auflieger = 11.135 m, breite = 2.55 m, hoehe = 3.519 m",
+      "quelle": "https://schwarzmueller.com/wp-content/uploads/2024/09/521956_3-Achs-Tanksattel.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF direkt geöffnet: Gesamtlänge ca. 11.135 mm, Gesamtbreite ca. 2.550 mm, Gesamthöhe ca. 3.519 mm)"
+    },
+    {
+      "wert": "tankvolumen_brutto = 40.0 m³ (5 Kammern), gewicht_auflieger = 6.3 t",
+      "quelle": "https://schwarzmueller.com/wp-content/uploads/2024/09/521956_3-Achs-Tanksattel.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF direkt geöffnet: Brutto-Füllmenge ca. 40.000 l in 5 Kammern 8.350/11.550/4.450/7.300/8.350 l, Leergewicht ca. 6,3 t)"
+    },
+    {
+      "wert": "laenge_zugmaschine = 6.08 m, radstand_zugmaschine = 3.7 m",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 1 direkt geöffnet: Overall chassis length A = 6.080 mm bei Wheelbase 3.700 mm)"
+    },
+    {
+      "wert": "breite_zugmaschine = 2.5 m, hoehe_zugmaschine = 3.505 m",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 1 direkt geöffnet: Cab width 2.500 mm, Cab height Sleeper 3.505 mm)"
+    },
+    {
+      "wert": "gewicht_zugmaschine = 6.795 t, gesamtgewicht_zug_max = 40.0 t",
+      "quelle": "https://stpi.it.volvo.com/STPIFiles/Volvo/ModelRange/fh42t3a_gbr_eng.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 1 direkt geöffnet: Kerb weight 6.795 kg bei WB 3.700 mm, Plated GCW 40.000 kg)"
+    }
+  ]
+}
