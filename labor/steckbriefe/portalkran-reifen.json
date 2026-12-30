@@ -1,0 +1,246 @@
+{
+  "id": "portalkran-reifen",
+  "art": "geraet",
+  "vorbild": "Liebherr RTG 7/5/4 (Portalkran auf Reifen, 7 Containerreihen + Lkw-Spur, 1-über-5, 16 Räder)",
+  "masse": {
+    "laenge": {
+      "wert": 13.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: E Length over travel guards 13,3 m for 4 wheels per corner)"
+    },
+    "breite": {
+      "wert": 26.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: A Typical gantry span 26,5 m for 7 wide + truck lane, Radmitte zu Radmitte)"
+    },
+    "hubhoehe": {
+      "wert": 18.2,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: B Lifting height 18,2 m for 1 over 5)"
+    },
+    "radstand": {
+      "wert": 9.2,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: C Travel wheel gauge 9,2 m)"
+    },
+    "radkasten_laenge": {
+      "wert": 2.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: D Rocker length 2,5 m)"
+    },
+    "katz_endanfahrt_links": {
+      "wert": 2.4,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: G Trolley end approach 2,4 m)"
+    },
+    "katz_endanfahrt_rechts": {
+      "wert": 2.25,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: H Trolley end approach 2,25 m)"
+    },
+    "katzfahrweg": {
+      "wert": 21.85,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Spannweite A (26,5 m) minus Endanfahrten G (2,4 m) und H (2,25 m) = 21,85 m laut Formel 'Gantry span minus end approach' in https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2)"
+    },
+    "reifen_anzahl": {
+      "wert": 16,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: Modell 7/5/4 = 4 wheels per corner, 16-wheel, Reifen 14.00-24 / 16.00-25)"
+    },
+    "radlast_mittel": {
+      "wert": 12.2,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: Avg./Max. wheel load model 7/5/4 = 12,2 t / 17,2 t)"
+    },
+    "radlast_max": {
+      "wert": 17.2,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: Avg./Max. wheel load model 7/5/4 = 12,2 t / 17,2 t)"
+    },
+    "tragkraft_single": {
+      "wert": 41,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: SWL 41–50 t single, Hoist unit 41 t = 1 × 190 kW AC)"
+    },
+    "hubgeschwindigkeit_leer": {
+      "wert": 60,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: Hoisting with no load 60 m/min)"
+    },
+    "hubgeschwindigkeit_last": {
+      "wert": 30,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: Hoisting with rated load 30 m/min)"
+    },
+    "katzgeschwindigkeit": {
+      "wert": 70,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: Trolley travel with and without load 70 m/min)"
+    },
+    "fahrgeschwindigkeit_leer": {
+      "wert": 7.8,
+      "einheit": "km/h",
+      "art": "abgeleitet",
+      "quelle": "130 m/min × 60 ÷ 1000 = 7,8 km/h aus https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: Gantry travel without load 130 m/min)"
+    },
+    "fahrgeschwindigkeit_last": {
+      "wert": 4.2,
+      "einheit": "km/h",
+      "art": "abgeleitet",
+      "quelle": "70 m/min × 60 ÷ 1000 = 4,2 km/h aus https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: Gantry travel with rated load 70 m/min; Blockwechsel leer ebenfalls 70 m/min)"
+    },
+    "dieseltank": {
+      "wert": 1000,
+      "einheit": "l",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lcc/liebherr-rtg-cranes-technical-description.pdf (S. 2: Diesel fuel tank capacity 1000 l / 1500 l, Generator 400 kVA)"
+    },
+    "wind_betrieb_max": {
+      "wert": 20,
+      "einheit": "m/s",
+      "art": "belegt",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf (S. 2: In service wind speed 72–90 km/h / 20 m/s)"
+    }
+  },
+  "silhouette": [
+    "Hohes, rechteckiges Doppel-Kastenträger-Portal auf zwei schmalen A-förmigen Stützenpaaren, das 7 Containerreihen plus Lkw-Spur (26,5 m Spannweite) und 5 Lagen hoch (18,2 m Hubhöhe) überspannt",
+    "Vier gedrungene Fahrwerks-Schwingen mit je vier großen Luftreifen (16 Räder gesamt, 14.00-24) und schwarz-gelb gestreiften Räumern an den Ecken",
+    "Verfahrbare Maschinen-Laufkatze oben auf den beiden Brückenträgern mit offenem, umlaufend umwehrtem Wartungspodest und darunter hängender verglaster Fahrerkabine",
+    "Gekapseltes Dieselaggregat (bzw. Batterie-/Hybridmodul) und direkt darüber sitzendes Schaltschrankhaus (E-Raum) auf dem unteren Querträger einer Portalseite (bei Elektro-Ausführung zusätzlich große Kabeltrommel)",
+    "Auffällige Zickzack-Außentreppe mit Zwischenpodesten zwischen den beiden Stützen der gegenüberliegenden Portalseite bis zur Brückenebene"
+  ],
+  "bauteile": [
+    {
+      "name": "portalrahmen_und_brueckentraeger",
+      "beschreibung": "Starrer Doppel-Kastenträger oben über 26,5 m Spannweite, getragen von vier senkrechten Kastenstützen (je zwei pro Portalseite) und zwei unteren Querträgern (Sill Beams) von 13,3 m Gesamtlänge. Durchgehender Wartungs-Laufsteg mit Geländer entlang der oberen Brückenträger",
+      "beweglich": "fährt als gesamtes Portal auf den 16 Reifen längs und quer",
+      "grenzen": "längs bis 7,8 km/h leer / 4,2 km/h beladen; Blockwechsel quer 4,2 km/h"
+    },
+    {
+      "name": "fahrwerke_16_raeder",
+      "beschreibung": "Vier Eckfahrwerke (Schwingenlänge 2,5 m, Radstand zwischen den Ecken 9,2 m) mit je 4 Luftreifen 14.00-24 (oder 16.00-25), insgesamt 16 Räder, angetrieben über 4 × 35-kW-Elektromotoren (1 Motor je Ecke mit Differenzialachse). An allen vier Stirnseiten sitzen schwarz-gelb schraffierte Abweiser/Räumer sowie gelbe Fahr-Warnleuchten und akustische Anfahrwarner",
+      "beweglich": "Räder drehen zum Fahren und schwenken gemeinsam um 90 Grad zum Blockwechsel (Querfahrt)",
+      "grenzen": "Lenkstellung 0 Grad (Blockfahrt) und 90 Grad (Querfahrt), Feinlenkung +/- einige Grad"
+    },
+    {
+      "name": "treppen_und_podeste",
+      "beschreibung": "Zickzack-Außentreppe mit zwei Zwischenpodesten und Handläufen zwischen den beiden Stützen der einen Portalseite (gegenüber dem Maschinenhaus), führt vom unteren Querträger bis zum oberen Zugangspodest am Brückenträger (Kabinen-Einstieg). Auf der Maschinenseite sitzt eine separate Steigleiter mit Podest und Geländer zu Aggregat, Schaltschrankhaus und ggf. Kabeltrommel; auf der Laufkatze ein umlaufend umwehrtes Wartungspodest",
+      "beweglich": "starr am Portalrahmen bzw. an der Laufkatze",
+      "grenzen": "starr"
+    },
+    {
+      "name": "aggregat_und_schaltschrankhaus",
+      "beschreibung": "Auf dem unteren Querträger der einen Portalseite sitzen das schallgedämmte Diesel-Generator-Gehäuse (400 kVA, 1.000/1.500-l-Tank; alternativ Batterie-/Hybridmodul) und direkt darüber auf einer Stahlkonsole der klimatisierte Schaltschrankraum (E-Haus) mit Lüftungsgittern. Bei Elektro-Ausführung (ERTG-CRD) ist unmittelbar daneben an der Portalstütze eine große runde Kabeltrommel montiert",
+      "beweglich": "starr am unteren Querträger der Portalseite",
+      "grenzen": "starr"
+    },
+    {
+      "name": "laufkatze_und_krankabine",
+      "beschreibung": "Maschinenlaufkatze oben auf den beiden Brückenträgern (190-kW-Hubwerk mit 8-Seil-Pendeldämpfung, 2 × 18-kW-Katzantrieb). Direkt unter der Laufkatze hängt die rundum nach vorn und unten verglaste Krankabine, die sich über die gesamte Spannweite (21,85 m Fahrweg) mitbewegt. Oben auf der Laufkatze und an den Brückenträgern sitzen Arbeitsscheinwerfer sowie ein Kamera-/Antennenmast",
+      "beweglich": "fährt horizontal quer über die Brückenträger",
+      "grenzen": "Fahrweg 21,85 m (Endanfahrt 2,40 m / 2,25 m), bis 70 m/min"
+    },
+    {
+      "name": "spreader_8_seil",
+      "beschreibung": "Vollelektrischer Teleskop-Container-Spreader (20 bis 40 Fuß, 41 t Nutzlast) an schräg geführter 8-Seil-Aufhängung ohne separaten Headblock, direkt unter der Laufkatze hängend. Schwarz-gelbe Warnstreifen an den Spreader-Enden",
+      "beweglich": "hebt/senkt vertikal, teleskopiert 20–40 Fuß, feinpositioniert durch Trim/Skew über die 8 Seile",
+      "grenzen": "Hubhöhe bis 18,2 m (1-über-5), Hubtempo 30 m/min beladen / 60 m/min leer"
+    },
+    {
+      "name": "beleuchtung_und_scheinwerfer",
+      "beschreibung": "Mehrere nach unten gerichtete LED-Arbeitsscheinwerfer gleichmäßig unter den beiden Brückenträgern (auf dem Hersteller-Rendering vier Leuchten je Trägerseite) zur Ausleuchtung des Containerstapels und der Lkw-Spur, Arbeitsscheinwerfer unter der Laufkatze/Kabine, Umfeldleuchten auf dem Brücken-Mast sowie gelbe Rundum-/Blitzwarnleuchten an allen vier Eckfahrwerken",
+      "beweglich": "Trägerscheinwerfer starr am Portal, Katzscheinwerfer fahren mit der Katze",
+      "grenzen": "starr an Träger bzw. Katze"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt",
+    "fahrersitz",
+    "scheinwerfer_traeger_1",
+    "scheinwerfer_traeger_2",
+    "scheinwerfer_traeger_3",
+    "scheinwerfer_traeger_4",
+    "scheinwerfer_katze",
+    "warnleuchte_fahrwerk_vl",
+    "warnleuchte_fahrwerk_vr",
+    "warnleuchte_fahrwerk_hl",
+    "warnleuchte_fahrwerk_hr",
+    "hindernisfeuer_oben",
+    "einstieg_treppe"
+  ],
+  "farben": "Betreiberabhängig (Hauptfarbe für Portalstützen und Brückenträger frei wählbar, typisch Blau, Gelb, Orange, Rot oder Dunkelgrau; Liebherr-Werkstandard Anthrazitgrau mit gelbem Spreader und weiß-gelbem Maschinen-/E-Haus); Treppen, Podeste und Geländer feuerverzinkt silbergrau; Fahrwerks-Räumer und Spreader-Enden schwarz-gelb gestreift; Reifen schwarz",
+  "varianten": [
+    "Schmalere und breitere Spannweiten derselben Baureihe: 5+1 (20,8 m), 6+1 (23,6 m), 8+1 (29,4 m), 9+1 (32,3 m), 10+1 (37,7 m)",
+    "Andere Stapelhöhen derselben Baureihe: 1-über-3 (12,3 m Hubhöhe), 1-über-4 (15,2 m), 1-über-6 (21,0 m)",
+    "8-Rad-Ausführung (2 Räder je Ecke, Modell 7/5/2, Länge 13,7 m, Reifen 18.00-25 / 21.00-25, mittlere/max. Radlast 24,5 / 34,8 t)",
+    "Antriebs-Varianten auf gleichem Portal: Diesel (RTG-VSG), Batterie-/Kondensator-Hybrid (RTG-HB / RTG-HC), Kabeltrommel-Elektro (ERTG-CRD) und Stromschienen-Elektro (ERTG-CB)"
+  ],
+  "ansichten": [
+    {
+      "blick": "schraeg_seite_front_und_zeichnung",
+      "link": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf"
+    },
+    {
+      "blick": "fotos_und_detailansichten",
+      "link": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lcc/liebherr-rtg-cranes-technical-description.pdf"
+    },
+    {
+      "blick": "foto_vergleich_rtg",
+      "link": "https://commons.wikimedia.org/wiki/File:RTG_crane_by_Konecranes_SignalPAD.jpg"
+    }
+  ],
+  "fehlt": [
+    "Exakte Gesamthöhe bis Oberkante Laufkatze/Geländer (Liebherr nennt nur die Hubhöhe B = 18,2 m für 1-über-5; beim Vergleichstyp Konecranes RTG 16W beträgt der Aufbau über Hubhöhe 5,2 m)",
+    "Exaktes Einzel-Eigengewicht speziell für das Modell 7/5/4 (Liebherr nennt nur die Baureihen-Spanne 116 bis 138 t; aus 16 × 12,2 t mittlerer Radlast ergibt sich inklusive Last/Toleranz nur eine Obergrenze)",
+    "Exakter Reifendurchmesser in mm (Reifengröße 14.00-24 bzw. 16.00-25 ist belegt; genaue Außenhöhe variiert je nach Reifenhersteller und Profiltiefe um ca. 1,37–1,41 m)",
+    "Exakte Außenmaße der Brückenträger-Höhe, der Stützenquerschnitte, der Kabine und des E-Hauses"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 13.3 m, radstand = 9.2 m, radkasten_laenge = 2.5 m",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2 direkt geöffnet: E = 13,3 m für 4 Räder je Ecke, C = 9,2 m, D = 2,5 m)"
+    },
+    {
+      "wert": "breite (Spannweite) = 26.5 m (7 Container + Lkw-Spur), hubhoehe = 18.2 m (1-über-5)",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2 direkt geöffnet: Modell 7/5/4, A = 26,5 m, B = 18,2 m)"
+    },
+    {
+      "wert": "reifen_anzahl = 16 (14.00-24 / 16.00-25), radlast_mittel = 12.2 t, radlast_max = 17.2 t",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2 direkt geöffnet: Tyre size 16 wheel 14.00-24/16.00-25, Avg./Max. wheel load model 7/5/4 = 12,2 t / 17,2 t)"
+    },
+    {
+      "wert": "tragkraft_single = 41 t (41–50 t), hub = 60 / 30 m/min, katze = 70 m/min, fahren = 130 / 70 m/min",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-und-brosch%C3%BCren-neu/brosch%C3%BCren/container-cranes-(lcc)/liebherr-port-equipment-rtg-datasheet-2026.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2 direkt geöffnet)"
+    },
+    {
+      "wert": "katz_endanfahrt_links = 2.4 m, katz_endanfahrt_rechts = 2.25 m, dieseltank = 1000 l",
+      "quelle": "https://www-assets.liebherr.com/media/bu-media/lhbu-mcc/downloads-and-brochures/brochures/lcc/liebherr-rtg-cranes-technical-description.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestätigt (PDF S. 2 direkt geöffnet: G = 2,4 m, H = 2,25 m, Diesel fuel tank capacity 1000 l / 1500 l)"
+    }
+  ]
+}
