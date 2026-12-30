@@ -35,7 +35,7 @@ public partial class Himmel : Node3D
         AddChild(_streu); Richte(_streu, new Vector3(-0.40f, 0.42f, -0.80f).Normalized());
         // Vom anderen Ufer und vom Wasser kommt auch etwas zurück, sonst ist jede Bordwand schwarz. Das Wasser selbst bekommt davon nichts ab
         _wasserseite = new DirectionalLight3D { LightColor = new Color(0.72f, 0.80f, 1f), ShadowEnabled = false, LightSpecular = 0.1f, LightVolumetricFogEnergy = 0, SkyMode = DirectionalLight3D.SkyModeEnum.LightOnly, LightCullMask = ~Spiegel.NurDirekt };
-        AddChild(_wasserseite); Richte(_wasserseite, new Vector3(0.45f, 0.16f, 0.88f).Normalized());
+        AddChild(_wasserseite); Richte(_wasserseite, new Vector3(-0.62f, 0.16f, 0.77f).Normalized());
         _bild = new ShaderMaterial { Shader = GD.Load<Shader>("res://shader/himmel.gdshader") };
         _bild.SetShaderParameter("muster", muster);
         _umgebung = new Godot.Environment
@@ -111,7 +111,7 @@ public partial class Himmel : Node3D
 
         _umgebung.TonemapExposure = 0.98f + 0.66f * glut + 0.75f * Dunkelheit;
         _umgebung.AmbientLightEnergy = 1;
-        _umgebung.SdfgiEnergy = Mathf.Lerp(1.7f, 1.75f, tag); // hellt Schatten auf, nachts das Streulicht über dem Hafen
+        _umgebung.SdfgiEnergy = Mathf.Lerp(1.7f, 2.4f, tag); // hellt Schatten auf, nachts das Streulicht über dem Hafen
         _umgebung.VolumetricFogEnabled = Lampen > 0.3f;
         var nebel = rand.Lerp(rot, glut * 0.25f);
         foreach (var u in new[] { _umgebung, spiegel })

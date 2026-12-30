@@ -10,6 +10,7 @@ public partial class Szene : Node3D
 {
     private readonly List<Exemplar> _fahrend = new();
     private readonly List<(Light3D Licht, float Kraft)> _lampen = new();
+    private Exemplar _mobil = null!;
 
     public MeshInstance3D Stelle(Mesh netz, Vector3 ort, float drehung = 0, uint ebene = 1)
     {
@@ -144,7 +145,7 @@ public partial class Szene : Node3D
         var anh = Exemplar.Stelle(Zugmaschine.AnhaengerModell(), this, new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ));
         var rs = Exemplar.Stelle(ReachStacker.Modell(), this, new Vector3(-21, 0, -57), -62);
         Mensch.Fahrer(rs, Vector3.Right, true, Mensch.Orange, Mensch.HelmGelb, 2);
-        var mk = Exemplar.Stelle(Mobilkran.Modell(), this, new Vector3(-112, 0, -14.5f), 0);
+        var mk = _mobil = Exemplar.Stelle(Mobilkran.Modell(), this, new Vector3(-112, 0, -14.5f), 0);
         mk.Teile["oberwagen"].RotationDegrees = new Vector3(0, -68, 0);
         Mensch.Fahrer(mk, Vector3.Right, false, Mensch.Gelb, Mensch.HelmWeiss, 3);
         AddChild(new MeshInstance3D { Mesh = Baumaschinen.Halde(11, 6.5f, new Color(0.23f, 0.19f, 0.155f)), Position = new Vector3(-178, 0, -27) });
@@ -307,11 +308,12 @@ public partial class Szene : Node3D
         if (Riese != null) Schiffslicht(Riese, Schiffe.Gross);
         // Fahrzeuge: je ein Kegel für beide Scheinwerfer
         // Vor jedem Kühler liegt etwas weiches Licht, sonst beginnt der Kegel wie abgeschnitten
-        foreach (var e in _fahrend.Append(_zug)) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; if (e == _zug) p = zug + new Vector3(2.75f, 0.7f, 0); Lampe(new OmniLight3D { Position = p + v * 2.6f + Vector3.Up * 0.5f, OmniRange = 8.5f, OmniAttenuation = 0.7f, LightColor = Farben.LichtKalt, LightVolumetricFogEnergy = 0, LightSpecular = 0.15f }, 0.75f); }
+        foreach (var e in _fahrend.Append(_zug)) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; if (e == _zug) p = zug + new Vector3(2.75f, 0.7f, 0); Lampe(new OmniLight3D { Position = p + v * 1.5f + Vector3.Up * 0.4f, OmniRange = 8.5f, OmniAttenuation = 0.7f, LightColor = Farben.LichtKalt, LightVolumetricFogEnergy = 0, LightSpecular = 0.15f }, 0.75f); }
         // Der Portalhubwagen trägt den Container zwischen seinen Lampen. Er bekommt je Seite einen Kegel, sonst säße das Licht im Container
         foreach (var e in _fahrend.Where(e => e.Modell.Id.StartsWith("portalhubwagen"))) foreach (string q in new[] { "links", "rechts" }) { var p = e.Punkt("lampe_vorn_" + q); var v = e.GlobalTransform.Basis.X; Strahler(p + v * 0.35f, p + v * 9 + Vector3.Down * (p.Y + 0.4f), 32, 58, Farben.LichtKalt, 2.6f, dunst: 0.15f, weit: 0.35f); }
-        foreach (var e in _fahrend.Where(e => !e.Modell.Id.StartsWith("portalhubwagen"))) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; p += v * 0.25f + Vector3.Up * (Mathf.Min(p.Y, 0.95f) - p.Y); Strahler(p + v * 0.8f, p + v * 8 + Vector3.Down * (p.Y + 0.6f), 32, 58, Farben.LichtKalt, 4, dunst: 0.2f, weit: 0.35f); }
+        foreach (var e in _fahrend.Where(e => !e.Modell.Id.StartsWith("portalhubwagen"))) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; p += v * 0.25f + Vector3.Up * (Mathf.Min(p.Y, 0.95f) - p.Y); Strahler(p + v * 0.6f, p + v * 5 + Vector3.Down * (p.Y + 0.6f), 32, 72, Farben.LichtKalt, 4, dunst: 0.2f, weit: 0.35f); }
         Lampe(new OmniLight3D { Position = new Vector3(-47.25f, 2.35f, -50.75f), OmniRange = 7, LightColor = Farben.LichtWarm }, 1.6f);
+        Lampe(new OmniLight3D { Position = new Vector3(2.7f, 27.2f - 2.62f, -2.55f), OmniRange = 2.6f, LightColor = Farben.LichtWarm, LightVolumetricFogEnergy = 0 }, 0.7f, _mobil.Teile["oberwagen"]); // Kabine des Mobilkrans
     }
 
     /// <summary>Flutlicht vom Deckshaus nach vorn und hinten, Licht an den Wohndecks und auf der Back.</summary>
@@ -330,7 +332,7 @@ public partial class Szene : Node3D
         for (int f = 1; f < r.Felder.Length; f += g > 2 ? 4 : 2) foreach (int s in new[] { -1, 1 })
             Lampe(new OmniLight3D { Position = new(r.Felder[f] - 6.6f, r.D + r.Luke + (g > 2 ? 9 : 4), s * (r.B / 2 + 2.2f)), OmniRange = g > 2 ? 19.5f : 13, OmniAttenuation = 0.9f, LightColor = f % 8 == 1 ? Farben.LichtWarm : Farben.LichtKalt, LightVolumetricFogEnergy = 0, LightSpecular = 0.2f }, g > 2 ? 1.7f : 1.3f, schiff);
         // Heck: Licht auf dem Festmacherdeck
-        Lampe(new OmniLight3D { Position = new(-r.L / 2 - 1.5f, r.D + 1.5f, 0), OmniRange = 9 * g, OmniAttenuation = 1.0f, LightColor = Farben.LichtWarm, LightVolumetricFogEnergy = 0 }, 1.6f * g, schiff);
+        Lampe(new OmniLight3D { Position = new(-r.L / 2 - 4.5f, r.D + 2.0f, 0), OmniRange = 11 * g, OmniAttenuation = 1.0f, LightColor = Farben.LichtWarm, LightVolumetricFogEnergy = 0, LightSpecular = 0.2f }, 3.2f * g, schiff, 0.4f);
         if (g < 2) return;
         foreach (float x in new[] { 212f, 330f }) { Lampe(new OmniLight3D { Position = new(x, 17, -18), OmniRange = 46, OmniAttenuation = 0.9f, LightColor = Farben.LichtKalt, LightVolumetricFogEnergy = 0 }, 7); if (x > 300) foreach (float z in new[] { 14f, 46f }) Strahler(new(x, Kranmass.Gross.TraegerU - 1, z), new(x, 0, z + 1), 75, 52, Farben.LichtKalt, 60); }
     }
@@ -341,9 +343,9 @@ public partial class Szene : Node3D
         var m = k.Bau;
         float f = m.PortalU / 14.6f, h = m.Schiene / 43f;
         foreach (int s in new[] { -1, 1 })
-            foreach (float z in new[] { -8f, 7f }) Strahler(new(s * 8.0f, m.PortalU - 0.4f, z), new(s * 2.5f, 0, z * 0.9f), 32 * f, 60, Farben.LichtKalt, 4.2f * f * f, k, dunst: 0.12f, weit: 0.5f);
-        for (float z = 10; z < m.Ausleger - 4; z += 20) Strahler(new(0, m.TraegerU - m.GelenkY - 0.5f, z), new(0, -40, z + 1), 66 * h, 44, Farben.LichtKalt, 30 * h * h, k.Ausleger);
-        Strahler(new(0, -0.6f, 1.6f), new(0, -36, 0), 50 * h, 26, Farben.LichtKalt, 34 * h * h, k.Katze, 0.4f);
+            foreach (float z in new[] { -8f, 7f }) Strahler(new(s * 8.0f, m.PortalU - 0.4f, z), new(s * 2.5f, 0, z * 0.9f), 32 * f, 60, Farben.LichtKalt, 4.2f * f * f, k, dunst: 0.05f, weit: 0.5f);
+        for (float z = 10; z < m.Ausleger - 4; z += 20) Strahler(new(0, m.TraegerU - m.GelenkY - 0.5f, z), new(0, -40, z + 1), 66 * h, 44, Farben.LichtKalt, 30 * h * h, k.Ausleger, dunst: 0.10f);
+        Strahler(new(0, -0.6f, 1.6f), new(0, -36, 0), 50 * h, 26, Farben.LichtKalt, 34 * h * h, k.Katze, 0.15f);
         Strahler(new(0, m.Kopf + 1.2f, -Kranmass.HalbSpur - 3f), new(0, m.SpitzeY, 10), 60, 40, Farben.LichtWarm, 55, k);
         foreach (int s in new[] { -1, 1 }) Strahler(new(s * 7.5f, m.PortalO + 0.6f, 10), new(s * 9.0f, m.Kopf, 15), 44, 38, Farben.LichtWarm, 18, k, 0.2f);
         // Licht am Laufsteg des Auslegers und unter dem Träger, damit der Ausleger nachts Form behält

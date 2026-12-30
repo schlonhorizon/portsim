@@ -65,7 +65,11 @@ public static class Schiffe
         float u = Auf(r, y), vorn = Mathf.Clamp((Steven(r, y) - x) / (r.L * Mathf.Lerp(0.27f, 0.135f, Mathf.Pow(u, 0.7f))), 0, 1);
         b *= Mathf.Pow(Mathf.Sin(Mathf.Pi / 2 * vorn), Mathf.Lerp(1.05f, r.Bugfuelle, u));
         float spiegel = Weich(0.58f * r.T, 1.12f * r.T, y) * 0.90f, hinten = Mathf.Clamp((x - Hinten(r, y)) / (r.L * Mathf.Lerp(0.33f, 0.13f, Weich(0.2f * r.T, 1.1f * r.T, y))), 0, 1);
-        return b * (spiegel + (1 - spiegel) * Mathf.Sin(Mathf.Pi / 2 * hinten));
+        b *= spiegel + (1 - spiegel) * Mathf.Sin(Mathf.Pi / 2 * hinten);
+        // Über Wasser ist die Kante zum Spiegel gerundet
+        float R = (r.L > 300 ? 1.9f : 1.1f) * Weich(0.85f * r.T, 1.15f * r.T, y), d = x - Hinten(r, y);
+        if (R > 0.01f && d < R && b > R) { float e = R - Mathf.Clamp(d, 0, R); b -= R - Mathf.Sqrt(R * R - e * e); }
+        return b;
     }
     private static readonly float[] KlueseBug = { 0.20f, 0.36f, 0.54f, 0.74f }, KlueseHeck = { 1.4f, 3.4f, 6.2f, 9.0f };
     /// <summary>Klüse Nummer i am Bug oder Heck, im Raum des Schiffs. Durch sie laufen die Festmacher.</summary>
@@ -106,6 +110,7 @@ public static class Schiffe
         var teil = Enumerable.Range(0, n + 1).Select(i => { float t = (float)i / n * 2 - 1; return 0.5f + 0.5f * (0.45f * t + 0.55f * Mathf.Sign(t) * (1 - Mathf.Pow(1 - Mathf.Abs(t), 2.6f))); }).ToList();
         foreach (float x in new[] { r.VorX - 1.5f, r.VorX + 0.5f }) teil.Add((x - Hinten(r, r.D)) / (Steven(r, r.D) - Hinten(r, r.D)));
         if (mittel) teil.AddRange(nah ? new[] { 0.9995f, 0.9984f, 0.9966f } : new[] { 0.9985f }); // der Steven wird vorn rund
+        if (mittel) teil.AddRange((nah ? new[] { 0.10f, 0.35f, 0.75f, 1.25f, 1.95f } : new[] { 0.4f, 1.9f }).Select(q => q * (r.L > 300 ? 1 : 0.58f) / r.L)); // die runde Kante am Heck
         teil.Sort();
         float rot = r.T + (r.L > 300 ? 0.9f : 0.5f);
         float[] unten = nah ? new[] { 0, 0.05f, 0.14f, 0.28f, 0.45f, 0.62f, 0.80f, 1 } : mittel ? new[] { 0, 0.10f, 0.35f, 0.7f, 1 } : new[] { 0, 0.3f, 1 };
@@ -438,7 +443,22 @@ public static class Schiffe
                 float h = gross ? 6.2f : 1.9f;
                 using (w.Aus(Farben.Schwarz, Stoff.Matt, 0.2f)) w.Quader(x + 0.028f, x + 0.3f, y1 - hoch, y1, z - h, z + h, 0);
                 using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.8f)) { foreach (int q in PM) w.Quader(x + 0.005f, x + 0.3f, y1 - hoch - 0.12f, y1 + 0.12f, z + q * h - 0.12f, z + q * h + 0.12f, 0); w.Quader(x + 0.005f, x + 0.3f, y1, y1 + 0.12f, z - h, z + h, 0); w.Quader(x + 0.005f, x + 0.3f, y1 - hoch - 0.12f, y1 - hoch, z - h, z + h, 0); }
+                // Dahinter das Festmacherdeck: Winden, Spanten und eine Lampe, flach vor dem dunklen Grund
+                if (nah)
+                {
+                    using (w.Aus(new Color(0.16f, 0.20f, 0.17f), Stoff.Matt, 0.4f)) foreach (float q in gross ? new[] { -0.62f, 0.05f, 0.60f } : new[] { 0.1f }) { w.Quader(x + 0.022f, x + 0.027f, y1 - hoch, y1 - hoch * 0.52f, z + q * h - 0.62f, z + q * h + 0.62f, 0); w.Quader(x + 0.020f, x + 0.026f, y1 - hoch, y1 - hoch * 0.38f, z + q * h - 0.20f, z + q * h - 0.08f, 0); w.Quader(x + 0.020f, x + 0.026f, y1 - hoch, y1 - hoch * 0.38f, z + q * h + 0.30f, z + q * h + 0.42f, 0); }
+                    using (w.Aus(new Color(0.11f, 0.12f, 0.12f), Stoff.Matt, 0.4f)) for (float q = -0.9f; q < 1; q += gross ? 0.30f : 0.6f) w.Quader(x + 0.024f, x + 0.027f, y1 - hoch, y1, z + q * h - 0.07f, z + q * h + 0.07f, 0);
+                    Leuchte(w, new Vector3(x + 0.02f, y1 - 0.28f, z + h * 0.35f), new Vector3(0.02f, 0.12f, 0.5f), Farben.LichtWarm, 0.5f);
+                }
                 if (nah) for (int i = 1; i < 4; i++) w.Quader(x + 0.012f, x + 0.045f, y1 - hoch + i * 0.35f, y1 - hoch + i * 0.35f + 0.04f, z - h, z + h, 0);
+            }
+            // Scheuerleiste und Plattenstöße auf dem Spiegel
+            if (nah) using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.8f))
+            {
+                float rand = b - (gross ? 2.2f : 1.4f), tief = r.T + 1.6f - r.D;
+                w.Quader(x, x + 0.1f, y1 - hoch - 0.75f, y1 - hoch - 0.50f, -rand, rand, 0.01f);
+                for (int k = -3; k <= 3; k++) w.Quader(x + 0.022f, x + 0.1f, tief, y1 - hoch - 0.75f, k * rand / 3.3f - 0.05f, k * rand / 3.3f + 0.05f, 0);
+                for (float q = tief + 2.4f; q < y1 - hoch - 1.6f; q += 2.6f) w.Quader(x + 0.026f, x + 0.1f, q - 0.04f, q + 0.04f, -rand, rand, 0);
             }
             if (nah && gross) foreach (int s in PM) for (int k = 0; k < 10; k++) w.Schrift($"{Mathf.Ceil(r.T + 1.2f) + k:0}", NachHinten(new Vector3(-3.985f, Mathf.Ceil(r.T + 1.2f) + k - r.D, s * 9.5f)), 0.60f, Farben.Weiss);
         }

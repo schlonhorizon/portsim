@@ -222,6 +222,18 @@ public static class Bruecke
         {
             float b = m.TraegerX;
             w.Quader(-b, b, u, o, z0, z1, nah ? 0.05f : 0);
+            if (nah) foreach (int s in PM)
+            {
+                // Kabelbahn auf halber Höhe mit Klemmkästen und Leuchten darunter
+                float yk = Mathf.Lerp(u, o, 0.60f), bis = ausleger ? z1 - 16.2f : z1 - 0.4f;
+                using (w.Aus(Farben.Stahl, Stoff.Stahl, 0.4f)) { w.Quader(s * (b + 0.09f), s * (b + 0.36f), yk - 0.03f, yk, z0 + 0.4f, bis, 0); w.Quader(s * (b + 0.34f), s * (b + 0.36f), yk, yk + 0.09f, z0 + 0.4f, bis, 0); }
+                using (w.Aus(new Color(0.03f, 0.03f, 0.032f), Stoff.Gummi, 0.3f)) w.Quader(s * (b + 0.12f), s * (b + 0.30f), yk, yk + 0.06f, z0 + 0.4f, bis, 0);
+                for (float z = z0 + 5; z < bis - 1; z += 11)
+                {
+                    using (w.Aus(Farben.Stahl, Stoff.Lack, 0.4f)) w.Quader(s * (b + 0.09f), s * (b + 0.30f), yk + 0.14f, yk + 0.74f, z - 0.25f, z + 0.25f, 0);
+                    using (w.Aus(Farben.StahlDunkel, Stoff.Matt, 0.4f)) w.Quader(s * (b + 0.36f), s * (b + 0.60f), yk - 0.16f, yk - 0.05f, z + 0.9f, z + 1.4f, 0);
+                }
+            }
             // Schienenleisten außen am Untergurt
             foreach (int s in PM)
             {
@@ -426,7 +438,7 @@ public static class Bruecke
     {
         bool nah = stufe == 0, mittel = stufe <= 1;
         float x = m.Art switch { Bauart.Fachwerk => 3.3f, Bauart.Doppelkasten => 4.3f, _ => 4.9f }, u = m.TraegerO + 0.45f, o = HausOben(m), z0 = m.Hinten + 0.9f, z1 = HausVorn(m);
-        using (w.Aus(Haus, Stoff.Lack, 0.30f))
+        using (w.Aus(Haus, Stoff.Lack, 0.08f))
         {
             w.Quader(-x, x, u, o, z0, z1, nah ? 0.03f : 0);
             if (mittel) w.Quader(-x - 0.12f, x + 0.12f, o - 0.02f, o + 0.16f, z0 - 0.12f, z1 + 0.12f, 0);

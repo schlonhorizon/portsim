@@ -4,12 +4,12 @@
   "steckbrief": "werkstatt/a-klasse.json",
   "stufen": [
    {
-    "dreiecke": 50026,
+    "dreiecke": 51074,
     "materialien": [
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 2181820,
+    "bytes": 2228524,
     "masse": [
      399.9,
      61.5006,
@@ -17,12 +17,12 @@
     ]
    },
    {
-    "dreiecke": 9070,
+    "dreiecke": 9128,
     "materialien": [
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 485868,
+    "bytes": 487368,
     "masse": [
      399.9,
      61.5,
@@ -236,14 +236,14 @@
   "steckbrief": "modelle/steckbriefe/containerbruecke-40.json",
   "stufen": [
    {
-    "dreiecke": 59106,
+    "dreiecke": 61524,
     "materialien": [
      "Firmenfarbe",
      "Gitter",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 2117060,
+    "bytes": 2206116,
     "masse": [
      86.122,
      27.0,
@@ -251,14 +251,14 @@
     ]
    },
    {
-    "dreiecke": 6348,
+    "dreiecke": 6384,
     "materialien": [
      "Firmenfarbe",
      "Gitter",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 275188,
+    "bytes": 277136,
     "masse": [
      86.122,
      27.0,
@@ -285,14 +285,14 @@
   "steckbrief": "modelle/steckbriefe/containerbruecke-55.json",
   "stufen": [
    {
-    "dreiecke": 71290,
+    "dreiecke": 75424,
     "materialien": [
      "Firmenfarbe",
      "Gitter",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 2593328,
+    "bytes": 2740652,
     "masse": [
      106.122,
      27.0,
@@ -300,14 +300,14 @@
     ]
    },
    {
-    "dreiecke": 7930,
+    "dreiecke": 7966,
     "materialien": [
      "Firmenfarbe",
      "Gitter",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 356224,
+    "bytes": 358176,
     "masse": [
      106.122,
      27.0,
@@ -334,14 +334,14 @@
   "steckbrief": "modelle/steckbriefe/containerbruecke-70.json",
   "stufen": [
    {
-    "dreiecke": 75168,
+    "dreiecke": 79782,
     "materialien": [
      "Firmenfarbe",
      "Gitter",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 2716732,
+    "bytes": 3235376,
     "masse": [
      128.122,
      27.0,
@@ -349,14 +349,14 @@
     ]
    },
    {
-    "dreiecke": 7956,
+    "dreiecke": 7992,
     "materialien": [
      "Firmenfarbe",
      "Gitter",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 353224,
+    "bytes": 355172,
     "masse": [
      128.122,
      27.0,
@@ -383,12 +383,12 @@
   "steckbrief": "modelle/steckbriefe/containerfeeder.json",
   "stufen": [
    {
-    "dreiecke": 22492,
+    "dreiecke": 23084,
     "materialien": [
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 852840,
+    "bytes": 875116,
     "masse": [
      187.0,
      28.7,
@@ -396,12 +396,12 @@
     ]
    },
    {
-    "dreiecke": 5770,
+    "dreiecke": 5816,
     "materialien": [
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 273636,
+    "bytes": 274584,
     "masse": [
      187.0,
      28.7,
@@ -428,14 +428,14 @@
   "steckbrief": "modelle/steckbriefe/hafenmobilkran.json",
   "stufen": [
    {
-    "dreiecke": 50778,
+    "dreiecke": 51042,
     "materialien": [
      "Firmenfarbe",
      "Gitter",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 1651520,
+    "bytes": 1662220,
     "masse": [
      50.343,
      15.4,
@@ -443,14 +443,14 @@
     ]
    },
    {
-    "dreiecke": 5794,
+    "dreiecke": 5946,
     "materialien": [
      "Firmenfarbe",
      "Gitter",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 240936,
+    "bytes": 247556,
     "masse": [
      50.3429,
      15.4,
@@ -895,14 +895,14 @@
   "steckbrief": "modelle/steckbriefe/portalhubwagen-3.json",
   "stufen": [
    {
-    "dreiecke": 22892,
+    "dreiecke": 24744,
     "materialien": [
      "Firmenfarbe",
      "Gitter",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 816216,
+    "bytes": 897136,
     "masse": [
      10.3,
      4.87,
@@ -910,13 +910,13 @@
     ]
    },
    {
-    "dreiecke": 4454,
+    "dreiecke": 5034,
     "materialien": [
      "Firmenfarbe",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 214656,
+    "bytes": 245584,
     "masse": [
      10.3,
      4.87,
@@ -924,12 +924,12 @@
     ]
    },
    {
-    "dreiecke": 912,
+    "dreiecke": 960,
     "materialien": [
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 66376,
+    "bytes": 69928,
     "masse": [
      10.3,
      4.87,
@@ -965,14 +965,14 @@
   "steckbrief": "modelle/steckbriefe/portalhubwagen-4.json",
   "stufen": [
    {
-    "dreiecke": 23638,
+    "dreiecke": 25194,
     "materialien": [
      "Firmenfarbe",
      "Gitter",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 840996,
+    "bytes": 912748,
     "masse": [
      10.3,
      4.87,
@@ -980,13 +980,13 @@
     ]
    },
    {
-    "dreiecke": 4330,
+    "dreiecke": 4846,
     "materialien": [
      "Firmenfarbe",
      "Glas",
      "Oberflaeche"
     ],
-    "bytes": 211512,
+    "bytes": 239940,
     "masse": [
      10.3,
      4.87,
@@ -994,12 +994,12 @@
     ]
    },
    {
-    "dreiecke": 968,
+    "dreiecke": 960,
     "materialien": [
      "Firmenfarbe",
      "Oberflaeche"
     ],
-    "bytes": 68636,
+    "bytes": 69932,
     "masse": [
      10.3,
      4.87,
