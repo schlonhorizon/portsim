@@ -154,7 +154,7 @@ public static class Mobilkran
                 using (w.Aus(Farben.Schwarz, Stoff.Kunststoff, 0.3f)) if (mittel) w.Quader(-7.4f, -5.0f, 4.2f, 5.9f, s * 2.245f, s * 2.262f, 0);
                 if (nah) using (w.Aus(lack, Stoff.Lack, 0.3f)) for (int i = 0; i < 12; i++) w.Traeger(new(-7.38f, 4.28f + i * 0.14f, s * 2.275f), new(-5.02f, 4.28f + i * 0.14f, s * 2.275f), 0.06f, 0.012f, 0, new Vector3(0, 1, s));
                 if (nah) using (w.Aus(weiss, Stoff.Lack, 0.3f)) { w.Quader(-3.6f, -2.75f, 3.45f, 5.45f, s * 2.245f, s * 2.275f, 0.01f); using (w.Aus(Farben.Schwarz, Stoff.Matt)) w.Quader(-2.95f, -2.85f, 4.35f, 4.50f, s * 2.275f, s * 2.31f, 0); }
-                if (mittel) w.Schrift("OSTKAI", Seite(new Vector3(-3.6f, 6.0f, s * 2.256f), s), 0.42f, Farben.Weiss);
+                if (mittel) w.Schrift("OSTKAI", Seite(new Vector3(-3.6f, 6.0f, s * 2.256f), s), 0.42f, Werkstueck.Wahl(2));
             }
             if (mittel) { using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.4f)) { foreach (float z in new[] { -0.8f, 0.8f }) w.Rohr(new(-6.8f, 6.65f, z), new(-6.8f, 7.6f, z), 0.16f, nah ? 12 : 5); w.Quader(-5.6f, -3.4f, 6.68f, 7.05f, -1.2f, 1.2f, 0.04f); } if (nah) foreach (float x in new[] { -5.0f, -4.0f }) using (w.Aus(Farben.Schwarz, Stoff.Matt, 0.2f)) w.Rohr(new(x, 7.04f, 0), new(x, 7.07f, 0), 0.42f, 18); }
         });

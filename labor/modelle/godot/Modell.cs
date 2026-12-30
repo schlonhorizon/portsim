@@ -28,6 +28,10 @@ public sealed class Modell
     public (float Mitte, float Fern)? Kleinst { get; init; }
     /// <summary>Kranlack: Blechstöße, Beulen, Rost und Ausbleichen nach dem Regler „Geräte neu–alt“.</summary>
     public bool Kranlack { get; init; }
+    /// <summary>Falsch, wenn Farbe 2 Warnfarbe ist und nicht zum Terminal gehört.</summary>
+    public bool Zweitfarbe { get; init; } = true;
+    /// <summary>Eigene, engere Grenze der nahen Stufe. 0 heißt: die der Klasse.</summary>
+    public int Nahgrenze { get; init; }
     public List<Teil> Teile { get; } = new();
     public List<(string Name, string Eltern, Vector3 Ort)> Punkte { get; } = new();
 

@@ -6,33 +6,42 @@ using static Portsim.Modelle.Fahrzeugteile;
 
 namespace Portsim.Modelle;
 
-/// <summary>Radlader und Muldenkipper nach R19. Beide lenken im Knickgelenk, vorn ist +x, der Ursprung liegt am Boden in der Mitte der Länge.</summary>
+/// <summary>
+/// Radlader (Liebherr L 586) und Muldenkipper (Volvo A30) nach labor/steckbriefe/. Beide lenken im Knickgelenk, vorn ist +x, der Ursprung liegt am Boden in der Mitte der Länge.
+/// Die Formen sind in den runden Maßen aus R19 gezeichnet und werden in „Rueck“ auf die belegten Maße gerückt. Drehpunkte stehen hier schon in den belegten Maßen.
+/// </summary>
 public static class Baumaschinen
 {
     private static readonly Color Dunkel = new(0.19f, 0.195f, 0.20f), Erde = new(0.23f, 0.19f, 0.155f);
 
-    // ================================================================ Radlader, 10,0 × 3,4 × 3,7 m
+    // ================================================================ Radlader, 9,98 × 3,43 × 3,74 m
 
-    private const float RR = 0.93f, RV = 1.30f, RH = -2.50f, Knick = -0.60f;
+    private const float RR = 0.93f, RV = 1.30f, RH = -2.50f, Knick = -0.60f, RVn = 1.32f, RHn = -2.58f, Knickn = -0.63f; // n: belegter Radstand 3,90 m, Gelenk genau in der Mitte
+    private static float LX(float x) => Werkstueck.Stufe(x, (-5.0f, -4.99f), (-3.6f, -3.68f), (RH, RHn), (Knick, Knickn), (RV, RVn), (3.38f, 3.32f), (5.0f, 4.99f));
+    private static Vector3 L(Vector3 p) => new(LX(p.X), p.Y, p.Z);
+    /// <summary>Hubarm: 3,15 m zwischen den Bolzen.</summary>
+    private static Vector3 LA(Vector3 p) => new(LX(p.X), Werkstueck.Stufe(p.Y, (0.46f, 0.495f), (2.12f, 2.12f)), p.Z);
+    private static Func<int, Werkstueck> Rueck(Func<int, Werkstueck> bau, Vector3 alt, Vector3 neu, Func<Vector3, Vector3> wie) => s => bau(s).Ruecke(p => wie(p + alt) - neu);
     private static readonly Vector3 ArmLager = new(0.62f, 2.12f, 0), SchaufelBolzen = new(3.38f, 0.46f, 0), HebelBolzen = new(2.02f, 1.62f, 0);
-    public static readonly Vector3 LaderSitz = new(-0.95f, 2.34f, 0), KipperSitz = new(2.55f, 2.10f, 0);
+    public static readonly Vector3 LaderSitz = new(-0.95f, 2.34f, 0), KipperSitz = new(2.55f, 2.10f, 0); // gezeichnete Lage
     private static Modell? _lader, _kipper;
 
     public static Modell Radlader()
     {
         if (_lader != null) return _lader;
         var m = new Modell { Id = "radlader", Name = "Radlader, groß", Klasse = Klasse.Fahrzeug, Vorn = Modell.PlusXVorn, Farben = new[] { new Color(0.93f, 0.66f, 0.08f), Dunkel, Farben.Weiss }, Grenzen = (36, 140), Kleinst = (0.26f, 0.7f) };
-        var knick = new Vector3(Knick, 1.0f, 0);
-        m.Mit("hinterwagen", null, Vector3.Zero, LaderHinten);
-        m.Mit("vorderwagen", "hinterwagen", knick, s => LaderVorn(s, knick));
-        m.Radsatz("achse_hinten", "hinterwagen", new Vector3(RH, RR, 0), RR, 0.74f, 1.22f, 0, Werkstueck.Wahl(1), 0.45f);
-        m.Radsatz("achse_vorn", "vorderwagen", new Vector3(RV, RR, 0) - knick, RR, 0.74f, 1.22f, 0, Werkstueck.Wahl(1), 0.45f);
-        m.Mit("hubarm", "vorderwagen", ArmLager - knick, LaderArm);
-        m.Mit("umlenkhebel", "hubarm", HebelBolzen - ArmLager, Umlenkhebel);
-        m.Mit("schaufel", "hubarm", SchaufelBolzen - ArmLager, Schaufel);
-        foreach (int s in PM) { int q = s; m.Mit("hubzylinder_" + (s < 0 ? "links" : "rechts"), "vorderwagen", new Vector3(0.40f, 1.12f, s * 0.62f) - knick, k => { var w = new Werkstueck(); Hydraulik(w, Vector3.Zero, new Vector3(1.55f, 0.30f, 0), 0.115f, 0.62f, Werkstueck.Wahl(2), k); return w; }); }
-        m.Punkt("drehachse", "hinterwagen", knick).Punkt("kupplung", "hinterwagen", new Vector3(-4.96f, 0.92f, 0)).Punkt("ladepunkt", "schaufel", new Vector3(4.15f, 0.75f, 0) - SchaufelBolzen).Punkt("fahrersitz", "hinterwagen", LaderSitz);
-        m.Paar("lampe_vorn", "vorderwagen", new Vector3(1.32f, 2.30f, 1.18f) - knick).Paar("lampe_hinten", "hinterwagen", new Vector3(-4.97f, 1.72f, 0.92f)).Punkt("rundumlicht", "hinterwagen", new Vector3(-1.72f, 3.62f, 0.52f));
+        Vector3 knick = new(Knick, 1.0f, 0), kn = new(Knickn, 1.0f, 0), arm = L(ArmLager), hebel = LA(HebelBolzen), bolzen = LA(SchaufelBolzen);
+        m.Mit("hinterwagen", null, Vector3.Zero, Rueck(LaderHinten, Vector3.Zero, Vector3.Zero, L));
+        m.Mit("vorderwagen", "hinterwagen", kn, Rueck(s => LaderVorn(s, knick), knick, kn, L));
+        m.Radsatz("achse_hinten", "hinterwagen", new Vector3(RHn, RR, 0), RR, 0.81f, 1.22f, 0, Werkstueck.Wahl(1), 0.45f);
+        m.Radsatz("achse_vorn", "vorderwagen", new Vector3(RVn, RR, 0) - kn, RR, 0.81f, 1.22f, 0, Werkstueck.Wahl(1), 0.45f);
+        m.Mit("hubarm", "vorderwagen", arm - kn, Rueck(LaderArm, ArmLager, arm, LA));
+        m.Mit("umlenkhebel", "hubarm", hebel - arm, Rueck(Umlenkhebel, HebelBolzen, hebel, LA));
+        m.Mit("schaufel", "hubarm", bolzen - arm, Rueck(Schaufel, SchaufelBolzen, bolzen, p => new(LX(p.X), p.Y, p.Z * 3.43f / 3.4f)));
+        foreach (int s in PM) { int q = s; var u = new Vector3(0.40f, 1.12f, s * 0.62f); m.Mit("hubzylinder_" + (s < 0 ? "links" : "rechts"), "vorderwagen", L(u) - kn, k => { var w = new Werkstueck(); Hydraulik(w, Vector3.Zero, LA(u + new Vector3(1.55f, 0.30f, 0)) - L(u), 0.115f, 0.62f, Werkstueck.Wahl(2), k); return w; }); }
+        m.Punkt("drehachse", "hinterwagen", kn).Punkt("kupplung", "hinterwagen", new Vector3(-4.95f, 0.92f, 0)).Punkt("kupplung_abschlepp_hinten", "hinterwagen", new Vector3(-4.95f, 0.92f, 0)).Punkt("ladepunkt", "schaufel", new Vector3(4.12f, 0.75f, 0) - bolzen).Punkt("fahrersitz", "hinterwagen", L(LaderSitz));
+        m.Paar("lampe_vorn", "vorderwagen", L(new Vector3(1.33f, 2.20f, 1.18f)) - kn).Paar("lampe_hinten", "hinterwagen", new Vector3(-4.96f, 1.27f, 0.92f)).Punkt("rundumlicht", "hinterwagen", L(new Vector3(-2.05f, 2.60f, 0.62f)));
+        m.Punkt("arbeitsscheinwerfer_kabine_vorn", "hinterwagen", L(new Vector3(0.05f, 3.55f, 0))).Punkt("arbeitsscheinwerfer_kabine_hinten", "hinterwagen", L(new Vector3(-1.88f, 3.55f, 0)));
         return _lader = m;
     }
 
@@ -44,7 +53,7 @@ public static class Baumaschinen
         Color lack = Werkstueck.Wahl(1), dunkel = Werkstueck.Wahl(2);
         using (w.Aus(dunkel, Stoff.Lack, 0.8f))
         {
-            w.Prisma(new Vector2[] { new(-4.85f, 0.80f), new(-3.7f, 0.62f), new(-0.95f, 0.62f), new(-0.72f, 0.85f), new(-0.72f, 1.55f), new(-4.85f, 1.45f) }, -0.62f, 0.62f, 0.03f);
+            w.Prisma(new Vector2[] { new(-4.85f, 0.80f), new(-3.7f, 0.60f), new(-3.0f, 0.575f), new(-0.95f, 0.575f), new(-0.72f, 0.85f), new(-0.72f, 1.55f), new(-4.85f, 1.45f) }, -0.62f, 0.62f, 0.03f);
             w.Rohr(new(RH, RR, -0.95f), new(RH, RR, 0.95f), 0.22f, nah ? 12 : 5, deckel: false);
             if (mittel) foreach (float y in new[] { 0.72f, 1.30f }) w.Rohr(new(Knick, y - 0.06f, 0), new(Knick, y + 0.06f, 0), 0.30f, nah ? 16 : 7);
         }
@@ -59,7 +68,7 @@ public static class Baumaschinen
         {
             w.Quader(-4.935f, -4.90f, 1.50f, 2.06f, -0.72f, 0.72f, 0);
             foreach (int s in PM) w.Quader(-4.25f, -3.0f, 1.55f, 2.10f, s * 1.035f, s * 1.052f, 0);
-            w.Rohr(new(-2.9f, 2.48f, 0.42f), new(-2.9f, 3.12f, 0.42f), 0.08f, nah ? 12 : 6);
+            w.Rohr(new(-2.9f, 2.48f, 0.42f), new(-2.9f, 3.30f, 0.42f), 0.08f, nah ? 12 : 6);
             w.Rohr(new(-3.5f, 2.48f, -0.35f), new(-3.5f, 2.78f, -0.35f), 0.15f, nah ? 14 : 6);
         }
         if (nah) using (w.Aus(lack, Stoff.Lack, 0.4f))
@@ -70,7 +79,7 @@ public static class Baumaschinen
         foreach (int s in PM)
         {
             Leuchte(w, new Vector3(-4.975f, 1.27f, s * 0.92f), new Vector3(0.05f, 0.12f, 0.30f), Farben.LichtRot, 0.16f);
-            using (w.Aus(dunkel, Stoff.Kunststoff, 0.6f)) Kotfluegel(w, new Vector3(RH, RR, s * 1.27f), 0.80f, 1.10f, nah ? 9 : mittel ? 5 : 3, 0.16f, 0.88f, mittel ? 0.03f : 0);
+            using (w.Aus(dunkel, Stoff.Kunststoff, 0.6f)) Kotfluegel(w, new Vector3(RH, RR, s * 1.24f), 0.76f, 1.10f, nah ? 9 : mittel ? 5 : 3, 0.16f, 0.88f, mittel ? 0.03f : 0);
             if (!mittel) continue;
             using (w.Aus(dunkel, Stoff.Lack, 0.7f)) // Aufstieg
             {
@@ -79,15 +88,15 @@ public static class Baumaschinen
                 for (int i = 0; i < 3; i++) w.Quader(-1.50f, -1.00f, 0.50f + i * 0.33f, 0.54f + i * 0.33f, s * 1.34f, s * 1.56f, 0);
             }
             using (w.Aus(Farben.Gelb, Stoff.Lack, 0.3f)) w.Gelaender(new Vector3[] { new(-1.72f, 1.56f, s * 1.42f), new(-1.55f, 1.56f, s * 1.42f) }, 1.0f, 1, 0.02f, false, nah ? 6 : 3);
-            if (nah) w.Schrift("L 22", Seite(new Vector3(-4.47f, 1.62f, s * 1.045f), s), 0.13f, Farben.Schwarz);
+            if (nah) w.Schrift("L 22", Seite(new Vector3(-4.47f, 1.62f, s * 1.045f), s), 0.13f, Werkstueck.Wahl(2));
         }
-        Kabine(w, stufe, -1.78f, -0.02f, 0.80f, 1.56f, 3.70f, lack, LaderSitz, 0.10f);
+        Kabine(w, stufe, -1.78f, -0.02f, 0.80f, 1.56f, 3.74f, lack, LaderSitz, 0.10f);
         if (mittel) Rundumlicht(w, new Vector3(-2.05f, 2.50f, 0.62f), nah);
         return w;
     }
 
     /// <summary>Verglaste Kabine beider Maschinen. Das Dach reicht genau bis „oben“.</summary>
-    private static void Kabine(Werkstueck w, int stufe, float hinten, float vorn, float halb, float unten, float oben, Color lack, Vector3 sitz, float neigung)
+    private static void Kabine(Werkstueck w, int stufe, float hinten, float vorn, float halb, float unten, float oben, Color lack, Vector3 sitz, float neigung, float spiegel = 0.42f)
     {
         bool nah = stufe == 0, mittel = stufe <= 1;
         w.Miss("Kabine", () =>
@@ -104,13 +113,14 @@ public static class Baumaschinen
                     Haut(w, new[] { K(vorn - neigung + 0.10f, hinten - 0.02f, oben - 0.22f, halb + 0.02f), K(vorn - neigung + 0.12f, hinten - 0.03f, oben - 0.12f, halb + 0.03f), K(vorn - neigung - 0.02f, hinten + 0.08f, oben, halb - 0.10f) }, (_, _) => 0, 1, true, false, true);
                 Lenkplatz(w, sitz, nah);
                 using (w.Aus(Innen, Stoff.Matt, 0.1f)) { w.Quader(hinten + 0.05f, vorn - 0.06f, unten + 0.01f, unten + 0.05f, -halb + 0.05f, halb - 0.05f, 0); w.Quader(new Vector3(sitz.X + 0.15f, sitz.Y + 0.14f, 0.42f), new Vector3(0.55f, 0.10f, 0.18f), 0.03f); if (nah) w.Rohr(new(sitz.X + 0.38f, sitz.Y + 0.18f, 0.42f), new(sitz.X + 0.36f, sitz.Y + 0.33f, 0.42f), 0.022f, 6); }
-                foreach (int s in PM) { Spiegel(w, new Vector3(vorn - neigung - 0.05f, oben - 0.75f, s * (halb - 0.04f)), 0.42f, s, 0.46f, nah); }
+                foreach (int s in PM) { Spiegel(w, new Vector3(vorn - neigung - 0.05f, oben - 0.75f, s * (halb - 0.04f)), spiegel, s, 0.46f, nah); }
             }
             else
             {
                 using (w.Aus(Scheibe, Stoff.Matt, 0)) w.Quader(hinten, vorn, unten, oben - 0.2f, -halb, halb, 0);
                 using (w.Aus(lack, Stoff.Lack, 0.3f)) w.Quader(hinten - 0.03f, vorn, oben - 0.2f, oben, -halb - 0.03f, halb + 0.03f, 0);
             }
+            if (mittel && neigung < 0.2f) foreach (int s in PM) w.Scheinwerfer(new Vector3(hinten - 0.06f, oben - 0.16f, s * (halb - 0.22f)), new Vector3(-1, -0.35f, 0), 0.18f, 0.12f, Farben.LichtKalt, 0.7f);
             foreach (int s in PM) if (mittel) w.Scheinwerfer(new Vector3(vorn - neigung + 0.13f, oben - 0.16f, s * (halb - 0.26f)), new Vector3(1, -0.3f, 0), 0.20f, 0.13f, Farben.LichtKalt, 0.8f);
         });
     }
@@ -123,13 +133,13 @@ public static class Baumaschinen
         using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.55f))
         {
             foreach (int s in PM) w.Prisma(new Vector2[] { new(-0.25f, 0.60f), new(1.75f, 0.60f), new(1.95f, 0.85f), new(1.80f, 1.20f), new(1.10f, 1.45f), new(0.88f, 2.20f), new(0.62f, 2.36f), new(0.38f, 2.24f), new(0.05f, 1.45f), new(-0.25f, 1.30f) }, s * 0.42f, s * 0.54f, mittel ? 0.02f : 0);
-            w.Quader(-0.42f, 1.7f, 0.66f, 1.15f, -0.43f, 0.43f, mittel ? 0.03f : 0);
+            w.Quader(-0.42f, 1.7f, 0.60f, 1.15f, -0.43f, 0.43f, mittel ? 0.03f : 0);
         }
         using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.4f)) { w.Rohr(ArmLager + Vector3.Back * -0.72f, ArmLager + Vector3.Back * 0.72f, 0.09f, nah ? 12 : 5); w.Rohr(new(RV, RR, -0.95f), new(RV, RR, 0.95f), 0.22f, nah ? 12 : 5, deckel: false); }
         if (mittel) Hydraulik(w, new Vector3(0.45f, 1.72f, 0), HebelBolzen + new Vector3(-0.10f, 0.66f, 0), 0.13f, 0.62f, Werkstueck.Wahl(2), stufe);
         foreach (int s in PM)
         {
-            using (w.Aus(Werkstueck.Wahl(2), Stoff.Kunststoff, 0.7f)) Kotfluegel(w, new Vector3(RV, RR, s * 1.24f), 0.78f, 1.08f, nah ? 8 : mittel ? 4 : 2, 0.36f, 0.90f, mittel ? 0.03f : 0);
+            using (w.Aus(Werkstueck.Wahl(2), Stoff.Kunststoff, 0.7f)) Kotfluegel(w, new Vector3(RV, RR, s * 1.235f), 0.77f, 1.08f, nah ? 8 : mittel ? 4 : 2, 0.36f, 0.90f, mittel ? 0.03f : 0);
             if (mittel) using (w.Aus(Werkstueck.Wahl(2), Stoff.Lack, 0.5f)) { w.Traeger(new(1.0f, 1.35f, s * 0.54f), new(1.2f, 2.10f, s * 1.10f), 0.07f, 0.07f, 0); w.Quader(new Vector3(1.24f, 2.20f, s * 1.18f), new Vector3(0.16f, 0.30f, 0.34f), 0.03f); }
             Leuchte(w, new Vector3(1.33f, 2.20f, s * 1.18f), new Vector3(0.03f, 0.18f, 0.24f), Farben.LichtKalt, 0.9f);
             if (nah) using (w.Aus(Farben.LichtGelb, Stoff.Leuchte, 0, 0.12f)) w.Quader(new Vector3(1.30f, 2.20f, s * 1.36f), new Vector3(0.06f, 0.16f, 0.03f), 0);
@@ -189,26 +199,31 @@ public static class Baumaschinen
         return w;
     }
 
-    // ================================================================ Muldenkipper, 10,2 × 2,9 × 3,4 m
+    // ================================================================ Muldenkipper, 10,34 × 2,99 × 3,41 m
 
     private const float KR = 0.81f, KV = 2.95f, KH1 = -1.25f, KH2 = -2.93f, KKnick = 1.62f;
-    private static readonly Vector3 KippLager = new(-3.75f, 1.42f, 0);
+    private const float KVn = 2.41f, KKnickn = 1.20f, KH1n = -1.854f, KH2n = -3.544f, KRn = 0.805f; // n: belegte Lage
+    private static float KX(float x) => Werkstueck.Stufe(x, (-5.0967f, -5.172f), (-3.75f, -4.16f), (KH2, KH2n), (KH1, KH1n), (KKnick, KKnickn), (2.20f, 1.66f), (3.70f, 3.16f), (5.10f, 5.172f));
+    private static Vector3 K(Vector3 p) => new(KX(p.X), Werkstueck.Stufe(p.Y, (3.0f, 3.0f), (3.40f, 3.406f)), p.Z);
+    /// <summary>Mulde: 5,382 m lang, 2,81 m breit.</summary>
+    private static Vector3 KM(Vector3 p) => new(Werkstueck.Stufe(p.X, (-5.0967f, -5.1695f), (-3.75f, -4.16f), (1.28f, 0.21f), (1.80f, 0.86f)), p.Y, p.Z * 2.81f / 2.90f);
+    private static readonly Vector3 KippLager = new(-3.75f, 1.42f, 0), KippLagern = new(-4.16f, 1.42f, 0);
 
     public static Modell Kipper()
     {
         if (_kipper != null) return _kipper;
         var m = new Modell { Id = "muldenkipper", Name = "Muldenkipper", Klasse = Klasse.Fahrzeug, Vorn = Modell.PlusXVorn, Farben = new[] { new Color(0.93f, 0.66f, 0.08f), Dunkel, Farben.Weiss }, Grenzen = (36, 140), Kleinst = (0.26f, 0.7f) };
-        var knick = new Vector3(KKnick, 1.0f, 0);
-        m.Mit("vorderwagen", null, Vector3.Zero, KipperVorn);
-        m.Mit("hinterwagen", "vorderwagen", knick, s => KipperHinten(s, knick));
-        m.Radsatz("achse_vorn", "vorderwagen", new Vector3(KV, KR, 0), KR, 0.60f, 1.14f, 0, Werkstueck.Wahl(1), 0.45f);
-        m.Radsatz("achse_hinten_1", "hinterwagen", new Vector3(KH1, KR, 0) - knick, KR, 0.60f, 1.14f, 0, Werkstueck.Wahl(1), 0.45f);
-        m.Radsatz("achse_hinten_2", "hinterwagen", new Vector3(KH2, KR, 0) - knick, KR, 0.60f, 1.14f, 0, Werkstueck.Wahl(1), 0.45f);
-        m.Mit("mulde", "hinterwagen", KippLager - knick, Mulde);
-        m.Mit("ladung", "mulde", Vector3.Zero, Ladung);
-        foreach (int s in PM) m.Mit("kippzylinder_" + (s < 0 ? "links" : "rechts"), "hinterwagen", new Vector3(0.05f, 0.98f, s * 0.66f) - knick, k => { var w = new Werkstueck(); Hydraulik(w, Vector3.Zero, new Vector3(-1.45f, 0.62f, 0), 0.10f, 0.7f, Werkstueck.Wahl(2), k); return w; });
-        m.Punkt("drehachse", "vorderwagen", knick).Punkt("kupplung", "hinterwagen", new Vector3(-4.0f, 0.95f, 0) - knick).Punkt("ladepunkt", "mulde", new Vector3(-1.7f, 1.62f, 0) - KippLager).Punkt("fahrersitz", "vorderwagen", KipperSitz);
-        m.Paar("lampe_vorn", "vorderwagen", new Vector3(5.06f, 1.42f, 0.78f)).Paar("lampe_hinten", "hinterwagen", new Vector3(-4.12f, 1.12f, 0.95f) - knick);
+        Vector3 knick = new(KKnick, 1.0f, 0), kn = new(KKnickn, 1.0f, 0);
+        m.Mit("vorderwagen", null, Vector3.Zero, Rueck(KipperVorn, Vector3.Zero, Vector3.Zero, K));
+        m.Mit("hinterwagen", "vorderwagen", kn, Rueck(s => KipperHinten(s, knick), knick, kn, K));
+        foreach (var (name, an, x) in new[] { ("achse_vorn", "vorderwagen", KVn), ("achse_hinten_1", "hinterwagen", KH1n), ("achse_hinten_2", "hinterwagen", KH2n) })
+            m.Radsatz(name, an, new Vector3(x, KRn, 0) - (an == "hinterwagen" ? kn : Vector3.Zero), KRn, 0.775f, 1.108f, 0, Werkstueck.Wahl(1), 0.45f);
+        m.Mit("mulde", "hinterwagen", KippLagern - kn, Rueck(Mulde, KippLager, KippLagern, KM));
+        m.Mit("ladung", "mulde", Vector3.Zero, Rueck(Ladung, KippLager, KippLagern, KM));
+        foreach (int s in PM) { var u = new Vector3(0.05f, 0.98f, s * 0.66f); m.Mit("kippzylinder_" + (s < 0 ? "links" : "rechts"), "hinterwagen", K(u) - kn, k => { var w = new Werkstueck(); Hydraulik(w, Vector3.Zero, KM(u + new Vector3(-1.45f, 0.62f, 0)) - K(u), 0.10f, 0.7f, Werkstueck.Wahl(2), k); return w; }); }
+        m.Punkt("drehachse", "vorderwagen", kn).Punkt("kupplung", "hinterwagen", K(new Vector3(-4.0f, 0.95f, 0)) - kn).Punkt("ladepunkt", "mulde", KM(new Vector3(-1.7f, 1.62f, 0)) - KippLagern).Punkt("fahrersitz", "vorderwagen", K(KipperSitz));
+        m.Punkt("kupplung_abschlepp_vorn", "vorderwagen", new Vector3(5.12f, 0.90f, 0)).Punkt("arbeitsscheinwerfer_kabine", "vorderwagen", K(new Vector3(3.41f, 3.22f, 0))).Punkt("rundumlicht", "vorderwagen", K(new Vector3(1.98f, 2.70f, -0.62f)));
+        m.Paar("lampe_vorn", "vorderwagen", K(new Vector3(5.06f, 1.42f, 0.78f))).Paar("lampe_hinten", "hinterwagen", K(new Vector3(-4.12f, 1.12f, 0.95f)) - kn);
         return _kipper = m;
     }
 
@@ -222,6 +237,7 @@ public static class Baumaschinen
         {
             w.Prisma(new Vector2[] { new(1.75f, 0.70f), new(4.4f, 0.70f), new(4.9f, 0.92f), new(4.9f, 1.25f), new(1.75f, 1.40f) }, -0.55f, 0.55f, 0.03f);
             w.Rohr(new(KV, KR, -0.9f), new(KV, KR, 0.9f), 0.20f, nah ? 12 : 5, deckel: false);
+            if (mittel) w.Quader(KV - 0.24f, KV + 0.24f, 0.475f, 1.05f, -0.24f, 0.24f, 0.08f); // Ausgleichsgetriebe, tiefste Stelle
             if (mittel) foreach (float y in new[] { 0.75f, 1.25f }) w.Rohr(new(KKnick, y - 0.06f, 0), new(KKnick, y + 0.06f, 0), 0.28f, nah ? 16 : 7);
             w.Prisma(new Vector2[] { new(4.55f, 0.72f), new(4.95f, 0.80f), new(5.08f, 1.0f), new(5.08f, 1.16f), new(4.55f, 1.16f) }, -1.20f, 1.20f, 0.04f); // Stoßstange
         }
@@ -230,7 +246,7 @@ public static class Baumaschinen
         {
             (Vector3[], string[]) H(float v, float b, float y) => Ring(3.45f, v, b, y, 0.28f, 0.05f, n);
             Haut(w, mittel ? new[] { H(5.09f, 1.10f, 1.12f), H(5.10f, 1.12f, 1.62f), H(4.98f, 1.10f, 1.90f), H(4.60f, 1.02f, 2.12f), H(4.10f, 0.96f, 2.24f) } : new[] { H(5.10f, 1.12f, 1.12f), H(5.02f, 1.10f, 1.80f), H(4.2f, 0.98f, 2.24f) }, (_, _) => 0, 1, true, false);
-            foreach (int s in PM) Kotfluegel(w, new Vector3(KV, KR, s * 1.18f), 0.53f, 1.02f, nah ? 9 : mittel ? 5 : 3, 0.06f, 0.94f, mittel ? 0.04f : 0);
+            foreach (int s in PM) Kotfluegel(w, new Vector3(KV, KR, s * 1.2155f), 0.56f, 1.02f, nah ? 9 : mittel ? 5 : 3, 0.06f, 0.94f, mittel ? 0.04f : 0);
         }
         if (mittel) using (w.Aus(Farben.Schwarz, Stoff.Kunststoff, 0.3f)) w.Quader(5.08f, 5.10f, 1.22f, 1.66f, -0.52f, 0.52f, 0);
         if (mittel) using (w.Aus(lack, Stoff.Lack, 0.3f)) w.Prisma(new Vector2[] { new(3.52f, 2.18f), new(4.62f, 2.09f), new(4.50f, 2.20f), new(4.20f, 2.31f), new(3.52f, 2.36f) }, -0.42f, 0.42f, 0.03f); // Buckel über dem Motor
@@ -246,10 +262,12 @@ public static class Baumaschinen
                 foreach (float x in new[] { 1.72f, 2.06f }) w.Quader(x - 0.02f, x + 0.02f, 0.45f, 1.55f, s * 0.90f, s * 0.95f, 0);
             }
             using (w.Aus(Farben.Gelb, Stoff.Lack, 0.3f)) w.Leitung(new Vector3[] { new(3.55f, 1.86f, s * 1.36f), new(3.55f, 2.60f, s * 1.36f), new(4.25f, 2.55f, s * 1.10f), new(4.5f, 2.12f, s * 1.0f) }, 0.02f, nah ? 6 : 3);
-            if (nah) w.Schrift("K 30", Seite(new Vector3(4.42f, 1.50f, s * 1.122f), s), 0.24f, Farben.Schwarz);
+            if (nah) w.Schrift("K 30", Seite(new Vector3(4.42f, 1.50f, s * 1.122f), s), 0.24f, Werkstueck.Wahl(2));
         }
         if (mittel) using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.5f)) w.Rohr(new(3.62f, 1.9f, 0.98f), new(3.62f, 3.05f, 0.98f), 0.075f, nah ? 12 : 5);
-        Kabine(w, stufe, 1.88f, 3.50f, 0.86f, 1.36f, 3.40f, lack, KipperSitz, 0.22f);
+        Kabine(w, stufe, 1.88f, 3.50f, 0.8795f, 1.36f, 3.40f, lack, KipperSitz, 0.22f, 0.789f);
+        if (!mittel) using (w.Aus(Farben.Schwarz, Stoff.Matt, 0.3f)) w.Quader(3.30f, 3.42f, 2.50f, 2.80f, -1.7285f, 1.7285f, 0); // Spiegel samt Armen, von fern ein Strich hinter der Scheibe
+        if (mittel) { using (w.Aus(dunkel, Stoff.Lack, 0.5f)) w.Quader(1.80f, 2.10f, 2.50f, 2.54f, -0.95f, -0.55f, 0); Rundumlicht(w, new Vector3(1.86f, 2.54f, -0.86f), nah); using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.4f)) foreach (int s in PM) w.Rohr(new(5.0f, 0.92f, s * 0.30f), new(5.09f, 0.92f, s * 0.30f), 0.07f, nah ? 12 : 5); }
         return w;
     }
 
@@ -261,7 +279,7 @@ public static class Baumaschinen
         foreach (int s in PM) w.Prisma(new Vector2[] { new(1.35f, 0.78f), new(0.6f, 0.95f), new(-4.1f, 0.95f), new(-4.1f, 1.32f), new(1.35f, 1.32f) }, s * 0.36f, s * 0.52f, mittel ? 0.02f : 0);
         w.Quader(1.0f, 1.50f, 0.78f, 1.28f, -0.52f, 0.52f, mittel ? 0.03f : 0);
         w.Quader(-4.12f, -3.9f, 0.90f, 1.30f, -1.15f, 1.15f, mittel ? 0.02f : 0);
-        foreach (float x in new[] { KH1, KH2 }) w.Rohr(new(x, KR, -0.9f), new(x, KR, 0.9f), 0.19f, nah ? 12 : 5, deckel: false);
+        foreach (float x in new[] { KH1, KH2 }) { w.Rohr(new(x, KR, -0.9f), new(x, KR, 0.9f), 0.19f, nah ? 12 : 5, deckel: false); if (mittel) w.Quader(x - 0.24f, x + 0.24f, 0.475f, 1.05f, -0.24f, 0.24f, 0.08f); }
         if (mittel) foreach (int s in PM) { w.Traeger(new(KH1, 0.98f, s * 0.62f), new(KH2, 0.98f, s * 0.62f), 0.12f, 0.22f, 0.02f); w.Rohr(new((KH1 + KH2) / 2, 1.0f, s * 0.5f), new((KH1 + KH2) / 2, 1.0f, s * 0.72f), 0.14f, nah ? 12 : 5); }
         using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.4f)) if (mittel) w.Rohr(KippLager + Vector3.Back * -0.7f, KippLager + Vector3.Back * 0.7f, 0.09f, nah ? 12 : 5);
         foreach (int s in PM) Leuchte(w, new Vector3(-4.125f, 1.12f, s * 0.95f), new Vector3(0.02f, 0.12f, 0.30f), Farben.LichtRot, 0.16f);
@@ -270,7 +288,7 @@ public static class Baumaschinen
     }
 
     // Querschnitte der Mulde: x, Boden, Knick, Oberkante
-    private static readonly (float X, float Boden, float Knick, float Oben)[] Form = { (1.28f, 1.72f, 2.15f, 3.02f), (0.70f, 1.52f, 2.02f, 2.98f), (-3.30f, 1.46f, 1.98f, 2.74f), (-5.0967f, 2.10f, 2.42f, 2.62f) };
+    private static readonly (float X, float Boden, float Knick, float Oben)[] Form = { (1.28f, 1.72f, 2.15f, 2.92f), (0.70f, 1.52f, 2.02f, 2.906f), (-3.30f, 1.46f, 1.98f, 2.74f), (-5.0967f, 2.10f, 2.42f, 2.62f) };
 
     private static Werkstueck Mulde(int stufe)
     {
@@ -294,12 +312,12 @@ public static class Baumaschinen
         foreach (int s in PM)
         {
             for (int i = 0; i + 1 < Form.Length; i++) w.Traeger(new(Form[i].X, Form[i].Oben - 0.04f, s * 1.40f), new(Form[i + 1].X, Form[i + 1].Oben - 0.04f, s * 1.40f), 0.10f, 0.10f, 0);
-            if (mittel) foreach (float x in new[] { 0.3f, -0.9f, -2.1f, -3.2f }) { float t = Mathf.InverseLerp(0.7f, -3.3f, x), o = Mathf.Lerp(2.98f, 2.74f, t), k = Mathf.Lerp(2.02f, 1.98f, t); w.Traeger(new(x, k, s * 1.38f), new(x, o - 0.05f, s * 1.425f), 0.14f, 0.05f, 0, Vector3.Back * s); w.Traeger(new(x, 1.52f, s * 0.84f), new(x, k, s * 1.38f), 0.14f, 0.05f, 0, Vector3.Back * s); }
+            if (mittel) foreach (float x in new[] { 0.3f, -0.9f, -2.1f, -3.2f }) { float t = Mathf.InverseLerp(0.7f, -3.3f, x), o = Mathf.Lerp(2.906f, 2.74f, t), k = Mathf.Lerp(2.02f, 1.98f, t); w.Traeger(new(x, k, s * 1.38f), new(x, o - 0.05f, s * 1.425f), 0.14f, 0.05f, 0, Vector3.Back * s); w.Traeger(new(x, 1.52f, s * 0.84f), new(x, k, s * 1.38f), 0.14f, 0.05f, 0, Vector3.Back * s); }
             if (mittel) w.Quader(-4.1f, -2.8f, 1.30f, 1.50f, s * 0.54f, s * 0.68f, 0.02f);
         }
-        w.Traeger(new(1.25f, 2.98f, -1.4f), new(1.25f, 2.98f, 1.4f), 0.10f, 0.10f, 0);
-        if (mittel) { using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.5f)) w.Prisma(new Vector2[] { new(1.22f, 3.02f), new(1.80f, 3.16f), new(1.80f, 3.11f), new(1.22f, 2.92f) }, -1.2f, 1.2f, 0); }
-        if (nah) foreach (int s in PM) w.Schrift("OSTKAI", Seite(new Vector3(-1.5f, 2.42f, s * 1.4498f), s), 0.22f, Farben.Schwarz);
+        w.Traeger(new(1.25f, 2.88f, -1.4f), new(1.25f, 2.88f, 1.4f), 0.10f, 0.10f, 0);
+        if (mittel) { using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.5f)) w.Prisma(new Vector2[] { new(1.22f, 2.92f), new(1.80f, 3.10f), new(1.80f, 3.05f), new(1.22f, 2.82f) }, -1.2f, 1.2f, 0); }
+        if (nah) foreach (int s in PM) w.Schrift("OSTKAI", Seite(new Vector3(-1.5f, 2.42f, s * 1.4498f), s), 0.22f, Werkstueck.Wahl(2));
         return w;
     }
 
@@ -311,7 +329,7 @@ public static class Baumaschinen
         var p = new Vector3[nx + 1, nz + 1];
         for (int i = 0; i <= nx; i++) for (int k = 0; k <= nz; k++)
         {
-            float u = (float)i / nx, v = (float)k / nz * 2 - 1, x = Mathf.Lerp(1.22f, -4.3f, u), rand = Mathf.Lerp(2.88f, 2.52f, u);
+            float u = (float)i / nx, v = (float)k / nz * 2 - 1, x = Mathf.Lerp(1.22f, -4.3f, u), rand = Mathf.Lerp(2.80f, 2.52f, u);
             float haufen = 0.62f * (1 - v * v) * Mathf.Sin(Mathf.Pi * Mathf.Clamp(u * 1.02f, 0, 1));
             float zufall = i is 0 || i == nx || k == 0 || k == nz ? 0 : 0.055f * Mathf.Sin(x * 3.1f + v * 2.2f) + 0.035f * Mathf.Sin(x * 5.2f - v * 5.0f);
             float ab = Mathf.SmoothStep(0.80f, 1.0f, u); // hinten läuft die Ladung zur Klappe hin aus

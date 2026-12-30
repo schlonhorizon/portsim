@@ -136,7 +136,7 @@ public static class Kranteile
                 foreach (int seite in PM)
                 {
                     float x = sx * R + seite * px;
-                    w.Schrift("OSTKAI", Wand(new Vector3(x + seite * 0.006f, pm, seite * 6.2f), seite * 90), portal * 0.62f, Farben.Weiss);
+                    w.Schrift("OSTKAI", Wand(new Vector3(x + seite * 0.006f, pm, seite * 6.2f), seite * 90), portal * 0.62f, Haus);
                     Tafel(w, Wand(new Vector3(x, pm, seite * -5.2f), seite * 90), "SWL " + Last(m), portal * 0.30f, portal * 1.75f);
                 }
                 foreach (int sz in PM)
@@ -288,7 +288,7 @@ public static class Kranteile
             {
                 using (w.Aus(Gelb, Stoff.Warnstreifen, 0.4f)) foreach (int e in PM) w.Quader(x + e * 0.62f - 0.12f, x + e * 0.62f + 0.12f, 1.02f, 2.06f, z, z + s * 0.012f, 0);
                 using (w.Aus(Kabel, Stoff.Gummi, 0.3f)) for (int i = 0; i < 3; i++) w.Leitung(new Vector3[] { new(x - 0.5f + i * 0.09f, 2.08f, s * 1.3f), new(x - 0.55f + i * 0.09f, 2.32f, s * 2.0f), new(x - 0.52f + i * 0.09f, 2.22f, s * 2.9f), new(x - 0.35f + i * 0.09f, 1.98f, s * 3.4f) }, 0.024f, 6);
-                w.Schrift("MAX 90 t", Wand(new Vector3(x, 1.55f, z + s * 0.004f), s > 0 ? 0 : 180), 0.20f, Farben.Weiss);
+                w.Schrift("MAX 90 t", Wand(new Vector3(x, 1.55f, z + s * 0.004f), s > 0 ? 0 : 180), 0.20f, Haus);
                 Oese(w, new Transform3D(new Basis(Vector3.Right, -Mathf.Pi / 2), new Vector3(x + 0.6f, 2.10f, s * 2.6f)));
             }
             // Werkzeugkästen zwischen den Rädern, Kabelbahn am Längsträger
@@ -318,7 +318,7 @@ public static class Kranteile
         {
             // Nummer hoch am Turm, Traglast in Augenhöhe
             var (a, _, x) = Turm(25.8f);
-            w.Schrift("OSTKAI", new Transform3D(new Basis(Vector3.Up, s > 0 ? 0 : Mathf.Pi) * new Basis(Vector3.Back, Mathf.Pi / 2), new Vector3(x, 30.2f, s * (Turm(28).A + 0.015f))), 0.72f, Farben.Weiss);
+            w.Schrift("OSTKAI", new Transform3D(new Basis(Vector3.Up, s > 0 ? 0 : Mathf.Pi) * new Basis(Vector3.Back, Mathf.Pi / 2), new Vector3(x, 30.2f, s * (Turm(28).A + 0.015f))), 0.72f, Haus);
             (a, _, x) = Turm(12.0f); Tafel(w, Wand(new Vector3(x, 12.0f, s * (a + 0.02f)), s > 0 ? 0 : 180), "M1", 1.05f, 1.75f);
             (a, _, x) = Turm(7.4f); Tafel(w, Wand(new Vector3(x - 0.25f, 7.5f, s * (a + 0.03f)), s > 0 ? 0 : 180), "SWL 104 t", 0.26f, 1.55f);
             foreach (float y in new[] { 6.0f, 11.0f, 16.5f, 23.0f, 29.5f }) { (a, _, x) = Turm(y); foreach (int q in PM) Oese(w, Wand(new Vector3(x + q * 0.6f, y + 1.1f, s * a), s > 0 ? 0 : 180)); }
@@ -385,7 +385,7 @@ public static class Kranteile
             if (m.Art != Bauart.Fachwerk)
             {
                 float h = (o - u) * (m.Art == Bauart.Einkasten ? 0.46f : 0.30f), y = m.Art == Bauart.Einkasten ? mitte + 0.45f : o - 0.42f;
-                w.Schrift("OSTKAI", Wand(new Vector3(s * (wand + 0.10f), y, L * 0.42f), s * 90), h, Farben.Weiss);
+                w.Schrift("OSTKAI", Wand(new Vector3(s * (wand + 0.10f), y, L * 0.42f), s * 90), h, Haus);
             }
             else Tafel(w, Wand(new Vector3(s * (m.TraegerX + 0.20f), mitte, L * 0.45f), s * 90), "OSTKAI", 1.0f, 5.2f, Lack, Farben.Weiss);
             for (float z = 4; z < L - 18; z += 9.3f) Oese(w, new Transform3D(new Basis(Vector3.Right, -Mathf.Pi / 2), new Vector3(s * (m.TraegerX - 0.25f), o, z)));

@@ -132,7 +132,7 @@ public partial class Szene : Node3D
     private void Fahrzeuge(Containerlager lager)
     {
         _zug = Exemplar.Stelle(Zugmaschine.Modell(), this, new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ));
-        Exemplar.Stelle(Zugmaschine.AnhaengerModell(), this, new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ));
+        var anh = Exemplar.Stelle(Zugmaschine.AnhaengerModell(), this, new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ));
         var rs = Exemplar.Stelle(ReachStacker.Modell(), this, new Vector3(-21, 0, -57), -62);
         Mensch.Fahrer(rs, Vector3.Right, true, Mensch.Orange, Mensch.HelmGelb, 2);
         var mk = Exemplar.Stelle(Mobilkran.Modell(), this, new Vector3(-112, 0, -14.5f), 0);
@@ -149,8 +149,31 @@ public partial class Szene : Node3D
         lager.Setze(Containerlager.Typ.Normal40, new Transform3D(new Basis(Vector3.Up, Mathf.Pi), new Vector3(-22, 0, -43.1f) + Sattelzug.Ladepunkt), 8, 0.37f);
         Mensch.Fahrer(last, Vector3.Right, true, Mensch.Blau, Mensch.HelmWeiss, 1);
         Mensch.Fahrer(_zug, Vector3.Right, true, Mensch.Gelb, Mensch.HelmGelb, 0);
-        _fahrend.AddRange(new[] { rs, rl, kp, last });
+        // Portalhubwagen: der kleine bringt einen Container, der große steht über einer Reihe und setzt die vierte Lage
+        var p3 = Exemplar.Stelle(Portalhubwagen.Modell(3), this, new Vector3(-90, 0, -21.5f), 176);
+        var p4 = Exemplar.Stelle(Portalhubwagen.Modell(4), this, new Vector3(-82, 0, -38.2f), 0);
+        Hubwagen = new[] { p3, p4 };
+        Mensch.Fahrer(p3, Vector3.Forward, false, Mensch.Orange, Mensch.HelmGelb, 3); Mensch.Fahrer(p4, Vector3.Forward, false, Mensch.Gelb, Mensch.HelmWeiss, 0);
+        foreach (var (reihe, lagen) in new[] { (-38.2f, new[] { 3, 1 }), (-42.0f, new[] { 2, 3 }) }) for (int b = 0; b < 2; b++) for (int l = 0; l < lagen[b]; l++)
+            lager.Setze(Containerlager.Typ.Normal40, new Transform3D(new Basis(Vector3.Up, (l + b) % 2 * Mathf.Pi), new Vector3(-82 + b * 12.75f, l * Containerlager.Hoehe(Containerlager.Typ.Normal40), reihe)), (b * 5 + l * 3 + (reihe < -40 ? 2 : 7)) % Gestaltungen.Alle.Length, (l * 0.31f + b * 0.17f) % 1);
+        for (int i = 0; i < 2; i++) { var last_ = new Containerlager { Name = "last" }; Hubwagen[i].Teile["greifrahmen"].AddChild(last_); last_.Setze(Containerlager.Typ.Normal40, new Transform3D(Basis.Identity, new Vector3(0, -Containerlager.Hoehe(Containerlager.Typ.Normal40) - 0.01f, 0)), i == 0 ? 3 : 6, 0.4f); last_.Schliesse(); _ladungen.Add(last_); }
+        HubwagenUm(true);
+        _fahrend.AddRange(new[] { rs, rl, kp, last, p3, p4 });
+        Geraete.AddRange(Kraene.Select(k => k.Exemplar).Concat(new[] { _zug, anh, rs, mk, rl, kp, p3, p4 })); // der Sattelzug gehört einem Kunden
         foreach (var e in _fahrend) Kontakt(e);
+    }
+
+    /// <summary>Alles, was dem Terminal gehört und seine Farben trägt.</summary>
+    public List<Exemplar> Geraete { get; } = new();
+    public Exemplar[] Hubwagen { get; private set; } = Array.Empty<Exemplar>();
+    private float _hub, _hubZiel;
+    /// <summary>Hebt und senkt beide Portalhubwagen und lenkt den kleinen von der einen Kurve in die andere.</summary>
+    public void HubwagenUm(bool sofort = false) { if (sofort) { _hub = _hubZiel; Hubwagenlage(); } else _hubZiel = 1 - _hubZiel; }
+    private void Hubwagenlage()
+    {
+        float t = Mathf.SmoothStep(0, 1, _hub), last = Containerlager.Hoehe(Containerlager.Typ.Normal40);
+        Portalhubwagen.Setze(Hubwagen[0], 3, Mathf.Lerp(last + 0.45f, 8.2f, t), 40, Mathf.Abs(t - 0.5f) < 0.02f ? 0 : 5.9f / (1 - 2 * t));
+        Portalhubwagen.Setze(Hubwagen[1], 4, Mathf.Lerp(11.4f, last * 4 + 0.02f, t), 40);
     }
 
     private Containerlager _lager = null!;
@@ -242,8 +265,8 @@ public partial class Szene : Node3D
         // Zugmaschine
         var zug = new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ);
         foreach (int s in new[] { -1, 1 }) Strahler(zug + new Vector3(2.75f, 0.70f, s * 0.8f), zug + new Vector3(9, -0.4f, s * 1.3f), 34, 78, Farben.LichtKalt, 5.5f, dunst: 0.5f, weit: 0.35f);
-        foreach (int s in new[] { -1, 1 }) Lampe(new OmniLight3D { Position = zug + new Vector3(-12.95f, 0.85f, s * 0.92f), OmniRange = 4, LightColor = Farben.LichtRot }, 0.9f);
-        _rundum = new OmniLight3D { Position = zug + new Vector3(1.30f, 3.45f, -0.55f), OmniRange = 11, LightColor = Farben.LichtGelb, OmniAttenuation = 1.4f };
+        foreach (int s in new[] { -1, 1 }) Lampe(new OmniLight3D { Position = zug + new Vector3(Zugmaschine.Lademitte - 6.33f, 0.85f, s * 0.92f), OmniRange = 4, LightColor = Farben.LichtRot }, 0.9f);
+        _rundum = new OmniLight3D { Position = zug + new Vector3(1.35f, 3.31f, -0.54f), OmniRange = 11, LightColor = Farben.LichtGelb, OmniAttenuation = 1.4f };
         AddChild(_rundum);
         if (Feeder != null) Schiffslicht(Feeder, Schiffe.Klein);
         if (Riese != null) Schiffslicht(Riese, Schiffe.Gross);
@@ -298,6 +321,7 @@ public partial class Szene : Node3D
 
     public override void _Process(double delta)
     {
+        if (_hub != _hubZiel) { _hub = Mathf.MoveToward(_hub, _hubZiel, (float)delta / 9); Hubwagenlage(); }
         if (_rundum == null) return;
         float t = Time.GetTicksMsec() / 1000f;
         RenderingServer.GlobalShaderParameterSet("uhr", t % 3600);

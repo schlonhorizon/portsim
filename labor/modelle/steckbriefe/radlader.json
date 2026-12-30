@@ -1,114 +1,220 @@
 {
- "id": "radlader",
- "art": "fahrzeug",
- "vorbild": "Radlader, groß, 32,6 t, Bauart ohne Marke",
- "masse": {
-  "laenge": {
-   "wert": 10.0,
-   "einheit": "m",
-   "art": "belegt",
-   "quelle": "docs/research/R19-fuhrpark.md"
+  "id": "radlader",
+  "art": "fahrzeug",
+  "vorbild": "Liebherr L 586 XPower (Grossradlader, Z-Kinematik Standard, 6,0-m3-Schaufel)",
+  "masse": {
+    "laenge": {
+      "wert": 9.98,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Overall length L mit 6,0-m3-Schaufel GPB2 = 9980 mm)"
+    },
+    "breite_schaufel": {
+      "wert": 3.43,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Bucket width = 3430 mm)"
+    },
+    "breite": {
+      "wert": 3.43,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Bucket width = 3430 mm)"
+    },
+    "hoehe": {
+      "wert": 3.74,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Height above operator's cab H = 3740 mm)"
+    },
+    "hoehe_auspuff": {
+      "wert": 3.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Height above exhaust I = 3300 mm)"
+    },
+    "radstand": {
+      "wert": 3.9,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Wheelbase K = 3900 mm)"
+    },
+    "spurweite": {
+      "wert": 2.44,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 7: Track width 2440 mm mit allen Reifen)"
+    },
+    "bodenfreiheit": {
+      "wert": 0.575,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Ground clearance J = 575 mm)"
+    },
+    "hubarm_laenge": {
+      "wert": 3.15,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Lift arm length STD = 3150 mm; High Lift = 3450 mm)"
+    },
+    "schaufeldrehpunkt_hoehe_max": {
+      "wert": 4.64,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Max. height of bucket pivot point D = 4640 mm)"
+    },
+    "ausschuett_hoehe": {
+      "wert": 3.26,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Dumping height at max. lift height and 45 deg discharge A = 3260 mm)"
+    },
+    "ueberladehoehe": {
+      "wert": 4.15,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Dump-over height B = 4150 mm)"
+    },
+    "arbeitshoehe_max": {
+      "wert": 6.53,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Max. operating height E = 6530 mm)"
+    },
+    "reichweite_ausschuett": {
+      "wert": 1.43,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Reach at max. lift height and 45 deg discharge F = 1430 mm)"
+    },
+    "knickwinkel": {
+      "wert": 37,
+      "einheit": "Grad",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 7: Angle of articulation 37 deg to each side)"
+    },
+    "wenderadius_reifen": {
+      "wert": 7.485,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Turning circle radius over tyres = 7485 mm)"
+    },
+    "wenderadius_schaufel": {
+      "wert": 8.35,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Turning circle radius over outside bucket edge = 8350 mm)"
+    },
+    "schaufelvolumen": {
+      "wert": 6.0,
+      "einheit": "m3",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 2 & S. 8: Standard-Schaufel GPB2 = 6,0 m3; Leichtgut bis 8,5 m3 S. 9)"
+    },
+    "gewicht_betrieb": {
+      "wert": 32.6,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 2 & S. 8: Operating weight 32600 kg)"
+    },
+    "kipplast_geknickt": {
+      "wert": 21.6,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 8: Tipping load fully articulated 21600 kg; Nutzlast max. 50% = 10,8 t S. 12)"
+    },
+    "tempo_max": {
+      "wert": 33,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 6: Travel speed range 0-33 km/h vorwaerts und rueckwaerts)"
+    },
+    "breite_ueber_reifen": {
+      "wert": 3.25,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://assets-cdn.liebherr.com/assets/api/3a88d471-fbd2-4efd-ad4e-5470354f04c0/Original (S. 12: Width over tyres mit Standardreifen Michelin 29.5R25 XHA2 L3 = 3250 mm; andere Reifen 3260-3310 mm)"
+    },
+    "reifendurchmesser": {
+      "wert": 1.86,
+      "einheit": "m",
+      "art": "geschaetzt",
+      "quelle": "übliche Größe 29.5 R 25"
+    }
   },
-  "breite": {
-   "wert": 3.4,
-   "einheit": "m",
-   "art": "belegt",
-   "quelle": "docs/research/R19-fuhrpark.md"
-  },
-  "breite_schaufel": {
-   "wert": 3.4,
-   "einheit": "m",
-   "art": "belegt",
-   "quelle": "docs/research/R19-fuhrpark.md"
-  },
-  "hoehe": {
-   "wert": 3.7,
-   "einheit": "m",
-   "art": "belegt",
-   "quelle": "docs/research/R19-fuhrpark.md"
-  },
-  "radstand": {
-   "wert": 3.8,
-   "einheit": "m",
-   "art": "geschaetzt",
-   "quelle": "Seitenverhältnis"
-  },
-  "reifendurchmesser": {
-   "wert": 1.86,
-   "einheit": "m",
-   "art": "geschaetzt",
-   "quelle": "übliche Größe 29.5 R 25"
-  }
- },
- "silhouette": [
-  "Große gleiche Räder",
-  "Knick in der Mitte",
-  "Breite Schaufel vorn am Boden",
-  "Verglaste Kabine über dem Knick",
-  "Nach hinten abfallende Haube"
- ],
- "bauteile": [
-  {
-   "name": "Hinterwagen",
-   "beschreibung": "Motor, Kabine, Gegengewicht",
-   "beweglich": "als Ganzes",
-   "grenzen": "",
-   "knoten": [
-    "hinterwagen",
-    "achse_hinten"
-   ]
-  },
-  {
-   "name": "Vorderwagen",
-   "beschreibung": "Bock für den Hubarm",
-   "beweglich": "knickt um die Hochachse",
-   "grenzen": "37 Grad je Seite",
-   "knoten": [
-    "vorderwagen",
-    "achse_vorn"
-   ]
-  },
-  {
-   "name": "Hubarm",
-   "beschreibung": "Zwei Schwingen, Zylinder",
-   "beweglich": "kippt um die Querachse",
-   "grenzen": "bis etwa 50 Grad nach oben",
-   "knoten": [
-    "hubarm",
-    "hubzylinder_links",
-    "hubzylinder_rechts"
-   ]
-  },
-  {
-   "name": "Schaufel",
-   "beschreibung": "Mit Umlenkhebel",
-   "beweglich": "kippt",
-   "grenzen": "etwa 45 Grad vor und zurück",
-   "knoten": [
-    "schaufel",
-    "umlenkhebel"
-   ]
-  }
- ],
- "pflichtpunkte": [
-  "kupplung",
-  "ladepunkt",
-  "fahrersitz",
-  "drehachse",
-  "rundumlicht",
-  "lampe_vorn_links",
-  "lampe_vorn_rechts",
-  "lampe_hinten_links",
-  "lampe_hinten_rechts"
- ],
- "farben": "Gelb, Kabine und Anbauten dunkel. Farben 1 bis 3 wählbar.",
- "varianten": [
-  "Hochkippschaufel",
-  "Holzgreifer"
- ],
- "ansichten": [],
- "fehlt": [
-  "Schaufelhub nicht bewegt gezeigt"
- ],
- "hinweis": "Gebaut von Claude Opus 5.6 aus eigenem C#-Baukasten, keine fremden Modelle. Marken und Baureihen sind nicht nachgebildet."
+  "silhouette": [
+    "Große gleiche Räder",
+    "Knick in der Mitte",
+    "Breite Schaufel vorn am Boden",
+    "Verglaste Kabine über dem Knick",
+    "Nach hinten abfallende Haube"
+  ],
+  "bauteile": [
+    {
+      "name": "Hinterwagen",
+      "beschreibung": "Motor, Kabine, Gegengewicht",
+      "beweglich": "als Ganzes",
+      "grenzen": "",
+      "knoten": [
+        "hinterwagen",
+        "achse_hinten"
+      ]
+    },
+    {
+      "name": "Vorderwagen",
+      "beschreibung": "Bock für den Hubarm",
+      "beweglich": "knickt um die Hochachse",
+      "grenzen": "37 Grad je Seite",
+      "knoten": [
+        "vorderwagen",
+        "achse_vorn"
+      ]
+    },
+    {
+      "name": "Hubarm",
+      "beschreibung": "Zwei Schwingen, Zylinder",
+      "beweglich": "kippt um die Querachse",
+      "grenzen": "bis etwa 50 Grad nach oben",
+      "knoten": [
+        "hubarm",
+        "hubzylinder_links",
+        "hubzylinder_rechts"
+      ]
+    },
+    {
+      "name": "Schaufel",
+      "beschreibung": "Mit Umlenkhebel",
+      "beweglich": "kippt",
+      "grenzen": "etwa 45 Grad vor und zurück",
+      "knoten": [
+        "schaufel",
+        "umlenkhebel"
+      ]
+    }
+  ],
+  "pflichtpunkte": [
+    "kupplung",
+    "ladepunkt",
+    "fahrersitz",
+    "drehachse",
+    "rundumlicht",
+    "lampe_vorn_links",
+    "lampe_vorn_rechts",
+    "lampe_hinten_links",
+    "lampe_hinten_rechts",
+    "arbeitsscheinwerfer_kabine_vorn",
+    "arbeitsscheinwerfer_kabine_hinten",
+    "kupplung_abschlepp_hinten"
+  ],
+  "farben": "Gelb, Kabine und Anbauten dunkel. Farben 1 bis 3 wählbar.",
+  "varianten": [
+    "Hochkippschaufel",
+    "Holzgreifer"
+  ],
+  "ansichten": [],
+  "fehlt": [
+    "Schaufelhub nicht bewegt gezeigt"
+  ],
+  "hinweis": "Gebaut von Claude Opus 5.6 aus eigenem C#-Baukasten, keine fremden Modelle. Marken und Baureihen sind nicht nachgebildet.",
+  "abgleich": "labor/steckbriefe/radlader.json (Auftrag F)"
 }

@@ -452,6 +452,20 @@ public sealed class Werkstueck
         else for (int i = 0; i < punkte.Length; i += 3) Dreieck(ab + i, ab + i + 1, ab + i + 2);
     }
 
+    /// <summary>Rückt alle Punkte zurecht, um ein Modell auf belegte Maße zu bringen. Nur für kleine Änderungen, die Normalen bleiben.</summary>
+    public Werkstueck Ruecke(Func<Vector3, Vector3> wohin)
+    {
+        foreach (var b in _blaetter) for (int i = 0; i < b.Punkte.Count; i++) b.Punkte[i] = wohin(b.Punkte[i]);
+        return this;
+    }
+
+    /// <summary>Stückweise gerade Zuordnung alt nach neu, außerhalb läuft sie gerade weiter.</summary>
+    public static float Stufe(float x, params (float Alt, float Neu)[] p)
+    {
+        int i = 0; while (i < p.Length - 2 && x > p[i + 1].Alt) i++;
+        return p[i].Neu + (x - p[i].Alt) * (p[i + 1].Neu - p[i].Neu) / (p[i + 1].Alt - p[i].Alt);
+    }
+
     /// <summary>Setzt ein fertiges Teil an eine andere Stelle, auch gespiegelt.</summary>
     public void Setze(Werkstueck teil, Transform3D t)
     {

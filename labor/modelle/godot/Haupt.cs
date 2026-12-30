@@ -41,6 +41,8 @@ public partial class Haupt : Node3D
         ("sattelzug", new(-21, 2, -43.1f), 17, 48, 10),
         ("reach-stacker-45t", new(-21, 2.4f, -57), 16, -60, 12),
         ("hafenmobilkran", new(-110, 16, -12), 70, 140, 8),
+        ("portalhubwagen-3", new(-90, 5.6f, -21.5f), 23, 28, 7),
+        ("portalhubwagen-4", new(-82, 8.4f, -38.2f), 30, 52, 9),
         ("radlader", new(-156.5f, 1.9f, -27), 13, -38, 12),
         ("muldenkipper", new(-154, 1.8f, -18.5f), 13, 58, 12),
         ("containerfeeder", new(-95, 8, 14), 190, 45, 10),
@@ -89,6 +91,8 @@ public partial class Haupt : Node3D
             Blicke_(0, true);
             GD.Print($"Bereit nach {uhr.ElapsedMilliseconds} ms");
             if (Wert("oben") != null) Szene.AuslegerUm(true);
+            if (Wert("farbe") is { } fa) Terminalfarbe(int.Parse(fa));
+            if (Wert("hubwagen") != null) { Szene.HubwagenUm(); }
             _fertig = true;
             _anzeige.Bereit();
             if (Wert("katze") is { } kat) { float[] kz = kat.Split(',').Select(float.Parse).ToArray(); for (int i = 0; i < 3; i++) { Szene.Kraene[i].KatzeZ = kz[i]; Szene.Kraene[i].Sofort(); } }
@@ -101,7 +105,7 @@ public partial class Haupt : Node3D
         catch (Exception e)
         {
             GD.PrintErr(e.ToString());
-            GetTree().Quit(1);
+            Ende(); // das normale Aufräumen kann nach einem Fehler minutenlang hängen
         }
     }
 
@@ -132,17 +136,49 @@ public partial class Haupt : Node3D
         _anzeige.Titel(_blick < Szenenblicke ? "" : Katalog.Alle().FirstOrDefault(m => m.Id == b.Name)?.Name ?? b.Name);
     }
 
-    private static readonly Color[] Proben = { new(0.80f, 0.13f, 0.08f), new(0.05f, 0.24f, 0.50f), new(0.93f, 0.66f, 0.08f), new(0.03f, 0.36f, 0.20f), new(0.86f, 0.87f, 0.86f), new(0.62f, 0.02f, 0.32f) };
+    /// <summary>Haupt- und Zweitfarbe. Taste C geht sie der Reihe nach durch.</summary>
+    public static readonly (string Name, Color Haupt, Color Zweit)[] Paare =
+    {
+        ("Rot und Weiß", new(0.72f, 0.07f, 0.045f), new(0.84f, 0.85f, 0.84f)), ("Blau und Weiß", new(0.03f, 0.17f, 0.42f), new(0.84f, 0.85f, 0.84f)), ("Gelb und Anthrazit", new(0.88f, 0.55f, 0.04f), new(0.13f, 0.14f, 0.15f)),
+        ("Grün und Weiß", new(0.02f, 0.29f, 0.15f), new(0.84f, 0.85f, 0.84f)), ("Weiß und Blau", new(0.82f, 0.83f, 0.82f), new(0.04f, 0.20f, 0.46f)), ("Magenta und Grau", new(0.52f, 0.015f, 0.24f), new(0.40f, 0.42f, 0.44f)),
+    };
     private int _farbe = -1;
+    private readonly System.Collections.Generic.Dictionary<string, int> _einzeln = new();
     private bool _schrift = true;
 
-    /// <summary>Gibt allen Exemplaren des gezeigten Modells die nächste Grundfarbe, nach der letzten wieder die eigene.</summary>
+    /// <summary>
+    /// In den Szenen bekommen alle Geräte des Terminals das nächste Farbpaar. Zeigt der Blick ein einzelnes Modell, weicht nur dieses ab.
+    /// Nach dem letzten Paar kommt wieder die Werksfarbe, beim einzelnen Modell wieder die des Terminals. Fahrzeuge von Kunden behalten in den Szenen ihre Farbe.
+    /// </summary>
     private void Umfaerben()
     {
-        if (_blick < Szenenblicke) return;
-        _farbe = _farbe + 1 >= Proben.Length ? -1 : _farbe + 1;
-        foreach (var e in Exemplare().Where(e => e.Modell.Id == Blicke[_blick].Name)) e.Faerbe(_farbe < 0 ? e.Eigen[0] : Proben[_farbe], e.Eigen[1], e.Eigen[2]);
+        string id = _blick < Szenenblicke ? "" : Blicke[_blick].Name;
+        if (id == "") Terminalfarbe(_farbe + 1 >= Paare.Length ? -1 : _farbe + 1);
+        else
+        {
+            int n = _einzeln.GetValueOrDefault(id, -1) + 1; if (n >= Paare.Length) n = -1;
+            if (n < 0) _einzeln.Remove(id); else _einzeln[id] = n;
+            var alle = Exemplare().Where(e => e.Modell.Id == id).ToList();
+            foreach (var e in alle) Faerbe(e);
+            _anzeige.Farbe(alle.Count == 0 ? "Hier gibt es nichts zu färben" : n >= 0 ? Paare[n].Name : Szene.Geraete.Contains(alle[0]) ? "wie das Terminal" : "eigene Farbe", alle.Count == 0 ? null : alle[0].Farben);
+        }
     }
+
+    /// <summary>Farbpaar für alle Geräte des Terminals, −1 ist die Werksfarbe. Geräte mit eigener Farbe bleiben, wie sie sind.</summary>
+    public void Terminalfarbe(int n)
+    {
+        _farbe = n;
+        foreach (var e in Szene.Geraete) Faerbe(e);
+        int eigen = Szene.Geraete.Count(e => _einzeln.ContainsKey(e.Modell.Id));
+        _anzeige.Farbe("Terminal: " + (n < 0 ? "Werksfarben" : Paare[n].Name) + (eigen > 0 ? $", {eigen} {(eigen == 1 ? "Gerät weicht" : "Geräte weichen")} ab" : ""), n < 0 ? null : new[] { Paare[n].Haupt, Paare[n].Zweit });
+    }
+
+    private void Faerbe(Exemplar e)
+    {
+        int n = _einzeln.GetValueOrDefault(e.Modell.Id, Szene.Geraete.Contains(e) ? _farbe : -1);
+        e.Faerbe(n < 0 ? e.Eigen[0] : Paare[n].Haupt, n < 0 || !e.Modell.Zweitfarbe ? e.Eigen[1] : Paare[n].Zweit, e.Eigen[2]);
+    }
+    public string Farbtext => _anzeige.Farbtext;
     private System.Collections.Generic.IEnumerable<Exemplar> Exemplare() => Szene.FindChildren("*", "Node3D", true, false).OfType<Exemplar>();
 
     private void Setze()
@@ -179,6 +215,7 @@ public partial class Haupt : Node3D
             case Key.Key3: _laeuft = false; Zeit(Nacht, false); break;
             case Key.T: _laeuft = !_laeuft; break;
             case Key.B: Szene.AuslegerUm(); break;
+            case Key.H: Szene.HubwagenUm(); break;
             case Key.Tab: Blicke_(_blick + (k.ShiftPressed ? -1 : 1), false); break;
             case Key.Home: Blicke_(0, false); break;
             case Key.C: Umfaerben(); break;

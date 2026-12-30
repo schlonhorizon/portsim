@@ -1,75 +1,92 @@
 {
- "id": "containeranhaenger-40",
- "art": "fahrzeug",
- "vorbild": "Containeranhänger für das Terminal, 40 Fuß",
- "masse": {
-  "laenge": {
-   "wert": 12.5357,
-   "einheit": "m",
-   "art": "abgeleitet",
-   "quelle": "R19: 12,5 bis 15,9 m"
+  "id": "containeranhaenger-40",
+  "art": "fahrzeug",
+  "vorbild": "Buiscar HD65, Containeranhänger 40 Fuß",
+  "masse": {
+    "laenge": {
+      "wert": 12.5,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "40-Fuss-ISO-Container (12,192 m) zzgl. verschweisster Front- und Heckfuehrungen (ca. 0,3 m), passend zu R19 Abschnitt 4.1 (12,5 bis 15,9 m) und Buiscar Skeletal Trailer 40 ft: https://www.buiscar.com/media/2201-buiscar-terminal-trailers-spread-2017.pdf (S. 4 & 7)"
+    },
+    "breite": {
+      "wert": 2.8167,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "2,45 m über den Rahmen (belegt), dazu die nach außen geweiteten Führungen"
+    },
+    "hoehe": {
+      "wert": 1.7645,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Ladehöhe plus Führungsbleche"
+    },
+    "ladehoehe": {
+      "wert": 1.42,
+      "einheit": "m",
+      "art": "geschaetzt",
+      "quelle": "Reifenhöhe plus Rahmen"
+    },
+    "breite_rahmen": {
+      "wert": 2.45,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.buiscar.com/media/2201-buiscar-terminal-trailers-spread-2017.pdf (S. 4 & S. 8: Platform width 2450 mm; Laengstraeger Mittenabstand 1700 mm)"
+    },
+    "laenge_zug": {
+      "wert": 15.8,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "5,66 m Zugmaschine + 12,50 m Anhaenger minus ca. 2,36 m Ueberdeckung (Koenigszapfen auf Sattelplatte 1,04 m vor Zugmaschinen-Heck plus ca. 1,3 m Anhaenger-Vorbau), entspricht R19 Abschnitt 4.2 (15 bis 16 m)"
+    }
   },
-  "breite": {
-   "wert": 2.8167,
-   "einheit": "m",
-   "art": "abgeleitet",
-   "quelle": "R19: 2,44 m Rahmen, dazu Führungsbleche"
-  },
-  "hoehe": {
-   "wert": 1.7645,
-   "einheit": "m",
-   "art": "abgeleitet",
-   "quelle": "Ladehöhe plus Führungsbleche"
-  },
-  "ladehoehe": {
-   "wert": 1.42,
-   "einheit": "m",
-   "art": "geschaetzt",
-   "quelle": "Reifenhöhe plus Rahmen"
-  }
- },
- "silhouette": [
-  "Zwei Längsträger mit Schwanenhals",
-  "Schräge Führungsbleche an den Ecken",
-  "Zwei Achsen weit hinten",
-  "Stützfüße vorn",
-  "Keine Ladefläche"
- ],
- "bauteile": [
-  {
-   "name": "Gestell",
-   "beschreibung": "Rahmen und Führungen",
-   "beweglich": "als Ganzes",
-   "grenzen": "",
-   "knoten": [
-    "gestell"
-   ]
-  },
-  {
-   "name": "Achsen",
-   "beschreibung": "Zwillingsräder",
-   "beweglich": "drehen",
-   "grenzen": "",
-   "knoten": [
-    "achse_1",
-    "achse_2"
-   ]
-  }
- ],
- "pflichtpunkte": [
-  "kupplung",
-  "ladepunkt",
-  "lampe_hinten_links",
-  "lampe_hinten_rechts"
- ],
- "farben": "Rahmen dunkelblau, Führungen gelb. Farben 1 bis 3 wählbar.",
- "varianten": [
-  "20 und 45 Fuß",
-  "Anhängerzug mit bis zu fünf Anhängern"
- ],
- "ansichten": [],
- "fehlt": [
-  "Bremsen und Leitungen im Einzelnen"
- ],
- "hinweis": "Eigenes Modell, damit die Zugmaschine ihn abstellen kann. Beide haben denselben Ursprung. Gebaut von Claude Opus 5.6 aus eigenem C#-Baukasten, keine fremden Modelle. Marken und Baureihen sind nicht nachgebildet."
+  "silhouette": [
+    "Zwei Längsträger mit Schwanenhals",
+    "Schräge Führungsbleche an den Ecken",
+    "Zwei Achsen weit hinten",
+    "Stützfüße vorn",
+    "Keine Ladefläche"
+  ],
+  "bauteile": [
+    {
+      "name": "Gestell",
+      "beschreibung": "Rahmen und Führungen",
+      "beweglich": "als Ganzes",
+      "grenzen": "",
+      "knoten": [
+        "gestell"
+      ]
+    },
+    {
+      "name": "Achsen",
+      "beschreibung": "Zwillingsräder",
+      "beweglich": "drehen",
+      "grenzen": "",
+      "knoten": [
+        "achse_1",
+        "achse_2"
+      ]
+    }
+  ],
+  "pflichtpunkte": [
+    "kupplung",
+    "ladepunkt",
+    "lampe_hinten_links",
+    "lampe_hinten_rechts",
+    "kupplung_koenigszapfen",
+    "ladepunkt_40ft",
+    "ladepunkt_20ft_vorn",
+    "ladepunkt_20ft_hinten"
+  ],
+  "farben": "Rahmen dunkelblau, Führungen gelb. Farben 1 bis 3 wählbar.",
+  "varianten": [
+    "20 und 45 Fuß",
+    "Anhängerzug mit bis zu fünf Anhängern"
+  ],
+  "ansichten": [],
+  "fehlt": [
+    "Bremsen und Leitungen im Einzelnen"
+  ],
+  "hinweis": "Eigenes Modell, damit die Zugmaschine ihn abstellen kann. Beide haben denselben Ursprung. Gebaut von Claude Opus 5.6 aus eigenem C#-Baukasten, keine fremden Modelle. Marken und Baureihen sind nicht nachgebildet.",
+  "abgleich": "labor/steckbriefe/zugmaschine-mit-containeranhaenger.json (Auftrag F)"
 }

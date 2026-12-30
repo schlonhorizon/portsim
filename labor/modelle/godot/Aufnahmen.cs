@@ -270,11 +270,12 @@ public static class Aufnahmen
         {
             foreach (bool unten in new[] { true, false }) { Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = k, Keycode = k, Pressed = unten }); await Bilder(h, 2); }
             await h.ToSignal(h.GetTree().CreateTimer(warte), SceneTreeTimer.SignalName.Timeout);
-            GD.Print($"{k}: Stunde {h.Stunde:0.00}, Ausleger {(h.Szene.Kran.Oben ? "hoch" : "flach")}, Kamera {h.Kamera.GlobalPosition:0.0}");
+            GD.Print($"{k}: Stunde {h.Stunde:0.00}, Ausleger {(h.Szene.Kran.Oben ? "hoch" : "flach")}, Kamera {h.Kamera.GlobalPosition:0.0}, Farbe „{h.Farbtext}“, Hub {h.Szene.Hubwagen[0].Teile["greifrahmen"].Position.Y:0.0} m");
         }
         GD.Print($"Anfang: Stunde {h.Stunde:0.00}, Kamera {h.Kamera.GlobalPosition:0.0}");
         foreach (var k in new[] { Key.Key2, Key.Key3, Key.Key1 }) await Taste(k, 3);
-        foreach (var k in new[] { Key.T, Key.T, Key.B, Key.B, Key.Tab, Key.Tab, Key.Home, Key.F1, Key.F3, Key.C, Key.L, Key.L }) await Taste(k);
+        foreach (var k in new[] { Key.T, Key.T, Key.B, Key.B, Key.Tab, Key.Tab, Key.Home, Key.F1, Key.F3, Key.C, Key.C, Key.L, Key.L }) await Taste(k);
+        await Taste(Key.H, 4); await Taste(Key.H, 4);
         for (int i = 0; i < 15; i++) await Taste(Key.Tab, 0.1);
         await Taste(Key.C); await Taste(Key.C, 3); await Taste(Key.F1); // Hilfe samt Reglern im Bild
         if (Haupt.Wert("tasten") is { Length: > 0 } bild) h.GetViewport().GetTexture().GetImage().SaveJpg(bild, 0.88f);

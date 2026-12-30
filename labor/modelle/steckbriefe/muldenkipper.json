@@ -1,104 +1,234 @@
 {
- "id": "muldenkipper",
- "art": "fahrzeug",
- "vorbild": "Muldenkipper mit Knicklenkung, 30 t, Bauart ohne Marke",
- "masse": {
-  "laenge": {
-   "wert": 10.2,
-   "einheit": "m",
-   "art": "belegt",
-   "quelle": "docs/research/R19-fuhrpark.md"
+  "id": "muldenkipper",
+  "art": "fahrzeug",
+  "vorbild": "Volvo A30 / A30J (knickgelenkter Muldenkipper 6x6, 29-t-Klasse)",
+  "masse": {
+    "laenge": {
+      "wert": 10.344,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. A = 10344 mm; mit Heckklappe A* = 10436 mm)"
+    },
+    "laenge_vorderteil": {
+      "wert": 4.953,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. A1 = 4953 mm)"
+    },
+    "laenge_hinterteil": {
+      "wert": 5.851,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. A2 = 5851 mm)"
+    },
+    "laenge_mulde": {
+      "wert": 5.382,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. B = 5382 mm)"
+    },
+    "breite": {
+      "wert": 3.457,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "Gesamtbreite mit Spiegeln laut Auftrag F, ohne Spiegel 2,991 m"
+    },
+    "breite_mulde": {
+      "wert": 2.81,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. O = 2810 mm; mit Heckklappe O* = 2978 mm)"
+    },
+    "breite_kabine": {
+      "wert": 1.819,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. C1 = 1819 mm; ueber Spiegel C2 = 3457 mm)"
+    },
+    "hoehe": {
+      "wert": 3.406,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Kabinendach Pos. C = 3406 mm)"
+    },
+    "hoehe_mulde_ladehoehe": {
+      "wert": 2.906,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Ladehoehe Pos. J = 2906 mm; Schuettschutz vorn Pos. U = 3331 mm; Heckkante Pos. K = 2187 mm)"
+    },
+    "hoehe_gekippt": {
+      "wert": 6.559,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. M = 6559 mm)"
+    },
+    "vorderueberhang": {
+      "wert": 2.762,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. D = 2762 mm)"
+    },
+    "abstand_vorderachse_knickgelenk": {
+      "wert": 1.21,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. E = 1210 mm)"
+    },
+    "radstand_achse_1_2": {
+      "wert": 4.264,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. F = 4264 mm)"
+    },
+    "radstand_tandem": {
+      "wert": 1.69,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. G = 1690 mm)"
+    },
+    "hinterueberhang": {
+      "wert": 1.628,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. H = 1628 mm)"
+    },
+    "spurweite": {
+      "wert": 2.216,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. V hinten und Pos. Y vorn = 2216 mm)"
+    },
+    "bodenfreiheit": {
+      "wert": 0.475,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: unter Vorderachse Pos. X = 475 mm; unter Knickgelenk Pos. X2 = 689 mm)"
+    },
+    "wenderadius_aussen": {
+      "wert": 8.175,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. N = 8175 mm)"
+    },
+    "wenderadius_innen": {
+      "wert": 4.19,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Pos. N1 = 4190 mm)"
+    },
+    "knickwinkel": {
+      "wert": 45,
+      "einheit": "Grad",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 6 & S. 8: Pos. a3 = +/-45 Grad)"
+    },
+    "kippwinkel": {
+      "wert": 70,
+      "einheit": "Grad",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 7: Kippwinkel 70 Grad; Zeichnungstabelle S. 8 Pos. a2 nennt 72 Grad)"
+    },
+    "muldenvolumen_gehaeuft": {
+      "wert": 17.8,
+      "einheit": "m3",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 7: Standardmulde gehaeuft 2:1 = 17,8 m3, gestrichen 14,2 m3)"
+    },
+    "gewicht_leer": {
+      "wert": 24.7,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 9: Betriebsgewicht unbeladen mit 750/65R25 = 24700 kg)"
+    },
+    "nutzlast": {
+      "wert": 29.0,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 1, 7, 9: Nutzlast 29000 kg, Gesamtgewicht 53700 kg)"
+    },
+    "tempo_max": {
+      "wert": 53,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 1 & S. 9: 6. Gang vorwaerts 53 km/h)"
+    },
+    "breite_ueber_reifen": {
+      "wert": 2.991,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.volvoce.com/-/media/aprimo/pdf/articulated-haulers/a30/product-guide-a30-stv-de-25-20066003-a.pdf (S. 8: Breite ueber Reifen vorn Z und hinten W = 2991 mm mit 750/65R25)"
+    },
+    "reifendurchmesser": {
+      "wert": 1.61,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "aus 750/65R25 gerechnet"
+    }
   },
-  "breite": {
-   "wert": 2.9,
-   "einheit": "m",
-   "art": "belegt",
-   "quelle": "docs/research/R19-fuhrpark.md"
-  },
-  "breite_mulde": {
-   "wert": 2.9,
-   "einheit": "m",
-   "art": "belegt",
-   "quelle": "docs/research/R19-fuhrpark.md"
-  },
-  "hoehe": {
-   "wert": 3.4,
-   "einheit": "m",
-   "art": "belegt",
-   "quelle": "docs/research/R19-fuhrpark.md"
-  },
-  "nutzlast": {
-   "wert": 30,
-   "einheit": "t",
-   "art": "belegt",
-   "quelle": "docs/research/R19-fuhrpark.md"
-  },
-  "reifendurchmesser": {
-   "wert": 1.62,
-   "einheit": "m",
-   "art": "geschaetzt",
-   "quelle": "übliche Größe 23.5 R 25"
-  }
- },
- "silhouette": [
-  "Kurze abfallende Haube",
-  "Kabine vor dem Knick",
-  "Offene Mulde mit hochgezogenem Heck",
-  "Drei Achsen, zwei davon hinten dicht zusammen",
-  "Schutzdach der Mulde über der Kabine"
- ],
- "bauteile": [
-  {
-   "name": "Vorderwagen",
-   "beschreibung": "Motor und Kabine",
-   "beweglich": "als Ganzes",
-   "grenzen": "",
-   "knoten": [
-    "vorderwagen",
-    "achse_vorn"
-   ]
-  },
-  {
-   "name": "Hinterwagen",
-   "beschreibung": "Rahmen",
-   "beweglich": "knickt um die Hochachse",
-   "grenzen": "45 Grad je Seite",
-   "knoten": [
-    "hinterwagen",
-    "achse_hinten_1",
-    "achse_hinten_2"
-   ]
-  },
-  {
-   "name": "Mulde",
-   "beschreibung": "Kippt nach hinten, Ladung getrennt ausblendbar",
-   "beweglich": "kippt um die Querachse",
-   "grenzen": "70 Grad",
-   "knoten": [
-    "mulde",
-    "ladung",
-    "kippzylinder_links",
-    "kippzylinder_rechts"
-   ]
-  }
- ],
- "pflichtpunkte": [
-  "kupplung",
-  "ladepunkt",
-  "fahrersitz",
-  "drehachse",
-  "lampe_vorn_links",
-  "lampe_vorn_rechts",
-  "lampe_hinten_links",
-  "lampe_hinten_rechts"
- ],
- "farben": "Gelb, Rahmen dunkel. Farben 1 bis 3 wählbar.",
- "varianten": [
-  "Leer, Ladung ausgeblendet"
- ],
- "ansichten": [],
- "fehlt": [
-  "Kippen nicht bewegt gezeigt"
- ],
- "hinweis": "Gebaut von Claude Opus 5.6 aus eigenem C#-Baukasten, keine fremden Modelle. Marken und Baureihen sind nicht nachgebildet."
+  "silhouette": [
+    "Kurze abfallende Haube",
+    "Kabine vor dem Knick",
+    "Offene Mulde mit hochgezogenem Heck",
+    "Drei Achsen, zwei davon hinten dicht zusammen",
+    "Schutzdach der Mulde über der Kabine"
+  ],
+  "bauteile": [
+    {
+      "name": "Vorderwagen",
+      "beschreibung": "Motor und Kabine",
+      "beweglich": "als Ganzes",
+      "grenzen": "",
+      "knoten": [
+        "vorderwagen",
+        "achse_vorn"
+      ]
+    },
+    {
+      "name": "Hinterwagen",
+      "beschreibung": "Rahmen",
+      "beweglich": "knickt um die Hochachse",
+      "grenzen": "45 Grad je Seite",
+      "knoten": [
+        "hinterwagen",
+        "achse_hinten_1",
+        "achse_hinten_2"
+      ]
+    },
+    {
+      "name": "Mulde",
+      "beschreibung": "Kippt nach hinten, Ladung getrennt ausblendbar",
+      "beweglich": "kippt um die Querachse",
+      "grenzen": "70 Grad",
+      "knoten": [
+        "mulde",
+        "ladung",
+        "kippzylinder_links",
+        "kippzylinder_rechts"
+      ]
+    }
+  ],
+  "pflichtpunkte": [
+    "kupplung",
+    "ladepunkt",
+    "fahrersitz",
+    "drehachse",
+    "lampe_vorn_links",
+    "lampe_vorn_rechts",
+    "lampe_hinten_links",
+    "lampe_hinten_rechts",
+    "arbeitsscheinwerfer_kabine",
+    "rundumlicht",
+    "kupplung_abschlepp_vorn"
+  ],
+  "farben": "Gelb, Rahmen dunkel. Farben 1 bis 3 wählbar.",
+  "varianten": [
+    "Leer, Ladung ausgeblendet"
+  ],
+  "ansichten": [],
+  "fehlt": [
+    "Kippen nicht bewegt gezeigt"
+  ],
+  "hinweis": "Gebaut von Claude Opus 5.6 aus eigenem C#-Baukasten, keine fremden Modelle. Marken und Baureihen sind nicht nachgebildet.",
+  "abgleich": "labor/steckbriefe/kipper-schuettgut.json (Auftrag F)"
 }

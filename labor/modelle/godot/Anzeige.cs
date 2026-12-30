@@ -16,7 +16,7 @@ public partial class Anzeige : CanvasLayer
         AddChild(_grund);
         _laden = Text("Modelle und Texturen entstehen gerade …", 22);
         _laden.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.Center);
-        _hilfe = Text("1 Tag   2 Abend   3 Nacht   T Zeit läuft   Tab nächstes Modell   C Farbe   L Schriftzüge   B Ausleger   Ziehen: links schieben, rechts drehen   Rad: Zoom   WASD, QE, RF   F3 Messwerte   F1 Hilfe aus   Esc Ende", 17);
+        _hilfe = Text("1 Tag   2 Abend   3 Nacht   T Zeit läuft   Tab nächstes Modell   C Farben des Terminals oder des gezeigten Modells   L Schriftzüge   B Ausleger   H Portalhubwagen   Ziehen: links schieben, rechts drehen   Rad: Zoom   WASD, QE, RF   F3 Messwerte   F1 Hilfe aus   Esc Ende", 17);
         _hilfe.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomLeft, margin: 18);
         _hilfe.Visible = false;
         _werte = Text("", 16);
@@ -66,6 +66,29 @@ public partial class Anzeige : CanvasLayer
         _titel.Text = t; _titel.Visible = Haupt.Wert("bilder") == null;
     }
     private Label? _titel;
+
+    private HBoxContainer? _farbe;
+    private Label _farbtext = null!;
+    private readonly ColorRect[] _felder = new ColorRect[2];
+    private Tween? _aus;
+    /// <summary>Zeigt oben in der Mitte ein paar Sekunden lang, welche Farben jetzt gelten.</summary>
+    public void Farbe(string text, Color[]? farben)
+    {
+        if (_farbe == null)
+        {
+            _farbe = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore, GrowHorizontal = Control.GrowDirection.Both };
+            _farbe.AddThemeConstantOverride("separation", 10);
+            AddChild(_farbe);
+            _farbe.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.CenterTop, margin: 22);
+            for (int i = 0; i < 2; i++) _farbe.AddChild(_felder[i] = new ColorRect { CustomMinimumSize = new Vector2(34, 34), SizeFlagsVertical = Control.SizeFlags.ShrinkCenter, MouseFilter = Control.MouseFilterEnum.Ignore });
+            _farbtext = Text("", 24); RemoveChild(_farbtext); _farbe.AddChild(_farbtext);
+        }
+        _farbtext.Text = text;
+        for (int i = 0; i < 2; i++) { _felder[i].Visible = farben != null; if (farben != null) _felder[i].Color = farben[i]; }
+        _farbe.Visible = Haupt.Wert("bilder") == null; _farbe.Modulate = Colors.White;
+        _aus?.Kill(); _aus = CreateTween(); _aus.TweenInterval(5); _aus.TweenProperty(_farbe, "modulate:a", 0f, 0.6f);
+    }
+    public string Farbtext => _farbtext?.Text ?? "";
 
     public void HilfeUm() => _regler.Visible = _hilfe.Visible = !_hilfe.Visible;
     public void WerteUm() => _werte.Visible = _zeigeWerte = !_zeigeWerte;

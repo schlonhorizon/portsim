@@ -201,8 +201,8 @@ public static class Bruecke
         if (mittel)
         {
             if (nah) { string last = m.Art == Bauart.Fachwerk ? "40 t UNTER SPREADER" : m.Art == Bauart.Doppelkasten ? "50 t UNTER SPREADER" : "65 t UNTER SPREADER";
-            w.Schrift(last, new Transform3D(hin, new Vector3(-4.6f, sm, sz0 + 0.006f)), 0.34f, Farben.Weiss);
-            w.Schrift(last, new Transform3D(her, new Vector3(4.6f, sm, -sz0 - 0.006f)), 0.34f, Farben.Weiss); }
+            w.Schrift(last, new Transform3D(hin, new Vector3(-4.6f, sm, sz0 + 0.006f)), 0.34f, Werkstueck.Wahl(2));
+            w.Schrift(last, new Transform3D(her, new Vector3(4.6f, sm, -sz0 - 0.006f)), 0.34f, Werkstueck.Wahl(2)); }
         }
         foreach (int sx in PM)
             foreach (float z in new[] { -9f, 0f, 9f }) if (nah || mittel && z == 0) w.Scheinwerfer(new Vector3(sx * (R - bx * 0.45f), m.PortalU - 0.1f, z), new Vector3(-sx * 0.35f, -1, 0), 0.5f, 0.35f, Farben.LichtKalt, 1);

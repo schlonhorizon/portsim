@@ -1,0 +1,249 @@
+{
+  "id": "portalhubwagen-3",
+  "art": "geraet",
+  "vorbild": "Konecranes Noell NSC 634 E, 3-hoch",
+  "masse": {
+    "laenge": {
+      "wert": 10.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 6: Overall length including ram buffer L3 = 10,3 m)"
+    },
+    "breite": {
+      "wert": 4.87,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 6: Overall width with front cab W2 = 4,87 m)"
+    },
+    "lichte_weite_portal": {
+      "wert": 3.47,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 6: Clearance sill beam W1 = 3,47 m)"
+    },
+    "hoehe": {
+      "wert": 12.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 6: Overall height unloaded H1 fuer 3-hoch = 12,5 m)"
+    },
+    "spreader_hoehe_min": {
+      "wert": 0.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 6: Lowest position below edge spreader H3 = 0,3 m)"
+    },
+    "radstand_innen": {
+      "wert": 3.7,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 6: Wheel base inside wheels L1 = 3,7 m)"
+    },
+    "radstand_aussen": {
+      "wert": 7.7,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 6: Wheel base outside wheels L2 = 7,7 m)"
+    },
+    "radabstand_paar": {
+      "wert": 2.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "(L2 - L1) / 2 = (7,7 - 3,7) / 2 = 2,0 m symmetrischer Achsabstand je vorderem und hinterem Radpaar aus https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 6)"
+    },
+    "wenderadius_innen": {
+      "wert": 3.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 5 & 6: Inside turning radius R1 = 3,6 m)"
+    },
+    "wenderadius_aussen_40ft": {
+      "wert": 9.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 5 & 6: Outside turning radius 40' container R2 = 9,3 m)"
+    },
+    "spreader_seitenschub": {
+      "wert": 0.3,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 6: Spreader side shift S2 = +/-300 mm)"
+    },
+    "spreader_schwenkwinkel": {
+      "wert": 6,
+      "einheit": "Grad",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 6: Spreader swivel angle S3 = +/-6 Grad)"
+    },
+    "gewicht_leer_3_hoch": {
+      "wert": 69,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 6: Total weight ready to operate 3-high = 69 t, 4-high = 72 t)"
+    },
+    "tragkraft_max": {
+      "wert": 60,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 2 & 4: Maximum lifting capacity 60 t; 40 t Einzelcontainer, 50-60 t Twin)"
+    },
+    "tempo_3_hoch": {
+      "wert": 30,
+      "einheit": "km/h",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 5: Nominal speed 3-high = 30 km/h, 4-high = 24 km/h, leer wie beladen)"
+    },
+    "hubhoehe": {
+      "wert": 9.1,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf (S. 6: Lifting height under twistlocks H2 fuer 3-hoch = 9,1 m)"
+    },
+    "reifendurchmesser": {
+      "wert": 1.55,
+      "einheit": "m",
+      "art": "geschätzt",
+      "quelle": "Übliche Größe 480/95 R25, nicht im Datenblatt"
+    },
+    "reifenbreite": {
+      "wert": 0.48,
+      "einheit": "m",
+      "art": "geschätzt",
+      "quelle": "wie Reifendurchmesser"
+    },
+    "traeger_unterkante": {
+      "wert": 1.66,
+      "einheit": "m",
+      "art": "geschätzt",
+      "quelle": "nach Fotos geschätzt"
+    },
+    "traeger_oberkante": {
+      "wert": 2.34,
+      "einheit": "m",
+      "art": "geschätzt",
+      "quelle": "nach Fotos geschätzt"
+    }
+  },
+  "silhouette": [
+    "Hoher, schmaler Portalrahmen aus vier senkrechten Stuetzen (12,5 m bei 3-hoch, 15,7 m bei 4-hoch) mit duennen X-Diagonalstreben an den Seiten",
+    "Zwei flache, parallele Fahrwerkstraeger unten links und rechts mit je vier einzelnen Raedern (8 Raeder gesamt) und breiter Durchfahrt dazwischen (3,47 m)",
+    "Vorgelagerte, rundum stark verglaste Fahrerkabine ganz oben an der Stirnseite (ca. 10 bis 13 m ueber Boden)",
+    "Flache Maschinenplattform ganz oben auf dem Portal mit Generatorgehaeuse, Hubwinden und Gelaender-Laufsteg",
+    "Zwischen den vier Beinen an Seilen aufgehaengter, horizontaler Container-Spreader (20/30/40 ft), der laengs ueber das Portal hinausragt"
+  ],
+  "bauteile": [
+    {
+      "name": "fahrwerkstraeger_links_rechts",
+      "beschreibung": "Zwei geschlossene Stahl-Laengstraeger unten (Laenge 10,3 m inkl. Rammpuffer, lichte Weite 3,47 m, Breite aussen 4,87 m), tragen die 8 einzeln gefederten Radgabeln und Kraftstofftanks",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "raeder_8x",
+      "beschreibung": "8 einzelne Grossreifen (4 pro Seite, innerer Radstand 3,7 m, aeusserer 7,7 m, paarweise 2,0 m Abstand), 4 angetrieben, alle 8 einzeln gelenkt",
+      "beweglich": "drehen um Querachse und lenken einzeln um Hochachse",
+      "grenzen": "Innenradius 3,6 m, Aussenradius 9,3 m"
+    },
+    {
+      "name": "portalrahmen",
+      "beschreibung": "Vier senkrechte Rechteck-Stuetzen mit Diagonal-Kreuzverstrebung seitlich, Aufstiegsleitern mit Rueckenschutz und oberem Maschinenplattform-Rahmen (Hoehe 12,5 m bei 3-hoch, 15,7 m bei 4-hoch)",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "maschinenplattform",
+      "beschreibung": "Oberdeck des Portals mit zentralem Diesel-Generator-Aggregat, Hubwerk mit zwei Seiltrommeln, Schaltschraenken, Hydraulikmodul und Umlaufgelaender",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "kabine",
+      "beschreibung": "Grossflaechig verglaste, nach unten abgeschrägte Panoramakabine vorn oben am Portal (Sitzhoehe ca. 10 m bei 3-hoch)",
+      "beweglich": "nein",
+      "grenzen": "starr"
+    },
+    {
+      "name": "spreader_hubwerk",
+      "beschreibung": "An 4 Hubseilen zwischen den Portalstuetzen gefuehrter Container-Greifrahmen mit Teleskop fuer 20/30/40 ft und Twin-Lift (2x20 ft)",
+      "beweglich": "faehrt vertikal im Portal, teleskopiert in der Laenge, Seitenschub und leichtes Schwenken",
+      "grenzen": "Hubhoehe 0,3 m bis 9,1 m (3-hoch) bzw. 12,0 m (4-hoch), Seitenschub +/-0,3 m, Schwenk +/-6 Grad, Hubtempo 20-24 m/min"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt",
+    "fahrersitz",
+    "lampe_vorn_links",
+    "lampe_vorn_rechts",
+    "lampe_hinten_links",
+    "lampe_hinten_rechts",
+    "arbeitsscheinwerfer_oben_vorn",
+    "arbeitsscheinwerfer_oben_hinten",
+    "blitzleuchte_vorn_links",
+    "blitzleuchte_vorn_rechts",
+    "blitzleuchte_hinten_links",
+    "blitzleuchte_hinten_rechts"
+  ],
+  "farben": "Betreiberabhaengig: z. B. Rot mit blauen Akzenten (Hamburg), Rot (Bremerhaven), Weiss/Hellgrau oder Blau/Gelb; Fahrwerkstraeger oft hellgrau/weiss oder rot mit schwarz-weissen Warnstreifen an den Stirnseiten; Spreader grau oder gelb",
+  "varianten": [
+    "4-hoch-Ausfuehrung (NSC 644 E: 15,7 m hoch, 12,0 m Hubhoehe, 72 t, 24 km/h) fuer hoehere Lagerdichte",
+    "Sprinter / Shuttle Carrier (2-hoch, deutlich niedriger, fuer schnellen Transport zwischen Kai und Lagerblock)",
+    "Batterie- oder Wasserstoff-Ausfuehrung (optisch fast identisch, Batteriepack oder H2-Tanks auf Maschinenplattform, automatischer Ladestecker seitlich)",
+    "Autonomer Portalhubwagen (A-STRAD) ohne Fahrerkabine, stattdessen Sensor-/Laserkopf vorn oben"
+  ],
+  "ansichten": [
+    {
+      "blick": "seite",
+      "link": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf"
+    },
+    {
+      "blick": "front",
+      "link": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf"
+    },
+    {
+      "blick": "draufsicht",
+      "link": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf"
+    },
+    {
+      "blick": "schraeg",
+      "link": "https://commons.wikimedia.org/wiki/Category:Straddle_carriers"
+    }
+  ],
+  "fehlt": [
+    "Exakter Reifendurchmesser und Reifengroesse im Konecranes-Datenblatt (nur 8 Einzelraeder mit 3,7 m / 7,7 m Radstand belegt)",
+    "Exakte Hoehe und Querschnitt der unteren Fahrwerkstraeger (Sill Beams) sowie der vier Portalstuetzen",
+    "Exakte Aussenmasse der Fahrerkabine (Laenge, Breite, Hoehe)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 10.3 m, breite = 4.87 m (lichte Weite 3.47 m)",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 6 direkt geoeffnet: L3 = 10,3 m, W2 = 4,87 m, W1 = 3,47 m)"
+    },
+    {
+      "wert": "hoehe = 12.5 m (3-hoch) / 15.7 m (4-hoch)",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 6 direkt geoeffnet: H1 = 12,5 m / 15,7 m)"
+    },
+    {
+      "wert": "hubhoehe = 9.1 m (3-hoch) / 12.0 m (4-hoch)",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 6 direkt geoeffnet: H2 = 9,1 m / 12,0 m)"
+    },
+    {
+      "wert": "radstand_innen = 3.7 m, radstand_aussen = 7.7 m, wenderadius_aussen_40ft = 9.3 m",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 6 direkt geoeffnet: L1 = 3,7 m, L2 = 7,7 m, R2 = 9,3 m)"
+    },
+    {
+      "wert": "gewicht_leer = 69 t (3-hoch) / 72 t (4-hoch), tempo = 30 / 24 km/h",
+      "quelle": "https://www.konecranes.com/sites/default/files/2023-05/7358_Konecranes_Straddle_Carriers_tech_document_2023_v10.pdf",
+      "geprueft_am": "2026-12-30",
+      "ergebnis": "bestaetigt (PDF S. 5 & S. 6 direkt geoeffnet)"
+    }
+  ],
+  "herkunft": "Abgeleitet aus labor/steckbriefe/portalhubwagen.json (Auftrag F). Alle belegten Werte unverändert, geschätzte ergänzt."
+}

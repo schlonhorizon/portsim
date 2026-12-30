@@ -71,12 +71,12 @@ public static class Fahrzeugteile
     });
 
     /// <summary>Gelenktes Vorderradpaar: je Seite ein Lenkpunkt und darin das drehende Rad.</summary>
-    public static Modell Lenkachse(this Modell m, string eltern, Vector3 ort, float r, float breite, float spur, Color? felge = null, string rad = "rad_vorn", string lenkung = "lenkung", float felgenmass = 0.56f)
+    public static Modell Lenkachse(this Modell m, string eltern, Vector3 ort, float r, float breite, float spur, Color? felge = null, string rad = "rad_vorn", string lenkung = "lenkung", float felgenmass = 0.56f, Func<int, int, Werkstueck>? gabel = null)
     {
         foreach (int q in PM)
         {
             string seite = q < 0 ? "links" : "rechts";
-            m.Mit($"{lenkung}_{seite}", eltern, ort + new Vector3(0, 0, q * spur), null);
+            m.Mit($"{lenkung}_{seite}", eltern, ort + new Vector3(0, 0, q * spur), gabel == null ? null : s => gabel(s, q));
             m.Mit($"{rad}_{seite}", $"{lenkung}_{seite}", Vector3.Zero, s => { var w = new Werkstueck(); w.Setze(Rad(r, breite, false, s, felge, false, felgenmass), new Transform3D(q > 0 ? Basis.Identity : Um, Vector3.Zero)); return w; });
         }
         return m;

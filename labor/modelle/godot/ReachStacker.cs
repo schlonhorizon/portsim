@@ -123,9 +123,9 @@ public static class ReachStacker
             Leuchte(w, new Vector3(2.60f, 1.36f, s * 1.28f), new Vector3(0.05f, 0.18f, 0.26f), Farben.LichtKalt, 0.9f);
             if (mittel) using (w.Aus(dunkel, Stoff.Lack, 0.5f)) w.Quader(2.30f, 2.58f, 1.22f, 1.50f, s * 0.95f, s * 1.45f, 0.02f);
             Leuchte(w, new Vector3(Heck + 0.02f, 2.10f, s * 0.88f), new Vector3(0.03f, 0.13f, 0.30f), Farben.LichtRot, 0.16f);
-            if (nah) w.Schrift("45 t", Seite(new Vector3(-1.86f, 2.22f, s * 1.103f), s), 0.20f, Farben.Weiss);
+            if (nah) w.Schrift("45 t", Seite(new Vector3(-1.86f, 2.22f, s * 1.103f), s), 0.20f, Werkstueck.Wahl(2));
         }
-        if (nah) w.Schrift("RS 07", NachHinten(new Vector3(-5.872f, 2.36f, 0)), 0.17f, Farben.Weiss);
+        if (nah) w.Schrift("RS 07", NachHinten(new Vector3(-5.872f, 2.36f, 0)), 0.17f, Werkstueck.Wahl(2));
         // ---- Kabine unter dem Arm, rundum verglast
         using (w.Aus(lack, Stoff.Lack, 0.3f))
         {
@@ -165,7 +165,7 @@ public static class ReachStacker
             for (int i = 0; i < 4; i++) using (w.Aus(Farben.Schwarz, Stoff.Matt, 0.2f)) w.Rohr(new(-4.3f, 4.938f, -0.32f + i * 0.055f), new(2.2f, 4.938f, -0.32f + i * 0.055f), 0.020f, 5);
             for (int i = 0; i < 6; i++) using (w.Aus(Farben.Stahl, Stoff.Stahl, 0.2f)) w.Quader(new Vector3(-4.0f + i * 1.2f, 4.950f, -0.24f), new Vector3(0.05f, 0.06f, 0.28f), 0);
         }
-        if (mittel) foreach (int s in PM) { w.Schrift("OSTKAI", Seite(new Vector3(-1.0f, 4.50f, s * 0.503f), s), 0.42f, Farben.Weiss); }
+        if (mittel) foreach (int s in PM) { w.Schrift("OSTKAI", Seite(new Vector3(-1.0f, 4.50f, s * 0.503f), s), 0.42f, Werkstueck.Wahl(1)); }
         return w;
     }
 
