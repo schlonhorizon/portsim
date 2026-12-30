@@ -116,6 +116,13 @@ public static class Bruecke
                     float y = Mathf.Lerp(m.PortalO, m.Kopf, t), a = Mathf.Lerp(1, 0.86f, t), b = Mathf.Lerp(1, 0.78f, t);
                     w.Quader(new Vector3(sx * R, y, sz * H), new Vector3(bx * a + 0.06f, 0.10f, bz * b + 0.06f), 0);
                 }
+            if (nah) // unteres Bein: Flansche, Mannloch mit Deckel, Kabelkanal
+            {
+                foreach (float t in new[] { 0.10f, 0.52f, 0.93f }) { float y = Mathf.Lerp(m.SockelO, m.PortalU, t); w.Quader(new Vector3(sx * R, y, sz * H), new Vector3(bx + 0.12f, 0.12f, bz + 0.12f), 0); w.Quader(new Vector3(sx * R, y + 0.15f, sz * H), new Vector3(bx + 0.06f, 0.04f, bz + 0.06f), 0); }
+                float my = Mathf.Lerp(m.SockelO, m.PortalU, 0.24f), wand = sz * (H - bz * 0.5f);
+                using (w.Bei(new Transform3D(new Basis(Vector3.Right, sz > 0 ? Mathf.Pi : 0), new Vector3(sx * R, my, wand)))) { w.Prisma(Enumerable.Range(0, 12).Select(i => new Vector2(Mathf.Cos(Mathf.Tau * i / 12) * 0.30f, Mathf.Sin(Mathf.Tau * i / 12) * 0.45f)).ToArray(), 0, 0.05f, 0); using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.5f)) w.Quader(new Vector3(0, 0, 0.07f), new Vector3(0.30f, 0.05f, 0.04f), 0); }
+                using (w.Aus(Farben.Stahl, Stoff.Stahl, 0.4f)) { w.Quader(new Vector3(sx * (R - bx * 0.22f), (m.SockelO + m.PortalU) / 2, sz * (H - bz * 0.5f - 0.05f)), new Vector3(0.22f, m.PortalU - m.SockelO, 0.10f), 0); }
+            }
             // Wartungsleiter am wasserseitigen Bein, vom Portal bis oben
             if (nah && sz > 0 && sx > 0) using (w.Aus(Gelb, Stoff.Lack, 0.3f)) w.Leiter(new(sx * R, m.PortalO + 0.1f, sz * H - bz * 0.5f - 0.18f), m.Kopf - m.PortalO - 1, Vector3.Forward);
         }
@@ -209,6 +216,7 @@ public static class Bruecke
     {
         bool nah = stufe == 0, mittel = stufe <= 1;
         float u = m.TraegerU - y0, o = m.TraegerO - y0, schiene = m.Schiene - y0, l = z1 - z0;
+        Color Farbig(float z) => ausleger && z > z1 - 15.55f ? Mathf.FloorToInt((z1 - z) / 2.6f) % 2 == 0 ? new Color(0.72f, 0.10f, 0.07f) : Farben.Weiss : w.Farbe; // Rippen in der Farbe der Warnspitze
         if (m.Art == Bauart.Einkasten)
         {
             float b = m.TraegerX;
@@ -223,10 +231,13 @@ public static class Bruecke
                 for (int i = 0; i <= n; i++)
                 {
                     float z = Mathf.Lerp(z0 + 0.1f, z1 - 0.1f, (float)i / n);
-                    w.Quader(s * b, s * (b + 0.09f), u + 0.12f, o, z - 0.03f, z + 0.03f, 0);
+                    using (w.Aus(Farbig(z), Stoff.Lack, 0.3f)) w.Quader(s * b, s * (b + 0.09f), u + 0.12f, o, z - 0.03f, z + 0.03f, 0);
                     if (nah) w.Prisma(new Vector2[] { new(s * b, u + 0.1f), new(s * (b + 0.55f), u + 0.1f), new(s * b, u + 0.75f) }, z + 0.8f, z + 0.84f, 0);
                 }
-                if (nah) w.Quader(s * b, s * (b + 0.07f), (u + o) / 2 - 0.05f, (u + o) / 2 + 0.05f, z0, z1, 0);
+                if (!nah) continue;
+                float y = (u + o) / 2, bis = ausleger ? z1 - 15.6f : z1;
+                w.Quader(s * b, s * (b + 0.07f), y - 0.05f, y + 0.05f, z0, bis, 0);
+                for (int i = 0; ausleger && i < 6; i++) using (w.Aus(Farbig(z1 - i * 2.6f - 1), Stoff.Lack, 0.3f)) w.Quader(s * b, s * (b + 0.07f), y - 0.05f, y + 0.05f, z1 - (i + 1) * 2.6f, z1 - i * 2.6f, 0);
             }
             if (mittel) Laufsteg(w, m, ausleger ? z0 + 1.3f : z0, ausleger ? z1 : z1 - 2.2f, o + 0.03f, 0, nah, 2);
             return;
@@ -259,7 +270,7 @@ public static class Bruecke
                     for (int i = 0; i <= n; i++)
                     {
                         float z = Mathf.Lerp(z0 + 0.05f, z1 - 0.05f, (float)i / n);
-                        w.Quader(new Vector3(x - innen * 0.545f, (u + o) / 2, z), new Vector3(0.09f, o - u, i % 4 == 0 ? 0.07f : 0.025f), 0);
+                        using (w.Aus(Farbig(z), Stoff.Lack, 0.3f)) w.Quader(new Vector3(x - innen * 0.545f, (u + o) / 2, z), new Vector3(0.09f, o - u, i % 4 == 0 ? 0.07f : 0.025f), 0);
                         if (nah) w.Quader(new Vector3(x + innen * 0.66f, u + 0.12f, z), new Vector3(0.32f, 0.16f, 0.02f), 0);
                     }
                 }

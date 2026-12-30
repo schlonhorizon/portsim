@@ -79,7 +79,7 @@ public static class Baumaschinen
                 for (int i = 0; i < 3; i++) w.Quader(-1.50f, -1.00f, 0.50f + i * 0.33f, 0.54f + i * 0.33f, s * 1.34f, s * 1.56f, 0);
             }
             using (w.Aus(Farben.Gelb, Stoff.Lack, 0.3f)) w.Gelaender(new Vector3[] { new(-1.72f, 1.56f, s * 1.42f), new(-1.55f, 1.56f, s * 1.42f) }, 1.0f, 1, 0.02f, false, nah ? 6 : 3);
-            if (nah) w.Schrift("L 22", Seite(new Vector3(-4.52f, 1.80f, s * 1.045f), s), 0.22f, Farben.Schwarz);
+            if (nah) w.Schrift("L 22", Seite(new Vector3(-4.47f, 1.80f, s * 1.045f), s), 0.15f, Farben.Schwarz);
         }
         Kabine(w, stufe, -1.78f, -0.02f, 0.80f, 1.56f, 3.70f, lack, LaderSitz, 0.10f);
         if (mittel) Rundumlicht(w, new Vector3(-2.05f, 2.50f, 0.62f), nah);
@@ -233,11 +233,13 @@ public static class Baumaschinen
             foreach (int s in PM) Kotfluegel(w, new Vector3(KV, KR, s * 1.18f), 0.53f, 1.02f, nah ? 9 : mittel ? 5 : 3, 0.06f, 0.94f, mittel ? 0.04f : 0);
         }
         if (mittel) using (w.Aus(Farben.Schwarz, Stoff.Kunststoff, 0.3f)) w.Quader(5.08f, 5.10f, 1.22f, 1.66f, -0.52f, 0.52f, 0);
+        if (mittel) using (w.Aus(lack, Stoff.Lack, 0.3f)) w.Prisma(new Vector2[] { new(3.52f, 2.18f), new(4.62f, 2.09f), new(4.50f, 2.20f), new(4.20f, 2.31f), new(3.52f, 2.36f) }, -0.42f, 0.42f, 0.03f); // Buckel über dem Motor
         if (nah) using (w.Aus(new Color(0.45f, 0.46f, 0.47f), Stoff.Lack, 0.3f)) for (int i = 0; i < 6; i++) w.Quader(5.085f, 5.10f, 1.26f + i * 0.07f, 1.275f + i * 0.07f, -0.50f, 0.50f, 0);
         foreach (int s in PM)
         {
-            Leuchte(w, new Vector3(5.082f, 1.42f, s * 0.70f), new Vector3(0.03f, 0.16f, 0.24f), Farben.LichtKalt, 0.9f);
+            Leuchte(w, new Vector3(5.084f, 1.42f, s * 0.70f), new Vector3(0.03f, 0.13f, 0.19f), Farben.LichtKalt, 0.9f);
             if (!mittel) continue;
+            using (w.Aus(Farben.Schwarz, Stoff.Kunststoff, 0.3f)) { w.Quader(5.075f, 5.092f, 1.30f, 1.54f, s * 0.55f, s * 0.85f, 0); if (nah) for (int i = 0; i < 4; i++) w.Quader(3.70f, 4.45f - i * 0.03f, 1.74f + i * 0.055f, 1.765f + i * 0.055f, s * 1.08f, s * 1.117f, 0); }
             using (w.Aus(dunkel, Stoff.Lack, 0.7f))
             {
                 for (int i = 0; i < 4; i++) w.Quader(1.72f, 2.08f, 0.45f + i * 0.33f, 0.49f + i * 0.33f, s * 0.92f, s * 1.34f, 0);
@@ -297,7 +299,7 @@ public static class Baumaschinen
         }
         w.Traeger(new(1.25f, 2.98f, -1.4f), new(1.25f, 2.98f, 1.4f), 0.10f, 0.10f, 0);
         if (mittel) { using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.5f)) w.Prisma(new Vector2[] { new(1.22f, 3.02f), new(1.80f, 3.16f), new(1.80f, 3.11f), new(1.22f, 2.92f) }, -1.2f, 1.2f, 0); }
-        if (nah) foreach (int s in PM) w.Schrift("OSTKAI", Seite(new Vector3(-1.5f, 2.42f, s * 1.4498f), s), 0.42f, Farben.Schwarz);
+        if (nah) foreach (int s in PM) w.Schrift("OSTKAI", Seite(new Vector3(-1.5f, 2.42f, s * 1.4498f), s), 0.29f, Farben.Schwarz);
         return w;
     }
 
@@ -312,7 +314,8 @@ public static class Baumaschinen
             float u = (float)i / nx, v = (float)k / nz * 2 - 1, x = Mathf.Lerp(1.22f, -4.3f, u), rand = Mathf.Lerp(2.88f, 2.52f, u);
             float haufen = 0.62f * (1 - v * v) * Mathf.Sin(Mathf.Pi * Mathf.Clamp(u * 1.02f, 0, 1));
             float zufall = i is 0 || i == nx || k == 0 || k == nz ? 0 : 0.07f * Mathf.Sin(i * 2.3f + k * 1.7f) + 0.05f * Mathf.Sin(i * 5.1f - k * 3.3f);
-            p[i, k] = new Vector3(x, rand - 0.12f + haufen * 0.8f + zufall, v * 1.39f);
+            float ab = Mathf.SmoothStep(0.80f, 1.0f, u); // hinten läuft die Ladung zur Klappe hin aus
+            p[i, k] = new Vector3(x, rand - 0.12f + haufen * 0.8f + zufall - ab * 0.55f, v * 1.39f);
         }
         w.Gewebe(p, _ => new Vector3(-1.5f, -20, 0));
         return w;

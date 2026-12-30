@@ -16,7 +16,7 @@ public static class Schiffe
     /// <param name="Back">Höhe der Back über dem Deck, samt Schanzkleid.</param>
     public sealed record Riss(string Id, string Name, float L, float B, float T, float D, float Kimm, float VorX, float Back, float Rake, float Bugfuelle, float Luke, int Reihen, float Haus, float HausLang, float HausBreit, int Decks, float Kamin, float Oben, float[] Felder, int Lage);
 
-    public static readonly Riss Klein = new("containerfeeder", "Containerfeeder, 1.600 TEU", 187, 28.7f, 10.4f, 16.0f, 2.6f, 71, 4.6f, 5.0f, 0.62f, 2.1f, 11, -68.5f, 12.5f, 20.5f, 7, -77.7f, 46.0f,
+    public static readonly Riss Klein = new("containerfeeder", "Containerfeeder, 1.600 TEU", 187, 28.7f, 10.4f, 16.0f, 2.6f, 71, 4.6f, 7.2f, 0.62f, 2.1f, 11, -68.5f, 12.5f, 20.5f, 7, -77.7f, 46.0f,
         new[] { -86.9f }.Concat(Enumerable.Range(0, 9).Select(i => -53.6f + i * 14.0f)).ToArray(), 5);
     public static readonly Riss Gross = new("a-klasse", "Containerschiff, 400 m", 399.9f, 61.5f, 16.5f, 33.0f, 4.0f, 176.5f, 4.2f, 3.0f, 0.56f, 2.4f, 24, 87.98f, 14.5f, 40f, 11, -121.97f, 76f,
         Enumerable.Range(0, 5).Select(i => -190.05f + i * 13.15f).Concat(Enumerable.Range(0, 14).Select(i => -16.99f + (i - 6.5f) * 13.15f)).Concat(Enumerable.Range(0, 6).Select(i => 102.9f + i * 13.15f)).ToArray(), 9);
@@ -67,6 +67,34 @@ public static class Schiffe
         float spiegel = Weich(0.58f * r.T, 1.12f * r.T, y) * 0.90f, hinten = Mathf.Clamp((x - Hinten(r, y)) / (r.L * Mathf.Lerp(0.33f, 0.13f, Weich(0.2f * r.T, 1.1f * r.T, y))), 0, 1);
         return b * (spiegel + (1 - spiegel) * Mathf.Sin(Mathf.Pi / 2 * hinten));
     }
+    private static readonly float[] KlueseBug = { 0.20f, 0.36f, 0.54f, 0.74f }, KlueseHeck = { 1.4f, 3.4f, 6.2f, 9.0f };
+    /// <summary>Klüse Nummer i am Bug oder Heck, im Raum des Schiffs. Durch sie laufen die Festmacher.</summary>
+    public static Vector3 Kluese(Riss r, bool bug, int i, int s)
+    {
+        float x = bug ? r.L / 2 - KlueseBug[i] * (r.L / 2 - r.VorX) : -r.L / 2 + KlueseHeck[i] * (r.L > 300 ? 1.6f : 1), y = bug ? r.D + r.Back - 0.62f : r.D + 0.42f;
+        return new Vector3(x, y, s * (bug ? Halb(r, x, y) : Halb(r, x, r.D) - 0.12f));
+    }
+    /// <summary>Lage auf der Bordwand: x nach rechts gelesen, y die Wand hinauf, z hinaus.</summary>
+    private static Transform3D Wand(Riss r, float x, float y, int s, float ueber = 0.03f)
+    {
+        var rechts = (new Vector3(1, 0, s * (Halb(r, x + 0.3f, y) - Halb(r, x - 0.3f, y)) / 0.6f) * s).Normalized();
+        var hoch = new Vector3(0, 1, s * (Halb(r, x, y + 0.3f) - Halb(r, x, y - 0.3f)) / 0.6f); hoch = (hoch - rechts * hoch.Dot(rechts)).Normalized();
+        var hinaus = rechts.Cross(hoch);
+        return new(new Basis(rechts, hoch, hinaus), new Vector3(x, y, s * Halb(r, x, y)) + hinaus * ueber);
+    }
+    /// <summary>Schrift, die Buchstabe für Buchstabe der Bordwand folgt.</summary>
+    private static void Bordschrift(Werkstueck w, Riss r, string text, float x, float y, float hoehe, int s)
+    {
+        float B(char c) => hoehe * (c switch { 'I' or '1' => 0.42f, '-' or ' ' => 0.48f, 'M' or 'W' => 1.0f, _ => 0.78f });
+        float weg = -text.Sum(B) / 2;
+        foreach (char c in text) { if (c != ' ') w.Schrift(c.ToString(), Wand(r, x + s * (weg + B(c) / 2), y, s), hoehe, Farben.Weiss); weg += B(c); }
+    }
+    /// <summary>Ein Feld auf der Bordwand zwischen zwei Längen und zwei Höhen.</summary>
+    private static void Feld(Werkstueck w, Riss r, float x0, float x1, float y0, float y1, int s, float ueber)
+    {
+        Vector3 P(float x, float y) => new(x, y, s * (Halb(r, x, y) + ueber));
+        w.Platte(P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1), new Vector3((x0 + x1) / 2, (y0 + y1) / 2, 0));
+    }
     public static float Bord(Riss r, float x) => r.D + r.Back * Weich(r.VorX - 1.5f, r.VorX + 0.5f, x);
 
     private static Werkstueck Rumpf(Riss r, int stufe)
@@ -77,6 +105,7 @@ public static class Schiffe
         int n = nah ? 58 : mittel ? 30 : 13;
         var teil = Enumerable.Range(0, n + 1).Select(i => { float t = (float)i / n * 2 - 1; return 0.5f + 0.5f * (0.45f * t + 0.55f * Mathf.Sign(t) * (1 - Mathf.Pow(1 - Mathf.Abs(t), 2.6f))); }).ToList();
         foreach (float x in new[] { r.VorX - 1.5f, r.VorX + 0.5f }) teil.Add((x + r.L / 2) / r.L);
+        if (mittel) teil.AddRange(nah ? new[] { 0.9995f, 0.9984f, 0.9966f } : new[] { 0.9985f }); // der Steven wird vorn rund
         teil.Sort();
         float rot = r.T + (r.L > 300 ? 0.9f : 0.5f);
         float[] unten = nah ? new[] { 0, 0.05f, 0.14f, 0.28f, 0.45f, 0.62f, 0.80f, 1 } : mittel ? new[] { 0, 0.10f, 0.35f, 0.7f, 1 } : new[] { 0, 0.3f, 1 };
@@ -130,9 +159,37 @@ public static class Schiffe
         // ---- Scheuerleiste, Anker, Tiefgangsmarken
         if (mittel) foreach (int s in PM)
         {
-            var anker = new Vector3(r.L / 2 - 0.062f * r.L, r.T + (r.D - r.T) * 0.62f, 0); anker.Z = s * (Halb(r, anker.X, anker.Y) + 0.10f);
-            using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.6f)) { float g = r.L > 300 ? 1.6f : 1.0f; w.Traeger(anker + Vector3.Up * g * 0.9f, anker + Vector3.Down * g * 0.7f, 0.28f * g, 0.3f, 0.02f); w.Traeger(anker + new Vector3(-g * 0.8f, -g * 0.5f, 0), anker + new Vector3(g * 0.8f, -g * 0.5f, 0), 0.5f * g, 0.35f, 0.04f); foreach (int q in PM) w.Traeger(anker + new Vector3(q * g * 0.7f, -g * 0.6f, 0), anker + new Vector3(q * g * 0.62f, g * 0.45f, s * 0.05f), 0.34f * g, 0.22f, 0.02f, null, 0.08f, 0.1f); }
-            if (nah) foreach (float x in new[] { -r.L * 0.30f, 0f, r.L * 0.24f }) for (int k = 0; k < 6; k++) { float y = Mathf.Floor(r.T) - 1 + k; w.Schrift($"{y:0}", Seite(new Vector3(x, y + 0.25f, s * (Halb(r, x, y) + 0.03f)), s), 0.42f, Farben.Weiss); }
+            // Anker in seiner Tasche, hoch unter der Back
+            using var _ = w.Bei(Wand(r, r.L / 2 - (r.L > 300 ? 0.050f : 0.074f) * r.L, r.D - (r.L > 300 ? 2.6f : 0.2f), s, 0.05f)); var anker = Vector3.Zero;
+            { float t = r.L > 300 ? 2.6f : 1.75f; using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.9f)) foreach (int q in PM) { w.Quader(q * t * 0.86f, q * t, -t * 1.05f, t * 1.05f, -0.4f, 0.16f, 0.03f); w.Quader(-t, t, q * t * 0.93f, q * t * 1.05f, -0.4f, 0.16f, 0.03f); } using (w.Aus(Farben.Schwarz, Stoff.Lack, 0.9f)) w.Viereck(new(-t * 0.88f, -t * 0.95f, 0.02f), new(t * 0.88f, -t * 0.95f, 0.02f), new(t * 0.88f, t * 0.95f, 0.02f), new(-t * 0.88f, t * 0.95f, 0.02f), Vector3.Back); }
+            anker.Z = 0.14f;
+            using (w.Aus(new Color(0.34f, 0.31f, 0.29f), Stoff.Stahl, 0.6f)) { float g = r.L > 300 ? 2.1f : 1.4f; w.Traeger(anker + Vector3.Up * g * 0.9f, anker + Vector3.Down * g * 0.7f, 0.28f * g, 0.3f, 0.02f); w.Traeger(anker + new Vector3(-g * 0.8f, -g * 0.5f, 0), anker + new Vector3(g * 0.8f, -g * 0.5f, 0), 0.5f * g, 0.35f, 0.04f); foreach (int q in PM) w.Traeger(anker + new Vector3(q * g * 0.7f, -g * 0.6f, 0), anker + new Vector3(q * g * 0.62f, g * 0.45f, 0.05f), 0.34f * g, 0.22f, 0.02f, null, 0.08f, 0.1f); }
+        }
+        if (nah) foreach (int s in PM)
+        {
+            bool gross = r.L > 300; float mitte = r.VorX - (gross ? 22 : 12), hinten = -r.L * 0.33f;
+            // Tiefgangsmarken an Bug, Mitte und Heck
+            foreach (float x in new[] { -r.L * 0.44f, 0f, r.L * 0.388f }) for (int k = 0; k < (gross ? 12 : 7); k++) { float y = Mathf.Ceil(rot + 0.3f) + k; w.Schrift($"{y:0}", Wand(r, x, y, s), gross ? 0.60f : 0.45f, Farben.Weiss); }
+            // Druckstellen für Schlepper
+            foreach (float x in new[] { hinten, mitte }) using (w.Aus(Farben.Weiss, Stoff.Lack, 0.5f)) { using var _ = w.Bei(Wand(r, x, rot + (gross ? 4.2f : 2.0f), s, 0.028f)); float g = gross ? 1.5f : 0.8f; w.Schrift("TUG", new Transform3D(Basis.Identity, new Vector3(0, g * 0.55f, 0)), g * 0.8f, Farben.Weiss); w.Viereck(new(-g * 0.18f, -g * 0.1f, 0), new(g * 0.18f, -g * 0.1f, 0), new(g * 0.18f, -g * 0.7f, 0), new(-g * 0.18f, -g * 0.7f, 0), Vector3.Back); w.Viereck(new(-g * 0.55f, -g * 0.7f, 0), new(g * 0.55f, -g * 0.7f, 0), new(0, -g * 1.3f, 0), new(0, -g * 1.3f, 0), Vector3.Back); }
+            // Plattenstöße, Speigatten und die Laufspuren darunter
+            using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 1.5f, 1))
+            {
+                for (float x = hinten; x < mitte; x += gross ? 26.3f : 18.7f) Feld(w, r, x - 0.035f, x + 0.035f, rot + 0.05f, r.D - 0.1f, s, 0.014f);
+                foreach (float t in new[] { 0.36f, 0.70f }) { float y = Mathf.Lerp(rot, r.D, t); for (float x = hinten; x < mitte - 5; x += (mitte - hinten) / 6) Feld(w, r, x, x + (mitte - hinten) / 6, y - 0.03f, y + 0.03f, s, 0.012f); }
+                for (float x = hinten + 5; x < mitte; x += 13.15f) { float lang = 2.2f + 1.7f * Mathf.Sin(x * 3.7f); Feld(w, r, x - 0.16f, x + 0.16f, r.D - 1.0f - lang * (gross ? 2 : 1), r.D - 1.0f, s, 0.018f); }
+            }
+            using (w.Aus(Farben.Schwarz, Stoff.Matt, 0.5f)) for (float x = hinten + 5; x < mitte; x += 13.15f) Feld(w, r, x - 0.28f, x + 0.28f, r.D - 1.0f, r.D - 0.72f, s, 0.022f);
+            // Lotsenpforte mit Rahmen
+            { float x = r.Haus - r.HausLang * 0.9f, y = Mathf.Lerp(rot, r.D, 0.34f); using (w.Aus(Farben.Gelb, Stoff.Lack, 0.5f)) Feld(w, r, x - 1.15f, x + 1.15f, y - 0.12f, y + 2.35f, s, 0.016f); using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.8f)) Feld(w, r, x - 1.0f, x + 1.0f, y, y + 2.2f, s, 0.024f); }
+            if (!gross) Bordschrift(w, r, "X-PORT LOTTE", r.L / 2 - 0.066f * r.L, r.D + 2.75f, 1.05f, s);
+        }
+        if (mittel) foreach (int s in PM) for (int i = 0; i < 4; i++) foreach (bool bug in new[] { true, false }) // Klüsen
+        {
+            var p = Kluese(r, bug, i, s); float g = r.L > 300 ? 1.25f : 1; int ecken = nah ? 12 : 6;
+            var hin = bug ? Wand(r, p.X, p.Y, s, 0).Basis.Z : Vector3.Back * s;
+            using (w.Aus(Hell, Stoff.Lack, 0.5f)) w.Rohr(p - hin * 0.30f, p + hin * 0.02f, 0.42f * g, ecken);
+            using (w.Aus(Farben.Schwarz, Stoff.Lack, 0.5f)) w.Rohr(p - hin * 0.32f, p + hin * 0.032f, 0.29f * g, ecken);
         }
         if (nah) foreach (int s in PM) // Reling an der Bordwand
             using (w.Aus(Hell, Stoff.Lack, 0.3f))
@@ -338,6 +395,12 @@ public static class Schiffe
         // ---- Wellenbrecher vor dem ersten Feld
         float hb = Halb(r, r.VorX + 2, r.D + r.Back) - 1.2f;
         using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.5f)) foreach (int s in PM) { w.Traeger(new(3.4f, deck + 1.7f, 0), new(1.0f, deck + 1.7f, s * hb), 0.15f, gross ? 4.4f : 3.4f, 0); }
+        if (nah) using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.6f)) foreach (int s in PM) // Stützen vor und hinter dem Wellenbrecher, oben ein Flansch
+        {
+            float oben = deck + 1.7f + (gross ? 2.2f : 1.7f);
+            for (float z = 1.2f; z < hb - 0.5f; z += 2.4f) { float x = Mathf.Lerp(3.4f, 1.0f, z / hb); w.Traeger(new(x + 1.35f, deck + 0.05f, s * z), new(x + 0.05f, oben - 0.4f, s * z), 0.08f, 0.22f, 0); w.Quader(x + 0.05f, x + 0.20f, deck, oben, s * z - 0.05f, s * z + 0.05f, 0); }
+            w.Traeger(new(3.45f, oben, 0), new(1.05f, oben, s * hb), 0.36f, 0.10f, 0);
+        }
         if (!mittel) return w;
         // ---- Mast mit Topplicht
         float mx = lang * 0.35f, mh = r.Back + (gross ? 12.5f : 8.5f);
@@ -368,6 +431,18 @@ public static class Schiffe
         w.Rohr(new(x0 + 0.2f, 0, 0), new(x0 + 0.2f, 5.6f, -0.0f), 0.06f, 5);
         Leuchte(w, new Vector3(x0 + 0.2f, 2.6f, 0), new Vector3(0.3f, 0.3f, 0.3f), Farben.LichtWarm, 0.8f);
         foreach (int s in PM) Poller(w, new Vector3(-0.2f, 0, s * (b - 1.4f)), nah);
+        // Öffnungen des Festmacherdecks im Spiegel, mit Rahmen und Reling
+        {
+            bool gross = r.L > 300; float hoch = gross ? 2.5f : 1.5f, y1 = gross ? -1.5f : -1.0f, x = -4.0f;
+            foreach (float z in gross ? new[] { -17.5f, 0f, 17.5f } : new[] { -9.2f, 9.2f })
+            {
+                float h = gross ? 6.2f : 1.9f;
+                using (w.Aus(Farben.Schwarz, Stoff.Matt, 0.2f)) w.Quader(x + 0.028f, x + 0.3f, y1 - hoch, y1, z - h, z + h, 0);
+                using (w.Aus(Werkstueck.Wahl(1), Stoff.Lack, 0.8f)) { foreach (int q in PM) w.Quader(x + 0.005f, x + 0.3f, y1 - hoch - 0.12f, y1 + 0.12f, z + q * h - 0.12f, z + q * h + 0.12f, 0); w.Quader(x + 0.005f, x + 0.3f, y1, y1 + 0.12f, z - h, z + h, 0); w.Quader(x + 0.005f, x + 0.3f, y1 - hoch - 0.12f, y1 - hoch, z - h, z + h, 0); }
+                if (nah) for (int i = 1; i < 4; i++) w.Quader(x + 0.012f, x + 0.045f, y1 - hoch + i * 0.35f, y1 - hoch + i * 0.35f + 0.04f, z - h, z + h, 0);
+            }
+            if (nah && gross) foreach (int s in PM) for (int k = 0; k < 10; k++) w.Schrift($"{Mathf.Ceil(r.T + 1.2f) + k:0}", NachHinten(new Vector3(-3.985f, Mathf.Ceil(r.T + 1.2f) + k - r.D, s * 9.5f)), 0.60f, Farben.Weiss);
+        }
         if (nah) w.Schrift(r.L > 300 ? "" : "X-PORT LOTTE", NachHinten(new Vector3(-3.985f, -2.0f, 0)), 0.95f, Farben.Weiss);
         return w;
     }

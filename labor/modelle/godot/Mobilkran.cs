@@ -94,6 +94,14 @@ public static class Mobilkran
                 using (w.Aus(Farben.Gelb, Stoff.Lack, 0.3f)) w.Gelaender(new Vector3[] { new(2.6f, 1.76f, s * 3.18f), new(5.4f, 1.76f, s * 3.18f) }, 1.05f, 1.4f, 0.022f, false, 5);
                 w.Treppe(new Vector3(-0.0f, 0.35f, s * 3.62f), new Vector3(-0.0f, 1.76f, s * 2.95f), 0.8f, Farben.Gelb, 0.24f, false);
             }
+            foreach (int e in PM) foreach (int s in PM)
+            {
+                // Schaltkästen, Batteriekasten und Leitungen auf den Laufflächen
+                using (w.Aus(new Color(0.55f, 0.57f, 0.58f), Stoff.Lack, 0.4f)) { w.Quader(e * 8.55f, e * 9.35f, 1.76f, 2.42f, s * 1.75f, s * 2.35f, 0.02f); w.Quader(e * 8.62f, e * 9.28f, 1.86f, 2.34f, s * 2.35f, s * 2.365f, 0); }
+                using (w.Aus(Werkstueck.Wahl(2), Stoff.Lack, 0.4f)) w.Quader(e * 7.55f, e * 8.35f, 1.76f, 2.12f, s * 1.72f, s * 2.6f, 0.03f);
+                using (w.Aus(Farben.Schwarz, Stoff.Matt, 0.3f)) for (int i = 0; i < 3; i++) w.Rohr(new(e * 2.2f, 2.21f, s * (0.95f + i * 0.09f)), new(e * 8.0f, 2.08f, s * (0.95f + i * 0.09f)), 0.03f, 5, deckel: false);
+                using (w.Aus(Farben.Gelb, Stoff.Lack, 0.3f)) w.Gelaender(new Vector3[] { new(e * 7.4f, 1.76f, s * 3.18f), new(e * (l - 0.1f), 1.76f, s * 3.18f), new(e * (l - 0.1f), 1.76f, s * 1.6f) }, 1.05f, 1.4f, 0.022f, false, 5);
+            }
             for (int i = 0; i < 24; i++) { float a = Mathf.Tau * i / 24; using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.3f)) w.Rohr(new(Mathf.Cos(a) * 1.80f, 2.16f, Mathf.Sin(a) * 1.80f), new(Mathf.Cos(a) * 1.80f, 2.24f, Mathf.Sin(a) * 1.80f), 0.045f, 5); }
         }
         foreach (int e in PM)
@@ -159,6 +167,7 @@ public static class Mobilkran
             {
                 w.Traeger(new(TurmX, 3.3f, 0), new(TurmX, 20.4f, 0), 2.35f, 2.75f, 0.12f, Vector3.Right, 2.0f, 2.35f);
                 w.Traeger(new(TurmX, 20.4f, 0), new(TurmX - 0.1f, Turm - 1.5f, 0), 2.0f, 2.35f, 0.10f, Vector3.Right, 1.35f, 1.35f);
+                if (mittel) foreach (float y in new[] { 9.2f, 14.8f, 20.4f, 27.5f }) { float t = Mathf.Clamp((y - 3.3f) / 17.1f, 0, 1), q = Mathf.Clamp((y - 20.4f) / (Turm - 21.9f), 0, 1), a = Mathf.Lerp(Mathf.Lerp(2.35f, 2.0f, t), 1.35f, q), b = Mathf.Lerp(Mathf.Lerp(2.75f, 2.35f, t), 1.35f, q); w.Quader(new Vector3(TurmX - 0.1f * q, y, 0), new Vector3(b + 0.14f, 0.13f, a + 0.14f), 0); w.Quader(new Vector3(TurmX - 0.1f * q, y + 0.17f, 0), new Vector3(b + 0.08f, 0.05f, a + 0.08f), 0); } // Flansche
                 foreach (int s in PM) w.Prisma(new Vector2[] { new(TurmX - 1.2f, 3.3f), new(3.4f, 3.3f), new(3.35f, 5.4f), new(2.7f, 5.75f), new(TurmX + 1.0f, 8.4f) }, s * 0.60f, s * 0.76f, 0.02f); // Bock für den Wippzylinder
                 foreach (int s in PM) w.Prisma(new Vector2[] { new(TurmX + 0.9f, 19.4f), new(TurmX + 0.9f, 23.4f), new(GelenkX + 0.25f, 22.0f), new(GelenkX + 0.35f, 21.2f) }, s * 1.05f, s * 1.20f, 0.02f); // Lager des Auslegers
             }

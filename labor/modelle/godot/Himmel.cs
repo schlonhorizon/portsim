@@ -25,7 +25,7 @@ public partial class Himmel : Node3D
         {
             ShadowEnabled = true, DirectionalShadowMode = DirectionalLight3D.ShadowMode.Parallel4Splits, DirectionalShadowMaxDistance = 320,
             DirectionalShadowSplit1 = 0.07f, DirectionalShadowSplit2 = 0.18f, DirectionalShadowSplit3 = 0.45f,
-            DirectionalShadowBlendSplits = true, LightAngularDistance = 0.53f, LightVolumetricFogEnergy = 0.12f, ShadowBias = 0.03f, ShadowNormalBias = 1.0f, ShadowBlur = 1.0f,
+            DirectionalShadowBlendSplits = true, LightAngularDistance = 0.22f, LightVolumetricFogEnergy = 0.12f, ShadowBias = 0.03f, ShadowNormalBias = 1.0f, ShadowBlur = 1.0f,
         };
         _mond = new DirectionalLight3D { LightColor = new Color(0.60f, 0.72f, 1f), ShadowEnabled = false, SkyMode = DirectionalLight3D.SkyModeEnum.LightOnly };
         AddChild(_sonne);
@@ -81,11 +81,11 @@ public partial class Himmel : Node3D
         _sonne.LightEnergy = 2.8f * Mathf.SmoothStep(-0.02f, 0.22f, hoch);
         _sonne.Visible = hoch > -0.015f;
         _sonne.LightColor = new Color(1, 0.955f, 0.885f).Lerp(new Color(1, 0.50f, 0.22f), warm * 0.85f);
-        _mond.LightEnergy = 0.075f * Dunkelheit;
+        _mond.LightEnergy = 0.13f * Dunkelheit;
         _mond.Visible = Dunkelheit > 0.01f;
 
-        var zenit = new Color(0.040f, 0.062f, 0.130f).Lerp(new Color(0.200f, 0.400f, 0.680f), tag);
-        var rand = new Color(0.075f, 0.095f, 0.140f).Lerp(new Color(0.700f, 0.800f, 0.885f), tag);
+        var zenit = new Color(0.052f, 0.076f, 0.150f).Lerp(new Color(0.200f, 0.400f, 0.680f), tag);
+        var rand = new Color(0.100f, 0.112f, 0.150f).Lerp(new Color(0.700f, 0.800f, 0.885f), tag);
         var rot = new Color(0.98f, 0.60f, 0.36f);
         float kraft = _sonne.LightEnergy / 2.8f;
         var licht = new Vector3(_sonne.LightColor.R, _sonne.LightColor.G * _sonne.LightColor.G, _sonne.LightColor.B * _sonne.LightColor.B) * Mathf.Max(kraft, 0.35f * glut) * 1.25f;
@@ -102,7 +102,7 @@ public partial class Himmel : Node3D
 
         _umgebung.TonemapExposure = 0.98f + 0.66f * glut + 0.75f * Dunkelheit;
         _umgebung.AmbientLightEnergy = 1;
-        _umgebung.SdfgiEnergy = Mathf.Lerp(1.0f, 1.75f, tag); // hellt Schatten am Tag auf
+        _umgebung.SdfgiEnergy = Mathf.Lerp(1.7f, 1.75f, tag); // hellt Schatten auf, nachts das Streulicht über dem Hafen
         _umgebung.VolumetricFogEnabled = Lampen > 0.3f;
         var nebel = rand.Lerp(rot, glut * 0.25f);
         foreach (var u in new[] { _umgebung, spiegel })

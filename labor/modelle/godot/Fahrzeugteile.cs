@@ -28,7 +28,7 @@ public static class Fahrzeugteile
             else if (stufe == 1) w.Drehteil(innen ? new Vector2[] { new(r, -b), new(r, b) } : new Vector2[] { new(r, -b), new(r, b * 0.8f), new(r * 0.88f, b), new(r * f, b * 0.88f) }, n, 50);
             else if (!innen) w.Drehteil(new Vector2[] { new(r, -b), new(r, b) }, n, 60);
         }
-        if (innen) return w;
+        if (innen) { using (w.Aus(Farben.StahlDunkel, Stoff.Stahl, 0.8f)) if (stufe == 0) w.Drehteil(new Vector2[] { new(0, -b * 0.35f), new(r * 0.55f, -b * 0.35f), new(r * 0.93f, -b * 0.95f) }, n, 40); return w; }
         bool flach = felge != null; // Baumaschinen: Nabe liegt innerhalb der Reifenbreite
         using (w.Aus(felge ?? Felge, Stoff.Lack, 0.7f))
         {

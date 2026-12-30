@@ -4,13 +4,13 @@
  "vorbild": "Hafenarbeiter in Warnkleidung nach EN ISO 20471 mit Schutzhelm, keine bestimmte Person",
  "masse": {
   "laenge": {
-   "wert": 0.7343,
+   "wert": 0.7371,
    "einheit": "m",
    "art": "abgeleitet",
    "quelle": "gemessen am Modell, folgt aus Körpergröße und Haltung"
   },
   "breite": {
-   "wert": 0.6607,
+   "wert": 0.6594,
    "einheit": "m",
    "art": "abgeleitet",
    "quelle": "gemessen am Modell, folgt aus Körpergröße und Haltung"

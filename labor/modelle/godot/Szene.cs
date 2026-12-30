@@ -83,11 +83,26 @@ public partial class Szene : Node3D
     }
 
     /// <summary>Festmacherleinen von den Pflichtpunkten zum Kai, mit etwas Durchhang.</summary>
+    private static ImageTexture? _weich;
+    /// <summary>Dunkelt den Boden unter einem Fahrzeug ab, dort kommt kaum Himmelslicht hin.</summary>
+    private void Kontakt(Exemplar e)
+    {
+        if (_weich == null)
+        {
+            var bild = Image.CreateEmpty(64, 64, false, Image.Format.Rgba8);
+            for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) { float a = Mathf.Min(1, Mathf.Min(Mathf.Min(x, 63 - x), Mathf.Min(y, 63 - y)) / 13f); bild.SetPixel(x, y, new Color(0, 0, 0, a * a * (3 - 2 * a))); }
+            _weich = ImageTexture.CreateFromImage(bild);
+        }
+        var k = e.Modell.Umriss(1);
+        AddChild(new Decal { TextureAlbedo = _weich, Size = new Vector3(k.Size.X * 1.02f, 0.5f, k.Size.Z * 1.12f), AlbedoMix = 0.72f, Transform = new Transform3D(e.GlobalTransform.Basis, e.GlobalTransform * new Vector3(k.GetCenter().X, 0.1f, k.GetCenter().Z)), UpperFade = 0.01f, LowerFade = 0.01f, NormalFade = 0.6f, DistanceFadeEnabled = true, DistanceFadeBegin = 260, DistanceFadeLength = 40, CullMask = 1 });
+    }
+
     private void Leinen(Exemplar schiff)
     {
         var w = new Werkstueck { Farbe = new Color(0.66f, 0.63f, 0.52f), Stoff = Stoff.Seil, Schmutz = 0.2f };
-        Vector3 bug = schiff.Punkt("festmachen_bug_links"), heck = schiff.Punkt("festmachen_heck_links");
-        foreach (var (von, dx) in new[] { (bug, 26f), (bug, 21f), (bug, 3f), (bug, -24f), (heck, -26f), (heck, -21f), (heck, -3f), (heck, 24f) })
+        var riss = schiff == Riese ? Schiffe.Gross : Schiffe.Klein;
+        Vector3 K(bool bug, int i) => schiff.GlobalTransform * (Schiffe.Kluese(riss, bug, i, -1) + new Vector3(0, 0, -0.03f));
+        foreach (var (von, dx) in new[] { (K(true, 0), 30f), (K(true, 1), 24f), (K(true, 2), 5f), (K(true, 3), -22f), (K(false, 0), -28f), (K(false, 1), -22f), (K(false, 2), -4f), (K(false, 3), 24f) })
         {
             var nach = new Vector3(Mathf.Clamp(von.X + dx, -540, 540), 0.45f, -0.75f); float l = von.DistanceTo(nach);
             w.Leitung(Enumerable.Range(0, 13).Select(i => { float t = i / 12f; return von.Lerp(nach, t) + Vector3.Down * (l * 0.035f * 4 * t * (1 - t)); }).ToList(), 0.05f, 5);
@@ -117,6 +132,7 @@ public partial class Szene : Node3D
         Mensch.Fahrer(last, Vector3.Right, true, Mensch.Blau, Mensch.HelmWeiss, 1);
         Mensch.Fahrer(_zug, Vector3.Right, true, Mensch.Gelb, Mensch.HelmGelb, 0);
         _fahrend.AddRange(new[] { rs, rl, kp, last });
+        foreach (var e in _fahrend) Kontakt(e);
     }
 
     private Containerlager _lager = null!;
@@ -170,15 +186,15 @@ public partial class Szene : Node3D
 
     private static readonly Vector3[] Masten = { new(51.4f, 0, -47.2f), new(-39.5f, 0, -47.6f) };
 
-    private SpotLight3D Strahler(Vector3 ort, Vector3 nach, float reichweite, float winkel, Color farbe, float kraft, bool schatten, Node3D? an = null, float dunst = 0.6f)
+    private SpotLight3D Strahler(Vector3 ort, Vector3 nach, float reichweite, float winkel, Color farbe, float kraft, bool schatten, Node3D? an = null, float dunst = 0.6f, float weit = 1.0f, float weich = 0.7f, float spiegel = 1)
     {
         var l = new SpotLight3D
         {
-            SpotRange = reichweite, SpotAngle = winkel, SpotAttenuation = 1.0f, SpotAngleAttenuation = 0.7f, LightColor = farbe, ShadowEnabled = schatten, LightVolumetricFogEnergy = dunst, LightSize = 0.25f,
+            SpotRange = reichweite, SpotAngle = winkel, SpotAttenuation = weit, SpotAngleAttenuation = weich, LightColor = farbe, ShadowEnabled = schatten, LightVolumetricFogEnergy = dunst, LightSize = 0.25f,
             ShadowBias = 0.04f, ShadowNormalBias = 1.2f, DistanceFadeEnabled = false, LightBakeMode = Light3D.BakeMode.Disabled,
         };
         l.LookAtFromPosition(ort, nach, Mathf.Abs((nach - ort).Normalized().Y) > 0.99f ? Vector3.Forward : Vector3.Up);
-        Lampe(l, kraft, an);
+        Lampe(l, kraft, an, spiegel);
         return l;
     }
 
@@ -187,19 +203,19 @@ public partial class Szene : Node3D
         // Masten: je drei breite Kegel
         foreach (var m in Masten)
             foreach (var (dx, dz) in new[] { (0f, 1f), (0.9f, -0.35f), (-0.9f, -0.35f) })
-                Strahler(m + new Vector3(dx, Zubehoer.MastHoehe - 0.9f, dz), m + new Vector3(dx * 17, 0, dz * 17), 75, 62, Farben.LichtWarm, 80, dz > 0.5f);
+                Strahler(m + new Vector3(dx, Zubehoer.MastHoehe - 0.9f, dz), m + new Vector3(dx * 17, 0, dz * 17), 75, 64, Farben.LichtWarm, 17, dz > 0.5f, weit: 0.5f, spiegel: 4.7f); // wenig Abfall: nahe Dächer brennen nicht aus
         foreach (var k in Kraene) Kranlicht(k);
         foreach (var o in Umland.Masten) Lampe(new OmniLight3D { Position = o + Vector3.Up * 24, OmniRange = 62, OmniAttenuation = 0.8f, LightColor = Farben.LichtWarm, LightVolumetricFogEnergy = 0 }, 14);
         // Zugmaschine
         var zug = new Vector3(Mass.KranX - Zugmaschine.Lademitte, 0, Mass.SpurZ);
-        foreach (int s in new[] { -1, 1 }) Strahler(zug + new Vector3(2.75f, 0.70f, s * 0.8f), zug + new Vector3(16, 0.05f, s * 1.3f), 34, 27, Farben.LichtKalt, 18, s > 0, dunst: 1.5f);
+        foreach (int s in new[] { -1, 1 }) Strahler(zug + new Vector3(2.75f, 0.70f, s * 0.8f), zug + new Vector3(9, -0.4f, s * 1.3f), 34, 42, Farben.LichtKalt, 11, s > 0, dunst: 0.8f, weich: 0.45f);
         foreach (int s in new[] { -1, 1 }) Lampe(new OmniLight3D { Position = zug + new Vector3(-12.95f, 0.85f, s * 0.92f), OmniRange = 4, LightColor = Farben.LichtRot }, 0.9f);
         _rundum = new OmniLight3D { Position = zug + new Vector3(1.30f, 3.45f, -0.55f), OmniRange = 11, LightColor = Farben.LichtGelb, OmniAttenuation = 1.4f };
         AddChild(_rundum);
         if (Feeder != null) Schiffslicht(Feeder, Schiffe.Klein);
         if (Riese != null) Schiffslicht(Riese, Schiffe.Gross);
         // Fahrzeuge: je ein Kegel für beide Scheinwerfer
-        foreach (var e in _fahrend) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; Strahler(p + v * 0.2f, p + v * 14 + Vector3.Down * p.Y, 32, 32, Farben.LichtKalt, 16, false, dunst: 0.3f); }
+        foreach (var e in _fahrend) { var p = (e.Punkt("lampe_vorn_links") + e.Punkt("lampe_vorn_rechts")) / 2; var v = e.GlobalTransform.Basis.X; Strahler(p + v * 0.2f, p + v * 8 + Vector3.Down * (p.Y + 0.6f), 32, 46, Farben.LichtKalt, 11, false, dunst: 0.3f, weich: 0.45f); }
         Lampe(new OmniLight3D { Position = new Vector3(-47.25f, 2.35f, -50.75f), OmniRange = 7, LightColor = Farben.LichtWarm }, 1.6f);
     }
 
@@ -215,6 +231,11 @@ public partial class Szene : Node3D
         }
         float mx = Mathf.Lerp(r.VorX, r.L / 2, 0.35f);
         Strahler(new(mx - 1, r.D + r.Back + 8, 0), new(mx + 5, r.D + r.Back - 1.2f, 0), 26 * g, 62, Farben.LichtWarm, 12 * g, false, schiff, 0.2f);
+        // Lampen an den Laschbrücken, sonst liegt die Ladung nachts im Schwarzen
+        for (int f = 1; f < r.Felder.Length; f += g > 2 ? 4 : 2) foreach (int s in new[] { -1, 1 })
+            Lampe(new OmniLight3D { Position = new(r.Felder[f] - 6.6f, r.D + r.Luke + (g > 2 ? 9 : 4), s * (r.B / 2 + 2.2f)), OmniRange = g > 2 ? 19.5f : 13, OmniAttenuation = 0.9f, LightColor = f % 8 == 1 ? Farben.LichtWarm : Farben.LichtKalt, LightVolumetricFogEnergy = 0, LightSpecular = 0.2f }, g > 2 ? 2.4f : 1.5f, schiff);
+        // Heck: Licht auf dem Festmacherdeck
+        Lampe(new OmniLight3D { Position = new(-r.L / 2 - 1.5f, r.D + 1.5f, 0), OmniRange = 9 * g, OmniAttenuation = 1.0f, LightColor = Farben.LichtWarm, LightVolumetricFogEnergy = 0 }, 1.6f * g, schiff);
         if (g < 2) return;
         foreach (float x in new[] { 212f, 330f }) { Lampe(new OmniLight3D { Position = new(x, 17, -18), OmniRange = 46, OmniAttenuation = 0.9f, LightColor = Farben.LichtKalt, LightVolumetricFogEnergy = 0 }, 7); if (x > 300) foreach (float z in new[] { 14f, 46f }) Strahler(new(x, Kranmass.Gross.TraegerU - 1, z), new(x, 0, z + 1), 75, 52, Farben.LichtKalt, 60, false); }
     }
@@ -230,6 +251,9 @@ public partial class Szene : Node3D
         Strahler(new(0, -0.6f, 1.6f), new(0, -36, 0), 50 * h, 26, Farben.LichtKalt, 34 * h * h, k == Kran, k.Katze, 1.2f);
         Strahler(new(0, m.Kopf + 1.2f, -Kranmass.HalbSpur - 3f), new(0, m.SpitzeY, 10), 60, 40, Farben.LichtWarm, 55, false, k);
         foreach (int s in new[] { -1, 1 }) Strahler(new(s * 7.5f, m.PortalO + 0.6f, 10), new(s * 9.0f, m.Kopf, 15), 44, 38, Farben.LichtWarm, 18, false, k, 0.2f);
+        // Licht am Laufsteg des Auslegers und unter dem Träger, damit der Ausleger nachts Form behält
+        for (float z = 6; z < m.Ausleger; z += 17) foreach (int s in new[] { -1, 1 }) Lampe(new OmniLight3D { Position = new(s * (m.TraegerX + 4.2f), m.Oben + 2.6f, z), OmniRange = 13.5f, OmniAttenuation = 0.8f, LightColor = Farben.LichtWarm, LightVolumetricFogEnergy = 0, LightSpecular = 0.2f }, 1.5f, k.Ausleger);
+        foreach (int s in new[] { -1, 1 }) Lampe(new OmniLight3D { Position = new(s * (m.RadX + 4), m.Kopf * 0.62f, -Kranmass.HalbSpur - 3), OmniRange = 19.5f, OmniAttenuation = 0.9f, LightColor = Farben.LichtWarm, LightVolumetricFogEnergy = 0, LightSpecular = 0.2f }, 1.6f, k);
         Lampe(new OmniLight3D { Position = Bruecke.Sitz(m) + new Vector3(0, 1.4f, 0), OmniRange = 3.5f, LightColor = Farben.LichtWarm }, 1.2f, k.Katze);
     }
 
@@ -267,13 +291,13 @@ public partial class Szene : Node3D
     }
     private float _lampenAn;
 
-    public void Lampe(Light3D licht, float kraft, Node3D? an = null)
+    public void Lampe(Light3D licht, float kraft, Node3D? an = null, float spiegel = 1)
     {
         (an ?? this).AddChild(licht);
         _lampen.Add((licht, kraft));
         if (_spiegellampen.Count >= MaxSpiegellampen) return;
-        if (licht is OmniLight3D { OmniRange: > 20 } o) _spiegellampen.Add((licht, Vector3.Zero, Vector3.Down, -1, licht.LightColor, kraft * 26));
-        if (licht is SpotLight3D s && kraft > 12) _spiegellampen.Add((licht, Vector3.Zero, Vector3.Forward, Mathf.Cos(Mathf.DegToRad(s.SpotAngle)), licht.LightColor, kraft * 9));
+        if (licht is OmniLight3D { OmniRange: > 20 } o) _spiegellampen.Add((licht, Vector3.Zero, Vector3.Down, -1, licht.LightColor, kraft * spiegel * 26));
+        if (licht is SpotLight3D s && kraft * spiegel > 12) _spiegellampen.Add((licht, Vector3.Zero, Vector3.Forward, Mathf.Cos(Mathf.DegToRad(s.SpotAngle)), licht.LightColor, kraft * spiegel * 9));
     }
 
     public void Lichter(float an, float dunkel)

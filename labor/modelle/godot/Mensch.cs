@@ -31,7 +31,7 @@ public static class Mensch
         new("mensch-gehend", "Mensch, gehend") { Huefte = new(0, 0.915f, 0), Neigung = 0.06f, FussL = new(0.09f, 0.10f, 0.34f), FussR = new(-0.09f, 0.2107f, -0.36f), SpitzeL = new(0.1f, 0.18f, 1), SpitzeR = new(-0.1f, -0.75f, 1), HandL = new(0.26f, 0.98f, -0.20f), HandR = new(-0.24f, 1.04f, 0.27f), GriffL = 0.6f, GriffR = 0.6f },
         new("mensch-einweisend", "Mensch, weist ein") { Kopfneigung = -0.22f, FussL = new(0.19f, 0.09f, 0), FussR = new(-0.17f, 0.09f, 0), HandL = new(0.34f, 1.94f, 0.12f), HandR = new(-0.74f, 1.44f, 0.18f), PolL = new(1, 0.2f, -0.2f), PolR = new(-0.2f, -1, -0.3f), FlaecheL = new(0, 0, 1), FlaecheR = new(0, 0, 1), GriffL = 0.02f, GriffR = 0.02f },
         new("mensch-klemmbrett", "Mensch, schreibt auf ein Klemmbrett") { Neigung = 0.05f, Kopfneigung = 0.42f, HandL = new(0.10f, 1.13f, 0.33f), HandR = new(-0.09f, 1.20f, 0.36f), PolL = new(1, -0.7f, -0.4f), PolR = new(-1, -0.7f, -0.4f), FlaecheL = new(0, 1, 0.1f), FlaecheR = new(0, -1, 0.2f), GriffL = 0.45f, GriffR = 0.8f, Beigabe = "brett" },
-        new("mensch-funkgeraet", "Mensch, spricht ins Funkgerät") { Kopfdrehung = -0.35f, Kopfneigung = -0.08f, HandR = new(-0.115f, 1.555f, 0.20f), PolR = new(-0.75f, -1, -0.1f), FlaecheR = new(0.7f, 0, -0.5f), GriffR = 0.85f, HandL = new(0.225f, 0.99f, 0.10f), PolL = new(1, -0.1f, -0.7f), GriffL = 0.5f, Beigabe = "funk" },
+        new("mensch-funkgeraet", "Mensch, spricht ins Funkgerät") { Kopfdrehung = -0.35f, Kopfneigung = -0.08f, HandR = new(-0.115f, 1.555f, 0.20f), PolR = new(-0.75f, -1, -0.1f), FlaecheR = new(0.7f, 0, -0.5f), GriffR = 0.85f, HandL = new(0.27f, 0.90f, 0.05f), GriffL = 0.4f, Beigabe = "funk" },
         new("mensch-sitzend-pult", "Mensch, sitzt am Steuerpult") { Sitzt = true, Huefte = new(0, 0.115f, -0.06f), Neigung = 0.10f, Kopfneigung = 0.38f, FussL = new(0.13f, -0.36f, 0.50f), FussR = new(-0.13f, -0.36f, 0.50f), HandL = new(0.41f, 0.31f, 0.27f), HandR = new(-0.41f, 0.31f, 0.27f), PolL = new(0.6f, -0.6f, -1), PolR = new(-0.6f, -0.6f, -1), FlaecheL = new(0, -1, 0), FlaecheR = new(0, -1, 0), GriffL = 0.7f, GriffR = 0.7f },
         new("mensch-sitzend-lenkrad", "Mensch, sitzt am Lenkrad") { Sitzt = true, Huefte = new(0, 0.115f, -0.06f), Neigung = -0.06f, Kopfdrehung = 0.12f, FussL = new(0.13f, -0.32f, 0.52f), FussR = new(-0.13f, -0.32f, 0.52f), HandL = new(0.185f, 0.40f, 0.43f), HandR = new(-0.185f, 0.40f, 0.43f), PolL = new(1, -0.9f, -0.3f), PolR = new(-1, -0.9f, -0.3f), FlaecheL = new(-0.6f, -0.2f, 0.6f), FlaecheR = new(0.6f, -0.2f, 0.6f), GriffL = 0.8f, GriffR = 0.8f },
     };
@@ -76,6 +76,7 @@ public static class Mensch
     // ---------------------------------------------------------------- Formen als Abstandsfelder
 
     private static float Glatt(float a, float b, float k) { float h = MathF.Max(k - MathF.Abs(a - b), 0) / k; return MathF.Min(a, b) - h * h * k * 0.25f; }
+    private static float Glatt3(float a, float b, float k) => -Glatt(-a, -b, k); // weicher Schnitt statt Vereinigung
     private static float Kegel(Vector3 p, Vector3 a, Vector3 b, float ra, float rb) { var ab = b - a; float t = Math.Clamp((p - a).Dot(ab) / ab.LengthSquared(), 0, 1); return p.DistanceTo(a + ab * t) - ra - (rb - ra) * t; }
     private static float Ei(Vector3 p, Vector3 m, Vector3 r) { p -= m; float a = (p / r).Length(), b = (p / (r * r)).Length(); return b < 1e-5f ? -MathF.Min(r.X, MathF.Min(r.Y, r.Z)) : a * (a - 1) / b; }
     private static float Klotz(Vector3 p, Vector3 h, float r) { var q = p.Abs() - h + Vector3.One * r; return q.Max(Vector3.Zero).Length() + MathF.Min(MathF.Max(q.X, MathF.Max(q.Y, q.Z)), 0) - r; }
@@ -145,19 +146,23 @@ public static class Mensch
             var q = zurueck * p;
             float d = Rumpf(q);
             for (int i = 0; i < 2; i++) d = Glatt(d, Kegel(p, g.Huefte[i], g.Huefte[i].Lerp(g.Knie[i], 0.22f), 0.108f, 0.103f), 0.03f); // der Schoß folgt den Beinen
-            d = MathF.Max(d, saum - q.Y);
             for (int i = 0; i < 2; i++)
             {
                 var puls = g.Hand[i];
-                float a = Kegel(p, g.Schulter[i], g.Ellbogen[i], 0.070f, 0.056f), b = Kegel(p, g.Ellbogen[i], puls, 0.056f, 0.045f);
+                float a = Kegel(p, g.Schulter[i], g.Ellbogen[i], 0.071f, 0.055f), b = Kegel(p, g.Ellbogen[i], puls, 0.057f, 0.043f);
                 float arm = Glatt(a, b, 0.02f);
-                arm = MathF.Max(arm, (p - puls).Dot((puls - g.Ellbogen[i]).Normalized()) - 0.004f);
+                float nah = MathF.Max(0, 1 - p.DistanceTo(g.Ellbogen[i]) / 0.13f); // am Ellbogen staut sich der Stoff
+                arm += 0.0045f * nah * MathF.Sin((p - g.Ellbogen[i]).Dot((puls - g.Schulter[i]).Normalized()) * 150);
                 d = Glatt(d, arm, 0.045f);
             }
             // Falten im Stoff
             return d + 0.0035f * MathF.Sin(p.Y * 37 + p.X * 11) * MathF.Sin(p.X * 19 + p.Z * 23 + p.Y * 7);
         }
-        Haut3(w, Jacke, alle, 0.17f, 0.038f * fein);
+        var schnitte = new List<(Vector3, Vector3, float)> { (g.Rumpf * new Vector3(0, saum, 0), -g.Rumpf.Basis.Y, 9) };
+        for (int i = 0; i < 2; i++) { var r = (g.Hand[i] - g.Ellbogen[i]).Normalized(); schnitte.Add((g.Hand[i] + r * 0.004f, r, 0.10f)); }
+        Haut3(w, Jacke, alle, 0.17f, 0.0392f * fein, schnitte);
+        // Für die Streifen: der Rumpf mit Falten, Arme tragen höchstens 2 cm auf
+        float Bauch(Vector3 p) { float d = Rumpf(zurueck * p); for (int i = 0; i < 2; i++) d = Glatt(d, Kegel(p, g.Huefte[i], g.Huefte[i].Lerp(g.Knie[i], 0.22f), 0.108f, 0.103f), 0.03f); return MathF.Max(Jacke(p), d - 0.02f); }
 
         // ---- Hose
         w.Farbe = hose;
@@ -183,7 +188,9 @@ public static class Mensch
             float Stiefel(Vector3 p)
             {
                 var q = fz * p;
-                float d = Glatt(Ei(q, new(0, -0.030f, 0.115f), new(0.051f, 0.052f, 0.100f)), Ei(q, new(0, -0.022f, -0.015f), new(0.044f, 0.066f, 0.066f)), 0.05f);
+                float d = Glatt(Ei(q, new(0, -0.030f, 0.115f), new(0.049f, 0.050f, 0.098f)), Ei(q, new(0, -0.022f, -0.015f), new(0.044f, 0.066f, 0.066f)), 0.05f);
+                float rand = Kegel(new(q.X, 0, q.Z), new(0, 0, -0.034f), new(0, 0, 0.162f), 0.041f, 0.049f); // unten so breit wie die Sohle
+                d = Glatt(d, Glatt3(rand, MathF.Abs(q.Y + 0.066f) - 0.026f, 0.02f), 0.035f);
                 d = Glatt(d, Kegel(p, g.Fuss[i], g.Fuss[i] + schaft * 0.13f, 0.047f, 0.052f), 0.04f);
                 return MathF.Max(d, -0.076f - q.Y);
             }
@@ -193,7 +200,7 @@ public static class Mensch
                 using (w.Bei(fuss * new Transform3D(new Basis(Vector3.Right, Mathf.Pi / 2), Vector3.Zero)))
                 {
                     int n = stufe == 0 ? 16 : 8;
-                    w.Prisma(Enumerable.Range(0, n).Select(k => { float a = Mathf.Tau * k / n, z = Mathf.Cos(a), x = Mathf.Sin(a); return new Vector2(x * (0.045f + 0.010f * Mathf.Clamp(z, 0, 1)), 0.068f + z * 0.148f); }).ToArray(), 0.066f, 0.090f, 0);
+                    w.Prisma(Enumerable.Range(0, n).Select(k => { float a = Mathf.Tau * k / n, z = Mathf.Cos(a), x = Mathf.Sin(a); return z > 0 ? new Vector2(x * 0.053f, 0.163f + z * 0.053f) : new Vector2(x * 0.045f, -0.035f + z * 0.045f); }).ToArray(), 0.070f, 0.090f, 0);
                 }
 
             // ---- Hände in Handschuhen
@@ -284,9 +291,10 @@ public static class Mensch
         using (w.Aus(streifen, Stoff.Kunststoff, 0.05f))
         {
             int n = stufe == 0 ? 28 : 12;
-            foreach (float y in new[] { 0.10f, 0.27f }) Band(w, n, 0.05f, a => (g.Rumpf * new Vector3(0, y, 0), g.Rumpf.Basis * new Vector3(MathF.Sin(a), 0, MathF.Cos(a)), g.Rumpf.Basis.Y), p => { float d = Rumpf(zurueck * p); for (int i = 0; i < 2; i++) d = Glatt(d, Kegel(p, g.Huefte[i], g.Huefte[i].Lerp(g.Knie[i], 0.22f), 0.108f, 0.103f), 0.03f); return d; }, 0.008f);
+            foreach (float y in new[] { 0.10f, 0.27f }) Band(w, n, 0.05f, a => (g.Rumpf * new Vector3(0, y, 0), g.Rumpf.Basis * new Vector3(MathF.Sin(a), 0, MathF.Cos(a)), g.Rumpf.Basis.Y), Bauch, 0.0105f);
+            if (stufe == 0) using (w.Aus(new Color(0.10f, 0.10f, 0.11f), Stoff.Matt, 0)) Band(w, 14, 0.011f, a => (g.Rumpf * new Vector3(0, a, 0), g.Rumpf.Basis.Z, g.Rumpf.Basis.X), Bauch, 0.0080f, saum + 0.02f, 0.50f); // Reißverschluss
             foreach (int s in new[] { -1, 1 }) // über die Schultern
-                Band(w, n / 2 + 2, 0.045f, a => (g.Rumpf * new Vector3(s * 0.098f, 0.32f, 0), g.Rumpf.Basis * new Vector3(0, MathF.Cos(a), MathF.Sin(a)), g.Rumpf.Basis.X), Jacke, 0.005f, -1.75f, 1.75f);
+                Band(w, n / 2 + 2, 0.045f, a => (g.Rumpf * new Vector3(s * 0.098f, 0.32f, 0), g.Rumpf.Basis * new Vector3(0, MathF.Cos(a), MathF.Sin(a)), g.Rumpf.Basis.X), Jacke, 0.0085f, -1.75f, 1.75f);
             for (int i = 0; i < 2; i++)
             {
                 var a0 = g.Ellbogen[i]; var b0 = g.Hand[i]; var c0 = g.Schulter[i];
@@ -358,7 +366,7 @@ public static class Mensch
     /// <summary>
     /// Macht aus einem Abstandsfeld ein Netz: je Gitterzelle auf der Oberfläche ein Punkt, danach an die Oberfläche geschoben. „umgebung“ spannt den Bereich auf.
     /// </summary>
-    private static void Haut3(Werkstueck w, Func<Vector3, float> f, IReadOnlyList<Vector3> umgebung, float rand, float zelle)
+    private static void Haut3(Werkstueck w, Func<Vector3, float> f, IReadOnlyList<Vector3> umgebung, float rand, float zelle, IReadOnlyList<(Vector3 Ort, Vector3 Weg, float Weit)>? schnitte = null)
     {
         var u = umgebung[0]; var o = u;
         foreach (var q in umgebung) { u = u.Min(q); o = o.Max(q); }
@@ -394,6 +402,42 @@ public static class Mensch
             if (hier != wert[I(x, y + 1, z)] < 0) Viereck(punkte, normalen, ecken, nummer[I(x - 1, y, z - 1)], nummer[I(x, y, z - 1)], nummer[I(x, y, z)], nummer[I(x - 1, y, z)]);
             if (hier != wert[I(x, y, z + 1)] < 0) Viereck(punkte, normalen, ecken, nummer[I(x - 1, y - 1, z)], nummer[I(x, y - 1, z)], nummer[I(x, y, z)], nummer[I(x - 1, y, z)]);
         }
+        foreach (var (ort, weg, weit) in schnitte ?? Array.Empty<(Vector3, Vector3, float)>()) ecken = Schneide(punkte, normalen, ecken, ort, weg, weit);
         w.Netzstueck(punkte, normalen, ecken);
+    }
+
+    /// <summary>Schneidet das Netz an einer Ebene glatt ab und schlägt den Rand 2 cm nach innen um. „weit“ begrenzt den Schnitt auf die Nähe des Orts.</summary>
+    private static List<int> Schneide(List<Vector3> p, List<Vector3> n, List<int> ecken, Vector3 ort, Vector3 weg, float weit)
+    {
+        var neu = new List<int>();
+        var schon = new Dictionary<(int, int), int>();
+        float H(int i) => (p[i] - ort).Dot(weg);
+        int Neu(Vector3 q, Vector3 m) { p.Add(q); n.Add(m); return p.Count - 1; }
+        int Mitte(int a, int b)
+        {
+            var k = a < b ? (a, b) : (b, a);
+            if (schon.TryGetValue(k, out int i)) return i;
+            float t = H(a) / (H(a) - H(b));
+            return schon[k] = Neu(p[a].Lerp(p[b], t), n[a].Lerp(n[b], t).Normalized());
+        }
+        for (int e = 0; e < ecken.Count; e += 3)
+        {
+            int[] d = { ecken[e], ecken[e + 1], ecken[e + 2] };
+            if (d.Any(i => p[i].DistanceTo(ort) > weit) || d.All(i => H(i) <= 0)) { neu.AddRange(d); continue; }
+            if (d.All(i => H(i) > 0)) continue;
+            var viel = new List<int>(); var rand = new List<int>();
+            for (int i = 0; i < 3; i++)
+            {
+                int a = d[i], b = d[(i + 1) % 3];
+                if (H(a) <= 0) viel.Add(a);
+                if (H(a) <= 0 != H(b) <= 0) { int m = Mitte(a, b); viel.Add(m); rand.Add(m); }
+            }
+            for (int i = 1; i + 1 < viel.Count; i++) { neu.Add(viel[0]); neu.Add(viel[i]); neu.Add(viel[i + 1]); }
+            if (rand.Count < 2) continue;
+            Vector3 Innen(int i) => p[i] - (n[i] - weg * n[i].Dot(weg)).Normalized() * 0.02f;
+            int q0 = Neu(p[rand[0]], weg), q1 = Neu(p[rand[1]], weg), q2 = Neu(Innen(rand[1]), weg), q3 = Neu(Innen(rand[0]), weg);
+            Viereck(p, n, neu, q0, q1, q2, q3);
+        }
+        return neu;
     }
 }

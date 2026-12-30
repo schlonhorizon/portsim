@@ -150,12 +150,13 @@ void fragment() {
 		float teil = dach ? 0.209 : 0.278;
 		float w = fract(weg / teil + 0.5);
 		float breit = length(vec2(dFdx(weg), dFdy(weg))) / teil;
-		float da = (1.0 - smoothstep(0.18, 0.5, breit)) * (dach ? 0.35 : 1.0);
+		float da = (1.0 - smoothstep(0.10, 0.30, breit)) * (dach ? 0.35 : 1.0);
+		float kw = max(breit * 0.6, 0.01); // Kanten so weich wie ein Bildpunkt
 		vec3 zumRand = vec3(halb.x - abs(lokal.x), min(lokal.y - 0.165, halb.y - 0.085 - lokal.y), halb.z - abs(lokal.z));
 		float feld = step(0.13, lange || dach ? zumRand.x : zumRand.z) * (dach ? 1.0 : step(0.0, zumRand.y));
 		if (richtung.x > 0.6) feld = 0.0;
-		float tief = smoothstep(0.14, 0.38, w) - smoothstep(0.62, 0.86, w);
-		float hang = (step(0.14, w) - step(0.38, w)) - (step(0.62, w) - step(0.86, w));
+		float tief = smoothstep(0.14 - kw, 0.38 + kw, w) - smoothstep(0.62 - kw, 0.86 + kw, w);
+		float hang = (smoothstep(0.14 - kw, 0.14 + kw, w) - smoothstep(0.38 - kw, 0.38 + kw, w)) - (smoothstep(0.62 - kw, 0.62 + kw, w) - smoothstep(0.86 - kw, 0.86 + kw, w));
 		vec3 kipp = (lange || dach) ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0);
 		NORMAL = normalize(NORMAL + ((VIEW_MATRIX * MODEL_MATRIX * vec4(kipp, 0.0)).xyz) * hang * 0.55 * da * feld);
 		farbe *= 1.0 - feld * mix(0.10, 0.22 * tief, da) * (dach ? 0.4 : 1.0);
