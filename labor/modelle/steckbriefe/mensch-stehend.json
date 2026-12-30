@@ -1,0 +1,65 @@
+{
+ "id": "mensch-stehend",
+ "art": "mensch",
+ "vorbild": "Hafenarbeiter in Warnkleidung nach EN ISO 20471 mit Schutzhelm, keine bestimmte Person",
+ "masse": {
+  "laenge": {
+   "wert": 0.4168,
+   "einheit": "m",
+   "art": "abgeleitet",
+   "quelle": "gemessen am Modell, folgt aus Körpergröße und Haltung"
+  },
+  "breite": {
+   "wert": 0.6274,
+   "einheit": "m",
+   "art": "abgeleitet",
+   "quelle": "gemessen am Modell, folgt aus Körpergröße und Haltung"
+  },
+  "hoehe": {
+   "wert": 1.8315,
+   "einheit": "m",
+   "art": "abgeleitet",
+   "quelle": "gemessen am Modell, folgt aus Körpergröße und Haltung"
+  },
+  "koerpergroesse": {
+   "wert": 1.8,
+   "einheit": "m",
+   "art": "geschaetzt",
+   "quelle": "runder Wert für einen Erwachsenen, mit Helm 1,83 m"
+  }
+ },
+ "silhouette": [
+  "Runder Helm mit Schirm und drei Rippen",
+  "Jacke mit Schoß, deutlich heller als die Hose",
+  "Reflexbänder um Rumpf, Arme und Beine",
+  "Einzelne Finger in Handschuhen",
+  "Haltung: steht locker, Kopf leicht gedreht"
+ ],
+ "bauteile": [
+  {
+   "name": "Körper",
+   "beschreibung": "Jacke, Hose, Stiefel, Handschuhe, Kopf, Brille, Helm",
+   "beweglich": "als Ganzes. Jede Haltung ist ein eigenes Modell, ein Skelett gibt es noch nicht",
+   "grenzen": "keine",
+   "knoten": [
+    "koerper"
+   ]
+  }
+ ],
+ "pflichtpunkte": [
+  "augen"
+ ],
+ "farben": "Jacke, Helm und Haut sind umfärbbar. Hose, Stiefel und Handschuhe bleiben dunkel",
+ "varianten": [
+  "Jacke orange, gelb, rot, blau",
+  "Helm weiß, gelb, blau, rot",
+  "Vier Hauttöne"
+ ],
+ "ansichten": [],
+ "fehlt": [
+  "Bewegung mit Skelett",
+  "Gesicht mit Augen, die Brille verdeckt sie",
+  "Weitere Körperformen"
+ ],
+ "hinweis": "Die Maße hängen an der Haltung. Gebaut von Claude Opus 5.6 aus gerechneten Rundformen, keine fremden Modelle."
+}

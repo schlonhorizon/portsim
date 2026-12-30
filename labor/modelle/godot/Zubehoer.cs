@@ -107,36 +107,6 @@ public static class Zubehoer
         return w;
     }
 
-    /// <summary>Ein Mensch in Warnkleidung, 1,80 m. Bewusst schlicht, er ist nur für den Maßstab da.</summary>
-    public static Werkstueck Mensch(Color jacke, float armLinks = 0.12f, float armRechts = 0.12f)
-    {
-        var w = new Werkstueck { Stoff = Stoff.Matt, Schmutz = 0.15f };
-        var hose = new Color(0.12f, 0.15f, 0.22f);
-        var reflex = new Color(0.82f, 0.83f, 0.80f);
-        foreach (int s in new[] { -1, 1 })
-        {
-            using (w.Aus(new Color(0.10f, 0.09f, 0.08f), Stoff.Gummi, 0.4f)) w.Quader(new Vector3(0.04f, 0.055f, s * 0.105f), new Vector3(0.28f, 0.11f, 0.105f), 0.035f);
-            using (w.Aus(hose, Stoff.Matt, 0.2f)) { w.Rohr(new(-0.02f, 0.09f, s * 0.10f), new(0.0f, 0.48f, s * 0.095f), 0.062f, 12, 0.070f); w.Rohr(new(0.0f, 0.47f, s * 0.095f), new(0.0f, 0.90f, s * 0.08f), 0.072f, 12, 0.092f); }
-            using (w.Aus(reflex, Stoff.Matt, 0)) w.Rohr(new(-0.008f, 0.30f, s * 0.0975f), new(-0.005f, 0.35f, s * 0.0965f), 0.070f, 12, 0.071f);
-            float a = s < 0 ? armLinks : armRechts;
-            var schulter = new Vector3(0, 1.43f, s * 0.20f);
-            var ellbogen = schulter + new Vector3(0.05f + 0.10f * a, -Mathf.Cos(a) * 0.29f, s * Mathf.Sin(a) * 0.29f);
-            var hand = ellbogen + new Vector3(0.10f, -Mathf.Cos(a * 1.5f) * 0.25f, s * Mathf.Sin(a * 1.5f) * 0.25f);
-            using (w.Aus(jacke, Stoff.Matt, 0.15f)) { w.Rohr(schulter + new Vector3(0, 0.02f, -s * 0.02f), ellbogen, 0.066f, 12, 0.052f); w.Rohr(ellbogen, hand, 0.052f, 12, 0.042f); }
-            using (w.Aus(reflex, Stoff.Matt, 0)) w.Rohr(ellbogen.Lerp(hand, 0.35f), ellbogen.Lerp(hand, 0.55f), 0.052f, 12, 0.050f);
-            using (w.Aus(Farben.Schwarz, Stoff.Matt)) w.Rohr(hand, hand + (hand - ellbogen).Normalized() * 0.11f, 0.040f, 10, 0.030f);
-        }
-        // Rumpf als gestauchter Drehkörper
-        using (w.Bei(new Transform3D(Basis.FromScale(new Vector3(0.66f, 1, 1)), Vector3.Zero)))
-        {
-            using (w.Aus(jacke, Stoff.Matt, 0.15f)) w.Drehteil(new Vector2[] { new(0.185f, 0.80f), new(0.19f, 0.95f), new(0.185f, 1.10f), new(0.215f, 1.32f), new(0.20f, 1.43f), new(0.12f, 1.50f), new(0.06f, 1.53f) }, 20, 80);
-            using (w.Aus(reflex, Stoff.Matt, 0)) foreach (float y in new[] { 0.93f, 1.12f }) w.Drehteil(new Vector2[] { new(0.194f, y), new(0.196f, y + 0.055f) }, 20, 80);
-        }
-        using (w.Aus(new Color(0.72f, 0.53f, 0.42f), Stoff.Matt, 0)) { w.Rohr(new(0.0f, 1.49f, 0), new(0.01f, 1.58f, 0), 0.052f, 12); w.Drehteil(new Vector2[] { new(0.03f, 1.545f), new(0.066f, 1.575f), new(0.083f, 1.64f), new(0.083f, 1.70f) }, 16, 80); }
-        using (w.Aus(Farben.Weiss, Stoff.Kunststoff, 0.2f)) { w.Drehteil(new Vector2[] { new(0.128f, 1.688f), new(0.130f, 1.698f), new(0.105f, 1.706f), new(0.100f, 1.745f), new(0.078f, 1.785f), new(0.04f, 1.805f), new(0, 1.81f) }, 20, 70); w.Quader(new Vector3(0.115f, 1.692f, 0), new Vector3(0.09f, 0.012f, 0.14f), 0.004f); }
-        return w;
-    }
-
     // ---------------------------------------------------------------- Umland: nur Umriss, immer weit weg
 
     public static Werkstueck Halle(float l, float b, float h, Color farbe)

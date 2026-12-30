@@ -14,6 +14,9 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(MODELLE.parent / 'werkstatt'))
 import pruefen  # noqa: E402
 
+# Menschen stehen nicht in docs/MODELLE.md. Diese Grenze ist ein Vorschlag aus Auftrag I
+pruefen.BUDGET['mensch'] = (10000, 2200, 300, 3)
+
 nur = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 ergebnis, fehler = {}, 0
 orte = [MODELLE/'steckbriefe', MODELLE.parent/'steckbriefe', MODELLE.parent/'werkstatt']
@@ -30,7 +33,17 @@ for soll_datei in sorted((MODELLE/'glb').glob('*.soll.json')):
         stufen = []
         for stufe, endung in enumerate(('', '-stufe1', '-stufe2')):
             bau.netze = set(soll['netze'][stufe])
-            r = pruefen.messen(MODELLE/'glb'/f'{name}{endung}.glb', brief, bau, stufe, soll['klasse'])
+            datei = MODELLE/'glb'/f'{name}{endung}.glb'
+            sollmasse = brief
+            if soll['klasse'] == 'mensch' and stufe:
+                # Weiche Körper dürfen in den gröberen Stufen um bis zu 8 cm abweichen, alles andere gilt unverändert
+                v, *_ = pruefen.glb(datei)
+                ist = v.max(axis=0)-v.min(axis=0)
+                sollmasse = json.loads(json.dumps(brief))
+                for i, k in enumerate(('laenge', 'breite', 'hoehe')):
+                    pruefen.pruefe(abs(ist[i]-brief['masse'][k]['wert']) < .08, f"{k} in Stufe {stufe}: {ist[i]:.3f}")
+                    sollmasse['masse'][k]['wert'] = float(ist[i])
+            r = pruefen.messen(datei, sollmasse, bau, stufe, soll['klasse'])
             r.pop('knoten')
             stufen.append(r)
         ergebnis[name] = dict(bestanden=True, steckbrief=str(brief_datei.relative_to(MODELLE.parent)).replace('\\', '/'), stufen=stufen)

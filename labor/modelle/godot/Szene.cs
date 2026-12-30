@@ -87,10 +87,18 @@ public partial class Szene : Node3D
         Stelle(Zubehoer.Geschirrkiste(new Color(0.20f, 0.33f, 0.45f)).Netz(Stoffe.Lack), new Vector3(57.3f, 0, -54.6f), 4);
         Stelle(Zubehoer.Geschirrkiste(new Color(0.62f, 0.42f, 0.12f)).Netz(Stoffe.Lack), new Vector3(60.4f, 0, -54.4f), -3);
         Stelle(Zubehoer.Trafohaus().Netz(Stoffe.Lack), new Vector3(-46.5f, 0, -52.5f));
-        var orange = new Color(0.90f, 0.33f, 0.07f); var gelb = new Color(0.78f, 0.86f, 0.12f);
-        Stelle(Zubehoer.Mensch(orange, 0.10f, 0.9f).Netz(Stoffe.Lack), new Vector3(-27.6f, 0, -11.4f), -20);
-        Stelle(Zubehoer.Mensch(gelb).Netz(Stoffe.Lack), new Vector3(-29.8f, 0, -46.4f), -80);
-        Stelle(Zubehoer.Mensch(orange, 0.2f, 0.15f).Netz(Stoffe.Lack), new Vector3(-29.0f, 0, -47.3f), 120);
+        // Menschen: alle Haltungen, Jacken und Helme in wechselnden Farben
+        void Person(string was, float x, float z, float drehung, Color jacke, Color helm, int haut) => Exemplar.Stelle(Mensch.Modell("mensch-" + was), this, new Vector3(x, 0, z), drehung, jacke, helm, Mensch.Haut[haut]);
+        Person("einweisend", -27.6f, -11.4f, 70, Mensch.Orange, Mensch.HelmGelb, 0);
+        Person("klemmbrett", -29.8f, -46.4f, 150, Mensch.Gelb, Mensch.HelmWeiss, 2);
+        Person("funkgeraet", -29.0f, -47.3f, -30, Mensch.Orange, Mensch.HelmGelb, 1);
+        Person("gehend", -33.0f, -40.0f, 95, Mensch.Gelb, Mensch.HelmBlau, 0);
+        Person("stehend", 2.5f, -22.6f, 20, Mensch.Rot, Mensch.HelmGelb, 3);
+        Person("gehend", 57.0f, -20.5f, -80, Mensch.Orange, Mensch.HelmWeiss, 1);
+        Person("stehend", 58.6f, -56.2f, 200, Mensch.Blau, Mensch.HelmRot, 0);
+        // In jeder Kabine sitzt jemand
+        var helme = new[] { Mensch.HelmGelb, Mensch.HelmWeiss, Mensch.HelmBlau };
+        for (int i = 0; i < 3; i++) Mensch.Fahrer(Kraene[i].Exemplar, Vector3.Back, false, i == 1 ? Mensch.Gelb : Mensch.Orange, helme[i], i);
     }
 
     private static readonly Vector3[] Masten = { new(51.4f, 0, -47.2f), new(-39.5f, 0, -47.6f) };

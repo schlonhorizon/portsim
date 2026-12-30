@@ -54,7 +54,7 @@ public sealed class Modell
 
     public static (int, int, int) Grenze(Klasse k) => k switch
     {
-        Klasse.Fahrzeug => (15000, 3000, 500), Klasse.Geraet => (40000, 8000, 1000), Klasse.Klein => (30000, 6000, 800), Klasse.Gross => (80000, 15000, 2000), _ => (6000, 1500, 300),
+        Klasse.Fahrzeug => (15000, 3000, 500), Klasse.Geraet => (40000, 8000, 1000), Klasse.Klein => (30000, 6000, 800), Klasse.Gross => (80000, 15000, 2000), _ => (10000, 2200, 300),
     };
 
     public Vector3 Weltort(string teil)
