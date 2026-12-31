@@ -168,7 +168,7 @@ internal static class Gleichheit
 {
     private static readonly int[] Haefen = [42, 47];
 
-    public static int Pruefe(string datei, bool neu)
+    public static int Pruefe(string datei, bool neu, string[] nur)
     {
         (string Name, Func<ILaeufer> L, Func<IHintergrund> H)[] arten =
         [
@@ -177,10 +177,13 @@ internal static class Gleichheit
             ("7 Kerne, nebenher", () => new Mehrkern(7), () => new Nebenher()),
         ];
         int n = Szenarien.Alle.Length + Haefen.Length;
+        // Mit Namen rechnet es nur diese Abläufe, so lässt sich die Prüfung auf mehrere Aufrufe verteilen
+        bool Dran(int i) => nur.Length == 0 || nur.Contains(Name(i));
         var summen = new string[n * arten.Length];
         Parallel.For(0, summen.Length, new ParallelOptions { MaxDegreeOfParallelism = Math.Max(2, Environment.ProcessorCount / 2) }, i =>
         {
             var (was, art) = (i / arten.Length, arten[i % arten.Length]);
+            if (!Dran(was)) return;
             if (was < Szenarien.Alle.Length)
             {
                 var a = new Ablauf { Laeufer = art.L, Hintergrund = art.H };
@@ -198,16 +201,17 @@ internal static class Gleichheit
         bool gut = true;
         for (int i = 0; i < n; i++)
         {
+            if (!Dran(i)) continue;
             var s = summen.Skip(i * arten.Length).Take(arten.Length).ToArray();
             bool gleich = s.Distinct().Count() == 1;
             gut &= gleich;
             zeilen.Add($"{Name(i)} {s[0]}");
             if (!gleich) Console.WriteLine($"FEHLER {Name(i)}: " + string.Join(", ", s.Zip(arten, (x, a) => $"{a.Name} {x}")));
         }
-        Console.WriteLine(gut ? $"gut    {n} Abläufe, je {arten.Length}-mal gerechnet ({string.Join(" | ", arten.Select(a => a.Name))}), jedes Mal gleich" : "FEHLER: nicht überall gleich");
-        if (neu) { File.WriteAllLines(datei, zeilen); Console.WriteLine("geschrieben: " + datei); return gut ? 0 : 1; }
+        Console.WriteLine(gut ? $"gut    {zeilen.Count} Abläufe, je {arten.Length}-mal gerechnet ({string.Join(" | ", arten.Select(a => a.Name))}), jedes Mal gleich" : "FEHLER: nicht überall gleich");
+        if (neu && nur.Length == 0) { File.WriteAllLines(datei, zeilen); Console.WriteLine("geschrieben: " + datei); return gut ? 0 : 1; }
         if (!File.Exists(datei)) { Console.WriteLine("FEHLER keine gespeicherten Prüfsummen: " + datei); return 1; }
-        var alt = File.ReadAllLines(datei).Where(x => x != "").ToArray();
+        var alt = File.ReadAllLines(datei).Where(x => x != "" && (nur.Length == 0 || nur.Contains(x.Split(' ')[0]))).ToArray();
         foreach (var (a, b) in zeilen.Zip(alt)) if (a != b) { gut = false; Console.WriteLine($"FEHLER gerechnet {a}, gespeichert {b}"); }
         gut &= alt.Length == zeilen.Count;
         Console.WriteLine(gut ? "gut    stimmt mit den gespeicherten Prüfsummen überein" : "FEHLER weicht von den gespeicherten Prüfsummen ab");

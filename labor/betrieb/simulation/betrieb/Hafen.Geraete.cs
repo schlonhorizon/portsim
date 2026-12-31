@@ -362,7 +362,12 @@ public sealed partial class Hafen
 
         bool Frei(int von, int nach, in Menge m)
         {
-            for (int v = 0; v < Netz.Varianten; v++) if (Netz.Hole(von, nach, v) is { } r && !r.Beruehrt.Trifft(m)) return true;
+            // Auf den Stammplätzen steht meistens jemand, der von selbst nicht wegfährt
+            var weg = _staemme;
+            weg.Vereinige(m);
+            weg.Loesche(von);
+            weg.Loesche(nach);
+            for (int v = 0; v < Netz.Varianten; v++) if (Netz.Hole(von, nach, v) is { } r && !r.Beruehrt.Trifft(weg)) return true;
             return false;
         }
     }

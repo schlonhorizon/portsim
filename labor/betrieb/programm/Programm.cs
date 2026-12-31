@@ -17,13 +17,13 @@ internal static class Programm
                 return funde.Count == 0 ? 0 : 1;
             case "bedarf": return Messung.Bedarf();
             case "gegenprobe": return Gegenprobe.Alle();
-            case "gleich": return Gleichheit.Pruefe(a.Length > 1 && !a[1].StartsWith("--") ? a[1] : "pruefsummen.txt", a.Contains("--neu"));
+            case "gleich": return Gleichheit.Pruefe("pruefsummen.txt", a.Contains("--neu"), a.Skip(1).Where(x => !x.StartsWith("--")).ToArray());
             case "lade": return Lade(a[1]);
             case "probe": return Probe(int.Parse(a[1]));
             case "zufall": return Zufaellig(int.Parse(a[1]), int.Parse(a[2]), a.Length > 3 ? int.Parse(a[3]) : 8);
             case "szenarien": return Szenen(a.Skip(1).Where(x => !x.StartsWith("--")).ToArray(), a.Contains("--genau"));
             case "ansicht": return Ansicht(a.Length > 1 ? a[1] : "ansicht.html");
-            default: Console.WriteLine("szenarien [Name …] | bedarf | gegenprobe | gleich | zufall VON ANZAHL KERNE | ansicht DATEI | lade ORDNER | probe 1–3 | sauber\n„gleich“ vergleicht mit pruefsummen.txt, mit --neu schreibt es sie"); return 1;
+            default: Console.WriteLine("szenarien [Name …] | bedarf | gegenprobe | gleich [Name …] | zufall VON ANZAHL KERNE | ansicht DATEI | lade ORDNER | probe 1–3 | sauber\n„gleich“ vergleicht mit pruefsummen.txt, mit --neu schreibt es sie"); return 1;
         }
     }
 

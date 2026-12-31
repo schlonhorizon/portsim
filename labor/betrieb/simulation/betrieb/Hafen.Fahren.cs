@@ -252,6 +252,7 @@ public sealed partial class Hafen
                 if (nach < 0 || nach == f.Ort || Netz.Hole(f.Ort, nach, 0) is not { } r) return;
                 _vorrang = f.Nummer;
                 _freihalten = r.Beruehrt;
+                if (stufe == 1) AuchZurueck(f, Flaeche.Platz(nach));
                 return;
             }
         }
@@ -276,6 +277,18 @@ public sealed partial class Hafen
         if (ziel < 0 || g == null || g.Faehrt || g.Ort == ziel || Netz.Hole(g.Ort, ziel, 0) is not { } r) return;
         _vorrang = g.Nummer;
         _freihalten = r.Beruehrt;
+        AuchZurueck(f, p);
+        if (Netz.Hole(ziel, g.Heim, 0) is { } h) _freihalten.Vereinige(h.Beruehrt);
+    }
+
+    /// <summary>
+    /// Hält auch frei, was das Fahrzeug für den Weg zurück braucht. Zwei Aufträge in einer Gasse können sich gegenseitig einsperren.
+    /// Dann darf der zweite nie anfangen, und solange beim ersten immer neue Fahrzeuge nachrücken, bliebe das so.
+    /// </summary>
+    private void AuchZurueck(Fahrzeug f, Halteplatz p)
+    {
+        int nach = f.Heim >= 0 ? f.Heim : _ausfahrten.Count > 0 ? _ausfahrten[f.Nummer % _ausfahrten.Count].Nummer : -1;
+        if (nach >= 0 && nach != p.Nummer && Netz.Hole(p.Nummer, nach, 0) is { } r) _freihalten.Vereinige(r.Beruehrt);
     }
 
     /// <summary>Irgendein Platz, zu dem das Fahrzeug gerade will.</summary>
