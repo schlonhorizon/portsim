@@ -1,0 +1,208 @@
+{
+  "id": "foerderband-uebergabeturm",
+  "art": "anlage",
+  "vorbild": "Anglo American Woodsmith Project – Port Handling Facility & Overland Conveyor (Teesside / Redcar Bulk Terminal; geschlossenes Doppel-Förderband auf Stützen mit Übergabetürmen)",
+  "masse": {
+    "foerderband_hoehe_min": {
+      "wert": 3.5,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 9 Abs. 4.8: 'maximum height of the conveyor (from ground level to its top) will vary along its route, ranging from c. 3.5m at its lowest point to c. 13m at the A1085 crossing'; wegen 'c.' als abgeleitet eingestuft)"
+    },
+    "foerderband_hoehe_strassenquerung": {
+      "wert": 13.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 9 Abs. 4.8: 'to c. 13m at the A1085 crossing'; wegen 'c.' als abgeleitet eingestuft)"
+    },
+    "foerderstraenge_parallel": {
+      "wert": 2,
+      "einheit": "Stränge",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 9 Abs. 4.6 & Figure 4.1: 'two parallel single flight pipe conveyors')"
+    },
+    "stuetzen_fundamente_abschnitt": {
+      "wert": 28,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 7 Abs. 3.23: 'up to 28 conveyor footings along part of the conveyor route')"
+    },
+    "uebergabeturm_reclaim_hoehe_max": {
+      "wert": 17.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 11 Abs. 4.15: 'Each reclaim transfer station will have a maximum height of up to 17m')"
+    },
+    "uebergabeturm_reclaim_1_flaeche": {
+      "wert": 620,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 11 Abs. 4.15: 'Reclaim transfer tower 1 will have an area of up to 620 sqm (GEA)')"
+    },
+    "uebergabeturm_reclaim_2_flaeche": {
+      "wert": 600,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 11 Abs. 4.15: 'tower 2 an area of up to 600 sqm (GEA)')"
+    },
+    "uebergabeturm_kai_hoehe_max": {
+      "wert": 23.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 11 Abs. 4.19: 'wharf transfer station ... maximum height of up to 23m')"
+    },
+    "uebergabeturm_kai_flaeche": {
+      "wert": 1036,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 11 Abs. 4.19: 'wharf transfer station (including the enclosed outloading shuttle conveyor structure) will have a footprint area of up to 1036 sqm (GEA)')"
+    },
+    "uebergabeturm_stacking_hoehe_max": {
+      "wert": 41.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 10 Abs. 4.13: 'Each stacking transfer station will have a maximum height of up to 41m')"
+    },
+    "uebergabeturm_stacking_1_flaeche": {
+      "wert": 451,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 10 Abs. 4.13: 'Stacking transfer station 1 will have an area of up to 451 sqm (GEA)')"
+    },
+    "uebergabeturm_stacking_2_flaeche": {
+      "wert": 467,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 10 Abs. 4.13: 'stacking transfer station 2 will have an area of up to 467 sqm (GEA)')"
+    },
+    "uebergabeturm_kopf_hoehe_max": {
+      "wert": 56.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 9 Abs. 4.8: 'head transfer station will have a height of up to 56m')"
+    },
+    "uebergabeturm_ende_hoehe_max": {
+      "wert": 23.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 9 Abs. 4.8: 'tail transfer station will have a maximum height of up to 23m')"
+    },
+    "uebergabeturm_ausladung_hoehe_max": {
+      "wert": 32.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 11 Abs. 4.17: 'outloading transfer station ... footprint area of up to 4,300 sqm (GEA) and a maximum height of up to 32m')"
+    },
+    "uebergabeturm_ausladung_flaeche": {
+      "wert": 4300,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 11 Abs. 4.17)"
+    },
+    "anlage_gesamtflaeche": {
+      "wert": 58.8,
+      "einheit": "ha",
+      "art": "belegt",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf (S. 5 Abs. 3.2: 'extends to 58.8 hectares')"
+    }
+  },
+  "grundflaeche": "Übergabetürme von 451–467 m² (Einlagerungsturm, bis 41 m hoch) über 600–620 m² (Auslagerungsturm, bis 17 m hoch) und 1.036 m² (Kai-Übergabeturm, bis 23 m hoch) bis 4.300 m² (Verlade- und Probenahmeturm, bis 32 m hoch); das Förderband selbst berührt den Boden nur über einzelne Stützenfundamente",
+  "freier_platz": "Durchgehender unbefestigter bzw. befestigter Wartungsfahrweg neben dem Förderbandkorridor, rundum befestigte Verkehrs- und Wartungsflächen um alle Übergabetürme sowie lichte Durchfahrt unter den aufgeständerten Bandbrücken (bis ca. 13 m Gesamthöhe an der Straßenquerung A1085)",
+  "anfahrt": "Kein Lkw-Frachtumschlag am Förderband selbst (Fracht läuft vollständig geschlossen von Halle zu Kai); Wartungs- und Servicefahrzeuge fahren über interne befestigte Erschließungsstraßen bis an die Übergabetürme und über begleitende Wartungswege entlang der Stützenreihe",
+  "was_sich_bewegt": "Im Inneren der geschlossenen Bandbrücke laufen die beiden Fördergurte (hier Rohr-/Gurtförderer) über Tragrollen und Umlenktrommeln; im Übergabeturm bewegen sich Abwurfweichen, Verschleißklappen, Entstaubungsgebläse und am Kai-Übergabeturm ein verfahrbares Verteilband (Shuttle Conveyor). Stahlbrücke, Stützen und Turmhülle sind starr",
+  "groessen": "Förderband skaliert nach Gurtbreite und Strangzahl (einzelnes offenes/geschlossenes Gurtband bis paralleles Doppel-Rohrband wie hier) sowie Bauhöhe (bodennahe 3,5 m bis 13 m hohe Straßen-/Gleisbrücken); Übergabetürme reichen je nach Fallhöhe und Abzweigzahl von 17 m bis 56 m Höhe",
+  "wiederholung_beim_wachsen": "Ein wiederkehrendes Bandbrücken-Regelfeld zwischen zwei Stahlfachwerk-Stützen (inkl. Verkleidung, seitlichem Wartungssteg und oberem Medien-/Kabelrack) entlang der gezogenen Linie; an jedem Richtungswechsel, Höhenversprung oder Abzweig sitzt ein einzelner Übergabeturm",
+  "silhouette": [
+    "Lange, gerade, auf schlanken Stahlfachwerk-Stützen (Trestles) aufgeständerte geschlossene Förderbandbrücke (3,5 m bis 13 m über Grund) mit trapezprofilierter Blechverkleidung",
+    "Symmetrischer Brückenquerschnitt (Figure 4.1) mit zwei parallelen Fördersträngen, beidseitigen Wartungs-Laufstegen und darüber liegendem Kabel-/Rohrleitungsrack",
+    "Hohe, kubisch verkleidete Stahlbau-Übergabetürme (17 bis 56 m hoch) an jedem Knick-, Knoten- und Höhenpunkt, in die Bandbrücken schräg von unten hinein- und waagerecht oder schräg hinauslaufen",
+    "Frei überspannende Stahlbogen- bzw. Fachwerkbrücke an Straßen- und Gleisquerungen (A1085-Brücke, Figure 4.2) mit klar abgesetztem Tragwerk",
+    "Außenliegende Flucht-/Wartungstreppen, Entstaubungs-Filteraufsätze und Wartungskran-Träger an den oberen Stockwerken der Übergabetürme"
+  ],
+  "bauteile": [
+    {
+      "name": "bandbruecke_und_einhausung",
+      "beschreibung": "Vollständig eingehauste Stahl-Förderbandgalerie (Figure 4.1) mit zwei parallelen Fördersträngen (beim Woodsmith-OLC geschlossene Rohrgurtförderer, innerhalb der PHF geschlossene Bandbrücken), seitlichen Wartungs-Laufstegen mit Geländer und aufgesetztem Service-/Kabelrack",
+      "beweglich": "Fördergurte und Tragrollen laufen kontinuierlich im Inneren; Einhausung starr",
+      "grenzen": "stetiger Linienbetrieb"
+    },
+    {
+      "name": "stuetzen_und_fundamente",
+      "beschreibung": "A-förmige bzw. ausgesteifte Stahlfachwerk-Stützenböcke (Trestles/Stanchions, Figure 4.1) auf Beton-Einzelfundamenten (28 Fundamente im vorab genehmigten Abschnitt), höhenvariabel von bodennaher Führung (ca. 3,5 m Oberkante) bis zur hochgelegten Querung (ca. 13 m Oberkante)",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "uebergabeturm",
+      "beschreibung": "Vollständig verkleidetes, mehrgeschossiges Stahlbau-Turmgebäude an Richtungswechseln und Knotenpunkten (Reclaim Tower bis 17 m / 600–620 m², Wharf Transfer Station bis 23 m / 1.036 m², Stacking Tower bis 41 m / 451–467 m², Head Tower bis 56 m); beherbergt Antriebs-/Umlenktrommeln, Übergabeschurren, Prallplatten, Weichen und Entstaubungsfilter",
+      "beweglich": "Trommeln, Klappenweichen und ggf. verfahrbares Übergabeband innen beweglich; Turm starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "strassen_und_gleisquerungsbruecke",
+      "beschreibung": "Weit gespannte Stahlbogen-Fachwerkbrücke (Figure 4.2, A1085-Querung, ca. 13 m Bauhöhe) zur stützenfreien Überquerung mehrspuriger Hafenstraßen oder Bahngleise",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    }
+  ],
+  "pflichtpunkte": [
+    "band_eingang_turm",
+    "band_ausgang_turm",
+    "wartungszugang_turm",
+    "stuetze_fuss_mitte",
+    "hindernisfeuer_turm_oben",
+    "beleuchtung_laufsteg_1",
+    "beleuchtung_laufsteg_2",
+    "beleuchtung_turm_eingang"
+  ],
+  "farben": "Industrielle Trapezblech-Verkleidung in Hellgrau/Anthrazit oder gedämpften Akzentfarben (Abs. 6.15 nennt farbige Verkleidungsabschnitte), feuerverzinkte bzw. dunkelgraue Stahlstützen und Fachwerkträger, weiße/hellgraue Stahlbogen-Brücke an der Straßenquerung",
+  "varianten": [
+    "Einzelnes, offenes oder haubenabgedecktes Schüttgut-Gurtförderband (0,8 bis 2,0 m Gurtbreite nach R23 B43, Steigung bis 18°) für Kohle, Erz, Kies und Sand",
+    "Geschlossenes Rohrband (Pipe Conveyor, R23 B44) wie im Woodsmith-OLC, erlaubt Kurven ab 220 m Radius und Steigungen bis 35°",
+    "Niedriger Standard-Übergabeturm (17 m wie Reclaim Tower) für Richtungswechsel im Terminal vs. hoher Einlagerungsturm (41 m wie Stacking Tower) vor Großhallen oder Silos"
+  ],
+  "ansichten": [
+    {
+      "blick": "planungsdokument_querschnitt_und_bruecke",
+      "link": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf"
+    }
+  ],
+  "fehlt": [
+    "Exakter Stützenabstand (Regelfeldlänge in Metern zwischen zwei Trestles) entlang der Förderbandstrecke (im Planning Statement nicht in Metern angegeben)",
+    "Exakte Breite und Bauhöhe des Bandbrücken-Querschnitts in Metern sowie exakter Gurt-/Rohrdurchmesser in Millimetern (Figure 4.1 ist unbemaßt)",
+    "Exakte Länge × Breite der Grundrisse der einzelnen Übergabetürme (nur die Bruttogeschoss-/Grundflächen GEA in m² und Maximalhöhen in m sind im Planning Statement angegeben)",
+    "Exakte Förderleistung in Tonnen je Stunde (t/h) und Bandgeschwindigkeit (m/s) für den OLC-Abschnitt (für das Gesamtsystem MTS werden >13 Mtpa genannt, die Stundenleistung des Oberflächenbands fehlt im Planning Statement)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "foerderband_hoehe_min = ca. 3.5 m, foerderband_hoehe_strassenquerung = ca. 13.0 m, foerderstraenge_parallel = 2",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 9 Abs. 4.6 & 4.8 direkt geöffnet: 'two parallel single flight pipe conveyors', 'ranging from c. 3.5m at its lowest point to c. 13m at the A1085 crossing')"
+    },
+    {
+      "wert": "uebergabeturm_kopf_hoehe_max = 56.0 m, uebergabeturm_ende_hoehe_max = 23.0 m",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 9 Abs. 4.8 direkt geöffnet: 'head transfer station ... up to 56m', 'tail transfer station ... up to 23m')"
+    },
+    {
+      "wert": "uebergabeturm_stacking: 41.0 m hoch, 451 m² bzw. 467 m² GEA",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 10 Abs. 4.13 direkt geöffnet)"
+    },
+    {
+      "wert": "uebergabeturm_reclaim: 17.0 m hoch, 620 m² bzw. 600 m² GEA",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 11 Abs. 4.15 direkt geöffnet)"
+    },
+    {
+      "wert": "uebergabeturm_kai: 23.0 m hoch, 1.036 m² GEA; ausladung: 32.0 m hoch, 4.300 m² GEA",
+      "quelle": "https://planning.redcar-cleveland.gov.uk/Document/Download?module=PLA&recordNumber=83602&planId=699080&imageId=76&isPlan=False&fileName=Planning%20Statement%2029-11-24.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 11 Abs. 4.17 & 4.19 direkt geöffnet)"
+    }
+  ]
+}
