@@ -1,0 +1,188 @@
+{
+  "id": "tankwagen-fuellstelle",
+  "art": "anlage",
+  "vorbild": "IFC Inflow SkidLoad ADE150-S (Elektronische Tankwagen-Untenverladeinsel mit bis zu 5 Produkt-Ladearmen PetroLoad 445, 4 Zoll, bis 2.400 l/min je Arm)",
+  "masse": {
+    "ladearme_anzahl_standard_min": {
+      "wert": 1,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf (S. 1: '1 to 5 product loading arms as standard, for optimum flexibility')"
+    },
+    "ladearme_anzahl_standard_max": {
+      "wert": 5,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf (S. 1: '1 to 5 product loading arms as standard')"
+    },
+    "rohrnennweite_zoll": {
+      "wert": 4,
+      "einheit": "Zoll",
+      "art": "belegt",
+      "quelle": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf (S. 2 Tabelle ADE150-S: 'Pipework and Meter Size: 4in'; '4in bore, spring balanced, Petro-load bottom loading arms')"
+    },
+    "rohrnennweite_mm": {
+      "wert": 101.6,
+      "einheit": "mm",
+      "art": "abgeleitet",
+      "quelle": "4 Zoll × 25,4 mm = 101,6 mm (DN 100) aus https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf (S. 2)"
+    },
+    "durchfluss_max_l_min": {
+      "wert": 2400,
+      "einheit": "l/min",
+      "art": "belegt",
+      "quelle": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf (S. 1 & 2 Tabelle ADE150-S: 'Max Flow Rate in Litres/Min: 2,400')"
+    },
+    "durchfluss_max_m3_h": {
+      "wert": 144.0,
+      "einheit": "m³/h",
+      "art": "abgeleitet",
+      "quelle": "2.400 l/min × 60 ÷ 1.000 = 144,0 m³/h je Arm aus https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf (S. 2)"
+    },
+    "pumpenleistung_standard": {
+      "wert": 15.0,
+      "einheit": "kW",
+      "art": "belegt",
+      "quelle": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf (S. 2 Tabelle ADE150-S: 'Pump Sizes: 15kw or 18.5kw')"
+    },
+    "pumpenleistung_option": {
+      "wert": 18.5,
+      "einheit": "kW",
+      "art": "belegt",
+      "quelle": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf (S. 2 Tabelle ADE150-S: 'Pump Sizes: 15kw or 18.5kw')"
+    },
+    "messgenauigkeit_plusminus": {
+      "wert": 0.15,
+      "einheit": "%",
+      "art": "belegt",
+      "quelle": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf (S. 1 & 2: 'Meter Accuracy: +/-0.15%')"
+    },
+    "filterfeinheit": {
+      "wert": 80,
+      "einheit": "Mesh",
+      "art": "belegt",
+      "quelle": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf (S. 2: 'Strainer Protection: 80 Mesh')"
+    },
+    "referenz_ade90_durchfluss": {
+      "wert": 1400,
+      "einheit": "l/min",
+      "art": "belegt",
+      "quelle": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf (S. 2 Tabelle ADE90: 4in, 1,400 l/min, 7.5 kW oder 11 kW)"
+    },
+    "referenz_ade80_durchfluss": {
+      "wert": 800,
+      "einheit": "l/min",
+      "art": "belegt",
+      "quelle": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf (S. 2 Tabelle ADE80: 3in, 800 l/min, 4 kW oder 5.5 kW)"
+    }
+  },
+  "grundflaeche": "Kompakte, feuerverzinkte Stahlrahmen-Verladeinsel auf Beton-Sockelplatte mit beidseitigen Anfahrschutzpollern und danebenliegender flüssigkeitsdichter Beton-Abfüllspur (exakte L×B-Metermaße des Skid-Rahmens und des optionalen Wetterschutzdachs nennt das Datenblatt nicht, siehe fehlt; die Spur nimmt einen vollständigen 14–16,5 m langen Tanksattelzug auf)",
+  "freier_platz": "Beidseitig der Verladeinsel (bei Doppelinsel) bzw. auf der Armseite eine gerade, flüssigkeitsdicht abgedichtete Lkw-Durchfahrtsspur ohne Wenden, vor und hinter der Füllstelle ausreichend geradlinige Zu- und Abfahrt sowie Warteraum vor dem Tor (R06 §5.3 nennt zudem 10 m Sicherheitsabstand zwischen Lkw-Füllstelle und Grundstücksgrenze bzw. besetztem Gebäude)",
+  "anfahrt": "Tankwagen fahren vorwärts im Einbahn-Durchfahrtsbetrieb parallel an der Verladeinsel entlang, sodass die seitlichen API-Untenfüllkupplungen des Aufliegers exakt vor den 1 bis 5 Gelenk-Ladearmen zum Stehen kommen; der Fahrer kuppelt Erdungskabel, Überfüllsicherung, Gaspendelleitung und Produktarme selbst an und fährt nach dem Laden geradeaus weiter",
+  "was_sich_bewegt": "Bis zu 5 federbalancierte Gelenk-Untenverladearme (PetroLoad 445) mit flexiblen Schlauchstücken und Drehgelenken schwenken zum Tankwagen-Kupplungskasten; zusätzlich bewegliche Gasrückführungs- und Erdungskabel sowie Motor-Ladepumpen und Regelventile. Der verzinkte Skid-Rahmen und das optionale Dach sind starr",
+  "groessen": "Drei Leistungsstufen im selben Datenblatt (ADE80: 3 Zoll / 800 l/min / 4–5,5 kW; ADE90: 4 Zoll / 1.400 l/min / 7,5–11 kW; ADE150-S: 4 Zoll / 2.400 l/min / 15–18,5 kW) sowie frei wählbare Armzahl (1 bis 5 Produktarme je Insel) und Spurenzahl der Gesamtstation (im Spiel 2, 4 oder 8 Spuren nach R23 B55)",
+  "wiederholung_beim_wachsen": "Eine komplette Verladeinsel mit Skid-Rahmen, 1–5 Ladearmen, Pumpen, Messstrecken, Anfahrschutzpollern und zugehöriger Lkw-Durchfahrtsspur unter einem gemeinsamen modularen Stahldach (2 Spuren je Mittelinsel, beim Wachsen werden parallele Spuren/Inseln nebeneinander gereiht)",
+  "silhouette": [
+    "Kompaktes, feuerverzinktes Stahlrohr- und Rahmen-Gerüst (Skid) auf erhöhter Beton-Inselplatte zwischen kräftigen stählernen Anfahrschutzpollern mit roter Signalmarkierung",
+    "Dichte Batterie aus 4 bis 5 parallel nach oben geführten, oben bogenförmig abgeknickten Gelenk-Untenverladearmen (PetroLoad 445) mit herunterhängenden, farbcodierten Schläuchen und API-Trockenkupplungen",
+    "Reihe aus blauen/orangen Verdränger-Volumenzählern, Siebfiltern, Pumpen und elektronischen Mengenvorwahl-Computern (Load Computer) auf Brusthöhe im Rahmen",
+    "Separater, an einem Poller befestigter Schaltschrank für Erdungs- und Überfüllüberwachung mit Spiralkabeln, zentralem Not-Aus-Taster und Gaspendel-Rückführleitung",
+    "In Hafen-Großtanklagern überspannt ein leichtes, hohes Stahl-Wetterschutzdach (Canopy, Option im Datenblatt) alle parallelen Ladespuren samt Ex-geschützten Lichtbändern"
+  ],
+  "bauteile": [
+    {
+      "name": "skid_stahlrahmen_und_anfahrschutz",
+      "beschreibung": "Schwerer, feuerverzinkter Stahl-Grundrahmen auf einer rechteckigen Beton-Verladeinsel mit seitlichen Stahl-Anfahrschutzpollern (rot markierte Kappen) an den Inselenden zur Absicherung gegen anfahrende Tankwagen",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "ladearme_petroload_445",
+      "beschreibung": "1 bis 5 federbalancierte 4-Zoll-Untenverladearme (PetroLoad 445) mit Drehgelenken, robusten Verladeschläuchen (optional farbcodierte Schutzmäntel je Kraftstoffsorte) und manuellen oder halbautomatischen API-Trockenkupplungen (Dry-Break nach API RP 1004)",
+      "beweglich": "Gelenkarme schwenken horizontal und vertikal in die API-Kupplungszone des Tankwagens",
+      "grenzen": "Arbeitsbereich nach API RP 1004"
+    },
+    {
+      "name": "pumpen_messstrecken_und_load_computer",
+      "beschreibung": "Integrierte (oder separate) Ladepumpen (15 oder 18,5 kW je Strang beim ADE150-S), 80-Mesh-Siebfilter, hochgenaue Verdränger-Durchflussmesser (±0,15 %), Steuerventile und zentraler elektronischer Ladecomputer direkt am Skid zur Fahrer-Selbstbedienung und Anbindung an das Terminal-Automationssystem",
+      "beweglich": "Pumpen und Regelventile innen beweglich; Gehäuse starr",
+      "grenzen": "bis 2.400 l/min je Arm"
+    },
+    {
+      "name": "sicherheitssystem_gaspendelung_und_erdung",
+      "beschreibung": "Fünfstufige Sicherheitsausrüstung: Überfüllsicherung (High-Level Overfill Prevention), Erdungsüberwachung mit Spiralkabel, Gasrückführungsleitung (Vapour Return) mit Abscheider/Knock-out, zentraler Not-Aus-Taster und API-Trockenkupplung; Ex-Schutz Zone 1 und Zone 2",
+      "beweglich": "Erdungs- und Überfüllkabel sowie Gaspendelschlauch werden manuell am Tankwagen angeschlossen",
+      "grenzen": "Reichweite innerhalb der Ladespur"
+    },
+    {
+      "name": "ueberdachung_und_ex_beleuchtung",
+      "beschreibung": "Optionale, im Datenblatt vorgesehene Stahl-Überdachung (Weather Canopy) über der Verladeinsel und den Ladespuren mit Ex-geschützter Arbeitsbeleuchtung (Hazardous Area Light Bar) und Regenwasser-Abtrennung von der flüssigkeitsdichten Beton-Abfüllfläche",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladespur_mitte_1",
+    "ladespur_mitte_2",
+    "kupplungspunkt_arme",
+    "bedienpult_load_computer",
+    "rohranschluss_zulauf_tanklager",
+    "rohranschluss_gaspendel_vru",
+    "leuchte_ex_dach_1",
+    "leuchte_ex_dach_2",
+    "warnleuchte_status"
+  ],
+  "farben": "Feuerverzinkter silbergrauer Stahlrahmen, Poller und Rohrleitungen; orangefarbene Mess-/Ventilbaugruppen, dunkelblaue Pumpen und Steuerköpfe, hellgrauer Schaltschrank, blaue/schwarze/farbcodierte Schlauchmäntel je Kraftstoffsorte, rote Markierungen an Pollern und Not-Aus; Dachkonstruktion neutral grau/weiß",
+  "varianten": [
+    "IFC Inflow SkidLoad ADE80 (klein, 3 Zoll, bis 800 l/min, 4 oder 5,5 kW Pumpe)",
+    "IFC Inflow SkidLoad ADE90 (mittel, 4 Zoll, bis 1.400 l/min, 7,5 oder 11 kW Pumpe; vergleichbar mit der 1.500-l/min-HVO-Einzelarm-Anlage bei UM Terminals für <30 min Füllzeit bei 36.000-l-Tankwagen)",
+    "Mehrspurige Großtanklager-Verladestation (4 bis 8 parallele Durchfahrtsspuren unter einem gemeinsamen Stahldach mit angeschlossener Gasrückgewinnungsanlage VRU nach R23 B55)"
+  ],
+  "ansichten": [
+    {
+      "blick": "datenblatt_und_foto_skid_5_arme",
+      "link": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf"
+    },
+    {
+      "blick": "praxisbeispiel_um_terminals_hvo",
+      "link": "https://ifcinflow.com/efficient-hvo-loading-solution-for-um-terminals/"
+    }
+  ],
+  "fehlt": [
+    "Exakte Außenabmessungen (Länge, Breite, Höhe in Metern) des SkidLoad-Stahlrahmens und des optionalen Wetterschutzdachs (im 2-seitigen Produktdatenblatt nicht bemaßt; auf dem Foto S. 1 ist die Breite/Höhe im Vergleich zu den Pollern und dem Pkw im Hintergrund grob abschätzbar, wird aber nicht geschätzt)",
+    "Exakte Spurbreite, lichte Durchfahrtshöhe unter dem Dach und Länge der flüssigkeitsdichten Beton-Abfüllplatte (im Datenblatt wird nur allgemein auf API RP 1004 / EI Petroleum Road Tanker Design verwiesen)",
+    "Exaktes Eigengewicht des komplett montierten Skids in Kilogramm"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "ladearme_anzahl = 1 bis 5, rohrnennweite = 4 Zoll (ADE150-S)",
+      "quelle": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 1 & 2 direkt geöffnet: '1 to 5 product loading arms as standard', 'Pipework and Meter Size: 4in')"
+    },
+    {
+      "wert": "durchfluss_max = 2.400 l/min (ADE150-S), 1.400 l/min (ADE90), 800 l/min (ADE80)",
+      "quelle": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 2 Tabelle direkt geöffnet: 800 / 1,400 / 2,400 l/min)"
+    },
+    {
+      "wert": "pumpenleistung = 15 kW oder 18,5 kW (ADE150-S)",
+      "quelle": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 2 Tabelle direkt geöffnet: '15kw or 18.5kw')"
+    },
+    {
+      "wert": "messgenauigkeit = +/-0.15 %, filterfeinheit = 80 Mesh",
+      "quelle": "https://ifcinflow.com/wp-content/uploads/2024/03/ifcinflow_skidflow_product-sheet.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 2 Tabelle direkt geöffnet)"
+    },
+    {
+      "wert": "praxiswert UM Terminals: 36.000-l-Tankwagen in unter 30 min bei 1.500 l/min",
+      "quelle": "https://ifcinflow.com/efficient-hvo-loading-solution-for-um-terminals/",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Webseite direkt geöffnet: 'up to 1500l/m, allowing a 36,000-litre tanker to be filled in less than 30 minutes')"
+    }
+  ]
+}
