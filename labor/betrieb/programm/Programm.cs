@@ -20,10 +20,10 @@ internal static class Programm
             case "gleich": return Gleichheit.Pruefe("pruefsummen.txt", a.Contains("--neu"), a.Skip(1).Where(x => !x.StartsWith("--")).ToArray());
             case "lade": return Lade(a[1]);
             case "probe": return Probe(int.Parse(a[1]));
-            case "zufall": return Zufaellig(int.Parse(a[1]), int.Parse(a[2]), a.Length > 3 ? int.Parse(a[3]) : 8);
+            case "zufall": return Zufaellig(int.Parse(a[1]), int.Parse(a[2]), a.Length > 3 ? int.Parse(a[3]) : 8, a.Contains("--merken"));
             case "szenarien": return Szenen(a.Skip(1).Where(x => !x.StartsWith("--")).ToArray(), a.Contains("--genau"));
             case "ansicht": return Ansicht(a.Length > 1 ? a[1] : "ansicht.html");
-            default: Console.WriteLine("szenarien [Name …] | bedarf | gegenprobe | gleich [Name …] | zufall VON ANZAHL KERNE | ansicht DATEI | lade ORDNER | probe 1–3 | sauber\n„gleich“ vergleicht mit pruefsummen.txt, mit --neu schreibt es sie"); return 1;
+            default: Console.WriteLine("szenarien [Name …] | bedarf | gegenprobe | gleich [Name …] | zufall VON ANZAHL KERNE [--merken] | ansicht DATEI | lade ORDNER | probe 1–3 | sauber\n„gleich“ vergleicht mit pruefsummen.txt, mit --neu schreibt es sie"); return 1;
         }
     }
 
@@ -141,7 +141,7 @@ internal static class Programm
     }
 
     /// <summary>Häfen von „von“ an, „anzahl“ Stück, auf so vielen Kernen.</summary>
-    private static int Zufaellig(int von, int anzahl, int kerne)
+    private static int Zufaellig(int von, int anzahl, int kerne, bool merken)
     {
         var inhalt = Dateien.Inhalt();
         var t0 = Stopwatch.GetTimestamp();
@@ -167,6 +167,8 @@ internal static class Programm
                 Console.WriteLine($"{nr}: Anfang {Stopwatch.GetElapsedTime(t1, t2).TotalSeconds:0.0} s in {z.Versuche} Versuchen, Betrieb {Stopwatch.GetElapsedTime(t2).TotalSeconds:0.0} s, davon Netz {uhr.Netz:0.0} s, Nachbessern {uhr.Besser:0.0} s, {h.Takt / 7200} h, {h.Zaehler.Umbauten} Umbauten, zugebaut {z.Zugebaut}");
                 if (!gleich) { nichtgleich++; Console.WriteLine($"{nr}: nachgespielt kommt etwas anderes heraus"); }
                 if (z.Problem != "") { probleme++; Console.WriteLine($"{nr}: {z.Problem}"); if (anzahl == 1) Zeige(h); }
+                // Was auffällt, liegt danach bereit, um es mit „lade“ wieder anzusehen
+                if (merken || p.Fehler > 0 || z.Problem != "" || !gleich) { string ordner = System.IO.Path.Combine("ausgabe", "hafen-" + nr); Merker.Merke(z.Spiel, ordner, $"Zufallshafen {nr}"); Console.WriteLine($"{nr}: gemerkt in {ordner}"); }
                 foreach (string m in p.Meldungen.Take(3)) Console.WriteLine($"{nr}: {m}");
                 if (p.LaengsterHalt > halt) { halt = p.LaengsterHalt; Console.WriteLine($"{nr}: längster Halt {halt / 120} min: {p.LaengsterGrund}"); }
                 (takte, umbauten, befehle, fahrten, geschleppt) = (takte + h.Takt, umbauten + h.Zaehler.Umbauten, befehle + z.Befehle, fahrten + h.Zaehler.Fahrten, geschleppt + h.Zaehler.Geschleppt);

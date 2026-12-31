@@ -1,0 +1,19 @@
+# Vorlage, noch nicht aktiv: Rechnet den Betriebskern unter Windows und Linux und vergleicht mit denselben gespeicherten Prüfsummen.
+# Zum Einschalten nach .github/workflows/ kopieren.
+name: "Betriebskern prüfen"
+on: { workflow_dispatch: }
+permissions: { contents: read }
+defaults: { run: { shell: bash, working-directory: labor/betrieb } }
+jobs:
+  pruefen:
+    strategy: { fail-fast: false, matrix: { bild: [windows-latest, ubuntu-latest] } }
+    runs-on: ${{ matrix.bild }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with: { dotnet-version: "10.0.x" }
+      - run: dotnet build programm/Betrieb.csproj -c Release
+      - run: dotnet programm/bin/Release/net10.0/Betrieb.dll gegenprobe
+      - run: dotnet programm/bin/Release/net10.0/Betrieb.dll szenarien
+      - run: dotnet programm/bin/Release/net10.0/Betrieb.dll gleich
