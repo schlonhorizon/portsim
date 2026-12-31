@@ -166,8 +166,7 @@ internal sealed class Zufallshafen
         // Auch das Nachbessern der Wege ändert, wer wohin kommt
         if (!H.WegeFertig || _geprueft == H.Netz) return;
         _geprueft = H.Netz;
-        if (Unverbunden(H) is not { } was) return;
-        if (Environment.GetEnvironmentVariable("PLAUDERN") != null) Console.WriteLine($"  Takt {H.Takt}: {was}; Folge {string.Join(" ", _folge)}; {Wege(was)}");
+        if (Unverbunden(H) == null) return;
         for (int i = _folge.Count - 1; i >= 0; i--)
         {
             var (nr, zurueck) = _folge[i];
@@ -187,25 +186,6 @@ internal sealed class Zufallshafen
             Zugebaut++;
             return;
         }
-    }
-
-    /// <summary>Zum Nachsehen: Welche Wege zum genannten Platz fehlen, im Netz des Spiels und in einem, das ganz neu gerechnet ist.</summary>
-    private string Wege(string was)
-    {
-        int nr = int.Parse(was[(was.IndexOf("Platz ") + 6)..].Split(' ')[0]);
-        var p = H.Flaeche.Platz(nr);
-        var frisch = Netz.Baue(H.Flaeche, new Einzeln());
-        var fein = frisch.Bessere(new Einzeln());
-        string s = "";
-        var (da, soll) = (H.Netz.Liste(), fein.Liste());
-        for (int i = 0; i < soll.Count; i++) if (da[i].S == null && soll[i].S != null) s += $"\n     fehlt: {soll[i].Was} {soll[i].Sorte} {soll[i].S!.Laenge / 1000} m Stufe {soll[i].S!.Regel.Stufe}";
-        foreach (var q in H.Flaeche.Alle)
-        {
-            if (q.Art is not (Platzart.Heim or Platzart.Stellplatz) || (q.Arten & p.Arten) == 0) continue;
-            string Eins(Netz n, int a, int b) => string.Join("/", Enumerable.Range(0, 2).Select(v => n.Hole(a, b, v) is { } r ? (r.Kosten / 1000) + "m" + string.Concat(H.Flaeche.Alle.Where(x => x.Nummer != a && x.Nummer != b && x.Art is Platzart.Heim or Platzart.Stellplatz && x.Nummer != a && x.Nummer != b && r.Beruehrt.Hat(x.Nummer)).Select(x => "!" + x.Nummer)) : "-"));
-            s += $"\n     {q.Nummer} hin {Eins(H.Netz, q.Nummer, nr)} neu {Eins(frisch, q.Nummer, nr)} fein {Eins(fein, q.Nummer, nr)}; zurück {Eins(H.Netz, nr, q.Nummer)} neu {Eins(frisch, nr, q.Nummer)} fein {Eins(fein, nr, q.Nummer)}";
-        }
-        return s;
     }
 
     /// <summary>Was seit dem Anfang gebaut oder ersetzt wurde. Beim Ersetzen steht dabei, was vorher dort war.</summary>
@@ -248,10 +228,6 @@ internal sealed class Zufallshafen
         }
     }
 
-    private void Halt()
-    {
-        if (Environment.GetEnvironmentVariable("HALT") is { } halt && H.Takt >= long.Parse(halt) && H.Takt < long.Parse(halt) + 28800 && H.Takt % 7200 == 0) { foreach (var f in H.Fahrzeuge) if (!f.Art.Kunde || f.Phase != Phase.Hinaus) Console.WriteLine($"{f.Name} {f.Phase} Ort {f.Ort} {H.Flaeche.Platz(f.Ort).Art} Heim {f.Heim} Partner {f.Partner} {f.Lage.X/1000}/{f.Lage.Y/1000} Quelle {f.Quelle} Ziel {f.Ziel} Kg {f.Kg} Ware {f.Ware} Will {f.Will} wartet {H.Takt - f.WartetSeit} wieder {f.WiederUm - H.Takt} {H.Text(f.Grund)}"); foreach (var k in H.Anlagen.OfType<Kran>()) Console.WriteLine($"{k.Name} {k.Zustand} Kg {k.Kg} {k.Ware} Schiff {k.Schiff?.Ware} {k.Schiff?.Kg} {k.Schiff?.Phase} {k.Phase} Wahl {k.Wahl.Art} {k.Wahl.Ziel} {H.Text(k.Wahl.Satz)} Grund {H.Text(k.Grund)}"); }
-    }
     private int Steht(Func<Anlage, bool> f) => H.Anlagen.Count(a => a.Phase == Anlagenphase.Steht && a.Danach == null && f(a));
     private int Strom => Steht(a => a is Lager && a.Teil.Wert == 1);
     private bool Parkt(int art) => H.Anlagen.Any(a => a.Teil.Art == Teilart.Parkplatz && a.Teil.Wert == art);
@@ -280,7 +256,6 @@ internal sealed class Zufallshafen
             if (H.Takt == naechste) { Laune(); naechste = H.Takt + _z.Zwischen(300, 2400); }
             if (H.Takt % 120 == 0) NimmZurueck();
             H.Schritt();
-            Halt();
             Pruefer.Takt();
         }
         // Der Spieler räumt auf: alles wieder erlauben, fehlende Geräte kaufen. Danach muss alles hinaus.
@@ -294,7 +269,7 @@ internal sealed class Zufallshafen
             foreach (int art in new[] { Fahrzeugart.Stapler, Fahrzeugart.Portal, Fahrzeugart.Zug, Fahrzeugart.Radlader })
                 if (!Parkt(art) && H.Anlagen.Any(a => art switch { Fahrzeugart.Portal => a is Lager { Portal: true }, Fahrzeugart.Radlader => a is Halde, _ => a is Lager { Portal: false } })) Neubau(Teilart.Parkplatz, art);
             Kaufe();
-            for (int i = 0; i < Hafen.TakteJeStunde; i++) { if (H.Takt % 120 == 0) NimmZurueck(); H.Schritt(); Halt(); Pruefer.Takt(); }
+            for (int i = 0; i < Hafen.TakteJeStunde; i++) { if (H.Takt % 120 == 0) NimmZurueck(); H.Schritt(); Pruefer.Takt(); }
             if (Leer() || Pruefer.Ewig > 20) break;
         }
         Pruefer.Bilanz();

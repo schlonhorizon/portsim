@@ -83,7 +83,14 @@ public sealed partial class Hafen
     {
         if (f.Art.Nummer != Fahrzeugart.Radlader || PlatzVon(f) is not { Art: Platzart.Kippen } hier) return;
         var g = f.Grund;
-        if (!Losfahren(f, Flaeche.Platz(hier.Nummer - 1))) f.Grund = g;
+        if (AnlageAm(hier.Nummer) is { } a && Davor(a, hier) is { } schaufel && !Losfahren(f, schaufel)) f.Grund = g;
+    }
+
+    /// <summary>Der Platz, der in der Anlage vor diesem steht. Nummern taugen dafür nicht, nach einem Umbau werden freie neu vergeben.</summary>
+    private static Halteplatz? Davor(Anlage a, Halteplatz p)
+    {
+        for (int i = 1; i < a.Plaetze.Count; i++) if (a.Plaetze[i].Nummer == p.Nummer) return a.Plaetze[i - 1];
+        return null;
     }
 
     private void Verlasse(Fahrzeug f)
