@@ -1,0 +1,200 @@
+{
+  "id": "lichtmast",
+  "art": "anlage",
+  "vorbild": "INGAL EPS (Valmont) High Mast System HMFJ6030035 (35 m feuerverzinkter Flutlicht-Hochmast mit absenkbarem Leuchtenring für Containerterminals)",
+  "masse": {
+    "nennhoehe": {
+      "wert": 35.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 21 & 24: Catalogue No. HMFJ6030035, Nominal Height 35 m)"
+    },
+    "durchmesser_spitze": {
+      "wert": 0.22,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 24: Pole Diameter Top 220 mm)"
+    },
+    "durchmesser_fuss": {
+      "wert": 0.7,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 24: Pole Diameter Bot. 700 mm)"
+    },
+    "wartungstuer_hoehe": {
+      "wert": 1.2,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 24: Door Size L x W 1200X350 mm)"
+    },
+    "wartungstuer_breite": {
+      "wert": 0.35,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 24: Door Size L x W 1200X350 mm)"
+    },
+    "ankerschrauben_anzahl": {
+      "wert": 16,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 24: Bolts 16M30@810)"
+    },
+    "ankerschrauben_lochkreis_durchmesser": {
+      "wert": 0.81,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 24: Bolts 16M30@810, Lochkreisdurchmesser 810 mm)"
+    },
+    "mastgewicht": {
+      "wert": 2700,
+      "einheit": "kg",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 24: Pole Weight 2700 kg)"
+    },
+    "kopf_traglast_max": {
+      "wert": 300,
+      "einheit": "kg",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 21 & 24: HMFJ6030035 Max. Top Weight 300 kg)"
+    },
+    "scheinwerfer_anzahl_max": {
+      "wert": 12,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 21: 'can typically hold up to twelve 2000W luminaires'; S. 24: Einzelleuchte max. 0,25 m² / 25 kg)"
+    },
+    "einzelleuchte_leistung_typisch": {
+      "wert": 2.0,
+      "einheit": "kW",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 21: 'up to twelve 2000W luminaires')"
+    },
+    "gesamt_lichtleistung_max": {
+      "wert": 24.0,
+      "einheit": "kW",
+      "art": "abgeleitet",
+      "quelle": "12 Scheinwerfer × 2,0 kW = 24,0 kW bei konventioneller 2.000-W-Vollausstattung aus https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 21)"
+    },
+    "windangriffsflaeche_kopf_max": {
+      "wert": 1.9,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 24: Maximum Allowable Sail Area 1,9 m² für Windregionen A-2, A-3, B-2, B-3 nach AS 1170.2)"
+    },
+    "bemessungs_fussmoment_ult": {
+      "wert": 715,
+      "einheit": "kNm",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 24: Ult. Base Moment 715 kNm; Work. Base Moment 477 kNm)"
+    },
+    "bemessungs_fussquerkraft_ult": {
+      "wert": 34,
+      "einheit": "kN",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 24: Ult. Base Shear 34 kN; Work. Base Shear 23 kN)"
+    },
+    "windenmotor_spannung": {
+      "wert": 415,
+      "einheit": "V",
+      "art": "belegt",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0 (S. 21: '415V motor', 'Worm gear drive' für die integrierte Seilwinde im Mastfuß)"
+    }
+  },
+  "grundflaeche": "Kreisrunder Mastfuß mit 0,70 m Schaftdurchmesser und 0,81 m Ankerschrauben-Lochkreis (16 × M30) auf einem kompakten Stahlbeton-Einzelfundament mit Anfahrschutz-Betonsockel bzw. Schutzpollern (typisch ca. 2 × 2 m bis 3 × 3 m Sperrinsel auf der Terminalfläche)",
+  "freier_platz": "Da der Leuchtenkranz senkrecht am Mast heruntergelassen wird (statt den Mast umzulegen), entfällt eine lange Umlege-Freifläche — erforderlich ist lediglich ein ca. 3–4 m freier Arbeitsring rund um den Mastfuß für den abgesenkten Leuchtenkranz und die Bedienung der Hand-Fernsteuerung neben der 1,20 × 0,35 m großen Wartungstür; in Container-Yards stehen Masten gezielt außerhalb der RTG-/Portalhubwagen-Fahrspuren und Lkw-Gassen",
+  "anfahrt": "Keine eigene Fahrstraße erforderlich; erreichbar über die normalen Terminal-Fahrwege bzw. Wartungsgassen mit einem Service-Pkw/Kleintransporter (ohne Hubsteiger oder Kran, da alle Scheinwerfer am Boden gewartet werden)",
+  "was_sich_bewegt": "Im Normalbetrieb vollständig starr (nur die 12 Flutlichtscheinwerfer schalten nachts über Dämmerungsschalter/Leitsystem ein); zur Wartung fährt der kreisförmige Leuchtenkranz (bis 300 kg) an Edelstahlseilen über die eingebaute 415-V-Schneckengetriebe-Winde senkrecht am Mast herunter bis auf Bedienhöhe und verriegelt oben wieder spielfrei in den Klinken (angezeigt durch rote Anzeigescheiben)",
+  "groessen": "Die INGAL-EPS-High-Mast-Baureihe umfasst 30 m (HMFJ6030030, 1.900 kg, Fuß 640 mm), 35 m (HMFJ6030035, 2.700 kg, Fuß 700 mm — typische Containerterminal-Höhe) und 40 m (HMFJ6030040, 3.850 kg, Fuß 700 mm); kleinere Hafen-Zufahrten und Parkplätze nutzen 12–20 m hohe Einzelmasten",
+  "wiederholung_beim_wachsen": "Ein kompletter 35-m-Hochmast wird als Einzelpunkt-Element im regelmäßigen Raster entlang der Containerblock-Gassen, Kai-Hinterlandgrenzen, Bahngleis-Felder und Tor-Vorstauflächen gesetzt (typischerweise mit 60–90 m Mastabstand für 20–30 lux gleichmäßige Yard-Ausleuchtung); jeder Mast ist autark und wiederholt sich 1:1",
+  "silhouette": [
+    "Sehr schlanker, 35 m hoher, kontinuierlich konisch zulaufender feuerverzinkter Stahlschaft (700 mm unten auf 220 mm oben) ohne äußere Steigleiter",
+    "Markanter kreisförmiger Flutlicht-Leuchtenkranz (Fixture Mounting Ring) direkt unter der Mastspitze mit bis zu 12 sternförmig abstehenden Auslegerarmen und rechteckigen, leicht nach unten geneigten Hochleistungs-Flutlichtscheinwerfern",
+    "Geschlossene Seilrollen-Haube (Enclosed Pulley Shelf) an der Mastspitze mit drei Führungs-/Verriegelungsgehäusen, gut sichtbaren roten Verriegelungs-Anzeigescheiben (Red Indicator Discs) und schlanker Blitzschutzfangstange ganz oben",
+    "Verschließbare 1,20 × 0,35 m große Wartungstür im unteren Mastfuß (dahinter 415-V-Seilwinde und Elektro-Schaltschrank) über einem 16-fach verbolzten Fußflansch auf Anfahrschutz-Betonsockel"
+  ],
+  "bauteile": [
+    {
+      "name": "konischer_stahlschaft",
+      "beschreibung": "35 m hoher, mehrteilig konisch gesteckter feuerverzinkter Stahlschaft (700 mm Fußdurchmesser, 220 mm Spitzendurchmesser, Eigengewicht 2.700 kg), bemessen für 715 kNm Bruch-Fußmoment und 34 kN Querkraft, mit 16-fach-Ankerflansch (16M30 auf 810 mm Lochkreis) und 1.200 × 350 mm großer Wartungstür am Fuß",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "absenkbarer_leuchtenkranz",
+      "beschreibung": "Kreisrunder feuerverzinkter Leuchtenring (Traglast 300 kg, max. 1,9 m² Windangriffsfläche) mit bis zu 12 gleichmäßig verteilten Auslegerarmen und bis zu 12 Flutlichtscheinwerfern (je bis 2.000 W / max. 25 kg / 0,25 m²) sowie 3 Zentrier-/Stützarmen",
+      "beweglich": "fährt zur Wartung senkrecht am Mast herunter und hoch; im Betrieb oben mechanisch entlastet verriegelt",
+      "grenzen": "Vertikalhub von ca. 1,5 m über Boden bis 35 m Nennhöhe"
+    },
+    {
+      "name": "rollenkopf_verriegelung_und_blitzschutz",
+      "beschreibung": "Geschlossene Seilrollen-Haube (Enclosed Pulley Shelf) am Mastkopf mit mechanischer Rastverriegelung (entlastet die Edelstahl-Absenkseile im Betrieb), drei gut sichtbaren roten Verriegelungs-Anzeigescheiben (Red Indicator Discs) und aufgesetzter Blitzschutzfangstange",
+      "beweglich": "Seilrollen drehen beim Absenken/Heben; Verriegelungsklinken rasten ein",
+      "grenzen": "starr am Mastkopf"
+    },
+    {
+      "name": "winden_und_schaltanlage_mastfuss",
+      "beschreibung": "Dauerhaft im Mastfuß hinter der 1,20 × 0,35 m Tür untergebrachte elektrisch betriebene Seilwinde mit 415-V-Motor, Schneckengetriebe, Edelstahl-Absenkseilen, Elektro-Schaltkasten und steckbarer Hand-Fernbedienung",
+      "beweglich": "Seilwinde wickelt Edelstahlseile bei Wartung auf und ab",
+      "grenzen": "im Mastfuß gekapselt"
+    }
+  ],
+  "pflichtpunkte": [
+    "flutlicht_quelle_1",
+    "flutlicht_quelle_2",
+    "flutlicht_quelle_3",
+    "flutlicht_quelle_4",
+    "hindernisfeuer_spitze",
+    "wartungstuer_fuss",
+    "kabelanschluss_fundament"
+  ],
+  "farben": "Silbergrauer, matt glänzender feuerverzinkter Stahl an Schaft, Leuchtenring, Auslegerarmen und Kopfhaube; anthrazitgraue bis schwarze Flutlicht-Scheinwerfergehäuse mit hellen Reflektoren/LED-Optiken; signalrote runde Verriegelungs-Anzeigescheiben (Indicator Discs) und gelbe Führungsbuchsen am Kopf; hellgrauer Betonsockel mit gelb-schwarzer Anfahrschutzmarkierung",
+  "varianten": [
+    "30-m-Ausführung (HMFJ6030030: 640 mm Fuß, 220 mm Spitze, 1.900 kg, 12M30@760) für kleinere Terminals, Gleisharfen und Vorstauflächen",
+    "40-m-Großterminal-Ausführung (HMFJ6030040: 700 mm Fuß, 220 mm Spitze, 3.850 kg, 16M36@830) für große Tiefsee-Container-Yards",
+    "Fester Hochmast mit einseitiger Scheinwerfer-Traverse (flache Rechteck-Krone statt Rundring) am Kai- oder Zaunrand zur gezielten einseitigen Ausleuchtung ohne Lichtverschmutzung nach außen"
+  ],
+  "ansichten": [
+    {
+      "blick": "herstellerbroschuere_foto_schema_tabelle_pdf",
+      "link": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0"
+    }
+  ],
+  "fehlt": [
+    "Exakter Außendurchmesser des kreisförmigen Leuchtenrings (Fixture Mounting Ring) und Auslegerarm-Länge in Metern (nur auf Foto S. 20/25 und Schema S. 21 ohne Maßzahl gezeigt)",
+    "Exakte Länge der aufgesetzten Blitzschutzfangstange über der 35-m-Nennhöhe",
+    "Exakte Abmessungen (L × B × T) des Stahlbeton-Einzelfundaments (bodenabhängig; im Katalog nicht tabelliert)",
+    "Querschnitt-Polygonzahl speziell für HMFJ6030035 (für Powerlift nennt S. 18 8- und 16-kantig, für High Mast ist die Kantenzahl auf S. 21/24 nicht beziffert)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "nennhoehe = 35 m, durchmesser_spitze = 220 mm, durchmesser_fuss = 700 mm (HMFJ6030035)",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Broschüre S. 24 Tabelle 'High Mast Systems' direkt geöffnet: '35 | HMFJ6030035 | 220 | 700')"
+    },
+    {
+      "wert": "wartungstuer = 1200 x 350 mm, ankerschrauben = 16M30@810",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Broschüre S. 24 direkt geöffnet: 'Door Size 1200X350', 'Bolts 16M30@810')"
+    },
+    {
+      "wert": "mastgewicht = 2.700 kg, kopf_traglast_max = 300 kg, windangriffsflaeche_kopf_max = 1,9 m²",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Broschüre S. 24 direkt geöffnet: 'Max. Top Weight 300', 'Sail Area 1.9', 'Pole Weight 2700')"
+    },
+    {
+      "wert": "bemessungs_fussmoment_ult = 715 kNm (Work 477 kNm), bemessungs_fussquerkraft_ult = 34 kN (Work 23 kN)",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Broschüre S. 24 direkt geöffnet)"
+    },
+    {
+      "wert": "scheinwerfer_anzahl_max = 12 x 2.000 W, windenmotor_spannung = 415 V",
+      "quelle": "https://webassets.valmont.com/valmontstaging/ingaleps/lowering-systems-brochure.pdf?sfvrsn=0",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Broschüre S. 21 direkt geöffnet: '415V motor', 'All HMFJ60 systems have a 300kg capacity and can typically hold up to twelve 2000W luminaires')"
+    }
+  ]
+}

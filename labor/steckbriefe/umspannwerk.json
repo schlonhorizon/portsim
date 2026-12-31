@@ -1,0 +1,233 @@
+{
+  "id": "umspannwerk",
+  "art": "anlage",
+  "vorbild": "110/20-kV-Umspannwerk Wörth am Main (EZV Energie- und Service GmbH & Co. KG Untermain; 110-kV-Freiluftschaltanlage, Betonfertigteil-Trafowanne und unbesetztes Schalthaus)",
+  "masse": {
+    "eingezaeunte_flaeche": {
+      "wert": 2867,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 3 nennt 'separat eingezäunten Bereich von ca. 2.867 m²', auch 'ca. 0,3 ha'; wegen 'ca.' als abgeleitet eingestuft)"
+    },
+    "geltungsbereich_gesamt": {
+      "wert": 15400,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 4 Kap. 3.3: Geltungsbereich insgesamt 1,54 ha inkl. Eingrünung und Zufahrt)"
+    },
+    "oberspannung": {
+      "wert": 110,
+      "einheit": "kV",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 3, 6 & 7: 110-kV-Freiluftschaltanlage, Netzanschluss an 110-kV-Freileitung)"
+    },
+    "unterspannung": {
+      "wert": 20,
+      "einheit": "kV",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 3, 6 & 7: Umspannwerk 110/20 kV)"
+    },
+    "portal_gesamthoehe": {
+      "wert": 18.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 9 Kap. 5.2.4 Portale: 'Die Maste werden 18 m hoch, einschließlich einer 4m langen Blitzschutzfangstange.')"
+    },
+    "portal_blitzschutzstange": {
+      "wert": 4.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 9 Kap. 5.2.4 Portale: 4 m lange Blitzschutzfangstange auf dem Portal)"
+    },
+    "blitzschutzmast_gesamthoehe": {
+      "wert": 18.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 9 Kap. 5.2.4 Blitzschutzmast: 'Die Maste werden 18 m hoch, einschließlich einer 6 m langen Blitzschutzfangstange.')"
+    },
+    "blitzschutzmast_fangstange": {
+      "wert": 6.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 9 Kap. 5.2.4 Blitzschutzmast: 6 m lange Blitzschutzfangstange)"
+    },
+    "trafofundament_laenge": {
+      "wert": 9.06,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 8 Kap. 5.2.2: 'Trafofundament mit den Abmessungen L/B/H 9,06 m / 5,54 m / 1,96 m als Fertigteilfundament (drei Einzelteile)')"
+    },
+    "trafofundament_breite": {
+      "wert": 5.54,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 8 Kap. 5.2.2: L/B/H 9,06 m / 5,54 m / 1,96 m)"
+    },
+    "trafofundament_hoehe": {
+      "wert": 1.96,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 8 Kap. 5.2.2: L/B/H 9,06 m / 5,54 m / 1,96 m)"
+    },
+    "oelauffangwanne_flaeche": {
+      "wert": 40.3,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 8 Kap. 5.2.2: F vorh. = (2 × 2,50 m + 2,78 m) × 5,18 m = 40,30 m²)"
+    },
+    "oelauffangwanne_tiefe": {
+      "wert": 0.945,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 8 Kap. 5.2.2: Vvorh. = 40,30 m² × 0,945 m = 38,08 m³)"
+    },
+    "oelauffangwanne_volumen": {
+      "wert": 38.08,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 8 Kap. 5.2.2: Vvorh. = 38,08 m³ für 1/4-Jahresregen + gesamte Trafoölmenge)"
+    },
+    "trafo_oelmenge_masse": {
+      "wert": 11.3,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 8 Kap. 5.2.2: 'gesamte Ölmenge des Transformators von 11,3 t', entsprechend Qö1 = 12,93 m³ bei 874 kg/m³)"
+    },
+    "brandschutzabstand_trafo_schalthaus_min": {
+      "wert": 10.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 19 Kap. 16.2: 'Der Abstand zwischen Transformator und Stationsgebäude beträgt mindestens 10 m.' nach DIN VDE 0101-1 Tabelle 3)"
+    },
+    "zaunhoehe_max": {
+      "wert": 2.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 12 Kap. 6.5 Einfriedungen: Maschendrahtzaun mit Stahlrohrpfosten, max. Höhe 2,00 m)"
+    },
+    "zufahrt_trafotransportstrasse_breite": {
+      "wert": 5.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 13 Kap. 7 Straßen und Wege: asphaltierte Trafotransportstraße mit 5,50 m Breite)"
+    },
+    "parkplaetze_anzahl": {
+      "wert": 3,
+      "einheit": "Stellplätze",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 13 Kap. 7: drei Senkrecht-Parkplätze je 2,50 × 5,0 m aus Rasengittersteinen unmittelbar hinter dem Zufahrtstor)"
+    },
+    "freileitung_mindestabstand_verkehr": {
+      "wert": 7.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf (S. 18 Kap. 15 DIN EN 50341-1 bei 110 kV: 7,00 m zu Verkehrsflächen, 6,00 m zu Gelände, 5,00 m zu Bauwerken, 11,00 m zu feuergefährdeten Betriebsstätten, 3,00 m zu Zäunen)"
+    }
+  },
+  "grundflaeche": "Rund 2.867 m² separat eingezäunte Umspannwerks-Betriebsfläche (davon Trafofundament/Ölauffangwanne 9,06 × 5,54 m = 50,19 m², eingeschossiges Betonfertigteil-Schalthaus, 110-kV-Freiluftschaltfeld auf Einzelfundamenten, Portale und Blitzschutzmasten; zulässige GRZ 0,35 = ca. 1.004 m² Versiegelung, tatsächliche Versiegelung < 3,5 %)",
+  "freier_platz": "Mindestens 10,0 m brandschutztechnischer Sicherheitsabstand zwischen Leistungstransformator und Schalthaus (DIN VDE 0101-1), umlaufender Schotter-/Begrünungsstreifen innerhalb des 2,0 m hohen geerdeten Drahtgeflechtzauns, 5,50 m breite Schwerlast-Trafotransportstraße bis ans Trafofundament, 3 Wartungs-Parkplätze (2,5 × 5,0 m) am Tor sowie nach DIN EN 50341-1 freizuhaltende Schutzabstände unter der 110-kV-Freileitung (7,0 m über Straßen, 5,0 m zu Bauwerken, 11,0 m zu feuergefährdeten Anlagen)",
+  "anfahrt": "Über die 5,50 m breite asphaltierte Schwerlast-Trafotransportstraße (für Anlieferung/Tausch des Leistungstransformators per Schwertransporter) durch das abschließbare Einfahrtstor bis vor das Trafofundament; 1,0 m breiter Pflaster-Gehweg am östlichen Giebel und befahrbarer Funktionsweg am westlichen Giebel des Schalthauses; unbesetzter 24/7-Fernsteuerbetrieb, nur sporadische Wartungs-Pkw (3 Stellplätze)",
+  "was_sich_bewegt": "Im Normalbetrieb äußerlich vollständig statisch; lediglich die 110-kV-Trennschalter und Leistungsschalter im Freiluft-Schaltfeld schalten elektrisch ferngesteuert um (und ggf. drehen die Kühllüfter am Transformator sowie das manuelle Einfahrtstor bei Wartungseinsätzen)",
+  "groessen": "Kompaktes 110/20-kV-Industrie- oder Hafen-Umspannwerk mit 1 Transformator (wie Wörth: ca. 2.867 m² eingezäunte Fläche); mittelgroße 110/20- oder 110/10-kV-Hafen-Umspannwerke mit 2 Transformatoren (n-1-Sicherheit, z. B. 2 × 40 oder 2 × 63 MVA) benötigen ca. 4.000–6.000 m² in Freiluftbauweise (AIS) oder 2.000–3.500 m² als geschlossene gasisolierte Anlage (GIS)",
+  "wiederholung_beim_wachsen": "Ein komplettes Transformator- und 110-kV-Schaltfeld-Modul (9,06 × 5,54 m Beton-Ölauffangwanne mit Leistungstransformator, zugehörige 110-kV-Trenner/Leistungsschalter/Wandler auf Stahlunterkonstruktionen und Portal-Abspannfeld); das eingeschossige Schalthaus (Mittelspannungs-Schaltanlage und Leittechnik), die 5,5 m breite Trafotransportstraße und die Umzäunung werden einmalig angelegt bzw. am Feldende verlängert",
+  "silhouette": [
+    "Hoch aufragende, konisch zulaufende verzinkte Stahlgitter-Portale (18 m hoch inkl. 4 m Blitzschutzfangstange) mit quer gespannter Freileitungs-Traverse und herabführenden 110-kV-Isolatorketten",
+    "Freistehende, 18 m hohe verzinkte Stahlgitter-Blitzschutzmasten (12 m Gittermast + 6 m schlanke Blitzschutzfangstange) an den Ecken der Freiluftschaltanlage",
+    "Massiger Öl-Leistungstransformator mit seitlichen Kühlradiatoren, Ausdehnungsgefäß oben und schräg herausragenden Porzellan-/Verbund-Durchführungen auf einem 9,06 × 5,54 m großen Beton-Wannenfundament mit Feuerschutzrosten",
+    "Filigranes Feld aus aufgeständerten 110-kV-Freiluft-Schaltgeräten (Leistungsschalter, Trenner, Strom-/Spannungswandler, Überspannungsableiter mit gerippten Isolatorsäulen) und gespannten Aluminium-Seil-/Rohr-Sammelschienen über Schotterfläche",
+    "Flaches, eingeschossiges Betonfertigteil-Schalthaus in gedeckten verputzten Farben im 10-m-Brandschutzabstand zum Trafo, umgeben von einem 2,0 m hohen Maschendrahtzaun mit Warnschildern (Hochspannung)"
+  ],
+  "bauteile": [
+    {
+      "name": "leistungstransformator_und_oelauffangwanne",
+      "beschreibung": "110/20-kV-Leistungstransformator (11,3 t / 12,93 m³ Isolieröl, Schallleistungspegel < 70 dB(A)) auf einem dreiteiligen Betonfertigteil-Fundament (9,06 × 5,54 × 1,96 m) mit abflussloser, öldichter 38,08-m³-Auffangwanne (40,30 m² × 0,945 m tief), Pumpensumpf und feuerhemmenden gelochten Feuerschutzrosten",
+      "beweglich": "starr (Kühllüfter ggf. drehend)",
+      "grenzen": "starr"
+    },
+    {
+      "name": "freiluft_schaltanlage_110kv",
+      "beschreibung": "110-kV-Schaltgeräte (Leistungsschalter, Trennschalter, Wandler, Überspannungsableiter, Stützisolatoren) auf verzinkten Stahlunterkonstruktionen über quadratischen Beton-Einzelfundamenten (Balzenfundamente), verbunden durch Freiluft-Stromschienen und Seilverbindungen",
+      "beweglich": "Trennschalter-Messer schwenken bei Schaltvorgängen elektrisch um",
+      "grenzen": "Schwenkwinkel Trennschalter 0° bis 90°"
+    },
+    {
+      "name": "portale_und_blitzschutzmaste",
+      "beschreibung": "Konisch zulaufende Gitterkonstruktionen aus verschweißten/verschraubten verzinkten Stahl-Winkelprofilen auf Rechteck- bzw. Balzenfundamenten: Freileitungsportale 18 m hoch (inkl. 4 m Fangstange) für den 110-kV-Freileitungsansprung sowie Blitzschutzmaste 18 m hoch (inkl. 6 m Fangstange)",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "schalthaus_20kv_und_leittechnik",
+      "beschreibung": "Eingeschossiges, unbesetztes Fertigteil-Schalthaus aus wärmegedämmten Betonfertigteilen mit Kabelkeller/Doppelboden, verputzten Außenwänden in gedeckten Farben, 20-kV-Mittelspannungs-Schaltanlage, Schutz-/Fernwirktechnik (24/7 fernüberwacht) und Gebäudeblitzschutz; mindestens 10 m Abstand zum Transformator",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "einfriedung_und_trafotransportstrasse",
+      "beschreibung": "Geerdeter Maschendraht-/Drahtgeflechtzaun (max. 2,0 m hoch) auf Stahlrohrpfosten rund um die ca. 2.867 m² große Anlage, 5,50 m breite asphaltierte Schwerlast-Trafotransportstraße, 1,0 m Pflaster-Gehweg, befahrbarer Funktionsweg und 3 Wartungsparkplätze (2,50 × 5,0 m) aus Rasengittersteinen",
+      "beweglich": "Einfahrtstor schwenkt bzw. schiebt bei Wartungseinsätzen auf",
+      "grenzen": "Einfahrtstor 0° bis 90°"
+    }
+  ],
+  "pflichtpunkte": [
+    "freileitung_abspannpunkt_110kv_1",
+    "freileitung_abspannpunkt_110kv_2",
+    "freileitung_abspannpunkt_110kv_3",
+    "mittelspannung_kabelabgang_20kv",
+    "zufahrt_tor_trafotransport",
+    "wartungsparkplatz_1",
+    "trafo_aufstellplatz",
+    "blitzschutzspitze_1",
+    "blitzschutzspitze_2"
+  ],
+  "farben": "Verzinktes Silbergrau an Gitterportalen, Blitzschutzmasten und Schaltgeräte-Unterkonstruktionen; lichtgrau bis hellgrau lackierter Leistungstransformator mit dunkelbraunen oder hellgrauen Porzellan-/Verbundisolatoren; Schalthaus in gedecktem Hellgrau/Beige verputzt (keine grellen Farben); grauer Schotter unter dem Schaltfeld, anthrazitfarbene Asphalt-Trafotransportstraße, verzinkter/dunkelgrüner 2-m-Maschendrahtzaun mit gelb-schwarzen Hochspannungs-Warnschildern",
+  "varianten": [
+    "Hafen-Hauptumspannwerk mit 2 Leistungstransformatoren (z. B. 2 × 40 oder 2 × 63 MVA, n-1-Redundanz) und verlängerter 110-kV-Sammelschiene (ca. 4.500–6.000 m²)",
+    "Kompaktes GIS-Hafenumspannwerk (gasisolierte 110-kV- und 10/20-kV-Schaltanlagen vollständig im Gebäude, ohne Freiluftportale — typisch bei beengter Lage wie Hamburger Hafen/UW Kuhwerder, ca. 1.500–3.000 m²)",
+    "Terminal-Mittelspannungs-Schaltstation (z. B. 20/6,6 kV oder 10/0,4 kV, ca. 400 m² Gebäude) für Containerkrane, Kühlcontainer und Landstrom-Einspeisung"
+  ],
+  "ansichten": [
+    {
+      "blick": "bebauungsplan_begruendung_technische_beschreibung_pdf",
+      "link": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf"
+    }
+  ],
+  "fehlt": [
+    "Exakte Nennleistung des Leistungstransformators in MVA (nur Ölmenge 11,3 t / 12,93 m³, Fundamentmaße 9,06 × 5,54 × 1,96 m und Spannungsebene 110/20 kV in der Begründung genannt)",
+    "Exakte Außenlänge, Außenbreite und Trauf-/Firsthöhe des eingeschossigen Betonfertigteil-Schalthauses in Metern",
+    "Exakte Länge × Breite der eingezäunten 2.867-m²-Parzelle sowie exakte Anzahl der Portale und Blitzschutzmasten",
+    "Außenfotos oder maßstäblicher Lageplan des Umspannwerks (nur textliche Begründung und Regionalplan-Ausschnitt im PDF)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "eingezaeunte_flaeche = ca. 2.867 m², geltungsbereich_gesamt = 1,54 ha (15.400 m²), spannung = 110/20 kV",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 3 & 4 direkt geöffnet: 'separat eingezäunten Bereich von ca. 2.867 m²', 'insgesamt 1,54 ha', 'Umspannwerk 110/20 kV')"
+    },
+    {
+      "wert": "trafofundament = 9,06 × 5,54 × 1,96 m, oelauffangwanne = 40,30 m² / 0,945 m tief / 38,08 m³, trafo_oelmenge = 11,3 t (12,93 m³)",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 8 Kap. 5.2.2 direkt geöffnet)"
+    },
+    {
+      "wert": "portal_gesamthoehe = 18 m (inkl. 4 m Fangstange), blitzschutzmast_gesamthoehe = 18 m (inkl. 6 m Fangstange)",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 9 Kap. 5.2.4 direkt geöffnet)"
+    },
+    {
+      "wert": "brandschutzabstand_trafo_schalthaus_min = 10 m, zaunhoehe_max = 2,00 m",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 12 Kap. 6.5: 'max. Höhe von 2,00 m'; S. 19 Kap. 16.2: 'mindestens 10 m')"
+    },
+    {
+      "wert": "trafotransportstrasse_breite = 5,50 m, parkplaetze = 3 (je 2,50 × 5,0 m), mindestabstand_verkehr_110kv = 7,00 m",
+      "quelle": "https://www.woerth-am-main.de/media/57120/200902_begruendung-umspannwerk.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 13 Kap. 7 & S. 18 Kap. 15 direkt geöffnet)"
+    }
+  ]
+}
