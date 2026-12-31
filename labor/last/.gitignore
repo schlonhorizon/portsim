@@ -1,0 +1,8 @@
+bin/
+obj/
+.godot/
+build/
+roh/
+ergebnis/
+__pycache__/
+*.log

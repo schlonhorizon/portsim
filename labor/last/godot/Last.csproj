@@ -1,0 +1,11 @@
+<Project Sdk="Godot.NET.Sdk/4.8.0">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>Portsim.Modelle</RootNamespace>
+    <AssemblyName>Last</AssemblyName>
+    <Nullable>enable</Nullable>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/last</PathMap>
+  </PropertyGroup>
+</Project>
