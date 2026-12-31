@@ -59,3 +59,22 @@
 **Was echten Kranen Struktur gibt, 💬 Vorschlag:** Blechstöße und Schweißnähte an den Kästen, Versteifungen und Luken, Treppenturm oder Aufzug am Bein, Podeste, Kabelbahnen, Schaltschränke, Scheinwerferreihen, große Krannummer und Traglastschild, dazu ausgeblichener Lack, Rostfahnen und Schmutz an den Fahrwerken. Das meiste ist Oberfläche und kostet kaum Dreiecke.
 
 **Farben je Terminal (Leon, vorgemerkt):** Farben von Radladern, Zugmaschinen und anderen Fahrzeugen anpassen, zentral in den Einstellungen des Terminals, damit jedes Terminal eigene Farben hat. 💬 Dazu: eine Hauptfarbe und eine Zweitfarbe je Terminal, neue Fahrzeuge übernehmen sie von selbst, ein einzelnes Gerät darf abweichen. Fahrzeuge der Kunden behalten ihre. Die Modelle können das schon, die Grundfarbe ist einstellbar.
+
+## 6. Leons Urteil zur zweiten Runde (2026-12-31)
+
+**„Ich bin sehr zufrieden. […] Das ist schon mal ein Stand, mit dem können wir definitiv weiterarbeiten.“** Das Aussehen aus Auftrag L ist damit die **Grundlage fürs Spiel**. Feinschliff kommt später, wenn Leon wieder am PC ist.
+
+| Leons Wunsch | Stand (Claude, nachgesehen) |
+|---|---|
+| Teils wirkt es noch flach | offen, siehe Vorschlag unten |
+| Das Wasser ist zu ruhig. Es soll verschiedene Zustände geben, von ruhig bis deutlich wellig, vielleicht je nach Lage des Hafens | Das Wasser hat heute eine feste Wellenstärke. Vorgemerkt |
+| Am Mobilkran bleiben die Stützen beim Farbwechsel gelb | Farbe steht fest im Modell (`Mobilkran.cs`, `Stuetze`). Nächste Modellrunde: Träger in Terminalfarbe, Warnstreifen bleiben gelb |
+| Verschiedene Oberflächen für Terminals und einzelne Bereiche, frei aufziehbar: Asphalt, Betonplatten und mehr | Vorgemerkt. Passt zur Liste der Materialien im [KONZEPT.md](KONZEPT.md) |
+| Leistung mitdenken: 40.000 bis 50.000 Container und mehr sichtbar, hunderte bis über 1.000 Fahrzeuge, viele Animationen | siehe unten |
+| Einmal einen ganzen Hafen in diesem Aussehen sehen | siehe unten |
+
+**💬 Leistung.** Der technische Test zeichnete große Mengen problemlos, aber mit einfachen Modellen. Die Szene aus L ist aufwendig beleuchtet und zeigt 3.987 Container. Beides zusammen ist nie gemessen. **Deshalb vor weiteren Details ein Belastungstest:** ganzer Hafen im Aussehen aus L mit 50.000 und 100.000 Containern, 1.000 und 2.000 fahrenden Fahrzeugen, bewegten Kranen, Tag und Nacht. Ergebnis ist eine Grenze je Modell und je Licht. Das Bild vom Gesamthafen entsteht dabei von selbst.
+
+**💬 Gegen das Flache.** Nachbearbeitung läuft schon: Schatten in Ecken, indirektes Licht, Leuchten heller Lampen, Farbabstimmung. Mehr davon bringt wenig. Es fehlt eher Abwechslung: leicht verschiedene Farbe und Alterung je Container, Pfützen, mehr Relief auf dem Boden, Wolkenschatten, Dunst in der Ferne und Bewegung.
+
+**💬 Wasser.** Drei bis fünf Stufen, die Wind und Lage bestimmen. Flusshafen und Becken ruhig, offene Küste rauer, Wellenbrecher beruhigen das Wasser dahinter. Damit bekommt der Wellenbrecher aus dem Baumenü einen sichtbaren Nutzen.
