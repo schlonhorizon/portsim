@@ -433,7 +433,8 @@ public partial class Skript : Node
                     case "rechts": Maus(MouseButton.Right, true); Maus(MouseButton.Right, false); break;
                     case "taste":
                         var taste = Enum.Parse<Key>(w[2], true);
-                        Input.ParseInputEvent(new InputEventKey { Device = Geraet, Keycode = taste, PhysicalKeycode = taste, Pressed = true });
+                        // Ein Buchstabe trägt auch sein Zeichen, damit er in einem Textfeld ankommt
+                        Input.ParseInputEvent(new InputEventKey { Device = Geraet, Keycode = taste, PhysicalKeycode = taste, Pressed = true, Unicode = taste is >= Key.A and <= Key.Z ? (long)taste + 32 : 0 });
                         Input.ParseInputEvent(new InputEventKey { Device = Geraet, Keycode = taste, PhysicalKeycode = taste, Pressed = false });
                         break;
                     default: throw new ArgumentException("echt maus|klick|rechts|taste|knopf");

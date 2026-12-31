@@ -8,7 +8,7 @@ fahre 1000 700 1
 druecke Der Anfang sitzt auf der Landstraße.
 fahre 1043 771 2
 unten Shift Umschalt ist gedrückt: Die Hilfen sind aus, die Linie folgt genau der Maus.
-druecke Die Straße ist gebaut, im krummen Winkel.
+druecke Die Straße ist gebaut, in 58,8 Grad zur Landstraße statt in 60.
 oben Shift Umschalt ist losgelassen.
 rechts Die Kette ist beendet.
 ende

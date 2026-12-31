@@ -78,6 +78,8 @@ public partial class Oberflaeche : CanvasLayer
         knopf.AddThemeStyleboxOverride("normal", Kasten(new Color(0.16f, 0.19f, 0.22f, 0.95f), 12));
         knopf.AddThemeStyleboxOverride("hover", Kasten(new Color(0.24f, 0.29f, 0.34f, 0.98f), 12));
         knopf.AddThemeStyleboxOverride("pressed", Kasten(new Color(0.16f, 0.42f, 0.66f, 1f), 12));
+        // Ein Schalter, der an ist, bleibt auch unter der Maus blau: Sonst sieht man nach dem Klick nicht, dass er wirkt
+        knopf.AddThemeStyleboxOverride("hover_pressed", Kasten(new Color(0.22f, 0.50f, 0.76f, 1f), 12));
         knopf.AddThemeStyleboxOverride("disabled", Kasten(new Color(0.12f, 0.13f, 0.15f, 0.7f), 12));
         knopf.Pressed += druck;
         return knopf;
@@ -217,8 +219,12 @@ public partial class Oberflaeche : CanvasLayer
         _symbolRahmen.Position = platz;
     }
 
-    private static void Klein(Button knopf, bool an) =>
+    private static void Klein(Button knopf, bool an)
+    {
         knopf.AddThemeStyleboxOverride("normal", Kasten(an ? new Color(0.16f, 0.42f, 0.66f, 1f) : new Color(0.16f, 0.19f, 0.22f, 0.95f), 8));
+        // Auch unter der Maus bleibt blau, was an ist: Sonst sieht man nach dem Klick nicht, dass der Schalter wirkt
+        knopf.AddThemeStyleboxOverride("hover", Kasten(an ? new Color(0.22f, 0.50f, 0.76f, 1f) : new Color(0.24f, 0.29f, 0.34f, 0.98f), 8));
+    }
 
     private static readonly Color[] Massfarbe = [Hell, new(0.55f, 1f, 0.65f), new(1f, 0.80f, 0.35f), new(0.70f, 0.88f, 1f)];
     private static readonly Color[] Massgrund = [new(0.07f, 0.09f, 0.11f, 0.88f), new(0.05f, 0.22f, 0.10f, 0.92f), new(0.26f, 0.17f, 0.03f, 0.92f), new(0.06f, 0.13f, 0.22f, 0.88f)];
@@ -254,8 +260,11 @@ public partial class Oberflaeche : CanvasLayer
         }
     }
 
-    private static void Markiere(Button knopf, bool an) =>
+    private static void Markiere(Button knopf, bool an)
+    {
         knopf.AddThemeStyleboxOverride("normal", Kasten(an ? new Color(0.16f, 0.42f, 0.66f, 1f) : new Color(0.16f, 0.19f, 0.22f, 0.95f), 12));
+        knopf.AddThemeStyleboxOverride("hover", Kasten(an ? new Color(0.22f, 0.50f, 0.76f, 1f) : new Color(0.24f, 0.29f, 0.34f, 0.98f), 12));
+    }
 
     public void Baue(Haupt haupt)
     {
@@ -441,14 +450,16 @@ public partial class Oberflaeche : CanvasLayer
             "  Lager, Halde: zwei Klicks für die Vorderkante in beliebigem Winkel, ein Klick für die Tiefe.\n" +
             "  Parkplatz: C wechselt Parkstreifen, Abstellfläche, Großer Parkplatz, Einfahrt. Tab wechselt, wer dort steht.\n" +
             "  Parkstreifen: Klick an einer Straße, Klick am Ende. Abstellfläche: Ecken klicken wie beim Terminal.\n" +
-            "  Straßen rasten an den Einfahrten von Lagern und großen Parkplätzen ein. Beim Straßenbau sind sie hell markiert.\n" +
+            "  Eine gerade Straße lässt sich der Länge nach durch die Gasse eines Containerlagers ziehen, am Zeiger steht dann „durch die Gasse“.\n" +
+            "  An den Einfahrten großer Parkplätze rasten Straßen ein.\n" +
             "  Krane: Der Kreis ist der ganze Platz zum Drehen. Grün ist frei, gelb heißt: Ein anderer Kran steht darin.\n" +
-            "  Verschieben: Klick nimmt auf, Klick setzt ab. Komma und Punkt drehen eine Fläche.\n" +
+            "  Verschieben: Klick nimmt auf, Klick setzt ab. Ein Straßenende rastet dabei ein wie beim Ziehen. Komma und Punkt drehen eine Fläche.\n" +
             "  Ein Lager an der hinteren oder rechten Kante gefasst wird größer oder kleiner, was steht, bleibt stehen.\n" +
             "  Abreißen: Rot ist genau das, was nach dem Klick fehlt. Entf reißt das gewählte ab.\n" +
             "  Eine Kreuzung geht mit allen Straßenstücken, die an ihr enden.\n\n" +
             "Sonst\n" +
-            "  Strg+Z zurück, Strg+Y wiederholen     G Raster     L Tageszeit     B Beispielcontainer     F11 Vollbild     F1 diese Hilfe", 15);
+            "  Strg+Z zurück, Strg+Y wiederholen     G Raster     L Tageszeit     B Beispielcontainer     F11 Vollbild     F1 diese Hilfe\n" +
+            "  F9 Fehler merken: hebt Bild, Bauzustand und die letzten Befehle auf, mit einem Satz von dir", 15);
         _hilfe = Feld(text, new Color(0.05f, 0.07f, 0.09f, 0.94f));
         _hilfe.Visible = false;
         _wurzel.AddChild(_hilfe);

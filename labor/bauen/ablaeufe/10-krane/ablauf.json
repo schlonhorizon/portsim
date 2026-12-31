@@ -1,0 +1,19 @@
+{
+  "kurz": "10-krane",
+  "titel": "Zwei Krane am Kai, mit Platz zum Drehen",
+  "absicht": "Am geraden Kai sollen zwei Mobilkrane stehen, die sich beim Schwenken nicht ins Gehege kommen.",
+  "klicks": 2,
+  "tasten": 1,
+  "dauer": 3.4,
+  "bilder": [
+    {"datei": "01.jpg", "art": "taste", "text": "Der Mobilkran liegt in der Hand.", "meldung": "", "zeiger": "", "klicks": 0, "tasten": 1, "zeit": 0.5},
+    {"datei": "02.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "Abschnitt 1b, 100 m gerade Kante", "klicks": 0, "tasten": 1, "zeit": 1.3},
+    {"datei": "03.jpg", "art": "klick", "text": "Der erste Kran steht.", "meldung": "Mobilkran 1 gebaut: Abschnitt 1b, 100 m gerade Kante", "zeiger": "", "klicks": 1, "tasten": 1, "zeit": 1.6},
+    {"datei": "04.jpg", "art": "weg", "text": "", "meldung": "Mobilkran 1 gebaut: Abschnitt 1b, 100 m gerade Kante", "zeiger": "Abschnitt 1b, 100 m gerade Kante / !  Mobilkran 1 im Drehkreis", "klicks": 1, "tasten": 1, "zeit": 2.3},
+    {"datei": "05.jpg", "art": "ziel", "text": "", "meldung": "Mobilkran 1 gebaut: Abschnitt 1b, 100 m gerade Kante", "zeiger": "Abschnitt 1b, 100 m gerade Kante / !  Mobilkran 1 im Drehkreis", "klicks": 1, "tasten": 1, "zeit": 2.3},
+    {"datei": "06.jpg", "art": "hinweis", "text": "Hier stünde der zweite Kran im Drehkreis des ersten: Der Kreis ist gelb.", "meldung": "Mobilkran 1 gebaut: Abschnitt 1b, 100 m gerade Kante", "zeiger": "Abschnitt 1b, 100 m gerade Kante / !  Mobilkran 1 im Drehkreis", "klicks": 1, "tasten": 1, "zeit": 2.3},
+    {"datei": "07.jpg", "art": "weg", "text": "", "meldung": "Mobilkran 1 gebaut: Abschnitt 1b, 100 m gerade Kante", "zeiger": "Abschnitt 1b, 100 m gerade Kante / !  Mobilkran 1 im Drehkreis", "klicks": 1, "tasten": 1, "zeit": 3.1},
+    {"datei": "08.jpg", "art": "ziel", "text": "", "meldung": "Mobilkran 1 gebaut: Abschnitt 1b, 100 m gerade Kante", "zeiger": "Abschnitt 1b, 100 m gerade Kante", "klicks": 1, "tasten": 1, "zeit": 3.1},
+    {"datei": "09.jpg", "art": "klick", "text": "Der zweite Kran steht, sein Kreis war grün.", "meldung": "Mobilkran 2 gebaut: Abschnitt 1b, 100 m gerade Kante", "zeiger": "", "klicks": 2, "tasten": 1, "zeit": 3.4}
+  ]
+}

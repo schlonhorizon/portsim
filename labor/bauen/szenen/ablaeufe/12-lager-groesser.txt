@@ -13,5 +13,5 @@ tippe V Das Werkzeug „Verschieben“ liegt in der Hand.
 fahre 912 466.5 1
 druecke Die hintere Kante hängt an der Maus.
 fahre 913 428 2
-druecke Das Lager ist tiefer geworden.
+druecke Das Lager ist tiefer geworden: 3 Blöcke statt 2, 180 Plätze statt 100.
 ende

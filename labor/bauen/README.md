@@ -1,7 +1,8 @@
 # Baulabor
 
-Versuch zu den Aufträgen A und K aus `docs/NACHT.md`: Bauen, das sich gut anfühlt. Keine Schiffe, keine Fahrzeuge, kein Geld, kein Betrieb.
-Auftrag K (zweite Runde) behebt Leons Mängel aus `docs/BAUEN.md`, Abschnitt 9. Was dabei herauskam, steht in `ERGEBNIS.md`. Maßgeblich fürs Bauen ist `docs/BAUEN.md`.
+Versuch zu den Aufträgen A, K und O aus `docs/NACHT.md`: Bauen, das sich gut anfühlt. Keine Schiffe, keine Fahrzeuge, kein Geld, kein Betrieb.
+Auftrag K (zweite Runde) behebt Leons Mängel aus `docs/BAUEN.md`, Abschnitt 9. Auftrag O (dritte Runde) folgt Abschnitt 10: Straßen ziehen wie in einem Städtebauspiel, Einrasten mit Hilfslinien, Ruhe auf dem Bildschirm, Lager und Straße als Einheit, die Taste „Fehler merken“.
+Was dabei herauskam, steht in `ERGEBNIS.md`. Maßgeblich fürs Bauen ist `docs/BAUEN.md`.
 
 ## Starten
 
@@ -21,33 +22,43 @@ Vor dem Bauen läuft die Prüfung. Findet sie eine Abweichung, wird nichts gebau
 | 1 bis 9 | Werkzeug: Auswahl, Straße, Kaimauer, Terminal, Containerlager, Halde, Parken, Mobilkran, Greiferkran |
 | V, X | Verschieben, Abreißen |
 | Linksklick | setzen |
-| Rechtsklick, Esc | einen Schritt zurück, zuletzt zur Auswahl |
+| Rechtsklick, Esc | nimmt den letzten gesetzten Klick zurück, zuletzt legt er das Werkzeug weg |
 | Eingabe | Kaimauer oder Terminalfläche abschließen |
 | Tab | Straße: Art wechseln. Kaimauer: Landseite wechseln. Parken: Zweck wechseln (Zugmaschinen, wartende Lkw, Autos) |
-| C | Straße: Gerade, Bogen, Freie Kurve. Parken: Parkstreifen, Abstellfläche, großer Parkplatz, Einfahrt |
+| C | Straße: Gerade, Bogen (Anfang, Richtungspunkt, Ende), Freie Kurve (jeder Klick baut weiter). Parken: Parkstreifen, Abstellfläche, großer Parkplatz, Einfahrt |
+| P | Pipette: übernimmt die Art der Straße unter dem Zeiger |
 | Komma, Punkt | getragene Fläche um 15 Grad drehen, mit Umschalt um 1 Grad |
-| Umschalt halten | ohne Einrasten bauen |
+| Umschalt halten | alle Hilfen aus: Die Linie folgt genau der Maus |
 | Entf | das gewählte Bauwerk abreißen |
 | Strg+Z, Strg+Y | Rückgängig, Wiederholen |
 | W A S D, Q E, R F, Mausrad | Kamera schieben, drehen, neigen, nah und fern |
 | T, G, L, B | von oben, Raster, Tageszeit, Beispielcontainer |
 | F1, F11 | Hilfe, Vollbild |
+| F9 | Fehler merken: Bild, Bauzustand, die letzten 200 Befehle und ein Satz von dir |
 
 Was blau erscheint, steht nach dem Klick genau so da. Gelb heißt: Es wird gebaut, aber dem Bauwerk fehlt etwas, und es zeigt, was. Rot heißt: Es geht körperlich nicht, der Grund steht am Zeiger. Beim Abreißen ist rot, was nach dem Klick fehlt, bei Straßen genau der Belag.
 
+Beim Straßenbau stehen Winkel, Länge und Halbmesser am Boden. Die Linie rastet auf 90, 45 und 15 Grad ein, auf Verlängerungen, Fluchten und Rasterpunkte alle 10 m. Am Zeiger steht in einem Wort, woran sie gerade einrastet. Die Leiste „Hilfen“ schaltet jede Hilfe einzeln, „Parallel“ legt eine Hilfslinie im festen Abstand neben die nächste Straße.
+Einem Bauwerk, dem etwas fehlt, hängt ein kleines gelbes Symbol an. Der Satz dazu erscheint beim Draufzeigen, „Hinweise“ oben springt von einem zum nächsten.
 Parken hat eine zweite Leiste: die Art (Parkstreifen an einer Straße entlang, Abstellfläche mit beliebigen Ecken, großer Parkplatz, Einfahrt) und der Zweck. Der Zweck steht am Boden und lässt sich in der Tafel des gewählten Platzes ändern.
-Eine Straße, die auf eine Einfahrt zeigt (Ende einer Lagergasse, Einfahrt eines großen Parkplatzes), rastet dort ein.
-Am Kran zeigt der dicke Kreis den Wendekreis (grün frei, gelb bei Überschneidung), der dünne die Reichweite.
+Eine gerade Straße lässt sich der Länge nach durch die Gasse eines Containerlagers ziehen: Die Straße läuft als Ganzes durch, das Lager sitzt daran. An der Einfahrt eines großen Parkplatzes rastet eine Straße ein.
+Am Kran zeigt ein Kreis den ganzen Platz zum Drehen, so groß wie die Reichweite: grün frei, gelb, wenn ein anderer Kran darin steht.
+
+## Fehler merken
+
+F9 oder der Knopf oben rechts hält das Bild fest und fragt nach einem Satz. Eingabe speichert, Esc bricht ab. Im Ordner `fehler` neben dem Programm (auf dem Mac in `Dokumente/Baulabor-Fehler`) entsteht je Fehler ein Ordner mit `bild.png`, `zustand.txt` (alle ausgeführten Befehle), `befehle.txt` (die letzten 200, auch abgelehnte, mit Grund), `stand.txt` und `satz.txt`.
+Doppelklick auf `laden.cmd` (Mac: `laden.command`) lädt genau diesen Stand, ebenso `Baulabor.exe -- --fehler=<Ordner>`. Das Labor meldet dann, ob der Stand genau der gemerkte ist.
 
 ## Aufbau
 
 | Ordner | Inhalt |
 |---|---|
 | `kern/` | Der Bauzustand. Reines C# ohne Godot, rechnet in ganzen Millimetern, ändert sich nur über Befehle. Jeder Befehl wird erst geplant (`Bau.Plane`), dann ausgeführt (`Bau.Gib`). Die Vorschau zeigt den Plan, deshalb ist sie das Ergebnis. Rückgängig legt den Zustand davor wieder hin |
-| `pruefung/` | Prüfungen ohne Bild: `nebenbei` (zufällige Eingriffe, nichts Unberührtes darf sich ändern), `flaechen` (Abriss-Vorschau gegen das Ergebnis, Fläche für Fläche, über 3.000 zufällige Netze), `formen` (unmögliche und Grenzfälle), `szenen` (Leons vier Szenen nachgerechnet, Lager beim Größerziehen, Küste neben zufälligen Mauern) |
+| `pruefung/` | Prüfungen ohne Bild: `nebenbei` (zufällige Eingriffe, nichts Unberührtes darf sich ändern), `flaechen` (Abriss-Vorschau gegen das Ergebnis, Fläche für Fläche, über 3.000 zufällige Netze), `formen` (unmögliche und Grenzfälle), `szenen` (Leons vier Szenen nachgerechnet, Lager beim Größerziehen, Küste neben zufälligen Mauern), `gasse` (600 Lager, je eine Straße durch die Gasse), `leuchten` (12.000 zufällige Straßenzüge: Was beim Zeigen als Anschluss leuchtet, ist nach dem Klick verbunden, und nichts sonst) |
 | `godot/` | Bild und Bedienung in Godot 4.8 mit C#. Liest den Kern und schickt ihm Befehle |
 | `szenen/` | Skripte, die das Labor bedienen und Bilder ablegen. `hafen.txt` ist der Beispielhafen, den die meisten Szenen laden |
 | `bilder/` | Die Bilder für die Abnahme, dazu `LIES-MICH.md` und `differenzen.txt` |
+| `ablaeufe/`, `ablaeufe.html` | Zwölf Abläufe als Bildfolge, aufgenommen mit echten Mausbewegungen, und die Seite, die sie abspielt (Doppelklick). Dazu die Urteile zweier fremder Agenten. Die Skripte dazu liegen in `szenen/ablaeufe/`, `ablaeufe.ps1` nimmt sie neu auf |
 
 Aus `spiel/` übernommen sind Kamera, Wasser, Himmel und Licht. Befehle und Rückgängig folgen demselben Gedanken, sind aber neu geschrieben. Planer, Flächen, Gelände und die Bauwerkzeuge des Spiels sind nicht übernommen.
 
@@ -106,7 +117,7 @@ Wo `docs/BAUEN.md` nichts sagt, habe ich gewählt, was ihm am nächsten kommt. D
 - „Bogen“ führt die vorige Straße in ihrer Richtung weiter, „Freie Kurve“ hat einen Leitpunkt (drei Klicks).
 - Straßen, die am Anschluss fast aufeinanderliegen oder längs auf einer anderen liegen, ohne anzuschließen, werden abgelehnt.
 - Eine Kreuzung ist ein eigenes Ding: die Fläche, an der drei oder mehr Stücke enden. Man kann sie anklicken. Reißt man sie ab, gehen alle Stücke mit, die an ihr enden. Die Vorschau zeigt das in Rot.
-- Eine Straße, die an beiden Enden offen ist, wird gebaut und trägt das Schild „Kein Anschluss“. Die Vorschau ist dann gelb.
+- Eine Straße, die an beiden Enden offen ist, wird gebaut und trägt den Hinweis „Kein Anschluss“ (seit der dritten Runde als Symbol, die Vorschau bleibt blau).
 - Die Art einer Straße ändert man in der Tafel der gewählten Straße. Steht die Maus auf einem der Knöpfe, zeigt die Straße blau, wie sie nach dem Klick aussieht.
 - Reißt man ein Stück ab, das an einer Kreuzung endet, ist die Kreuzung hell markiert, und am Zeiger steht, ob sie kleiner wird oder entfällt.
 - Angeschlossen wird, wenn der Zeiger auf der Fahrbahn steht oder höchstens 12 Bildpunkte daneben, nie mehr als 4 m. Der Befehl trägt den Ort, der Kern schließt nach der Lage an.
@@ -128,21 +139,33 @@ Wo `docs/BAUEN.md` nichts sagt, habe ich gewählt, was ihm am nächsten kommt. D
 - *Küste.* Neben einem Becken wird nur Grund abgegraben, der schon unter Wasser liegt, ab 4 m Tiefe ganz. Strand und Land bleiben stehen. Wo sie höher stehen als die Sohle, hält eine Wand am Beckenrand den Boden. Die Steinschüttung der Auffüllung liegt auf dem Grund und wird vom Becken nicht mehr angeschnitten.
 - Randlinien, die bei eng liegenden Kreuzungen mitten im Belag lägen, entfallen.
 
+**Dritte Runde (Auftrag O)**
+- *Einrasten.* Ein Kern für alles (`kern/Einrasten.cs`), Rang Knoten vor Einfahrt vor Straße vor frei. Winkel in drei Stufen: 90 Grad fängt 8 Grad weit, 45 Grad 6, 15 Grad 4. Rasterpunkte alle 10 m auf der Linie. Auf einer Zielstraße rutscht der Endpunkt für den glatten Winkel höchstens 6 m. Ein freier Fangpunkt, der unbemerkt andocken würde, wird verworfen. Die Winkel aus der ersten Runde (2 und 3 Grad, höchstens 3 m) gelten damit nicht mehr.
+- *Rechtsklick* nimmt nur gesetzte Klicks zurück. Gebautes nimmt Strg+Z zurück. Nach einem Anschluss am Ende hört die Kette auf.
+- *Bogen.* Anfang, Richtungspunkt, Ende. Am Boden steht der Innenwinkel der beiden Schenkel, „gleiche Schenkel“ rastet auf den Kreisbogen ein.
+- *Parallel.* Eine Hilfslinie im gewählten Abstand neben der nächsten Straße, kein eigenes Werkzeug. Am Kai liegen Hilfslinien in 10-m-Schritten hinter der Kante.
+- *Ruhe.* Symbole statt Schilder, ab 36 Bildpunkten Abstand zusammengefasst. Die Meldung oben zeigt nur die erste Zeile und geht nach 2,5 s. Nach einem Klick wird nichts rot, bis die Maus sich rührt. Beim Ziehen einer Straße ohne Anschluss ist die Vorschau blau und der Ring am Ende leer, der Hinweis hängt erst am gebauten Stück.
+- *Lager und Straße.* Eine gerade Straße darf der Länge nach durch die Gasse eines Containerlagers laufen (1,5 m Toleranz). Die Achse der Gasse fängt 6 m weit. Eigenen Boden hat das Lager nur unter den Stellplätzen, es hat weder Rahmen noch Pfosten noch Pfeile. Die Länge rastet auf ganze Plätze, die Tiefe auf Reihenstufen.
+- *Straßenende verschieben.* Das Ende einer geraden Straße rastet beim Verschieben ein wie beim Ziehen, gemessen von ihrem anderen Ende.
+- *Krane.* Der Kreis ist die Reichweite. Gelb wird er, wenn die Mitte eines anderen Krans näher liegt als Reichweite plus halbe Kranbreite. Ein Schild gibt es dafür nicht mehr.
+- *Kreuzungen.* In spitzen Ecken schrumpft die Ausrundung: unter 80 Grad stetig, bei 30 Grad auf ein Fünftel. Hinter der Haltelinie läuft die Mittellinie bis an die Fahrbahn der anderen Straße weiter. Der Übergang vor einer Einfahrt ist 8 m lang plus 5 m je Meter Breitenunterschied, nur gezeichnet.
+- *Fehler merken.* Der Bauzustand wird als Folge der ausgeführten Befehle gespeichert, nicht als Abbild. Nach dem Laden vergleicht das Labor eine Prüfzahl über alles, was steht.
+- *Abläufe.* Die Dauer je Ablauf ist gerechnet, nicht gemessen: 0,5 s Zielen je Mausweg plus 1 s je 1000 Bildpunkte, 0,25 s je Klick, 0,5 s je Taste.
+
 **Aus R21 und R22 übernommen**
 - Fahrbahn 4,5 m, 7 m und 14 m mit Rand, kleinster Halbmesser 15 m, bei vier Spuren 25 m (R22, 8.3).
 - Kreuzungen: Arme sortieren, Ränder schneiden, kürzen, Ecken ausrunden. Zwei Arme ohne Knick bilden keine Kreuzung (R22, 6.4). Radien und Haltelinien: siehe zweite Runde.
 - Einrasten in Bildpunkten mit Obergrenze in Metern, fester Rang Knoten vor Ecke vor Straße vor Winkel, Loslassen erst beim Anderthalbfachen (R21, 5 und R22, W6).
-- Winkelhilfe in Schritten von 15 Grad, nur innerhalb von 2 Grad bei Straßen und 3 Grad sonst, und nur, wenn das Ende höchstens 3 m wandert (R22, W18 und W19).
-- Rechter Winkel beim Anschluss nur auf derselben Straße und höchstens 3 m weiter (R22, W9).
+- Winkelhilfe in Schritten von 15 Grad (R22, W18 und W19) und rechter Winkel beim Anschluss auf derselben Straße (R22, W9). Die Fenster sind seit der dritten Runde weiter, siehe dort.
 - Drei Zustände eines Straßenendes: angeschlossen (leuchtender Punkt, Partner hervorgehoben), offen (leerer Ring), unmöglich (rot).
 - Drei Stufen der Vorschau: frei, mit Hinweis, unmöglich (R21, Regel 6).
-- Lager: festes Muster ab der ersten Kante, drei Reihen je Gassenseite, wächst nur nach hinten. Unter der Mindestgröße abgelehnt mit dem fehlenden Maß. Einfahrtpfeil, wo eine Gasse den Umriss erreicht (R21, 4).
+- Lager: festes Muster ab der ersten Kante, drei Reihen je Gassenseite, wächst nur nach hinten. Unter der Mindestgröße abgelehnt mit dem fehlenden Maß. (Bis zur zweiten Runde:) Einfahrtpfeil, wo eine Gasse den Umriss erreicht (R21, 4).
 - Abnahme mit vier Bildern je Szene, Differenzbildern, Nullprobe und zwei absichtlich falschen Szenen (R21, 13).
 
 **Bewusst nicht übernommen**
 - R21, Regel 11 „Abreißen geht immer“: Ich lehne ab, wenn danach etwas im Wasser oder auf schiefem Boden stünde.
 - R22, W10: Der Befehl trägt keine Kennung des Ziels, sondern den Ort.
-- Freie Kurve mit vier Klicks, Reihen um 90 Grad drehen, Einrasten auf Parallelen (R22, W15), Hinweise bei spitzen Winkeln (R22, W14): Was fast aufeinanderliegt, lehne ich ab.
+- Freie Kurve mit vier Klicks, Reihen um 90 Grad drehen, Hinweise bei spitzen Winkeln (R22, W14): Was fast aufeinanderliegt, lehne ich ab. Einrasten auf Parallelen (R22, W15) gibt es seit der dritten Runde.
 - R21 schätzt für Mauerecken höchstens 30 Grad, ich lasse 90 Grad zu.
 
 ## Herkunft

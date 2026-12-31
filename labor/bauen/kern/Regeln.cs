@@ -108,7 +108,8 @@ public static partial class Regeln
                 if (o is Stellflaeche fo && !Inhalt.Teile(fo).Rahmen.Trifft(ra)) continue;
                 var bTeile = Inhalt.Koerper(z, o);
                 if (Zahl.Ueberlappung(a, bTeile, out P mitte) <= 250_000) continue;
-                l.Nein(w is Stueck ? $"Die Straße führt hier durch {Artikel(z, o.Id, true)}. Führ sie daran vorbei oder reiß erst ab, was im Weg ist." : $"Hier steht schon {Artikel(z, o.Id)}. Bau daneben oder reiß erst ab, was im Weg ist.", mitte, o.Id);
+                l.Nein(w is Stueck && o is Rechteck { Art: Rechteckart.Containerlager } ? $"Die Straße führt hier durch {Artikel(z, o.Id, true)}. Zieh sie gerade und der Länge nach ganz durch eine Gasse, oder führ sie daran vorbei."
+                    : w is Stueck ? $"Die Straße führt hier durch {Artikel(z, o.Id, true)}. Führ sie daran vorbei oder reiß erst ab, was im Weg ist." : $"Hier steht schon {Artikel(z, o.Id)}. Bau daneben oder reiß erst ab, was im Weg ist.", mitte, o.Id);
                 return false;
             }
         }

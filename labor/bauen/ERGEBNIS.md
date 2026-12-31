@@ -1,34 +1,49 @@
-# Baulabor, Auftrag O: Zwischenstand vom 2026-12-31
+# Baulabor, Auftrag O: Ergebnis vom 2026-12-31
 
-Der Auftrag ist **nicht fertig**. Die Arbeit brach ab, weil das Nutzungslimit des Agenten erreicht war. Teil 1 bis 7 sind gebaut und gesichert, die Abnahme fehlt.
+Teil 1 bis 7 sind gebaut, geprüft und abgenommen. Teil 8 ist nicht gebaut.
 
 ## Mängel und Offenes, zuerst
 
-- **Abnahme fehlt ganz:** keine zwölf Abläufe als Bildfolge, keine `ablaeufe.html`, kein Urteil fremder Agenten. Auch `vier-strassen` hat noch kein Fremder beurteilt.
-- **Die startbare Windows-Fassung im Ordner `labor-bauen` ist alt** (Stand Teil 1 und 2). Neu bauen: `powershell -ExecutionPolicy Bypass -File labor/bauen/bauen.ps1 -Ziel <Ordner>`.
-- **Die Mac-Fassung ist alt** (Stand Beginn von Teil 1 und 2, einmal über GitHub Actions gebaut und gestartet). Auf einem echten Mac ist sie nicht geprüft. „Fehler merken“ ist auf dem Mac ungeprüft.
-- **Der Ordner `bilder/`, `README.md` und `bilder/LIES-MICH.md` zeigen noch den Stand von Auftrag K.**
-- `vier-strassen`: Die Keile sind kleiner und haben eine Mittellinie, eine Sperrfläche gibt es nicht. Zwischen der senkrechten Straße und der Schrägen bleibt Belag ohne Linie. Die Schräge wird in der Szene ohne Winkelhilfe gezogen, mit 45-Grad-Einrasten lehnt die Regel gegen Überlagern sie ab.
-- „Fehler merken“: Solange die Frage nach dem Satz offen ist, baut ein Klick daneben weiter. Geprüft ist das Speichern und Laden per Skript, nicht die Frage mit echter Tastatur.
-- Der weiche Übergang vor einer Einfahrt ist nur gezeichnet und nicht gegen Bebauung geschützt.
-- Nicht gebaut: Teil 8 ganz (Reach-Stacker- und Portalhubwagen-Lager, Belag aus der Look-Probe, Einsinken), Typ ändern durch Darüberziehen, Reihen um 90 Grad drehen, geteilte Gasse.
+- **Mac-Fassung auf keinem echten Mac geprüft.** Sie ist über GitHub Actions gebaut und dort einmal gestartet. Sie ist nicht signiert, macOS fragt beim ersten Öffnen nach. „Fehler merken“ ist auf dem Mac ungeprüft.
+- **`vier-strassen` besteht nur mit Vorbehalt.** Beide fremden Agenten lassen den Stand durchgehen (Störung 1 von 3, vorher 2). In den zwei spitzen Zusammenläufen enden die Mittellinien frei, eine Sperrfläche gibt es nicht. Die Szene zieht die Schräge ohne Winkelhilfe: Mit Einrasten auf 45 Grad lehnt die Regel gegen Überlagern sie ab.
+- **Ablauf 3 (freie Kurve) fiel zuerst bei beiden Agenten durch:** Die Gradzahl stand ohne Bezug da. Jetzt zeigt die Kurve beide Richtungen und einen Winkelbogen mit „Drehung“. Zwei neue Agenten ließen ihn bestehen, mit Vorbehalten.
+- **Die Bildfolgen im Repo sind neuer als die beurteilten:** Befunde sind danach behoben und neu aufgenommen. Was sich je Ablauf änderte, steht auf der Seite. Die letzte Fassung von Ablauf 3 hat kein Fremder gesehen.
+- **Kritik der Agenten, nicht behoben:** „Kaimauer 1“ wird genannt, aber nicht hervorgehoben. Zwei gleiche 90-Grad-Schilder messen Verschiedenes. Die Vorschau von Kran und Containern sieht aus wie gebaut. Schilder können einander und die Leiste verdecken. Der Parkstreifen zeigt vor dem ersten Klick seine Seite nicht.
+- Die Dauer je Ablauf ist gerechnet, nicht gemessen. Der Übergang vor einer Einfahrt ist nur gezeichnet und nicht gegen Bebauung geschützt.
+- **Nicht gebaut:** Teil 8 ganz (Lager für Reach-Stacker und Portalhubwagen, Belag aus der Look-Probe, Einsinken), Art ändern durch Darüberziehen, Reihen um 90 Grad drehen, geteilte Gasse.
 
 ## Was geht
 
-1. Straßen ziehen: Gerade, Bogen, freie Kurve, Rechtsklick nimmt einen Klick zurück, parallel, Punkte verschieben, Pipette.
-2. Einrasten auf 90, 45 und 15 Grad mit Winkelbogen, Länge, Halbmesser, Hilfslinien und Rasterpunkten. Umschalt setzt aus.
-3. Ruhe: Symbole statt Sätze, der Satz beim Draufzeigen, oben „N Hinweise“ zum Durchspringen.
-4. Lager und Straße als Einheit: Die Straße läuft durch die Gasse, eigener Boden nur unter den Stellplätzen, auch am Parkplatz. Das Lager rastet parallel ein und zeigt Reihen und Plätze als Zahl.
-5. Krane: Kreis ist die ganze Reichweite, grün frei, gelb mit Kran darin, ohne Schild.
-6. Kreuzungen: kleinere Ausrundung in spitzen Ecken, Einfahrten ohne Knick.
-7. „Fehler merken“ (F9 oder Knopf oben): legt im Ordner `fehler` neben dem Programm Bild, Bauzustand, die letzten 200 Befehle und den Satz ab. Doppelklick auf `laden.cmd` im Ordner lädt genau diesen Stand, oder `Baulabor.exe -- --fehler=<Ordner>`.
+1. **Straßen ziehen:** Gerade, Bogen, freie Kurve. Rechtsklick nimmt einen Klick zurück. Punkte verschieben, Pipette (P).
+2. **Einrasten:** 90, 45 und 15 Grad mit Winkelbogen, Länge, Halbmesser, Hilfslinien, Rasterpunkten. Am Zeiger steht in einem Wort, woran.
+3. **Ruhe:** Symbole statt Sätze, der Satz beim Draufzeigen. Nach einem Klick bleibt die Vorschau still, bis die Maus sich rührt.
+4. **Lager und Straße:** Die Straße läuft durch die Gasse, das Lager sitzt daran.
+5. **Krane:** Ein Kreis, so groß wie die Reichweite. Grün frei, gelb mit Kran darin.
+6. **Kreuzungen:** kleinere Ausrundung in spitzen Ecken, Mittellinie bis an die Fahrbahn.
+7. **Fehler merken** (F9 oder Knopf): Bild, Bauzustand, die letzten 200 Befehle und ein Satz im Ordner `fehler` neben dem Programm. Doppelklick auf `laden.cmd` darin lädt genau diesen Stand.
 
-Prüfungen (`Pruefung.dll alles`) nach Teil 7: nebenbei, flaechen, formen, szenen, gasse, leuchten (12000 Züge), alle mit 0 Abweichungen.
+## Abnahme
+
+- Prüfungen aus K und O (`Pruefung.dll alles`): 12.000 Eingriffe, 3.000 Netze, 600 Lagergassen, je 0 Abweichungen. „Leuchten gleich Verbinden“: 12.000 Züge, dazu zweimal 20.000 mit anderen Startwerten, 0 Abweichungen. Vergleichsbilder nach Rückgängig: 0 Bildpunkte, außer in der absichtlich falschen Gegenprobe `lager-ost`.
+- **Zwölf Abläufe** mit echten Mausbewegungen: `ablaeufe.html` (Doppelklick) spielt sie ab, mit Klicks und Dauer. Zusammen 39 Klicks, 18 Tastendrücke, gerechnet gut 52 Sekunden.
+- **Zwei fremde Agenten** ohne Code sagten vor jedem der 34 Linksklicks an, was passiert, in welchem Winkel und woran es anschließt. Was gebaut wird und woran, traf bei beiden jedes Mal zu. 11 von 12 Abläufen bestanden sofort, Ablauf 3 nach der Änderung. Berichte: `ablaeufe/urteil-1.md` bis `urteil-4.md`.
+- Die Abläufe zeigten Schwächen, die jetzt behoben sind: Rechtwinklig auf eine Straße rastet so weit ein wie auf freiem Feld, die Gasse fängt 6 m weit, ein Straßenende rastet beim Verschieben ein.
+
+## Eigene Ideen und wie man sie abschaltet
+
+Leiste „Hilfen“ beim Straßenwerkzeug, je ein Schalter: **Winkel**, **Linien** (Verlängerung, Senkrechte), **Kanten** (Kai in 10-m-Schritten, Lager), **Flucht**, **Punkte** (alle 10 m), **Parallel** (Hilfslinie im festen Abstand, mit − und +). Umschalt setzt alle aus, auch beim Verschieben eines Straßenendes. Pipette und „Fehler merken“ wirken nur auf Tastendruck.
+Nicht abschaltbar: Symbole statt Schilder, die Ruhe nach dem Klick, die Meldung oben nur 2,5 Sekunden.
 
 ## Selbst entschieden
 
-Winkelfenster 8, 6 und 4 Grad. Rasterschritt 10 m. Einfahrten fangen auf ganzer Breite. Rechtsklick nimmt nur gesetzte Klicks zurück, Gebautes nimmt Strg+Z zurück. Symbole gruppieren unter 36 Bildpunkten Abstand. Die Meldung oben zeigt nur die erste Zeile, 2,5 s. Im Krankreis zählt der Abstand der Mitten. Lager ohne Rahmen, Pfosten und Pfeile. Straße durch die Gasse nur bei geraden Straßen und Containerlagern, 1,5 m Toleranz. Lagerlänge rastet auf ganze Plätze. Ausrundung schrumpft unter 80 Grad. Fehlerordner auf dem Mac: `Dokumente/Baulabor-Fehler`.
+Winkelfenster 8, 6 und 4 Grad. Auf einer Zielstraße rutscht der Punkt höchstens 6 m. Rechtsklick nimmt nur gesetzte Klicks zurück, Gebautes nimmt Strg+Z. Beim Ziehen ohne Anschluss ist die Vorschau blau, das Symbol hängt erst am gebauten Stück. Straße durch die Gasse nur gerade und nur im Containerlager. Im Krankreis zählt der Abstand der Mitten. Der Bauzustand wird als Befehlsfolge gemerkt. Die ganze Liste: `README.md`, „Dritte Runde“.
 
-## Mac-Fassung laden
+## Starten
 
-GitHub, Repo, „Actions“, „Baulabor für macOS bauen“, neuester grüner Lauf, unter „Artifacts“ `Baulabor-mac.zip` laden und entpacken. `Baulabor.app` nach „Programme“ ziehen, doppelklicken, die Meldung schließen, dann in den Systemeinstellungen unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.
+**Windows:** Im Ordner `labor-bauen` neben den Klonen Doppelklick auf `Baulabor.exe`. Neu bauen: `powershell -ExecutionPolicy Bypass -File labor\bauen\bauen.ps1 -Ziel <Ordner>`.
+
+**Mac (Apple-Chip):**
+1. Auf GitHub im Repo oben auf „Actions“, links „Baulabor für macOS bauen“, den neuesten Lauf mit grünem Haken öffnen.
+2. Unten bei „Artifacts“ `Baulabor-mac.zip` anklicken (dafür bei GitHub angemeldet sein). Die Datei landet in „Downloads“.
+3. Doppelklick entpackt den Ordner `Baulabor-mac`. Daraus `Baulabor.app` in „Programme“ ziehen und doppelklicken. macOS meldet, die App sei nicht geprüft: „Fertig“ wählen.
+4. Systemeinstellungen, „Datenschutz & Sicherheit“, nach unten zu „Baulabor wurde blockiert“, „Dennoch öffnen“, bestätigen. Ab dann startet sie normal.

@@ -242,12 +242,12 @@ public partial class Werkzeug
 
     /// <summary>Hilfslinien, Rasterpunkte, Winkel und Längen des aktuellen Zuges.</summary>
     /// <summary>Die Hilfslinien des letzten Fangs: kräftig die, an der der Zeiger einrastet, die übrigen blass.</summary>
-    private void ZeichneHilfslinien(Fang fang, float mass)
+    private void ZeichneHilfslinien(Fang fang, float mass, bool ohneWinkel = false)
     {
         float weiter = 10_000 * Mathf.Max(1, mass);
         foreach (var h in fang.Linien)
         {
-            if (h.Von == h.Nach) continue;
+            if (h.Von == h.Nach || (ohneWinkel && h.Art is "Winkel")) continue;
             // Eine Hilfslinie läuft über den Punkt hinaus, damit sie als Linie zu lesen ist
             Vector2 r = (D(h.Nach) - D(h.Von)).Normalized();
             P bis = h.Art is "Winkel" ? h.Nach : Mm(D(h.Nach) + r * weiter);
@@ -353,7 +353,8 @@ public partial class Werkzeug
     private void ZeichneStrassenhilfen(float mass)
     {
         if (_fangJetzt is not { } fang) return;
-        ZeichneHilfslinien(fang, mass);
+        // Bei der freien Kurve stehen die beiden Richtungen da. Die Sehne, an der der Winkel einrastet, wäre nur eine Linie mehr
+        ZeichneHilfslinien(fang, mass, Form == Strassenform.Kurve && _tangente != null);
         if (_punkte.Count == 0) return;
 
         // Die aktive Linie: vom letzten festen Punkt zum Zeiger. Darauf liegen die Rasterpunkte
@@ -376,8 +377,21 @@ public partial class Werkzeug
             Strich(N("mass"), [_punkte[0], _punkte[1]], 0.10f * Mathf.Max(1, mass));
             if (_punkte[1] != _ziel) Strich(N("mass"), [_punkte[1], _ziel], 0.10f * Mathf.Max(1, mass));
         }
+        // Bei der freien Kurve: die bisherige Richtung, die neue am Ende, und am Schnittpunkt der beiden, um wie viel die Straße dreht
+        if (Form == Strassenform.Kurve && _tangente is { } bisher && _strassenform is { Gerade: false } kurve && (_plan == null || _plan.Geht))
+        {
+            P leit = kurve.Mitte;
+            Vector2 neu = (D(_ziel) - D(leit)).Normalized();
+            double dreht = Mathf.RadToDeg(Mathf.Abs(bisher.AngleTo(neu)));
+            if (fang.Winkel is { } gefangen && Math.Abs(gefangen.Grad - dreht) < 0.3) dreht = gefangen.Grad;
+            float duenn = 0.10f * Mathf.Max(1, mass);
+            Strich(N("mass"), [kurve.Von, leit], duenn);
+            Strich(N("mass"), [leit, _ziel], duenn);
+            Strich(N("blass"), [leit, Mm(D(leit) + bisher * Mathf.Clamp(7f * mass, 5f, 60f) * 1300)], 0.09f * Mathf.Max(1, mass));
+            Winkelbild(leit, bisher, neu, dreht, mass, " Drehung");
+        }
         // Der Winkel zur Bezugsrichtung. Steht an derselben Stelle schon der Winkel einer Kreuzung, dann nur der
-        if (fang.Winkel is { } w && geradeLinie && !_kreuzungen.Any(k => k.Bis(w.Scheitel) < 3_000))
+        if (fang.Winkel is { } w && geradeLinie && !_nachKlick && !_kreuzungen.Any(k => k.Bis(w.Scheitel) < 3_000))
         {
             Vector2 a = new((float)w.BezugX, (float)w.BezugY), b = new((float)w.NachX, (float)w.NachY);
             // Der Winkel steht auf der Seite, auf der er kleiner ist
@@ -400,7 +414,6 @@ public partial class Werkzeug
             {
                 double halb = Halbmesser(form);
                 text += $" · R {halb:0} m";
-                if (Form == Strassenform.Kurve && fang.Winkel is { } bogen) text += " · " + Gradzahl(bogen.Grad, out _);
             }
             Masse.Add(new Bodenmass(Am(mitte + quer), text, 3));
         }

@@ -1,0 +1,20 @@
+{
+  "kurz": "04-parallel",
+  "titel": "Parallele Straße im festen Abstand",
+  "absicht": "Südlich der Landstraße soll eine zweite Straße genau parallel laufen, 40 m daneben.",
+  "klicks": 4,
+  "tasten": 1,
+  "dauer": 5.2,
+  "bilder": [
+    {"datei": "01.jpg", "art": "taste", "text": "Das Straßenwerkzeug liegt in der Hand.", "meldung": "", "zeiger": "", "klicks": 0, "tasten": 1, "zeit": 0.5},
+    {"datei": "02.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "", "klicks": 0, "tasten": 1, "zeit": 1.4},
+    {"datei": "03.jpg", "art": "klick", "text": "Die Hilfe „Parallel“ ist an: 40 m neben jeder geraden Straße liegt eine Hilfslinie.", "meldung": "", "zeiger": "", "klicks": 1, "tasten": 1, "zeit": 1.7},
+    {"datei": "04.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "parallel, 40 m Abstand", "klicks": 1, "tasten": 1, "zeit": 2.5},
+    {"datei": "05.jpg", "art": "klick", "text": "Der Anfang sitzt auf der Parallele.", "meldung": "", "zeiger": "", "klicks": 2, "tasten": 1, "zeit": 2.7},
+    {"datei": "06.jpg", "art": "weg", "text": "", "meldung": "", "zeiger": "parallel, 40 m Abstand", "klicks": 2, "tasten": 1, "zeit": 4.7},
+    {"datei": "07.jpg", "art": "weg", "text": "", "meldung": "", "zeiger": "parallel, 40 m Abstand", "klicks": 2, "tasten": 1, "zeit": 4.7},
+    {"datei": "08.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "parallel, 40 m Abstand", "klicks": 2, "tasten": 1, "zeit": 4.7},
+    {"datei": "09.jpg", "art": "klick", "text": "Die Straße ist gebaut, 40 m neben der Landstraße und parallel zu ihr.", "meldung": "Straße gebaut: 198 m", "zeiger": "schließt hier an", "klicks": 3, "tasten": 1, "zeit": 5.0},
+    {"datei": "10.jpg", "art": "rechts", "text": "Die Kette ist beendet.", "meldung": "Straße gebaut: 198 m", "zeiger": "schließt hier an", "klicks": 4, "tasten": 1, "zeit": 5.2}
+  ]
+}

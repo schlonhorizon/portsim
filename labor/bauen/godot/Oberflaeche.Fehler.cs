@@ -39,6 +39,8 @@ public partial class Oberflaeche
         // Solange die Frage offen ist, fängt eine Fläche über dem ganzen Bild jeden Klick ab: Daneben wird nichts gebaut
         _fehlerSperre = new ColorRect { Color = new Color(0, 0, 0, 0.35f), MouseFilter = Control.MouseFilterEnum.Stop, Visible = false };
         _fehlerSperre.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        // Ein Klick daneben nimmt dem Feld sonst die Eingabe: Danach tippt man ins Leere
+        _fehlerSperre.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true }) { _fehlerSatz.GrabFocus(); _fehlerSatz.Edit(); } };
         _wurzel.AddChild(_fehlerSperre);
         _fehlerRahmen = Feld(spalte);
         _fehlerRahmen.Visible = false;
@@ -76,10 +78,10 @@ public partial class Oberflaeche
 
     public override void _Input(InputEvent e)
     {
-        // Esc schließt die Frage, statt das Werkzeug wegzulegen
-        if (_fehlerRahmen is { Visible: true } && e is InputEventKey { Pressed: true, Keycode: Key.Escape })
+        // Esc schließt die Frage, statt das Werkzeug wegzulegen. Eingabe merkt, auch wenn das Feld gerade nicht schreibt
+        if (_fehlerRahmen is { Visible: true } && e is InputEventKey { Pressed: true, Keycode: Key.Escape or Key.Enter or Key.KpEnter } taste)
         {
-            SchliesseFehler(false);
+            SchliesseFehler(taste.Keycode != Key.Escape);
             GetViewport().SetInputAsHandled();
         }
     }

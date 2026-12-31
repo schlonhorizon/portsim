@@ -526,7 +526,7 @@ public static class Einrasten
                     // Verlängerung: nur dort, wo die Straße nicht ohnehin weitergeht
                     bool gehtWeiter = an.Any(o => o.Id != s.Id && new Vek(Inhalt.Weg(o, k.Id).X, Inhalt.Weg(o, k.Id).Y).Eins.Mal(hinein) < -0.985);
                     if (!gehtWeiter) Dazu(Vek.Aus(k.Ort), hinein * -1, "Verlängerung", "in Verlängerung");
-                    if (an.Count != 2) Dazu(Vek.Aus(k.Ort), hinein.Links, "Senkrechte", an.Count >= 3 ? "senkrecht an der Kreuzung" : "senkrecht am Straßenende");
+                    if (an.Count != 2) Dazu(Vek.Aus(k.Ort), hinein.Links, "Senkrechte", an.Count >= 3 ? "senkrecht an der Kreuzung" : "auf Höhe des Straßenendes");
                 }
             }
 

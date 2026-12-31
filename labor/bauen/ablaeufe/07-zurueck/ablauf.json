@@ -1,0 +1,24 @@
+{
+  "kurz": "07-zurueck",
+  "titel": "Verklickt: Rechtsklick nimmt einen Klick zurück",
+  "absicht": "Von der Landstraße soll ein Viertelkreis erst nach Süden und dann nach Westen führen. Der Richtungspunkt wird zuerst falsch gesetzt.",
+  "klicks": 5,
+  "tasten": 2,
+  "dauer": 5.5,
+  "bilder": [
+    {"datei": "01.jpg", "art": "taste", "text": "Das Straßenwerkzeug liegt in der Hand.", "meldung": "", "zeiger": "", "klicks": 0, "tasten": 1, "zeit": 0.5},
+    {"datei": "02.jpg", "art": "taste", "text": "Die Form ist jetzt „Bogen“.", "meldung": "", "zeiger": "", "klicks": 0, "tasten": 2, "zeit": 1.0},
+    {"datei": "03.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "schließt hier an", "klicks": 0, "tasten": 2, "zeit": 1.8},
+    {"datei": "04.jpg", "art": "klick", "text": "Der Anfang sitzt auf der Landstraße.", "meldung": "", "zeiger": "", "klicks": 1, "tasten": 2, "zeit": 2.1},
+    {"datei": "05.jpg", "art": "weg", "text": "", "meldung": "", "zeiger": "", "klicks": 1, "tasten": 2, "zeit": 3.0},
+    {"datei": "06.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "", "klicks": 1, "tasten": 2, "zeit": 3.0},
+    {"datei": "07.jpg", "art": "klick", "text": "Der Richtungspunkt ist gesetzt, aber schief.", "meldung": "", "zeiger": "", "klicks": 2, "tasten": 2, "zeit": 3.2},
+    {"datei": "08.jpg", "art": "rechts", "text": "Der Richtungspunkt ist wieder weg, der Anfang steht noch.", "meldung": "", "zeiger": "", "klicks": 3, "tasten": 2, "zeit": 3.5},
+    {"datei": "09.jpg", "art": "weg", "text": "", "meldung": "", "zeiger": "", "klicks": 3, "tasten": 2, "zeit": 4.2},
+    {"datei": "10.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "", "klicks": 3, "tasten": 2, "zeit": 4.2},
+    {"datei": "11.jpg", "art": "klick", "text": "Der Richtungspunkt liegt jetzt genau senkrecht unter dem Anfang.", "meldung": "", "zeiger": "", "klicks": 4, "tasten": 2, "zeit": 4.4},
+    {"datei": "12.jpg", "art": "weg", "text": "", "meldung": "", "zeiger": "Die Kurve ist hier enger als 15 m, hat nur 14,8 m Halbmesser. Zieh den Bogen weiter.", "klicks": 4, "tasten": 2, "zeit": 5.3},
+    {"datei": "13.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "", "klicks": 4, "tasten": 2, "zeit": 5.3},
+    {"datei": "14.jpg", "art": "klick", "text": "Der Bogen ist gebaut.", "meldung": "Straße gebaut: 81,8 m, 1 Anschluss", "zeiger": "", "klicks": 5, "tasten": 2, "zeit": 5.5}
+  ]
+}

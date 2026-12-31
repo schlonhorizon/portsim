@@ -933,7 +933,8 @@ public partial class Werkzeug : Node3D
                         if (Strassenende(z, k) is { } fern)
                         {
                             _endeVon = fern.Ort;
-                            _ziel = Frage(new Fangfrage { Von = fern.Ort, Bezuege = fern.Bezuege, Ziele = false, OhneKnoten = k.Id }).Ort;
+                            // Gleich nach dem Aufnehmen liegt das Ende, wo es lag: Erst die Maus bewegt es
+                            _ziel = _nachKlick ? k.Ort : Frage(new Fangfrage { Von = fern.Ort, Bezuege = fern.Bezuege, Ziele = false, OhneKnoten = k.Id }).Ort;
                         }
                         else _ziel = Raste(_roh, null, null, false, false);
                         Anleitung = z.AnKnoten(k.Id).Count >= 3 ? "Klick setzt die Kreuzung. Die Straßen daran folgen." : "Klick setzt das Straßenende. Die Straße folgt.";
@@ -1054,6 +1055,9 @@ public partial class Werkzeug : Node3D
         if (zeigt) Stelle(versuch, ref versuchBreite, ref versuchZu);
         else { Anleitung = ""; _befehl = null; }
         if (zeigt && _nachKlick && _befehl != null && !Bau.Plane(_befehl).Geht) { _befehl = null; versuch.Clear(); }
+        // Gleich nach einem Klick auf der Straße steht die Maus noch auf dem gesetzten Punkt: Ein Stummel von zwei Metern mit Winkel und Länge sagt nichts
+        // Beim Bogen bleibt nach dem Richtungspunkt der erste Schenkel stehen
+        if (_nachKlick && Art == Werkzeugart.Strasse && _punkte.Count > 0 && !(Form == Strassenform.Bogen && _punkte.Count == 2)) { _befehl = null; versuch.Clear(); _fangJetzt = null; _strassenform = null; }
 
         // Die Maus steht auf einem Knopf „Einbahn“, „Zwei Spuren“ oder „Vier Spuren“: Die Straße zeigt, was der Klick aus ihr macht
         bool typSchau = false;
@@ -1239,6 +1243,8 @@ public partial class Werkzeug : Node3D
             {
                 ZeichneStrassenhilfen(mass);
                 if (Zeigertext.Length == 0 && _fangJetzt?.Wort is { Length: > 0 } wort) Zeigertext = wort;
+                // Umschalt gehalten: Es steht da, warum nichts mehr einrastet
+                if (Zeigertext.Length == 0 && _punkte.Count > 0 && Input.IsKeyPressed(Key.Shift)) Zeigertext = "frei, ohne Einrasten";
             }
             if (Art == Werkzeugart.Verschieben && _endeVon is { } endeVon && _fangJetzt is { } endfang)
             {

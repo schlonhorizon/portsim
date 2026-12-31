@@ -150,13 +150,14 @@ public static partial class Regeln
         z2 = z2.MitKurve();
         var neue = new List<int>();
         bool durch = false;
+        long inGasse = 0;
         for (int i = 0; i + 1 < folge.Count; i++)
         {
             int ka = knoten[i], kb = knoten[i + 1], ta = folge[i].T, tb = folge[i + 1].T;
             if (ka == kb || tb - ta < 16) continue;
             P pa = z2.Knoten[ka].Ort, pb = z2.Knoten[kb].Ort;
             if (pa.Bis(pb) < 300) continue;
-            if (InGasse(pa, pb)) { durch = true; continue; }
+            if (InGasse(pa, pb)) { durch = true; inGasse += pa.Bis(pb); continue; }
             Stueck st;
             if (pa.Bis(form.Bei(ta)) <= 50 && pb.Bis(form.Bei(tb)) <= 50) st = new Stueck(z2.NaechsteId, ka, kb, typ, kurve, form, ta, tb);
             else
@@ -193,7 +194,8 @@ public static partial class Regeln
         // Jede Stelle zählt einmal, auch wenn sie Knoten und Einfahrt zugleich ist
         for (int i = l.Anschluesse.Count - 1; i > 0; i--)
             if (l.Anschluesse.Take(i).Any(o => o.Bis(l.Anschluesse[i]) <= Inhalt.Torfang)) l.Anschluesse.RemoveAt(i);
-        l.Hinweis = $"{Inhalt.Meter(laenge)} m" + (durch ? ", durch die Gasse" : "") + (l.Anschluesse.Count == 1 ? ", 1 Anschluss" : l.Anschluesse.Count > 1 ? $", {l.Anschluesse.Count} Anschlüsse" : "");
+        // Die Länge ist die der ganzen gezogenen Straße, wie sie in der Vorschau stand. Was davon die Gasse des Lagers ist, steht dabei
+        l.Hinweis = $"{Inhalt.Meter(laenge + inGasse)} m" + (durch ? $", davon {Inhalt.Meter(inGasse)} m durch die Gasse" : "") + (l.Anschluesse.Count == 1 ? ", 1 Anschluss" : l.Anschluesse.Count > 1 ? $", {l.Anschluesse.Count} Anschlüsse" : "");
         var fehlt = neue.SelectMany(id => Maengel(l.Karte, z2, id)).Distinct().ToList();
         if (fehlt.Count > 0) l.Hinweis += "\nWird gebaut, aber: " + string.Join(" ", fehlt);
         return z2;

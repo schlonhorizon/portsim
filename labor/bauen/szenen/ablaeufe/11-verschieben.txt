@@ -12,10 +12,10 @@ werkzeug auswahl
 zeiger weg
 kamera 900 598 210 0 64
 ablauf 11-verschieben Ein Straßenende verschieben
-absicht Die Stichstraße endet schief. Ihr Ende soll so verschoben werden, dass sie gerade nach Norden läuft.
+absicht Die Stichstraße steht schief. Ihr Ende soll so verschoben werden, dass sie genau rechtwinklig von der Straße im Terminal abgeht, und dabei etwas länger werden.
 tippe V Das Werkzeug „Verschieben“ liegt in der Hand.
 fahre 906.5 639 1
 druecke Das Straßenende hängt an der Maus.
 fahre 901.5 662 2
-druecke Das Ende ist abgesetzt. Die Straße läuft jetzt gerade.
+druecke Das Ende ist abgesetzt. Die Straße steht jetzt genau rechtwinklig auf der Straße im Terminal.
 ende

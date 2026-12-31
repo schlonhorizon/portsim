@@ -1,0 +1,28 @@
+{
+  "kurz": "03-s-kurve",
+  "titel": "S-Kurve am Kai entlang",
+  "absicht": "Eine Straße soll hinter der Kaimauer entlanglaufen und ihren Knick in zwei Schwüngen mitmachen.",
+  "klicks": 6,
+  "tasten": 3,
+  "dauer": 7.4,
+  "bilder": [
+    {"datei": "01.jpg", "art": "taste", "text": "Das Straßenwerkzeug liegt in der Hand.", "meldung": "", "zeiger": "", "klicks": 0, "tasten": 1, "zeit": 0.5},
+    {"datei": "02.jpg", "art": "taste", "text": "Bogen", "meldung": "", "zeiger": "", "klicks": 0, "tasten": 2, "zeit": 1.0},
+    {"datei": "03.jpg", "art": "taste", "text": "Die Form ist jetzt „Freie Kurve“: Jeder Klick baut ein Stück weiter.", "meldung": "", "zeiger": "", "klicks": 0, "tasten": 3, "zeit": 1.5},
+    {"datei": "04.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "", "klicks": 0, "tasten": 3, "zeit": 2.3},
+    {"datei": "05.jpg", "art": "klick", "text": "Der Anfang ist gesetzt.", "meldung": "", "zeiger": "", "klicks": 1, "tasten": 3, "zeit": 2.6},
+    {"datei": "06.jpg", "art": "weg", "text": "", "meldung": "", "zeiger": "", "klicks": 1, "tasten": 3, "zeit": 3.3},
+    {"datei": "07.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "", "klicks": 1, "tasten": 3, "zeit": 3.3},
+    {"datei": "08.jpg", "art": "klick", "text": "Das erste Stück ist gebaut, gerade nach Osten.", "meldung": "Straße gebaut: 60 m", "zeiger": "schließt hier an", "klicks": 2, "tasten": 3, "zeit": 3.6},
+    {"datei": "09.jpg", "art": "weg", "text": "", "meldung": "Straße gebaut: 60 m", "zeiger": "", "klicks": 2, "tasten": 3, "zeit": 4.5},
+    {"datei": "10.jpg", "art": "ziel", "text": "", "meldung": "Straße gebaut: 60 m", "zeiger": "", "klicks": 2, "tasten": 3, "zeit": 4.5},
+    {"datei": "11.jpg", "art": "klick", "text": "Das zweite Stück biegt nach rechts ab und läuft neben dem schrägen Kai.", "meldung": "Straße gebaut: 102,8 m, 1 Anschluss", "zeiger": "schließt hier an", "klicks": 3, "tasten": 3, "zeit": 4.7},
+    {"datei": "12.jpg", "art": "weg", "text": "", "meldung": "Straße gebaut: 102,8 m, 1 Anschluss", "zeiger": "", "klicks": 3, "tasten": 3, "zeit": 5.8},
+    {"datei": "13.jpg", "art": "ziel", "text": "", "meldung": "Straße gebaut: 102,8 m, 1 Anschluss", "zeiger": "40 m hinter Kaimauer 1", "klicks": 3, "tasten": 3, "zeit": 5.8},
+    {"datei": "14.jpg", "art": "klick", "text": "Das dritte Stück biegt zurück nach links.", "meldung": "Straße gebaut: 120,1 m, 1 Anschluss", "zeiger": "schließt hier an", "klicks": 4, "tasten": 3, "zeit": 6.0},
+    {"datei": "15.jpg", "art": "weg", "text": "", "meldung": "Straße gebaut: 120,1 m, 1 Anschluss", "zeiger": "", "klicks": 4, "tasten": 3, "zeit": 6.9},
+    {"datei": "16.jpg", "art": "ziel", "text": "", "meldung": "Straße gebaut: 120,1 m, 1 Anschluss", "zeiger": "", "klicks": 4, "tasten": 3, "zeit": 6.9},
+    {"datei": "17.jpg", "art": "klick", "text": "Das letzte Stück läuft neben dem geraden Kai aus.", "meldung": "Straße gebaut: 70,2 m, 1 Anschluss", "zeiger": "schließt hier an", "klicks": 5, "tasten": 3, "zeit": 7.1},
+    {"datei": "18.jpg", "art": "rechts", "text": "Die Kette ist beendet.", "meldung": "Straße gebaut: 70,2 m, 1 Anschluss", "zeiger": "schließt hier an", "klicks": 6, "tasten": 3, "zeit": 7.4}
+  ]
+}

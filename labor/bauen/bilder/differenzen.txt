@@ -1,60 +1,60 @@
 ﻿Szene abreissen
-Differenz abreissen-diff-ac: 175900 Bildpunkte, zwischen (595,394) und (1144,828)
+Differenz abreissen-diff-ac: 176638 Bildpunkte, zwischen (595,394) und (1080,828)
 Differenz abreissen-diff-ad: 0 Bildpunkte
 Szene abriss-einmuendung
 Differenz abriss-einmuendung-diff-ac: 11833 Bildpunkte, zwischen (757,380) und (842,700)
 Differenz abriss-einmuendung-diff-ad: 0 Bildpunkte
 Szene abriss-kreuzung
-Differenz abriss-kreuzung-diff-ac: 48483 Bildpunkte, zwischen (0,201) und (904,700)
+Differenz abriss-kreuzung-diff-ac: 48527 Bildpunkte, zwischen (0,201) und (904,700)
 Differenz abriss-kreuzung-diff-ad: 0 Bildpunkte
 Szene abriss-neben
-Differenz abriss-neben-diff-ac: 27134 Bildpunkte, zwischen (0,404) und (904,496)
+Differenz abriss-neben-diff-ac: 27179 Bildpunkte, zwischen (0,404) und (904,496)
 Differenz abriss-neben-diff-ad: 0 Bildpunkte
 Szene abriss-zwischen
-Differenz abriss-zwischen-diff-ac: 4705 Bildpunkte, zwischen (695,404) und (904,496)
+Differenz abriss-zwischen-diff-ac: 4806 Bildpunkte, zwischen (695,404) und (904,496)
 Differenz abriss-zwischen-diff-ad: 0 Bildpunkte
 Szene abriss-arm
 Differenz abriss-arm-diff-ac: 8796 Bildpunkte, zwischen (699,201) und (784,436)
 Differenz abriss-arm-diff-ad: 0 Bildpunkte
 Szene abstellflaeche
-Differenz abstellflaeche-diff-ac: 72905 Bildpunkte, zwischen (602,350) und (992,581)
+Differenz abstellflaeche-diff-ac: 72817 Bildpunkte, zwischen (602,350) und (992,581)
 Differenz abstellflaeche-diff-ad: 0 Bildpunkte
 Szene anschliessen
-Differenz anschliessen-diff-ac: 8288 Bildpunkte, zwischen (596,178) und (922,325)
+Differenz anschliessen-diff-ac: 1499 Bildpunkte, zwischen (787,205) und (813,325)
 Differenz anschliessen-diff-ad: 0 Bildpunkte
 Szene auswahl
-Differenz auswahl-diff-ac: 86560 Bildpunkte, zwischen (273,118) und (1243,828)
+Differenz auswahl-diff-ac: 85456 Bildpunkte, zwischen (273,118) und (1243,828)
 Differenz auswahl-diff-ad: 0 Bildpunkte
 Szene bogen
-Differenz bogen-diff-ac: 8838 Bildpunkte, zwischen (596,116) und (1358,218)
+Differenz bogen-diff-ac: 1703 Bildpunkte, zwischen (1243,117) und (1331,206)
 Differenz bogen-diff-ad: 0 Bildpunkte
 Szene bogen-kurve
-Differenz bogen-kurve-diff-ac: 10241 Bildpunkte, zwischen (596,57) und (922,218)
+Differenz bogen-kurve-diff-ac: 3840 Bildpunkte, zwischen (674,53) und (870,196)
 Differenz bogen-kurve-diff-ad: 0 Bildpunkte
 Szene daneben
-Differenz daneben-diff-ac: 7732 Bildpunkte, zwischen (385,217) und (711,297)
+Differenz daneben-diff-ac: 1052 Bildpunkte, zwischen (544,217) und (556,297)
 Differenz daneben-diff-ad: 0 Bildpunkte
 Szene eckradius
-Differenz eckradius-diff-ac: 30342 Bildpunkte, zwischen (531,306) und (1520,543)
+Differenz eckradius-diff-ac: 23427 Bildpunkte, zwischen (531,306) und (1080,510)
 Differenz eckradius-diff-ad: 0 Bildpunkte
 Szene einfahrt-lager-weg
-Differenz einfahrt-lager-weg-diff-ac: 170770 Bildpunkte, zwischen (389,302) und (1243,581)
+Differenz einfahrt-lager-weg-diff-ac: 160729 Bildpunkte, zwischen (566,304) und (1232,578)
 Differenz einfahrt-lager-weg-diff-ad: 0 Bildpunkte
 Szene einfahrt-strasse-weg
-Differenz einfahrt-strasse-weg-diff-ac: 4400 Bildpunkte, zwischen (489,304) und (636,349)
+Differenz einfahrt-strasse-weg-diff-ac: 4912 Bildpunkte, zwischen (489,304) und (636,350)
 Differenz einfahrt-strasse-weg-diff-ad: 0 Bildpunkte
 Szene einfahrt-umwidmen
-Differenz einfahrt-umwidmen-diff-ac: 55977 Bildpunkte, zwischen (566,261) und (1024,492)
+Differenz einfahrt-umwidmen-diff-ac: 40441 Bildpunkte, zwischen (566,287) und (1016,519)
 Differenz einfahrt-umwidmen-diff-ad: 0 Bildpunkte
 Szene einfahrt-besetzt
 Differenz einfahrt-besetzt-diff-ac: 0 Bildpunkte
 Szene halde-parkplatz
-Differenz halde-parkplatz-diff-ac: 25035 Bildpunkte, zwischen (688,477) und (1088,561)
+Differenz halde-parkplatz-diff-ac: 21630 Bildpunkte, zwischen (688,477) und (995,564)
 Differenz halde-parkplatz-diff-ad: 0 Bildpunkte
 Szene hilfslinie
 Differenz hilfslinie-diff-ac: 0 Bildpunkte
 Szene kai-ablehnung
-Differenz kai-ablehnung-diff-ac: 143119 Bildpunkte, zwischen (407,444) und (1136,754)
+Differenz kai-ablehnung-diff-ac: 143117 Bildpunkte, zwischen (407,444) und (1136,754)
 Differenz kai-ablehnung-diff-ad: 0 Bildpunkte
 Szene kai-abreissen
 Differenz kai-abreissen-diff-ac: 0 Bildpunkte
@@ -62,57 +62,57 @@ Szene kai-ecken
 Differenz kai-ecken-diff-ac: 172501 Bildpunkte, zwischen (407,393) und (1263,754)
 Differenz kai-ecken-diff-ad: 0 Bildpunkte
 Szene knoten
-Differenz knoten-diff-ac: 23086 Bildpunkte, zwischen (273,102) und (1243,299)
+Differenz knoten-diff-ac: 23067 Bildpunkte, zwischen (273,102) und (1243,299)
 Differenz knoten-diff-ad: 0 Bildpunkte
 Szene knoten-biegen
-Differenz knoten-biegen-diff-ac: 6764 Bildpunkte, zwischen (271,187) und (564,239)
+Differenz knoten-biegen-diff-ac: 6742 Bildpunkte, zwischen (271,187) und (564,239)
 Differenz knoten-biegen-diff-ad: 0 Bildpunkte
 Szene kran-ringe
-Differenz kran-ringe-diff-ac: 14538 Bildpunkte, zwischen (517,577) und (856,712)
+Differenz kran-ringe-diff-ac: 4680 Bildpunkte, zwischen (659,577) und (795,712)
 Differenz kran-ringe-diff-ad: 0 Bildpunkte
 Szene kreuzen
-Differenz kreuzen-diff-ac: 8957 Bildpunkte, zwischen (596,116) und (922,285)
+Differenz kreuzen-diff-ac: 2292 Bildpunkte, zwischen (601,120) und (703,286)
 Differenz kreuzen-diff-ad: 0 Bildpunkte
 Szene kueste-gerade
-Differenz kueste-gerade-diff-ac: 103782 Bildpunkte, zwischen (550,369) und (1001,671)
+Differenz kueste-gerade-diff-ac: 103779 Bildpunkte, zwischen (550,369) und (1001,671)
 Differenz kueste-gerade-diff-ad: 0 Bildpunkte
 Szene kueste-schraeg
-Differenz kueste-schraeg-diff-ac: 113491 Bildpunkte, zwischen (584,255) und (1060,648)
+Differenz kueste-schraeg-diff-ac: 113489 Bildpunkte, zwischen (584,255) und (1060,648)
 Differenz kueste-schraeg-diff-ad: 0 Bildpunkte
 Szene kueste-knick
-Differenz kueste-knick-diff-ac: 154461 Bildpunkte, zwischen (474,297) und (1127,697)
+Differenz kueste-knick-diff-ac: 154457 Bildpunkte, zwischen (474,297) und (1127,697)
 Differenz kueste-knick-diff-ad: 0 Bildpunkte
 Szene lagergasse
-Differenz lagergasse-diff-ac: 4400 Bildpunkte, zwischen (489,304) und (636,349)
+Differenz lagergasse-diff-ac: 4906 Bildpunkte, zwischen (489,304) und (636,350)
 Differenz lagergasse-diff-ad: 0 Bildpunkte
 Szene lagergasse-schraeg
-Differenz lagergasse-schraeg-diff-ac: 4447 Bildpunkte, zwischen (498,304) und (636,414)
+Differenz lagergasse-schraeg-diff-ac: 5074 Bildpunkte, zwischen (498,304) und (636,414)
 Differenz lagergasse-schraeg-diff-ad: 0 Bildpunkte
 Szene lager-klein
 Differenz lager-klein-diff-ac: 0 Bildpunkte
 Szene lager-laenger
-Differenz lager-laenger-diff-ac: 22184 Bildpunkte, zwischen (730,513) und (988,603)
+Differenz lager-laenger-diff-ac: 21304 Bildpunkte, zwischen (730,508) und (983,602)
 Differenz lager-laenger-diff-ad: 0 Bildpunkte
 Szene lager-ost
-Differenz lager-ost-diff-ac: 24816 Bildpunkte, zwischen (827,450) und (1029,575)
+Differenz lager-ost-diff-ac: 22873 Bildpunkte, zwischen (827,450) und (1029,566)
 Differenz lager-ost-diff-ad: 1373 Bildpunkte, zwischen (753,686) und (816,759)
 Szene lager-schraeg
-Differenz lager-schraeg-diff-ac: 17142 Bildpunkte, zwischen (457,220) und (663,392)
+Differenz lager-schraeg-diff-ac: 17026 Bildpunkte, zwischen (457,223) und (667,391)
 Differenz lager-schraeg-diff-ad: 0 Bildpunkte
 Szene leon1
-Differenz leon1-diff-ac: 10910 Bildpunkte, zwischen (429,279) und (755,524)
+Differenz leon1-diff-ac: 4443 Bildpunkte, zwischen (463,279) und (712,530)
 Differenz leon1-diff-ad: 0 Bildpunkte
 Szene leon2
-Differenz leon2-diff-ac: 29913 Bildpunkte, zwischen (730,443) und (988,561)
+Differenz leon2-diff-ac: 28767 Bildpunkte, zwischen (730,443) und (983,559)
 Differenz leon2-diff-ad: 0 Bildpunkte
 Szene leon3
 Differenz leon3-diff-ac: 747 Bildpunkte, zwischen (974,728) und (1025,801)
 Differenz leon3-diff-ad: 0 Bildpunkte
 Szene leon4
-Differenz leon4-diff-ac: 171576 Bildpunkte, zwischen (470,296) und (1147,736)
+Differenz leon4-diff-ac: 171575 Bildpunkte, zwischen (470,296) und (1147,736)
 Differenz leon4-diff-ad: 0 Bildpunkte
 Szene mitte
-Differenz mitte-diff-ac: 5541 Bildpunkte, zwischen (535,185) und (981,215)
+Differenz mitte-diff-ac: 5562 Bildpunkte, zwischen (535,185) und (981,215)
 Differenz mitte-diff-ad: 0 Bildpunkte
 Szene nullprobe
 Differenz nullprobe-diff-ac: 0 Bildpunkte
@@ -120,19 +120,19 @@ Szene empfindlich
 Differenz empfindlich-diff-ac: 682 Bildpunkte, zwischen (753,686) und (806,755)
 Differenz empfindlich-diff-ad: 0 Bildpunkte
 Szene ohne-anschluss
-Differenz ohne-anschluss-diff-ac: 58926 Bildpunkte, zwischen (495,276) und (1170,794)
+Differenz ohne-anschluss-diff-ac: 48336 Bildpunkte, zwischen (495,290) und (1087,794)
 Differenz ohne-anschluss-diff-ad: 0 Bildpunkte
 Szene parkplatz-gross
-Differenz parkplatz-gross-diff-ac: 95372 Bildpunkte, zwischen (574,330) und (1025,540)
+Differenz parkplatz-gross-diff-ac: 88884 Bildpunkte, zwischen (574,345) und (1027,540)
 Differenz parkplatz-gross-diff-ad: 0 Bildpunkte
 Szene parkplatz-einfahrt
-Differenz parkplatz-einfahrt-diff-ac: 8522 Bildpunkte, zwischen (639,345) und (961,482)
+Differenz parkplatz-einfahrt-diff-ac: 34 Bildpunkte, zwischen (783,482) und (816,482)
 Differenz parkplatz-einfahrt-diff-ad: 0 Bildpunkte
 Szene parkplatz-strasse
-Differenz parkplatz-strasse-diff-ac: 17403 Bildpunkte, zwischen (388,345) und (958,603)
+Differenz parkplatz-strasse-diff-ac: 2848 Bildpunkte, zwischen (766,482) und (833,570)
 Differenz parkplatz-strasse-diff-ad: 0 Bildpunkte
 Szene parkplatz-schraeg
-Differenz parkplatz-schraeg-diff-ac: 17947 Bildpunkte, zwischen (388,345) und (958,603)
+Differenz parkplatz-schraeg-diff-ac: 3328 Bildpunkte, zwischen (717,482) und (816,570)
 Differenz parkplatz-schraeg-diff-ad: 0 Bildpunkte
 Szene parkstreifen
 Differenz parkstreifen-diff-ac: 4904 Bildpunkte, zwischen (655,433) und (908,452)
@@ -141,30 +141,30 @@ Szene parkstreifen-lkw
 Differenz parkstreifen-lkw-diff-ac: 4043 Bildpunkte, zwischen (511,484) und (821,496)
 Differenz parkstreifen-lkw-diff-ad: 0 Bildpunkte
 Szene parkstreifen-bogen
-Differenz parkstreifen-bogen-diff-ac: 7089 Bildpunkte, zwischen (588,277) und (940,467)
+Differenz parkstreifen-bogen-diff-ac: 7501 Bildpunkte, zwischen (588,277) und (940,467)
 Differenz parkstreifen-bogen-diff-ad: 0 Bildpunkte
 Szene strasse-nord
-Differenz strasse-nord-diff-ac: 14180 Bildpunkte, zwischen (467,148) und (1049,755)
+Differenz strasse-nord-diff-ac: 8345 Bildpunkte, zwischen (467,164) und (1049,755)
 Differenz strasse-nord-diff-ad: 0 Bildpunkte
 Szene typ
-Differenz typ-diff-ac: 9383 Bildpunkte, zwischen (536,181) und (1243,219)
+Differenz typ-diff-ac: 9392 Bildpunkte, zwischen (536,181) und (1243,219)
 Differenz typ-diff-ad: 0 Bildpunkte
 Szene ueberbauen
 Differenz ueberbauen-diff-ac: 0 Bildpunkte
 Szene verschieben
-Differenz verschieben-diff-ac: 37589 Bildpunkte, zwischen (724,443) und (991,634)
+Differenz verschieben-diff-ac: 35759 Bildpunkte, zwischen (725,443) und (987,631)
 Differenz verschieben-diff-ad: 0 Bildpunkte
 Szene verschieben-kran
 Differenz verschieben-kran-diff-ac: 1548 Bildpunkte, zwischen (753,686) und (889,782)
 Differenz verschieben-kran-diff-ad: 0 Bildpunkte
 Szene vier-strassen
-Differenz vier-strassen-diff-ac: 57175 Bildpunkte, zwischen (579,201) und (1586,700)
+Differenz vier-strassen-diff-ac: 49697 Bildpunkte, zwischen (579,201) und (998,700)
 Differenz vier-strassen-diff-ad: 0 Bildpunkte
 Szene vorbei
-Differenz vorbei-diff-ac: 13860 Bildpunkte, zwischen (439,156) und (1104,196)
+Differenz vorbei-diff-ac: 8654 Bildpunkte, zwischen (439,172) und (1104,184)
 Differenz vorbei-diff-ad: 0 Bildpunkte
 Szene wasser
 Differenz wasser-diff-ac: 0 Bildpunkte
 Szene zehn
-Differenz zehn-diff-ac: 146092 Bildpunkte, zwischen (91,80) und (1436,781)
+Differenz zehn-diff-ac: 134436 Bildpunkte, zwischen (91,77) und (1396,781)
 Differenz zehn-diff-ad: 0 Bildpunkte

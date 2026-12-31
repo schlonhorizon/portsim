@@ -1,0 +1,17 @@
+{
+  "kurz": "11-verschieben",
+  "titel": "Ein Straßenende verschieben",
+  "absicht": "Die Stichstraße steht schief. Ihr Ende soll so verschoben werden, dass sie genau rechtwinklig von der Straße im Terminal abgeht, und dabei etwas länger werden.",
+  "klicks": 2,
+  "tasten": 1,
+  "dauer": 2.4,
+  "bilder": [
+    {"datei": "01.jpg", "art": "taste", "text": "Das Werkzeug „Verschieben“ liegt in der Hand.", "meldung": "", "zeiger": "", "klicks": 0, "tasten": 1, "zeit": 0.5},
+    {"datei": "02.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "Straßenende verschieben", "klicks": 0, "tasten": 1, "zeit": 1.3},
+    {"datei": "03.jpg", "art": "klick", "text": "Das Straßenende hängt an der Maus.", "meldung": "", "zeiger": "", "klicks": 1, "tasten": 1, "zeit": 1.6},
+    {"datei": "04.jpg", "art": "weg", "text": "", "meldung": "", "zeiger": "senkrecht an der Kreuzung", "klicks": 1, "tasten": 1, "zeit": 2.2},
+    {"datei": "05.jpg", "art": "weg", "text": "", "meldung": "", "zeiger": "senkrecht an der Kreuzung", "klicks": 1, "tasten": 1, "zeit": 2.2},
+    {"datei": "06.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "senkrecht an der Kreuzung", "klicks": 1, "tasten": 1, "zeit": 2.2},
+    {"datei": "07.jpg", "art": "klick", "text": "Das Ende ist abgesetzt. Die Straße steht jetzt genau rechtwinklig auf der Straße im Terminal.", "meldung": "Verschoben: 1 Straße folgt", "zeiger": "Straßenende verschieben", "klicks": 2, "tasten": 1, "zeit": 2.4}
+  ]
+}

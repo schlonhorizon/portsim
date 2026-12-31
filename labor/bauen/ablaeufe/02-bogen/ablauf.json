@@ -1,0 +1,21 @@
+{
+  "kurz": "02-bogen",
+  "titel": "90-Grad-Bogen am Ende der Landstraße",
+  "absicht": "Die Landstraße soll am westlichen Ende in einem Viertelkreis nach Norden abbiegen.",
+  "klicks": 3,
+  "tasten": 2,
+  "dauer": 4.5,
+  "bilder": [
+    {"datei": "01.jpg", "art": "taste", "text": "Das Straßenwerkzeug liegt in der Hand.", "meldung": "", "zeiger": "", "klicks": 0, "tasten": 1, "zeit": 0.5},
+    {"datei": "02.jpg", "art": "taste", "text": "Die Form ist jetzt „Bogen“: Anfang, Richtungspunkt, Ende.", "meldung": "", "zeiger": "", "klicks": 0, "tasten": 2, "zeit": 1.0},
+    {"datei": "03.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "schließt hier an", "klicks": 0, "tasten": 2, "zeit": 1.8},
+    {"datei": "04.jpg", "art": "klick", "text": "Der Anfang sitzt auf dem Ende der Landstraße.", "meldung": "", "zeiger": "", "klicks": 1, "tasten": 2, "zeit": 2.1},
+    {"datei": "05.jpg", "art": "weg", "text": "", "meldung": "", "zeiger": "in Verlängerung", "klicks": 1, "tasten": 2, "zeit": 3.1},
+    {"datei": "06.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "in Verlängerung", "klicks": 1, "tasten": 2, "zeit": 3.1},
+    {"datei": "07.jpg", "art": "klick", "text": "Der Richtungspunkt liegt in der Verlängerung der Landstraße.", "meldung": "", "zeiger": "", "klicks": 2, "tasten": 2, "zeit": 3.3},
+    {"datei": "08.jpg", "art": "weg", "text": "", "meldung": "", "zeiger": "Die Kurve ist hier enger als 15 m, hat nur 14,8 m Halbmesser. Zieh den Bogen weiter.", "klicks": 2, "tasten": 2, "zeit": 4.3},
+    {"datei": "09.jpg", "art": "weg", "text": "", "meldung": "", "zeiger": "", "klicks": 2, "tasten": 2, "zeit": 4.3},
+    {"datei": "10.jpg", "art": "ziel", "text": "", "meldung": "", "zeiger": "gleiche Schenkel", "klicks": 2, "tasten": 2, "zeit": 4.3},
+    {"datei": "11.jpg", "art": "klick", "text": "Der Bogen ist gebaut: ein Viertelkreis nach Norden.", "meldung": "Straße gebaut: 97,4 m, 1 Anschluss", "zeiger": "", "klicks": 3, "tasten": 2, "zeit": 4.5}
+  ]
+}

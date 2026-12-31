@@ -1,6 +1,6 @@
 # Ablauf 3: S-Kurve am Kai entlang
 lade hafen
-kamera 870 380 270 0 64
+kamera 870 372 285 0 70
 ablauf 03-s-kurve S-Kurve am Kai entlang
 absicht Eine Straße soll hinter der Kaimauer entlanglaufen und ihren Knick in zwei Schwüngen mitmachen.
 tippe Key2 Das Straßenwerkzeug liegt in der Hand.
@@ -14,7 +14,7 @@ fahre 850 372 1
 druecke Das zweite Stück biegt nach rechts ab und läuft neben dem schrägen Kai.
 fahre 960 340 1
 druecke Das dritte Stück biegt zurück nach links.
-fahre 1040 331 1
+fahre 1030 341 1
 druecke Das letzte Stück läuft neben dem geraden Kai aus.
 rechts Die Kette ist beendet.
 ende
