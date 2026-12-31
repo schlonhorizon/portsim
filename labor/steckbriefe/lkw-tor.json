@@ -1,0 +1,224 @@
+{
+  "id": "lkw-tor",
+  "art": "anlage",
+  "vorbild": "Cai Mep International Container Terminal – Container Gate (14 überdachte Lkw-Spuren + 2 Außenspuren, 3 Fahrzeugwaagen, Inspektions-Catwalk, JICA Detailed Design)",
+  "masse": {
+    "ueberdachte_gesamtflaeche_dd": {
+      "wert": 2734.42,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Table 9.2-1 S. 9-6 & Table 9.3-7 S. 9-16: D/D Total Floor Area 2,734.42 m²; Basic Design approx. 2,700 m²)"
+    },
+    "spuren_ueberdacht_gesamt": {
+      "wert": 14,
+      "einheit": "Spuren",
+      "art": "belegt",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Kap. 9.3.7 & Table 9.3-7 S. 9-16: '14 traffic lanes (9 lanes for incoming traffic and 5 lanes for outgoing traffic)')"
+    },
+    "spuren_einfahrt": {
+      "wert": 9,
+      "einheit": "Spuren",
+      "art": "belegt",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Kap. 9.3.7 S. 9-16: '9 lanes for incoming traffic')"
+    },
+    "spuren_ausfahrt": {
+      "wert": 5,
+      "einheit": "Spuren",
+      "art": "belegt",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Kap. 9.3.7 S. 9-16: '5 lanes for outgoing traffic')"
+    },
+    "sonderspuren_ohne_dach": {
+      "wert": 2,
+      "einheit": "Spuren",
+      "art": "belegt",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Kap. 9.3.7 S. 9-16: 'two extra lanes without either canopy or check rooms')"
+    },
+    "spuren_gesamt": {
+      "wert": 16,
+      "einheit": "Spuren",
+      "art": "abgeleitet",
+      "quelle": "14 überdachte Abfertigungsspuren + 2 nicht überdachte Außenspuren = 16 Lkw-Spuren gesamt aus https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Kap. 9.3.7 S. 9-16)"
+    },
+    "verkehrsinseln_anzahl": {
+      "wert": 15,
+      "einheit": "Inseln",
+      "art": "belegt",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Table 9.3-7 S. 9-16: '15 islands')"
+    },
+    "verkehrsinseln_flaeche": {
+      "wert": 1470,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Table 9.3-7 S. 9-16 nennt in Spalte 'approx. m²': Islands 1,470 m²; wegen 'approx.' als abgeleitet eingestuft)"
+    },
+    "fahrbahnflaeche_ueberdacht": {
+      "wert": 1350,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Table 9.3-7 S. 9-16 nennt in Spalte 'approx. m²': Lanes 1,350 m² für 14 Spuren; wegen 'approx.' als abgeleitet eingestuft)"
+    },
+    "abfertigungsraeume_anzahl": {
+      "wert": 14,
+      "einheit": "Kabinen",
+      "art": "belegt",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Kap. 9.3.7 & Table 9.3-7 S. 9-16: '14 Clerk rooms', je ca. 7 m², 1 Person pro Raum)"
+    },
+    "pruefkabinen_anzahl": {
+      "wert": 7,
+      "einheit": "Kabinen",
+      "art": "belegt",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Kap. 9.3.7 & Table 9.3-7 S. 9-16: '7 Checker booths', je ca. 6 m², 2 Personen pro Kabine)"
+    },
+    "personal_tor": {
+      "wert": 28,
+      "einheit": "Personen",
+      "art": "belegt",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Table 9.2-1 S. 9-6 & Table 9.3-7 S. 9-16: 28 Personen = 14 Clerks + 14 Checkers)"
+    },
+    "fahrzeugwaagen_anzahl": {
+      "wert": 3,
+      "einheit": "Waagen",
+      "art": "belegt",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Table 9.2-1 S. 9-6: '3 Weighbridges' sowie Kap. 9.3.7 S. 9-16: Waagen an den Einfahrtsspuren)"
+    },
+    "lichte_durchfahrtshoehe_catwalk": {
+      "wert": 5.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Kap. 9.3.7 S. 9-16: 'Cat Walk for checking the condition of top of containers is connected to the Operation Building. Its clearance from ground level is 5.5m.')"
+    },
+    "catwalk_flaeche_dach": {
+      "wert": 120,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Table 9.3-7 S. 9-16 nennt in Spalte 'approx. m²': Cat walk 120 m² under the canopy; wegen 'approx.' als abgeleitet eingestuft)"
+    },
+    "catwalk_verbindung_betriebsgebaeude": {
+      "wert": 15,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Table 9.3-7 S. 9-16 nennt in Spalte 'approx. m²': Cat walk 15 m² between Container Gate and Operation Building; wegen 'approx.' als abgeleitet eingestuft)"
+    },
+    "elektrische_anschlussleistung": {
+      "wert": 45,
+      "einheit": "kVA",
+      "art": "belegt",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Table 10.2-1 S. 10-4: Maximum Power Demand Container Gate 45 kVA)"
+    },
+    "sicherheitszaun_und_schiebetor_hoehe": {
+      "wert": 2.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf (Kap. 11.2 S. 11-2: SOLAS/ISPS-Code Zaun- und Schiebetorhöhe 2,5 m, mind. 8 ft = 2,44 m)"
+    }
+  },
+  "grundflaeche": "2.734,42 m² überdachte Toranlage (14 überdachte Lkw-Spuren mit ca. 1.350 m² Fahrbahnfläche und 15 Verkehrsinseln mit ca. 1.470 m² inkl. 14 Clerk Rooms à 7 m² und 7 Checker Booths à 6 m²), flankiert von 2 nicht überdachten Außenspuren für Übermaße",
+  "freier_platz": "Weitläufiger Aufstell- und Vorstau-Trichter (Pre-Gate-Aufweitung) vor den 9 Einfahrts- und 2 Sonderspuren sowie Verteilfläche hinter den 5 Ausfahrtsspuren zum Container-Yard; angrenzendes Betriebsgebäude (über 15-m²-Catwalk verbunden) und Security Office/Schiebetor am 2,5 m hohen ISPS-Sicherheitszaun",
+  "anfahrt": "Geradlinige Ein- und Ausfahrt von der Terminal-Zufahrtsstraße durch das 2,5 m hohe elektrische Hauptschiebetor (ISPS-Grenze), Auffächerung auf 9 überdachte Einfahrtsspuren (davon 3 mit Boden-Fahrzeugwaagen) und 5 überdachte Ausfahrtsspuren sowie 2 unüberdachte seitliche Umgehungs-/Übermaßspuren (OOG) ohne Höhenbegrenzung",
+  "was_sich_bewegt": "Schranken und Spur-Signallampen (Rot/Grün-Freigabe) auf allen 14 Abfertigungsspuren sowie das 2,5 m hohe elektromechanische Hauptschiebetor mit Fernsteuerung an der ISPS-Zaunlinie; Sattelzüge fahren im Stop-and-Go über die 3 Fahrzeugwaagen und an den Abfertigungskabinen vorbei; Dachkonstruktion, Verkehrsinseln, Kabinen und Catwalk sind starr",
+  "groessen": "Skaliert direkt mit der Spurzahl: kleine Binnen- oder Mehrzweckterminals starten mit 2–4 überdachten Spuren (1–2 Ein-, 1–2 Ausfahrt), mittlere Seehafenterminals liegen bei 6–10 Spuren, das JICA-Vorbild Cai Mep umfasst 14 überdachte Spuren (9 Ein-, 5 Ausfahrt) plus 2 OOG-Spuren auf 2.734,42 m², Großterminals (wie NIT North Gate) erreichen bis zu 26 Spuren",
+  "wiederholung_beim_wachsen": "Eine komplette Lkw-Abfertigungsspur samt flankierender Beton-Verkehrsinsel, Abfertigungskabine/SB-Kiosk, Schranke, Spur-Signalampel, Beleuchtung und entsprechendem Stahl-Dachbinder-Segment quer zur Fahrtrichtung; der Verbindungs-Catwalk zum Betriebsgebäude, die 2 äußeren OOG-Spuren ohne Dach und das ISPS-Schiebetor bleiben einmalig an den Rändern",
+  "silhouette": [
+    "Breit gelagertes, hoch aufgeständertes Stahldach (2.734,42 m² Fläche) quer über alle 14 parallelen Lkw-Fahrspuren mit markanter Dachblende/Attika und durchlaufendem Beleuchtungs- und Signalband",
+    "Rhythmische Reihe aus 15 erhöhten Beton-Verkehrsinseln mit Anfahrschutz-Pollern, darauf abwechselnd verglaste Abfertigungskabinen (14 Clerk Rooms, 7 Checker Booths) und schlanke Stahlbeton-Dachstützen",
+    "Hochliegender Inspektions-Laufsteg (Catwalk, 5,5 m lichte Durchfahrtshöhe über Fahrbahn, 120 m²) quer unter dem Dach zur Sichtprüfung der Containerdächer samt 15-m²-Stegbrücke direkt zum benachbarten Betriebsgebäude",
+    "Zwei seitlich neben dem Dach vorbeigeführte, freie Sonderspuren ohne Überdachung für überhohe/überbreite Schwertransporte (OOG)",
+    "Umlaufender 2,5 m hoher ISPS-Sicherheitszaun mit 3-reihigem Stacheldrahtaufsatz und elektromechanischem Schiebetor als klare Grenze zwischen öffentlicher Zufahrt und Terminal"
+  ],
+  "bauteile": [
+    {
+      "name": "torueberdachung_und_tragwerk",
+      "beschreibung": "Großflächige Stahldachkonstruktion (2.734,42 m² D/D-Gesamtfläche) auf Stahlbeton-Rahmenstützen (RC-Tragrahmen, Stahldach, Flachgründung / Spread Footing), überspannt alle 14 regulären Lkw-Spuren und 15 Verkehrsinseln witterungsgeschützt",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "verkehrsinseln_und_kabinen",
+      "beschreibung": "15 erhöhte Schutzinseln (ca. 1.470 m²) mit Anfahrschutz, darauf 14 verglaste Abfertigungsräume (Clerk Rooms à ca. 7 m²) und 7 Prüfkabinen (Checker Booths à ca. 6 m²) für insgesamt 28 Beschäftigte sowie Spur-Ampeln, Gegensprech-/SB-Konsolen und Schranken",
+      "beweglich": "Schrankenbäume öffnen vertikal 0° bis 90°; Inseln und Kabinen starr",
+      "grenzen": "Schranken 0° bis 90°"
+    },
+    {
+      "name": "fahrspuren_und_fahrzeugwaagen",
+      "beschreibung": "14 überdachte Schwerlast-Fahrspuren (9 Einfahrt, 5 Ausfahrt; ca. 1.350 m² überdachte Fahrbahnfläche) mit 3 bündig in die Einfahrtsspuren eingelassenen Fahrzeugwaagen (Weighbridges) sowie 2 seitliche unüberdachte OOG-Sonderspuren ohne Kabinen",
+      "beweglich": "starr (Wiegebrücken-Plattformen ruhen bündig in der Fahrbahn)",
+      "grenzen": "starr"
+    },
+    {
+      "name": "inspektions_catwalk",
+      "beschreibung": "Unter dem Tordach verlaufender Stahl-Inspektionslaufsteg (ca. 120 m²) in 5,5 m lichter Höhe über Fahrbahnniveau zur Kontrolle der Container-Oberseiten und Plomben, über eine 15 m² große Verbindungsbrücke direkt an das 4-geschossige Betriebsgebäude angeschlossen",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "isps_sicherheitszaun_und_schiebetor",
+      "beschreibung": "SOLAS/ISPS-konforme Sicherheitsgrenze aus 2,5 m hohem Sicherheitszaun (mit 3-fach Stacheldrahtkrone im 45°-Winkel) und 2,5 m hohem, ferngesteuertem elektromechanischem Schiebetor am Hauptzugang",
+      "beweglich": "Schiebetor fährt horizontal auf Bodenschiene auf und zu",
+      "grenzen": "Horizontalhub über Zufahrtsbreite"
+    }
+  ],
+  "pflichtpunkte": [
+    "spur_einfahrt_1",
+    "spur_einfahrt_2",
+    "spur_einfahrt_waage_1",
+    "spur_ausfahrt_1",
+    "spur_ausfahrt_2",
+    "spur_oog_ohne_dach",
+    "schranke_einfahrt_1",
+    "schranke_ausfahrt_1",
+    "isps_schiebetor",
+    "catwalk_anschluss_buero",
+    "spursignal_1",
+    "spursignal_2"
+  ],
+  "farben": "Helles Lichtgrau bis Weiß an der Stahldach-Blende und den Stahlbetonstützen, dunkelgrau/anthrazit gerahmte verglaste Abfertigungskabinen, gelb-schwarz markierte Anfahrschutzpoller und Inselstirnseiten, rot-weiße Schrankenbäume, rote/grüne LED-Spurfreigabe-Signale über jeder Spur, dunkelgrauer Schwerlast-Asphalt/Beton mit weißen Spurmarkierungen",
+  "varianten": [
+    "Kompaktes 4-Spur-Tor (2 Einfahrt, 2 Ausfahrt + 1 OOG-Spur, ca. 700–800 m² Dach) für kleinere See- und Binnenhäfen",
+    "Automatisiertes OCR-Gate (moderne Ausbaustufe europäischer/US-Terminals) mit vorgelagertem OCR-Kameraportal statt manuellem Inspektions-Catwalk und SB-Fahrerkiosken statt besetzter Checker Booths",
+    "Großterminal-Toranlage (z. B. 16 Einfahrts- und 10 Ausfahrtsspuren mit getrennten Dächern und separater Pkw-Sicherheitszufahrt)"
+  ],
+  "ansichten": [
+    {
+      "blick": "jica_detailed_design_bericht_pdf",
+      "link": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf"
+    }
+  ],
+  "fehlt": [
+    "Exakte Außenlänge (quer über alle 14 Spuren) und Dachtiefe (in Fahrtrichtung) sowie Dach-Oberkante über Fahrbahn in Metern (nur 2.734,42 m² D/D-Fläche, 14 Spuren, 15 Inseln und 5,5 m lichte Höhe bis Catwalk belegt)",
+    "Exakte Breite einer einzelnen Fahrspur und einer einzelnen Verkehrsinsel in Metern sowie Länge der 3 Fahrzeugwaagen",
+    "Exakte Tragkraft (t) der 3 Fahrzeugwaagen",
+    "Außenfotos oder maßstäbliche Schnittzeichnung der Gate-Überdachung (im Bericht Band 4 nicht enthalten; Verweis auf separate Bid Drawings Volume IV)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "ueberdachte_gesamtflaeche_dd = 2.734,42 m², personal_tor = 28, fahrzeugwaagen_anzahl = 3",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Table 9.2-1 S. 9-6 & Table 9.3-7 S. 9-16 direkt aus PDF ausgelesen: 'Container Gate | RC & S | 1 | 28 | 2,734.42 | 3 Weighbridges, Cat walk to Operation Bldg')"
+    },
+    {
+      "wert": "spuren_ueberdacht_gesamt = 14 (9 Einfahrt, 5 Ausfahrt), sonderspuren_ohne_dach = 2",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Kap. 9.3.7 S. 9-16 direkt aus PDF ausgelesen: '14 traffic lanes (9 lanes for incoming traffic and 5 lanes for outgoing traffic), two extra lanes without either canopy or check rooms')"
+    },
+    {
+      "wert": "lichte_durchfahrtshoehe_catwalk = 5,5 m, catwalk_flaeche = 120 m² + 15 m²",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Kap. 9.3.7 & Table 9.3-7 S. 9-16 direkt aus PDF ausgelesen: 'Its clearance from ground level is 5.5m', Cat walk 120 m² under canopy + 15 m² to Operation Building)"
+    },
+    {
+      "wert": "verkehrsinseln_anzahl = 15 (1.470 m²), abfertigungsraeume = 14 (je 7 m²), pruefkabinen = 7 (je 6 m²)",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Table 9.3-7 S. 9-16 direkt aus PDF ausgelesen)"
+    },
+    {
+      "wert": "elektrische_anschlussleistung = 45 kVA, sicherheitszaun_und_schiebetor_hoehe = 2,5 m",
+      "quelle": "https://openjicareport.jica.go.jp/pdf/11818861_04.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Table 10.2-1 S. 10-4: 'Container Gate 45 kVA'; Kap. 11.2 S. 11-2: SOLAS/ISPS-Zaun und Schiebetor 2,5 m)"
+    }
+  ]
+}
