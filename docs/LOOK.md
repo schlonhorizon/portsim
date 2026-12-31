@@ -56,6 +56,8 @@
 
 **Kameratempo, 💬 Vorschlag:** Es sinkt beim Heranzoomen nicht mehr unter einen festen Wert, Start 40 m je Sekunde, dazu ein Regler. Den richtigen Wert findet Leon mit dem Testwerkzeug ([ZUSAMMENSPIEL.md](ZUSAMMENSPIEL.md), Abschnitt 4). Überall gleich schnell wäre schlecht: Was in der Übersicht passt, ist am Boden unbrauchbar schnell.
 
+**Trackpad am Mac (Leon, 2026-12-31), gilt für alle künftigen Demos:** Kneifen und Wischen mit zwei Fingern zoomen. 💬 Mit gehaltener Wahltaste schiebt das Wischen die Karte, Befehl Z macht rückgängig. Vorlage ist `labor/bauen/godot/Kamera.cs`. Dort wird auch abgefangen, dass jede Geste zweimal ankommt.
+
 **Was echten Kranen Struktur gibt, 💬 Vorschlag:** Blechstöße und Schweißnähte an den Kästen, Versteifungen und Luken, Treppenturm oder Aufzug am Bein, Podeste, Kabelbahnen, Schaltschränke, Scheinwerferreihen, große Krannummer und Traglastschild, dazu ausgeblichener Lack, Rostfahnen und Schmutz an den Fahrwerken. Das meiste ist Oberfläche und kostet kaum Dreiecke.
 
 **Farben je Terminal (Leon, vorgemerkt):** Farben von Radladern, Zugmaschinen und anderen Fahrzeugen anpassen, zentral in den Einstellungen des Terminals, damit jedes Terminal eigene Farben hat. 💬 Dazu: eine Hauptfarbe und eine Zweitfarbe je Terminal, neue Fahrzeuge übernehmen sie von selbst, ein einzelnes Gerät darf abweichen. Fahrzeuge der Kunden behalten ihre. Die Modelle können das schon, die Grundfarbe ist einstellbar.
