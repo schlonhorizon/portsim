@@ -34,6 +34,8 @@ public sealed partial class Hafen
     /// <summary>Anlagen, die gebaut oder abgerissen werden sollen, in der Reihenfolge der Befehle.</summary>
     private readonly List<int> _baufolge = [];
     private long _besserUm = -1;
+    /// <summary>Weder Baustelle noch Nachbessern: Die Wege bleiben erst einmal so.</summary>
+    public bool WegeFertig => _besserUm < 0 && Baustelle == null && Netz.Offen == 0;
     private Netz? _besser;
     private Abbruch? _abbruch;
 

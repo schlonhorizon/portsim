@@ -100,7 +100,11 @@ public sealed class Netz
         public int Aufwand => Lagen.Count + 8;
     }
 
-    private Netz(Flaeche f) => Flaeche = f;
+    private Netz(Flaeche f)
+    {
+        Flaeche = f;
+        foreach (var p in f.Alle) if (p.Art == Platzart.Heim || p.Art == Platzart.Stellplatz && p.Nimmt(Fahrzeugart.Zug)) _staemme.Setze(p.Nummer);
+    }
 
     /// <summary>Lage des gemeinsamen Bezugspunkts auf einem Platz. Hinein zählt die Zugmaschine, hinaus der längere Lkw, der Unterschied sind 75 cm geradeaus.</summary>
     private static Lage Platzlage(Halteplatz p, int klasse, bool hinaus) => p.Lage(klasse != Fahrzeugart.Gespann ? Fahrzeugart.Suchart(klasse) : Fahrzeugart.Alle[hinaus ? Fahrzeugart.Lkw : Fahrzeugart.Zug]);
@@ -345,8 +349,12 @@ public sealed class Netz
         Menge ausserHeimen = default;
         bool heime = false;
         foreach (var p in f.Alle) if (p.Art == Platzart.Heim) heime = true; else ausserHeimen.Setze(p.Nummer);
-        for (int stufe = 0; stufe < 3 && offen.Count > 0; stufe++)
+        for (int runde = 0; runde < 5 && offen.Count > 0; runde++)
         {
+            // Hat die Suche nur aufgegeben, bekommt sie am Ende noch einmal alle Zeit. Sonst fehlte ein Weg, den es gibt.
+            int stufe = runde < 3 ? runde : runde - 3;
+            bool geduldig = runde >= 3;
+            if (geduldig) { if (a.Innen || fehl == 0) break; umsonst = 0; }
             if (stufe == 1 && !heime) continue;
             var regeln = new Regel[offen.Count];
             var alle = new Regel(stufe);
@@ -368,7 +376,7 @@ public sealed class Netz
             su.Zu(art, a.Ziel, anfahrt, alle, lagen);
             int uebrig = 0;
             // Waren schon beim ersten Mal alle vergeblich, reicht beim zweiten ein Versuch
-            umsonst = umsonst >= 3 ? 2 : 0;
+            if (!geduldig) umsonst = umsonst >= 3 ? 2 : 0;
             for (int q = 0; q < lagen.Length; q++)
             {
                 int i = offen[q];
@@ -376,7 +384,7 @@ public sealed class Netz
                 // Wird es durch den Abriss nicht kürzer, bleibt alles beim Alten
                 if (a.Bisher[i] is { } b && b.Regel.Stufe == stufe && su.Rest(lagen[q].X, lagen[q].Y, lagen[q].Richtung) >= b.Schaetzung - b.Schaetzung / 50 - 1000) { a.Ergebnis[i] = b; continue; }
                 // Kommt keiner von mehreren Seiten an, ist das Ziel zugebaut
-                var st = umsonst >= 3 || !su.Passt(a.Lagen[i].X, a.Lagen[i].Y, a.Lagen[i].Richtung, a.Lagen[i].Hinten) ? null : su.Von(a.Lagen[i], Grenze, umsonst > 0 || fehl >= 3 ? 4000 : 14_000);
+                var st = umsonst >= 3 || !su.Passt(a.Lagen[i].X, a.Lagen[i].Y, a.Lagen[i].Richtung, a.Lagen[i].Hinten) ? null : su.Von(a.Lagen[i], Grenze, geduldig ? 40_000 : umsonst > 0 || fehl >= 3 ? 4000 : 14_000);
                 // Nach drei Fehlschlägen weniger Geduld, auch wenn andere ankamen. Sonst hält ein halb zugebautes Ziel alles auf.
                 if (st == null) { offen[uebrig++] = i; if (su.Aufgegeben) fehl++; if (su.Aufgegeben && umsonst >= 0) umsonst++; continue; }
                 umsonst = -1000;
@@ -670,11 +678,18 @@ public sealed class Netz
         return r[variante];
     }
 
+    private const int Notweg = 100_000_000;
+    private readonly Menge _staemme;
+
     private Route?[] Setze(int von, int nach)
     {
         var r = new Route?[Varianten];
+        // Auf den Stammplätzen steht fast immer jemand. Ein Weg darüber kommt nur dran, wenn es keinen anderen gibt.
+        var staemme = _staemme;
+        staemme.Loesche(von);
+        staemme.Loesche(nach);
         if (_direkt.TryGetValue(von * Menge.Groesse + nach, out var d)) r[0] = Aus(d);
-        if (_eigen.TryGetValue(von * Menge.Groesse + nach, out var e)) { r[1] = r[0]; r[0] = Aus(e); if (r[1] != null && r[1]!.Kosten < r[0]!.Kosten) (r[0], r[1]) = (r[1], r[0]); }
+        if (_eigen.TryGetValue(von * Menge.Groesse + nach, out var e)) { r[1] = r[0]; r[0] = Aus(e); if (r[1] != null && Rang(r[1]!) < Rang(r[0]!)) (r[0], r[1]) = (r[1], r[0]); }
         // Was der Portalhubwagen gerade holt oder bringt, steht noch da. Führt der Weg draußen noch einmal darüber, ist es keiner.
         int nichtUeber1 = Unten(von), nichtUeber2 = Unten(nach);
         if (_hinaus[von] is not { } hinaus || _hinein[nach] is not { } hinein) return r;
@@ -684,13 +699,15 @@ public sealed class Netz
                 if (!_frei.TryGetValue(Schluessel(t1, t2), out var b) || b == null) continue;
                 if (nichtUeber1 >= 0 && b.Beruehrt.Hat(nichtUeber1) || nichtUeber2 >= 0 && b.Beruehrt.Hat(nichtUeber2)) continue;
                 int kosten = a.Kosten + b.Kosten + c.Kosten;
-                if (r[0] == null || kosten < r[0]!.Kosten) (r[1], r[0]) = (r[0], Aus(a, b, c));
-                else if (r[1] == null || kosten < r[1]!.Kosten) r[1] = Aus(a, b, c);
+                if (a.Beruehrt.Trifft(staemme) || b.Beruehrt.Trifft(staemme) || c.Beruehrt.Trifft(staemme)) kosten += Notweg;
+                if (r[0] == null || kosten < Rang(r[0]!)) (r[1], r[0]) = (r[0], Aus(a, b, c));
+                else if (r[1] == null || kosten < Rang(r[1]!)) r[1] = Aus(a, b, c);
             }
         // Ein Umweg auf mehr als das Doppelte ist keine zweite Möglichkeit
         if (r[1] != null && r[1]!.Kosten > 2 * r[0]!.Kosten + 50_000) r[1] = null;
         return r;
 
+        int Rang(Route w) => w.Kosten + (w.Beruehrt.Trifft(staemme) ? Notweg : 0);
         int Unten(int platz) => Flaeche.Platz(platz) is var p && p.Art == Platzart.Ueber ? p.Partner : p.Art == Platzart.Boden ? platz : -1;
         static Route Aus(params Strecke[] s)
         {

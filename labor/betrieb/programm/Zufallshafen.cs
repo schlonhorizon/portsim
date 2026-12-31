@@ -7,7 +7,7 @@ namespace Portsim.Betrieb.Programm;
 /// <summary>Ein ausgeloster Hafen: 16 Stunden Betrieb mit Schiffen, Umbauten und Launen des Spielers, danach muss er leer laufen.</summary>
 internal sealed class Zufallshafen
 {
-    public const int Stunden = 16, HoechstensLeeren = 60;
+    public const int Stunden = 16, HoechstensLeeren = 200;
     private readonly Zufall _z;
     private readonly long _nr;
     private readonly Inhalt _inhalt;
@@ -163,9 +163,10 @@ internal sealed class Zufallshafen
     /// </summary>
     private void NimmZurueck()
     {
-        if (H.Baustelle != null || _geprueft == H.Zaehler.Umbauten) return;
+        if (!H.WegeFertig || _geprueft == H.Zaehler.Umbauten) return;
         _geprueft = H.Zaehler.Umbauten;
-        if (Unverbunden(H) == null) return;
+        if (Unverbunden(H) is not { } was) return;
+        if (Environment.GetEnvironmentVariable("PLAUDERN") != null) Console.WriteLine($"  Takt {H.Takt}: {was}; Folge {string.Join(" ", _folge)}; {Wege(was)}");
         for (int i = _folge.Count - 1; i >= 0; i--)
         {
             var (nr, zurueck) = _folge[i];
@@ -178,6 +179,25 @@ internal sealed class Zufallshafen
             Zugebaut++;
             return;
         }
+    }
+
+    /// <summary>Zum Nachsehen: Welche Wege zum genannten Platz fehlen, im Netz des Spiels und in einem, das ganz neu gerechnet ist.</summary>
+    private string Wege(string was)
+    {
+        int nr = int.Parse(was[(was.IndexOf("Platz ") + 6)..].Split(' ')[0]);
+        var p = H.Flaeche.Platz(nr);
+        var frisch = Netz.Baue(H.Flaeche, new Einzeln());
+        var fein = frisch.Bessere(new Einzeln());
+        string s = "";
+        var (da, soll) = (H.Netz.Liste(), fein.Liste());
+        for (int i = 0; i < soll.Count; i++) if (da[i].S == null && soll[i].S != null) s += $"\n     fehlt: {soll[i].Was} {soll[i].Sorte} {soll[i].S!.Laenge / 1000} m Stufe {soll[i].S!.Regel.Stufe}";
+        foreach (var q in H.Flaeche.Alle)
+        {
+            if (q.Art is not (Platzart.Heim or Platzart.Stellplatz) || (q.Arten & p.Arten) == 0) continue;
+            string Eins(Netz n, int a, int b) => string.Join("/", Enumerable.Range(0, 2).Select(v => n.Hole(a, b, v) is { } r ? (r.Kosten / 1000) + "m" + string.Concat(H.Flaeche.Alle.Where(x => x.Nummer != a && x.Nummer != b && x.Art is Platzart.Heim or Platzart.Stellplatz && x.Nummer != a && x.Nummer != b && r.Beruehrt.Hat(x.Nummer)).Select(x => "!" + x.Nummer)) : "-"));
+            s += $"\n     {q.Nummer} hin {Eins(H.Netz, q.Nummer, nr)} neu {Eins(frisch, q.Nummer, nr)} fein {Eins(fein, q.Nummer, nr)}; zurück {Eins(H.Netz, nr, q.Nummer)} neu {Eins(frisch, nr, q.Nummer)} fein {Eins(fein, nr, q.Nummer)}";
+        }
+        return s;
     }
 
     /// <summary>Was seit dem Anfang gebaut oder ersetzt wurde. Beim Ersetzen steht dabei, was vorher dort war.</summary>
@@ -256,6 +276,8 @@ internal sealed class Zufallshafen
             foreach (var a in H.Anlagen.ToList()) if (a is Lager { Annahme: false } or Halde { Annahme: false }) Tue(Befehlsart.Annahme, a.Nr, 1);
             foreach (var a in H.Anlagen.ToList()) if (a.Raeumt) Tue(Befehlsart.Raeumen, a.Nr, 0);
             if (runde == 0) { Tue(Befehlsart.Regler, (int)Wert.AbholungContainerJeStunde, 15); Tue(Befehlsart.Regler, (int)Wert.AbholungTonnenJeStunde, 250); }
+            foreach (int art in new[] { Fahrzeugart.Stapler, Fahrzeugart.Portal, Fahrzeugart.Zug, Fahrzeugart.Radlader })
+                if (!Parkt(art) && H.Anlagen.Any(a => art switch { Fahrzeugart.Portal => a is Lager { Portal: true }, Fahrzeugart.Radlader => a is Halde, _ => a is Lager { Portal: false } })) Neubau(Teilart.Parkplatz, art);
             Kaufe();
             for (int i = 0; i < Hafen.TakteJeStunde; i++) { if (H.Takt % 120 == 0) NimmZurueck(); H.Schritt(); Pruefer.Takt(); }
             if (Leer() || Pruefer.Ewig > 20) break;

@@ -353,7 +353,7 @@ public sealed partial class Hafen
             int ziel = Arbeitsplatz(p);
             if (ziel < 0 || !Gangbar(ziel, heim, heim)) return false;
             if (!Gangbar(heim, ziel, heim, p.Art == Platzart.Uebergabe ? -1 : p.Nummer)) return false;
-            if (p.Art == Platzart.Laden) return Kippplatz(p) is >= 0 and var k && Gangbar(ziel, k, heim, p.Nummer) && Gangbar(k, ziel, heim);
+            if (p.Art == Platzart.Laden) return Kippplatz(p) is >= 0 and var k && Gangbar(ziel, k, heim, p.Nummer) && Gangbar(k, ziel, heim, p.Nummer);
             if (p.Art != Platzart.Uebergabe) return true;
             foreach (var q in AnlageAm(p.Nummer)!.Plaetze)
                 if (q.Art == Platzart.Feld && Gangbar(heim, q.Nummer, heim) && Gangbar(q.Nummer, ziel, heim) && Gangbar(ziel, q.Nummer, heim) && Gangbar(q.Nummer, heim, heim)) return true;

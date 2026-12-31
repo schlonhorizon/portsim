@@ -287,6 +287,8 @@ public sealed partial class Hafen
         bool vergeblich = !passt || Takt - f.WartetSeit > 360 && braucht != f.Art.Nummer || f.Kg > 0 && f.Art.Nummer == Fahrzeugart.Mulde && f.Quelle != k!.Wahl.Ziel
             // Der nächste Griff passt nicht mehr hinein. Bliebe er stehen, warteten Kran und Fahrzeug aufeinander.
             || f.Kg > 0 && k!.Kg > 0 && f.Kg + k.Kg > Nutzlast(f);
+        // Ein Kunde wartet leer höchstens eine Stunde unter dem Kran
+        vergeblich |= f.Art.Kunde && f.Kg == 0 && Takt - f.WartetSeit > TakteJeStunde;
         if (f.Kg > 0 && vergeblich) { Voll(f); return; }
         if (!vergeblich) { f.Grund = k!.Wahl.Art == Wegart.Keiner ? new(Grundart.KranHatNichts, k.Nr) : new(Grundart.WartetAufKran, k.Nr); return; }
         if (f.Art.Kunde) { SucheHalde(f); return; }

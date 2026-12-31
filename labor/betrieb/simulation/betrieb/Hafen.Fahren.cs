@@ -373,7 +373,7 @@ public sealed partial class Hafen
         if (fest == null)
         {
             // Letzte Sicherung: Vier in einer Gasse, die alle aufeinander warten. Nach einer Stunde kommt der Wagen auch für sie.
-            foreach (var f in Fahrzeuge) if (Lose(f) && ImWegStehend(PlatzVon(f)) && f.Phase != Phase.AmKran && Takt - f.StehtSeit > TakteJeStunde && f.Container == null && f.Kg == 0 && (fest == null || f.StehtSeit < fest.StehtSeit)) fest = f;
+            foreach (var f in Fahrzeuge) if (Lose(f) && ImWegStehend(PlatzVon(f)) && f.Grund.Art is Grundart.WegVersperrt or Grundart.SpaeterFrei or Grundart.WuerdeEinsperren && Lose(f) && ImWegStehend(PlatzVon(f)) && f.Phase != Phase.AmKran && Takt - f.StehtSeit > TakteJeStunde && f.Container == null && f.Kg == 0 && (fest == null || f.StehtSeit < fest.StehtSeit)) fest = f;
             if (fest != null) Zaehler.Verkeilt++;
         }
         // Auch in einem Bauwerk, das abgerissen wird, darf niemand ewig stehen
@@ -385,7 +385,8 @@ public sealed partial class Hafen
         if (fest.Heim < 0) { FaehrtAb(fest); return; }
         fest.Lage = Flaeche.Platz(fest.Heim).Lage(fest.Art);
         Belege(fest, fest.Heim);
-        fest.StehtSeit = Takt;
+        fest.StehtSeit = fest.WartetSeit = Takt;
+        fest.Phase = fest.Phase switch { Phase.AnLadung => Phase.ZurLadung, Phase.AmLager => Phase.ZumLager, Phase.AmKran => fest.Kg > 0 || fest.Container != null ? Phase.ZumLager : Phase.ZumKran, var p => p };
         Felder.Setze(fest);
     }
 
