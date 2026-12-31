@@ -1,6 +1,6 @@
 # Auftrag P: Betriebskern, Ergebnis 2026-12-31
 
-@@KOPF@@
+**Zwischenstand, noch nicht abgenommen.** Der Lauf über 1.000 Zufallshäfen rechnet gerade mit dem letzten Stand.
 
 **Ansehen:** `betrieb.html` herunterladen und im Browser öffnen, ohne Internet und Installation. Oben links eine der acht Szenen wählen. Ein Klick auf Fahrzeug, Kran, Lager oder Halde zeigt Auftrag, Weg und Wartegrund.
 
@@ -10,13 +10,11 @@
 - **Nur Entladen.** Beladen von Schiffen fehlt.
 - **`labor/bauen/` ist nicht angeschlossen.** Die Schnittstelle dafür steht in `simulation/betrieb/Bauzustand.cs`.
 - **Umbauen kostet Rechenzeit.** Neue Wege werden nebenher gerechnet und gelten 90 Sekunden Hafenzeit nach dem Bauen.
-@@LAUF_MANGEL@@
 
 ## Was geht
 - Beide Krane, Schiffe, Kunden-Lkw, Lager mit Reach Stackern und Zugmaschinen, Lager mit Portalhubwagen, Halde in Reichweite, mit Muldenkipper und direkt in den Lkw, Radlader.
 - Wegwahl bevorzugt, erlaubt, gesperrt, immer mit einem Satz. Bedarf, Räumen, Ersetzen, Abreißen, „Annahme stoppen“, Befehle für das Testwerkzeug, „Fehler merken“ und genau wieder laden.
 - **Szenarien: 8 von 8 bestanden.** Vier Aufgaben, Härtefälle 1 bis 3, Testwerkzeug.
-@@LAUF@@
 - **Gegenprobe: 10 von 10.** Neun eingebaute Fehler werden gemeldet, ohne Eingriff bleibt die Prüfung still.
 
 ## Selbst entschieden
