@@ -84,6 +84,12 @@ jobs:
           # Ohne indirektes Licht: Die Grafik des GitHub-Rechners kann es nicht, ein echter M-Prozessor schon
           # Bildläufe beenden sich hart, der Rückgabewert sagt deshalb nichts. Es zählt, ob Bilder da sind
           starte -- "--bilder=$nachweis" "--blick=uebersicht,kai" "--zeit=tag,nacht" "--jpg" "--direkt" || true
+          cp "$protokoll" "$RUNNER_TEMP/bilder.log"
+          # Gesten des Trackpads, bei Tag
+          starte -- "--finger" "--direkt" || true
+          grep "^Finger" "$protokoll"
+          test "$(grep -c "^Finger" "$protokoll")" -eq 6
+          cp "$RUNNER_TEMP/bilder.log" "$protokoll"
           if [ "$(find "$nachweis" -name '*.jpg' -size +30k | wc -l)" -ge 1 ]; then
             cat "$protokoll"
           else

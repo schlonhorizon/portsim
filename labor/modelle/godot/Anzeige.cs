@@ -16,7 +16,8 @@ public partial class Anzeige : CanvasLayer
         AddChild(_grund);
         _laden = Text("Modelle und Texturen entstehen gerade …", 22);
         _laden.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.Center);
-        _hilfe = Text("1 Tag   2 Abend   3 Nacht   T Zeit läuft   Tab nächstes Modell   C Farben des Terminals oder des gezeigten Modells   L Schriftzüge   B Ausleger   H Portalhubwagen   Ziehen: links schieben, rechts drehen   Rad: Zoom   WASD, QE, RF   F3 Messwerte   F1 Hilfe aus   Esc Ende", 17);
+        _hilfe = Text("1 Tag   2 Abend   3 Nacht   T Zeit läuft   Tab nächstes Modell   C Farben des Terminals oder des gezeigten Modells   L Schriftzüge   B Ausleger   H Portalhubwagen   Ziehen: links schieben, rechts drehen   Rad: Zoom   WASD, QE, RF   F3 Messwerte   F1 Hilfe aus   Esc Ende"
+            + (OS.GetName() == "macOS" ? "\nTrackpad: kneifen oder mit zwei Fingern wischen zoomt   Wahltaste und wischen: schieben" : ""), 17);
         _hilfe.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomLeft, margin: 18);
         _hilfe.Visible = false;
         _werte = Text("", 16);

@@ -47,6 +47,24 @@ public static class Aufnahmen
         GD.Print("Bilder fertig");
     }
 
+    /// <summary>--finger: prüft die Gesten des Trackpads mit nachgestellten Ereignissen.</summary>
+    public static async Task Finger(Haupt h)
+    {
+        var mitte = h.GetViewport().GetVisibleRect().Size / 2;
+        async Task Geste(string was, InputEvent e)
+        {
+            Input.ParseInputEvent(e);
+            await h.ToSignal(h.GetTree().CreateTimer(1.5), SceneTreeTimer.SignalName.Timeout);
+            GD.Print(FormattableString.Invariant($"Finger {was}: Abstand {h.Kamera.Abstand:0.0}, {h.Kamera.Wo}"));
+        }
+        await Geste("Anfang", new InputEventMouseMotion { Position = mitte, GlobalPosition = mitte });
+        await Geste("auf", new InputEventMagnifyGesture { Position = mitte, Factor = 1.25f });
+        await Geste("zu", new InputEventMagnifyGesture { Position = mitte, Factor = 0.8f });
+        await Geste("wisch nah", new InputEventPanGesture { Position = mitte, Delta = new Vector2(0, -1) });
+        await Geste("wisch weit", new InputEventPanGesture { Position = mitte, Delta = new Vector2(0, 1) });
+        await Geste("schieben", new InputEventPanGesture { Position = mitte, Delta = new Vector2(1, 0), AltPressed = true });
+    }
+
     /// <summary>--flackern=Ordner [--probe]: dreht die Kamera nachts am Fleck, je Bild um einen Bildpunkt. Die Wellen stehen dabei still. pruefung/flackern.py wertet aus.</summary>
     public static async Task Flackern(Haupt h, string ordner)
     {

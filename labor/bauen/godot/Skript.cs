@@ -437,11 +437,15 @@ public partial class Skript : Node
                         Input.ParseInputEvent(new InputEventKey { Device = Geraet, Keycode = taste, PhysicalKeycode = taste, Pressed = true, Unicode = taste is >= Key.A and <= Key.Z ? (long)taste + 32 : 0 });
                         Input.ParseInputEvent(new InputEventKey { Device = Geraet, Keycode = taste, PhysicalKeycode = taste, Pressed = false });
                         break;
-                    default: throw new ArgumentException("echt maus|klick|rechts|taste|knopf");
+                    // Trackpad: echt kneifen x y Faktor, echt wisch|wischalt x y dx dy
+                    case "kneifen": Input.ParseInputEvent(new InputEventMagnifyGesture { Device = Geraet, Position = _echt, Factor = Z(w[4]) }); break;
+                    case "wisch" or "wischalt": Input.ParseInputEvent(new InputEventPanGesture { Device = Geraet, Position = _echt, Delta = new Vector2(Z(w[4]), Z(w[5])), AltPressed = w[1] == "wischalt" }); break;
+                    default: throw new ArgumentException("echt maus|klick|rechts|taste|knopf|kneifen|wisch|wischalt");
                 }
                 _warten = 4;
                 return false;
             }
+            case "wo": GD.Print(FormattableString.Invariant($"wo Abstand {_haupt.Kamera.Abstand:0.0} Blick {_haupt.Kamera.Blick.X:0.0} {_haupt.Kamera.Blick.Z:0.0}")); return true;
             case "still": _haupt.Grund.Still = w[1] == "an"; return true;
             case "typvorschau":
                 werkzeug.TypVorschau = w[1] switch { "einbahn" => Strassentyp.Einbahn, "vier" => Strassentyp.VierSpuren, "zwei" => Strassentyp.ZweiSpuren, _ => null };

@@ -333,9 +333,10 @@ public partial class Werkzeug : Node3D
                 else if (_rechtsGedrueckt is { } start && start.DistanceTo(rechts.Position) < 6) Zurueck();
                 break;
             case InputEventKey { Pressed: true, Echo: false } taste:
-                if (taste.CtrlPressed && taste.Keycode == Key.Z) Bau.Gib(taste.ShiftPressed ? Befehl.Vor() : Befehl.Zurueck());
-                else if (taste.CtrlPressed && taste.Keycode == Key.Y) Bau.Gib(Befehl.Vor());
-                else if (!taste.CtrlPressed) Taste(taste.Keycode);
+                bool strg = taste.CtrlPressed || taste.MetaPressed; // am Mac die Befehlstaste
+                if (strg && taste.Keycode == Key.Z) Bau.Gib(taste.ShiftPressed ? Befehl.Vor() : Befehl.Zurueck());
+                else if (strg && taste.Keycode == Key.Y) Bau.Gib(Befehl.Vor());
+                else if (!strg) Taste(taste.Keycode);
                 break;
         }
     }

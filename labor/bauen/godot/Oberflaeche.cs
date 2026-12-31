@@ -435,7 +435,8 @@ public partial class Oberflaeche : CanvasLayer
         var text = Text(
             "Kamera\n" +
             "  W A S D oder Pfeile: schieben     Q E: drehen     R F: neigen     Mausrad: nah und fern\n" +
-            "  Rechte Maustaste ziehen: drehen und neigen     Mittlere Maustaste ziehen: schieben     T: von oben\n\n" +
+            "  Rechte Maustaste ziehen: drehen und neigen     Mittlere Maustaste ziehen: schieben     T: von oben\n" +
+            (OS.GetName() == "macOS" ? "  Trackpad: kneifen oder mit zwei Fingern wischen zoomt     Wahltaste und wischen: schieben     Befehl Z: rückgängig\n\n" : "\n") +
             "Bauen\n" +
             "  Linksklick setzt, Rechtsklick oder Esc nimmt einen Klick zurück. Erst wenn keiner mehr da ist, legt er das Werkzeug weg.\n" +
             "  Was blau erscheint, steht nach dem Klick genau so da. Gelb heißt: wird gebaut, aber es fehlt noch etwas.\n" +

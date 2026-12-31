@@ -42,6 +42,18 @@ public partial class Kamera : Camera3D
             if (taste.ButtonIndex == MouseButton.WheelUp) Zoome(1 / 1.15f, taste.Position);
             if (taste.ButtonIndex == MouseButton.WheelDown) Zoome(1.15f, taste.Position);
         }
+        // Trackpad am Mac: Kneifen und Wischen mit zwei Fingern zoomen, mit gehaltener Wahltaste verschiebt das Wischen die Karte
+        else if (e is InputEventMagnifyGesture kneifen) Zoome(1 / Mathf.Clamp(kneifen.Factor, 0.5f, 2), kneifen.Position);
+        else if (e is InputEventPanGesture wisch)
+        {
+            if (!wisch.AltPressed) Zoome(Mathf.Exp(Mathf.Clamp(wisch.Delta.Y * 0.2f, -0.5f, 0.5f)), wisch.Position);
+            else
+            {
+                // Godot meldet je Fingerpunkt 0,03
+                float jePunkt = 2 * _abstandZiel * Mathf.Tan(Mathf.DegToRad(Fov / 2)) / GetViewport().GetVisibleRect().Size.Y * DisplayServer.ScreenGetScale() / 0.03f;
+                Schiebe(wisch.Delta.X * jePunkt, -wisch.Delta.Y * jePunkt / Mathf.Max(0.35f, Mathf.Sin(_neigung)));
+            }
+        }
         else if (e is InputEventMouseMotion zug)
         {
             if ((zug.ButtonMask & MouseButtonMask.Right) != 0)
