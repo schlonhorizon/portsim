@@ -1,0 +1,198 @@
+{
+  "id": "trichter-am-kai",
+  "art": "anlage",
+  "vorbild": "Euromecc Mobiler Eco-Hopper für SICICAL (Hafen Augusta, Sizilien; 90 m³, 4 Achsen auf Reifen, 400 t/h auf Kipper-Lkw)",
+  "masse": {
+    "einlauf_laenge": {
+      "wert": 6.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.euromecc.com/our-products/bulk-materials-storage-and-handling/port-technology/ ('wide top access 6000 x 6000mm'); bestätigt in https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf (S. 87: '~6000 x 6000mm')"
+    },
+    "einlauf_breite": {
+      "wert": 6.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.euromecc.com/our-products/bulk-materials-storage-and-handling/port-technology/ ('wide top access 6000 x 6000mm'); bestätigt in https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf (S. 87)"
+    },
+    "einlauf_flaeche": {
+      "wert": 36.0,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "6,0 m × 6,0 m Einlauföffnung = 36,0 m² nach https://www.euromecc.com/our-products/bulk-materials-storage-and-handling/port-technology/"
+    },
+    "trichtervolumen": {
+      "wert": 90.0,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://www.euromecc.com/our-products/bulk-materials-storage-and-handling/port-technology/ ('total storage capacity of 90 m³ split into two sections'); bestätigt in https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf (S. 87)"
+    },
+    "greifervolumen_max": {
+      "wert": 12.0,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf (S. 87: 'The top section is directly served by 12m³ grabs')"
+    },
+    "verladeleistung_max": {
+      "wert": 400,
+      "einheit": "t/h",
+      "art": "belegt",
+      "quelle": "https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf (S. 87: 'feeding tipper trucks at a maximum rate of 400tph')"
+    },
+    "filter_hauptanzahl": {
+      "wert": 2,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf (S. 87: 'two large filter units (16,000m³/h each)')"
+    },
+    "filterleistung_je_hauptfilter": {
+      "wert": 16000,
+      "einheit": "m³/h",
+      "art": "belegt",
+      "quelle": "https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf (S. 87: '16,000m³/h each')"
+    },
+    "filterleistung_gesamt_hauptfilter": {
+      "wert": 32000,
+      "einheit": "m³/h",
+      "art": "abgeleitet",
+      "quelle": "2 × 16.000 m³/h = 32.000 m³/h nach https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf (S. 87)"
+    },
+    "filterleistung_verladeruessel": {
+      "wert": 1800,
+      "einheit": "m³/h",
+      "art": "belegt",
+      "quelle": "https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf (S. 87: 'operates with a dedicated 1800m³/h filter')"
+    },
+    "achsen_anzahl": {
+      "wert": 4,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf (S. 87: 'equipped with four axles and wheels, two of which are equipped with hydraulic steering devices')"
+    },
+    "achsen_gelenkt": {
+      "wert": 2,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf (S. 87: 'two of which are equipped with hydraulic steering devices')"
+    },
+    "generator_leistung": {
+      "wert": 100,
+      "einheit": "kW",
+      "art": "belegt",
+      "quelle": "https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf (S. 87: 'fully independent thanks to a 100kW genset')"
+    }
+  },
+  "grundflaeche": "Oberer Einlauftrichter 6,0 × 6,0 m (36,0 m²); exakte Stützfuß-Außenmaße am Boden sind in der Quelle nicht bemaßt (siehe fehlt), das Portal überbrückt eine komplette Lkw-Durchfahrtsspur zwischen vier Stützen mit Zwillingsbereifung",
+  "freier_platz": "Vor und hinter dem Portal freie geradlinige Zu- und Abfahrt für Kipper-Lkw (Durchfahrtsbetrieb ohne Wenden unter dem Trichter) sowie seitlicher Schwenk- und Arbeitsraum für den Greiferkran auf der Wasserseite; nach Schichtende wird der Trichter auf einen Abstellplatz weggezogen, um den Kai freizuhalten",
+  "anfahrt": "Kipper-Lkw fahren ebenerdig längs mitten durch das vierbeinige Stahlportal unter den mittig hängenden Entstaubungs-Verladerüssel und nach der Befüllung weiter zur nahegelegenen Fahrzeugwaage; ein Schlepper zieht den Trichter per Deichsel in Arbeitsposition am Kai",
+  "was_sich_bewegt": "Zwei hydraulisch gelenkte Achsen (Verfahren am Kai), vier hydraulische Abstützstempel, selbstschließende Staubklappen unter dem Einlaufrost, pneumatischer Plattenschieber/Klappenverschluss am Trichterauslauf, absenkbarer Teleskop-Verladerüssel mit Staubmanschette sowie die Lüfter der Filteranlagen",
+  "groessen": "Skaliert nach Greifergröße und Trichtervolumen (hier 90 m³ und 6 × 6 m Einlauf für 12-m³-Greifer und 400 t/h auf Lkw; bei größeren Bandanlagen wie SAMSON EH 7.5/EH 9 bis 7,5 × 7,5 m oder 9,0 × 9,0 m und bis 1.500–3.000 t/h auf Schienen)",
+  "wiederholung_beim_wachsen": "Einzelgerät – bei höherer Umschlagleistung werden mehrere baugleiche Trichter entlang des Kais hintereinander (je Kran ein Trichter) aufgestellt oder ein größerer Schienentrichter mit seitlichem Abzugsband statt Lkw-Durchfahrt genutzt",
+  "silhouette": [
+    "Hohes, vierbeiniges Stahlportal mit schrägen Kopfstreben und weiter, offener Lkw-Durchfahrt im Erdgeschoss",
+    "Breiter, quadratischer Stahltrichter (6,0 × 6,0 m Einlauf, 90 m³) mit außenliegenden Vertikalrippen und umlaufendem Windschutz-Kragen oben",
+    "Zwei große seitliche Absaug-Filtergehäuse mit runden Saugleitungen unterhalb des Trichters und ein mittig herabhängender, konischer Teleskop-Verladerüssel über der Fahrspur",
+    "Durchgehende, außen am Gerüst hochgeführte Stahl-Treppenanlage mit Zwischen-Bedienpodest, Schaltschrank und umlaufender oberer Wartungsbühne mit Geländern (keine Leitern)",
+    "Vier gummibereifte Fahrwerksachsen (Zwillingsräder), hydraulische Stützfüße und ein seitlich neben dem Portal stehendes 100-kW-Dieselaggregat"
+  ],
+  "bauteile": [
+    {
+      "name": "portalrahmen_und_fahrwerk",
+      "beschreibung": "Vier schwer ausgeführte Stahl-Eckstützen mit Diagonal-Kopfstreben und freier Lkw-Durchfahrt in der Mitte; ruht auf 4 Achsen mit Zwillings-Gummireifen (2 Achsen hydraulisch gelenkt) für den Schleppbetrieb am Kai sowie 4 hydraulischen Abstützungen zur Lastaufnahme im Betrieb",
+      "beweglich": "Räder drehen, 2 Achsen lenken hydraulisch, 4 Stützfüße fahren vertikal aus",
+      "grenzen": "frei verfahrbar auf befestigter Kaifläche (geschleppt), stationär abgestützt im Umschlag"
+    },
+    {
+      "name": "einlauftrichter_und_staubklappen",
+      "beschreibung": "Zweigeteilter Stahltrichter (Gesamtvolumen 90 m³, oberer Einlauf 6,0 × 6,0 m für 12-m³-Greifer), unter dem oberen Bereich ein Grobsieb-Rost über selbstschließenden Staubklappen; der untere Trichterkonus ist verschleißfest mit Hardox ausgekleidet und trägt einen Radar-Füllstandssensor",
+      "beweglich": "Staubklappen öffnen unter Schüttgutgewicht und schließen selbsttätig",
+      "grenzen": "Klappen im Einlaufquerschnitt"
+    },
+    {
+      "name": "entstaubungs_filteranlage",
+      "beschreibung": "Zwei seitlich am Unterbau montierte Großfiltereinheiten (je 16.000 m³/h Absaugleistung) mit dicken, rundum verlegten Absaugrohren zum oberen und unteren Trichterbereich zur Unterdruckhaltung sowie ein eigener 1.800-m³/h-Filter direkt am Verladerüssel",
+      "beweglich": "Gebläse und Druckluft-Abreinigung laufen im Betrieb; Gehäuse starr",
+      "grenzen": "starr am Trichterrahmen"
+    },
+    {
+      "name": "auslauf_schieber_und_verladeruessel",
+      "beschreibung": "Pneumatischer Plattenschieber (und optional Hammer-Klappe) am unteren Trichterende mit darunter hängendem, entstaubtem Teleskop-Verladerüssel (max. 400 t/h) für die direkte Schwerkraft-Beladung von Kipper-Lkw",
+      "beweglich": "Schieber öffnet/schließt, Verladerüssel fährt vertikal auf die Lkw-Mulde ab",
+      "grenzen": "Vertikalhub über der Lkw-Durchfahrt"
+    },
+    {
+      "name": "treppen_bedienpodest_und_stromaggregat",
+      "beschreibung": "Vollständige Treppenerschließung vom Kai bis zum umlaufenden oberen Wartungspodest (ohne Leitern), mittlere Arbeits- und Bedienplattform direkt oberhalb des Verladerüssels mit Steuer-/Schaltschrank sowie autonomes 100-kW-Diesel-Stromaggregat (kastenförmiges Gehäuse unten am Portal)",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    }
+  ],
+  "pflichtpunkte": [
+    "einlauf_greifer_oben",
+    "verladepunkt_lkw_mitte",
+    "durchfahrt_eingang",
+    "durchfahrt_ausgang",
+    "bedienpult_plattform",
+    "generator_aggregat",
+    "stuetze_vl",
+    "stuetze_vr",
+    "stuetze_hl",
+    "stuetze_hr",
+    "arbeitsleuchte_durchfahrt_1",
+    "arbeitsleuchte_durchfahrt_2",
+    "arbeitsleuchte_trichter_oben"
+  ],
+  "farben": "Seewasserbeständige C5-Industriebeschichtung in Lichtgrau/Silbergrau für Portal, Trichter, Filtergehäuse, Treppen und Geländer; dunkler Gummibalg am Verladerüssel, schwarze Reifen, hellgraues/weißes Generatorgehäuse und gelb-schwarze Sicherheitsmarkierungen an Anfahrkanten",
+  "varianten": [
+    "Ausführung mit seitlichem Abzugsband und versetztem Verladerüssel (Lkw fahren neben statt durch den Trichter; ermöglicht integrierte Bandwaage laut ICR-Artikel S. 88)",
+    "Ausführung mit Wiegezellen und Zellenradschleuse unter dem Trichter zur direkten Verwiegung (ICR-Artikel S. 88)",
+    "Schienengebundene Großausführung mit Direktabgabe auf Kaiförderband (z. B. SAMSON Eco Hopper Bataan: 7,5 × 7,5 m Einlauf, 21,9 m hoch, 45 m³, 1.500 t/h)"
+  ],
+  "ansichten": [
+    {
+      "blick": "herstellerseite_und_fotos",
+      "link": "https://www.euromecc.com/our-products/bulk-materials-storage-and-handling/port-technology/"
+    },
+    {
+      "blick": "fachartikel_mit_fotos_seite_und_schraeg",
+      "link": "https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf"
+    }
+  ],
+  "fehlt": [
+    "Exakte Gesamthöhe über Kai sowie exakte Außenlänge und Außenbreite des Fahrwerksrahmens am Boden (im Fachartikel und auf der Herstellerseite sind nur die Einlaufmaße 6,0 × 6,0 m genannt; auf den Fotos S. 86 & 88 wirkt das Portal rund 11–13 m hoch neben Menschen und einem Mobilkran)",
+    "Exakte lichte Durchfahrtshöhe und lichte Durchfahrtsbreite zwischen den Portalstützen für Kipper-Lkw",
+    "Exaktes Eigengewicht in Tonnen sowie Reifendurchmesser und Radstand der vier Achsen"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "einlauf_laenge = 6.0 m, einlauf_breite = 6.0 m, trichtervolumen = 90.0 m³",
+      "quelle": "https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 87 direkt geöffnet: '~6000 x 6000mm', 'total storage capacity of 90m³'; auf euromecc.com exakt '6000 x 6000mm')"
+    },
+    {
+      "wert": "greifervolumen_max = 12.0 m³, verladeleistung_max = 400 t/h",
+      "quelle": "https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 87 direkt geöffnet: 'served by 12m³ grabs', 'feeding tipper trucks at a maximum rate of 400tph')"
+    },
+    {
+      "wert": "filter_hauptanzahl = 2, je 16.000 m³/h, filterleistung_verladeruessel = 1.800 m³/h",
+      "quelle": "https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 87 direkt geöffnet: 'two large filter units (16,000m³/h each)', 'dedicated 1800m³/h filter')"
+    },
+    {
+      "wert": "achsen_anzahl = 4, achsen_gelenkt = 2",
+      "quelle": "https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 87 direkt geöffnet: 'four axles and wheels, two of which are equipped with hydraulic steering devices')"
+    },
+    {
+      "wert": "generator_leistung = 100 kW",
+      "quelle": "https://www.euromecc.com/wp-content/uploads/2024/09/REPRINT-ICR-2022-09-Euromecc-Shipping-Eco-Hopper-MB-HR-NC.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 87 direkt geöffnet: 'thanks to a 100kW genset')"
+    }
+  ]
+}
