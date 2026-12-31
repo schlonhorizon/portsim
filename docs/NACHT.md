@@ -21,7 +21,7 @@ Aufträge, die gleichzeitig und ohne Rückfragen laufen. A bis D, H bis L sowie 
 | P Betriebskern | die Demo zum Zusammenspiel, noch ohne Spielgrafik | `labor/betrieb/` |
 | Q Modelle, dritte Runde (Codex) | vier weitere Modelle, das erste für die Demo | `labor/modelle-3/` |
 | R Steckbriefe, dritte Runde (Antigravity) | Bahnkran ergänzen, dazu Anlagen und Gebäude | `labor/steckbriefe/` |
-| S Belastungstest | Wie viel Hafen in diesem Aussehen schafft der PC? **Vorgemerkt, noch nicht starten** | `labor/last/` |
+| S Belastungstest | Wie viel Hafen in diesem Aussehen schafft der PC? Teil 1 bauen, Teil 2 messen, getrennt gestartet | `labor/last/` |
 | G Reedereien (ChatGPT) | erfundene Firmen zur Auswahl | keiner, bleibt im Chat |
 
 ## Regeln für alle
@@ -340,7 +340,7 @@ Ergebnis in `labor/steckbriefe/ERGEBNIS-3.md`, höchstens eine Seite, Lücken ob
 
 ## S Belastungstest
 
-**Vorgemerkt (Leon, 2026-12-31), noch nicht starten.** Leon will ihn in den Tagen nach seiner Abfahrt laufen lassen und dabei auch ein Extremszenario sehen. Umfang der Stufen: 💬 Vorschlag (Claude), Stufe 4 nach Leons Zahlen.
+**Zwei Starts. Teil 1 (Bauen) darf laufen, sobald Leon ihn startet. Teil 2 (Messen) erst mit einem eigenen Start.** Leon will den Test in den Tagen nach seiner Abfahrt laufen lassen und dabei auch ein Extremszenario sehen. Umfang der Stufen: 💬 Vorschlag (Claude), Stufe 4 nach Leons Zahlen.
 
 **Frage:** Wie viel Hafen im Aussehen aus Auftrag L schafft der PC, und was kostet am meisten? Ordner `labor/last/`, Modelle, Licht und Wasser aus `labor/modelle/`.
 
@@ -356,7 +356,7 @@ Container auf Schiffen zählen mit. Krane, Katzen und Wasser bewegen sich in jed
 
 **Zwei getrennte Teile:**
 
-1. **Bauen** darf neben anderen Arbeiten laufen.
+1. **Bauen** darf neben anderen Arbeiten laufen: die Szene für alle Stufen, die bewegten Dinge, das Messprogramm mit der Prüfung auf Ruhe und der Kameraflug. Zum Prüfen nur kurze Läufe, höchstens Stufe 2, keine Messwerte festhalten. Am Ende liegt alles so bereit, dass Teil 2 mit einem einzigen Befehl startet. Ein Bild des ganzen Hafens bei Tag und bei Nacht gehört ins ERGEBNIS.
 2. **Messen** braucht den Rechner für sich allein. Leon startet es eigens. Voraussetzung: Alle Sitzungen für den Landwirtschafts-Simulator und alle anderen Aufträge dieses Projekts sind fertig. Vor der Messung zwei Minuten lang Auslastung von Prozessor und Grafikkarte prüfen. Ist der Rechner nicht ruhig, **nicht messen und keine fremden Programme beenden,** sondern melden, was läuft.
 
 **Ergebnis:** Bilder je Sekunde und langsamste Bilder je Stufe, Bildspeicher, Anteil von Licht, Schatten, Wasser, Containern und Fahrzeugen. Daraus Grenzen für Dreiecke und Lampen und die drei wirksamsten Einsparungen. Dazu Bilder und ein kurzer Flug über den ganzen Hafen als Video, damit Leon ihn unterwegs sieht.
