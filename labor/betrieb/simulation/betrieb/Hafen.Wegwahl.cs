@@ -144,15 +144,17 @@ public sealed partial class Hafen
         if (alle.Count == 0) return new(Wegart.Keiner, -2, new(Grundart.KeinZiel, k.Nr));
         var w = alle[0];
         // Was wäre besser gewesen, ging aber nicht? Danach fragt der Spieler zuerst.
-        Kranweg? besser = null;
+        Kranweg? besser = null, machbar = null;
         int moeglich = 0;
         foreach (var b in alle)
         {
             if (b.Hindernis.Leer) { moeglich++; continue; }
             if (b.Hindernis.Art is Grundart.KeinKundeDa or Grundart.NichtDirekt or Grundart.Gesperrt) continue;
             if (besser == null || Rang(b) < Rang(besser.Value) || Rang(b) == Rang(besser.Value) && b.Meter >= 0 && b.Meter < besser.Value.Meter) besser = b;
+            // Ein Lager, das diese Ware nie nimmt, ist kein guter Grund, solange es bei einem anderen nur gerade hakt
+            if (b.Hindernis.Art is not (Grundart.BrauchtStrom or Grundart.BrauchtDach)) machbar ??= b;
         }
-        if (moeglich == 0) return new(Wegart.Keiner, -2, besser?.Hindernis ?? (alle.Exists(x => x.Hindernis.Art == Grundart.KeinKundeDa) ? new(Grundart.KeinKundeDa, Abfahrt) : alle.Exists(x => x.Hindernis.Art == Grundart.Gesperrt) ? new(Grundart.Gesperrt, -2) : new(Grundart.KeinZiel, k.Nr)));
+        if (moeglich == 0) return new(Wegart.Keiner, -2, (machbar ?? besser)?.Hindernis ?? (alle.Exists(x => x.Hindernis.Art == Grundart.KeinKundeDa) ? new(Grundart.KeinKundeDa, Abfahrt) : alle.Exists(x => x.Hindernis.Art == Grundart.Gesperrt) ? new(Grundart.Gesperrt, -2) : new(Grundart.KeinZiel, k.Nr)));
         Grund satz;
         if (besser is { } v && (Rang(v) < Rang(w) || Rang(v) == Rang(w) && v.Meter >= 0 && v.Meter < w.Meter)) satz = new(Grundart.Stattdessen, w.Ziel, v.Ziel, (int)v.Hindernis.Art);
         else if (w.Stellung == Stellung.Bevorzugt) satz = new(Grundart.Bevorzugt, w.Ziel);

@@ -27,16 +27,23 @@ public sealed partial class Hafen
         foreach (var a in Anlagen)
         {
             if (a is not Kran { Steht: true } k) continue;
-            if (Hauptziel(k) is not { } w) continue;
-            int m = Math.Max(0, w.Meter);
-            switch (w.Art)
+            // Der übliche Weg. Dazu der eine, den die Ladung am Kai braucht, wenn für sie sonst keiner geht: Kühlcontainer dürfen nicht in jedes Lager.
+            var haupt = Hauptziel(k);
+            var fehlt = FehlenderWeg(k);
+            if (fehlt is { } x && haupt is { } y && Braucht(x.Art) == Braucht(y.Art)) fehlt = null;
+            for (int i = 0; i < 2; i++)
             {
-                case Wegart.Zugmaschine:
-                    soll[Fahrzeugart.Zug] += (long)W(Wert.BedarfContainerJeStunde) * (W(Wert.BedarfZugSekunden) * 1000L + (long)W(Wert.BedarfZugJe100Meter) * m * 10) / 3600;
-                    imStapler += W(Wert.BedarfContainerJeStunde) * 1000L;
-                    break;
-                case Wegart.Boden: soll[Fahrzeugart.Portal] += (long)W(Wert.BedarfContainerJeStunde) * (W(Wert.BedarfPortalSekunden) * 1000L + (long)W(Wert.BedarfPortalJe100Meter) * m * 10) / 3600; break;
-                case Wegart.Mulde: soll[Fahrzeugart.Mulde] += (long)W(Wert.BedarfTonnenJeStunde) * 1000 / W(Wert.MuldeKg) * (W(Wert.BedarfMuldeSekunden) * 1000L + (long)W(Wert.BedarfMuldeJe100Meter) * m * 10) / 3600; break;
+                if ((i == 0 ? haupt : fehlt) is not { } w) continue;
+                int m = Math.Max(0, w.Meter);
+                switch (w.Art)
+                {
+                    case Wegart.Zugmaschine:
+                        soll[Fahrzeugart.Zug] += (long)W(Wert.BedarfContainerJeStunde) * (W(Wert.BedarfZugSekunden) * 1000L + (long)W(Wert.BedarfZugJe100Meter) * m * 10) / 3600;
+                        imStapler += W(Wert.BedarfContainerJeStunde) * 1000L;
+                        break;
+                    case Wegart.Boden: soll[Fahrzeugart.Portal] += (long)W(Wert.BedarfContainerJeStunde) * (W(Wert.BedarfPortalSekunden) * 1000L + (long)W(Wert.BedarfPortalJe100Meter) * m * 10) / 3600; break;
+                    case Wegart.Mulde: soll[Fahrzeugart.Mulde] += (long)W(Wert.BedarfTonnenJeStunde) * 1000 / W(Wert.MuldeKg) * (W(Wert.BedarfMuldeSekunden) * 1000L + (long)W(Wert.BedarfMuldeJe100Meter) * m * 10) / 3600; break;
+                }
             }
         }
         // Abholung: verteilt auf die Lager, aus denen Kunden etwas bekommen
@@ -56,6 +63,16 @@ public sealed partial class Hafen
             if (n > 0 || da > 0) alle.Add(new(art, n, da, FreieHeime(art).Count));
         }
         return alle;
+    }
+
+    /// <summary>Kann der Kran die Ladung am Kai nirgends hinbringen, und zu einem Lager fehlt nur das Fahrzeug? Dann ist das der Weg dorthin.</summary>
+    private Kranweg? FehlenderWeg(Kran k)
+    {
+        if (k.Schiff is not { Phase: Schiffsphase.LegtAn or Schiffsphase.Entlaedt } s) return null;
+        var wege = Wege(k, s.Ware);
+        foreach (var w in wege) if (w.Hindernis.Leer) return null;
+        foreach (var w in wege) if (w.Hindernis.Art == Grundart.FehltGeraet) return w;
+        return null;
     }
 
     /// <summary>Der erste Weg, den dieser Kran nähme, wenn alle Geräte da wären und Platz ist.</summary>
@@ -133,6 +150,7 @@ public sealed partial class Hafen
                         else alle.Add(new(Meldung.KeinZiel, k.Nr));
                     }
                     else if (Braucht(w.Value.Art) is >= 0 and var art && art != Fahrzeugart.Portal) Geraet(k.Nr, art);
+                    if (FehlenderWeg(k) is { } fw && (w == null || Braucht(fw.Art) != Braucht(w.Value.Art))) Geraet(k.Nr, Braucht(fw.Art));
                     if (Warteanteil(k) >= W(Wert.WarteanteilMelden)) alle.Add(new(Meldung.WartetAufFahrzeuge, k.Nr, w == null ? -1 : Braucht(w.Value.Art), Warteanteil(k)));
                     if (k.Schiff is { OhnePlatz: > 0, Phase: Schiffsphase.LegtAn or Schiffsphase.Entlaedt } sch && !(w == null && k.Greifer && Ware(sch.Ware).DirektInLkw && StellungVon(k.Nr, Abfahrt) != Stellung.Gesperrt)) alle.Add(new(Meldung.KeinPlatzFuerSchiff, k.Nr, sch.Ware, sch.OhnePlatz));
                     break;

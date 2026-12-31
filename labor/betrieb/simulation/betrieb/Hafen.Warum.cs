@@ -35,7 +35,11 @@ public sealed partial class Hafen
         {
             case Schiffsphase.LegtAn: return new(Grundart.SchiffLegtAn, s.Nr);
             case Schiffsphase.LegtAb: return new(Grundart.SchiffLegtAb, s.Nr);
-            case Schiffsphase.Entlaedt: return s.OhnePlatz > 0 && Kran(s.Kran)!.Wahl.Art == Wegart.Keiner ? new(Grundart.KeinPlatzFuerLadung, s.Ware, s.OhnePlatz) : new(Grundart.WirdEntladenVon, s.Kran);
+            case Schiffsphase.Entlaedt:
+                // Weiß der Kran gerade nicht wohin mit der Ladung, wartet das Schiff aus demselben Grund
+                var k0 = Kran(s.Kran)!;
+                if (k0.Wahl.Art != Wegart.Keiner || k0.Zustand != Kranphase.Frei) return new(Grundart.WirdEntladenVon, s.Kran);
+                return s.OhnePlatz > 0 ? new(Grundart.KeinPlatzFuerLadung, s.Ware, s.OhnePlatz) : k0.Wahl.Satz.Leer ? new(Grundart.WirdEntladenVon, s.Kran) : k0.Wahl.Satz;
         }
         bool passt = false;
         foreach (var a in Anlagen) passt |= a is Kran k && k.Greifer != Stueck(s.Ware);
