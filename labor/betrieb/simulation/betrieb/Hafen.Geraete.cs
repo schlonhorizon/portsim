@@ -117,10 +117,14 @@ public sealed partial class Hafen
         {
             // Stehen zwei in der Schlange einander im Weg, kommt keiner an den Kran. Dann räumt einer den Platz.
             if (f.Heim >= 0 && Takt - f.StehtSeit > 240 && Festgefahren(f, k)) Losfahren(f, Flaeche.Platz(f.Heim));
+            // Auch ein Kunde macht nach zehn Minuten Platz und versucht es vom Warteplatz aus. Sonst führen andere den ganzen Tag an ihm vorbei.
+            if (f.Art.Kunde && Takt - f.StehtSeit > 1200) Heim(f);
+            if (!f.Faehrt && f.Art.Kunde && Takt - f.WartetSeit > TakteJeStunde) { Hinaus(f); if (f.Faehrt) { GibAuf(f); return; } }
             if (!f.Faehrt) f.Grund = grund;
             return;
         }
-        foreach (var p in k.Plaetze) if (p.Art == Platzart.Kranschlange && p.Nimmt(f.Art.Nummer) && Losfahren(f, p)) return;
+        // Wer schon vergeblich in der Schlange stand, fährt nur noch direkt unter den Kran
+        if (!f.Art.Kunde || Takt - f.WartetSeit < 1200) foreach (var p in k.Plaetze) if (p.Art == Platzart.Kranschlange && p.Nimmt(f.Art.Nummer) && Losfahren(f, p)) return;
         f.Grund = grund;
         if (f.Art.Kunde && Takt - f.WartetSeit > 2 * TakteJeStunde) { Hinaus(f); if (f.Faehrt) GibAuf(f); else f.Grund = grund; }
     }

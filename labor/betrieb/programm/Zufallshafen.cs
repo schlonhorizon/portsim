@@ -176,8 +176,8 @@ internal sealed class Zufallshafen
             // Wird es erst noch geräumt, kann genau das daran scheitern, dass etwas zugebaut ist. Dann kommt das davor dran.
             if (a.Phase == Anlagenphase.WirdGeraeumt) { _geprueft = null; continue; }
             if (a.Phase != Anlagenphase.Steht) return;
-            // Nie das Letzte seiner Art, sonst hat die Ladung kein Ziel mehr
-            if (zurueck < 0 && (a is Lager && (Steht(b => b is Lager) < 2 || a.Teil.Wert == 1 && Strom < 2) || a is Halde && Steht(b => b is Halde) < 2)) continue;
+            // Nie das Letzte seiner Art, sonst hat die Ladung kein Ziel mehr. Ohne einen Kran für Schüttgut braucht aber niemand eine Halde.
+            if (zurueck < 0 && (a is Lager && (Steht(b => b is Lager) < 2 || a.Teil.Wert == 1 && Strom < 2) || a is Halde && Steht(b => b is Halde) < 2 && H.Anlagen.Exists(b => b is Kran { Greifer: true }))) continue;
             if (a is Lager or Halde) { Tue(Befehlsart.Annahme, nr, 0); Tue(Befehlsart.Leeren, nr); }
             // Geht es noch nicht, etwa weil gerade jemand etwas holt, kommt das davor dran, und in einer Minute noch einmal alles
             if ((zurueck < 0 ? Tue(Befehlsart.Abreissen, "", nr) : Tue(Befehlsart.Ersetzen, "", nr, zurueck)) < 0)
