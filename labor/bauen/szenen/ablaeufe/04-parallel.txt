@@ -1,0 +1,14 @@
+# Ablauf 4: parallele Straße
+lade hafen
+kamera 660 670 170 0 64
+ablauf 04-parallel Parallele Straße im festen Abstand
+absicht Südlich der Landstraße soll eine zweite Straße genau parallel laufen, 40 m daneben.
+tippe Key2 Das Straßenwerkzeug liegt in der Hand.
+knopf Parallel
+druecke Die Hilfe „Parallel“ ist an: 40 m neben jeder geraden Straße liegt eine Hilfslinie.
+fahre 561 661.5 1
+druecke Der Anfang sitzt auf der Parallele.
+fahre 759 658.5 2
+druecke Die Straße ist gebaut, 40 m neben der Landstraße und parallel zu ihr.
+rechts Die Kette ist beendet.
+ende

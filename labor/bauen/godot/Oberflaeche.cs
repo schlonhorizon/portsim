@@ -476,6 +476,8 @@ public partial class Oberflaeche : CanvasLayer
 
     /// <summary>Alles ausblenden, für Bilder, die nur die Karte zeigen.</summary>
     public bool Sichtbar { get => _wurzel.Visible; set => _wurzel.Visible = value; }
+    /// <summary>Was oben gerade als Meldung steht, sonst leer.</summary>
+    public string Meldungstext => _meldungRahmen.Visible ? _meldung.Text.Replace('\u00a0', ' ') : "";
 
     public void Melde(string text, bool rot)
     {

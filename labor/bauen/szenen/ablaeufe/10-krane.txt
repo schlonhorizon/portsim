@@ -1,0 +1,13 @@
+# Ablauf 10: zwei Krane am Kai
+lade hafen
+kamera 980 330 150 0 62
+ablauf 10-krane Zwei Krane am Kai, mit Platz zum Drehen
+absicht Am geraden Kai sollen zwei Mobilkrane stehen, die sich beim Schwenken nicht ins Gehege kommen.
+tippe Key8 Der Mobilkran liegt in der Hand.
+fahre 985 303 1
+druecke Der erste Kran steht.
+fahre 1012 303 1
+abbild hinweis Hier stünde der zweite Kran im Drehkreis des ersten: Der Kreis ist gelb.
+fahre 1045 303 1
+druecke Der zweite Kran steht, sein Kreis war grün.
+ende

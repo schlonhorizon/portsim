@@ -50,13 +50,16 @@ public partial class Werkzeug : Node3D
     public Vector3 Zeigerort { get; private set; }
     public bool ZeigerAufKarte { get; private set; }
     /// <summary>Die Maus gehört gerade der Oberfläche. Dann zeigt das Werkzeug nichts.</summary>
-    public bool Abgelenkt { get; set; }
+    /// <summary>Die Maus steht auf einem Knopf oder Feld der Oberfläche. Kommt sie von dort zurück auf die Karte, wird die Vorschau sofort neu gerechnet.</summary>
+    public bool Abgelenkt { get => _abgelenkt; set { if (_abgelenkt != value) { _abgelenkt = value; _schmutzig = true; } } }
+    private bool _abgelenkt;
     /// <summary>Zählt hoch, wenn sich Werkzeug, Auswahl oder Einstellungen ändern.</summary>
     public int Stand { get; private set; }
 
     // Zeiger
     private Vector2 _maus;
-    private bool _skript, _schmutzig = true;
+    private bool _skript, _schmutzig = true, _umschalt, _nachKlick;
+    private P _klickRoh;
     private P _roh, _ziel;
     private P? _fang;
     /// <summary>Höchstens zwei: eine für die Richtung, eine quer dazu für die Länge.</summary>
@@ -187,6 +190,8 @@ public partial class Werkzeug : Node3D
 
     /// <summary>Ab jetzt gilt wieder die echte Maus. Für Skripte, die Mausereignisse durch denselben Weg schicken wie ein Spieler.</summary>
     public void Echt() => _skript = false;
+    /// <summary>Die Vorschau im nächsten Bild neu rechnen, etwa weil eine Taste gedrückt oder losgelassen wurde.</summary>
+    public void Schmutzig() { _schmutzig = true; Stand++; }
 
     /// <summary>Für Aufnahmen mit echten Ereignissen: Nur Mausbewegungen an diese Stelle zählen, die Maus des Rechners nicht.</summary>
     public Vector2? NurMaus;
@@ -376,6 +381,9 @@ public partial class Werkzeug : Node3D
     {
         _zeit += delta;
         _ruhe += delta;
+        // Umschalt gedrückt oder losgelassen: Die Vorschau springt sofort um, auch wenn die Maus stillsteht
+        bool umschalt = !_skript && Input.IsKeyPressed(Key.Shift);
+        if (umschalt != _umschalt) { _umschalt = umschalt; _schmutzig = true; Stand++; }
         Finde();
         if (_stoerung is { } s && _zeit > s.Bis) { _stoerung = null; _schmutzig = true; }
         if (_schmutzig) Erneuere();
@@ -921,7 +929,13 @@ public partial class Werkzeug : Node3D
                 switch (z.Finde(_traegt))
                 {
                     case Knoten k:
-                        _ziel = Raste(_roh, null, null, false, false);
+                        // Ein Straßenende an einer geraden Straße rastet wie beim Ziehen ein: Winkel zur Straße am anderen Ende, Hilfslinien, Rasterpunkte
+                        if (Strassenende(z, k) is { } fern)
+                        {
+                            _endeVon = fern.Ort;
+                            _ziel = Frage(new Fangfrage { Von = fern.Ort, Bezuege = fern.Bezuege, Ziele = false, OhneKnoten = k.Id }).Ort;
+                        }
+                        else _ziel = Raste(_roh, null, null, false, false);
                         Anleitung = z.AnKnoten(k.Id).Count >= 3 ? "Klick setzt die Kreuzung. Die Straßen daran folgen." : "Klick setzt das Straßenende. Die Straße folgt.";
                         if (_ziel != k.Ort) _befehl = Befehl.Knoten(k.Id, _ziel);
                         break;
@@ -1017,6 +1031,7 @@ public partial class Werkzeug : Node3D
         Masse.Clear();
         _kreuzungen.Clear();
         _fangJetzt = null;
+        _endeVon = null;
         _plan = null;
         _fang = null;
         _hilfslinien.Clear();
@@ -1033,8 +1048,12 @@ public partial class Werkzeug : Node3D
         float versuchBreite = 1;
         bool versuchZu = false;
         bool zeigt = _skript ? ZeigerAufKarte : ZeigerAufKarte && !Abgelenkt;
+        // Gleich nach einem Klick steht die Maus noch auf dem gesetzten Punkt. Was dort nicht geht, ist kein Fehler des Spielers:
+        // Rot und der Satz dazu kommen erst, wenn er die Maus bewegt hat
+        if (_nachKlick && _roh.Bis(_klickRoh) > Math.Max(1_000, (int)(8 * JePixel * 1000))) _nachKlick = false;
         if (zeigt) Stelle(versuch, ref versuchBreite, ref versuchZu);
         else { Anleitung = ""; _befehl = null; }
+        if (zeigt && _nachKlick && _befehl != null && !Bau.Plane(_befehl).Geht) { _befehl = null; versuch.Clear(); }
 
         // Die Maus steht auf einem Knopf „Einbahn“, „Zwei Spuren“ oder „Vier Spuren“: Die Straße zeigt, was der Klick aus ihr macht
         bool typSchau = false;
@@ -1098,7 +1117,9 @@ public partial class Werkzeug : Node3D
                 var danach = _plan.Danach!;
                 _haupt.Werke.Vorschau(_plan);
                 // Drei Stufen (R21, Regel 6): frei ist blau, mit Hinweis gelb, unmöglich rot
-                ZeigertextGelb = _plan.Neu.Concat(_plan.Geaendert).Any(id => Regeln.Maengel(Karte, danach, id).Count > 0);
+                // Eine Straße ohne Anschluss ist beim Ziehen kein Mangel: Das offene Ende zeigt der leere Ring. Gelb und der Satz kommen erst am gebauten Stück
+                bool strassenzug = _plan.Befehl.Art == BefehlArt.StrasseBauen;
+                ZeigertextGelb = _plan.Neu.Concat(_plan.Geaendert).Any(id => Regeln.Maengel(Karte, danach, id).Any(m => !strassenzug || !m.StartsWith("Kein Anschluss")));
                 var alteKurven = z.Stuecke.Values.Select(s => s.Kurve).ToHashSet();
                 bool einfahrt = _plan.Befehl.Art is BefehlArt.EinfahrtSetzen or BefehlArt.EinfahrtEntfernen;
                 if (einfahrt && z.Finde(_plan.Befehl.Wert) is Rechteck platz)
@@ -1132,12 +1153,15 @@ public partial class Werkzeug : Node3D
                 var zeilen = _plan.Hinweis.Split('\n', 2);
                 // Am Zeiger steht nur das Nötigste: der erste Satz dessen, was fehlt. Der ganze Satz steht nach dem Bau am Symbol
                 string fehlt = zeilen.Length > 1 ? KurzerHinweis(zeilen[1]) : "";
+                if (strassenzug && fehlt.StartsWith("!  Kein Anschluss")) fehlt = "";
                 Zeigertext = zeilen[0] + (fehlt.Length > 0 ? "\n" + fehlt : "");
                 if (_plan.Befehl.Art == BefehlArt.StrasseBauen)
                 {
                     // Länge und Winkel stehen am Boden. Am Zeiger steht nur, woran es eingerastet ist und was fehlt
                     Kreuzungswinkel(_plan, mass);
                     string wort = _fangJetzt?.Wort ?? "";
+                    // Läuft die Straße durch eine Lagergasse, steht das vor dem Klick am Zeiger
+                    if (wort.Length == 0 && zeilen[0].Contains("durch die Gasse")) wort = "durch die Gasse";
                     Zeigertext = wort + (fehlt.Length > 0 ? (wort.Length > 0 ? "\n" : "") + fehlt : "");
                 }
                 if (_plan.Befehl.Art == BefehlArt.EinfahrtSetzen) Zeigertext = "Einfahrt setzen · dann " + zeilen[0];
@@ -1215,6 +1239,11 @@ public partial class Werkzeug : Node3D
             {
                 ZeichneStrassenhilfen(mass);
                 if (Zeigertext.Length == 0 && _fangJetzt?.Wort is { Length: > 0 } wort) Zeigertext = wort;
+            }
+            if (Art == Werkzeugart.Verschieben && _endeVon is { } endeVon && _fangJetzt is { } endfang)
+            {
+                ZeichneEndhilfen(endfang, endeVon, mass);
+                if (_fangJetzt?.Wort is { Length: > 0 } wie) Zeigertext = wie;
             }
             if (Art is Werkzeugart.Lager or Werkzeugart.Halde or Werkzeugart.Parkplatz)
             {
@@ -1379,6 +1408,9 @@ public partial class Werkzeug : Node3D
         }
         _schmutzig = true;
         Stand++;
+        // Wo geklickt wurde: Solange die Maus dort ruht, bleibt die Vorschau still
+        _klickRoh = _roh;
+        _nachKlick = true;
     }
 
     /// <summary>Eingabe oder Klick auf den letzten Punkt: Mauer oder Fläche aus den gesetzten Punkten bauen.</summary>

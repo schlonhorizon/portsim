@@ -1,0 +1,11 @@
+# Ablauf 9: Parkstreifen an die Straße
+lade hafen
+kamera 760 715 150 0 64
+ablauf 09-parkplatz Parkstreifen an die Landstraße
+absicht An der Nordseite der Landstraße soll ein Parkstreifen für Zugmaschinen liegen.
+tippe Key7 Das Parkwerkzeug liegt in der Hand.
+fahre 700 707 1
+druecke Der Anfang des Streifens sitzt an der Straße.
+fahre 820 708 2
+druecke Der Parkstreifen ist gebaut.
+ende

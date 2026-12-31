@@ -63,6 +63,8 @@ public sealed class Fangfrage
     public bool SchrittImmer;
     /// <summary>Gesucht wird die Ecke oder Kante einer Fläche, nicht das Ende einer Straße: Dann liegen die Hilfslinien am Rand der Straßen und in Flucht der Lagerkanten.</summary>
     public bool Flaeche;
+    /// <summary>Dieser Knoten hängt gerade selbst an der Maus: Von ihm gehen keine Hilfslinien aus, und er ist kein Punkt für eine Flucht.</summary>
+    public int OhneKnoten;
     /// <summary>Was beim letzten Mal eingerastet war. Losgelassen wird erst etwas später, damit nichts flackert.</summary>
     public Fang? Gehalten;
 }
@@ -113,7 +115,12 @@ public static class Einrasten
     }
 
     /// <summary>Eine unendliche Linie, an der der Zeiger einrasten kann, mit dem Punkt, von dem sie ausgeht.</summary>
-    private readonly record struct Leitlinie(Vek Anker, Vek Richtung, string Art, string Wort);
+    /// <param name="Reich">So weit greift die Linie mindestens, auch wenn die übrigen Hilfen enger fassen. Die Achse einer Lagergasse fängt fast auf der ganzen Gasse.</param>
+    private readonly record struct Leitlinie(Vek Anker, Vek Richtung, string Art, string Wort, double Reich = 0)
+    {
+        /// <summary>Abstand des Punkts von der Linie, so gestaucht, dass die Linie bis zu ihrer eigenen Reichweite greift.</summary>
+        public double Neben(Vek punkt, double greif) => Math.Abs((punkt - Anker).Kreuz(Richtung)) * greif / Math.Max(greif, Reich);
+    }
 
     private static int Weite(Fangfrage f, double pixel, int hoechstens, int mindestens = 1_000) => (int)Math.Clamp(pixel * f.JePixel * 1000, mindestens, hoechstens);
 
@@ -231,7 +238,9 @@ public static class Einrasten
     /// </summary>
     private static void AufDerStrasse(Zustand z, Fangfrage f, Fang fang, Stueck s, P auf, P von)
     {
-        int fenster = Weite(f, 14, 5_000, 2_000);
+        // So großzügig wie auf freiem Feld: Dort rastet der Winkel in einem Fenster von 8 Grad ein. Auf einer Straße darf der Punkt
+        // dafür so weit rutschen, wie 8 Grad auf die Länge der neuen Linie ausmachen, aber nie weiter als 6 m vom Zeiger
+        int fenster = (int)Math.Clamp(Math.Max(14 * f.JePixel * 1000, von.Bis(auf) * Math.Tan(Stufen[0].Fenster * Math.PI / 180)), 2_000, Hoechstens);
         var linie = Inhalt.Linie(s, z);
         P endeA = z.Knoten[s.Von].Ort, endeB = z.Knoten[s.Nach].Ort;
         bool Geht(P q, double anteil) =>
@@ -323,7 +332,7 @@ public static class Einrasten
             double nah = greif;
             foreach (var l in leit)
             {
-                double d = Math.Abs((roh - l.Anker).Kreuz(l.Richtung));
+                double d = l.Neben(roh, greif);
                 if (d < nah) { nah = d; erste = l; }
             }
             if (erste is { } e1)
@@ -413,6 +422,15 @@ public static class Einrasten
                     wort = "in Flucht mit " + name;
                 }
             if (treffer is { } h) { fang.Linien.Add(h); fang.Wort = wort; laengeFest = true; }
+            // Läuft die neue Linie genau auf einer Hilfslinie entlang, etwa auf der Parallele oder der Achse einer Gasse, sagt das Wort am Zeiger das auch am Ende
+            if (fang.Wort.Length == 0)
+                foreach (var l in leit)
+                    if (Math.Abs(l.Richtung.Kreuz(richtung)) < 0.002 && Math.Abs((von - l.Anker).Kreuz(l.Richtung)) < 60)
+                    {
+                        fang.Wort = l.Wort;
+                        fang.Linien.Add(new Hilfslinie(l.Anker.Mm, ziel.Mm, l.Art, true));
+                        break;
+                    }
             fang.Linien.Insert(0, new Hilfslinie(vonP, ziel.Mm, "Winkel", true));
         }
         else
@@ -422,7 +440,7 @@ public static class Einrasten
             double nah = greif;
             foreach (var l in leit)
             {
-                double d = Math.Abs((roh - l.Anker).Kreuz(l.Richtung));
+                double d = l.Neben(roh, greif);
                 if (d < nah) { nah = d; erste = l; }
             }
             if (erste is { } e1)
@@ -476,7 +494,7 @@ public static class Einrasten
     {
         var bereich = new Rahmen(f.Roh.X, f.Roh.Y, f.Roh.X, f.Roh.Y).Weiter(250_000);
         foreach (var k in z.Knoten.Values)
-            if (bereich.Enthaelt(k.Ort) && z.AnKnoten(k.Id).Count != 2) yield return (k.Ort, z.AnKnoten(k.Id).Count >= 3 ? "der Kreuzung" : "dem Straßenende");
+            if (k.Id != f.OhneKnoten && bereich.Enthaelt(k.Ort) && z.AnKnoten(k.Id).Count != 2) yield return (k.Ort, z.AnKnoten(k.Id).Count >= 3 ? "der Kreuzung" : "dem Straßenende");
         foreach (var r in z.Rechtecke.Values)
             foreach (var e in r.Ecken)
                 if (bereich.Enthaelt(e)) yield return (e, "der Ecke von " + z.Name(r.Id));
@@ -488,18 +506,18 @@ public static class Einrasten
         var liste = new List<Leitlinie>();
         Vek roh = Vek.Aus(f.Roh);
         var bereich = new Rahmen(f.Roh.X, f.Roh.Y, f.Roh.X, f.Roh.Y).Weiter(300_000);
-        void Dazu(Vek anker, Vek richtung, string art, string wort)
+        void Dazu(Vek anker, Vek richtung, string art, string wort, double reich = 0)
         {
             richtung = richtung.Eins;
             foreach (var l in liste)
                 if (Math.Abs(l.Richtung.Kreuz(richtung)) < 0.01 && Math.Abs((anker - l.Anker).Kreuz(l.Richtung)) < 300) return;
-            liste.Add(new Leitlinie(anker, richtung, art, wort));
+            liste.Add(new Leitlinie(anker, richtung, art, wort, reich));
         }
 
         if (f.Hilfen.HasFlag(Hilfe.Linien))
             foreach (var k in z.Knoten.Values)
             {
-                if (!bereich.Enthaelt(k.Ort)) continue;
+                if (!bereich.Enthaelt(k.Ort) || k.Id == f.OhneKnoten) continue;
                 var an = z.AnKnoten(k.Id);
                 foreach (var s in an)
                 {
@@ -532,7 +550,8 @@ public static class Einrasten
                 {
                     var tore = Inhalt.Tore(r);
                     for (int i = 0; i + 1 < tore.Count; i += 2)
-                        Dazu(Vek.Aus(tore[i].Ort), Vek.Aus(tore[i + 1].Ort) - Vek.Aus(tore[i].Ort), "Gasse", "durch die Gasse von " + z.Name(r.Id));
+                        // Wer in die Gasse zeigt, meint die Gasse: Ihre Achse greift 6 m weit, also fast auf ihrer ganzen Breite
+                        Dazu(Vek.Aus(tore[i].Ort), Vek.Aus(tore[i + 1].Ort) - Vek.Aus(tore[i].Ort), "Gasse", "durch die Gasse von " + z.Name(r.Id), Math.Min(Hoechstens, tore[i].Breite / 2 - 1_000));
                 }
             }
             // Eine Fläche sitzt am Rand der Straße

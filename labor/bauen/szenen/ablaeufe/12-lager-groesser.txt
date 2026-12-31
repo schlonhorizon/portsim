@@ -1,0 +1,17 @@
+# Ablauf 12: ein Lager an der Kante größer ziehen
+lade hafen
+werkzeug lager
+klick 850 531
+klick 973 532
+klick 970 468
+werkzeug auswahl
+zeiger weg
+kamera 915 470 200 0 64
+ablauf 12-lager-groesser Ein Lager an der Kante größer ziehen
+absicht Das Containerlager soll nach hinten um Reihen wachsen. Was steht, bleibt stehen.
+tippe V Das Werkzeug „Verschieben“ liegt in der Hand.
+fahre 912 466.5 1
+druecke Die hintere Kante hängt an der Maus.
+fahre 913 428 2
+druecke Das Lager ist tiefer geworden.
+ende

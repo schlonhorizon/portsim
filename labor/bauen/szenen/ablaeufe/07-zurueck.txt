@@ -1,0 +1,17 @@
+# Ablauf 7: verklickt, Rechtsklick nimmt einen Klick zurück
+lade hafen
+kamera 1090 662 170 0 64
+ablauf 07-zurueck Verklickt: Rechtsklick nimmt einen Klick zurück
+absicht Von der Landstraße soll ein Viertelkreis erst nach Süden und dann nach Westen führen. Der Richtungspunkt wird zuerst falsch gesetzt.
+tippe Key2 Das Straßenwerkzeug liegt in der Hand.
+tippe C Die Form ist jetzt „Bogen“.
+fahre 1100 700 1
+druecke Der Anfang sitzt auf der Landstraße.
+fahre 1130 650 1
+druecke Der Richtungspunkt ist gesetzt, aber schief.
+rechts Der Richtungspunkt ist wieder weg, der Anfang steht noch.
+fahre 1100.5 640 1
+druecke Der Richtungspunkt liegt jetzt genau senkrecht unter dem Anfang.
+fahre 1061 640 1
+druecke Der Bogen ist gebaut.
+ende

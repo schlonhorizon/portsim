@@ -1,0 +1,12 @@
+# Ablauf 6: eine Straße über eine andere ziehen
+lade hafen
+kamera 650 692 210 0 64
+ablauf 06-kreuzung Über die Landstraße hinweg: eine Kreuzung
+absicht Eine neue Straße soll die Landstraße rechtwinklig kreuzen.
+tippe Key2 Das Straßenwerkzeug liegt in der Hand.
+fahre 650 760 0
+druecke Der Anfang ist gesetzt, nördlich der Landstraße.
+fahre 652 641 2
+druecke Die Straße ist gebaut. Wo sie die Landstraße kreuzt, ist eine Kreuzung entstanden.
+rechts Die Kette ist beendet.
+ende

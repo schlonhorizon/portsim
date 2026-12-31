@@ -1,0 +1,14 @@
+# Ablauf 2: ein Bogen von 90 Grad am Ende der Landstraße
+lade hafen
+kamera 475 722 160 0 64
+ablauf 02-bogen 90-Grad-Bogen am Ende der Landstraße
+absicht Die Landstraße soll am westlichen Ende in einem Viertelkreis nach Norden abbiegen.
+tippe Key2 Das Straßenwerkzeug liegt in der Hand.
+tippe C Die Form ist jetzt „Bogen“: Anfang, Richtungspunkt, Ende.
+fahre 500.5 700.5 1
+druecke Der Anfang sitzt auf dem Ende der Landstraße.
+fahre 439 701 1
+druecke Der Richtungspunkt liegt in der Verlängerung der Landstraße.
+fahre 441 761 2
+druecke Der Bogen ist gebaut: ein Viertelkreis nach Norden.
+ende

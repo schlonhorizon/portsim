@@ -1,0 +1,21 @@
+# Ablauf 11: einen Punkt der Straße verschieben
+lade hafen
+werkzeug strasse
+option winkel aus
+option punkte aus
+klick 900 540
+klick 907 640
+zurueck
+option winkel an
+option punkte an
+werkzeug auswahl
+zeiger weg
+kamera 900 598 210 0 64
+ablauf 11-verschieben Ein Straßenende verschieben
+absicht Die Stichstraße endet schief. Ihr Ende soll so verschoben werden, dass sie gerade nach Norden läuft.
+tippe V Das Werkzeug „Verschieben“ liegt in der Hand.
+fahre 906.5 639 1
+druecke Das Straßenende hängt an der Maus.
+fahre 901.5 662 2
+druecke Das Ende ist abgesetzt. Die Straße läuft jetzt gerade.
+ende

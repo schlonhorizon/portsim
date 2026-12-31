@@ -1,0 +1,18 @@
+# Ablauf 5: Lager an die Straße setzen und die Straße hindurchziehen
+lade hafen
+kamera 915 500 190 0 64
+ablauf 05-lager-strasse Lager an die Straße setzen und die Straße hindurchziehen
+absicht Ein Containerlager soll parallel zur Straße im Terminal stehen. Danach soll eine Straße der Länge nach durch seine Gasse laufen.
+tippe Key5 Das Lagerwerkzeug liegt in der Hand.
+fahre 850 531 1
+druecke Die erste Ecke sitzt am Rand der Straße.
+fahre 973 532 1
+druecke Die Vorderkante liegt parallel zur Straße.
+fahre 970 468 1
+druecke Das Lager ist gebaut.
+tippe Key2 Das Straßenwerkzeug liegt in der Hand.
+fahre 822 499 1
+druecke Der Anfang liegt vor dem Lager auf der Achse der Gasse.
+fahre 1012 500 2
+druecke Die Straße ist gebaut. Im Lager ist die Gasse die Straße.
+ende

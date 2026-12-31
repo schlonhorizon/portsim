@@ -1,0 +1,14 @@
+# Ablauf 8: Umschalt setzt das Einrasten aus
+lade hafen
+kamera 1010 738 180 0 64
+ablauf 08-frei Krummer Winkel gewollt: Umschalt setzt das Einrasten aus
+absicht Von der Landstraße soll eine Straße in einem krummen Winkel abgehen, den das Einrasten nicht anbietet.
+tippe Key2 Das Straßenwerkzeug liegt in der Hand.
+fahre 1000 700 1
+druecke Der Anfang sitzt auf der Landstraße.
+fahre 1043 771 2
+unten Shift Umschalt ist gedrückt: Die Hilfen sind aus, die Linie folgt genau der Maus.
+druecke Die Straße ist gebaut, im krummen Winkel.
+oben Shift Umschalt ist losgelassen.
+rechts Die Kette ist beendet.
+ende

@@ -21,6 +21,10 @@ public partial class Werkzeug
     public readonly List<Bodenmass> Masse = new();
 
     private Fang? _fangJetzt, _fangDavor;
+    /// <summary>Woran der Zeiger gerade eingerastet ist, als eine Zeile. Für die Aufnahme der Abläufe.</summary>
+    public string Fangbericht => _fangJetzt is { } f
+        ? $"{f.Art} bei {f.Ort.X / 1000.0:0.###} {f.Ort.Y / 1000.0:0.###}, Wort „{f.Wort}“, Winkel {(f.Winkel is { } w ? $"{w.Grad:0.##} Grad zu {w.Zu}{(w.Glatt ? ", glatt" : "")}" : "keiner")}"
+        : "nichts";
     private string _bezugName = "der Straße";
 
     public void Schalte(Hilfe hilfe) { Hilfen ^= hilfe; _schmutzig = true; Stand++; }
@@ -113,7 +117,8 @@ public partial class Werkzeug
                 var fang = Frage(new Fangfrage { Von = leit, Bezuege = [new Bezug(schenkel.X, schenkel.Y, "dem ersten Schenkel", true)], GleicheLaenge = anfang.Bis(leit) });
                 _ziel = fang.Ort;
                 Anleitung = "Bogen: Klick setzt das Ende. Rechtsklick nimmt den Richtungspunkt zurück.";
-                if (_ziel == leit) return;
+                // Die Maus ruht noch auf dem Richtungspunkt: Ein Bogen ohne Länge ist nichts, was man zeigen müsste
+                if (_ziel == leit || _nachKlick) return;
                 // Liegt das Ende in Verlängerung des ersten Schenkels, ist es eine Gerade
                 bool gerade = Mathf.Abs((D(_ziel) - D(leit)).Normalized().Cross(schenkel)) < 0.002f && (D(_ziel) - D(leit)).Dot(schenkel) > 0;
                 form = gerade ? Bogen.Strecke(anfang, _ziel) : new Bogen(anfang, leit, _ziel, false);
@@ -249,6 +254,61 @@ public partial class Werkzeug
             Strich(N(h.Stark ? "stark" : "blass"), [h.Von, bis], (h.Stark ? 0.16f : 0.09f) * Mathf.Max(1, mass));
             if (h.Stark && h.Art is not "Winkel") Ring(N("stark"), h.Von, 0.5f * mass);
         }
+    }
+
+    /// <summary>Beim Verschieben eines Straßenendes: das andere Ende der Straße. Von dort aus werden Winkel und Länge gemessen.</summary>
+    private P? _endeVon;
+
+    /// <summary>
+    /// Der Knoten ist das freie Ende genau einer geraden Straße. Dann lässt er sich führen wie das Ende einer Straße, die gerade gezogen wird:
+    /// Zurück kommen das andere Ende und die Richtungen, zu denen dort Winkel gemessen werden.
+    /// </summary>
+    private (P Ort, List<Bezug> Bezuege)? Strassenende(Zustand z, Knoten k)
+    {
+        var an = z.AnKnoten(k.Id);
+        if (an.Count != 1 || !an[0].Form.Gerade) return null;
+        var s = an[0];
+        var fern = z.Knoten[s.Von == k.Id ? s.Nach : s.Von];
+        // Die Straße, an der das andere Ende hängt, gibt die Richtung vor
+        _bezug = null;
+        _bezugName = "der Straße";
+        foreach (var o in z.AnKnoten(fern.Id))
+        {
+            if (o.Id == s.Id) continue;
+            var weg = Inhalt.Weg(o, fern.Id);
+            _bezug = new Vector2(weg.X, weg.Y).Normalized();
+            break;
+        }
+        return (fern.Ort, Bezuege(fern.Ort, _bezug != null));
+    }
+
+    /// <summary>Hilfslinien, Winkel und Länge, während ein Straßenende an der Maus hängt.</summary>
+    private void ZeichneEndhilfen(Fang fang, P von, float mass)
+    {
+        ZeichneHilfslinien(fang, mass);
+        if (von == _ziel) return;
+        if (Wirksam.HasFlag(Hilfe.Raster))
+        {
+            Vector2 r = (D(_ziel) - D(von)).Normalized();
+            int lang = von.Bis(_ziel), punkte = Math.Min(60, lang / Einrasten.Rasterschritt + 2);
+            for (int i = 1; i <= punkte; i++)
+            {
+                bool hier = fang.AufRaster && Math.Abs(i * Einrasten.Rasterschritt - lang) < 100;
+                Ring(N(hier ? "stark" : "raster"), Mm(D(von) + r * i * Einrasten.Rasterschritt), (hier ? 0.42f : i % 5 == 0 ? 0.30f : 0.20f) * mass);
+            }
+        }
+        if (fang.Winkel is { } w)
+        {
+            Vector2 a = new((float)w.BezugX, (float)w.BezugY), b = new((float)w.NachX, (float)w.NachY);
+            if (a.Dot(b) < 0 && w.Grad > 90.05) { a = -a; w = w with { Grad = 180 - w.Grad }; }
+            if (w.Grad is > 0.5 and < 179.5)
+            {
+                Strich(N("blass"), [w.Scheitel, Mm(D(w.Scheitel) + a * Mathf.Clamp(7f * mass, 5f, 60f) * 1300)], 0.09f * Mathf.Max(1, mass));
+                Winkelbild(w.Scheitel, a, b, w.Grad, mass, w.Zu.Length > 0 && !w.Zu.StartsWith("de") ? " zu " + w.Zu : "");
+            }
+        }
+        var quer = (_ziel - von).Links.Auf(Stueck.Breite(Typ) / 2 + (int)(2_500 * Mathf.Max(1, mass)));
+        Masse.Add(new Bodenmass(Am(von + (_ziel - von).Bruch(1, 2) + quer), Inhalt.Meter(von.Bis(_ziel)) + " m", 0));
     }
 
     /// <summary>Beim Aufziehen einer Fläche: Hilfslinien, der Winkel der Vorderkante und am Boden, wie viel hineinpasst.</summary>

@@ -17,6 +17,8 @@ namespace Portsim.Labor.Bild;
 /// umwidmen zug|lkw|autos · szene NAME · nah X Y ABSTAND GIER NEIGUNG · weit X Y ABSTAND GIER NEIGUNG · halte a|c|d · vorschau
 /// echt maus X Y · echt klick · echt rechts · echt taste NAME: echte Maus- und Tastenereignisse statt direkter Aufrufe
 /// „halte“ legt das Werkzeug weg und nimmt die Szene zweimal auf: von oben ohne Oberfläche für den Vergleich, aus der Nähe als Bild.
+/// Abläufe für die Abnahme (Auftrag O): ablauf KURZ Titel · absicht Satz · fahre X Y [BILDER] · druecke [was geschehen soll] · rechts [..] ·
+/// tippe TASTE [..] · knopf Aufschrift · unten TASTE · oben TASTE. Alles mit echten Maus- und Tastenereignissen; je Schritt ein Bild.
 /// „merke“ hält das Bild ohne Oberfläche fest, „differenz“ legt ein Bild ab, in dem jeder veränderte Bildpunkt grell ist, und nennt ihre Zahl.
 /// </summary>
 public partial class Skript : Node
@@ -30,6 +32,15 @@ public partial class Skript : Node
     private string? _bild, _merke;
     private readonly Dictionary<string, Image> _gemerkt = new();
 
+    // ---- Abläufe: Bildfolgen mit echten Mausbewegungen
+    private sealed record Abbild(string Datei, string Art, string Text, string Meldung, string AmZeiger, int Klicks, int Tasten, double Zeit);
+    private string _ablauf = "", _ablaufTitel = "", _ablaufAbsicht = "";
+    private readonly List<Abbild> _abbilder = new();
+    private (string Art, string Text)? _abbild;
+    private int _klicks, _tasten;
+    private double _dauer;
+    private Vector2? _mausWelt;
+
     public Skript(Haupt haupt, string datei, string ordner)
     {
         _haupt = haupt;
@@ -41,6 +52,20 @@ public partial class Skript : Node
         DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
         DisplayServer.WindowSetSize(new Vector2I(1600, 900));
         haupt.Oberflaeche.Zeiger = true;
+        // Jedes Ereignis einzeln: Sonst verschmilzt Godot eine Bewegung des Skripts mit einer der echten Maus, und die des Skripts geht verloren
+        Input.UseAccumulatedInput = false;
+    }
+
+    /// <summary>Kennung der Ereignisse, die das Skript selbst schickt.</summary>
+    private const int Geraet = 77;
+
+    /// <summary>
+    /// Solange ein Skript läuft, zählen nur seine eigenen Ereignisse. Liegt die Maus des Rechners gerade über dem Fenster
+    /// oder tippt jemand, während es den Fokus hat, käme das sonst mitten in die Aufnahme.
+    /// </summary>
+    public override void _Input(InputEvent e)
+    {
+        if (e.Device != Geraet && e is InputEventMouse or InputEventKey) GetViewport().SetInputAsHandled();
     }
 
     private static float Z(string s) => float.Parse(s, CultureInfo.InvariantCulture);
@@ -53,6 +78,17 @@ public partial class Skript : Node
             GetViewport().GetTexture().GetImage().SaveJpg(Path.Combine(_ordner, _bild + ".jpg"), 0.88f);
             GD.Print($"Bild {_bild}");
             _bild = null;
+        }
+        if (_abbild is { } ab)
+        {
+            var bild = GetViewport().GetTexture().GetImage();
+            bild.Resize(1280, 720, Image.Interpolation.Lanczos);
+            string datei = $"{_abbilder.Count + 1:00}.jpg";
+            Directory.CreateDirectory(Path.Combine(_ordner, _ablauf));
+            bild.SaveJpg(Path.Combine(_ordner, _ablauf, datei), 0.84f);
+            _abbilder.Add(new Abbild(datei, ab.Art, ab.Text, _haupt.Oberflaeche.Meldungstext, _haupt.Werkzeug.Zeigertext, _klicks, _tasten, _dauer));
+            if (OS.GetCmdlineUserArgs().Contains("--genau")) GD.Print($"Abbild {datei} {ab.Art}: Ort {_haupt.Werkzeug.Zeigerort}, über {(GetViewport().GuiGetHoveredControl() is { } c ? c.GetPath().ToString() : "nichts")}, Zeiger „{_haupt.Werkzeug.Zeigertext}“");
+            _abbild = null;
         }
         if (_merke != null)
         {
@@ -79,7 +115,33 @@ public partial class Skript : Node
                 return;
             }
         }
+        SchliesseAblauf();
         GetTree().Quit();
+    }
+
+    private static string J(string s) => "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\n", " / ") + "\"";
+
+    /// <summary>Schreibt zum Ablauf auf, welche Bilder es gibt, wie viele Klicks es waren und wie lange es etwa dauert.</summary>
+    private void SchliesseAblauf()
+    {
+        if (_ablauf.Length == 0 || _abbilder.Count == 0) return;
+        string D(double v) => v.ToString("0.0", CultureInfo.InvariantCulture);
+        var zeilen = new List<string>
+        {
+            "{", $"  \"kurz\": {J(_ablauf)},", $"  \"titel\": {J(_ablaufTitel)},", $"  \"absicht\": {J(_ablaufAbsicht)},",
+            $"  \"klicks\": {_klicks},", $"  \"tasten\": {_tasten},", $"  \"dauer\": {D(_dauer)},", "  \"bilder\": [",
+        };
+        for (int i = 0; i < _abbilder.Count; i++)
+        {
+            var b = _abbilder[i];
+            zeilen.Add($"    {{\"datei\": {J(b.Datei)}, \"art\": {J(b.Art)}, \"text\": {J(b.Text)}, \"meldung\": {J(b.Meldung)}, \"zeiger\": {J(b.AmZeiger)}, \"klicks\": {b.Klicks}, \"tasten\": {b.Tasten}, \"zeit\": {D(b.Zeit)}}}{(i + 1 < _abbilder.Count ? "," : "")}");
+        }
+        zeilen.Add("  ]");
+        zeilen.Add("}");
+        File.WriteAllLines(Path.Combine(_ordner, _ablauf, "ablauf.json"), zeilen);
+        GD.Print($"Ablauf {_ablauf}: {_abbilder.Count} Bilder, {_klicks} Klicks, {_tasten} Tasten, etwa {D(_dauer)} s");
+        _ablauf = "";
+        _abbilder.Clear();
     }
 
     private Vector3 Stelle(string x, string y)
@@ -223,7 +285,12 @@ public partial class Skript : Node
                 return true;
             case "zeit": _haupt.Stunde = Z(w[1]); return true;
             case "lade":
-                _zeilen.InsertRange(_zeile, File.ReadAllLines(Path.Combine(Path.GetDirectoryName(_datei) ?? "", w[1] + ".txt")));
+            {
+                // Die Szene liegt neben dem Skript oder einen Ordner darüber
+                string hier = Path.GetDirectoryName(_datei) ?? "", datei = Path.Combine(hier, w[1] + ".txt");
+                if (!File.Exists(datei)) datei = Path.Combine(hier, "..", w[1] + ".txt");
+                _zeilen.InsertRange(_zeile, File.ReadAllLines(datei));
+            }
                 return true;
             case "szene":
                 _szene = w[1];
@@ -262,6 +329,76 @@ public partial class Skript : Node
                 if (w[1] == "weiter") _haupt.Oberflaeche.NaechsterHinweis();
                 else _haupt.Oberflaeche.HinweisZeigen = w[1] == "aus" ? -1 : int.Parse(w[1]);
                 return true;
+            case "ablauf":
+                SchliesseAblauf();
+                _ablauf = w[1];
+                _ablaufTitel = string.Join(' ', w.Skip(2));
+                _ablaufAbsicht = "";
+                _klicks = _tasten = 0;
+                _dauer = 0;
+                _mausWelt = null;
+                _haupt.Oberflaeche.Melde("", false);
+                return true;
+            case "fang":
+                GD.Print("Fang: " + werkzeug.Fangbericht + " | Zeiger: " + werkzeug.Zeigertext.Replace('\n', '/') + " | über: " + (GetViewport().GuiGetHoveredControl() is { } c ? c.GetPath().ToString() + " " + c.GetType().Name : "nichts") + $" | Ort {werkzeug.Zeigerort}");
+                return true;
+            case "absicht": _ablaufAbsicht = string.Join(' ', w.Skip(1)); return true;
+            case "abbild":
+                _abbild = (w[1], string.Join(' ', w.Skip(2)));
+                _warten = 10;
+                return false;
+            case "fahre":
+            {
+                // Die Maus fährt in gerader Linie zum Ziel. Unterwegs entstehen Bilder, das letzte steht am Ziel: So sieht es vor dem Klick aus
+                var ziel = new Vector2(Z(w[1]), Z(w[2]));
+                int zwischen = w.Length > 3 ? int.Parse(w[3]) : 1;
+                var folge = new List<string>();
+                if (_mausWelt is { } von)
+                {
+                    float px = _haupt.Kamera.UnprojectPosition(Stelle(w[1], w[2])).DistanceTo(_haupt.Kamera.UnprojectPosition(Stelle(von.X.ToString(CultureInfo.InvariantCulture), von.Y.ToString(CultureInfo.InvariantCulture))));
+                    // Geschätzt wie bei einer ruhigen Hand: eine halbe Sekunde zum Zielen, dazu der Weg
+                    _dauer += 0.5 + px / 1000.0;
+                    for (int i = 1; i <= zwischen; i++)
+                    {
+                        var p = von.Lerp(ziel, i / (zwischen + 1f));
+                        folge.Add(string.Create(CultureInfo.InvariantCulture, $"echt maus {p.X:0.###} {p.Y:0.###}"));
+                        folge.Add("abbild weg");
+                    }
+                }
+                else _dauer += 0.8;
+                folge.Add($"echt maus {w[1]} {w[2]}");
+                folge.Add("abbild ziel");
+                _mausWelt = ziel;
+                _zeilen.InsertRange(_zeile, folge);
+                return true;
+            }
+            case "druecke" or "rechts":
+                _klicks++;
+                _dauer += 0.25;
+                _zeilen.InsertRange(_zeile, [w[0] == "rechts" ? "echt rechts" : "echt klick", "warte 6", $"abbild {(w[0] == "rechts" ? "rechts" : "klick")} {string.Join(' ', w.Skip(1))}"]);
+                return true;
+            case "tippe":
+                _tasten++;
+                _dauer += 0.5;
+                _zeilen.InsertRange(_zeile, [$"echt taste {w[1]}", "warte 6", $"abbild taste {string.Join(' ', w.Skip(2))}"]);
+                return true;
+            case "knopf":
+                _dauer += 0.9;
+                _mausWelt = null;
+                _zeilen.InsertRange(_zeile, [$"echt knopf {w[1]}", "abbild ziel"]);
+                return true;
+            case "unten" or "oben":
+            {
+                // Eine Taste halten, etwa Umschalt. Die Maus muss sich danach rühren, damit die Vorschau neu rechnet
+                var taste = Enum.Parse<Key>(w[1], true);
+                werkzeug.Echt();
+                Input.ParseInputEvent(new InputEventKey { Device = Geraet, Keycode = taste, PhysicalKeycode = taste, Pressed = w[0] == "unten" });
+                if (w[0] == "unten") { _tasten++; _dauer += 0.4; }
+                werkzeug.Schmutzig();
+                _zeilen.InsertRange(_zeile, ["warte 6", $"abbild {(w[0] == "unten" ? "taste" : "los")} {string.Join(' ', w.Skip(2))}"]);
+                return true;
+            }
+            case "satz": _haupt.Oberflaeche.FehlerSatz(string.Join(' ', w.Skip(1))); return true;
             case "echt":
             {
                 // Dieselben Ereignisse, die eine echte Maus und Tastatur schicken: durch die Oberfläche bis zum Werkzeug
@@ -276,7 +413,7 @@ public partial class Skript : Node
                     werkzeug.NurMaus = knopf.GetGlobalRect().GetCenter();
                     _haupt.Oberflaeche.ZeigerFest = werkzeug.NurMaus;
                     _echt = GetViewport().GetFinalTransform() * knopf.GetGlobalRect().GetCenter();
-                    Input.ParseInputEvent(new InputEventMouseMotion { Position = _echt, GlobalPosition = _echt });
+                    Input.ParseInputEvent(new InputEventMouseMotion { Device = Geraet, Position = _echt, GlobalPosition = _echt });
                     _warten = 4;
                     return false;
                 }
@@ -288,16 +425,16 @@ public partial class Skript : Node
                     _echt = GetViewport().GetFinalTransform() * werkzeug.NurMaus.Value;
                 }
                 void Maus(MouseButton taste, bool unten) => Input.ParseInputEvent(new InputEventMouseButton
-                    { Position = _echt, GlobalPosition = _echt, ButtonIndex = taste, Pressed = unten, ButtonMask = unten ? (taste == MouseButton.Left ? MouseButtonMask.Left : MouseButtonMask.Right) : 0 });
+                    { Device = Geraet, Position = _echt, GlobalPosition = _echt, ButtonIndex = taste, Pressed = unten, ButtonMask = unten ? (taste == MouseButton.Left ? MouseButtonMask.Left : MouseButtonMask.Right) : 0 });
                 switch (w[1])
                 {
-                    case "maus": Input.ParseInputEvent(new InputEventMouseMotion { Position = _echt, GlobalPosition = _echt }); break;
+                    case "maus": Input.ParseInputEvent(new InputEventMouseMotion { Device = Geraet, Position = _echt, GlobalPosition = _echt }); break;
                     case "klick": Maus(MouseButton.Left, true); Maus(MouseButton.Left, false); break;
                     case "rechts": Maus(MouseButton.Right, true); Maus(MouseButton.Right, false); break;
                     case "taste":
                         var taste = Enum.Parse<Key>(w[2], true);
-                        Input.ParseInputEvent(new InputEventKey { Keycode = taste, PhysicalKeycode = taste, Pressed = true });
-                        Input.ParseInputEvent(new InputEventKey { Keycode = taste, PhysicalKeycode = taste, Pressed = false });
+                        Input.ParseInputEvent(new InputEventKey { Device = Geraet, Keycode = taste, PhysicalKeycode = taste, Pressed = true });
+                        Input.ParseInputEvent(new InputEventKey { Device = Geraet, Keycode = taste, PhysicalKeycode = taste, Pressed = false });
                         break;
                     default: throw new ArgumentException("echt maus|klick|rechts|taste|knopf");
                 }
@@ -352,7 +489,7 @@ public partial class Skript : Node
                         Stueck st => $"{st.Typ} {st.Form.Von} {st.Form.Mitte} {st.Form.Nach} Kurve {st.Kurve}",
                         Kai k => string.Join(" ", k.Punkte),
                         Terminal t => string.Join(" ", t.Punkte),
-                        Rechteck r => string.Join(" ", r.Ecken),
+                        Rechteck r => string.Join(" ", r.Ecken) + " Tore " + string.Join(" ", Inhalt.Tore(r).Select(t => t.Ort)),
                         Stellflaeche f => $"{f.Art} {f.Zweck} Abstand {f.Abstand}: {string.Join(" ", f.Punkte)} Umriss {string.Join(" ", Inhalt.Teile(f).Umriss)}",
                         _ => "",
                     };

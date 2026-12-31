@@ -1,0 +1,11 @@
+# Ablauf 1: Querstraße genau rechtwinklig anschließen
+lade hafen
+kamera 900 588 280 0 64
+ablauf 01-querstrasse Querstraße genau rechtwinklig anschließen
+absicht Von der Straße im Terminal soll eine Straße genau rechtwinklig hinauf zur Landstraße führen.
+tippe Key2 Das Straßenwerkzeug liegt in der Hand.
+fahre 899 541 1
+druecke Der Anfang sitzt auf der Straße im Terminal.
+fahre 902.5 697 2
+druecke Die Straße ist gebaut und schließt an beiden Enden rechtwinklig an.
+ende

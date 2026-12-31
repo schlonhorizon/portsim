@@ -17,6 +17,7 @@ namespace Portsim.Labor.Bild;
 public partial class Oberflaeche
 {
     private PanelContainer _fehlerRahmen = null!;
+    private Control _fehlerSperre = null!;
     private LineEdit _fehlerSatz = null!;
     private Image? _fehlerBild;
 
@@ -35,6 +36,10 @@ public partial class Oberflaeche
         zeile.AddChild(Knopf("Abbrechen", () => SchliesseFehler(false), "Esc"));
         zeile.AddChild(Knopf("Merken", () => SchliesseFehler(true), "Eingabe"));
         spalte.AddChild(zeile);
+        // Solange die Frage offen ist, fängt eine Fläche über dem ganzen Bild jeden Klick ab: Daneben wird nichts gebaut
+        _fehlerSperre = new ColorRect { Color = new Color(0, 0, 0, 0.35f), MouseFilter = Control.MouseFilterEnum.Stop, Visible = false };
+        _fehlerSperre.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        _wurzel.AddChild(_fehlerSperre);
         _fehlerRahmen = Feld(spalte);
         _fehlerRahmen.Visible = false;
         _fehlerRahmen.SetAnchorsPreset(Control.LayoutPreset.Center);
@@ -49,6 +54,7 @@ public partial class Oberflaeche
         if (_fehlerRahmen.Visible) return;
         _fehlerBild = GetViewport().GetTexture().GetImage();
         _fehlerSatz.Text = "";
+        _fehlerSperre.Visible = true;
         _fehlerRahmen.Visible = true;
         _fehlerSatz.GrabFocus();
         _haupt.Kamera.Gesperrt = true;
@@ -58,11 +64,15 @@ public partial class Oberflaeche
     {
         if (!_fehlerRahmen.Visible) return;
         _fehlerRahmen.Visible = false;
+        _fehlerSperre.Visible = false;
         _fehlerSatz.ReleaseFocus();
         _haupt.Kamera.Gesperrt = false;
         if (merken && _fehlerBild != null) SpeichereFehler(_fehlerSatz.Text.Trim(), _fehlerBild, Fehlerordner());
         _fehlerBild = null;
     }
+
+    /// <summary>Für das Skript: den Satz so eintragen, als wäre er getippt.</summary>
+    public void FehlerSatz(string satz) { if (_fehlerRahmen.Visible) _fehlerSatz.Text = satz; }
 
     public override void _Input(InputEvent e)
     {
