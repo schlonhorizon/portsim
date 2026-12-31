@@ -1,0 +1,218 @@
+# Baut das Baulabor für macOS auf Apple-Prozessoren (arm64), startet es einmal auf dem Mac-Rechner von GitHub
+# und legt App, Nachweisbilder und eine kurze Anleitung als Artefakt „Baulabor-mac.zip“ ab.
+# Läuft nur auf Knopfdruck: gh workflow run baulabor-mac.yml
+# Die App ist ad hoc signiert und nicht bei Apple angemeldet. Wie man sie öffnet, steht in LIES-MICH.txt im Artefakt.
+name: "Baulabor für macOS bauen"
+on: { workflow_dispatch: }
+permissions: { contents: read }
+defaults: { run: { shell: bash } }
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  # Godot in der .NET-Fassung samt Exportvorlagen, mit den Prüfsummen aus SHA512-SUMS.txt der Veröffentlichung.
+  # Wer die Fassung wechselt, trägt hier auch die neuen Summen ein.
+  GODOT: "4.8-stable"
+  SUMME_EDITOR: "bc0f45b37ae5ba971d2d679f6094801ed7dce044e8fe83d09079fc2d4ab5b0263a22b642e5a55c57ba5922b18028d0e52f60c13b9355bbcd8de11cf65961ef11"
+  SUMME_VORLAGEN: "50110c0834c8a5bd183aba85842d6836798084f22f25874d8289f2a4605e2192b732aba35d9298deb46314765f36f8461526fa655f0660fc58495535b130992c"
+jobs:
+  bauen:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: "Rechner prüfen: Apple-Prozessor"
+        run: |
+          sw_vers
+          test "$(uname -m)" = arm64
+      - uses: actions/setup-dotnet@v6
+        with: { dotnet-version: "10.0.x" }
+      - name: "Schnelltest des Kerns"
+        working-directory: labor/bauen
+        run: |
+          dotnet build pruefung/Pruefung.csproj -c Release -v q
+          dotnet pruefung/bin/Release/net10.0/Pruefung.dll formen
+      - name: "Godot und Exportvorlagen laden"
+        working-directory: ${{ runner.temp }}
+        run: |
+          quelle="https://github.com/godotengine/godot/releases/download/$GODOT"
+          editor="Godot_v${GODOT}_mono_macos.arm64.zip"
+          vorlagen="Godot_v${GODOT}_mono_export_templates.tpz"
+          curl -sSfL --retry 3 -o "$editor" "$quelle/$editor"
+          curl -sSfL --retry 3 -o "$vorlagen" "$quelle/$vorlagen"
+          printf '%s  %s\n' "$SUMME_EDITOR" "$editor" "$SUMME_VORLAGEN" "$vorlagen" | shasum -a 512 -c -
+          ditto -x -k "$editor" godot
+          # Aus den Vorlagen wird nur die für macOS gebraucht. Der Ordner heißt wie die Fassung in version.txt
+          stand="$(unzip -p "$vorlagen" templates/version.txt | tr -d '[:space:]')"
+          ziel="$HOME/Library/Application Support/Godot/export_templates/$stand"
+          mkdir -p "$ziel"
+          unzip -q -j "$vorlagen" templates/macos.zip templates/version.txt -d "$ziel"
+          rm "$vorlagen"
+          echo "GODOT_PROGRAMM=$PWD/godot/Godot_mono.app/Contents/MacOS/Godot" >> "$GITHUB_ENV"
+          "$PWD/godot/Godot_mono.app/Contents/MacOS/Godot" --version || true
+      - name: "Bauen und exportieren"
+        working-directory: labor/bauen/godot
+        run: |
+          dotnet build Baulabor.csproj -c Debug -v q
+          "$GODOT_PROGRAMM" --headless --path . --import || echo "::warning::Der Import meldet einen Fehler. Ob das Paket stimmt, zeigen die Prüfungen danach."
+          app="$RUNNER_TEMP/Baulabor-mac/Baulabor.app"
+          mkdir -p "$RUNNER_TEMP/Baulabor-mac"
+          "$GODOT_PROGRAMM" --headless --path . --export-release "macOS" "$app"
+          programm="$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")"
+          test -x "$programm"
+          test "$(lipo -archs "$programm")" = arm64
+          echo "APP=$app" >> "$GITHUB_ENV"
+          echo "PROGRAMM=$programm" >> "$GITHUB_ENV"
+      - name: "Signatur prüfen (ad hoc, ohne sie startet auf Apple-Prozessoren nichts)"
+        run: |
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          codesign --display --verbose=2 --entitlements - "$APP" 2>&1 | tee "$RUNNER_TEMP/signatur.txt"
+          grep -q "Signature=adhoc" "$RUNNER_TEMP/signatur.txt"
+      - name: "Einmal starten"
+        id: start
+        run: |
+          nachweis="$RUNNER_TEMP/Baulabor-mac/nachweis"
+          szenen="$GITHUB_WORKSPACE/labor/bauen/szenen"
+          protokoll="$RUNNER_TEMP/start.log"
+          mkdir -p "$nachweis"
+          # Startet das Programm mit den genannten Angaben und bricht es nach vier Minuten ab
+          starte() {
+            local sekunden=0
+            "$PROGRAMM" "$@" > "$protokoll" 2>&1 &
+            local nummer=$!
+            while kill -0 "$nummer" 2>/dev/null; do
+              sleep 1
+              sekunden=$((sekunden + 1))
+              if [ "$sekunden" -ge 240 ]; then echo "Abbruch nach 240 Sekunden."; kill -9 "$nummer"; fi
+            done
+            wait "$nummer"
+          }
+          art="mit Fenster"
+          if starte -- "--skript=$szenen/teil1.txt" "--bilder=$nachweis" && [ "$(find "$nachweis" -name '*.jpg' -size +30k | wc -l)" -ge 1 ]; then
+            cat "$protokoll"
+          else
+            # Rückfall: Ohne Fenster oder Grafikkarte entsteht kein Bild. Dann zeigt ein Skript ohne Bilder, dass Programm und Kern laufen
+            cat "$protokoll"
+            echo "::warning::Der Start mit Fenster hat kein Bild geliefert. Rückfall: Start ohne Fenster (--headless), ohne Nachweisbild."
+            art="ohne Fenster (--headless), deshalb ohne Bild"
+            rm -f "$nachweis"/*.jpg
+            cp -R "$szenen" "$RUNNER_TEMP/szenen"
+            printf '%s\n' 'lade hafen' 'werkzeug strasse' 'klick 640 640' 'klick 820 470' 'liste' > "$RUNNER_TEMP/szenen/ohne-bild.txt"
+            starte --headless -- "--skript=$RUNNER_TEMP/szenen/ohne-bild.txt" "--bilder=$RUNNER_TEMP/ohne-bild"
+            cat "$protokoll"
+            grep -q "^liste " "$protokoll"
+          fi
+          {
+            echo "Probelauf auf dem Mac-Rechner von GitHub ($(sw_vers -productName) $(sw_vers -productVersion), $(uname -m)), gestartet $art."
+            grep -E "^(Godot Engine|Metal|Vulkan|OpenGL|Bild |liste )" "$protokoll" || true
+          } > "$nachweis/start.txt"
+          ls -l "$nachweis"
+          echo "art=$art" >> "$GITHUB_OUTPUT"
+      - name: "Anleitung beilegen"
+        run: |
+          cat > "$RUNNER_TEMP/Baulabor-mac/LIES-MICH.txt" <<'ENDE'
+          PORTSIM Baulabor für macOS (Apple-Prozessoren)
+
+          Öffnen:
+          1. Baulabor.app aus diesem Ordner in den Ordner „Programme“ ziehen.
+          2. Doppelklick auf Baulabor. macOS meldet, dass es die App nicht prüfen konnte: auf „Fertig“ klicken.
+          3. Systemeinstellungen > Datenschutz & Sicherheit, nach unten bis „Sicherheit“: neben „Baulabor“ auf „Dennoch öffnen“ klicken und bestätigen.
+          4. Ab jetzt startet die App per Doppelklick.
+
+          Erscheint „Dennoch öffnen“ nicht, hilft im Terminal:
+          xattr -dr com.apple.quarantine /Applications/Baulabor.app
+
+          Warum die Rückfrage: Die App ist nur ad hoc signiert und nicht bei Apple angemeldet.
+          Im Ordner nachweis liegen Bilder vom Probelauf auf dem Mac-Rechner von GitHub.
+          Die Tasten zeigt F1 im Programm.
+          ENDE
+      - name: "Prüfen: weder Rechnername noch Pfade dieses Laufs im Paket"
+        run: |
+          PYTHONUTF8=1 python3 - "$RUNNER_TEMP/Baulabor-mac" <<'ENDE'
+          import os, re, subprocess, sys
+
+          wurzel = sys.argv[1]
+
+          def frage(*befehl):
+              try:
+                  return subprocess.run(befehl, capture_output=True, text=True).stdout.strip()
+              except OSError:
+                  return ""
+
+          # Darf nirgends stehen: die Namen dieses Rechners und die Ordner dieses Laufs
+          namen = {frage("hostname"), frage("hostname", "-s"), frage("scutil", "--get", "ComputerName"),
+                   frage("scutil", "--get", "LocalHostName"), frage("scutil", "--get", "HostName")}
+          ordner = {os.environ.get(n, "") for n in ("GITHUB_WORKSPACE", "RUNNER_TEMP", "RUNNER_TOOL_CACHE", "RUNNER_WORKSPACE", "DOTNET_ROOT", "TMPDIR")}
+          verboten = sorted({w.rstrip("/").lower() for w in namen | ordner | {"/var/folders"} if len(w.rstrip("/")) >= 5})
+
+          # Jede Stelle mit /Users/<Name> zählt als Fehler. Ausgenommen sind zwei Bauspuren fremder Rechner, die unverändert
+          # in den Paketen von Godot (Rust-Bibliotheken der Vorlage) und Microsoft (.NET-Laufzeit) stehen. Dieser Lauf liegt
+          # unter /Users/runner/work/<Repo>/ und benutzt kein cargo, von ihm können sie nicht stammen.
+          fremd_erlaubt = ("/Users/runner/.cargo/registry/", "/Users/runner/work/1/s/")
+          muster = [(re.compile(rb"/Users/[\x21-\x7e]{1,120}"), "ascii"),
+                    (re.compile(rb"/\x00U\x00s\x00e\x00r\x00s\x00/\x00(?:[\x21-\x7e]\x00){1,120}"), "utf-16-le")]
+
+          def eigen(pfad):
+              """Was dieser Lauf selbst erzeugt: alles außerhalb der App, dazu die eigenen Programmteile, das Datenpaket und die Beschreibungen."""
+              name = os.path.basename(pfad)
+              if ".app/" not in pfad:
+                  return True
+              return name.startswith(("Baulabor", "Portsim")) or name.endswith((".pck", ".plist", ".json", ".txt")) or name in ("PkgInfo", "CodeResources")
+
+          fehler, fremd, dateien = [], {}, 0
+          for verzeichnis, _, namen_dort in os.walk(wurzel):
+              for name in namen_dort:
+                  pfad = os.path.join(verzeichnis, name)
+                  kurz = os.path.relpath(pfad, wurzel).replace(os.sep, "/")
+                  if os.path.islink(pfad):
+                      ziel = os.readlink(pfad)
+                      if ziel.startswith("/"):
+                          fehler.append(f"{kurz}: Verweis auf {ziel}")
+                      continue
+                  dateien += 1
+                  with open(pfad, "rb") as datei:
+                      daten = datei.read()
+                  klein = daten.lower()
+                  for wort in verboten:
+                      for art in ("utf-8", "utf-16-le"):
+                          if wort.encode(art) in klein:
+                              fehler.append(f"{kurz}: enthält „{wort}“ ({art})")
+                  for ausdruck, art in muster:
+                      for treffer in ausdruck.finditer(daten):
+                          text = treffer.group().decode(art)
+                          if text.startswith("/Users/Shared"):
+                              continue
+                          if not eigen(kurz) and text.startswith(fremd_erlaubt):
+                              spur = next(e for e in fremd_erlaubt if text.startswith(e))
+                              fremd[(kurz, spur)] = fremd.get((kurz, spur), 0) + 1
+                          else:
+                              fehler.append(f"{kurz}: enthält „{text}“ ({art})")
+
+          print(f"{dateien} Dateien durchsucht nach: {', '.join(verboten)} und /Users/<Name>")
+          for (kurz, spur), zahl in sorted(fremd.items()):
+              print(f"Fremde Bauspur, erlaubt: {zahl}-mal {spur}… in {kurz}")
+          for zeile in fehler[:200]:
+              print(f"FEHLER {zeile}")
+          if fehler:
+              sys.exit(f"{len(fehler)} Stellen mit Rechnername oder Pfad gefunden.")
+          print("Weder Rechnername noch Pfade dieses Laufs gefunden.")
+          ENDE
+      - name: "Packen, sodass Ausführungsrechte und Signatur erhalten bleiben"
+        working-directory: ${{ runner.temp }}
+        run: |
+          ditto -c -k --keepParent --norsrc --noextattr --noqtn Baulabor-mac Baulabor-mac.zip
+          if unzip -Z1 Baulabor-mac.zip | grep -i -F -e "/Users/" -e "$(hostname -s)"; then echo "Im Paket stehen Namen mit Pfad oder Rechnername."; exit 1; fi
+          # Gegenprobe: auspacken wie auf Leons Rechner, Signatur und Ausführungsrecht müssen noch stimmen
+          ditto -x -k Baulabor-mac.zip gegenprobe
+          codesign --verify --deep --strict --verbose=2 gegenprobe/Baulabor-mac/Baulabor.app
+          test -x "gegenprobe/Baulabor-mac/Baulabor.app/Contents/MacOS/$(basename "$PROGRAMM")"
+          unzip -Z1 Baulabor-mac.zip | grep -v "/Contents/Resources/data_" || true
+          ls -l Baulabor-mac.zip
+          {
+            echo "### Baulabor für macOS (arm64)"
+            echo "- Gestartet auf dem Mac-Rechner von GitHub: ${{ steps.start.outputs.art }}"
+            echo "- Paket: $(du -h Baulabor-mac.zip | cut -f1 | tr -d ' '), ad hoc signiert, Signatur nach dem Auspacken gültig"
+            echo "- Weder Rechnername noch Pfade dieses Laufs im Paket"
+            echo "- Öffnen: siehe LIES-MICH.txt im Artefakt"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with: { path: "${{ runner.temp }}/Baulabor-mac.zip", archive: false, if-no-files-found: error }
