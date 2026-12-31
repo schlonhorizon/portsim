@@ -1,0 +1,238 @@
+{
+  "id": "bahnkran-2",
+  "art": "geraet",
+  "vorbild": "RIKON RMG (Schienen-Containerportalkran, Standardausführung 43 t / 25 m Spurweite, 6 m Kragarme beidseitig, 360°-Drehlaufkatze)",
+  "masse": {
+    "spannweite": {
+      "wert": 25.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Crane gauge 25 m; optional erweiterbar bis 59 m, Baureihe bis 80 m)"
+    },
+    "kragarm_links": {
+      "wert": 6.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Right and left consoles reach 6 m; optional bis 16 m)"
+    },
+    "kragarm_rechts": {
+      "wert": 6.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Right and left consoles reach 6 m; optional bis 16 m)"
+    },
+    "arbeitsbreite_gesamt": {
+      "wert": 37.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "Spannweite 25,0 m + Kragarm links 6,0 m + Kragarm rechts 6,0 m = 37,0 m nach https://rikoncranes.com/en/port-cranes/rmg-a-rmg/"
+    },
+    "lichte_weite_portalbeine": {
+      "wert": 15.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Distance between gantry legs in the load passage zone 15,5 m – ausreichend für 40'/45'-Container im Durchgang)"
+    },
+    "katzspurweite": {
+      "wert": 15.6,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Trolley gauge 15,6 m)"
+    },
+    "katzradstand": {
+      "wert": 2.52,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Trolley wheelbase 2,52 m)"
+    },
+    "tragkraft_spreader": {
+      "wert": 43.0,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Load lifting capacity under the spreader 43 t; optional bis 50 t)"
+    },
+    "tragkraft_traverse": {
+      "wert": 50.0,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Load lifting capacity under the pulley frame 50 t für Stückgut)"
+    },
+    "radlast_max": {
+      "wert": 22.5,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Maximum load per wheel 22,5 t)"
+    },
+    "drehwinkel_spreader": {
+      "wert": 360,
+      "einheit": "Grad",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Spreader turning angle 360°)"
+    },
+    "hubgeschwindigkeit_vollast": {
+      "wert": 30.0,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Maximum load lifting/lowering speed 30 m/min)"
+    },
+    "hubgeschwindigkeit_leer": {
+      "wert": 60.0,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Lifting/lowering speed without cargo 60 m/min)"
+    },
+    "katzfahrgeschwindigkeit": {
+      "wert": 100.0,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Maximum load trolley traveling speed 100 m/min)"
+    },
+    "kranfahrgeschwindigkeit": {
+      "wert": 120.0,
+      "einheit": "m/min",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Maximum load crane traveling speed 120 m/min)"
+    },
+    "drehgeschwindigkeit_spreader": {
+      "wert": 2.0,
+      "einheit": "U/min",
+      "art": "belegt",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/ (Technical Specifications: Maximum load slewing speed 2 rpm)"
+    }
+  },
+  "silhouette": [
+    "Symmetrischer Doppel-Kastenträger auf zwei schweren, sich nach unten leicht verjüngenden Kasten-Portalstützenpaaren (25,0 m Spurweite, 15,5 m lichte Durchfahrtsweite zwischen den Beinen) mit beidseitigen, verjüngten 6,0-m-Kragarmen (37,0 m Arbeitsbreite)",
+    "Durchgehender, beidseitig mit Geländer gesicherter Wartungslaufsteg über die gesamte Oberseite beider Brückenträger samt Service-Auslegerkran auf dem Brückenkopf",
+    "Große, frei stehende Motor-Kabeltrommel außen an der rechten Portalstütze oberhalb des unteren Fahrwerksträgers mit direktem Leiter-/Treppenaufstieg daneben",
+    "Aufgesetztes, quaderförmiges E-Haus (Schaltschrank- und Transformatorcontainer mit Klimageräten/Lüftungsgittern) oben auf der Brücke zwischen den Laufstegen sowie sichtbare Kabelschlepp-Girlanden unter dem hinteren Brückenträger",
+    "Breite, 360°-drehbare Maschinen-Laufkatze (15,6 m Katzspurweite) mit direkt darunter aufgehängter, nach vorn und unten verglaster Krankabine (mit Bodenfenster-Gitterrost) und Teleskopspreader"
+  ],
+  "bauteile": [
+    {
+      "name": "doppel_kastentraeger_und_kragarme",
+      "beschreibung": "Zwei parallele, geschweißte Stahl-Kastenbrückenträger (25,0 m Spurweite, beidseitig je 6,0 m Kragarm = 37,0 m Arbeitsbreite, 15,6 m Katzspurweite) mit angeschrägten Kragarm-Unterseiten, durchgehendem oberen Wartungslaufsteg mit Geländer, Girlanden-Energiezuführung zur Katze und kleinem Wartungs-Ausleger auf dem Brückenkopf",
+      "beweglich": "fährt als gesamtes Portal auf den beiden Kranschienen entlang der Ladegleise",
+      "grenzen": "gesamte Kranbahn bis zu den Endpuffern, max. 120 m/min"
+    },
+    {
+      "name": "portalstuetzen_und_schienenfahrwerke",
+      "beschreibung": "Zwei Portalstützenpaare (lichte Weite in der Lastdurchfahrt 15,5 m, unten über horizontale Kopfträger verbunden) auf gelenkig gelagerten Doppelrad-Schienenfahrwerken (Bogies mit vertikal angeflanschten Getriebemotoren, Schienenräumern, gelb-schwarzen Warnmarkierungen, Endpuffern und akustischem/optischem Warnsignal). Maximale Radlast 22,5 t",
+      "beweglich": "Stahlräder drehen auf der Kranschiene",
+      "grenzen": "geführt auf Kranschiene, max. 120 m/min"
+    },
+    {
+      "name": "e_haus_schaltanlage_und_kabeltrommel",
+      "beschreibung": "Geschlossenes E-Haus (Schaltanlage und Umrichter mit oben aufgesetzten Klima-/Kühlaggregaten) mittig-seitlich oben auf der Kranbrücke; außen an der kabelseitigen Portalstütze sitzt in ca. 3–6 m Höhe eine große motorgetriebene Stromkabeltrommel mit Leitungsführung nach unten in den Schienenkanal",
+      "beweglich": "E-Haus starr auf der Brücke; Kabeltrommel wickelt das Versorgungskabel synchron zur Kranfahrt auf und ab",
+      "grenzen": "Kabeltrommel gekoppelt an Kranfahrweg"
+    },
+    {
+      "name": "treppen_leitern_und_podeste",
+      "beschreibung": "Gesicherter Einstieg mit Rückenschutzleiter/Treppenanlage außen an der kabeltrommelseitigen Portalstütze vom unteren Fahrwerksträger bis zum oberen Brückenlaufsteg sowie Gitterrost-Übergangspodest an der Laufkatze zum Einstieg in die Krankabine und umlaufendes Wartungspodest oben auf den Hauptträgern",
+      "beweglich": "starr am Portalrahmen bzw. Kabinenpodest fährt mit der Katze",
+      "grenzen": "starr am jeweiligen Träger"
+    },
+    {
+      "name": "drehlaufkatze_und_krankabine",
+      "beschreibung": "Elektrische Maschinen-Laufkatze auf 15,6 m Katzspurweite (2,52 m Katzradstand) mit Hubwerk, Seiltrommeln und integriertem Drehwerk (360°). Direkt unter der Katze hängt die verglaste Krankabine mit Bodenfenster-Schutzgitter, freiem Blick auf Container und Waggon-Aufsetzzapfen sowie seitlichem Gitterrost-Zugangspodest und flexiblen Kabelschleifen. Bei der A-RMG-Variante entfällt die besetzte Kabine zugunsten von Kameras und Fernbedienpult",
+      "beweglich": "Katze fährt quer über Spannweite und Kragarme (37 m); Unterteil mit Spreader (und optional Kabine) dreht um 360°",
+      "grenzen": "Katzfahrt bis 100 m/min, Drehen 360° mit 2,0 U/min"
+    },
+    {
+      "name": "spreader_und_seilhubwerk",
+      "beschreibung": "Vierseil- bzw. Mehrseil-Hubwerk mit Teleskop-Containerspreader (43 t Nutzlast unter Spreader, 50 t unter Traverse für Stückgut, ISO-Einstufung A8 bei 30,5 t / A5 bei 43–50 t) mit klappbaren Führungsflippern, Warnstreifen und optionalen Greifzangen für Wechselbrücken und kranbare Sattelauflieger",
+      "beweglich": "hebt/senkt vertikal, teleskopiert (20'/40'/45'), dreht 360°",
+      "grenzen": "Heben 30 m/min (Volllast) bzw. 60 m/min (leer), 43 t unter Spreader"
+    },
+    {
+      "name": "beleuchtung_und_warnleuchten",
+      "beschreibung": "Nach unten gerichtete LED-Arbeitsscheinwerfer unter der Laufkatze und neben der Krankabine (direkt auf den Spreader und die Gleise gerichtet), Flutlichter unter den Brückenträgern für die Gleis- und Lkw-Spuren, rote Hindernisfeuer an den Brückenenden oben sowie gelbe Warnleuchten und Warntafeln an den Schienenfahrwerken",
+      "beweglich": "Brückenleuchten starr am Portal, Katzscheinwerfer fahren mit der Katze",
+      "grenzen": "starr am jeweiligen Bauteil"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladepunkt",
+    "fahrersitz_kabine",
+    "scheinwerfer_katze_vorn",
+    "scheinwerfer_katze_hinten",
+    "scheinwerfer_traeger_1",
+    "scheinwerfer_traeger_2",
+    "scheinwerfer_traeger_3",
+    "scheinwerfer_traeger_4",
+    "warnleuchte_fahrwerk_vl",
+    "warnleuchte_fahrwerk_vr",
+    "warnleuchte_fahrwerk_hl",
+    "warnleuchte_fahrwerk_hr",
+    "hindernisfeuer_links",
+    "hindernisfeuer_rechts",
+    "kabelanschluss_trommel",
+    "einstieg_leiter_stuetze"
+  ],
+  "farben": "Hersteller- und Betreiberfarben (auf den RIKON-Werksfotos komplett Verkehrsgelb/Signalgelb für Portal, Kastenträger, Katze, Kabine, E-Haus und Fahrwerke mit schwarz-gelben Warnstreifen an Spreader und Fahrwerken sowie grauer/verzinkter Kabeltrommel und dunklen Schienenrädern); Hauptfarbe als wählbare Terminalfarbe anlegbar",
+  "varianten": [
+    "Vergrößerte Spurweite derselben RIKON-RMG-Bauart bis 59 m (Baureihenmaximum 80 m) und Kragarme bis 16 m je Seite, Traglast unter Spreader bis 50 t (laut Fußnoten 1–3 im Datenblatt)",
+    "Voll- oder teilautomatisierte Ausführung A-RMG mit RIKON Remote Operation System (RROS) und Kameras an Katze, Spreader und Fahrwerken (z. B. 2 × 40 t bei ADIF València-Font de Sant Lluís über 4 Gleise)",
+    "Schmale Ein-Kragarm-Ausführung für Binnen-Dry-Ports (z. B. RIKON RMG-41 Taschkent: 17,1 m Spurweite, 12,0 m Kragarm, 41 t, ISO A7)"
+  ],
+  "ansichten": [
+    {
+      "blick": "datenblatt_und_uebersicht",
+      "link": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/"
+    },
+    {
+      "blick": "front_gesamtansicht_ueber_gleisen",
+      "link": "https://rikoncranes.com/wp-content/uploads/2025/10/Cover-RMG_A-RMG-scaled.jpg"
+    },
+    {
+      "blick": "seite_gesamtsilhouette_im_hafen",
+      "link": "https://rikoncranes.com/wp-content/uploads/2025/10/RMG_A-RMG-3.jpg"
+    },
+    {
+      "blick": "detail_laufkatze_kabine_spreader_unten",
+      "link": "https://rikoncranes.com/wp-content/uploads/2025/10/RMG_A-RMG-1.jpg"
+    },
+    {
+      "blick": "detail_schienenfahrwerke_bogies",
+      "link": "https://rikoncranes.com/wp-content/uploads/2025/10/RMG_A-RMG-2.jpg"
+    }
+  ],
+  "fehlt": [
+    "Exakte Hubhöhe unter Spreader und exakte Gesamthöhe für exakt die 25-m-Standardausführung (im Einleitungstext derselben RIKON-Seite wird lediglich die Baureihen-Obergrenze 'lift height up to 26 meters' genannt, in der technischen Tabelle steht keine feste Zahl)",
+    "Exakte Gesamtlänge in Kranfahrtrichtung (Puffer-zu-Puffer) sowie genauer Radstand zwischen den einzelnen Fahrwerksrädern (auf den Herstellerfotos sind paarweise 2-Rad-Bogies erkennbar, die Metermaße fehlen im Datenblatt)",
+    "Exaktes Eigengewicht (Dienstgewicht) in Tonnen und exakter Raddurchmesser (im Datenblatt nur max. Radlast 22,5 t genannt)",
+    "Exakte Außenmaße von E-Haus, Krankabine und Kastenträger-Querschnitt sowie exakte Anschlussleistung/Betriebsspannung"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "spannweite = 25.0 m, kragarm_links = 6.0 m, kragarm_rechts = 6.0 m (arbeitsbreite_gesamt = 37.0 m)",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Herstellerseite direkt geöffnet: 'Crane gauge 25 m', 'Right and left consoles reach 6 m')"
+    },
+    {
+      "wert": "lichte_weite_portalbeine = 15.5 m, katzspurweite = 15.6 m, katzradstand = 2.52 m",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Herstellerseite direkt geöffnet: 'Distance between gantry legs in the load passage zone 15,5 m', 'Trolley gauge 15,6 m', 'Trolley wheelbase 2,52 m')"
+    },
+    {
+      "wert": "tragkraft_spreader = 43.0 t, tragkraft_traverse = 50.0 t, radlast_max = 22.5 t",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Herstellerseite direkt geöffnet: 'Under the spreader 43 t', 'Under the pulley frame 50 t', 'Maximum load per wheel 22,5 t')"
+    },
+    {
+      "wert": "hubgeschwindigkeit_vollast = 30.0 m/min, leer = 60.0 m/min, katzfahrt = 100.0 m/min, kranfahrt = 120.0 m/min",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Herstellerseite direkt geöffnet: 30 / 60 / 100 / 120 m/min)"
+    },
+    {
+      "wert": "drehwinkel_spreader = 360 Grad, drehgeschwindigkeit_spreader = 2.0 U/min",
+      "quelle": "https://rikoncranes.com/en/port-cranes/rmg-a-rmg/",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Herstellerseite direkt geöffnet: 'Spreader turning angle 360°', 'Maximum load slewing speed 2 rpm')"
+    }
+  ]
+}
