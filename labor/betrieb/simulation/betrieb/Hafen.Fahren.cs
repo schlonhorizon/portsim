@@ -458,7 +458,6 @@ public sealed partial class Hafen
         {
             // Letzte Sicherung: Vier in einer Gasse, die alle aufeinander warten. Nach einer Stunde kommt der Wagen auch für sie.
             foreach (var f in Fahrzeuge) if (Lose(f) && ImWegStehend(PlatzVon(f)) && f.Grund.Art is Grundart.WegVersperrt or Grundart.SpaeterFrei or Grundart.WuerdeEinsperren && Lose(f) && ImWegStehend(PlatzVon(f)) && f.Phase != Phase.AmKran && Takt - f.StehtSeit > TakteJeStunde && f.Container == null && f.Kg == 0 && (fest == null || f.StehtSeit < fest.StehtSeit)) fest = f;
-            if (fest != null) Zaehler.Verkeilt++;
         }
         // Auch in einem Bauwerk, das abgerissen wird, darf niemand ewig stehen
         if (fest == null && Baustelle is { Weg: not null } b && Takt - b.Seit > 2400) foreach (var f in Fahrzeuge) if (Lose(f) && _gesperrt.Hat(f.Ort)) { fest = f; break; }
@@ -466,6 +465,8 @@ public sealed partial class Hafen
         Felder.Verschwinde(fest);
         Besetzt.Loesche(fest.Ort);
         Zaehler.Geschleppt++;
+        // Hat sich am Hafen nichts geändert, seit er steht, war es kein Umbau
+        if (_wegeSeit <= fest.StehtSeit && !_gesperrt.Hat(fest.Ort)) Zaehler.Verkeilt++;
         if (fest.Heim < 0) { FaehrtAb(fest); return; }
         fest.Lage = Flaeche.Platz(fest.Heim).Lage(fest.Art);
         Belege(fest, fest.Heim);

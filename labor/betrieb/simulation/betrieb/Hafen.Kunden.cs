@@ -74,7 +74,7 @@ public sealed partial class Hafen
         foreach (var f in Fahrzeuge) if (f.Art.Kunde) drin++;
         foreach (var e in _einfahrten)
         {
-            if (Besetzt.Hat(e.Nummer) || _gesperrt.Hat(e.Nummer)) continue;
+            if (Besetzt.Hat(e.Nummer) || _gesperrt.Hat(e.Nummer) || MussHierHinaus(e.Nummer)) continue;
             for (int i = 0; i < Draussen.Count && drin < W(Wert.LkwHoechstens); i++)
             {
                 var a = Draussen[i];
@@ -87,6 +87,35 @@ public sealed partial class Hafen
                 break;
             }
         }
+    }
+
+    /// <summary>Wartet drinnen ein Kunde, dessen Wege hinaus alle über diese Einfahrt führen? Auf einem engen Hof kommt das vor.</summary>
+    private bool MussHierHinaus(int einfahrt)
+    {
+        foreach (var f in Fahrzeuge)
+        {
+            if (f.Faehrt || f.Ort == einfahrt || !f.Art.Kunde) continue;
+            // Wer erst noch laden will, traut sich nicht weiter, wenn er danach hier nicht vorbeikäme
+            int ab = f.Phase == Phase.Hinaus ? f.Ort : f.Grund.Art == Grundart.WuerdeEinsperren && Takt - f.WartetSeit > 240 ? Zielplatz(f) : -1;
+            if (ab < 0) continue;
+            bool andersherum = false, hier = false;
+            foreach (var p in _ausfahrten)
+                for (int v = 0; v < Netz.Varianten; v++)
+                    if (Netz.Hole(ab, p.Nummer, v) is { } r) { if (r.Beruehrt.Hat(einfahrt)) hier = true; else andersherum = true; }
+            if (hier && !andersherum) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Steht in der Einfahrt dem im Weg, der hinausmuss, und kommt selbst nicht weiter: Der Kunde fährt wieder auf die Straße und stellt sich dort vorn an.</summary>
+    private void KehrtUm(Fahrzeug f)
+    {
+        int ware = f.Will;
+        Zugesagt(f, -1);
+        Hole(f, null);
+        (f.Ziel, f.Quelle, f.Phase, f.WartetSeit) = (-1, -1, Phase.Hinaus, Takt);
+        if (ware >= 0) Draussen.Insert(0, new Abholung { Ware = ware, Seit = Takt });
+        Hinaus(f);
     }
 
     /// <summary>Wohin ein Lkw für diese Ware fahren könnte. Nur, wenn dort nicht schon genug sind.</summary>

@@ -87,6 +87,7 @@ public sealed partial class Hafen
         {
             _hintergrund.Warte();
             (Flaeche, Netz) = (b.Flaeche!, b.Netz!);
+            _wegeSeit = Takt;
             if (b.Weg is { } w)
             {
                 foreach (var p in w.Plaetze) { _gesperrt.Loesche(p.Nummer); Vergiss(p.Nummer); }
@@ -163,6 +164,9 @@ public sealed partial class Hafen
         _baufolge.Insert(0, a.Nr);
     }
 
+    /// <summary>Seit wann die Wege so sind, wie sie sind.</summary>
+    private long _wegeSeit;
+
     /// <summary>Nach einem Umbau in Ruhe kürzere Wege suchen. Kommt vorher der nächste Umbau, wird das verworfen und danach mit erledigt.</summary>
     private void Nachbessern()
     {
@@ -170,6 +174,7 @@ public sealed partial class Hafen
         {
             _hintergrund.Warte();
             Netz = _besser!;
+            _wegeSeit = Takt;
             _besserUm = -1;
             StaemmeNeu();
             Zaehler.Nachgebessert++;

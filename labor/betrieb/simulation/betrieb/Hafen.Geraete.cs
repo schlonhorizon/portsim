@@ -33,6 +33,7 @@ public sealed partial class Hafen
         if (f.Faehrt || f.Phase is not (Phase.ZumKran or Phase.ZumLager or Phase.ZurLadung or Phase.Hinaus)) return;
         // Wer nicht weiterkommt und dabei Kran, Lager oder Einfahrt versperrt, wartet auf seinem Stellplatz
         if (raus || ImWegStehend(hier) || hier.Art == Platzart.Einfahrt && Takt - f.WartetSeit > 60) { var g = f.Grund; Heim(f); if (!f.Faehrt) f.Grund = g; }
+        if (!f.Faehrt && f.Art.Kunde && hier.Art == Platzart.Einfahrt && Takt - f.WartetSeit > 240 && MussHierHinaus(hier.Nummer)) KehrtUm(f);
     }
 
     private void Frei(Fahrzeug f)
