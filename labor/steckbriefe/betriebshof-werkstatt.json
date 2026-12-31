@@ -1,0 +1,207 @@
+{
+  "id": "betriebshof-werkstatt",
+  "art": "gebaeude",
+  "vorbild": "HHLA Container Terminal Burchardkai (CTB) – Werkstattgebäude mit Bürotrakt, Waschhalle mit Remise und überdachter Pitstop-Schleuse (Hamburg-Waltershof)",
+  "masse": {
+    "bruttogrundflaeche": {
+      "wert": 5970,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://www.list-gruppe.de/de/projekt/werkstattgebaeude-am-burchardkai-hamburg und https://live-files.ynfinite.de/v1/file/6afadeff5116cfc1e639eb67/lbn_hamburg_burchardkai_werkstattgebaeude.pdf (BGF: 5.970 qm)"
+    },
+    "grundstuecksflaeche": {
+      "wert": 17706,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://live-files.ynfinite.de/v1/file/6afadeff5116cfc1e639eb67/lbn_hamburg_burchardkai_werkstattgebaeude.pdf (Grundstücksgröße: 17.706 qm)"
+    },
+    "befestigte_aussenanlage": {
+      "wert": 11736,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://live-files.ynfinite.de/v1/file/6afadeff5116cfc1e639eb67/lbn_hamburg_burchardkai_werkstattgebaeude.pdf (bef. Außenanlage: 11.736 qm)"
+    },
+    "freiflaechenanteil": {
+      "wert": 66.3,
+      "einheit": "%",
+      "art": "abgeleitet",
+      "quelle": "11.736 m² befestigte Außenanlage ÷ 17.706 m² Grundstücksgröße = 66,28 % aus https://live-files.ynfinite.de/v1/file/6afadeff5116cfc1e639eb67/lbn_hamburg_burchardkai_werkstattgebaeude.pdf"
+    },
+    "laenge_hauptgebaeude": {
+      "wert": 162.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "https://www.ighansen.de/detail/ctb-werkstattneubau.html ('Grundrissabmessungen: ca. 31 x 162 m'; wegen 'ca.' als abgeleitet eingestuft)"
+    },
+    "breite_hauptgebaeude": {
+      "wert": 31.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "https://www.ighansen.de/detail/ctb-werkstattneubau.html ('Grundrissabmessungen: ca. 31 x 162 m'; wegen 'ca.' als abgeleitet eingestuft)"
+    },
+    "grundflaeche_hauptgebaeude_rechnerisch": {
+      "wert": 5022,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "31 m × 162 m = 5.022 m² aus https://www.ighansen.de/detail/ctb-werkstattneubau.html (Differenz zur Gesamt-BGF 5.970 m² aus LIST-Datenblatt entspricht den Mehrgeschossen des Randbaus und den Nebengebäuden)"
+    },
+    "geschosshoehe_werkstatt": {
+      "wert": 10.7,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.ighansen.de/detail/ctb-werkstattneubau.html ('1-geschossige Werkstatt mit Geschosshöhen zwischen 10,7 m, im Lagerbereich 13,9 m')"
+    },
+    "geschosshoehe_lagerbereich": {
+      "wert": 13.9,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.ighansen.de/detail/ctb-werkstattneubau.html ('im Lagerbereich 13,9 m')"
+    },
+    "randbau_geschosse": {
+      "wert": 3,
+      "einheit": "Geschosse",
+      "art": "belegt",
+      "quelle": "https://www.ighansen.de/detail/ctb-werkstattneubau.html ('3-geschossiger Randbau mit optionaler 1-geschossiger Aufstockung in Teilbereichen')"
+    },
+    "randbau_geschosshoehe_min": {
+      "wert": 4.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.ighansen.de/detail/ctb-werkstattneubau.html ('mit Geschosshöhen zwischen 4,0 und 6,0 m')"
+    },
+    "randbau_geschosshoehe_max": {
+      "wert": 6.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.ighansen.de/detail/ctb-werkstattneubau.html ('mit Geschosshöhen zwischen 4,0 und 6,0 m')"
+    },
+    "bodenplatte_dicke": {
+      "wert": 0.4,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.ighansen.de/detail/ctb-werkstattneubau.html ('Tiefgründung über eine 40 cm dicke Stahlbeton-Bodenplatte auf Ortbeton-Vollverdrängungsbohrpfählen vom Typ FUNDEX')"
+    },
+    "bauzeit": {
+      "wert": 14,
+      "einheit": "Monate",
+      "art": "belegt",
+      "quelle": "https://www.list-gruppe.de/de/projekt/werkstattgebaeude-am-burchardkai-hamburg und https://live-files.ynfinite.de/v1/file/6afadeff5116cfc1e639eb67/lbn_hamburg_burchardkai_werkstattgebaeude.pdf (Bauzeit: 14 Monate)"
+    }
+  },
+  "grundflaeche": "5.970 m² Bruttogrundfläche (Hauptgebäude ca. 162 × 31 m = ca. 5.022 m² Grundriss plus 3-geschossiger Randbau sowie Nebengebäude Waschhalle/Remise und überdachte Pitstop-Schleuse) auf einem 17.706 m² großen Grundstück",
+  "freier_platz": "11.736 m² befestigte Schwerlast-Außenanlage (66,3 % der Grundstücksfläche) rund um Werkstatt, Waschhalle und Pitstop als Rangier-, Abstell-, Wartungs- und Zufahrtsfläche für Großgeräte (Portalhubwagen, Terminalzugmaschinen, Reachstacker, Service-Lkw); Schwerlast-Verkehrsflächen nach HHLA-Hafenbetriebskonzept",
+  "anfahrt": "Direkt auf dem gesicherten Terminal-Gelände am Burchardkai (umringt von Containerlagerplätzen und in direkter Nachbarschaft der Containerschiff-Liegeplätze); Zufahrt über breite, markierte Schwerlast-Fahrspuren längs des Werkstattgebäudes zu den Werkstatttoren, zur Waschhalle mit Remise und zur durchfahrbaren Pitstop-Schleuse",
+  "was_sich_bewegt": "Große verglaste Sektionaltore an den Werkstatteinfahrten (öffnen vertikal nach oben), gelber Hallen-Brückenkran (ABUS auf dem LIST-Innenfoto) längs der Werkstatthalle samt Laufkatze und Hubwerk; Großgeräte fahren in Werkstattstände, Waschhalle und Pitstop-Schleuse ein und aus; der Stahlbeton- und Trapezblech-Baukörper ist starr",
+  "groessen": "Kleiner Hafen-Betriebshof beginnt mit einer 2–4-ständigen Reparaturhalle (ca. 1.000–2.000 m² BGF) und kleinem Waschplatz; mittlere bis große Terminal-Werkstätten liegen bei 5.000–6.500 m² BGF (CTB hier: 5.970 m² auf 17.706 m² Grundstück mit 10,7 m Werkstatt- und 13,9 m Lagerhöhe); spezialisierte Van-Carrier-Werkstätten erreichen 24 m Hallenhöhe für stehende Portalhubwagen",
+  "wiederholung_beim_wachsen": "Ein Werkstatt-Achsmodul (Stahlbeton-Stützenfeld mit eigenem hohen Sektionaltor, Arbeitsstand, darüberliegender Kranbahn und oberem Lichtband) längs der 162-m-Fassade; der 3-geschossige Büro-/Sozial-Randbau, das 13,9 m hohe Ersatzteillager, die Waschhalle mit Remise und die überdachte Pitstop-Schleuse bleiben einmalig am Betriebshof",
+  "silhouette": [
+    "Langgestreckter, flachgedeckter Industrie-Quader (ca. 162 × 31 m) mit deutlichem Höhenversprung zwischen 1-geschossiger Werkstatthalle (10,7 m) und höherem Lagerbereich (13,9 m)",
+    "Integrierter 3-geschossiger Büro- und Sozial-Randbau mit markanten, dunkel gerahmten Fensterbändern in vertikal profilierter grauer Metallfassade",
+    "Rhythmische Längsfassade aus horizontal/vertikal gekantetem grauem Metall-Sandwichelement mit hohem Lichtband unter der Attika, Fluchttüren, Lüftungsgittern und Fallrohren",
+    "Reihe hoher, verglaster Sektionaltore an der Hallen-Arbeitsseite für den Ein- und Ausfahrbetrieb der Hafengeräte",
+    "Zugehörige flachere Funktions-Nebengebäude auf dem gepflasterten/asphaltierten 11.736-m²-Hof: Waschhalle mit Remise und durchfahrbare, überdachte Pitstop-Schleuse"
+  ],
+  "bauteile": [
+    {
+      "name": "werkstatthalle",
+      "beschreibung": "1-geschossige Hauptwerkstatt (10,7 m Geschosshöhe) als Stahlbetonskelettbau aus Fertigteilstützen und -unterzügen auf einer 40 cm dicken Stahlbeton-Bodenplatte (Tiefgründung auf FUNDEX-Bohrpfählen), Trapezblechdach, Metall-Fassadenverkleidung, umlaufendem Lichtband und innenliegendem Hallen-Brückenkran (gelbe ABUS-Kranbrücke) auf Kranbahnkonsolen",
+      "beweglich": "Sektionaltore öffnen vertikal; Hallen-Brückenkran fährt längs und quer im Halleninneren; Baukörper starr",
+      "grenzen": "Sektionaltore vertikal; Brückenkran längs der Werkstatthalle"
+    },
+    {
+      "name": "ersatzteillager_und_technikzentrale",
+      "beschreibung": "Erhöhter Lagerbereich (13,9 m Geschosshöhe) mit integrierter Technikzentrale aus Stahlbeton-Fertigteilen (TT-Platten, Stützen, Unterzüge) im Anschluss an die Werkstatthalle",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "buero_und_sozialrandbau",
+      "beschreibung": "3-geschossiger Randbau (Geschosshöhen 4,0 bis 6,0 m, optional 1-geschossig aufstockbar) aus Stahlbeton-Fertigteilen mit vertikal geriffelter Metallfassade und drei übereinanderliegenden, dunkel gerahmten Fensterbändern für Einsatzleitung, Meisterbüros, Umkleiden und Sozialräume",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "waschhalle_remise_und_pitstop",
+      "beschreibung": "Zwei freistehende bzw. zugeordnete Service-Nebengebäude auf dem Betriebshof: Waschhalle mit Remise für die Gerätereinigung sowie überdachte Pitstop-Schleuse für schnelle Zwischenwartung und Betankung/Prüfung",
+      "beweglich": "Tore an der Waschhalle öffnen vertikal; Pitstop-Überdachung starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "schwerlast_betriebshof",
+      "beschreibung": "11.736 m² befestigte Schwerlast-Außenanlage mit markierten Fahrspuren, Abstellplätzen für zu wartende Terminalgeräte, Entwässerung und Umzäunung/Schrammborden direkt neben den Containerlagerflächen",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    }
+  ],
+  "pflichtpunkte": [
+    "werkstatttor_1",
+    "werkstatttor_2",
+    "werkstatttor_3",
+    "waschhalle_einfahrt",
+    "pitstop_durchfahrt_ein",
+    "pitstop_durchfahrt_aus",
+    "zufahrt_betriebshof",
+    "abstellplatz_wartung_1",
+    "abstellplatz_wartung_2",
+    "leuchte_fassade_1",
+    "leuchte_fassade_2"
+  ],
+  "farben": "Außenfassade in Lichtgrau und Anthrazitgrau (profilierte Trapez-/Kassetten-Metallfassade), dunkelgraue Fensterrahmen, dunkle Attika und verglaste Aluminium-Sektionaltore; innen helle Betonstützen, weiße Wandflächen, mittelgrauer Industrieboden und signalgelbe ABUS-Hallenkranbrücke",
+  "varianten": [
+    "Kleiner Betriebshof für Binnen- oder Mehrzweckhäfen (2–4 Werkstattstände, ca. 1.200–2.000 m² BGF, Waschplatz im Freien ohne separate Pitstop-Schleuse)",
+    "Hohe Portalhubwagen-/Van-Carrier-Werkstatt (bis 24 m Hallenhöhe wie HHLA CTT Tollerort) mit überhohen Toren für stehende Straddle Carrier",
+    "Erweiterte CTB-Ausbaustufe mit 1-geschossiger Aufstockung auf Teilbereichen des 3-geschossigen Randbaus und Dach-Photovoltaikanlage"
+  ],
+  "ansichten": [
+    {
+      "blick": "datenblatt_aussen_innen_buero_pdf",
+      "link": "https://live-files.ynfinite.de/v1/file/6afadeff5116cfc1e639eb67/lbn_hamburg_burchardkai_werkstattgebaeude.pdf"
+    },
+    {
+      "blick": "projektseite_bilder",
+      "link": "https://www.list-gruppe.de/de/projekt/werkstattgebaeude-am-burchardkai-hamburg"
+    },
+    {
+      "blick": "tragwerksbeschreibung",
+      "link": "https://www.ighansen.de/detail/ctb-werkstattneubau.html"
+    }
+  ],
+  "fehlt": [
+    "Exakte Anzahl und lichte Breite/Höhe der Werkstatttore sowie Anzahl der Arbeitsstände/Montagegruben",
+    "Tragfähigkeit (in Tonnen) und Hakenhöhe des im Innenfoto sichtbaren gelben ABUS-Hallenbrückenkrans",
+    "Exakte Einzelabmessungen (L × B × H) der Nebengebäude Waschhalle mit Remise und überdachte Pitstop-Schleuse",
+    "Exakte Dach-Gesamthöhe bis Oberkante Attika (nur Geschosshöhen 10,7 m Werkstatt, 13,9 m Lager und 4,0–6,0 m je Randbau-Geschoss belegt)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "bruttogrundflaeche = 5.970 m², grundstuecksflaeche = 17.706 m², befestigte_aussenanlage = 11.736 m²",
+      "quelle": "https://live-files.ynfinite.de/v1/file/6afadeff5116cfc1e639eb67/lbn_hamburg_burchardkai_werkstattgebaeude.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (LIST-Datenblatt-PDF S. 1 direkt geöffnet: 'BGF 5.970 qm', 'Grundstücksgröße 17.706 qm', 'bef. Außenanlage 11.736 qm'; Summe 5.970 + 11.736 = 17.706 qm)"
+    },
+    {
+      "wert": "laenge_hauptgebaeude = ca. 162 m, breite_hauptgebaeude = ca. 31 m",
+      "quelle": "https://www.ighansen.de/detail/ctb-werkstattneubau.html",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Projektseite direkt geöffnet: 'Grundrissabmessungen: ca. 31 x 162 m')"
+    },
+    {
+      "wert": "geschosshoehe_werkstatt = 10,7 m, geschosshoehe_lagerbereich = 13,9 m",
+      "quelle": "https://www.ighansen.de/detail/ctb-werkstattneubau.html",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Projektseite direkt geöffnet: '1-geschossige Werkstatt mit Geschosshöhen zwischen 10,7 m, im Lagerbereich 13,9 m')"
+    },
+    {
+      "wert": "randbau_geschosse = 3, randbau_geschosshoehe = 4,0 bis 6,0 m",
+      "quelle": "https://www.ighansen.de/detail/ctb-werkstattneubau.html",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Projektseite direkt geöffnet: '3-geschossiger Randbau mit optionaler 1-geschossiger Aufstockung in Teilbereichen mit Geschosshöhen zwischen 4,0 und 6,0 m')"
+    },
+    {
+      "wert": "bodenplatte_dicke = 0,40 m (40 cm) auf FUNDEX-Bohrpfählen, bauzeit = 14 Monate",
+      "quelle": "https://www.ighansen.de/detail/ctb-werkstattneubau.html und https://live-files.ynfinite.de/v1/file/6afadeff5116cfc1e639eb67/lbn_hamburg_burchardkai_werkstattgebaeude.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (ighansen.de: '40 cm dicke Stahlbeton-Bodenplatte auf Ortbeton-Vollverdrängungsbohrpfählen vom Typ FUNDEX'; LIST-PDF: 'Bauzeit 14 Monate')"
+    }
+  ]
+}
