@@ -32,6 +32,10 @@ Stand 18 Uhr, gelesen und an den Bildern geprüft von Claude im Projektchat. **L
 | J [Verfahrenskatalog](VERFAHREN.md) | Fertig: Alle 37 Ketten passen in vier Bausteine, wenn diese etwas weiter gefasst werden. Dazu das [Baumenü](BAUMENUE.md) mit 117 Einträgen. Die drei Entscheidungen für die nächste Demo hat Leon getroffen, vier sind offen |
 | I [Modelle](../labor/modelle/ERGEBNIS.md) | Fertig: 22 Modelle und 18 Container-Gestaltungen im Aussehen der Look-Probe, langsamster Blick 73 Bilder je Sekunde. Schwach sind noch Menschen aus der Nähe und einzelne Lichter bei Nacht. **Leon: „insgesamt sah es schon echt gut aus“**, Mängel in [LOOK.md](LOOK.md), Abschnitt 5, behebt Auftrag L |
 | K [Baulabor, zweite Runde](../labor/bauen/ERGEBNIS.md) | Fertig. **Leon: „wieder besser, aber immer noch nicht wirklich gut“**, Punkte in [BAUEN.md](BAUEN.md), Abschnitt 10. Weiter mit Auftrag O |
+| O [Baulabor, dritte Runde](../labor/bauen/ERGEBNIS.md) | **Läuft** (Stand 31.12., 14:16 Uhr, nach dem Limit neu angestoßen). Teil 1 bis 7 gebaut, Abnahme und Teil 8 fehlen |
+| P [Betriebskern](../labor/betrieb/ERGEBNIS.md) | **Läuft,** ebenfalls neu angestoßen. Der Betrieb rechnet, 2 von 8 Szenarien bestehen, die Ansicht im Browser fehlt |
+| Q Modelle, dritte Runde | Seit 00:57 Uhr keine neue Datei, nichts im Repo. Ursache unbekannt |
+| R [Steckbriefe, dritte Runde](../labor/steckbriefe/ERGEBNIS-3.md) | Fertig: Bahnkran und elf Anlagen, 194 Werte. Noch nicht stichprobenartig geprüft |
 | L [Modelle, zweite Runde](../labor/modelle/ERGEBNIS.md) | Fertig: Spiegelungen, Nachtlicht, Krane, Portalhubwagen, Terminalfarben. **Leon: „Ich bin sehr zufrieden“**, das Aussehen ist die Grundlage fürs Spiel. Offenes in [LOOK.md](LOOK.md), Abschnitt 6 |
 | H [Wege nach einem Umbau](../labor/fahren/umbau/ERGEBNIS.md) | Fertig: Der Betrieb läuft beim Umbauen weiter, alle Muss-Werte erreicht, 1.000 Umbauten ohne Zusammenstoß. Weiter mit Auftrag P |
 | M [Steckbriefe, zweite Runde](../labor/steckbriefe/ERGEBNIS-2.md) | Fertig: 14 weitere Vorbilder. Schwach ist nur der Bahnkran mit sechs Werten, er muss vor dem Modellieren ergänzt werden |
