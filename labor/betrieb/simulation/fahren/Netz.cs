@@ -263,13 +263,19 @@ public sealed class Netz
         static long Ordnung(Arbeit a) => (long)a.Werk.Nummer << 32 | (uint)(a.Zieltor >= 0 ? a.Zieltor : 1_000_000 + a.Zielplatz);
     }
 
-    /// <summary>Sucht die Ersatztore aller Plätze, zu denen oder von denen über die gewöhnlichen Tore kein Weg führt.</summary>
+    /// <summary>Sucht die Ersatztore aller Plätze, zu denen oder von denen über die gewöhnlichen Tore nicht jeder kommt.</summary>
     private void Reserven(List<(Bauwerk W, int Tor, Tor T)> raus, List<(Bauwerk W, int Tor, Tor T)> rein, List<(Bauwerk W, int Tor, Tor T)> raus2, List<(Bauwerk W, int Tor, Tor T)> rein2)
     {
         var offen = new HashSet<int>();
         foreach (var (wz, iz, tz) in rein)
             foreach (var (wv, iv, tv) in raus)
                 if (wz != wv && tv.Klasse == tz.Klasse && _frei[Schluessel(Tornummer(wv, iv), Tornummer(wz, iz))] != null) { offen.Add(Tornummer(wz, iz)); offen.Add(Tornummer(wv, iv)); }
+        // Es reicht nicht, dass irgendwer hinkommt. Fehlt auch nur einer, der anderswo hinkommt, braucht der Platz sein Ersatztor.
+        var halb = new List<int>();
+        foreach (var (wz, iz, tz) in rein)
+            foreach (var (wv, iv, tv) in raus)
+                if (wz != wv && tv.Klasse == tz.Klasse && offen.Contains(Tornummer(wz, iz)) && offen.Contains(Tornummer(wv, iv)) && _frei[Schluessel(Tornummer(wv, iv), Tornummer(wz, iz))] == null) { halb.Add(Tornummer(wz, iz)); halb.Add(Tornummer(wv, iv)); }
+        foreach (int t in halb) offen.Remove(t);
         foreach (var w in Flaeche.Werke)
         {
             var innen = _innen[w.Nummer];
@@ -353,7 +359,7 @@ public sealed class Netz
         Menge ausserHeimen = default;
         bool heime = false;
         foreach (var p in f.Alle) if (Stammplatz(p)) heime = true; else ausserHeimen.Setze(p.Nummer);
-        for (int runde = 0; runde < 5 && offen.Count > 0; runde++)
+        for (int runde = 0; runde < 6 && offen.Count > 0; runde++)
         {
             // Hat die Suche nur aufgegeben, bekommt sie am Ende noch einmal alle Zeit. Sonst fehlte ein Weg, den es gibt.
             int stufe = runde < 3 ? runde : runde - 3;
@@ -368,7 +374,14 @@ public sealed class Netz
                 lagen[i] = a.Lagen[offen[i]];
                 regeln[i] = stufe < 2 ? Ausnahmen(f, a, offen[i], ziel.Platz) : alle;
                 if (stufe < 2 && a.Innen && a.Klasse == Fahrzeugart.KlassePortal) regeln[i] = regeln[i] with { ImFeld = true };
-                if (stufe == 1) { var auch = regeln[i].Ohne; auch.Vereinige(ausserHeimen); regeln[i] = regeln[i] with { Stufe = 1, Ohne = auch }; }
+                if (stufe == 1)
+                {
+                    var auch = regeln[i].Ohne;
+                    auch.Vereinige(ausserHeimen);
+                    // Über das, was er gleich holt oder gerade gebracht hat, kommt der Portalhubwagen draußen nicht hinweg
+                    if (!a.Innen) { Unter(f, a.Zieltor, ref auch); Unter(f, a.Starts[offen[i]], ref auch); }
+                    regeln[i] = regeln[i] with { Stufe = 1, Ohne = auch };
+                }
                 var (o, d) = (alle.Ohne, alle.Dicht);
                 o.Vereinige(regeln[i].Ohne);
                 d.Vereinige(regeln[i].Dicht);
@@ -397,6 +410,20 @@ public sealed class Netz
                 a.Ergebnis[i] = Fertig(f, art, a.Lagen[i], a.Ziel, st, a.Innen && a.Werk.Innen[a.Starts[i]].Rueckwaerts, regeln[q], bank, su.Rest(lagen[q].X, lagen[q].Y, lagen[q].Richtung));
             }
             offen.RemoveRange(uebrig, offen.Count - uebrig);
+        }
+    }
+
+    /// <summary>Nimmt die Plätze wieder heraus, über denen der Portalhubwagen steht, wenn er durch dieses Tor hinein- oder herausgefahren ist.</summary>
+    private static void Unter(Flaeche f, int tornummer, ref Menge ohne)
+    {
+        var w = f.Werk(tornummer / 256)!;
+        int tor = -(tornummer % 256) - 1;
+        foreach (var iw in w.Innen)
+        {
+            int platz = iw.Von == tor ? iw.Nach : iw.Nach == tor ? iw.Von : -1;
+            if (platz < 0) continue;
+            var p = w.Plaetze[platz];
+            if (p.Art == Platzart.Ueber) ohne.Loesche(p.Partner); else if (p.Art == Platzart.Boden) ohne.Loesche(p.Nummer);
         }
     }
 

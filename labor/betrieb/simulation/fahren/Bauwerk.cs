@@ -355,10 +355,12 @@ public sealed class Bauwerk
         var b = new Bauwerk { Nummer = nr, Art = Werkart.Heime, _x = x, _y = y, _w = winkel, _nummern = nummern };
         int abstand = Muster.Heimabstand(art), vor = art == Fahrzeugart.Stapler ? -1400 : 0;
         b.Umrisse.Add(b.Kasten(-anzahl * abstand / 2, -Muster.Heimtiefe / 2, anzahl * abstand / 2, Muster.Heimtiefe / 2, "Stellplätze"));
+        // Das Tor liegt so weit draußen, dass dort schon Abstand zu allen besetzten Stellplätzen ist. Der Reach Stacker braucht dafür mehr als die anderen.
+        int weit = art == Fahrzeugart.Stapler ? 14_800 : 13_000;
         for (int i = 0; i < anzahl; i++)
         {
             int u = -(anzahl - 1) * abstand / 2 + i * abstand;
-            b.Gerade(b.Platz(Platzart.Heim, u, vor, -Zahl.Viertel, 1 << art), u, vor, -Zahl.Viertel, 13_000);
+            b.Gerade(b.Platz(Platzart.Heim, u, vor, -Zahl.Viertel, 1 << art), u, vor, -Zahl.Viertel, weit);
         }
         return b;
     }

@@ -249,7 +249,7 @@ public sealed partial class Hafen
                 if (stufe == 2) { FreiFuerGeraet(f); return; }
                 int nach = stufe == 0 ? f.Heim >= 0 ? f.Heim : _ausfahrten.Count > 0 ? _ausfahrten[f.Nummer % _ausfahrten.Count].Nummer : -1 : Zielplatz(f);
                 // Wer gar keinen Weg hat, weil er zugebaut ist, hält niemanden auf
-                if (nach < 0 || nach == f.Ort || Netz.Hole(f.Ort, nach, 0) is not { } r) return;
+                if (nach < 0 || nach == f.Ort || Aussichtsreich(f, nach) is not { } r) return;
                 _vorrang = f.Nummer;
                 _freihalten = r.Beruehrt;
                 if (stufe == 1) AuchZurueck(f, Flaeche.Platz(nach));
@@ -265,6 +265,30 @@ public sealed partial class Hafen
             if (stufe == 0) return imWeg && f.Phase is Phase.Hinaus or Phase.ZumLager or Phase.ZumKran or Phase.ZurLadung or Phase.Frei or Phase.Bereit && imWeg;
             return !imWeg && f.Phase is Phase.ZumLager or Phase.ZumKran or Phase.ZurLadung && !imWeg;
         }
+    }
+
+    /// <summary>
+    /// Der Weg, der frei werden kann. Steht auf dem ersten jemand, der selbst nur an diesem Fahrzeug vorbei wegkäme, warten beide aufeinander:
+    /// Dann hilft es nur, den zweiten freizuhalten.
+    /// </summary>
+    private Route? Aussichtsreich(Fahrzeug f, int nach)
+    {
+        for (int v = 0; v < Netz.Varianten; v++)
+        {
+            if (Netz.Hole(f.Ort, nach, v) is not { } r) break;
+            bool geht = true;
+            foreach (var g in Fahrzeuge)
+            {
+                if (!geht) break;
+                if (g == f || g.Faehrt || g.Ort == g.Heim || !r.Beruehrt.Hat(g.Ort)) continue;
+                int heim = g.Heim >= 0 ? g.Heim : _ausfahrten.Count > 0 ? _ausfahrten[g.Nummer % _ausfahrten.Count].Nummer : -1;
+                if (heim < 0) continue;
+                geht = false;
+                for (int u = 0; u < Netz.Varianten && !geht; u++) geht = Netz.Hole(g.Ort, heim, u) is { } w && !w.Beruehrt.Hat(f.Ort);
+            }
+            if (geht) return r;
+        }
+        return Netz.Hole(f.Ort, nach, 0);
     }
 
     /// <summary>Hält den Weg des Geräts frei, das dieses Fahrzeug bedient oder bedienen könnte.</summary>
