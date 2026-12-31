@@ -440,19 +440,37 @@ public sealed class Netz
     }
 
     /// <summary>
-    /// Die Fahrt selbst tastet ihren Weg an etwas anderen Stellen ab. Deshalb hier dichter und mit einer Spur mehr Rand, sonst könnte hier ein Platz fehlen, den sie am Rand streift:
-    /// Dann hielte niemand ihn frei, und der Weg wäre trotzdem versperrt.
+    /// Über welche Plätze führt die Strecke? Abgefahren wird sie mit derselben Rechnung wie die Fahrt selbst und mit jedem Fahrzeug, das sie benutzt:
+    /// Ihre Anhänger sind verschieden lang und schwenken verschieden weit. Fehlte hier ein Platz, den eins davon am Rand streift,
+    /// dann hielte niemand ihn frei, und der Weg wäre trotzdem versperrt.
     /// </summary>
-    private const int Zugabe = 20, Abstand = 200;
+    /// <param name="kasten">Nur hier nachsehen, null heißt überall.</param>
+    private static void Beruehre(Flaeche f, Fahrzeugart a, in Lage von, in Lage nach, IReadOnlyList<Stueck> stuecke, (int X0, int Y0, int X1, int Y1)? kasten, Werkbank bank, ref Menge beruehrt)
+    {
+        const int je = 3, zugabe = 20;
+        foreach (var art in Fahrzeugart.Alle)
+        {
+            if (art.Klasse != a.Klasse) continue;
+            var lagen = bank.Abfahrt.Abfahren(art, von, nach, stuecke);
+            for (int i = 0; i < lagen.Count; i = i == lagen.Count - 1 ? lagen.Count : Math.Min(lagen.Count - 1, i + je))
+            {
+                var l = lagen[i].Lage;
+                if (kasten is { } k && (l.X < k.X0 || l.X > k.X1 || l.Y < k.Y0 || l.Y > k.Y1) || !f.PlaetzeNah(l.X, l.Y)) continue;
+                bank.Raster.Clear();
+                f.Raster(art, l, Weg.Rand + zugabe, bank.Raster);
+                foreach (int c in bank.Raster) f.Belege(c, ref beruehrt);
+            }
+        }
+    }
 
     private static Strecke Fertig(Flaeche f, Fahrzeugart a, in Lage von, in Lage nach, List<Stueck> stuecke, bool rueckwaerts, Regel regel, Werkbank bank, int schaetzung = 0)
     {
         int x = von.X, y = von.Y, r = von.Richtung, h = von.Hinten, lang = 0, kosten = 0, x0 = x, x1 = x, y0 = y, y1 = y;
         var beruehrt = new Menge();
-        Belege(new Lage(x, y, r, h));
+        Beruehre(f, a, von, nach, stuecke, null, bank, ref beruehrt);
         foreach (var st in stuecke)
         {
-            int n = Math.Max(1, st.Laenge / Abstand), gewesen = 0, gedreht = 0;
+            int n = Math.Max(1, st.Laenge / 500), gewesen = 0, gedreht = 0;
             for (int i = 1; i <= n; i++)
             {
                 int l = (int)((long)st.Laenge * i / n), d = (int)((long)st.Drehung * i / n);
@@ -461,7 +479,6 @@ public sealed class Netz
                 kosten += (l - gewesen) * (100 + f.Aufschlag[g * 8 + achtel] + (st.Zurueck ? a.Rueckaufschlag : 0)) / 100;
                 (gewesen, gedreht) = (l, d);
                 (x0, x1, y0, y1) = (Math.Min(x0, x), Math.Max(x1, x), Math.Min(y0, y), Math.Max(y1, y));
-                Belege(new Lage(x, y, r, h));
             }
             lang += st.Laenge;
         }
@@ -471,14 +488,6 @@ public sealed class Netz
             Stuecke = stuecke.ToArray(), Von = von, Nach = nach, Rueckwaerts = rueckwaerts, Laenge = lang, Kosten = rueckwaerts ? kosten * 3 + 5000 : kosten, Regel = regel, Schaetzung = schaetzung,
             Beruehrt = beruehrt, Kasten = (x0 - um, y0 - um, x1 + um, y1 + um),
         };
-
-        void Belege(in Lage l)
-        {
-            if (!f.PlaetzeNah(l.X, l.Y)) return;
-            bank.Raster.Clear();
-            f.Raster(a, l, Weg.Rand + Zugabe, bank.Raster);
-            foreach (int c in bank.Raster) f.Belege(c, ref beruehrt);
-        }
     }
 
     /// <summary>Führt eine Strecke jetzt über neue Halteplätze? Nachgesehen wird nur im Kasten des Neuen.</summary>
@@ -486,21 +495,7 @@ public sealed class Netz
     {
         const int um = 16_000;
         var beruehrt = s.Beruehrt;
-        var (x, y, r, h) = (s.Von.X, s.Von.Y, s.Von.Richtung, s.Von.Hinten);
-        foreach (var st in s.Stuecke)
-        {
-            int n = Math.Max(1, st.Laenge / Abstand), gewesen = 0, gedreht = 0;
-            for (int i = 1; i <= n; i++)
-            {
-                int l = (int)((long)st.Laenge * i / n), d = (int)((long)st.Drehung * i / n);
-                (x, y, r, h) = Suche.Weiter(a, x, y, r, h, new Stueck(l - gewesen, d - gedreht, st.Zurueck));
-                (gewesen, gedreht) = (l, d);
-                if (x < k.X0 - um || x > k.X1 + um || y < k.Y0 - um || y > k.Y1 + um || !f.PlaetzeNah(x, y)) continue;
-                bank.Raster.Clear();
-                f.Raster(a, new Lage(x, y, r, h), Weg.Rand + Zugabe, bank.Raster);
-                foreach (int c in bank.Raster) f.Belege(c, ref beruehrt);
-            }
-        }
+        Beruehre(f, a, s.Von, s.Nach, s.Stuecke, (k.X0 - um, k.Y0 - um, k.X1 + um, k.Y1 + um), bank, ref beruehrt);
         return Flaeche.Gleich(beruehrt, s.Beruehrt) ? s : s.Mit(beruehrt);
     }
 

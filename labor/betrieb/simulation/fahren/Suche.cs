@@ -21,6 +21,7 @@ public sealed class Werkbank
     internal readonly List<int>[] Eimer = new List<int>[256];
     internal readonly List<Stueck> Probe = [], Schluss = [], Versuch = [], Beste = [];
     internal readonly List<int> Raster = [];
+    internal readonly Wegbauer Abfahrt = new(0);
     /// <summary>Zähler fürs Messen.</summary>
     public long Suchen, Knoten, Felder, Stellungen, Vergeblich;
     public Werkbank() { for (int i = 0; i < Eimer.Length; i++) Eimer[i] = []; }

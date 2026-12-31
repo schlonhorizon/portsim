@@ -93,6 +93,14 @@ public sealed class Wegbauer(int zellen)
         if (vorher.Length > 0) { _fein.RemoveAt(0); _fein.InsertRange(0, vorher); }
     }
 
+    /// <summary>Nur die Stellungen einer einzelnen Strecke, alle zehn Zentimeter eine. Gilt bis zum nächsten Aufruf.</summary>
+    internal IReadOnlyList<(Lage Lage, int Radius, bool Zurueck)> Abfahren(Fahrzeugart art, in Lage von, in Lage nach, IReadOnlyList<Stueck> stuecke)
+    {
+        _fein.Clear();
+        if (stuecke.Count > 0) Fahre(art, von, nach, stuecke); else _fein.Add((von, int.MaxValue, false));
+        return _fein;
+    }
+
     private void Fahre(Fahrzeugart art, in Lage von, in Lage nach, IReadOnlyList<Stueck> stuecke)
     {
         // 1. Abfahren
