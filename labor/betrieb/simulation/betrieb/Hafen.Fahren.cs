@@ -341,6 +341,8 @@ public sealed partial class Hafen
         foreach (var g in Fahrzeuge)
         {
             int ort = g == f ? fSteht : g.Ort;
+            // Ein Kunde, der auf seine Ladung wartet, fährt nicht hinaus, nur weil er jemandem im Weg steht. Er bleibt stehen und sitzt auch nicht fest.
+            if (g.Art.Kunde && g.Phase != Phase.Hinaus && Flaeche.Platz(ort).Art is (Platzart.Stellplatz or Platzart.Kranschlange or Platzart.Einfahrt)) continue;
             if (Flaeche.Platz(ort).Art != Platzart.Ausfahrt && ort != g.Heim) _uebrig.Add((ort, g.Art.Nummer, g.Heim, g.Nummer));
         }
         // Eigene Fahrzeuge kommen erst dran, wenn kein Kunde mehr hinauskann. Sonst stünden sie daheim womöglich im Weg.

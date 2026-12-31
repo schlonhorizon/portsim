@@ -439,6 +439,12 @@ public sealed class Netz
         if (p.Art is Platzart.Schaufel or Platzart.Kippen) foreach (var q in f.Werk(p.Werk)!.Plaetze) if (q.Art is Platzart.Schaufel or Platzart.Kippen) ohne.Setze(q.Nummer);
     }
 
+    /// <summary>
+    /// Die Fahrt selbst tastet ihren Weg an etwas anderen Stellen ab. Deshalb hier dichter und mit einer Spur mehr Rand, sonst könnte hier ein Platz fehlen, den sie am Rand streift:
+    /// Dann hielte niemand ihn frei, und der Weg wäre trotzdem versperrt.
+    /// </summary>
+    private const int Zugabe = 20, Abstand = 200;
+
     private static Strecke Fertig(Flaeche f, Fahrzeugart a, in Lage von, in Lage nach, List<Stueck> stuecke, bool rueckwaerts, Regel regel, Werkbank bank, int schaetzung = 0)
     {
         int x = von.X, y = von.Y, r = von.Richtung, h = von.Hinten, lang = 0, kosten = 0, x0 = x, x1 = x, y0 = y, y1 = y;
@@ -446,7 +452,7 @@ public sealed class Netz
         Belege(new Lage(x, y, r, h));
         foreach (var st in stuecke)
         {
-            int n = Math.Max(1, st.Laenge / 500), gewesen = 0, gedreht = 0;
+            int n = Math.Max(1, st.Laenge / Abstand), gewesen = 0, gedreht = 0;
             for (int i = 1; i <= n; i++)
             {
                 int l = (int)((long)st.Laenge * i / n), d = (int)((long)st.Drehung * i / n);
@@ -470,7 +476,7 @@ public sealed class Netz
         {
             if (!f.PlaetzeNah(l.X, l.Y)) return;
             bank.Raster.Clear();
-            f.Raster(a, l, Weg.Rand, bank.Raster);
+            f.Raster(a, l, Weg.Rand + Zugabe, bank.Raster);
             foreach (int c in bank.Raster) f.Belege(c, ref beruehrt);
         }
     }
@@ -483,7 +489,7 @@ public sealed class Netz
         var (x, y, r, h) = (s.Von.X, s.Von.Y, s.Von.Richtung, s.Von.Hinten);
         foreach (var st in s.Stuecke)
         {
-            int n = Math.Max(1, st.Laenge / 500), gewesen = 0, gedreht = 0;
+            int n = Math.Max(1, st.Laenge / Abstand), gewesen = 0, gedreht = 0;
             for (int i = 1; i <= n; i++)
             {
                 int l = (int)((long)st.Laenge * i / n), d = (int)((long)st.Drehung * i / n);
@@ -491,7 +497,7 @@ public sealed class Netz
                 (gewesen, gedreht) = (l, d);
                 if (x < k.X0 - um || x > k.X1 + um || y < k.Y0 - um || y > k.Y1 + um || !f.PlaetzeNah(x, y)) continue;
                 bank.Raster.Clear();
-                f.Raster(a, new Lage(x, y, r, h), Weg.Rand, bank.Raster);
+                f.Raster(a, new Lage(x, y, r, h), Weg.Rand + Zugabe, bank.Raster);
                 foreach (int c in bank.Raster) f.Belege(c, ref beruehrt);
             }
         }
