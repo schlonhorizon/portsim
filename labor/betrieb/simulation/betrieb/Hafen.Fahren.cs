@@ -354,7 +354,7 @@ public sealed partial class Hafen
             {
                 var (ort, art, heim, wer) = _uebrig[i];
                 steht.Loesche(ort);
-                if ((runde == 1 || heim < 0) && !(weiter && heim >= 0) && KommtWeg(ort, heim, steht))
+                if ((runde == 1 || heim < 0) && !(weiter && heim >= 0) && KommtWeg(ort, heim, steht) && WirdBedient(Nummer(wer)!, ort, steht))
                 {
                     weiter = true;
                     if (heim >= 0) steht.Setze(heim);
@@ -365,6 +365,34 @@ public sealed partial class Hafen
             runde = weiter ? 0 : runde + 1;
         }
         return _uebrig.Count;
+    }
+
+    /// <summary>
+    /// Wer am Lager oder an der Halde noch auf ein Gerät wartet, fährt erst weg, wenn es da war. Kommt keins mehr hin, bleibt er stehen.
+    /// Der Portalhubwagen fährt über alle hinweg, für ihn gilt das nicht.
+    /// </summary>
+    private bool WirdBedient(Fahrzeug f, int ort, Menge steht)
+    {
+        var p = Flaeche.Platz(ort);
+        if (f.Phase is not (Phase.AnLadung or Phase.AmLager or Phase.ZurLadung or Phase.ZumLager) || p.Art is not (Platzart.Lager or Platzart.Laden)) return true;
+        int art = Geraet(p), dort = Arbeitsplatz(p);
+        // Steht das Gerät schon daneben oder fährt gerade diese Fahrt dorthin, ist für ihn gesorgt
+        if (dort < 0 || steht.Hat(dort)) return true;
+        steht.Setze(ort);
+        bool gibts = false;
+        foreach (var g in Fahrzeuge)
+        {
+            if (g.Art.Nummer != art) continue;
+            gibts = true;
+            foreach (int von in (ReadOnlySpan<int>)[g.Ort, g.Heim])
+            {
+                var weg = steht;
+                weg.Loesche(von);
+                weg.Loesche(g.Ort);
+                for (int v = 0; v < Netz.Varianten; v++) if (Netz.Hole(von, dort, v) is { } r && !r.Beruehrt.Trifft(weg)) return true;
+            }
+        }
+        return !gibts;
     }
 
     private bool KommtWeg(int ort, int heim, in Menge steht)

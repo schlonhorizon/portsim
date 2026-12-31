@@ -170,7 +170,7 @@ internal static class Programm
                 // Was auffällt, liegt danach bereit, um es mit „lade“ wieder anzusehen
                 if (merken || h.Zaehler.Geschleppt > 0 || p.Fehler > 0 || z.Problem != "" || !gleich) { string ordner = System.IO.Path.Combine("ausgabe", "hafen-" + nr); Merker.Merke(z.Spiel, ordner, $"Zufallshafen {nr}"); Console.WriteLine($"{nr}: gemerkt in {ordner}"); }
                 foreach (string m in p.Meldungen.Take(3)) Console.WriteLine($"{nr}: {m}");
-                if (h.Zaehler.Geschleppt > 0) Console.WriteLine($"{nr}: {h.Zaehler.Geschleppt}-mal geschleppt");
+                if (h.Zaehler.Geschleppt > 0) Console.WriteLine($"{nr}: {h.Zaehler.Geschleppt}-mal geschleppt, davon {h.Zaehler.Verkeilt}-mal VERKEILT ohne Umbau");
                 if (p.LaengsterHalt > halt) { halt = p.LaengsterHalt; Console.WriteLine($"{nr}: längster Halt {halt / 120} min: {p.LaengsterGrund}"); }
                 (takte, umbauten, befehle, fahrten, geschleppt) = (takte + h.Takt, umbauten + h.Zaehler.Umbauten, befehle + z.Befehle, fahrten + h.Zaehler.Fahrten, geschleppt + h.Zaehler.Geschleppt);
                 for (int w = 0; w < h.Abgefahren.Length; w++) if (h.Stueck(w)) stueck += h.Abgefahren[w]; else tonnen += h.Abgefahren[w] / 1000;
