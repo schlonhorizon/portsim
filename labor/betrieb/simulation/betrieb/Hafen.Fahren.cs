@@ -234,8 +234,11 @@ public sealed partial class Hafen
     private void Vorrang()
     {
         _vorrang = -1;
-        for (int stufe = 0; stufe < 2; stufe++)
+        // Wer im Weg steht und wer vergeblich auf ein Gerät wartet, wechseln sich vorn ab
+        int vorn = (int)(Takt / 1800 % 2);
+        for (int i = 0; i < 3; i++)
         {
+            int stufe = i == 2 ? 1 : (i + vorn) % 2 * 2;
             int wieviele = 0;
             foreach (var f in _reihe) if (Will(f, stufe)) wieviele++;
             if (wieviele == 0) continue;
@@ -243,6 +246,7 @@ public sealed partial class Hafen
             foreach (var f in _reihe)
             {
                 if (!Will(f, stufe) || dran-- > 0) continue;
+                if (stufe == 2) { FreiFuerGeraet(f); return; }
                 int nach = stufe == 0 ? f.Heim >= 0 ? f.Heim : _ausfahrten.Count > 0 ? _ausfahrten[f.Nummer % _ausfahrten.Count].Nummer : -1 : Zielplatz(f);
                 // Wer gar keinen Weg hat, weil er zugebaut ist, hält niemanden auf
                 if (nach < 0 || nach == f.Ort || Netz.Hole(f.Ort, nach, 0) is not { } r) return;
@@ -256,9 +260,22 @@ public sealed partial class Hafen
         {
             if (Takt - f.WartetSeit < 1200) return false;
             bool imWeg = ImWegStehend(PlatzVon(f));
+            if (stufe == 2) return f.Phase is Phase.AmLager or Phase.AnLadung && Anzahl(Geraet(PlatzVon(f))) > 0;
             if (stufe == 0) return imWeg && f.Phase is Phase.Hinaus or Phase.ZumLager or Phase.ZumKran or Phase.ZurLadung or Phase.Frei or Phase.Bereit && imWeg;
             return !imWeg && f.Phase is Phase.ZumLager or Phase.ZumKran or Phase.ZurLadung && !imWeg;
         }
+    }
+
+    /// <summary>Hält den Weg des Geräts frei, das dieses Fahrzeug bedient oder bedienen könnte.</summary>
+    private void FreiFuerGeraet(Fahrzeug f)
+    {
+        var p = PlatzVon(f);
+        int ziel = Arbeitsplatz(p);
+        Fahrzeug? g = Nummer(f.Partner);
+        if (g == null) foreach (var x in Fahrzeuge) if (x.Art.Nummer == Geraet(p) && x.Phase == Phase.Bereit && Machbar(p, x.Heim)) { g = x; break; }
+        if (ziel < 0 || g == null || g.Faehrt || g.Ort == ziel || Netz.Hole(g.Ort, ziel, 0) is not { } r) return;
+        _vorrang = g.Nummer;
+        _freihalten = r.Beruehrt;
     }
 
     /// <summary>Irgendein Platz, zu dem das Fahrzeug gerade will.</summary>

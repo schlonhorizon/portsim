@@ -172,9 +172,16 @@ internal sealed class Zufallshafen
             var (nr, zurueck) = _folge[i];
             if (H.Anlage(nr) is not { } a) { _folge.RemoveAt(i); continue; }
             if (a.Phase != Anlagenphase.Steht) return;
+            // Nie das Letzte seiner Art, sonst hat die Ladung kein Ziel mehr
+            if (zurueck < 0 && (a is Lager && (Steht(b => b is Lager) < 2 || a.Teil.Wert == 1 && Strom < 2) || a is Halde && Steht(b => b is Halde) < 2)) continue;
             if (a is Lager or Halde) { Tue(Befehlsart.Annahme, nr, 0); Tue(Befehlsart.Leeren, nr); }
-            // Geht es noch nicht, etwa weil gerade jemand etwas holt, dann in einer Minute wieder
-            if ((zurueck < 0 ? Tue(Befehlsart.Abreissen, "", nr) : Tue(Befehlsart.Ersetzen, "", nr, zurueck)) < 0) { _geprueft = -1; return; }
+            // Geht es noch nicht, etwa weil gerade jemand etwas holt, kommt das davor dran, und in einer Minute noch einmal alles
+            if ((zurueck < 0 ? Tue(Befehlsart.Abreissen, "", nr) : Tue(Befehlsart.Ersetzen, "", nr, zurueck)) < 0)
+            {
+                if (a.Teil.Art == Teilart.Parkplatz) Tue(Befehlsart.Verkaufen, a.Teil.Wert, 1);
+                _geprueft = -1;
+                continue;
+            }
             _folge.RemoveAt(i);
             Zugebaut++;
             return;
@@ -227,7 +234,7 @@ internal sealed class Zufallshafen
                 break;
             case < 65:
                 // Nie das Letzte seiner Art, sonst hat der Hafen kein Ziel mehr
-                if (Eine(a => a is Lager && H.Anlagen.Count(b => b is Lager) > 1 && (a.Teil.Wert == 0 || Strom > 1) || a is Halde && H.Anlagen.Count(b => b is Halde) > 1 || a.Teil.Art == Teilart.Gebaeude || a.Teil.Art == Teilart.Parkplatz && H.Anlagen.Count(b => b.Teil.Art == Teilart.Parkplatz && b.Teil.Wert == a.Teil.Wert) > 1) is { } ab) Tue(Befehlsart.Abreissen, ab.Nr);
+                if (Eine(a => a is Lager && Steht(b => b is Lager) > 1 && (a.Teil.Wert == 0 || Strom > 1) || a is Halde && Steht(b => b is Halde) > 1 || a.Teil.Art == Teilart.Gebaeude || a.Teil.Art == Teilart.Parkplatz && Steht(b => b.Teil.Art == Teilart.Parkplatz && b.Teil.Wert == a.Teil.Wert) > 1) is { } ab) Tue(Befehlsart.Abreissen, ab.Nr);
                 break;
             case < 76: Neubau(_z.Unter(5) switch { 0 => Teilart.StaplerLager, 1 => Teilart.PortalLager, 2 => Teilart.Halde, 3 => Teilart.Parkplatz, _ => Teilart.Gebaeude }, _z.Unter(6)); break;
             case < 84: Kaufe(); break;
@@ -239,7 +246,8 @@ internal sealed class Zufallshafen
         }
     }
 
-    private int Strom => H.Anlagen.Count(a => a is Lager && a.Teil.Wert == 1);
+    private int Steht(Func<Anlage, bool> f) => H.Anlagen.Count(a => a.Phase == Anlagenphase.Steht && a.Danach == null && f(a));
+    private int Strom => Steht(a => a is Lager && a.Teil.Wert == 1);
     private bool Parkt(int art) => H.Anlagen.Any(a => a.Teil.Art == Teilart.Parkplatz && a.Teil.Wert == art);
 
     private void Neubau(Teilart art, int wert)
@@ -266,6 +274,7 @@ internal sealed class Zufallshafen
             if (H.Takt == naechste) { Laune(); naechste = H.Takt + _z.Zwischen(300, 2400); }
             if (H.Takt % 120 == 0) NimmZurueck();
             H.Schritt();
+            if (Environment.GetEnvironmentVariable("HALT") is { } halt && H.Takt == long.Parse(halt)) { foreach (var f in H.Fahrzeuge) if (f.Phase == Phase.AmKran) Console.WriteLine($"{f.Name} {f.Phase} Kg {f.Kg} Ware {f.Ware} Will {f.Will} wartet {H.Takt - f.WartetSeit} wieder {f.WiederUm - H.Takt} {H.Text(f.Grund)}"); foreach (var k in H.Anlagen.OfType<Kran>()) Console.WriteLine($"{k.Name} {k.Zustand} Kg {k.Kg} {k.Ware} Schiff {k.Schiff?.Ware} {k.Schiff?.Kg} {k.Schiff?.Phase} {k.Phase} Wahl {k.Wahl.Art} {k.Wahl.Ziel} {H.Text(k.Wahl.Satz)} Grund {H.Text(k.Grund)}"); }
             Pruefer.Takt();
         }
         // Der Spieler räumt auf: alles wieder erlauben, fehlende Geräte kaufen. Danach muss alles hinaus.
@@ -291,5 +300,5 @@ internal sealed class Zufallshafen
     private bool Leer() => H.Schiffe.Count == 0 && H.Container.Count == 0 && H.Anlagen.All(a => a is not Halde { Kg: > 0 }) && H.Fahrzeuge.All(f => f.Kg == 0 && !f.Art.Kunde) && H.Baustelle == null;
 
     private string Rest() => string.Join("; ", H.Schiffe.Where(s => s.Phase != Schiffsphase.Wartet).Select(s => $"{s.Name} {s.Phase} {H.Ware(s.Ware).Name}: {H.Text(H.Warum(s))}").Concat(H.Anlagen.Where(a => a is Lager { Bestand: > 0 } or Halde { Kg: > 0 }).Select(a => $"{a.Name} {(a is Lager l ? l.Bestand : ((Halde)a).Kg)}"))
-        .Concat(H.Fahrzeuge.Where(f => f.Kg > 0 || f.Container != null || f.Art.Kunde).Take(4).Select(f => $"{f.Name} {f.Phase}: {H.Text(H.Warum(f))}")).Concat(H.Hinweise().Select(x => H.Text(x))).Concat(H.Baustelle == null ? [] : [$"Baustelle {H.Baustelle.Anlage.Name} {H.Baustelle.Anlage.Phase}"])) + string.Concat(H.Fahrzeuge.Where(f => h1(f)).Take(4).Select(f => $"\n      {f.Name} Platz {f.Ort} {H.PlatzVon(f).Art} > {f.Grund.B}: {H.Felder.Dauerhaft(f, f.Grund.B)}")) + (Unverbunden(H) is { } u ? " | UNVERBUNDEN " + u : "");
+        .Concat(H.Fahrzeuge.Where(f => f.Kg > 0 || f.Container != null || f.Art.Kunde).Take(4).Select(f => $"{f.Name} {f.Phase}: {H.Text(H.Warum(f))}")).Concat(H.Hinweise().Select(x => H.Text(x))).Concat(H.Baustelle == null ? [] : [$"Baustelle {H.Baustelle.Anlage.Name} {H.Baustelle.Anlage.Phase}"])) + string.Concat(H.Fahrzeuge.Where(f => h1(f)).Take(4).Select(f => $"\n      {f.Name} Platz {f.Ort} {H.PlatzVon(f).Art} > {f.Grund.B}: {H.Felder.Dauerhaft(f, f.Grund.B)}")) + (Unverbunden(H) is { } u ? " | UNVERBUNDEN " + u : "") + string.Concat(H.Anlagen.Select(a => $"\n      {a.Name} {a.Teil.Art} {a.Phase} Wert {a.Teil.Wert} {(a is Kran k ? H.Text(H.Warum(k)) + ", " + k.Zustand + ", " + H.Text(k.Wahl.Satz) : "")}"));
 }

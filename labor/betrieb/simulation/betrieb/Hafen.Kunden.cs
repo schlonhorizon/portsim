@@ -62,7 +62,9 @@ public sealed partial class Hafen
         return n;
     }
 
-    private bool DirektMoeglich(Kran k, int ware) => k is { Greifer: true, Phase: Anlagenphase.Steht, Schiff: { Phase: Schiffsphase.Entlaedt } s } && s.Ware == ware && s.Kg > 0 && Ware(ware).DirektInLkw && StellungVon(k.Nr, Abfahrt) != Stellung.Gesperrt;
+    private bool DirektMoeglich(Kran k, int ware) => k is { Greifer: true, Phase: Anlagenphase.Steht, Schiff: { Phase: Schiffsphase.Entlaedt } s } && s.Ware == ware && s.Kg > 0 && Ware(ware).DirektInLkw && StellungVon(k.Nr, Abfahrt) != Stellung.Gesperrt
+        // Beliefert der Kran gerade ein Ziel, das der Spieler bevorzugt, stünde der Kunde dort nur im Weg
+        && !(k.Wahl.Art is not (Wegart.Keiner or Wegart.Kunde) && StellungVon(k.Nr, k.Wahl.Ziel) == Stellung.Bevorzugt && StellungVon(k.Nr, Abfahrt) != Stellung.Bevorzugt);
 
     /// <summary>Lässt Lkw herein, einen je freier Einfahrt.</summary>
     private void Einlass()
@@ -94,7 +96,7 @@ public sealed partial class Hafen
         int art = Stueck(ware) ? Fahrzeugart.Lkw : Fahrzeugart.Kipper;
         if (Ware(ware).DirektInLkw)
             foreach (var a in Anlagen)
-                if (a is Kran k && DirektMoeglich(k, ware) && Dorthin(k.Nr) < Math.Min(4, k.Schiff!.Kg / W(Wert.KipperKg) + 1) && (Abholbar(ware) == 0 || Rang(new(Abfahrt, Wegart.Kunde, StellungVon(k.Nr, Abfahrt), default, 0)) <= 1) && KommtZu(k, von, art)) { ziel = k; return true; }
+                if (a is Kran k && DirektMoeglich(k, ware) && AnlageAm(von) != k && Dorthin(k.Nr) < Math.Min(4, k.Schiff!.Kg / W(Wert.KipperKg) + 1) && (Abholbar(ware) == 0 || Rang(new(Abfahrt, Wegart.Kunde, StellungVon(k.Nr, Abfahrt), default, 0)) <= 1) && KommtZu(k, von, art)) { ziel = k; return true; }
         int beste = int.MaxValue;
         foreach (var a in Anlagen)
         {

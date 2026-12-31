@@ -355,6 +355,7 @@ public sealed partial class Hafen
         steht.Loesche(p.Nummer);
         if (!Frei(ziel, heim, steht)) return false;
         steht.Setze(ziel);
+        if (p.Nimmt(Fahrzeugart.Zug)) foreach (var f in Fahrzeuge) if (f.Art.Nummer == Fahrzeugart.Zug && f.Heim >= 0 && !Frei(p.Nummer, f.Heim, steht)) return false;
         if (_ausfahrten.Count == 0) return true;
         foreach (var a in _ausfahrten) if (Frei(p.Nummer, a.Nummer, steht)) return true;
         return false;
