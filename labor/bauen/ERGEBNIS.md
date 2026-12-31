@@ -4,7 +4,7 @@ Teil 1 bis 7 sind gebaut, geprüft und abgenommen. Teil 8 ist nicht gebaut.
 
 ## Mängel und Offenes, zuerst
 
-- **Mac-Fassung auf keinem echten Mac geprüft.** Sie ist über GitHub Actions gebaut und dort einmal gestartet. Sie ist nicht signiert, macOS fragt beim ersten Öffnen nach. „Fehler merken“ ist auf dem Mac ungeprüft.
+- **Mac-Fassung auf keinem echten Mac geprüft.** Sie ist über GitHub Actions aus dem letzten Stand gebaut und dort einmal gestartet (erster Versuch). Sie ist nicht signiert, macOS fragt beim ersten Öffnen nach. „Fehler merken“ ist auf dem Mac ungeprüft.
 - **`vier-strassen` besteht nur mit Vorbehalt.** Beide fremden Agenten lassen den Stand durchgehen (Störung 1 von 3, vorher 2). In den zwei spitzen Zusammenläufen enden die Mittellinien frei, eine Sperrfläche gibt es nicht. Die Szene zieht die Schräge ohne Winkelhilfe: Mit Einrasten auf 45 Grad lehnt die Regel gegen Überlagern sie ab.
 - **Ablauf 3 (freie Kurve) fiel zuerst bei beiden Agenten durch:** Die Gradzahl stand ohne Bezug da. Jetzt zeigt die Kurve beide Richtungen und einen Winkelbogen mit „Drehung“. Zwei neue Agenten ließen ihn bestehen, mit Vorbehalten.
 - **Die Bildfolgen im Repo sind neuer als die beurteilten:** Befunde sind danach behoben und neu aufgenommen. Was sich je Ablauf änderte, steht auf der Seite. Die letzte Fassung von Ablauf 3 hat kein Fremder gesehen.
@@ -27,11 +27,10 @@ Teil 1 bis 7 sind gebaut, geprüft und abgenommen. Teil 8 ist nicht gebaut.
 - Prüfungen aus K und O (`Pruefung.dll alles`): 12.000 Eingriffe, 3.000 Netze, 600 Lagergassen, je 0 Abweichungen. „Leuchten gleich Verbinden“: 12.000 Züge, dazu zweimal 20.000 mit anderen Startwerten, 0 Abweichungen. Vergleichsbilder nach Rückgängig: 0 Bildpunkte, außer in der absichtlich falschen Gegenprobe `lager-ost`.
 - **Zwölf Abläufe** mit echten Mausbewegungen: `ablaeufe.html` (Doppelklick) spielt sie ab, mit Klicks und Dauer. Zusammen 39 Klicks, 18 Tastendrücke, gerechnet gut 52 Sekunden.
 - **Zwei fremde Agenten** ohne Code sagten vor jedem der 34 Linksklicks an, was passiert, in welchem Winkel und woran es anschließt. Was gebaut wird und woran, traf bei beiden jedes Mal zu. 11 von 12 Abläufen bestanden sofort, Ablauf 3 nach der Änderung. Berichte: `ablaeufe/urteil-1.md` bis `urteil-4.md`.
-- Die Abläufe zeigten Schwächen, die jetzt behoben sind: Rechtwinklig auf eine Straße rastet so weit ein wie auf freiem Feld, die Gasse fängt 6 m weit, ein Straßenende rastet beim Verschieben ein.
 
 ## Eigene Ideen und wie man sie abschaltet
 
-Leiste „Hilfen“ beim Straßenwerkzeug, je ein Schalter: **Winkel**, **Linien** (Verlängerung, Senkrechte), **Kanten** (Kai in 10-m-Schritten, Lager), **Flucht**, **Punkte** (alle 10 m), **Parallel** (Hilfslinie im festen Abstand, mit − und +). Umschalt setzt alle aus, auch beim Verschieben eines Straßenendes. Pipette und „Fehler merken“ wirken nur auf Tastendruck.
+Leiste „Hilfen“ beim Straßenwerkzeug, je ein Schalter: **Winkel**, **Linien** (Verlängerung, Senkrechte), **Kanten** (Kai in 10-m-Schritten, Lager), **Flucht**, **Punkte** (alle 10 m), **Parallel** (Hilfslinie im festen Abstand). Umschalt setzt alle aus, auch beim Verschieben eines Straßenendes.
 Nicht abschaltbar: Symbole statt Schilder, die Ruhe nach dem Klick, die Meldung oben nur 2,5 Sekunden.
 
 ## Selbst entschieden
@@ -40,7 +39,7 @@ Winkelfenster 8, 6 und 4 Grad. Auf einer Zielstraße rutscht der Punkt höchsten
 
 ## Starten
 
-**Windows:** Im Ordner `labor-bauen` neben den Klonen Doppelklick auf `Baulabor.exe`. Neu bauen: `powershell -ExecutionPolicy Bypass -File labor\bauen\bauen.ps1 -Ziel <Ordner>`.
+**Windows:** Im Ordner `labor-bauen` neben den Klonen Doppelklick auf `Baulabor.exe` (Stand dieses Ergebnisses, einmal gestartet, „Fehler merken“ und Laden darin geprüft). Neu bauen: `powershell -ExecutionPolicy Bypass -File labor\bauen\bauen.ps1 -Ziel <Ordner>`.
 
 **Mac (Apple-Chip):**
 1. Auf GitHub im Repo oben auf „Actions“, links „Baulabor für macOS bauen“, den neuesten Lauf mit grünem Haken öffnen.
