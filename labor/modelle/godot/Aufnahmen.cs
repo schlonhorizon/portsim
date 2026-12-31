@@ -47,15 +47,16 @@ public static class Aufnahmen
         GD.Print("Bilder fertig");
     }
 
-    /// <summary>--finger: prüft die Gesten des Trackpads mit nachgestellten Ereignissen.</summary>
-    public static async Task Finger(Haupt h)
+    /// <summary>--finger=Datei: prüft die Gesten des Trackpads mit nachgestellten Ereignissen.</summary>
+    public static async Task Finger(Haupt h, string datei)
     {
         var mitte = h.GetViewport().GetVisibleRect().Size / 2;
         async Task Geste(string was, InputEvent e)
         {
             Input.ParseInputEvent(e);
             await h.ToSignal(h.GetTree().CreateTimer(1.5), SceneTreeTimer.SignalName.Timeout);
-            GD.Print(FormattableString.Invariant($"Finger {was}: Abstand {h.Kamera.Abstand:0.0}, {h.Kamera.Wo}"));
+            // In eine Datei: Beim harten Ende geht gepufferte Ausgabe verloren
+            File.AppendAllText(datei, FormattableString.Invariant($"Finger {was}: Abstand {h.Kamera.Abstand:0.0}, {h.Kamera.Wo}\n"));
         }
         await Geste("Anfang", new InputEventMouseMotion { Position = mitte, GlobalPosition = mitte });
         await Geste("auf", new InputEventMagnifyGesture { Position = mitte, Factor = 1.25f });

@@ -110,7 +110,7 @@ public partial class Haupt : Node3D
             if (Wert("flackern") is { } fl) { await Aufnahmen.Flackern(this, fl); Ende(); }
             else if (Wert("bilder") is { } ordner) { await Aufnahmen.Mache(this, ordner); Ende(); }
             else if (Wert("tasten") != null) { await Aufnahmen.Tasten(this); Ende(); }
-            else if (Wert("finger") != null) { await Aufnahmen.Finger(this); Ende(); }
+            else if (Wert("finger") is { Length: > 0 } fi) { await Aufnahmen.Finger(this, fi); Ende(); }
             else if (Wert("strahlen") is { } st) { await Aufnahmen.Strahlen(this, st); Ende(); }
             else if (Wert("messen") is { } datei) { await Aufnahmen.Miss(this, datei); Ende(); }
         }

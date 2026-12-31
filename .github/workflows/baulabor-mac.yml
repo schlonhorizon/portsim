@@ -119,8 +119,8 @@ jobs:
           w = [tuple(map(float, z)) for z in re.findall(r"^wo Abstand ([\d.-]+) Blick ([\d.-]+) ([\d.-]+)", open(sys.argv[1], encoding="utf-8").read(), re.M)]
           assert len(w) == 6, w
           a = [x[0] for x in w]
-          assert a[1] < a[0] - 1 and abs(a[2] - a[0]) < 1, ("Kneifen", a)
-          assert a[3] < a[2] - 1 and abs(a[4] - a[2]) < 1, ("Wischen", a)
+          assert abs(a[1] - a[0] / 1.25) < 1 and abs(a[2] - a[0]) < 1, ("Kneifen", a)
+          assert abs(a[3] - a[2] * 0.8187) < 1 and abs(a[4] - a[2]) < 1, ("Wischen", a)
           assert abs(a[5] - a[4]) < 0.1 and abs(w[5][1] - w[4][1]) > 1, ("Schieben", w)
           print("Trackpad in Ordnung:", w)
           ENDE

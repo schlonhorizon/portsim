@@ -34,9 +34,21 @@ public partial class Kamera : Camera3D
 
     public string Wo => $"new({_blickZiel.X:0.0}f, {_blickZiel.Y:0.0}f, {_blickZiel.Z:0.0}f), {_abstandZiel:0.0}f, {Mathf.RadToDeg(_gierZiel):0}, {Mathf.RadToDeg(_neigungZiel):0}";
 
+    private (ulong Bild, Vector2 Ort, Vector2 Wert)? _geste;
+
+    /// <summary>Jede Geste des Trackpads kommt zweimal direkt nacheinander an (gemessen mit Godot 4.8). Die zweite zählt nicht.</summary>
+    private bool Doppelt(InputEvent e)
+    {
+        if (e is not InputEventGesture g) return false;
+        var neu = (Engine.GetProcessFrames(), g.Position, g is InputEventMagnifyGesture m ? new Vector2(m.Factor, 0) : g is InputEventPanGesture w ? w.Delta : Vector2.Zero);
+        bool gleich = _geste == neu;
+        _geste = gleich ? null : neu;
+        return gleich;
+    }
+
     public override void _UnhandledInput(InputEvent e)
     {
-        if (Gesperrt) return;
+        if (Gesperrt || Doppelt(e)) return;
         if (e is InputEventMouseButton { Pressed: true } taste)
         {
             if (taste.ButtonIndex == MouseButton.WheelUp) Zoome(1 / 1.15f, taste.Position);

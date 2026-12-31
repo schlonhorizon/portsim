@@ -86,9 +86,17 @@ jobs:
           starte -- "--bilder=$nachweis" "--blick=uebersicht,kai" "--zeit=tag,nacht" "--jpg" "--direkt" || true
           cp "$protokoll" "$RUNNER_TEMP/bilder.log"
           # Gesten des Trackpads, bei Tag
-          starte -- "--finger" "--direkt" || true
-          grep "^Finger" "$protokoll"
-          test "$(grep -c "^Finger" "$protokoll")" -eq 6
+          starte -- "--finger=$RUNNER_TEMP/finger.txt" "--direkt" || true
+          cat "$RUNNER_TEMP/finger.txt"
+          python3 - "$RUNNER_TEMP/finger.txt" <<'ENDE'
+          import re, sys
+          t = open(sys.argv[1], encoding="utf-8").read()
+          a = [float(x) for x in re.findall(r"Abstand ([\d.]+)", t)]
+          assert len(a) == 6, a
+          assert abs(a[1] - a[0] / 1.25) < 1 and abs(a[2] - a[0]) < 1, ("Kneifen", a)
+          assert abs(a[3] - a[0] * 0.8187) < 1 and abs(a[4] - a[0]) < 1, ("Wischen", a)
+          print("Trackpad in Ordnung:", a)
+          ENDE
           cp "$RUNNER_TEMP/bilder.log" "$protokoll"
           if [ "$(find "$nachweis" -name '*.jpg' -size +30k | wc -l)" -ge 1 ]; then
             cat "$protokoll"
