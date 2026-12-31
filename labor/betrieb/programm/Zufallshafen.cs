@@ -155,7 +155,7 @@ internal sealed class Zufallshafen
 
     private Anlage? Eine(Func<Anlage, bool> f) { var l = H.Anlagen.Where(f).ToList(); return l.Count == 0 ? null : l[_z.Unter(l.Count)]; }
 
-    private long _geprueft;
+    private Netz? _geprueft;
 
     /// <summary>
     /// Hat ein Umbau jemandem den Weg zugebaut, nimmt der Spieler ihn zurück: Das Neueste kommt wieder weg, ein ersetztes Lager wird zurückgetauscht.
@@ -163,8 +163,9 @@ internal sealed class Zufallshafen
     /// </summary>
     private void NimmZurueck()
     {
-        if (!H.WegeFertig || _geprueft == H.Zaehler.Umbauten) return;
-        _geprueft = H.Zaehler.Umbauten;
+        // Auch das Nachbessern der Wege ändert, wer wohin kommt
+        if (!H.WegeFertig || _geprueft == H.Netz) return;
+        _geprueft = H.Netz;
         if (Unverbunden(H) is not { } was) return;
         if (Environment.GetEnvironmentVariable("PLAUDERN") != null) Console.WriteLine($"  Takt {H.Takt}: {was}; Folge {string.Join(" ", _folge)}; {Wege(was)}");
         for (int i = _folge.Count - 1; i >= 0; i--)
@@ -179,7 +180,7 @@ internal sealed class Zufallshafen
             if ((zurueck < 0 ? Tue(Befehlsart.Abreissen, "", nr) : Tue(Befehlsart.Ersetzen, "", nr, zurueck)) < 0)
             {
                 if (a.Teil.Art == Teilart.Parkplatz) Tue(Befehlsart.Verkaufen, a.Teil.Wert, 1);
-                _geprueft = -1;
+                _geprueft = null;
                 continue;
             }
             _folge.RemoveAt(i);
@@ -233,7 +234,8 @@ internal sealed class Zufallshafen
                 }
                 break;
             case < 65:
-                // Nie das Letzte seiner Art, sonst hat der Hafen kein Ziel mehr
+                // Nie das Letzte seiner Art, sonst hat der Hafen kein Ziel mehr. Und nichts, solange das Neue noch zugebaut ist, sonst bliebe nur das übrig.
+                if (!H.WegeFertig || Unverbunden(H) != null) break;
                 if (Eine(a => a is Lager && Steht(b => b is Lager) > 1 && (a.Teil.Wert == 0 || Strom > 1) || a is Halde && Steht(b => b is Halde) > 1 || a.Teil.Art == Teilart.Gebaeude || a.Teil.Art == Teilart.Parkplatz && Steht(b => b.Teil.Art == Teilart.Parkplatz && b.Teil.Wert == a.Teil.Wert) > 1) is { } ab) Tue(Befehlsart.Abreissen, ab.Nr);
                 break;
             case < 76: Neubau(_z.Unter(5) switch { 0 => Teilart.StaplerLager, 1 => Teilart.PortalLager, 2 => Teilart.Halde, 3 => Teilart.Parkplatz, _ => Teilart.Gebaeude }, _z.Unter(6)); break;

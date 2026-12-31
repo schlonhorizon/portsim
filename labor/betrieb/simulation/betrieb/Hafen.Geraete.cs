@@ -44,7 +44,24 @@ public sealed partial class Hafen
         if (f.Ort != f.Heim) { Heim(f); if (!f.Faehrt && f.Grund.Leer) f.Grund = new(Grundart.HeimBesetzt); return; }
         f.WartetSeit = Takt;
         f.Grund = new(f.Verkauft ? Grundart.WirdVerkauft : Grundart.KeinAuftrag);
-        if (f.Verkauft) Verlasse(f);
+        if (f.Verkauft) { Verlasse(f); return; }
+        // Es gäbe Arbeit, aber ein Umbau hat ihm den Rückweg genommen
+        foreach (var a in Anlagen) if (a is Kran { Schiff.Phase: Schiffsphase.Entlaedt } k && Braucht(k.Wahl.Art) == f.Art.Nummer && Anlage(k.Wahl.Ziel) is { } z && !KommtHeimVon(f, z)) f.Grund = new(Grundart.HeimwegFehlt, z.Nr);
+    }
+
+    /// <summary>Kommt das Fahrzeug von dort zu seinem Stammplatz, auch wenn auf den anderen Stammplätzen jemand steht?</summary>
+    private bool KommtHeimVon(Fahrzeug f, Anlage a)
+    {
+        foreach (var p in a.Plaetze) if (p.Art is Platzart.Lager or Platzart.Uebergabe or Platzart.Abkippen && p.Nimmt(f.Art.Nummer) && Gangbar(p.Nummer, f.Heim, f.Heim)) return true;
+        return false;
+    }
+
+    /// <summary>Wer nicht heimkommt, fährt nur, wenn es allen so geht. Sonst versperrt er denen den Weg, die es können.</summary>
+    private bool Geeignet(Fahrzeug f, int ziel)
+    {
+        if (Anlage(ziel) is not { } a || KommtHeimVon(f, a)) return true;
+        foreach (var g in Fahrzeuge) if (g.Art.Nummer == f.Art.Nummer && KommtHeimVon(g, a)) return false;
+        return true;
     }
 
     private void Bereitschaft(Fahrzeug f)
@@ -111,7 +128,7 @@ public sealed partial class Hafen
                 if (Losfahren(f, p)) return;
                 grund = f.Grund;
             }
-            f.Grund = Brauchbar(l, f.Art.Nummer) ? grund : new(Grundart.GeraetKommtNicht, l.Nr, GeraetVon(l));
+            f.Grund = !Brauchbar(l, f.Art.Nummer) ? new(Grundart.GeraetKommtNicht, l.Nr, GeraetVon(l)) : grund.Art == Grundart.WuerdeEinsperren && !KommtHeimVon(f, l) ? new(Grundart.HeimwegFehlt, l.Nr) : grund;
             // Zehn Minuten vergeblich: ein anderes Lager versuchen, falls es eins gibt
             if (Takt - f.WartetSeit > 1200 && Takt / 4 % 60 == f.Nummer % 60) NeuesLager(f, c);
             return;
@@ -541,7 +558,7 @@ public sealed partial class Hafen
                     int n = 0, nutz = art == Fahrzeugart.Zug ? 1 : W(Wert.MuldeKg);
                     foreach (var g in Fahrzeuge) if (g.Art.Nummer == art && g.Ziel == k.Nr && g.Phase is Phase.ZumKran or Phase.AmKran or Phase.InArbeit && g.Art.Nummer == art && g.Ziel == k.Nr) n++;
                     int noch = (s.Rest(Stueck(s.Ware)) + (k.Container != null ? 1 : k.Kg) + nutz - 1) / nutz;
-                    if (n >= Math.Min(6, noch) || n >= dort || !ErreichtKran(f, k)) continue;
+                    if (n >= Math.Min(6, noch) || n >= dort || !ErreichtKran(f, k) || !Geeignet(f, k.Wahl.Ziel)) continue;
                     (beste, dort) = (k, n);
                 }
                 if (beste != null) { (f.Phase, f.Ziel, f.WartetSeit, f.WiederUm) = (Phase.ZumKran, beste.Nr, Takt, 0); continue; }

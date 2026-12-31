@@ -6,7 +6,7 @@ public enum Grundart
     Keiner,
     // Fahrzeuge
     KeinAuftrag, FaehrtHeim, WirdBeladen, WirdEntladen, WartetAufKran, KranplatzBesetzt, KranHatNichts, LagerplatzBesetzt, LadeplatzBesetzt, StapelVoll,
-    WartetAufGeraet, KeinGeraet, WegVersperrt, WuerdeEinsperren, SpaeterFrei, KeinWeg, PlatzFreigehalten, Vorfahrt, KeinLagerFrei, HeimBesetzt, AusfahrtBesetzt, Arbeitet, WirdVerkauft, NachbarIstDran, GeraetKommtNicht,
+    WartetAufGeraet, KeinGeraet, WegVersperrt, WuerdeEinsperren, SpaeterFrei, KeinWeg, PlatzFreigehalten, Vorfahrt, KeinLagerFrei, HeimBesetzt, AusfahrtBesetzt, Arbeitet, WirdVerkauft, NachbarIstDran, GeraetKommtNicht, HeimwegFehlt,
     // Krane
     KeinSchiff, SchiffLegtAn, SchiffLegtAb, KranArbeitet, WartetAufFahrzeug, BodenVoll, KranWartetAufKunde, AuslegerImWeg, KeinZiel, WirdAbgerissen,
     // Wege vom Kran, erst weshalb sie nicht gehen
