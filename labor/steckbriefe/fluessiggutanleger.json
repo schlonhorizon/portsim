@@ -1,0 +1,235 @@
+{
+  "id": "fluessiggutanleger",
+  "art": "anlage",
+  "vorbild": "Dunkerque LNG – Flüssiggutanleger (Jetty mit 5 Ladearmen à 33 m, 300-m-Zufahrtsbrücke und Pfahldalben, Westhafen Dünkirchen)",
+  "masse": {
+    "gesamtlaenge_anleger_zufahrt": {
+      "wert": 300.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf (S. 10: 'It is 300 metres long in total'); bestätigt in https://www.deme-group.com/projects/dunkerque-lng ('construction of a 300 m causeway')"
+    },
+    "ladearme_anzahl": {
+      "wert": 5,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf (S. 10: 'The wharf has 5 unloading arms each measuring 33 metres high and weighing around 40 tonnes')"
+    },
+    "ladearm_hoehe": {
+      "wert": 33.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf (S. 10: 'each measuring 33 metres high')"
+    },
+    "ladearm_gewicht": {
+      "wert": 40.0,
+      "einheit": "t",
+      "art": "abgeleitet",
+      "quelle": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf (S. 10 nennt 'weighing around 40 tonnes'; wegen 'around' als abgeleitet eingestuft)"
+    },
+    "loeschleistung_max": {
+      "wert": 14000,
+      "einheit": "m³/h",
+      "art": "belegt",
+      "quelle": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf (S. 10: 'maximum flow rate of 14,000 m³/hr unloading'); bestätigt auf https://www.fluxys.com/de/about-us/dunkerque-lng/infrastructure"
+    },
+    "rueckverladeleistung_max": {
+      "wert": 8800,
+      "einheit": "m³/h",
+      "art": "belegt",
+      "quelle": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf (S. 10: '8,800 m³/hr reloading'); bestätigt auf https://www.fluxys.com/de/about-us/dunkerque-lng/infrastructure"
+    },
+    "schiffsgroesse_min": {
+      "wert": 5000,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf (S. 6 & 10: 'ranging from 5,000 m³ to 265,000 m³')"
+    },
+    "schiffsgroesse_max": {
+      "wert": 265000,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf (S. 6 & 10: 'to 265,000 m³' Q-Max)"
+    },
+    "schiffskapazitaet_jahr": {
+      "wert": 177,
+      "einheit": "Schiffe/Jahr",
+      "art": "belegt",
+      "quelle": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf (S. 10: 'accommodate up to 177 LNG tankers per year')"
+    },
+    "pfaehle_gesamt": {
+      "wert": 186,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://www.deme-group.com/projects/dunkerque-lng ('186 steel tube piles': 148 × Ø1220 mm + 28 × Ø1800 mm + 10 × Ø2800 mm; Fluxys Press Kit S. 10 nennt 184 piles)"
+    },
+    "pfaehle_zufahrt_anzahl": {
+      "wert": 148,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://www.deme-group.com/projects/dunkerque-lng ('148 steel tube piles Ø1220 mm, up to 47 m long')"
+    },
+    "pfaehle_zufahrt_durchmesser": {
+      "wert": 1.22,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.deme-group.com/projects/dunkerque-lng ('Ø1220 mm, up to 47 m long')"
+    },
+    "pfaehle_zufahrt_laenge_max": {
+      "wert": 47.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.deme-group.com/projects/dunkerque-lng ('up to 47 m long'; Fluxys Press Kit S. 10 nennt insgesamt 'between 30 to 50 metres in height')"
+    },
+    "pfaehle_plattform_anzahl": {
+      "wert": 28,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://www.deme-group.com/projects/dunkerque-lng ('28 steel tube piles Ø1800 for main platform and breasting beam')"
+    },
+    "pfaehle_plattform_durchmesser": {
+      "wert": 1.8,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.deme-group.com/projects/dunkerque-lng ('Ø1800 for main platform and breasting beam')"
+    },
+    "pfaehle_dalben_anzahl": {
+      "wert": 10,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://www.deme-group.com/projects/dunkerque-lng ('10 steel tube piles Ø2800 for breasting and mooring dolphins')"
+    },
+    "pfaehle_dalben_durchmesser": {
+      "wert": 2.8,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.deme-group.com/projects/dunkerque-lng ('Ø2800 for breasting and mooring dolphins')"
+    },
+    "terminal_gesamtflaeche": {
+      "wert": 56.0,
+      "einheit": "ha",
+      "art": "belegt",
+      "quelle": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf (S. 7: '56-hectare site')"
+    }
+  },
+  "grundflaeche": "300 m lange, aufgeständerte Zufahrts- und Rohrbrücke (Causeway) mit zweispuriger Fahrbahn, Gehweg und Rohrtrasse zur zentralen Pfahl-Hauptplattform mit beidseitigen Anlege- und Festmacherdalben (exakte L×B-Maße der Hauptplattform nennt die Quelle nicht, siehe fehlt)",
+  "freier_platz": "Wasserseitig freies Tiefwasser-Liegebecken vor dem gesamten Dalbenfächer für Tanker von 5.000 m³ bis 265.000 m³ (bis ca. 350 m Länge); rundum offene Wasserfläche ohne Kaimauer-Bebauung, damit Schlepper das Schiff an die Anlegedalben drücken können und bei Sturm/Gefahr sofort abgelegt werden kann",
+  "anfahrt": "Wasserseitig legen Flüssiggas- bzw. Flüssigkeitstanker parallel an den zentralen Anlegedalben an, sodass das Schiffs-Manifold genau vor den 5 Ladearmen der Hauptplattform liegt, und machen ihre Leinen an den äußeren Festmacherdalben mit Quick-Release-Hooks fest. Landseitig fahren Wartungs-, Zoll- und Feuerwehrfahrzeuge über die zweispurige Fahrbahn auf der 300-m-Zufahrtsbrücke bis auf die Hauptplattform",
+  "was_sich_bewegt": "Fünf 33 m hohe, hydraulisch gesteuerte Gelenk-Schiffsladearme (4 für Flüssigkeit, 1 mittlerer für Gasrückführung; mit Gegengewichten, Drehgelenken und Not-Trenn-Kupplungen ERC), schwenk- und teleskopierbare Schiffsgangway, Feuerlöschmonitore auf Türmen, Schnellauslösehaken (QRH) auf den Dalben sowie ein kleiner Wartungs-Drehkran auf der Plattform",
+  "groessen": "Anleger skalieren nach Schiffslänge und Dalbenabstand (im Spiel 3 Größen nach R23 B05, da ein Dalben-Layout Schiffe von ca. 75–120 % der Entwurfslänge fasst; hier wurden zentrale Fender-/Anlegeschilde nachgerüstet, um von 5.000-m³-Bunkerschiffen bis 265.000-m³-Q-Max alles an einem Anleger abzufertigen) sowie nach Zahl und Durchmesser der Ladearme (8 bis 24 Zoll)",
+  "wiederholung_beim_wachsen": "Entlang der Zufahrtsbrücke wiederholen sich Pfahljoche mit Rohrbrücken- und Fahrbahnfeldern; am Anlegerkopf selbst stehen baugleiche Ladearme in Reihe (hier 5 nebeneinander) und symmetrische Dalbenpaare links und rechts der Plattform, verbunden durch leichte Gitter-Laufstege. Für mehr Kapazität wird ein zweiter eigenständiger Anlegerkopf gebaut",
+  "silhouette": [
+    "Lange, gerade, auf Stahlrohrpfählen stehende Zufahrtsbrücke (300 m) mit zweispuriger Fahrbahn und parallel laufender, isolierter Rohrbrücke quer über das Hafenbecken",
+    "Zweistöckige, offene Stahl-Beton-Hauptplattform auf dicken Stahlrohrpfählen (Ø 1,80 m) mit zentraler Reihe aus fünf markanten, 33 m hohen Gelenk-Ladearmen samt großen Gegengewichten",
+    "Symmetrisch links und rechts der Plattform vorgesetzte, frei im Wasser stehende Anlege- und Festmacherdalben (Ø 2,80 m Pfähle) mit großen schwarzen Elastomer-Fendern und leichten, geknickt geführten Gitter-Laufstegen dazwischen",
+    "Zwei schlanke, hohe Feuerlösch-/Überwachungstürme und Gangwayturm an den Ecken der Plattform sowie kompaktes, zweistöckiges Jetty-Leitstandsgebäude auf der Landseite der Plattform",
+    "Kräftige Nacht-Arbeitsbeleuchtung entlang der Zufahrtsbrücke, auf beiden Decks der Hauptplattform und an den Ladearm-Spitzen (Foto S. 18)"
+  ],
+  "bauteile": [
+    {
+      "name": "zufahrtsbruecke_und_rohrtrasse",
+      "beschreibung": "300 m lange, auf 148 Stahlrohrpfählen (Ø 1,22 m, bis 47 m lang) gegründete Verbindungsbrücke (Causeway) vom Ufer zur Hauptplattform; trägt eine zweispurige Wartungs-/Feuerwehrstraße, einen Fußweg sowie die oberirdische, thermisch isolierte Großrohr-Trasse mit Dehnungsbögen",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "hauptplattform_und_leitstand",
+      "beschreibung": "Zweigeschossige Haupt-Umschlagplattform (Stahlfachwerk-Unterbau mit Betondeck auf 28 Pfählen Ø 1,80 m) mit Verteil-Manifold, Auffangwanne unter den Rohranschlüssen, zweigeschossigem Jetty-Kontrollgebäude, Wartungskran und Feuerlösch-Monitortürmen",
+      "beweglich": "Feuerlöschmonitore und kleiner Wartungskran schwenken; Plattform starr",
+      "grenzen": "Schwenkbereich auf Plattform"
+    },
+    {
+      "name": "schiffsladearme_5x",
+      "beschreibung": "Fünf 33 m hohe, je ca. 40 t schwere hydraulische Gelenk-Schiffsladearme (4 für flüssige Ladung, 1 für Gasrückführung; Gesamtleistung bis 14.000 m³/h Löschen bzw. 8.800 m³/h Beladen) auf hohen Standrohren mit Gegengewichten, Drehgelenken, Schnellkupplung und Not-Trenn-System (ERS/PERC)",
+      "beweglich": "Innen- und Außenarm schwenken vertikal und drehen horizontal, folgen den Schiffsbewegungen (Tide, Tiefgang, Drift)",
+      "grenzen": "Arbeitsenvelope vor der Plattform, automatische Not-Trennung bei Überschreitung"
+    },
+    {
+      "name": "anlege_und_festmacherdalben",
+      "beschreibung": "Symmetrisch links und rechts der Hauptplattform stehende Anlegedalben (Breasting Dolphins mit großen Fendern und zentralem Anlegebalken) und weiter außen liegende Festmacherdalben (Mooring Dolphins auf 10 schweren Pfählen Ø 2,80 m) mit Schnellauslösehaken (Quick-Release-Hooks, QRH), verbunden über schmale Stahl-Laufstege mit Geländern",
+      "beweglich": "Fender komprimieren beim Anlegen, Quick-Release-Hooks klappen beim Loswerfen auf; Dalben starr",
+      "grenzen": "starr im Meeresboden"
+    },
+    {
+      "name": "gangway_und_beleuchtung",
+      "beschreibung": "Teleskopierbare, schwenkbare Besatzungs-Gangway auf eigenem Turm neben den Ladearmen sowie Ex-geschützte Flutlichter auf der Plattform, Wegleuchten auf Zufahrtsbrücke und Laufstegen, Navigationslichter an den äußeren Dalben und rote Hindernisfeuer an den 33 m hohen Ladearmen",
+      "beweglich": "Gangway hebt, schwenkt und teleskopiert zum Schiffsdeck",
+      "grenzen": "Arbeitsbereich zum Schiff"
+    }
+  ],
+  "pflichtpunkte": [
+    "schiff_liegeplatz_mitte",
+    "ladearm_1_anschluss",
+    "ladearm_2_anschluss",
+    "ladearm_3_gasrueckfuehrung",
+    "ladearm_4_anschluss",
+    "ladearm_5_anschluss",
+    "gangway_anschluss",
+    "rohranschluss_landseite",
+    "zufahrt_strasse_landseite",
+    "dalben_festmachen_links",
+    "dalben_festmachen_rechts",
+    "leuchte_plattform_1",
+    "leuchte_plattform_2",
+    "navigationslicht_dalben_links",
+    "navigationslicht_dalben_rechts"
+  ],
+  "farben": "Hellgrauer Beton und feuerverzinkter/silbergrauer Stahlbau für Zufahrtsbrücke, Plattform, Laufstege und isolierte Rohrleitungen; dunkelgraue/schwarze Stahlrohrpfähle und Fender, gelbe Geländer/Sicherheitstürme/Gangway-Akzente, weiß/metallisch silberne Ladearme",
+  "varianten": [
+    "Rohöl-Tankerlöschbrücke für Supertanker mit mehreren Löschköpfen an einer langen Brücke (z. B. NWO Wilhelmshaven: 670 m Zufahrtsbrücke, 1.207 m Löschbrücke, 3 Löschköpfe bis 16.000 m³/h bzw. 40.000 m³/h gesamt, 15,4–20,0 m Tiefgang)",
+    "Kleiner Produktentanker- oder Binnenschiffsanleger (z. B. 2–3 Ladearme in 8 bis 12 Zoll, 1.100–2.500 m³/h je Arm, kürzere Dalbenkette für 100–135 m Schiffe nach R06 §4 & §5.2)",
+    "Chemikalien-Anleger an klassischer Kaimauer mit kompakter Schlauch- oder Kleinarm-Übergabestation"
+  ],
+  "ansichten": [
+    {
+      "blick": "presskit_luftbilder_plattform_ladearme_nacht",
+      "link": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf"
+    },
+    {
+      "blick": "betreiber_infrastruktur_uebersicht",
+      "link": "https://www.fluxys.com/de/about-us/dunkerque-lng/infrastructure"
+    },
+    {
+      "blick": "bauausfuehrung_pfaehle_und_konstruktion",
+      "link": "https://www.deme-group.com/projects/dunkerque-lng"
+    }
+  ],
+  "fehlt": [
+    "Exakte Länge × Breite (in Metern) der Hauptplattform sowie exakte Breite der 300-m-Zufahrtsbrücke (nur Pfahlzahl, Pfahldurchmesser und Gesamtlänge 300 m belegt)",
+    "Exakte Gesamtlänge zwischen den äußersten Festmacherdalben und exakte Abstände zwischen den einzelnen Anlege- und Festmacherdalben in Metern",
+    "Exakte Nennweite der 5 Ladearme in Zoll und exakte Ausladung/Reichweite der Arme (in R06 §4 wird für Dünkirchen 16/20 Zoll aus dem Handbuch genannt, im hier geöffneten Press Kit S. 10 stehen 33 m Höhe und ca. 40 t Gewicht)",
+    "Exakte Wassertiefe/Solltiefe am Anleger in Metern (im geöffneten Press Kit nicht als Einzelzahl genannt; R06 §5.1 nennt 14,5 m max. Tiefgang)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "gesamtlänge = 300.0 m, ladearme_anzahl = 5, ladearm_hoehe = 33.0 m, ladearm_gewicht = ca. 40 t",
+      "quelle": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 10 direkt geöffnet: 'It is 300 metres long in total. The wharf has 5 unloading arms each measuring 33 metres high and weighing around 40 tonnes')"
+    },
+    {
+      "wert": "loeschleistung_max = 14.000 m³/h, rueckverladeleistung_max = 8.800 m³/h",
+      "quelle": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 10 und https://www.fluxys.com/de/about-us/dunkerque-lng/infrastructure direkt geöffnet)"
+    },
+    {
+      "wert": "schiffsgroesse = 5.000 bis 265.000 m³, schiffskapazitaet = 177 Schiffe/Jahr",
+      "quelle": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 10 direkt geöffnet)"
+    },
+    {
+      "wert": "pfaehle = 186 gesamt (148 × Ø1220 mm bis 47 m, 28 × Ø1800 mm, 10 × Ø2800 mm)",
+      "quelle": "https://www.deme-group.com/projects/dunkerque-lng",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (DEME-Projektseite direkt geöffnet; Press Kit S. 10 nennt 184 piles 30–50 m)"
+    },
+    {
+      "wert": "terminal_gesamtflaeche = 56 ha",
+      "quelle": "https://www.fluxys.com/-/media/project/fluxys/public/corporate/fluxyscom/company/dnk/press-kit/2024_dunkerquelng_presskit_uk.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 7 direkt geöffnet: '56-hectare site')"
+    }
+  ]
+}
