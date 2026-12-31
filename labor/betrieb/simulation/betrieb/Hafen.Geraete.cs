@@ -113,10 +113,29 @@ public sealed partial class Hafen
         if (hier.Art == Platzart.Kran && AnlageVon(hier.Werk) == k) { (f.Phase, f.WartetSeit) = (Phase.AmKran, Takt); return; }
         var grund = new Grund(Grundart.KranplatzBesetzt, k.Nr);
         foreach (var p in k.Plaetze) if (p.Art == Platzart.Kran && p.Nimmt(f.Art.Nummer) && HinUndZurueck(f, p)) { if (Losfahren(f, p)) return; if (f.Grund.Art != Grundart.LagerplatzBesetzt) grund = f.Grund; }
-        if (hier.Art == Platzart.Kranschlange && AnlageVon(hier.Werk) == k) { f.Grund = grund; return; }
+        if (hier.Art == Platzart.Kranschlange && AnlageVon(hier.Werk) == k)
+        {
+            // Stehen zwei in der Schlange einander im Weg, kommt keiner an den Kran. Dann räumt einer den Platz.
+            if (f.Heim >= 0 && Takt - f.StehtSeit > 240 && Festgefahren(f, k)) Losfahren(f, Flaeche.Platz(f.Heim));
+            if (!f.Faehrt) f.Grund = grund;
+            return;
+        }
         foreach (var p in k.Plaetze) if (p.Art == Platzart.Kranschlange && p.Nimmt(f.Art.Nummer) && Losfahren(f, p)) return;
         f.Grund = grund;
         if (f.Art.Kunde && Takt - f.WartetSeit > 2 * TakteJeStunde) { Hinaus(f); if (f.Faehrt) GibAuf(f); else f.Grund = grund; }
+    }
+
+    /// <summary>Unter dem Kran steht niemand, es ist auch niemand dorthin unterwegs, und in der Schlange wartet noch jemand.</summary>
+    private bool Festgefahren(Fahrzeug f, Kran k)
+    {
+        bool nochEiner = false;
+        foreach (var g in Fahrzeuge)
+        {
+            if (g == f || Flaeche.Platz(g.Ort) is not { } p || AnlageVon(p.Werk) != k) continue;
+            if (p.Art == Platzart.Kran) return false;
+            nochEiner |= p.Art == Platzart.Kranschlange && !g.Faehrt;
+        }
+        return nochEiner;
     }
 
     /// <summary>Beladen ins Lager oder zur Halde.</summary>
