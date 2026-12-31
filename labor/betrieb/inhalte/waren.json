@@ -1,0 +1,9 @@
+{
+  "hinweis": "Was eine Ware von Lager und Weg verlangt. Eine neue Ware ist eine neue Zeile.",
+  "waren": [
+    { "name": "Container",     "stück": true,  "strom": false, "trocken": false, "direktInLkw": false },
+    { "name": "Kühlcontainer", "stück": true,  "strom": true,  "trocken": false, "direktInLkw": false },
+    { "name": "Kies",          "stück": false, "strom": false, "trocken": false, "direktInLkw": true },
+    { "name": "Kohle",         "stück": false, "strom": false, "trocken": false, "direktInLkw": true }
+  ]
+}
