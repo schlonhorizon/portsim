@@ -17,8 +17,51 @@ internal static class Programm
                 return funde.Count == 0 ? 0 : 1;
             case "probe": return Probe(int.Parse(a[1]));
             case "zufall": return Zufaellig(int.Parse(a[1]), int.Parse(a[2]), a.Length > 3 ? int.Parse(a[3]) : 8);
-            default: Console.WriteLine("probe"); return 1;
+            case "szenarien": return Szenen(a.Skip(1).Where(x => !x.StartsWith("--")).ToArray(), a.Contains("--genau"));
+            case "ansicht": return Ansicht(a.Length > 1 ? a[1] : "ansicht.html");
+            default: Console.WriteLine("szenarien [Name …] | bedarf | gegenprobe | gleich | zufall VON ANZAHL KERNE | ansicht DATEI | lade ORDNER | sauber"); return 1;
         }
+    }
+
+    /// <summary>Spielt Szenarien ab, vier zugleich.</summary>
+    private static int Szenen(string[] namen, bool genau)
+    {
+        var alle = Szenarien.Alle.Where(x => namen.Length == 0 || namen.Contains(x.Kurz)).ToArray();
+        var zeilen = new string[alle.Length];
+        bool gut = true;
+        System.Threading.Tasks.Parallel.For(0, alle.Length, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = 4 }, i =>
+        {
+            var (kurz, titel, tu) = alle[i];
+            var a = new Ablauf { Titel = titel };
+            long t = Stopwatch.GetTimestamp();
+            try { tu(a); } catch (Exception e) { a.Erwarte(false, "Absturz: " + e); }
+            string summe = a.Spiel == null ? "" : a.H.Summe().Alles.ToString("x16");
+            if (a.Spiel == null) { zeilen[i] = $"FEHLER {titel}: {a.Proben[^1].Was}"; gut = false; return; }
+            zeilen[i] = $"{(a.Gut ? "gut   " : "FEHLER")} {titel} ({a.H.Takt / 7200.0:0.0} h Betrieb in {Stopwatch.GetElapsedTime(t).TotalSeconds:0} s)\n" + string.Join("\n", a.Proben.Select(p => (p.Ja ? "   ok   " : "   NEIN ") + p.Was)) + $"\n   Prüfsumme {kurz} {summe}, längster Halt {a.Pruefer.LaengsterHalt / 120} min: {a.Pruefer.LaengsterGrund}";
+            if (genau) zeilen[i] += "\n" + string.Join("\n", a.Pruefer.Meldungen);
+            gut &= a.Gut;
+        });
+        foreach (string z in zeilen) Console.WriteLine(z);
+        return gut ? 0 : 1;
+    }
+
+    /// <summary>Nimmt alle Szenarien auf und schreibt eine einzelne HTML-Datei.</summary>
+    private static int Ansicht(string datei)
+    {
+        var filme = new string[Szenarien.Alle.Length];
+        bool gut = true;
+        System.Threading.Tasks.Parallel.For(0, filme.Length, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = 4 }, i =>
+        {
+            var (_, titel, tu) = Szenarien.Alle[i];
+            var a = new Ablauf { Titel = titel, Film = new Film() };
+            tu(a);
+            gut &= a.Gut;
+            filme[i] = a.Film.Daten(titel, a.Proben);
+        });
+        string vorlage = System.IO.File.ReadAllText(System.IO.Path.Combine(AppContext.BaseDirectory, "vorlage.html"));
+        System.IO.File.WriteAllText(datei, vorlage.Replace("/*DATEN*/null", "{\"arten\":" + Film.Arten() + ",\"szenen\":[" + string.Join(",\n", filme) + "]}"));
+        Console.WriteLine($"{datei}: {new System.IO.FileInfo(datei).Length / 1024} KB, je Szene {string.Join(", ", filme.Select(f => f.Length / 1024))} KB");
+        return gut ? 0 : 1;
     }
 
     public static void Zeige(Hafen h)
@@ -105,7 +148,7 @@ internal static class Programm
                 fehler += p.Fehler;
                 Console.WriteLine($"{nr}: Anfang {Stopwatch.GetElapsedTime(t1, t2).TotalSeconds:0.0} s in {z.Versuche} Versuchen, Betrieb {Stopwatch.GetElapsedTime(t2).TotalSeconds:0.0} s, davon Netz {uhr.Netz:0.0} s, Nachbessern {uhr.Besser:0.0} s, {h.Takt / 7200} h, {h.Zaehler.Umbauten} Umbauten, zugebaut {z.Zugebaut}");
                 if (!gleich) { nichtgleich++; Console.WriteLine($"{nr}: nachgespielt kommt etwas anderes heraus"); }
-                if (z.Problem != "") { probleme++; Console.WriteLine($"{nr}: {z.Problem}"); }
+                if (z.Problem != "") { probleme++; Console.WriteLine($"{nr}: {z.Problem}"); if (anzahl == 1) Zeige(h); }
                 foreach (string m in p.Meldungen.Take(3)) Console.WriteLine($"{nr}: {m}");
                 if (p.LaengsterHalt > halt) { halt = p.LaengsterHalt; Console.WriteLine($"{nr}: längster Halt {halt / 120} min: {p.LaengsterGrund}"); }
                 (takte, umbauten, befehle, fahrten, geschleppt) = (takte + h.Takt, umbauten + h.Zaehler.Umbauten, befehle + z.Befehle, fahrten + h.Zaehler.Fahrten, geschleppt + h.Zaehler.Geschleppt);

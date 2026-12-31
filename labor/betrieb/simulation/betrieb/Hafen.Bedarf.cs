@@ -88,6 +88,7 @@ public sealed partial class Hafen
     /// <summary>Beginnt die Messung neu, weil sich an der Kette etwas geändert hat.</summary>
     private void MessungNeu()
     {
+        _entfernung.Clear();
         foreach (var a in Anlagen) if (a is Kran k) { (k.Arbeit, k.Bewegungen, k.Schiffe) = (0, 0, 0); Array.Clear(k.Gewartet); }
         foreach (var f in Fahrzeuge) (f.Beschaeftigt, f.Daheim) = (0, 0);
     }

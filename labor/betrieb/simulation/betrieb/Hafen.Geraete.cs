@@ -346,18 +346,22 @@ public sealed partial class Hafen
         }
     }
 
-    /// <summary>Kommt ein Fahrzeug dieser Art von irgendeinem Stammplatz hierher und wieder zurück? Ohne Stammplätze weiß man es noch nicht.</summary>
+    /// <summary>Kommt eins der Fahrzeuge dieser Art von seinem Stammplatz hierher und wieder zurück? Gibt es noch keins, zählen alle freien Stammplätze.</summary>
     public bool Erreicht(Halteplatz p, int art)
     {
-        if (_machbar.TryGetValue((p.Nummer, -1 - art), out bool da)) return da;
-        bool gibts = false, geht = false;
-        foreach (var a in Anlagen)
+        bool gibts = false;
+        foreach (var f in Fahrzeuge)
         {
-            if (a.Teil.Art != Teilart.Parkplatz || a.Teil.Wert != art) continue;
-            foreach (var h in a.Plaetze) { gibts = true; geht = geht || Netz.Hole(h.Nummer, p.Nummer, 0) != null && Netz.Hole(p.Nummer, h.Nummer, 0) != null; }
+            if (f.Art.Nummer != art || f.Heim < 0 || f.Verkauft) continue;
+            gibts = true;
+            if (Rundweg(p.Nummer, f.Heim)) return true;
         }
-        return _machbar[(p.Nummer, -1 - art)] = geht || !gibts;
+        if (gibts) return false;
+        foreach (var h in FreieHeime(art)) { gibts = true; if (Rundweg(p.Nummer, h.Nummer)) return true; }
+        return !gibts;
     }
+
+    private bool Rundweg(int platz, int heim) => Netz.Hole(heim, platz, 0) != null && Netz.Hole(platz, heim, 0) != null;
 
     // ---------------------------------------------------------------- Aufträge verteilen
 
