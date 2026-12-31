@@ -171,6 +171,8 @@ internal sealed class Zufallshafen
         {
             var (nr, zurueck) = _folge[i];
             if (H.Anlage(nr) is not { } a) { _folge.RemoveAt(i); continue; }
+            // Wird es erst noch geräumt, kann genau das daran scheitern, dass etwas zugebaut ist. Dann kommt das davor dran.
+            if (a.Phase == Anlagenphase.WirdGeraeumt) { _geprueft = null; continue; }
             if (a.Phase != Anlagenphase.Steht) return;
             // Nie das Letzte seiner Art, sonst hat die Ladung kein Ziel mehr
             if (zurueck < 0 && (a is Lager && (Steht(b => b is Lager) < 2 || a.Teil.Wert == 1 && Strom < 2) || a is Halde && Steht(b => b is Halde) < 2)) continue;

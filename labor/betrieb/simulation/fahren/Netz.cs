@@ -103,7 +103,7 @@ public sealed class Netz
     private Netz(Flaeche f)
     {
         Flaeche = f;
-        foreach (var p in f.Alle) if (p.Art == Platzart.Heim || p.Art == Platzart.Stellplatz && p.Nimmt(Fahrzeugart.Zug)) _staemme.Setze(p.Nummer);
+        foreach (var p in f.Alle) if (Stammplatz(p)) _staemme.Setze(p.Nummer);
     }
 
     /// <summary>Lage des gemeinsamen Bezugspunkts auf einem Platz. Hinein zählt die Zugmaschine, hinaus der längere Lkw, der Unterschied sind 75 cm geradeaus.</summary>
@@ -201,7 +201,8 @@ public sealed class Netz
             }
             a.Starts.Add((int)(s >> 32));
             a.Lagen.Add(von);
-            a.Bisher.Add(bisher == null ? null : Ohne(bisher));
+            // Kommt zugleich etwas Neues dazu, das er kreuzt, gilt der alte Weg nicht mehr
+            a.Bisher.Add(bisher == null || dazu != null && Trifft(bisher.Kasten, hier) ? null : Ohne(bisher));
         }
 
         // Platznummern werden wieder vergeben. Wer die alten Plätze berührt hat, darf sich nicht an die Nummern erinnern.
@@ -326,6 +327,9 @@ public sealed class Netz
 
     // ---------------------------------------------------------------- Eine Arbeit: ein Ziel, mehrere Starts
 
+    /// <summary>Hier steht ein eigenes Fahrzeug, wenn es nichts zu tun hat.</summary>
+    private static bool Stammplatz(Halteplatz p) => p.Art == Platzart.Heim || p.Art == Platzart.Stellplatz && p.Nimmt(Fahrzeugart.Zug);
+
     private static void Rechne(Flaeche f, Arbeit a, Werkbank bank)
     {
         var art = Fahrzeugart.Suchart(a.Klasse);
@@ -348,7 +352,7 @@ public sealed class Netz
         int umsonst = 0, fehl = 0;
         Menge ausserHeimen = default;
         bool heime = false;
-        foreach (var p in f.Alle) if (p.Art == Platzart.Heim) heime = true; else ausserHeimen.Setze(p.Nummer);
+        foreach (var p in f.Alle) if (Stammplatz(p)) heime = true; else ausserHeimen.Setze(p.Nummer);
         for (int runde = 0; runde < 5 && offen.Count > 0; runde++)
         {
             // Hat die Suche nur aufgegeben, bekommt sie am Ende noch einmal alle Zeit. Sonst fehlte ein Weg, den es gibt.
@@ -386,6 +390,8 @@ public sealed class Netz
                 // Kommt keiner von mehreren Seiten an, ist das Ziel zugebaut
                 var st = umsonst >= 3 || !su.Passt(a.Lagen[i].X, a.Lagen[i].Y, a.Lagen[i].Richtung, a.Lagen[i].Hinten) ? null : su.Von(a.Lagen[i], Grenze, geduldig ? 40_000 : umsonst > 0 || fehl >= 3 ? 4000 : 14_000);
                 // Nach drei Fehlschlägen weniger Geduld, auch wenn andere ankamen. Sonst hält ein halb zugebautes Ziel alles auf.
+                // Der alte Weg gilt noch. Ein kürzerer in einer schlechteren Stufe führt über Plätze, auf denen jemand steht.
+                if (st == null && a.Bisher[i] is { } alt && alt.Regel.Stufe <= stufe) { a.Ergebnis[i] = alt; continue; }
                 if (st == null) { offen[uebrig++] = i; if (su.Aufgegeben) fehl++; if (su.Aufgegeben && umsonst >= 0) umsonst++; continue; }
                 umsonst = -1000;
                 a.Ergebnis[i] = Fertig(f, art, a.Lagen[i], a.Ziel, st, a.Innen && a.Werk.Innen[a.Starts[i]].Rueckwaerts, regeln[q], bank, su.Rest(lagen[q].X, lagen[q].Y, lagen[q].Richtung));
@@ -408,6 +414,7 @@ public sealed class Netz
             if (!a.Innen && p.Art is Platzart.Ueber or Platzart.Boden && !a.Innen) return;
             ohne.Setze(nr);
             ohne.Vereinige(p.Konflikt);
+            Arbeitsplaetze(f, p, ref ohne);
             if (p.Art == Platzart.Stapler) dicht.Setze(p.Partner);
             if (p.Art == Platzart.Ueber) ohne.Setze(p.Partner);
         }
@@ -421,6 +428,15 @@ public sealed class Netz
         }
         else if (f.Werk(a.Starts[stelle] / 256)!.Tore[a.Starts[stelle] % 256] is { Platz: >= 0 } start) Eigen(start.Platz);
         return new Regel(0, ohne, dicht, ImFeld: a.Innen && a.Klasse == Fahrzeugart.KlassePortal);
+    }
+
+    /// <summary>
+    /// Die Plätze des Radladers an einer Halde liegen dicht beieinander, er wechselt zwischen ihnen hin und her.
+    /// Zählten sie als Hindernis, fände sich nur ein Weg über alles hinweg, auch über die Ladeplätze der Lkw.
+    /// </summary>
+    private static void Arbeitsplaetze(Flaeche f, Halteplatz p, ref Menge ohne)
+    {
+        if (p.Art is Platzart.Schaufel or Platzart.Kippen) foreach (var q in f.Werk(p.Werk)!.Plaetze) if (q.Art is Platzart.Schaufel or Platzart.Kippen) ohne.Setze(q.Nummer);
     }
 
     private static Strecke Fertig(Flaeche f, Fahrzeugart a, in Lage von, in Lage nach, List<Stueck> stuecke, bool rueckwaerts, Regel regel, Werkbank bank, int schaetzung = 0)
@@ -622,6 +638,7 @@ public sealed class Netz
             {
                 o.Setze(p.Nummer);
                 o.Vereinige(p.Konflikt);
+                Arbeitsplaetze(f, p, ref o);
                 // Im eigenen Lager darf es an anderen Arbeitsplätzen vorbeigehen. Sind sie besetzt, bleibt der Weg über die Tore.
                 if (p.Art is Platzart.Lager or Platzart.Stapler) foreach (var q in f.Werk(p.Werk)!.Plaetze) o.Setze(q.Nummer);
                 if (p.Art == Platzart.Stapler) d.Setze(p.Partner);

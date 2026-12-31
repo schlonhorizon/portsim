@@ -355,10 +355,14 @@ public sealed partial class Hafen
             gibts = true;
             if (!Machbar(p, f.Heim)) continue;
             if (art == Fahrzeugart.Portal) return true;
+            // Auch die Stammplätze der anderen sind meistens besetzt
+            var weg = _staemme;
+            weg.Vereinige(steht);
+            weg.Loesche(f.Heim);
             for (int v = 0; v < Netz.Varianten; v++)
             {
                 if (Netz.Hole(f.Heim, ziel, v) is not { } w) break;
-                if (w.Beruehrt.Trifft(steht)) continue;
+                if (w.Beruehrt.Trifft(weg)) continue;
                 // Es muss auch wieder heimkommen, solange die anderen noch dastehen
                 if (KommtZurueck(p, ziel, f.Heim, steht)) return true;
                 break;

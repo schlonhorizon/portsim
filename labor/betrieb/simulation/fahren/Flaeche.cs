@@ -71,7 +71,7 @@ public sealed class Flaeche
     private List<(Rechteck R, int Platz)>[] _nah = [];
 
     /// <summary>So viel näher als an ein Hindernis darf niemand an einen Halteplatz: Dort steht vielleicht gleich jemand.</summary>
-    public const int PlatzLuft = 600;
+    public const int PlatzLuft = 1000;
 
     public Halteplatz Platz(int nr) => Plaetze[nr]!;
     public Bauwerk? Werk(int nr) { foreach (var w in Werke) if (w.Nummer == nr) return w; return null; }

@@ -100,7 +100,7 @@ public sealed partial class Hafen
         int beste = int.MaxValue;
         foreach (var a in Anlagen)
         {
-            if (!a.Steht || Anzahl(GeraetVon(a)) == 0 || !Brauchbar(a, art) || !Hat(a, ware, out var d)) continue;
+            if (!a.Steht || Anzahl(GeraetVon(a)) == 0 || !Brauchbar(a, art) || !Hat(a, ware, out var d, von)) continue;
             int plaetze = 0;
             foreach (var p in a.Plaetze) if (p.Art is Platzart.Lager or Platzart.Uebergabe or Platzart.Laden && p.Nimmt(art)) plaetze++;
             int grenze = a is Lager { Portal: false } ? Math.Max(1, plaetze * 2 / 3) : plaetze, dort = Dorthin(a.Nr);
@@ -112,7 +112,8 @@ public sealed partial class Hafen
 
     private bool KommtZu(Kran k, int von, int art) { foreach (var p in k.Plaetze) if (p.Art == Platzart.Kran && p.Nimmt(art) && Gangbar(von, p.Nummer, -1) && KommtHinaus(p.Nummer)) return true; return false; }
 
-    private bool Hat(Anlage a, int ware, out Container? c)
+    /// <summary>Hat die Anlage etwas von dieser Ware? Mit „von“ zählt nur, was ein Lkw von dort aus erreicht und wo ihn ein Gerät bedienen kann.</summary>
+    private bool Hat(Anlage a, int ware, out Container? c, int von = -1)
     {
         c = null;
         if (a is Halde h) return h.Ware == ware && h.Kg - h.Zugesagt > 0;
@@ -121,6 +122,7 @@ public sealed partial class Hafen
         foreach (var p in l.Felder)
         {
             if (Bester(l, p.Nummer, ware) is not { } d) continue;
+            if (von >= 0 && !l.Portal && !(Gangbar(von, p.Nummer, -1) && KommtHinaus(p.Nummer) && Brauchbar(p))) continue;
             bool f = l.Portal || !Besetzt.Hat(p.Nummer);
             if (c == null || f && !frei || f == frei && (Darueber(d), d.Seit, d.Nr).CompareTo((Darueber(c), c.Seit, c.Nr)) < 0) (c, frei) = (d, f);
         }
