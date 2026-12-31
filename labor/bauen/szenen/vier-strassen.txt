@@ -11,6 +11,9 @@ zurueck
 klick 716 640
 klick 716 760
 zurueck
+# Die vierte liegt schräg, wie Leon sie gezogen hat: ohne Winkelhilfe, sonst rastet sie auf 45 Grad und rückt zu dicht an die Nachbarstraße
+option winkel aus
+option punkte aus
 klick 655 655
 maus 750 745
 vorschau
@@ -23,3 +26,5 @@ rueckgaengig
 rueckgaengig
 rueckgaengig
 halte d
+option winkel an
+option punkte an

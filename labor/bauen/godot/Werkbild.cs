@@ -516,6 +516,24 @@ public partial class Werkbild : Node3D
                 if (einbahn && amAnfang) continue;
                 float von = einbahn ? -innenkante : amAnfang ? 0.15f : -innenkante, bis = einbahn ? innenkante : amAnfang ? innenkante : -0.15f;
                 farbe.Viereck(Auf(boden, o + l * von + r * 0.3f), Auf(boden, o + l * bis + r * 0.3f), Auf(boden, o + l * bis + r * 0.8f), Auf(boden, o + l * von + r * 0.8f), Weiss, Vector3.Up);
+                // Hinter der Haltelinie läuft die Mitte als durchgezogene Linie weiter, bis die Fahrbahn einer anderen Straße beginnt.
+                // Münden Arme spitz nebeneinander, liegt dazwischen sonst viel Asphalt ohne jede Linie (Auftrag O, Teil 6)
+                if (s.Typ == Strassentyp.ZweiSpuren && z.Form.ArmVon(s, amAnfang) is { } arm)
+                {
+                    double bis0 = 0;
+                    foreach (var anderer in kreuzung.Arme)
+                    {
+                        double sinus = Math.Abs(arm.Richtung.Kreuz(anderer.Richtung));
+                        if (!ReferenceEquals(anderer, arm) && sinus > 0.25) bis0 = Math.Max(bis0, anderer.Halb / sinus);
+                    }
+                    if (bis0 > 0 && arm.Schnitt - bis0 > 1.5)
+                    {
+                        var mitte = new List<Vector2>();
+                        for (double w = arm.Schnitt; w > bis0; w -= 1.5) mitte.Add(F(arm.Bei(w).Ort));
+                        mitte.Add(F(arm.Bei(bis0).Ort));
+                        Strich(farbe, boden, mitte, 0.15f, Weiss);
+                    }
+                }
             }
         }
         var bild = Knoten3D((belag, Asphalt.Value), (farbe, Farbe.Value));

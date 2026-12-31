@@ -119,6 +119,8 @@ public sealed class Netzform
     public const double Zwischenrest = 9;
     /// <summary>Eine Ausrundung verbraucht höchstens so viel Straße, in spitzen Ecken wird der Radius kleiner (R22, 6.4).</summary>
     public const double Rundweg = 18;
+    /// <summary>Der Anteil des Eckradius, der in der spitzesten Ecke bleibt.</summary>
+    public const double Spitznase = 0.2;
 
     private readonly Zustand _z;
     private readonly Dictionary<int, Knotenform> _knoten = new();
@@ -235,7 +237,10 @@ public sealed class Netzform
             if (ta <= 0 || tb <= 0) continue;
             ecke[i] = la + a.Richtung * ta;
             double halb = Math.Tan(winkel / 2);
-            double radius = Math.Min(Eckradius(a.Stueck.Typ, b.Stueck.Typ), Rundweg * halb), rund = n >= 3 ? radius / halb : 0.5;
+            // In einer spitzen Ecke biegt niemand ab: Um mehr als 100 Grad wendet dort kein Sattelzug. Die große Ausrundung wäre nur leerer Asphalt,
+            // deshalb schrumpft sie unter 80 Grad und ist bei 30 Grad nur noch eine stumpfe Nase (Auftrag O, Teil 6)
+            double spitz = Math.Clamp((winkel - Math.PI / 6) / (Math.PI * 5 / 18), Spitznase, 1);
+            double radius = Math.Min(Eckradius(a.Stueck.Typ, b.Stueck.Typ) * spitz, Rundweg * halb), rund = n >= 3 ? radius / halb : 0.5;
             eckA[i] = ta; eckB[i] = tb;
             rundA[i] = ta + rund; rundB[i] = tb + rund;
             weit[i] = Math.Max(weit[i], ta + rund);
