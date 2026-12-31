@@ -1,0 +1,246 @@
+{
+  "id": "getreidesilo",
+  "art": "anlage",
+  "vorbild": "HPA-Getreidesilo Seehafen 1 Harburg (Wilhelm-Weber-Straße 5a, 21079 Hamburg; 37 Beton-Silozellen, 24.820 t)",
+  "masse": {
+    "laenge": {
+      "wert": 45.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2: Abmessungen Breite 30 m, Länge 45 m, Höhe 43 m)"
+    },
+    "breite": {
+      "wert": 30.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2: Abmessungen Breite 30 m, Länge 45 m, Höhe 43 m)"
+    },
+    "hoehe_baukörper": {
+      "wert": 43.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2: Abmessungen Breite 30 m, Länge 45 m, Höhe 43 m)"
+    },
+    "gesamthoehe": {
+      "wert": 53.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2 nennt 'Gesamthöhe: ca. 53 m' inkl. Maschinenhaus/Dachaufbauten; wegen 'ca.' als abgeleitet eingestuft)"
+    },
+    "silozellen_hoehe": {
+      "wert": 35.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2: Silozellenhöhe, -anzahl: 35 m, 37 Silozellen)"
+    },
+    "silozellen_anzahl": {
+      "wert": 37,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2: Silozellenhöhe, -anzahl: 35 m, 37 Silozellen)"
+    },
+    "lagerkapazitaet": {
+      "wert": 24820,
+      "einheit": "t",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2: Lagerkapazität 24.820 t, produktabhängig)"
+    },
+    "kapazitaet_je_zelle_mittel": {
+      "wert": 670.8,
+      "einheit": "t",
+      "art": "abgeleitet",
+      "quelle": "24.820 t ÷ 37 Silozellen = 670,8 t je Zelle im Mittel aus https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2)"
+    },
+    "bebaute_flaeche": {
+      "wert": 1326,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2: bebaute Fläche 1.326 m² + Vordach 118 m²)"
+    },
+    "vordach_verladestelle_flaeche": {
+      "wert": 118,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2 & 3: + Vordach 118 m² bei der Verladestelle)"
+    },
+    "grundstuecksflaeche": {
+      "wert": 2167,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2, 3 & 5: 2.167 m² gesamt = Teilfläche 00000-1 mit 2.123 m² + 00000-2 mit 44 m²)"
+    },
+    "freiflaeche_grundstueck_ohne_vordach": {
+      "wert": 723,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "Grundstück 2.167 m² − bebaute Fläche 1.326 m² − Vordach 118 m² = 723 m² (inkl. Vordach-Fahrfläche 841 m²) aus https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2)"
+    },
+    "nutzflaeche": {
+      "wert": 1350,
+      "einheit": "m²",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2: Nutzfläche 1.350 m²)"
+    },
+    "umbauter_raum_gesamt": {
+      "wert": 61786,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2: umbauter Raum 61.786 m³, davon Silo 54.684 m³ und Maschinenhaus 7.102 m³)"
+    },
+    "umbauter_raum_silo": {
+      "wert": 54684,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2: Silo 54.684 m³)"
+    },
+    "umbauter_raum_maschinenhaus": {
+      "wert": 7102,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2: Maschinenh. 7.102 m³)"
+    },
+    "geschosse_oberirdisch": {
+      "wert": 14,
+      "einheit": "Geschosse",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2: Geschossanzahl 14 + KG)"
+    },
+    "schiff_laenge_max": {
+      "wert": 90.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 5: Liegeplatz für Schiffe mit einer Länge von bis zu 90 m und 12,50 m Breite)"
+    },
+    "schiff_breite_max": {
+      "wert": 12.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 5: Liegeplatz für Schiffe bis 90 m Länge und 12,50 m Breite)"
+    },
+    "dalben_anzahl": {
+      "wert": 5,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 5: fünf Dalben)"
+    },
+    "uferwand_laenge": {
+      "wert": 123.0,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 5 nennt 'Uferwand von ca. 123 m Länge'; wegen 'ca.' als abgeleitet eingestuft)"
+    },
+    "schutzstreifen_hochwasserschutz": {
+      "wert": 5.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 5: Schutzstreifen von 5 m beidseitig der Hochwasserschutzanlage dürfen nicht verändert oder zugestellt werden)"
+    }
+  },
+  "grundflaeche": "1.326 m² bebaute Hauptfläche (45 × 30 m Baukörper) plus 118 m² Vordach an der Verladestelle auf einem 2.167 m² großen Grundstück",
+  "freier_platz": "Rund 841 m² unbebaute Grundstücksfläche (723 m² außerhalb des 118-m²-Vordachs) für Zufahrten, Lkw-Verladegasse und Rangierfläche; zusätzlich 5,0 m zwingend freizuhaltender Schutzstreifen beidseitig der Hochwasserschutzanlage. Wasserseitig 123 m Uferwand mit 5 Dalben für Schiffe bis 90 × 12,5 m",
+  "anfahrt": "Straßenseitig über zwei gepflasterte Zufahrten von der Wilhelm-Weber-Straße (Durchfahrt unter das 118-m²-Vordach der Lkw-Verladestelle und vorbei an den vier kleinen Verlade-Nebensilos); wasserseitig über den eigenen 90-m-Liegeplatz am Seehafen 1 Harburg (über Förderbandbrücke/Umschlaganlage koppelbar)",
+  "was_sich_bewegt": "Im Gebäudeinneren und an der Verladung: Trogkettenförderer auf dem oberen Verteilerboden, Becherwerke im Maschinenhausturm, Auslaufschieber und Teleskop-Verladerohre unter dem 118-m²-Vordach sowie äußere Stahl-Förderbandbrücke; die Beton-Silozellen selbst sind starr",
+  "groessen": "Silozellen-Batterie skaliert nach Zellenzahl (hier 37 Zellen für 24.820 t, ca. 671 t je Zelle) und Zellenhöhe (hier 35 m, Bauhöhe 43 m / Gesamthöhe ca. 53 m); im Hafen reichen Anlagen von kleinen 10.000-t-Batterien bis zu Großsilos mit >100.000 t",
+  "wiederholung_beim_wachsen": "Eine Querreihe zylindrischer Stahlbeton-Silozellen (auf dem Titelfoto 4 Rundzellen nebeneinander an der Schmalseite, über die Längsseite gereiht) samt durchgehendem oberen Kopfbau/Verteilerboden; der Maschinenhaus-Turm mit Becherwerken und das Vordach mit Lkw-Verladestelle bleiben einmalig am Kopfende",
+  "silhouette": [
+    "Hoher, monolithischer Block aus dicht aneinandergereihten weißen Stahlbeton-Rundzellen (35 m Zellenhöhe, 43 m Baukörperhöhe, 45 × 30 m Grundriss) mit rhythmisch gerippter Zylinderfassade",
+    "Durchgehender, flacher Dach-Kopfbau (Verteilerboden) über allen Silozellen mit umlaufendem Dachgeländer, Blitzschutzstangen und überragendem Maschinenhaus-/Aufzugsturm (ca. 53 m Gesamthöhe, 14 Geschosse)",
+    "Vier schlanke, halbhohe Stahl-Nebensilos (Verladesilos) mit Dachgeländern und Rückenschutzleitern direkt vor der Stirnseite des großen Betonsilos",
+    "Aufgeständerte Stahlfachwerk-Förderbandbrücke auf Stützen an der Außenflanke sowie überdachte Lkw-Verladestelle (118 m² Vordach) und eigene Trafostation am Fuß des Silos",
+    "Außenliegende Not-/Wartungs-Steigleiter mit Rückenschutzkorb über die gesamte Silohöhe in einer Zellenzwischenkehle"
+  ],
+  "bauteile": [
+    {
+      "name": "silozellen_block",
+      "beschreibung": "37 senkrechte, dicht gekoppelte Stahlbeton-Rundzellen (35 m hoch, zusammen 54.684 m³ umbauter Raum, 24.820 t Gesamtkapazität) auf einem 45 × 30 m großen Fundamentblock mit konischen Auslauftrichtern im Erd-/Kellergeschoss und außenliegender Rückenschutz-Steigleiter in einer Zellkehle",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "kopfbau_und_maschinenhaus",
+      "beschreibung": "Durchgehender Dach-Verteilerboden (43 m Höhe) über der gesamten Zellengruppe mit Trogkettenförderern, Fallrohren und Lichtkuppeln sowie 14-geschossiges Maschinenhaus (7.102 m³ umbauter Raum, Gesamthöhe ca. 53 m) mit Becherwerken, Reinigung, Entstaubung, Blitzschutzstangen und optionalem Funkmast-Standort auf dem Dach",
+      "beweglich": "innere Förderer und Becherwerke laufen elektrisch; Gebäude starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "verlade_nebensilos_und_vordach",
+      "beschreibung": "Vier kleinere, auf Stützen stehende Stahl-Verladesilos mit eigenen Dachgeländern und Steigleitern sowie ein 118 m² großes Lkw-Verladevordach an der Gebäude-Längs-/Stirnseite für die trockene Lkw-Beladung über Fallrohre/Teleskop-Verladerüssel",
+      "beweglich": "Auslaufschieber und Verladebalg senken sich auf die Lkw-Mulde/Silo-Lkw ab",
+      "grenzen": "Vertikalhub an der Verladestelle"
+    },
+    {
+      "name": "foerderbandbruecke_und_trafostation",
+      "beschreibung": "Außen an der Straße/Kaiseite auf Stahlstützen geführte, geschlossene Gitterträger-Förderbrücke zur Anbindung des Schiffs- oder Nachbarumschlags sowie eigene Trafostation auf dem Grundstück (autarke Stromversorgung)",
+      "beweglich": "Förderband läuft im Inneren; Stahlbau starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "kaianbindung_und_dalben",
+      "beschreibung": "Wasserseitige Uferwand (ca. 123 m Länge) am Seehafen 1 Harburg mit 5 Festmacherdalben für Binnen- und Küstenmotorschiffe bis 90 m Länge und 12,50 m Breite (inkl. 5 m Hochwasserschutz-Streifen)",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    }
+  ],
+  "pflichtpunkte": [
+    "lkw_verladepunkt_vordach",
+    "zufahrt_strasse_1",
+    "zufahrt_strasse_2",
+    "foerderband_anschluss",
+    "schiff_liegeplatz_mitte",
+    "trafo_anschluss",
+    "hindernisfeuer_dach_1",
+    "hindernisfeuer_dach_2",
+    "leuchte_vordach_1",
+    "leuchte_vordach_2"
+  ],
+  "farben": "Weiß/Lichtgrau gestrichene Stahlbeton-Silozellen (mit leichter vertikaler Verwitterung), silbergraue/verzinkte Nebensilos, graublaue/verzinkte Fachwerk-Förderbrücke, dunkles Flachdach mit Metall-Attika; innen orangefarbene Trogkettenförderer und Fallrohre sowie blaue Absaugleitungen",
+  "varianten": [
+    "Kleinere Binnenhafen-Silobatterie (z. B. 12–18 Zellen, ca. 8.000–12.000 t) aus weniger Querreihen desselben Zellentyps",
+    "Großer Tiefsee-Export-/Import-Getreidesilo (z. B. 50.000–150.000 t) durch Verlängerung der Zellenreihe und Anbindung an einen Schiffsbelader/Getreideheber (B24/B25)",
+    "Zementsilo gleicher Bauart mit Druckluft-Entleerung (Luftrinnen) und Schlauchanschluss statt Förderband"
+  ],
+  "ansichten": [
+    {
+      "blick": "expose_aussen_lageplan_innen",
+      "link": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf"
+    }
+  ],
+  "fehlt": [
+    "Exakter Durchmesser der einzelnen Silozellen in Metern (nur Gesamtabmessungen 45 × 30 m, 37 Zellen und 35 m Zellenhöhe belegt; auf dem Titelfoto stehen 4 große Rundzellen an der 30-m-Schmalseite)",
+    "Exakte lichte Durchfahrtshöhe und Spurbreite unter dem 118-m²-Lkw-Verladevordach",
+    "Exakte Förderleistung (t/h) der Ein- und Auslagerungs-Trogkettenförderer sowie der Lkw-Verladestelle",
+    "Exakte Maße der vier vorgelagerten Verlade-Nebensilos und der Trafostation sowie Wassertiefe am Liegeplatz"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "laenge = 45.0 m, breite = 30.0 m, hoehe_baukoerper = 43.0 m, gesamthoehe = ca. 53 m",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 2 direkt geöffnet: 'Abmessungen Breite 30 m Länge 45 m, Höhe 43 m', 'Gesamthöhe: ca. 53 m')"
+    },
+    {
+      "wert": "silozellen_hoehe = 35.0 m, silozellen_anzahl = 37, lagerkapazitaet = 24.820 t",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 2 direkt geöffnet: 'Lagerkapazität: 24.820 t', 'Silozellenhöhe, -anzahl: 35 m, 37 Silozellen')"
+    },
+    {
+      "wert": "bebaute_flaeche = 1.326 m², vordach = 118 m², grundstuecksflaeche = 2.167 m²",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 2 & 3 direkt geöffnet: 'bebaute Fläche 1.326 m² (+Vordach 118 m²)', Flächenplan 2.123 + 44 = 2.167 m²)"
+    },
+    {
+      "wert": "umbauter_raum_gesamt = 61.786 m³ (Silo 54.684 m³, Maschinenhaus 7.102 m³), geschosse = 14 + KG",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 2 direkt geöffnet)"
+    },
+    {
+      "wert": "schiff_laenge_max = 90.0 m, schiff_breite_max = 12.5 m, dalben = 5, schutzstreifen = 5.0 m",
+      "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 5 direkt geöffnet: 'Länge von bis zu 90m und 12,50m Breite sowie fünf Dalben und eine Uferwand von ca. 123 m Länge', 'Schutzstreifen von 5 m')"
+    }
+  ]
+}
