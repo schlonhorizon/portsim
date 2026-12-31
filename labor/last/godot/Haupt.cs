@@ -14,6 +14,7 @@ public partial class Haupt : Node3D
     public Kamera Kamera { get; } = new();
     public Spiegel Spiegel { get; } = new();
     public Hafen Hafen { get; } = new();
+    public Plan Plan { get; private set; } = null!;
     public const double Tag = 14.6, Abend = 19.35, Nacht = 23.5;
     public static readonly (string Name, double Stunde)[] Zeiten = { ("tag", Tag), ("abend", Abend), ("nacht", Nacht) };
     private double _stunde; private bool _fertig; private int _blick; private Label _text = null!;
@@ -42,7 +43,7 @@ public partial class Haupt : Node3D
             Stoffe.Lade(muster, zeichnung, await Gestaltungen.Male(this)); Massenstoffe.Lade(muster);
             RenderingServer.GlobalShaderParameterSet("alter", 0.35f); RenderingServer.GlobalShaderParameterSet("kranalter", 0.5f);
             GD.Print($"Texturen nach {uhr.ElapsedMilliseconds} ms");
-            var plan = new Plan(menge); if (plan.Pruefe(GD.Print) > 0) throw new InvalidOperationException("Der Plan hat Fehler.");
+            var plan = new Plan(menge); if (plan.Pruefe(GD.Print) > 0) throw new InvalidOperationException("Der Plan hat Fehler."); Plan = plan;
             GD.Print($"Plan nach {uhr.ElapsedMilliseconds} ms");
             Himmel.Baue(muster); AddChild(Himmel);
             AddChild(Hafen); Hafen.Baue(plan);
@@ -75,11 +76,11 @@ public partial class Haupt : Node3D
     private static void Ende() { GD.Print("ENDE"); OS.Kill(OS.GetProcessId()); }
 
     /// <summary>Prüft die Pläne aller Stufen, ohne etwas zu zeichnen. Von Stufe 5 mehrere Schritte.</summary>
-    private static int Pruefe()
+    private int Pruefe()
     {
         int fehler = 0; var folge = new List<Menge> { Menge.Stufe(1), Menge.Stufe(2), Menge.Stufe(3), Menge.Stufe(4) };
         float f = 1; for (int i = 0; i < 6; i++) folge.Add(Menge.Stufe(5, f *= 1.25f));
-        foreach (var m in folge) { try { fehler += new Plan(m).Pruefe(GD.Print); } catch (Exception e) { fehler++; GD.PrintErr($"{m.Name}: {e}"); } }
+        foreach (var m in folge) { try { var p = new Plan(m); fehler += p.Pruefe(GD.Print); Plan = p; fehler += Aufnahmen.PruefeFlug(this); } catch (Exception e) { fehler++; GD.PrintErr($"{m.Name}: {e}"); } }
         GD.Print(fehler == 0 ? "Alle Pläne in Ordnung" : $"{fehler} Fehler"); return fehler == 0 ? 0 : 1;
     }
 
@@ -99,12 +100,12 @@ public partial class Haupt : Node3D
     // ---------------------------------------------------------------- Blicke
 
     /// <summary>Kaiabschnitt für die nahen Blicke: ein großes Schiff liegt da, die Sonne steht davor, möglichst in der Mitte.</summary>
-    public Modul Mitte => Hafen.Plan.Module.Where(m => Hafen.Plan.Schiffe_.Any(s => s.Modul == m && s.Gross)).OrderBy(m => (m.Seite == 0 ? 0 : 3) + MathF.Abs(m.Spalte - (Hafen.Plan.Spalten - 1) / 2f) + MathF.Abs(m.Mole - (Hafen.Plan.Molen - 1) / 2f)).First();
+    public Modul Mitte => Plan.Module.Where(m => Plan.Schiffe_.Any(s => s.Modul == m && s.Gross)).OrderBy(m => (m.Seite == 0 ? 0 : 3) + MathF.Abs(m.Spalte - (Plan.Spalten - 1) / 2f) + MathF.Abs(m.Mole - (Plan.Molen - 1) / 2f)).First();
 
     public static readonly string[] Blicknamen = { "uebersicht", "mitte", "boden" };
     public (Vector3 Blick, float Abstand, float Gier, float Neigung) Blickpunkt(int i)
     {
-        var p = Hafen.Plan; var m = Mitte.Ort; float dreh = Mathf.RadToDeg(m.Basis.GetEuler().Y);
+        var p = Plan; var m = Mitte.Ort; float dreh = Mathf.RadToDeg(m.Basis.GetEuler().Y);
         if (i == 0)
         {
             // Der ganze Hafen von Südosten: so nah heran, dass alle Molen mit etwas Rand im Bild sind
