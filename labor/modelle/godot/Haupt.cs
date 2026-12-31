@@ -88,6 +88,15 @@ public partial class Haupt : Node3D
             if (Wert("kranalter") is { } ka) Kranalter = float.Parse(ka);
             _anzeige.Regler("Krane neu", "alt", Kranalter, v => Kranalter = v);
             _anzeige.Regler("Kamera mindestens", "", Kamera.MindestTempo, v => Kamera.MindestTempo = v, 40, 200, 5, "m/s");
+            // Der Mac hat deutlich weniger Grafikleistung: 3D-Bild kleiner rechnen und hochskalieren. Der Regler ändert es im Programm
+            if (OS.GetName() == "macOS")
+            {
+                var fenster = GetWindow();
+                fenster.Scaling3DMode = Viewport.Scaling3DModeEnum.Fsr;
+                fenster.Scaling3DScale = 0.5f;
+                fenster.Msaa3D = Viewport.Msaa.Msaa2X;
+                _anzeige.Regler("Bildschärfe", "", 50, v => fenster.Scaling3DScale = v / 100, 35, 100, 5, "%");
+            }
             Blicke_(0, true);
             GD.Print($"Bereit nach {uhr.ElapsedMilliseconds} ms");
             if (Wert("oben") != null) Szene.AuslegerUm(true);
