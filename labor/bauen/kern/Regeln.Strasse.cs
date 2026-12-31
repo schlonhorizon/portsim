@@ -9,7 +9,7 @@ public static partial class Regeln
     /// <summary>Eine Stelle der neuen Straße, an der ein Knoten liegt: ein vorhandener, einer mitten auf einem Stück oder ein neuer.</summary>
     private readonly record struct Halt(int T, int Knoten, int Stueck, int TStueck, P Ort);
 
-    private const int Knotenfang = 1_500, Knotennah = 3_000;
+    public const int Knotenfang = 1_500, Knotennah = 3_000;
 
     private static Zustand? StrasseBauen(Lauf l, Strassentyp typ, Bogen form)
     {
@@ -244,6 +244,15 @@ public static partial class Regeln
         if (ort.Bis(von) < Knotennah && ort.Bis(von) <= ort.Bis(nach)) return new Halt(t, stueck.Von, 0, 0, von);
         if (ort.Bis(nach) < Knotennah) return new Halt(t, stueck.Nach, 0, 0, nach);
         return new Halt(t, 0, stueck.Id, tStueck, ort);
+    }
+
+    /// <summary>Woran ein Straßenende an dieser Stelle anschließen würde: Knoten, Straßenstück, Einfahrt. Alles leer heißt: Es bliebe frei.</summary>
+    internal static (int Knoten, int Stueck, Tor? Tor) Dockt(Zustand z, P p)
+    {
+        Tor? tor = AmTor(z, p);
+        if (tor is { } t) p = t.Ort;
+        var h = Andocken(z, p, 0);
+        return (h.Knoten, h.Stueck, tor);
     }
 
     /// <summary>Punkte auf der Mittellinie, höchstens 2 m auseinander.</summary>

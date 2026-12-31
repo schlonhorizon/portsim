@@ -20,7 +20,10 @@ public partial class Oberflaeche : CanvasLayer
     private readonly Dictionary<Strassentyp, Button> _typen = new();
     private readonly Dictionary<Werkzeugart, Button> _parkformen = new();
     private readonly Dictionary<Parkzweck, Button> _zwecke = new();
-    private Control _parken = null!;
+    private Control _parken = null!, _hilfen = null!, _masseEbene = null!;
+    private readonly Dictionary<Hilfe, Button> _hilfeKnoepfe = new();
+    private Label _parallel = null!;
+    private readonly List<(PanelContainer Rahmen, Label Text)> _masse = new();
     private Control _wurzel = null!, _strasse = null!, _kai = null!, _auskunft = null!, _hilfe = null!, _zeigerbild = null!;
     private VBoxContainer _auskunftInhalt = null!;
     private Label _anleitung = null!, _amZeiger = null!, _meldung = null!;
@@ -68,6 +71,52 @@ public partial class Oberflaeche : CanvasLayer
         return knopf;
     }
 
+    private static Button Klein(string text, Action druck, string hinweis)
+    {
+        var knopf = Knopf(text, druck, hinweis);
+        knopf.AddThemeFontSizeOverride("font_size", 13);
+        foreach (string zustand in new[] { "normal", "hover", "pressed" })
+            knopf.AddThemeStyleboxOverride(zustand, Kasten(zustand == "hover" ? new Color(0.24f, 0.29f, 0.34f, 0.98f) : new Color(0.16f, 0.19f, 0.22f, 0.95f), 8));
+        return knopf;
+    }
+
+    private static void Klein(Button knopf, bool an) =>
+        knopf.AddThemeStyleboxOverride("normal", Kasten(an ? new Color(0.16f, 0.42f, 0.66f, 1f) : new Color(0.16f, 0.19f, 0.22f, 0.95f), 8));
+
+    private static readonly Color[] Massfarbe = [Hell, new(0.55f, 1f, 0.65f), new(1f, 0.80f, 0.35f), new(0.70f, 0.88f, 1f)];
+    private static readonly Color[] Massgrund = [new(0.07f, 0.09f, 0.11f, 0.88f), new(0.05f, 0.22f, 0.10f, 0.92f), new(0.26f, 0.17f, 0.03f, 0.92f), new(0.06f, 0.13f, 0.22f, 0.88f)];
+
+    /// <summary>Schreibt die Zahlen des Werkzeugs an ihre Stellen am Boden. Zwei Zahlen liegen nie übereinander.</summary>
+    private void ZeigeMasse()
+    {
+        var masse = Werkzeug.Masse;
+        var belegt = new List<Rect2>();
+        for (int i = 0; i < Math.Max(masse.Count, _masse.Count); i++)
+        {
+            if (i >= _masse.Count)
+            {
+                var text = Text("", 15);
+                var rahmen = Feld(text);
+                rahmen.MouseFilter = Control.MouseFilterEnum.Ignore;
+                text.MouseFilter = Control.MouseFilterEnum.Ignore;
+                _masseEbene.AddChild(rahmen);
+                _masse.Add((rahmen, text));
+            }
+            var (feld, label) = _masse[i];
+            if (i >= masse.Count || _haupt.Kamera.IsPositionBehind(masse[i].Ort)) { feld.Visible = false; continue; }
+            var m = masse[i];
+            if (label.Text != m.Text) { label.Text = m.Text; feld.ResetSize(); }
+            label.AddThemeColorOverride("font_color", Massfarbe[m.Art]);
+            feld.AddThemeStyleboxOverride("panel", Kasten(Massgrund[m.Art], 7));
+            feld.Visible = true;
+            Vector2 g = feld.Size, ort = _haupt.Kamera.UnprojectPosition(m.Ort) - g / 2;
+            var platz = new Rect2(ort, g);
+            for (int versuch = 0; versuch < 6 && belegt.Any(b => b.Intersects(platz)); versuch++) platz.Position += new Vector2(0, g.Y + 3);
+            belegt.Add(platz);
+            feld.Position = platz.Position;
+        }
+    }
+
     private static void Markiere(Button knopf, bool an) =>
         knopf.AddThemeStyleboxOverride("normal", Kasten(an ? new Color(0.16f, 0.42f, 0.66f, 1f) : new Color(0.16f, 0.19f, 0.22f, 0.95f), 12));
 
@@ -105,6 +154,23 @@ public partial class Oberflaeche : CanvasLayer
         _wurzel.AddChild(unten);
         unten.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomWide, Control.LayoutPresetMode.Minsize, 14);
         unten.GrowVertical = Control.GrowDirection.Begin;
+
+        // Die Hilfen beim Ziehen, jede einzeln zu schalten. Umschalt setzt alle aus, solange die Taste gedrückt ist
+        var hilfen = new HBoxContainer();
+        hilfen.AddThemeConstantOverride("separation", 4);
+        hilfen.AddChild(Text("Hilfen", 13));
+        foreach (var (hilfe, name, hinweis) in new[]
+                 {
+                     (Hilfe.Winkel, "Winkel", "Einrasten auf 90, 45 und 15 Grad"), (Hilfe.Linien, "Linien", "Verlängerung und Senkrechte vorhandener Straßen"),
+                     (Hilfe.Kanten, "Kanten", "Kai- und Lagerkanten"), (Hilfe.Flucht, "Flucht", "Gleiche Flucht mit nahen Endpunkten"),
+                     (Hilfe.Raster, "Punkte", "Rasterpunkte alle 10 m entlang der Linie"), (Hilfe.Parallel, "Parallel", "Linie in festem Abstand neben einer geraden Straße"),
+                 })
+            hilfen.AddChild(_hilfeKnoepfe[hilfe] = Klein(name, () => Werkzeug.Schalte(hilfe), hinweis + " · Umschalt halten setzt alle Hilfen aus"));
+        hilfen.AddChild(Klein("−", () => Werkzeug.SetzeParallel(Werkzeug.ParallelAbstand - 5_000), "Abstand der Parallele kleiner"));
+        hilfen.AddChild(_parallel = Text("40 m", 13));
+        hilfen.AddChild(Klein("+", () => Werkzeug.SetzeParallel(Werkzeug.ParallelAbstand + 5_000), "Abstand der Parallele größer"));
+        _hilfen = Mittig(Feld(hilfen));
+        unten.AddChild(_hilfen);
 
         var strasse = new HBoxContainer();
         strasse.AddThemeConstantOverride("separation", 6);
@@ -171,6 +237,10 @@ public partial class Oberflaeche : CanvasLayer
         _meldungRahmen.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.CenterTop, Control.LayoutPresetMode.Minsize, 14);
         _meldungRahmen.GrowHorizontal = Control.GrowDirection.Both;
         _meldungRahmen.OffsetTop = 78;
+
+        // Zahlen am Boden: Winkel, Längen, Halbmesser
+        _masseEbene = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
+        _wurzel.AddChild(_masseEbene);
 
         // Text am Zeiger
         _amZeiger = Text("", 15);
@@ -311,12 +381,16 @@ public partial class Oberflaeche : CanvasLayer
             foreach (var (form, knopf) in _formen) Markiere(knopf, form == Werkzeug.Form);
             foreach (var (typ, knopf) in _typen) Markiere(knopf, typ == Werkzeug.Typ);
             _strasse.Visible = Werkzeug.Art == Werkzeugart.Strasse;
+            _hilfen.Visible = Werkzeug.Art is Werkzeugart.Strasse or Werkzeugart.Lager or Werkzeugart.Halde or Werkzeugart.Parkplatz;
+            foreach (var (hilfe, knopf) in _hilfeKnoepfe) Klein(knopf, Werkzeug.Hilfen.HasFlag(hilfe));
+            _parallel.Text = $"{Werkzeug.ParallelAbstand / 1000} m";
             _kai.Visible = Werkzeug.Art == Werkzeugart.Kai;
             _zurueck.Disabled = bau.Rueckgaengig == 0;
             _vor.Disabled = bau.Wiederholbar == 0;
             ZeigeAuskunft();
         }
 
+        ZeigeMasse();
         // Der Text steht neben dem Zeiger und bleibt im Bild
         Vector2 groesse = GetViewport().GetVisibleRect().Size;
         Vector2 maus = ZeigerFest ?? (Zeiger ? _haupt.Kamera.UnprojectPosition(Werkzeug.Zeigerort) : GetViewport().GetMousePosition());

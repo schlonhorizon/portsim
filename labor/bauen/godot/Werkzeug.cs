@@ -106,6 +106,14 @@ public partial class Werkzeug : Node3D
         ("eng", new Color(1f, 0.84f, 0.12f, 0.95f), 8, false),
         ("reich", new Color(0.78f, 0.90f, 1f, 0.85f), 8.5f, true),
         ("stoerung", new Color(1f, 0.15f, 0.08f, 1f), 9, true),
+        // Hilfslinien: kräftig nur die, an der der Zeiger gerade einrastet, die übrigen blass
+        ("blass", new Color(1f, 1f, 1f, 0.30f), 8.2f, true),
+        ("stark", new Color(0.45f, 0.95f, 1f, 0.95f), 8.6f, true),
+        ("raster", new Color(1f, 1f, 1f, 0.55f), 8.4f, true),
+        // Winkel am Boden: weiß auf einer glatten Stufe, grün bei genau 90 Grad, gelb bei allem dazwischen
+        ("mass", new Color(1f, 1f, 1f, 0.90f), 8.7f, true),
+        ("recht", new Color(0.40f, 1f, 0.55f, 1f), 8.8f, true),
+        ("krumm", new Color(1f, 0.72f, 0.18f, 1f), 8.8f, true),
     ];
 
     public Werkzeug(Haupt haupt)
@@ -147,6 +155,15 @@ public partial class Werkzeug : Node3D
         {
             case "typ": Setze(wert switch { "einbahn" => Strassentyp.Einbahn, "vier" => Strassentyp.VierSpuren, _ => Strassentyp.ZweiSpuren }); break;
             case "form": Setze(wert switch { "bogen" => Strassenform.Bogen, "kurve" => Strassenform.Kurve, _ => Strassenform.Gerade }); break;
+            case "winkel": Schalte(Hilfe.Winkel, wert == "an"); break;
+            case "linien": Schalte(Hilfe.Linien, wert == "an"); break;
+            case "kanten": Schalte(Hilfe.Kanten, wert == "an"); break;
+            case "flucht": Schalte(Hilfe.Flucht, wert == "an"); break;
+            case "punkte": Schalte(Hilfe.Raster, wert == "an"); break;
+            case "parallel":
+                Schalte(Hilfe.Parallel, wert != "aus");
+                if (wert != "aus" && wert != "an") SetzeParallel((int)(double.Parse(wert, System.Globalization.CultureInfo.InvariantCulture) * 1000));
+                break;
             case "frei": Frei = wert == "an"; break;
             case "zweck": Setze(wert switch { "lkw" => Parkzweck.Lkw, "autos" => Parkzweck.Autos, _ => Parkzweck.Zugmaschinen }); break;
             case "seite": _gewendet = wert == "wenden" ? !_gewendet : wert == "andere"; break;
@@ -209,8 +226,9 @@ public partial class Werkzeug : Node3D
         if (_traegt != 0) _traegt = 0;
         else if (_punkte.Count > 0)
         {
-            if (Art == Werkzeugart.Strasse) { _punkte.Clear(); _tangente = _bezug = null; }
-            else _punkte.RemoveAt(_punkte.Count - 1);
+            // Ein Rechtsklick nimmt genau einen Klick zurück. Erst wenn keiner mehr da ist, legt der nächste das Werkzeug weg
+            _punkte.RemoveAt(_punkte.Count - 1);
+            if (_punkte.Count == 0) _tangente = _bezug = null;
         }
         else if (Gewaehlt != 0) Gewaehlt = 0;
         else if (Art != Werkzeugart.Auswahl) Art = Werkzeugart.Auswahl;
@@ -261,6 +279,7 @@ public partial class Werkzeug : Node3D
             case Key.Key8: Waehle(Werkzeugart.Mobilkran); break;
             case Key.Key9: Waehle(Werkzeugart.Greiferkran); break;
             case Key.V: Waehle(Werkzeugart.Verschieben); break;
+            case Key.P: Pipette(); break;
             case Key.X: Waehle(Werkzeugart.Abreissen); break;
         }
         Stand++;
@@ -570,34 +589,17 @@ public partial class Werkzeug : Node3D
         return (links >= rechts) != _gewendet;
     }
 
-    private Bogen? Strassenbogen(P von, P nach)
-    {
-        if (von == nach) return null;
-        switch (Form)
-        {
-            case Strassenform.Kurve when _punkte.Count >= 2:
-                return new Bogen(von, _punkte[1], nach, false);
-            case Strassenform.Bogen when _tangente is { } t:
-                Vector2 weg = D(nach) - D(von);
-                float vor = weg.Dot(t), quer = Mathf.Abs(weg.Cross(t));
-                if (quer < 300) return Bogen.Strecke(von, nach);
-                // Der Leitpunkt liegt auf der Tangente, gleich weit von Anfang und Ende. Liegt das Ziel hinter dem Anfang, wird der Bogen weit.
-                float l = vor > weg.Length() * 0.08f ? weg.LengthSquared() / (2 * vor) : weg.Length() * 6;
-                return new Bogen(von, Mm(D(von) + t * Mathf.Min(l, weg.Length() * 6)), nach, false);
-            default:
-                return Bogen.Strecke(von, nach);
-        }
-    }
-
     /// <summary>Welche Richtung eine Straße an dieser Stelle vorgibt: am Ende einer Straße deren Fortsetzung, mitten darauf ihre Richtung.</summary>
     private void Strassenanfang(P ort)
     {
         var z = Bau.Jetzt;
         _tangente = _bezug = null;
+        _bezugName = "der Straße";
         // An einer Einfahrt geht es gerade hinaus
         if (Inhalt.TorBei(z, ort) is { } tor && !z.Knoten.Values.Any(k => k.Ort.Bis(ort) <= Inhalt.Torfang))
         {
             _tangente = _bezug = new Vector2(tor.Hinaus.X, tor.Hinaus.Y).Normalized();
+            _bezugName = "der Einfahrt";
             return;
         }
         var knoten = z.Knoten.Values.FirstOrDefault(k => k.Ort.Bis(ort) < 1_500);
@@ -719,28 +721,7 @@ public partial class Werkzeug : Node3D
                 break;
 
             case Werkzeugart.Strasse:
-                if (_punkte.Count == 0)
-                {
-                    _ziel = Raste(_roh, null, null, true, false);
-                    Anleitung = "Klick setzt den Anfang der Straße. Auf einer Straße schließt sie dort an.";
-                    break;
-                }
-                bool leit = Form == Strassenform.Kurve && _punkte.Count == 1;
-                _ziel = Raste(_roh, leit || Form == Strassenform.Gerade ? _punkte[^1] : null, Form == Strassenform.Bogen ? null : _bezug, !leit, false, 2);
-                if (leit)
-                {
-                    Anleitung = "Klick setzt den Leitpunkt: Dorthin biegt sich die Kurve.";
-                    break;
-                }
-                Anleitung = Form == Strassenform.Bogen && _tangente == null
-                    ? "Klick setzt das Ende. Das erste Stück ist gerade, der Bogen folgt ab dem zweiten."
-                    : "Klick setzt das Ende, die Straße geht von dort weiter. Rechtsklick hört auf.";
-                if (Strassenbogen(_punkte[0], _ziel) is { } form)
-                {
-                    _befehl = Befehl.Strasse(Typ, form);
-                    for (int i = 0; i <= 24; i++) versuch.Add(form.Bei(Bogen.Ganz / 24 * i));
-                    versuchBreite = Stueck.Breite(Typ) / 1000f;
-                }
+                StelleStrasse(versuch, ref versuchBreite);
                 break;
 
             case Werkzeugart.Kai:
@@ -1001,6 +982,9 @@ public partial class Werkzeug : Node3D
     private void Zeichne()
     {
         _netze.Clear();
+        Masse.Clear();
+        _kreuzungen.Clear();
+        _fangJetzt = null;
         _plan = null;
         _fang = null;
         _hilfslinien.Clear();
@@ -1114,7 +1098,14 @@ public partial class Werkzeug : Node3D
                         if (!_plan.Anschluesse.Any(p => p.Bis(ende) < 3_000)) Ring(N("punkt"), ende, 1.9f * Mathf.Max(1, mass), 1.45f * Mathf.Max(1, mass));
                 // Der Winkel gehört zur ersten Zeile, der Hinweis, was fehlt, steht darunter
                 var zeilen = _plan.Hinweis.Split('\n', 2);
-                Zeigertext = zeilen[0] + Winkeltext() + (zeilen.Length > 1 ? "\n" + zeilen[1] : "");
+                Zeigertext = zeilen[0] + (zeilen.Length > 1 ? "\n" + zeilen[1] : "");
+                if (_plan.Befehl.Art == BefehlArt.StrasseBauen)
+                {
+                    // Länge und Winkel stehen am Boden. Am Zeiger steht nur, woran es eingerastet ist und was fehlt
+                    Kreuzungswinkel(_plan, mass);
+                    string wort = _fangJetzt?.Wort ?? "";
+                    Zeigertext = wort + (zeilen.Length > 1 ? (wort.Length > 0 ? "\n" : "") + zeilen[1] : "");
+                }
                 if (_plan.Befehl.Art == BefehlArt.EinfahrtSetzen) Zeigertext = "Einfahrt setzen · dann " + zeilen[0];
                 if (_plan.Befehl.Art == BefehlArt.EinfahrtEntfernen) Zeigertext = "Einfahrt wegnehmen · dann " + zeilen[0];
                 // Der Wendekreis des Krans, den dieser Klick setzt oder versetzt
@@ -1177,6 +1168,11 @@ public partial class Werkzeug : Node3D
             else if (Art is not (Werkzeugart.Auswahl or Werkzeugart.Strasse or Werkzeugart.Abreissen or Werkzeugart.Verschieben or Werkzeugart.Mobilkran or Werkzeugart.Greiferkran or Werkzeugart.Einfahrt) && _fang == null)
                 Ring(N("punkt"), _ziel, 0.35f * mass);
             foreach (var h in _hilfslinien.Take(2)) Strich(N("linie"), [h.Von, h.Nach], 0.12f * mass);
+            if (Art == Werkzeugart.Strasse)
+            {
+                ZeichneStrassenhilfen(mass);
+                if (Zeigertext.Length == 0 && _fangJetzt?.Wort is { Length: > 0 } wort) Zeigertext = wort;
+            }
             // Beim Straßenbau sind alle Einfahrten zu sehen, an die noch keine Straße führt
             if (Art == Werkzeugart.Strasse)
                 foreach (var r in z.Rechtecke.Values)
@@ -1191,6 +1187,7 @@ public partial class Werkzeug : Node3D
         if (_stoerung is { } s) Marke(s.Ort, mass);
 
         foreach (var (name, bild) in _bilder) bild.Mesh = _netze.TryGetValue(name, out var netz) ? netz.Baue(bild.MaterialOverride) : null;
+        _fangDavor = _fangJetzt;
     }
 
     /// <summary>Was an dieser Stelle zu fassen ist: zuerst die Kreuzung, dann jedes Bauwerk, zuletzt sein Becken und seine Böschung.</summary>
@@ -1225,17 +1222,6 @@ public partial class Werkzeug : Node3D
                     Kran.Wenderadius(anderer.Art) / 1000f + dick / 2, Colors.White, Kran.Wenderadius(anderer.Art) / 1000f - dick / 2, 72);
             else if (z.Finde(id) is { } werk) _haupt.Werke.Umrandung(N("eng"), z, werk, dick);
         }
-    }
-
-    /// <summary>Der Winkel der neuen Straße zu der, an der sie beginnt. Glatt heißt genau: „90°“ steht nur da, wenn es stimmt.</summary>
-    private string Winkeltext()
-    {
-        if (Art != Werkzeugart.Strasse || _bezug is not { } bezug || _punkte.Count == 0 || Strassenbogen(_punkte[0], _ziel) is not { } form) return "";
-        var r = form.Richtung(0);
-        float grad = Mathf.Abs(Mathf.RadToDeg(bezug.AngleTo(new Vector2(r.X, r.Y))));
-        if (grad > 90) grad = 180 - grad;
-        float rund = Mathf.Round(grad);
-        return Mathf.Abs(grad - rund) < 0.02f ? $" · {rund:0}°" : $" · {grad:0.0}°".Replace('.', ',');
     }
 
     /// <summary>Die Stelle, an der es klemmt: ein roter Ring mit Kreuz.</summary>
@@ -1282,29 +1268,7 @@ public partial class Werkzeug : Node3D
                 break;
 
             case Werkzeugart.Strasse:
-                if (_punkte.Count == 0)
-                {
-                    _punkte.Add(_ziel);
-                    Strassenanfang(_ziel);
-                }
-                else if (Form == Strassenform.Kurve && _punkte.Count == 1) _punkte.Add(_ziel);
-                else if (_befehl != null)
-                {
-                    var plan = _plan;
-                    P ende = _ziel;
-                    Bogen? form = Strassenbogen(_punkte[0], ende);
-                    if (!Gib()) break;
-                    // Die Straße geht vom Ende weiter, außer sie hat dort angeschlossen
-                    bool angeschlossen = plan != null && plan.Anschluesse.Any(p => p.Bis(ende) < 3_000);
-                    _punkte.Clear();
-                    _tangente = _bezug = null;
-                    if (!angeschlossen && form is { } f)
-                    {
-                        _punkte.Add(ende);
-                        var r = f.Richtung(Bogen.Ganz);
-                        _tangente = _bezug = new Vector2(r.X, r.Y).Normalized();
-                    }
-                }
+                KlickeStrasse();
                 break;
 
             case Werkzeugart.Kai:

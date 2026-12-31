@@ -36,7 +36,7 @@ halte d
 # An einer gebogenen StraÃŸe: Der Streifen folgt dem Bogen
 lade hafen
 werkzeug strasse
-option form kurve
+option form bogen
 klick 560 760
 klick 620 840
 klick 700 840

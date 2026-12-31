@@ -1,31 +1,41 @@
-# Bogen und freie Kurve: Die Straße geht im Bogen aus der Richtung der vorigen weiter, die freie Kurve hat einen Leitpunkt
+# Bogen: Anfang, Richtungspunkt, Ende. Schon nach dem zweiten Klick stehen beide Schenkel und der Winkel dazwischen da
 lade hafen
 szene bogen
 weit 880 520 780 0 89
-nah 1180 760 200 0 55
+nah 1230 740 170 0 55
 halte a
 werkzeug strasse
 option form bogen
 klick 1200 700
-maus 1280 760
+maus 1260 701
+bild bogen-richtung
+klick 1260 701
+maus 1261 759
 vorschau
-klick 1280 760
+klick 1261 759
 zurueck
 halte c
 rueckgaengig
 halte d
+
+# Freie Kurve: Jeder Klick baut ein Stück an, glatt an das vorige
 szene bogen-kurve
-nah 900 760 260 0 55
+nah 850 760 220 0 55
 halte a
 werkzeug strasse
 option form kurve
 klick 800 700
-klick 820 790
-maus 960 800
+klick 800 760
+maus 851 801
 vorschau
-klick 960 800
+klick 851 801
+maus 930 790
+bild bogen-kurve-weiter
+klick 930 790
 zurueck
 option form gerade
 halte c
+rueckgaengig
+rueckgaengig
 rueckgaengig
 halte d
