@@ -1,0 +1,202 @@
+{
+  "id": "tank-mit-auffangwanne",
+  "art": "anlage",
+  "vorbild": "NWO-Tanklager Wilhelmshaven – 30.000-m³-Schwimmdachtank aus Stahl mit begrüntem Erd-Ringwall (Nord-West Oelleitung GmbH, Zum Ölhafen 207)",
+  "masse": {
+    "durchmesser": {
+      "wert": 55.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://nwowhv.de/datenundfakten/ ('26 Schwimmdachtanks à 30.000 m³ Volumen, 55 m Durchmesser, 13,5 m Höhe'); bestätigt in https://nwowhv.de/wp-content/links/Download/Information%20der%20Oeffentlichkeit%20in%20WHV%20gem%20Stoerfall-Verordnung%20(P000142486).pdf (S. 24)"
+    },
+    "hoehe": {
+      "wert": 13.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://nwowhv.de/datenundfakten/ ('55 m Durchmesser, 13,5 m Höhe'); bestätigt in https://nwowhv.de/wp-content/links/Download/Information%20der%20Oeffentlichkeit%20in%20WHV%20gem%20Stoerfall-Verordnung%20(P000142486).pdf (S. 24)"
+    },
+    "volumen": {
+      "wert": 30000,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://nwowhv.de/datenundfakten/ ('26 Schwimmdachtanks à 30.000 m³ Volumen'); bestätigt in https://nwowhv.de/wp-content/links/Download/Information%20der%20Oeffentlichkeit%20in%20WHV%20gem%20Stoerfall-Verordnung%20(P000142486).pdf (S. 24)"
+    },
+    "tank_grundflaeche": {
+      "wert": 2375.8,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "Kreisfläche π × (55,0 m / 2)² = 2.375,8 m² aus belegtem Durchmesser 55,0 m (https://nwowhv.de/datenundfakten/)"
+    },
+    "anzahl_tanks_typ_30k": {
+      "wert": 26,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://nwowhv.de/datenundfakten/ ('26 Schwimmdachtanks à 30.000 m³ Volumen')"
+    },
+    "schwestertank_durchmesser": {
+      "wert": 98.0,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://nwowhv.de/datenundfakten/ ('9 Schwimmdachtanks à 100.000 m³ Inhalt, 98 m Durchmesser, 13,5 m Höhe'); bestätigt in Störfall-Broschüre S. 24"
+    },
+    "schwestertank_hoehe": {
+      "wert": 13.5,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://nwowhv.de/datenundfakten/ ('98 m Durchmesser, 13,5 m Höhe'); bestätigt in Störfall-Broschüre S. 24"
+    },
+    "schwestertank_volumen": {
+      "wert": 100000,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://nwowhv.de/datenundfakten/ ('9 Schwimmdachtanks à 100.000 m³ Inhalt'); bestätigt in Störfall-Broschüre S. 24"
+    },
+    "schwestertank_grundflaeche": {
+      "wert": 7543.0,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "Kreisfläche π × (98,0 m / 2)² = 7.543,0 m² aus belegtem Durchmesser 98,0 m (https://nwowhv.de/datenundfakten/)"
+    },
+    "tanks_gesamt_standort": {
+      "wert": 35,
+      "einheit": "Stück",
+      "art": "belegt",
+      "quelle": "https://nwowhv.de/mineraloeltanklager/ ('35 Anzahl der Tanks', 26 + 9)"
+    },
+    "lagervolumen_gesamt_standort": {
+      "wert": 1600000,
+      "einheit": "m³",
+      "art": "belegt",
+      "quelle": "https://nwowhv.de/mineraloeltanklager/ ('Gesamtlagervolumen von 1,6 Millionen Kubikmetern'); bestätigt in Störfall-Broschüre S. 24"
+    },
+    "betriebsgelaende_flaeche": {
+      "wert": 170.0,
+      "einheit": "ha",
+      "art": "belegt",
+      "quelle": "https://nwowhv.de/datenundfakten/ ('Betriebsgelände Wilhelmshaven 170 ha'; Störfall-Broschüre Stand März 2022 S. 24 nennt noch 144 ha)"
+    },
+    "fernleitung_nwo_durchmesser": {
+      "wert": 0.71,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://nwowhv.de/datenundfakten/ ('Nord-West Oelleitung: Wilhelmshaven–Wesseling ... 71 cm Durchmesser')"
+    },
+    "fernleitung_ndo_durchmesser": {
+      "wert": 0.56,
+      "einheit": "m",
+      "art": "belegt",
+      "quelle": "https://nwowhv.de/datenundfakten/ ('Norddeutsche Oelleitung: Wilhelmshaven–Hamburg ... 56 cm Durchmesser')"
+    }
+  },
+  "grundflaeche": "Reine Tank-Standfläche 2.375,8 m² (Kreis Ø 55,0 m) beim 30.000-m³-Tank bzw. 7.543,0 m² (Ø 98,0 m) beim 100.000-m³-Schwestertank; zusammen mit der begrünten Erd-Auffangwanne (Ringwall) und den Umfahrungsstraßen teilen sich die 35 Tanks ein 144 bis 170 ha großes Betriebsgelände (rechnerisch ca. 4,1–4,9 ha Gesamtgelände je Tank inkl. Wälle, Straßen, Knotenpunkte und Pumpstation)",
+  "freier_platz": "Rings um jeden Tank eine abgedichtete, von einem begrünten Erdwall (Tankumwallung) eingefasste Auffangwanne sowie außen am Wallfuß eine rundum befahrbare, asphaltierte Werks- und Feuerwehrumfahrt mit fest installierten Schaum-/Löschwasser-Einspeiseverteilern (im Störfall-PDF S. 4, 16, 17 und 19 sichtbar; exakte Wall-Abstände und Wallhöhen stehen nicht in der Quelle, siehe fehlt)",
+  "anfahrt": "Keine Lkw-Frachtverladung direkt am Rohöltank (An- und Abtransport laufen über unterirdische Rohrleitungen zu Löschbrücke, Knotenpunkten, Pumpstationen und Fernleitungen); Feuerwehr- und Wartungsfahrzeuge fahren auf den asphaltierten Straßen rund um jede Tankumwallung bis zu den Schaumanschlüssen und Treppenaufgängen am Wall",
+  "was_sich_bewegt": "Das im offenen Stahlzylinder liegende Schwimmdach hebt und senkt sich mit dem Füllstand (inkl. schwenkbarer Rollleiter vom oberen Windträger-Podest auf das Schwimmdach); im Inneren und seitlich arbeiten Rührwerke, an den Knotenpunkten motorgetriebene Schieber. Tankmantel, Außentreppe und Erdwall sind starr",
+  "groessen": "Zwei belegte Standardgrößen direkt im selben Tanklager (30.000 m³ mit Ø 55 m × 13,5 m und 100.000 m³ mit Ø 98 m × 13,5 m); generell skalieren Lagertanks im Hafen von 1.000 m³ (Chemie/Speiseöl, Festdach) bis 120.000 m³ (Rohöl, Schwimmdach, R06 §3.3)",
+  "wiederholung_beim_wachsen": "Einzelner runder Lagertank innerhalb eines quadratischen/rechteckigen Erdwall-Feldes (Tankfeld mit eigenem Löschwasseranschluss und Umfahrungsstraße) im orthogonalen Raster eines Tanklagers (Luftbilder S. 4 und 16)",
+  "silhouette": [
+    "Breiter, flach proportionierter weißer/lichtgrauer Stahlzylinder (55,0 m Durchmesser bei nur 13,5 m Höhe – Verhältnis Breite zu Höhe rund 4:1) mit oben offenem Rand und sichtbarem, je nach Füllstand abgesenktem Schwimmdach",
+    "Umlaufender Erd-Ringwall (begrünte Böschung mit ebenem Wallkronen-Rand) rings um den Tank als Auffangwanne, dahinter schmale Asphalt-Umfahrungsstraße",
+    "Lange, gerade, außen am Tankmantel schräg aufsteigende feuerverzinkte Stahltreppe mit Geländer und oberem Podest am Windträger (S. 6–7 & 17)",
+    "Umlaufender oberer Windträger-Steg mit Geländer, Schaum-Löschmonitoren/Schaumkästen am Tankrand und Regenwasser-Fallrohren am Mantel (S. 7)",
+    "Rote Feuerlösch-Einspeiseverteiler mit mehreren Anschlüssen am äußeren Wallfuß (S. 17) und benachbarte weiße Schieber-Knotenpunkte auf Gitterrost-Stegen (S. 11 & 21)"
+  ],
+  "bauteile": [
+    {
+      "name": "tankmantel_und_windtraeger",
+      "beschreibung": "Geschweißter zylindrischer Stahlmantel (Ø 55,0 m, Höhe 13,5 m, Volumen 30.000 m³) mit außen angeschweißtem oberen Windträger-Ring und umlaufendem Schutzgeländer, aufgesetzter Tanknummer (z. B. '84', '93') sowie senkrechten Schaum-/Löschleitungen und Regenfallrohren",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "schwimmdach_mit_rollleiter",
+      "beschreibung": "Auf dem gelagerten Rohöl aufliegendes, dichtendes Stahl-Schwimmdach (Primär-, Sekundär- und teils Tertiärdichtung) mit Entwässerung und gelenkig am oberen Podest aufgehängter Rollleiter, die der Höhe des Schwimmdachs folgt",
+      "beweglich": "hebt und senkt sich vertikal mit dem Füllstand; Rollleiter kippt im Winkel mit",
+      "grenzen": "zwischen Minimal-Stützbeinhöhe nahe Tankboden und oberem Rand (ca. 13 m)"
+    },
+    {
+      "name": "auffangwanne_erdwall",
+      "beschreibung": "Den Tank bzw. das Tankfeld vollständig umschließende, begrünte Erd-Tankumwallung mit abgedichtetem Auffangraum, Übersteigtreppe über den Wall sowie außenliegendem Löschwasser-/Schaum-Verteileranschluss für die Werkfeuerwehr",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "aussentreppe_und_schaumloeschpodest",
+      "beschreibung": "Tangential am Tankmantel entlanglaufende, schräge feuerverzinkte Stahltreppe mit Zwischenpodest und Handläufen bis zur oberen Einstiegsplattform am Tankrand (S. 6–7), dort gelbe Löschmonitore/Ventilgruppen und Mess-/Peiltechnik",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "rohranschluss_und_knotenpunkt",
+      "beschreibung": "Unterirdische Zu- und Ablaufleitungen vom Tank zu den zentral ferngesteuerten oberirdischen Schieber-Knotenpunkten (S. 11 & 21: parallele weiße Großrohre mit Handrädern und Elektroantrieben auf Gitterrostbühnen)",
+      "beweglich": "Schieber und Ventile öffnen/schließen motorisch; Rohre starr",
+      "grenzen": "Auf/Zu"
+    }
+  ],
+  "pflichtpunkte": [
+    "rohranschluss_zulauf",
+    "rohranschluss_ablauf",
+    "schaum_einspeisung_wall",
+    "treppe_einstieg_unten",
+    "schwimmdach_mitte",
+    "leuchte_treppenpodest_oben",
+    "leuchte_knotenpunkt"
+  ],
+  "farben": "Tankmantel hellgrau/weiß mit dunklen Ziffern (z. B. 84, 93), Treppen und Geländer feuerverzinkt silbergrau bzw. weiß, Löschmonitore oben gelb, Feuerwehr-Einspeiseverteiler am Wallfuß signalrot, begrünter Gras-Erdwall um dunkelgraue Asphalt-Umfahrungsstraßen; Schieber-Knotenpunkte weiß lackiert",
+  "varianten": [
+    "Großer 100.000-m³-Schwimmdachtank am selben Standort (Ø 98,0 m, Höhe 13,5 m, 9 Stück bei NWO Wilhelmshaven)",
+    "Kleinerer Festdachtank mit flachem Kegeldach (1.000 bis 25.000 m³, z. B. für Diesel, Heizöl, Chemie oder Speiseöl laut R06 §3.3)",
+    "Beton-Auffangwanne (senkrechte Stahlbetonmauer statt begrüntem Erdwall) auf engen Hafenflächen oder Doppelwand-Ringmanteltank ohne Außenwanne (R23 B51)"
+  ],
+  "ansichten": [
+    {
+      "blick": "betreiber_tanklager_und_daten",
+      "link": "https://nwowhv.de/mineraloeltanklager/"
+    },
+    {
+      "blick": "betreiber_daten_und_fakten",
+      "link": "https://nwowhv.de/datenundfakten/"
+    },
+    {
+      "blick": "stoerfallbroschuere_luftbild_detail_treppe_wall",
+      "link": "https://nwowhv.de/wp-content/links/Download/Information%20der%20Oeffentlichkeit%20in%20WHV%20gem%20Stoerfall-Verordnung%20(P000142486).pdf"
+    }
+  ],
+  "fehlt": [
+    "Exakte Höhe, Böschungsneigung, Kronenbreite und Außenmaße (Länge × Breite) der einzelnen Erdwall-Auffangwannen im NWO-Tanklager (in der Störfallbroschüre und auf nwowhv.de nicht in Metern genannt; nur auf den Fotos S. 4, 16, 17 und 19 sichtbar)",
+    "Exaktes Rückhaltevolumen je Einzel-Auffangwanne in m³ und exakter lichter Abstand zwischen Tankmantel und Wallfuß (gesetzlicher Richtwert nach R06 §5.3 ist 110 % des größten Tanks)",
+    "Exakte Wandstärke, Anzahl der Rührwerke und exakter Rohrdurchmesser der einzelnen Tank-Zulaufleitungen (belegt sind nur die Fernleitungsdurchmesser 71 cm und 56 cm)"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "durchmesser = 55.0 m, hoehe = 13.5 m, volumen = 30.000 m³, anzahl = 26",
+      "quelle": "https://nwowhv.de/wp-content/links/Download/Information%20der%20Oeffentlichkeit%20in%20WHV%20gem%20Stoerfall-Verordnung%20(P000142486).pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 24 direkt geöffnet und auf https://nwowhv.de/datenundfakten/ gegengeprüft)"
+    },
+    {
+      "wert": "schwestertank: durchmesser = 98.0 m, hoehe = 13.5 m, volumen = 100.000 m³, anzahl = 9",
+      "quelle": "https://nwowhv.de/wp-content/links/Download/Information%20der%20Oeffentlichkeit%20in%20WHV%20gem%20Stoerfall-Verordnung%20(P000142486).pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (PDF S. 24 und https://nwowhv.de/datenundfakten/ direkt geöffnet)"
+    },
+    {
+      "wert": "lagervolumen_gesamt_standort = 1.600.000 m³, tanks_gesamt_standort = 35",
+      "quelle": "https://nwowhv.de/mineraloeltanklager/",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Betreiberseite direkt geöffnet: '35 Anzahl der Tanks', '1.600.000 Lagervolumen (m³)')"
+    },
+    {
+      "wert": "betriebsgelaende_flaeche = 170 ha (Website) / 144 ha (Störfallbroschüre 2022)",
+      "quelle": "https://nwowhv.de/datenundfakten/",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (beide offiziellen NWO-Quellen direkt geöffnet; aktuelle Website nennt 170 ha)"
+    },
+    {
+      "wert": "fernleitungen: 71 cm (NWO, 391 km) und 56 cm (NDO, 142 km)",
+      "quelle": "https://nwowhv.de/datenundfakten/",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (Betreiberseite und PDF S. 24 direkt geöffnet)"
+    }
+  ]
+}

@@ -15,7 +15,7 @@
       "art": "belegt",
       "quelle": "https://www.hamburg-port-authority.de/fileadmin/user_upload/immobilien/260223_Expose_Silo_S_A.pdf (S. 2: Abmessungen Breite 30 m, Länge 45 m, Höhe 43 m)"
     },
-    "hoehe_baukörper": {
+    "hoehe_baukoerper": {
       "wert": 43.0,
       "einheit": "m",
       "art": "belegt",
