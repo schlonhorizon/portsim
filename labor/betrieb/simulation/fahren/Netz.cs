@@ -705,26 +705,50 @@ public sealed class Netz
         var staemme = _staemme;
         staemme.Loesche(von);
         staemme.Loesche(nach);
-        if (_direkt.TryGetValue(von * Menge.Groesse + nach, out var d)) r[0] = Aus(d);
-        if (_eigen.TryGetValue(von * Menge.Groesse + nach, out var e)) { r[1] = r[0]; r[0] = Aus(e); if (r[1] != null && Rang(r[1]!) < Rang(r[0]!)) (r[0], r[1]) = (r[1], r[0]); }
         // Was der Portalhubwagen gerade holt oder bringt, steht noch da. Führt der Weg draußen noch einmal darüber, ist es keiner.
         int nichtUeber1 = Unten(von), nichtUeber2 = Unten(nach);
-        if (_hinaus[von] is not { } hinaus || _hinein[nach] is not { } hinein) return r;
-        foreach (var (t1, a) in hinaus)
-            foreach (var (t2, c) in hinein)
-            {
-                if (!_frei.TryGetValue(Schluessel(t1, t2), out var b) || b == null) continue;
-                if (nichtUeber1 >= 0 && b.Beruehrt.Hat(nichtUeber1) || nichtUeber2 >= 0 && b.Beruehrt.Hat(nichtUeber2)) continue;
-                int kosten = a.Kosten + b.Kosten + c.Kosten;
-                if (a.Beruehrt.Trifft(staemme) || b.Beruehrt.Trifft(staemme) || c.Beruehrt.Trifft(staemme)) kosten += Notweg;
-                if (r[0] == null || kosten < Rang(r[0]!)) (r[1], r[0]) = (r[0], Aus(a, b, c));
-                else if (r[1] == null || kosten < Rang(r[1]!)) r[1] = Aus(a, b, c);
-            }
-        // Ein Umweg auf mehr als das Doppelte ist keine zweite Möglichkeit
-        if (r[1] != null && r[1]!.Kosten > 2 * r[0]!.Kosten + 50_000) r[1] = null;
+        var alle = new List<(Strecke? A, Strecke B, Strecke? C)>();
+        if (_eigen.TryGetValue(von * Menge.Groesse + nach, out var e)) alle.Add((null, e, null));
+        if (_direkt.TryGetValue(von * Menge.Groesse + nach, out var d)) alle.Add((null, d, null));
+        if (_hinaus[von] is { } hinaus && _hinein[nach] is { } hinein)
+            foreach (var (t1, a) in hinaus)
+                foreach (var (t2, c) in hinein)
+                {
+                    if (!_frei.TryGetValue(Schluessel(t1, t2), out var b) || b == null) continue;
+                    if (nichtUeber1 >= 0 && b.Beruehrt.Hat(nichtUeber1) || nichtUeber2 >= 0 && b.Beruehrt.Hat(nichtUeber2)) continue;
+                    alle.Add((a, b, c));
+                }
+        int erster = -1, zweiter = -1;
+        long rang = long.MaxValue;
+        for (int i = 0; i < alle.Count; i++) if (Rang(i) < rang) (erster, rang) = (i, Rang(i));
+        if (erster < 0) return r;
+        r[0] = Fuege(alle[erster]);
+        // Der zweite Weg soll helfen, wenn der erste versperrt ist. Er führt deshalb über möglichst wenige Plätze, über die auch der erste führt.
+        var fremd = r[0]!.Beruehrt;
+        fremd.Loesche(von);
+        fremd.Loesche(nach);
+        rang = long.MaxValue;
+        for (int i = 0; i < alle.Count; i++)
+        {
+            // Ein Umweg auf mehr als das Doppelte ist keine zweite Möglichkeit
+            if (i == erster || Kosten(i) > 2 * r[0]!.Kosten + 50_000) continue;
+            long k = Rang(i) + (long)Notweg * 10 * Beruehrt(i).Gemeinsame(fremd);
+            if (k < rang) (zweiter, rang) = (i, k);
+        }
+        if (zweiter >= 0) r[1] = Fuege(alle[zweiter]);
         return r;
 
-        int Rang(Route w) => w.Kosten + (w.Beruehrt.Trifft(staemme) ? Notweg : 0);
+        int Kosten(int i) => (alle[i].A?.Kosten ?? 0) + alle[i].B.Kosten + (alle[i].C?.Kosten ?? 0);
+        Menge Beruehrt(int i)
+        {
+            var m = alle[i].B.Beruehrt;
+            if (alle[i].A is { } a) m.Vereinige(a.Beruehrt);
+            if (alle[i].C is { } c) m.Vereinige(c.Beruehrt);
+            return m;
+        }
+        // Ein Weg über Stammplätze kommt nur dran, wenn es sonst keinen gibt
+        long Rang(int i) => Kosten(i) + (Beruehrt(i).Trifft(staemme) ? (long)Notweg * 10_000 : 0);
+        static Route Fuege((Strecke? A, Strecke B, Strecke? C) w) => w.A == null ? Aus(w.B) : Aus(w.A, w.B, w.C!);
         int Unten(int platz) => Flaeche.Platz(platz) is var p && p.Art == Platzart.Ueber ? p.Partner : p.Art == Platzart.Boden ? platz : -1;
         static Route Aus(params Strecke[] s)
         {

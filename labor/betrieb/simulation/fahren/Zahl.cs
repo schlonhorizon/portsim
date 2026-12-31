@@ -139,6 +139,13 @@ public struct Menge
         for (int k = 0; k < Teile; k++) if ((_w[k] & m._w[k]) != 0) return true;
         return false;
     }
+    /// <summary>Wie viele Nummern in beiden stehen.</summary>
+    public readonly int Gemeinsame(in Menge m)
+    {
+        int n = 0;
+        for (int k = 0; k < Teile; k++) n += System.Numerics.BitOperations.PopCount(_w[k] & m._w[k]);
+        return n;
+    }
     public readonly ulong Teil(int k) => _w[k];
     public readonly bool Leer { get { for (int k = 0; k < Teile; k++) if (_w[k] != 0) return false; return true; } }
 }
