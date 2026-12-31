@@ -23,6 +23,18 @@ public partial class Oberflaeche : CanvasLayer
     private Control _parken = null!, _hilfen = null!, _masseEbene = null!;
     private readonly Dictionary<Hilfe, Button> _hilfeKnoepfe = new();
     private Label _parallel = null!;
+    // Hinweise: je Bauwerk, dem etwas fehlt, ein kleines Symbol. Der Satz dazu erscheint beim Draufzeigen und in der Auswahl
+    private readonly List<(int Id, P Ort, List<string> Saetze)> _hinweise = new();
+    private readonly List<Button> _symbole = new();
+    private readonly List<List<int>> _gruppen = new();
+    private Control _symbolEbene = null!;
+    private PanelContainer _symbolRahmen = null!;
+    private Label _symbolText = null!;
+    private Button _hinweisKnopf = null!;
+    private Zustand? _hinweiseFuer;
+    private int _hinweisNr = -1;
+    /// <summary>Für Aufnahmen: Der Satz dieses Symbols steht da, als zeigte die Maus darauf. -1 für keinen.</summary>
+    public int HinweisZeigen = -1;
     private readonly List<(PanelContainer Rahmen, Label Text)> _masse = new();
     private Control _wurzel = null!, _strasse = null!, _kai = null!, _auskunft = null!, _hilfe = null!, _zeigerbild = null!;
     private VBoxContainer _auskunftInhalt = null!;
@@ -80,6 +92,131 @@ public partial class Oberflaeche : CanvasLayer
         return knopf;
     }
 
+    // ------------------------------------------------------------------ Hinweise
+
+    /// <summary>Die Stelle eines Bauwerks, an der sein Symbol sitzt.</summary>
+    private static P Anker(Zustand z, IWerk werk)
+    {
+        static P Mitte(IReadOnlyList<P> punkte)
+        {
+            long x = 0, y = 0;
+            foreach (var p in punkte) { x += p.X; y += p.Y; }
+            return new P((int)(x / Math.Max(1, punkte.Count)), (int)(y / Math.Max(1, punkte.Count)));
+        }
+        switch (werk)
+        {
+            case Stueck s: return s.Form.Bei((int)(((long)s.T0 + s.T1) / 2));
+            case Kai k:
+                int i = Math.Max(0, (k.Punkte.Length - 1) / 2);
+                return Mitte([k.Punkte[i], k.Punkte[Math.Min(i + 1, k.Punkte.Length - 1)]]);
+            case Terminal t: return Mitte(t.Punkte);
+            case Rechteck r: return r.Mitte;
+            case Stellflaeche f: return Inhalt.Teile(f).Umriss is { Length: > 0 } umriss ? Mitte(umriss) : Mitte(f.Punkte);
+            case Kran kran when z.Kais.TryGetValue(kran.Kai, out var kai): return Inhalt.Kranmitte(Inhalt.Abschnitte(kai)[kran.Abschnitt], kran.Stelle);
+            default: return default;
+        }
+    }
+
+    private void SammleHinweise(Zustand z)
+    {
+        _hinweiseFuer = z;
+        _hinweise.Clear();
+        foreach (var w in z.Alle())
+        {
+            if (w is Knoten) continue;
+            var saetze = Regeln.Maengel(_haupt.Karte, z, w.Id);
+            if (saetze.Count > 0) _hinweise.Add((w.Id, Anker(z, w), saetze));
+        }
+        _hinweisKnopf.Visible = _hinweise.Count > 0;
+        _hinweisKnopf.Text = _hinweise.Count == 1 ? "1 Hinweis" : $"{_hinweise.Count} Hinweise";
+        if (_hinweisNr >= _hinweise.Count) _hinweisNr = -1;
+    }
+
+    /// <summary>Springt zum nächsten Bauwerk, dem etwas fehlt, und wählt es. Der Satz steht dann rechts in der Auskunft.</summary>
+    public void NaechsterHinweis()
+    {
+        if (_hinweise.Count == 0) return;
+        _hinweisNr = (_hinweisNr + 1) % _hinweise.Count;
+        var h = _hinweise[_hinweisNr];
+        _haupt.Kamera.Schaue(Lage.V(h.Ort, Lage.Kai));
+        if (_haupt.Kamera.Abstand > 320) _haupt.Kamera.Naehere(240);
+        Werkzeug.Waehle(Werkzeugart.Auswahl);
+        Werkzeug.Waehle(h.Id);
+    }
+
+    private static readonly StyleBoxFlat Symbolkasten = new()
+    {
+        BgColor = new Color(1f, 0.80f, 0.20f, 0.97f), BorderColor = new Color(0.20f, 0.14f, 0.02f, 0.9f),
+        BorderWidthLeft = 2, BorderWidthRight = 2, BorderWidthTop = 2, BorderWidthBottom = 2,
+        CornerRadiusTopLeft = 13, CornerRadiusTopRight = 13, CornerRadiusBottomLeft = 13, CornerRadiusBottomRight = 13,
+        ContentMarginLeft = 7, ContentMarginRight = 7, ContentMarginTop = 0, ContentMarginBottom = 0,
+    };
+
+    /// <summary>
+    /// Ein Symbol je Bauwerk, dem etwas fehlt. Symbole, die im Bild zusammenrücken, werden eines mit Zahl: So überdecken sie sich nie.
+    /// Solange der Spieler etwas zieht, sind sie weg: Dann steht nur da, was zu diesem Zug gehört.
+    /// </summary>
+    private void ZeigeSymbole()
+    {
+        const float Nah = 36;
+        _gruppen.Clear();
+        var orte = new List<Vector2>();
+        var bild = new Rect2(Vector2.Zero, GetViewport().GetVisibleRect().Size).Grow(-8);
+        if (!Werkzeug.Zieht)
+            for (int i = 0; i < _hinweise.Count; i++)
+            {
+                Vector3 welt = Lage.V(_hinweise[i].Ort, Mathf.Max(0, _haupt.Grund.Hoehe(_hinweise[i].Ort)) + 1.5f);
+                if (_haupt.Kamera.IsPositionBehind(welt)) continue;
+                Vector2 ort = _haupt.Kamera.UnprojectPosition(welt);
+                if (!bild.HasPoint(ort)) continue;
+                int gruppe = orte.FindIndex(o => o.DistanceTo(ort) < Nah);
+                if (gruppe < 0) { orte.Add(ort); _gruppen.Add([i]); }
+                else _gruppen[gruppe].Add(i);
+            }
+        var gezeigt = GetViewport().GuiGetHoveredControl();
+        int zeige = HinweisZeigen;
+        for (int g = 0; g < Math.Max(_gruppen.Count, _symbole.Count); g++)
+        {
+            if (g >= _symbole.Count)
+            {
+                int nr = g;
+                var knopf = new Button { FocusMode = Control.FocusModeEnum.None, CustomMinimumSize = new Vector2(26, 26) };
+                knopf.AddThemeFontSizeOverride("font_size", 16);
+                foreach (string farbe in new[] { "font_color", "font_hover_color", "font_pressed_color" }) knopf.AddThemeColorOverride(farbe, new Color(0.16f, 0.11f, 0.02f));
+                foreach (string zustand in new[] { "normal", "hover", "pressed" }) knopf.AddThemeStyleboxOverride(zustand, Symbolkasten);
+                knopf.Pressed += () =>
+                {
+                    if (nr >= _gruppen.Count) return;
+                    Werkzeug.Waehle(Werkzeugart.Auswahl);
+                    Werkzeug.Waehle(_hinweise[_gruppen[nr][0]].Id);
+                };
+                _symbolEbene.AddChild(knopf);
+                _symbole.Add(knopf);
+            }
+            var symbol = _symbole[g];
+            symbol.Visible = g < _gruppen.Count;
+            if (g >= _gruppen.Count) continue;
+            string text = _gruppen[g].Count == 1 ? "!" : _gruppen[g].Count.ToString();
+            if (symbol.Text != text) { symbol.Text = text; symbol.ResetSize(); }
+            symbol.Position = (orte[g] - symbol.Size / 2).Round();
+            if (ReferenceEquals(gezeigt, symbol)) zeige = g;
+        }
+        _symbolRahmen.Visible = zeige >= 0 && zeige < _gruppen.Count;
+        if (!_symbolRahmen.Visible) return;
+        // Der Satz erscheint beim Draufzeigen: wem etwas fehlt, und was
+        var z = _haupt.Bau.Jetzt;
+        var zeilen = new List<string>();
+        foreach (int i in _gruppen[zeige].Take(3))
+            zeilen.Add(z.Name(_hinweise[i].Id) + ": " + string.Join(" ", _hinweise[i].Saetze));
+        if (_gruppen[zeige].Count > 3) zeilen.Add($"und {_gruppen[zeige].Count - 3} weitere. Näher heran zeigt sie einzeln.");
+        string satz = string.Join("\n", zeilen);
+        if (_symbolText.Text != satz) { _symbolText.Text = satz; _symbolRahmen.ResetSize(); }
+        Vector2 groesse = GetViewport().GetVisibleRect().Size, platz = orte[zeige] + new Vector2(20, -10);
+        if (platz.X + _symbolRahmen.Size.X > groesse.X - 10) platz.X = orte[zeige].X - _symbolRahmen.Size.X - 20;
+        platz.Y = Mathf.Clamp(platz.Y, 60, Mathf.Max(60, groesse.Y - 130 - _symbolRahmen.Size.Y));
+        _symbolRahmen.Position = platz;
+    }
+
     private static void Klein(Button knopf, bool an) =>
         knopf.AddThemeStyleboxOverride("normal", Kasten(an ? new Color(0.16f, 0.42f, 0.66f, 1f) : new Color(0.16f, 0.19f, 0.22f, 0.95f), 8));
 
@@ -135,6 +272,9 @@ public partial class Oberflaeche : CanvasLayer
         // Oben rechts: Rückgängig und Ansicht
         var rechts = new HBoxContainer();
         rechts.AddThemeConstantOverride("separation", 6);
+        rechts.AddChild(_hinweisKnopf = Knopf("0 Hinweise", NaechsterHinweis, "Springt von einem Hinweis zum nächsten und wählt das Bauwerk"));
+        _hinweisKnopf.AddThemeColorOverride("font_color", Gelb);
+        _hinweisKnopf.AddThemeColorOverride("font_hover_color", Gelb);
         rechts.AddChild(_zurueck = Knopf("Rückgängig", () => _haupt.Bau.Gib(Befehl.Zurueck()), "Strg+Z"));
         rechts.AddChild(_vor = Knopf("Wiederholen", () => _haupt.Bau.Gib(Befehl.Vor()), "Strg+Y"));
         rechts.AddChild(Knopf("Raster", () => _haupt.Grund.Raster = !_haupt.Grund.Raster, "G"));
@@ -238,6 +378,17 @@ public partial class Oberflaeche : CanvasLayer
         _meldungRahmen.GrowHorizontal = Control.GrowDirection.Both;
         _meldungRahmen.OffsetTop = 78;
 
+        // Symbole an den Bauwerken, denen etwas fehlt
+        _symbolEbene = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
+        _wurzel.AddChild(_symbolEbene);
+        _symbolText = Text("", 15, Gelb);
+        _symbolText.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        _symbolText.CustomMinimumSize = new Vector2(340, 0);
+        _symbolText.MouseFilter = Control.MouseFilterEnum.Ignore;
+        _symbolRahmen = Feld(_symbolText);
+        _symbolRahmen.MouseFilter = Control.MouseFilterEnum.Ignore;
+        _symbolRahmen.Visible = false;
+
         // Zahlen am Boden: Winkel, Längen, Halbmesser
         _masseEbene = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
         _wurzel.AddChild(_masseEbene);
@@ -255,6 +406,7 @@ public partial class Oberflaeche : CanvasLayer
         _zeigerbild = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
         _zeigerbild.AddChild(new Polygon2D { Polygon = pfeil, Color = Colors.White });
         _zeigerbild.AddChild(new Line2D { Points = [.. pfeil, pfeil[0]], Width = 1.4f, DefaultColor = Colors.Black });
+        _wurzel.AddChild(_symbolRahmen);
         _wurzel.AddChild(_zeigerbild);
 
         BaueHilfe();
@@ -274,18 +426,21 @@ public partial class Oberflaeche : CanvasLayer
             "  W A S D oder Pfeile: schieben     Q E: drehen     R F: neigen     Mausrad: nah und fern\n" +
             "  Rechte Maustaste ziehen: drehen und neigen     Mittlere Maustaste ziehen: schieben     T: von oben\n\n" +
             "Bauen\n" +
-            "  Linksklick setzt, Rechtsklick oder Esc geht einen Schritt zurück.\n" +
+            "  Linksklick setzt, Rechtsklick oder Esc nimmt einen Klick zurück. Erst wenn keiner mehr da ist, legt er das Werkzeug weg.\n" +
             "  Was blau erscheint, steht nach dem Klick genau so da. Gelb heißt: wird gebaut, aber es fehlt noch etwas.\n" +
             "  Rot heißt: geht nicht, der Grund steht am Zeiger.\n" +
-            "  Ein gelber Ring zeigt, wo das Neue anschließt. Ein leerer Ring ist ein offenes Ende. Umschalt halten baut ohne Einrasten.\n" +
-            "  Straße: C wechselt Gerade, Bogen, Freie Kurve. Tab wechselt die Art.\n" +
+            "  Ein gelber Ring zeigt, wo das Neue anschließt. Ein leerer Ring ist ein offenes Ende.\n" +
+            "  Straße: C wechselt Gerade, Bogen (Anfang, Richtungspunkt, Ende), Freie Kurve (jeder Klick baut weiter). Tab wechselt die Art.\n" +
+            "  Winkel, Länge und Halbmesser stehen am Boden. Grün ist genau 90 Grad, gelb ein krummer Winkel.\n" +
+            "  Die Leiste „Hilfen“ schaltet jede Hilfe einzeln. Umschalt halten setzt alle aus. P ist die Pipette.\n" +
+            "  Ein gelbes Symbol heißt: Dem Bauwerk fehlt etwas. Draufzeigen nennt es, „Hinweise“ oben springt von einem zum nächsten.\n" +
             "  Kaimauer: Ecken klicken, Klick auf den letzten Punkt oder Eingabe baut. Tab wechselt die Landseite.\n" +
             "  Terminal: Ecken klicken, Klick auf die erste Ecke oder Eingabe baut.\n" +
             "  Lager, Halde: zwei Klicks für die Vorderkante in beliebigem Winkel, ein Klick für die Tiefe.\n" +
             "  Parkplatz: C wechselt Parkstreifen, Abstellfläche, Großer Parkplatz, Einfahrt. Tab wechselt, wer dort steht.\n" +
             "  Parkstreifen: Klick an einer Straße, Klick am Ende. Abstellfläche: Ecken klicken wie beim Terminal.\n" +
             "  Straßen rasten an den Einfahrten von Lagern und großen Parkplätzen ein. Beim Straßenbau sind sie hell markiert.\n" +
-            "  Krane: Der Kreis ist der Wendekreis, grün frei, gelb überschnitten. Die dünne Linie ist die Reichweite.\n" +
+            "  Krane: Der Kreis ist der ganze Platz zum Drehen. Grün ist frei, gelb heißt: Ein anderer Kran steht darin.\n" +
             "  Verschieben: Klick nimmt auf, Klick setzt ab. Komma und Punkt drehen eine Fläche.\n" +
             "  Ein Lager an der hinteren oder rechten Kante gefasst wird größer oder kleiner, was steht, bleibt stehen.\n" +
             "  Abreißen: Rot ist genau das, was nach dem Klick fehlt. Entf reißt das gewählte ab.\n" +
@@ -326,7 +481,8 @@ public partial class Oberflaeche : CanvasLayer
         _meldung.AddThemeColorOverride("font_color", rot ? Rot : Hell);
         _meldungRahmen.Visible = text.Length > 0;
         _meldungRahmen.Size = Vector2.Zero;
-        _meldungBis = Time.GetTicksMsec() / 1000.0 + 6;
+        // Was nicht geht, bleibt länger stehen als die Bestätigung nach einem Bau
+        _meldungBis = Time.GetTicksMsec() / 1000.0 + (rot ? 6 : 2.5);
     }
 
     public void Ausgefuehrt(Plan plan)
@@ -337,7 +493,8 @@ public partial class Oberflaeche : CanvasLayer
             if (art is BefehlArt.Rueckgaengig or BefehlArt.Wiederholen) Melde(plan.Grund, true);
             return;
         }
-        string dazu = plan.Hinweis.Length > 0 ? ": " + plan.Hinweis.Replace("\nWird gebaut, aber: ", ". Aber: ").Replace("\n", " ") : "";
+        // Nur die erste Zeile: Was dem Bauwerk fehlt, steht als Symbol an ihm
+        string dazu = plan.Hinweis.Length > 0 ? ": " + plan.Hinweis.Split('\n')[0] : "";
         Melde(art switch
         {
             BefehlArt.Rueckgaengig => "Zurückgenommen",
@@ -390,6 +547,8 @@ public partial class Oberflaeche : CanvasLayer
             ZeigeAuskunft();
         }
 
+        if (!ReferenceEquals(_hinweiseFuer, bau.Jetzt)) SammleHinweise(bau.Jetzt);
+        ZeigeSymbole();
         ZeigeMasse();
         // Der Text steht neben dem Zeiger und bleibt im Bild
         Vector2 groesse = GetViewport().GetVisibleRect().Size;

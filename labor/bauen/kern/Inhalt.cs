@@ -632,25 +632,22 @@ public static class Inhalt
         };
     }
 
-    // ------------------------------------------------------------------ Krane: Wendekreis und Reichweite
+    // ------------------------------------------------------------------ Krane: Drehkreis
 
-    /// <summary>Was im Wendekreis dieses Krans steht: andere Wendekreise, Lager, Halden, Parkplätze. Straßen zählen nicht, unter dem Oberwagen fährt man durch.</summary>
-    public static List<int> ImWendekreis(Zustand z, Kran kran)
+    /// <summary>
+    /// Welche anderen Krane im Drehkreis dieses Krans stehen. Gezählt werden nur Krane: Über Container, Halden und Straßen schwenkt der Ausleger hinweg.
+    /// Das ist ein Hinweis, kein Mangel: Gebaut wird trotzdem, und nach dem Bau trägt keiner ein Schild.
+    /// </summary>
+    public static List<int> ImDrehkreis(Zustand z, Kran kran)
     {
         var liste = new List<int>();
         if (!z.Kais.TryGetValue(kran.Kai, out var kai) || kran.Abschnitt < 0 || kran.Abschnitt >= kai.Punkte.Length - 1) return liste;
         P mitte = Kranmitte(Abschnitte(kai)[kran.Abschnitt], kran.Stelle);
-        int radius = Kran.Wenderadius(kran.Art);
+        int radius = Kran.Drehkreis(kran.Art) + Kran.Breite / 2;
         foreach (var o in z.Krane.Values)
         {
             if (o.Id == kran.Id || !z.Kais.TryGetValue(o.Kai, out var ko) || o.Abschnitt < 0 || o.Abschnitt >= ko.Punkte.Length - 1) continue;
-            if (Kranmitte(Abschnitte(ko)[o.Abschnitt], o.Stelle).Bis(mitte) < radius + Kran.Wenderadius(o.Art) - 50) liste.Add(o.Id);
-        }
-        foreach (var o in z.Alle())
-        {
-            if (o is not (Rechteck or Stellflaeche)) continue;
-            foreach (var teil in Koerper(z, o))
-                if (Zahl.Enthaelt(teil, mitte) || Zahl.AbstandZumRand(teil, mitte) < radius - 50) { liste.Add(o.Id); break; }
+            if (Kranmitte(Abschnitte(ko)[o.Abschnitt], o.Stelle).Bis(mitte) < radius) liste.Add(o.Id);
         }
         return liste;
     }

@@ -253,6 +253,11 @@ public partial class Skript : Node
             case "option": werkzeug.Option(w[1], w[2]); return true;
             case "maus": werkzeug.Zeige(Stelle(w[1], w[2])); return true;
             case "zeiger": werkzeug.ZeigerWeg(); return true;
+            // Hinweise: „hinweis 0“ zeigt den Satz des ersten Symbols, „hinweis aus“ keinen, „hinweis weiter“ drückt den Zähler oben
+            case "hinweis":
+                if (w[1] == "weiter") _haupt.Oberflaeche.NaechsterHinweis();
+                else _haupt.Oberflaeche.HinweisZeigen = w[1] == "aus" ? -1 : int.Parse(w[1]);
+                return true;
             case "echt":
             {
                 // Dieselben Ereignisse, die eine echte Maus und Tastatur schicken: durch die Oberfläche bis zum Werkzeug

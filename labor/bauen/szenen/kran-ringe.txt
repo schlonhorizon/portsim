@@ -1,4 +1,4 @@
-# Wendekreis und Reichweite der Krane: ein Kreis, grÃ¼n, solange sich nichts Ã¼berschneidet, gelb bei Ãœberschneidung
+# Der Drehkreis der Krane: der ganze Platz zum Schwenken. Grün, solange kein anderer Kran darin steht, sonst gelb. Rot nur, wenn der Standplatz belegt ist
 lade hafen
 szene kran-ringe
 weit 900 400 420 0 89

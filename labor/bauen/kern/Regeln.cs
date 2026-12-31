@@ -522,8 +522,6 @@ public static partial class Regeln
             case Kran k when z.Kais.TryGetValue(k.Kai, out var kai):
                 var a = Inhalt.Abschnitte(kai)[k.Abschnitt];
                 if (!a.Schiff) liste.Add($"An Abschnitt {a.Name} legt kein Schiff an: {Inhalt.Meter(a.Laenge)} m gerade Kante, gebraucht werden {Mass.Schiffskante / 1000} m.");
-                var eng = Inhalt.ImWendekreis(z, k);
-                if (eng.Count > 0) liste.Add($"Im Wendekreis steht {string.Join(" und ", eng.Take(2).Select(o => Artikel(z, o)))}{(eng.Count > 2 ? " und mehr" : "")}. Der Kran kann sich dort nicht frei drehen: Rück ihn weg oder halte {Kran.Wenderadius(k.Art) / 1000} m um seine Mitte frei.");
                 break;
             case Stueck s:
                 // Eine Straße, die an beiden Enden offen ist, erreicht kein Fahrzeug. Eine Einfahrt zählt als Anschluss
@@ -622,7 +620,9 @@ public static partial class Regeln
             case Kran k when z.Kais.TryGetValue(k.Kai, out var kai):
                 var ab = Inhalt.Abschnitte(kai)[k.Abschnitt];
                 zeilen.Add($"an Abschnitt {ab.Name}, {Inhalt.Meter(k.Stelle)} m vom Anfang");
-                zeilen.Add($"Wendekreis {Kran.Wenderadius(k.Art) / 1000} m, Reichweite {Kran.Reichweite(k.Art) / 1000} m");
+                zeilen.Add($"Drehkreis {Kran.Drehkreis(k.Art) / 1000} m: so weit reicht der Ausleger");
+                var drin = Inhalt.ImDrehkreis(z, k);
+                if (drin.Count > 0) zeilen.Add($"Im Drehkreis steht {string.Join(" und ", drin.Take(3).Select(z.Name))}. Beide Krane arbeiten, schwenken aber nicht gleichzeitig dorthin.");
                 break;
         }
         return zeilen;

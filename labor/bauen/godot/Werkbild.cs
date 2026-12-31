@@ -83,24 +83,10 @@ public partial class Werkbild : Node3D
         return neu;
     }
 
-    /// <summary>Was jedem Bauwerk gerade fehlt, so wie es an ihm steht. Ändert sich das durch einen Bau nebenan, wird sein Schild neu geschrieben.</summary>
+    /// <summary>Was jedem Bauwerk gerade fehlt, so wie es an ihm steht. Ändert sich das durch einen Bau nebenan, wird es neu gezeichnet: Ein Lager, dem etwas fehlt, steht leer.</summary>
     private readonly Dictionary<int, string> _fehlt = new();
 
-    private string Fehlt(Zustand z, int id) => z.Finde(id) is null or Knoten ? "" : string.Join("\n", Regeln.Maengel(_karte, z, id)) + (z.Finde(id) is Kran k && !TraegtSchild(z, k) ? "\n(ohne Schild)" : "");
-
-    /// <summary>
-    /// Stehen zwei Krane einander im Wendekreis, trägt nur der ältere das Schild und nennt den anderen: Zwei Schilder übereinander kann niemand lesen.
-    /// Fehlt dem jüngeren noch etwas anderes, behält er seines.
-    /// </summary>
-    private bool TraegtSchild(Zustand z, Kran k)
-    {
-        var fehlt = Regeln.Maengel(_karte, z, k.Id);
-        if (fehlt.Count != 1) return fehlt.Count > 0;
-        var eng = Inhalt.ImWendekreis(z, k);
-        if (eng.Count == 0 || !eng.All(z.Krane.ContainsKey)) return true;
-        foreach (int anderer in eng) if (anderer < k.Id && TraegtSchild(z, z.Krane[anderer])) return false;
-        return true;
-    }
+    private string Fehlt(Zustand z, int id) => z.Finde(id) is null or Knoten ? "" : string.Join("\n", Regeln.Maengel(_karte, z, id));
 
     /// <param name="boden">Der Bereich, in dem sich der Boden geändert hat. Was dort liegt, bekommt neue Höhen.</param>
     public void Zeige(Zustand davor, Zustand danach, Rahmen boden)
@@ -108,7 +94,7 @@ public partial class Werkbild : Node3D
         Vorschau(null);
         var neu = Betroffen(davor, danach, boden);
         foreach (int id in neu) Ersetze(danach, id);
-        // Was einem Bauwerk fehlt, kann sich ändern, ohne dass es selbst angefasst wird: Eine Straße schließt an, ein Lager rückt in den Wendekreis
+        // Was einem Bauwerk fehlt, kann sich ändern, ohne dass es selbst angefasst wird: Eine Straße schließt an, ein Lager bekommt seine Terminalfläche
         foreach (var w in danach.Alle())
             if (w is not Knoten && !neu.Contains(w.Id) && Fehlt(danach, w.Id) != _fehlt.GetValueOrDefault(w.Id, "")) Ersetze(danach, w.Id);
     }
@@ -253,14 +239,6 @@ public partial class Werkbild : Node3D
         schrift.Basis = new Basis(Vector3.Up, Mathf.Atan2(-oben.X, oben.Y)) * new Basis(Vector3.Right, -Mathf.Pi / 2);
         return schrift;
     }
-
-    /// <summary>Ein Hinweis, der über dem Bauwerk schwebt und immer zum Betrachter zeigt.</summary>
-    private static Label3D Schild(string text, Vector3 ort) => new()
-    {
-        Text = "!  " + text, FontSize = 30, PixelSize = 0.00052f, FixedSize = true, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true,
-        Modulate = new Color(1, 0.86f, 0.35f), OutlineModulate = new Color(0.08f, 0.06f, 0.02f, 0.95f), OutlineSize = 10, Position = ort, Width = 620,
-        AutowrapMode = TextServer.AutowrapMode.WordSmart, RenderPriority = 5,
-    };
 
     // ------------------------------------------------------------------ Straßen
 
@@ -510,12 +488,6 @@ public partial class Werkbild : Node3D
             }
         }
         var bild = Knoten3D((belag, Asphalt.Value), (farbe, Farbe.Value));
-        if (schrift)
-        {
-            // Was der Straße fehlt, steht an ihr
-            var fehlt = Regeln.Maengel(_karte, z, s.Id);
-            if (fehlt.Count > 0) bild.AddChild(Schild(string.Join("\n", fehlt), Auf(boden, verlauf[verlauf.Count / 2].Ort) + Vector3.Up * 7));
-        }
         return bild;
     }
 
@@ -620,8 +592,6 @@ public partial class Werkbild : Node3D
                 float hoch = Mathf.Min(0.9f, (poller > 1 ? feld - 1_200 : a.Laenge) / 1000f / (text.Length * 0.62f));
                 bild.AddChild(Bodenschrift(text, Eben(mitte, oben), land, hoch, new Color(0.10f, 0.10f, 0.10f)));
             }
-            var fehlt = Regeln.Maengel(_karte, z, kai.Id);
-            if (fehlt.Count > 0) bild.AddChild(Schild(string.Join("\n", fehlt), Eben(linie[linie.Count / 2], oben + 9)));
         }
         return bild;
     }
@@ -918,7 +888,6 @@ public partial class Werkbild : Node3D
                         for (int k = 0; k < mal; k++) bild.AddChild(Bodenschrift(zweck, O(L * (k + 0.5f) / mal, v), lesbar, gross, hell));
             }
             var fehlt = Regeln.Maengel(_karte, z, r.Id);
-            if (fehlt.Count > 0) bild.AddChild(Schild(string.Join("\n", fehlt), O(L / 2, T / 2, 10)));
         }
         return bild;
     }
@@ -951,12 +920,6 @@ public partial class Werkbild : Node3D
         foreach (var (ort, richtung, hoehe) in teile.Schrift)
             bild.AddChild(Bodenschrift(Stellflaeche.Kurz(f.Zweck), Auf(grund, F(ort)), Links(new Vector2(richtung.X, richtung.Y).Normalized()), hoehe / 1000f, hell));
         var fehlt = Regeln.Maengel(_karte, z, f.Id);
-        if (fehlt.Count > 0 && teile.Umriss.Length > 0)
-        {
-            Vector2 mitte = Vector2.Zero;
-            foreach (var p in teile.Umriss) mitte += F(p);
-            bild.AddChild(Schild(string.Join("\n", fehlt), Auf(grund, mitte / teile.Umriss.Length, 8)));
-        }
         return bild;
     }
 
@@ -1031,16 +994,6 @@ public partial class Werkbild : Node3D
         if (schrift)
         {
             bild.AddChild(Bodenschrift(z.Name(k.Id), Eben(mitte + land * (Kran.Tiefe / 2000f + 1.4f), oben), land, 1.1f, new Color(0.10f, 0.10f, 0.10f)));
-            var fehlt = Regeln.Maengel(_karte, z, k.Id);
-            if (fehlt.Count > 0 && TraegtSchild(z, k))
-            {
-                string text = string.Join("\n", fehlt);
-                // Stehen nur Krane einander im Weg, nennt das eine Schild alle beim Namen: So ist klar, dass es für jeden von ihnen gilt
-                var eng = Inhalt.ImWendekreis(z, k);
-                if (fehlt.Count == 1 && eng.Count > 0 && eng.All(z.Krane.ContainsKey))
-                    text = $"{z.Name(k.Id)} und {string.Join(" und ", eng.Select(z.Name))} stehen einander im Wendekreis und können sich nicht frei drehen. Rück einen weg: Um jede Mitte müssen {Kran.Wenderadius(k.Art) / 1000} m frei bleiben.";
-                bild.AddChild(Schild(text, m + Vector3.Up * 46));
-            }
         }
         return bild;
     }

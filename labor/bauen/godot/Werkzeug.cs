@@ -1098,19 +1098,30 @@ public partial class Werkzeug : Node3D
                         if (!_plan.Anschluesse.Any(p => p.Bis(ende) < 3_000)) Ring(N("punkt"), ende, 1.9f * Mathf.Max(1, mass), 1.45f * Mathf.Max(1, mass));
                 // Der Winkel gehört zur ersten Zeile, der Hinweis, was fehlt, steht darunter
                 var zeilen = _plan.Hinweis.Split('\n', 2);
-                Zeigertext = zeilen[0] + (zeilen.Length > 1 ? "\n" + zeilen[1] : "");
+                // Am Zeiger steht nur das Nötigste: der erste Satz dessen, was fehlt. Der ganze Satz steht nach dem Bau am Symbol
+                string fehlt = zeilen.Length > 1 ? KurzerHinweis(zeilen[1]) : "";
+                Zeigertext = zeilen[0] + (fehlt.Length > 0 ? "\n" + fehlt : "");
                 if (_plan.Befehl.Art == BefehlArt.StrasseBauen)
                 {
                     // Länge und Winkel stehen am Boden. Am Zeiger steht nur, woran es eingerastet ist und was fehlt
                     Kreuzungswinkel(_plan, mass);
                     string wort = _fangJetzt?.Wort ?? "";
-                    Zeigertext = wort + (zeilen.Length > 1 ? (wort.Length > 0 ? "\n" : "") + zeilen[1] : "");
+                    Zeigertext = wort + (fehlt.Length > 0 ? (wort.Length > 0 ? "\n" : "") + fehlt : "");
                 }
                 if (_plan.Befehl.Art == BefehlArt.EinfahrtSetzen) Zeigertext = "Einfahrt setzen · dann " + zeilen[0];
                 if (_plan.Befehl.Art == BefehlArt.EinfahrtEntfernen) Zeigertext = "Einfahrt wegnehmen · dann " + zeilen[0];
                 // Der Wendekreis des Krans, den dieser Klick setzt oder versetzt
                 foreach (int id in _plan.Neu.Concat(_plan.Geaendert))
-                    if (danach.Finde(id) is Kran neuerKran) Kranringe(danach, neuerKran, mass);
+                    if (danach.Finde(id) is Kran neuerKran)
+                    {
+                        var drin = Kranringe(danach, neuerKran, mass);
+                        foreach (var anderer in danach.Krane.Values) if (anderer.Id != id) Kranringe(danach, anderer, mass, true);
+                        if (drin.Count > 0)
+                        {
+                            ZeigertextGelb = true;
+                            Zeigertext += $"\n!  {danach.Name(drin[0])}{(drin.Count > 1 ? $" und {drin.Count - 1} weitere" : "")} im Drehkreis";
+                        }
+                    }
             }
             if (!_plan.Geht)
             {
@@ -1203,25 +1214,22 @@ public partial class Werkzeug : Node3D
     }
 
     /// <summary>
-    /// Der Wendekreis eines Krans: grün, solange nichts darin steht, gelb, sobald er etwas überschneidet. Was hineinragt, ist gelb umrandet.
-    /// Die dünne Linie außen ist die Reichweite. Rot wird hier nichts: Rot ist nur der Platz, der wirklich belegt ist.
+    /// Der Drehkreis eines Krans: der ganze Platz, den der Ausleger beim Schwenken überstreicht. Grün, solange kein anderer Kran darin steht, sonst gelb.
+    /// Gelb ist ein Hinweis, gebaut wird trotzdem. Rot wird hier nichts: Rot ist nur der Standplatz, wenn dort schon ein Kran steht.
     /// </summary>
-    private void Kranringe(Zustand z, Kran kran, float mass)
+    /// <param name="duenn">Für die übrigen Krane, solange einer gesetzt oder versetzt wird.</param>
+    private List<int> Kranringe(Zustand z, Kran kran, float mass, bool duenn = false)
     {
-        if (!z.Kais.TryGetValue(kran.Kai, out var kai) || kran.Abschnitt < 0 || kran.Abschnitt >= kai.Punkte.Length - 1) return;
+        if (!z.Kais.TryGetValue(kran.Kai, out var kai) || kran.Abschnitt < 0 || kran.Abschnitt >= kai.Punkte.Length - 1) return [];
         P mitte = Inhalt.Kranmitte(Inhalt.Abschnitte(kai)[kran.Abschnitt], kran.Stelle);
-        var drin = Inhalt.ImWendekreis(z, kran);
-        float wende = Kran.Wenderadius(kran.Art) / 1000f, weit = Kran.Reichweite(kran.Art) / 1000f, dick = 0.3f * Mathf.Max(1, mass);
-        Vector3 ort = Lage.V(mitte, Lage.Kai);
-        Werkbild.Scheibe(N(drin.Count == 0 ? "frei" : "eng"), ort, wende + dick / 2, Colors.White, wende - dick / 2, 72);
-        Werkbild.Scheibe(N("reich"), ort, weit + dick * 0.2f, Colors.White, weit - dick * 0.2f, 144);
+        var drin = Inhalt.ImDrehkreis(z, kran);
+        float weit = Kran.Drehkreis(kran.Art) / 1000f, dick = (duenn ? 0.14f : 0.34f) * Mathf.Max(1, mass);
+        Werkbild.Scheibe(N(duenn ? "blass" : drin.Count == 0 ? "frei" : "eng"), Lage.V(mitte, Lage.Kai), weit + dick / 2, Colors.White, weit - dick / 2, 160);
+        if (duenn) return drin;
+        // Der Kran, der im Kreis steht, ist gelb umrandet
         foreach (int id in drin)
-        {
-            if (z.Finde(id) is Kran anderer && z.Kais.TryGetValue(anderer.Kai, out var k2) && anderer.Abschnitt < k2.Punkte.Length - 1)
-                Werkbild.Scheibe(N("eng"), Lage.V(Inhalt.Kranmitte(Inhalt.Abschnitte(k2)[anderer.Abschnitt], anderer.Stelle), Lage.Kai),
-                    Kran.Wenderadius(anderer.Art) / 1000f + dick / 2, Colors.White, Kran.Wenderadius(anderer.Art) / 1000f - dick / 2, 72);
-            else if (z.Finde(id) is { } werk) _haupt.Werke.Umrandung(N("eng"), z, werk, dick);
-        }
+            if (z.Finde(id) is { } werk) _haupt.Werke.Umrandung(N("eng"), z, werk, dick);
+        return drin;
     }
 
     /// <summary>Die Stelle, an der es klemmt: ein roter Ring mit Kreuz.</summary>
@@ -1237,6 +1245,17 @@ public partial class Werkzeug : Node3D
             netz.Viereck(m - l - q, m - l + q, m + l + q, m + l - q, Colors.White, Vector3.Up);
         }
     }
+
+    /// <summary>Aus „Wird gebaut, aber: Kein Anschluss an eine andere Straße. Zieh eine Straße bis auf diese.“ wird „!  Kein Anschluss an eine andere Straße“.</summary>
+    private static string KurzerHinweis(string zeile)
+    {
+        string t = zeile.StartsWith("Wird gebaut, aber: ") ? zeile["Wird gebaut, aber: ".Length..] : zeile;
+        int ende = t.IndexOfAny(['.', ':']);
+        return "!  " + (ende > 0 ? t[..ende] : t);
+    }
+
+    /// <summary>Der Spieler zieht gerade etwas. Dann zeigt der Bildschirm nur, was zu diesem Zug gehört.</summary>
+    public bool Zieht => _punkte.Count > 0 || _traegt != 0;
 
     // ------------------------------------------------------------------ Klick
 

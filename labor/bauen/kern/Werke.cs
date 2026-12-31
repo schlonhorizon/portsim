@@ -161,8 +161,8 @@ public sealed record Stellflaeche(int Id, Stellart Art, Parkzweck Zweck, int Num
 public sealed record Kran(int Id, Kranart Art, int Nummer, int Kai, int Abschnitt, int Stelle) : IWerk
 {
     public const int Breite = 10_000, Tiefe = 12_000, VonDerKante = 2_000;
-    /// <summary>Der Kreis, den der drehende Oberwagen mit dem Gegengewicht überstreicht. Geschätzt, ein belegtes Maß fehlt (R02, 4).</summary>
-    public static int Wenderadius(Kranart art) => 9_000;
+    /// <summary>Der Kreis, den der Kran zum freien Drehen braucht: so weit reicht sein Ausleger (docs/BAUEN.md, Abschnitt 10).</summary>
+    public static int Drehkreis(Kranart art) => Reichweite(art);
     /// <summary>So weit reicht der Ausleger ab der Drehachse. Mobilkran 54 m (R18, F10), Greiferkran 40 m (R23, B22: 20 bis 50 m).</summary>
     public static int Reichweite(Kranart art) => art == Kranart.Mobilkran ? 54_000 : 40_000;
     public static string Name(Kranart art) => art == Kranart.Mobilkran ? "Mobilkran" : "Greiferkran";
