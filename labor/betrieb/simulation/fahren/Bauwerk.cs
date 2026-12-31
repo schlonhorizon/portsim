@@ -249,7 +249,7 @@ public sealed class Bauwerk
             b.Innen.Add(new(n, raus2));
         }
         if (greifer) return b;
-        for (int i = -1; i <= 1; i++) b.Gerade(b.Platz(Platzart.Boden, i * 6500, Kranmass.Boden, -Zahl.Viertel, NurPortal), i * 6500, Kranmass.Boden, -Zahl.Viertel, 11_500);
+        for (int i = -1; i <= 1; i++) b.Gerade(b.Platz(Platzart.Boden, i * 6500, Kranmass.Boden, -Zahl.Viertel, NurPortal), i * 6500, Kranmass.Boden, -Zahl.Viertel, 14_000);
         b.Umrisse.Add(b.Kasten(-9500, 29_000, 9500, Kranmass.Boden + 6000, "Übergabe"));
         return b;
     }

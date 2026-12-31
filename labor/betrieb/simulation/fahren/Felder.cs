@@ -15,6 +15,8 @@ public sealed class Felder
     private const long Immer = long.MaxValue / 4;
     /// <summary>So lange vorher und nachher bleibt eine Zelle für andere gesperrt. Daraus wird der Abstand zum Vordermann.</summary>
     private const int Vorher = 700, Nachher = 1200;
+    /// <summary>So viele Meter weit zählt das, was ein Portalhubwagen holt oder bringt, nicht als Hindernis. Die ersten 14 davon fährt er gerade, danach ist er daran vorbei.</summary>
+    private const int Gerade = 20;
     private const int Faecher = 16, Stufen = Tempo.Hoechste + 1, Nie = int.MaxValue;
 
     // Eintragungen je Zelle als Kette
@@ -121,6 +123,23 @@ public sealed class Felder
         return -1;
     }
 
+    /// <summary>Zum Nachsehen: Wer ist auf dem Weg dorthin auf unbestimmte Zeit eingetragen?</summary>
+    public string Dauerhaft(Fahrzeug f, int ziel)
+    {
+        var s = new SortedSet<string>();
+        for (int v = 0; v < Netz.Varianten; v++)
+        {
+            if (Welt.Netz.Hole(f.Ort, ziel, v) is not { } r) continue;
+            var w = Welt.Voll(f.Art, f.Ort, ziel, r);
+            int unten = Welt.Flaeche.Platz(f.Ort).Partner;
+            foreach (var t in r.Strecken) s.Add($"V{v} [{t.Laenge} mm Stufe {t.Regel.Stufe}{(t.Rueckwaerts ? " rückwärts" : "")} {t.Von.X}/{t.Von.Y}/{t.Von.Richtung} > {t.Nach.X}/{t.Nach.Y}/{t.Nach.Richtung}{(unten >= 0 && t.Beruehrt.Hat(unten) ? " über Partner" : "")} {t.Stuecke.Length} Stücke]");
+            for (int i = 0; i < w.Zellen.Length; i++)
+                for (int k = _kopf[w.Zellen[i]]; k >= 0; k = _weiter[k])
+                    if (_wer[k] != f.Nummer && _bis[k] >= Immer) s.Add($"V{v} {(_wer[k] < 0 ? "Bauwerk " + (-1 - _wer[k]) : Welt.Nummer(_wer[k])?.Name ?? "Nr " + _wer[k])} ab Schritt {w.Rein[i] / 10 * 10} bis {w.Raus[i]}/{w.Schritte}");
+        }
+        return string.Join(", ", s);
+    }
+
     /// <summary>Ein stehendes Fahrzeug wird von der Fläche genommen.</summary>
     public void Verschwinde(Fahrzeug f) { foreach (int z in Welt.Ruhe(f.Art, f.Ort)) Streiche(z, f.Nummer); }
 
@@ -180,7 +199,7 @@ public sealed class Felder
             // Verabredungen weit in der Zukunft halten nur alle anderen auf. Lieber später noch einmal fragen.
             int spaetestens = (int)Math.Min(ankunft, w.Freifahrt + 60_000 + Math.Min(240_000, (Welt.Takt - f.WartetSeit) * Hafen.TaktMs / 4));
             int an = Plane(f, w, ziel.Art == Platzart.Ausfahrt, spaetestens);
-            if (an >= spaetestens) { f.Grund = new(Grundart.SpaeterFrei, ziel.Nummer); continue; }
+            if (an >= spaetestens) { f.Grund = new(Grundart.SpaeterFrei, -1, ziel.Nummer); continue; }
             (ankunft, bester) = (an, w);
             Merke(f, w);
         }
@@ -230,9 +249,13 @@ public sealed class Felder
         for (int i = 0; i < w.Zellen.Length; i++)
             for (int k = _kopf[w.Zellen[i]]; k >= 0; k = _weiter[k])
             {
-                if (_wer[k] == f.Nummer || _bis[k] <= jetzt || _wer[k] >= 0 && (_wer[k] == f.Ueber || _wer[k] == f.UeberVon)) continue;
+                if (_wer[k] == f.Nummer || _bis[k] <= jetzt) continue;
                 int von = (int)Math.Max(0, _von[k] - jetzt), bis = _bis[k] >= Immer ? Nie : (int)(_bis[k] - jetzt);
-                for (int s = w.Rein[i]; s <= w.Raus[i]; s++) Sperre(s, von, bis);
+                int ab = w.Rein[i], letzter = w.Raus[i];
+                // Darüber hinweg nur auf den geraden Metern am Anfang und am Ende
+                if (_wer[k] >= 0 && _wer[k] == f.UeberVon) ab = Math.Max(ab, Gerade);
+                if (_wer[k] >= 0 && _wer[k] == f.Ueber) letzter = Math.Min(letzter, n - 1 - Gerade);
+                for (int s = ab; s <= letzter; s++) Sperre(s, von, bis);
             }
 
         // 2. Lücken je Schritt

@@ -40,7 +40,7 @@ public sealed partial class Hafen
     {
         Span<int> da = stackalloc int[Inhalt.Waren.Length];
         long summe = 0;
-        for (int w = 0; w < da.Length; w++) if (Stueck(w) == stueck) summe += da[w] = Math.Max(0, Verfuegbar(w) - Bestellt(w)) / (stueck ? 1 : 1000);
+        for (int w = 0; w < da.Length; w++) if (Stueck(w) == stueck) summe += da[w] = (Math.Max(0, Verfuegbar(w) - Bestellt(w)) + (stueck ? 0 : 999)) / (stueck ? 1 : 1000);
         if (summe == 0) return;
         int los = _zufall.Unter((int)Math.Min(int.MaxValue, summe));
         for (int w = 0; w < da.Length; w++)
@@ -98,7 +98,7 @@ public sealed partial class Hafen
         int beste = int.MaxValue;
         foreach (var a in Anlagen)
         {
-            if (!a.Steht || !Hat(a, ware, out var d)) continue;
+            if (!a.Steht || !Hat(a, ware, out var d) || Anzahl(GeraetVon(a)) == 0) continue;
             int plaetze = 0;
             foreach (var p in a.Plaetze) if (p.Art is Platzart.Lager or Platzart.Uebergabe or Platzart.Laden && p.Nimmt(art)) plaetze++;
             int grenze = a is Lager { Portal: false } ? Math.Max(1, plaetze * 2 / 3) : plaetze, dort = Dorthin(a.Nr);

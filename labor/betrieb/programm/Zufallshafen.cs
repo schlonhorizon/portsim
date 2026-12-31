@@ -1,0 +1,249 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Portsim.Betrieb.Programm;
+
+/// <summary>Ein ausgeloster Hafen: 16 Stunden Betrieb mit Schiffen, Umbauten und Launen des Spielers, danach muss er leer laufen.</summary>
+internal sealed class Zufallshafen
+{
+    public const int Stunden = 16, HoechstensLeeren = 60;
+    private readonly Zufall _z;
+    private readonly long _nr;
+    private readonly Inhalt _inhalt;
+    public Spiel Spiel = null!;
+    public Pruefer Pruefer = null!;
+    public int Versuche, Befehle, Abgelehnt, Umbauten, Zugebaut;
+    public string Problem = "";
+
+    public Zufallshafen(long nr, Inhalt inhalt) => (_nr, _inhalt, _z) = (nr, inhalt, new Zufall(nr * 7919 + 13));
+
+    /// <summary>Lost Grundrisse aus, bis einer steht, in dem alles erreichbar ist.</summary>
+    public void Baue(ILaeufer laeufer, IHintergrund hintergrund)
+    {
+        for (Versuche = 1; ; Versuche++)
+        {
+            if (Grundriss() is not { } start) continue;
+            Spiel = new Spiel(start, _inhalt, laeufer, hintergrund);
+            if (Unverbunden(Spiel.Hafen) == null) break;
+        }
+        Pruefer = new Pruefer(Spiel.Hafen);
+    }
+
+    private Start? Grundriss()
+    {
+        int b = _z.Zwischen(28, 42) * 10_000, t = _z.Zwischen(20, 28) * 10_000;
+        var teile = new List<Bauteil>();
+        int tor = _z.Zwischen(30, b / 1000 - 30) * 1000;
+        int[] tore = _z.Unter(4) == 0 && tor < b - 100_000 ? [tor, tor + 70_000] : [tor];
+        foreach (int x in tore) teile.Add(new Bauteil(teile.Count + 1, Teilart.Zufahrt, "Tor " + (teile.Count + 1), x, t, 3 * Zahl.Viertel, Muster.Zufahrtbreite, Muster.Zufahrtbreite, 0));
+        int krane = b >= 320_000 ? _z.Zwischen(1, 2) : 1, ab = _z.Zwischen(50, 70) * 1000;
+        bool container = false, kies = false;
+        for (int i = 0; i < krane; i++)
+        {
+            bool g = _z.Unter(2) == 0;
+            (container, kies) = (container || !g, kies || g);
+            teile.Add(new Bauteil(teile.Count + 1, g ? Teilart.Greiferkran : Teilart.Containerkran, "Kran " + (i + 1), ab + i * _z.Zwischen(115, 140) * 1000, 0, 0, 14_000, 14_000, 54_000));
+        }
+        bool Setze(Teilart art, string name, int laenge, int tiefe, int wert)
+        {
+            for (int v = 0; v < 60; v++)
+                if (Platz(b, t, teile, art, laenge, tiefe) is var (x, y, w)) { teile.Add(new Bauteil(teile.Count + 1, art, name, x, y, w, laenge, tiefe, wert)); return true; }
+            return false;
+        }
+        bool portal = false, stapler = false;
+        if (container)
+        {
+            int n = _z.Zwischen(1, 2);
+            for (int i = 0; i < n; i++)
+            {
+                bool p = _z.Unter(2) == 0;
+                (portal, stapler) = (portal || p, stapler || !p);
+                if (!Setze(p ? Teilart.PortalLager : Teilart.StaplerLager, "Lager " + (i + 1), _z.Zwischen(56, 100) * 1000, p ? _z.Zwischen(50, 70) * 1000 : _z.Zwischen(40, 46) * 1000, _z.Unter(2)) && i == 0) return null;
+            }
+        }
+        if (kies)
+        {
+            int n = _z.Zwischen(1, 2);
+            for (int i = 0; i < n; i++) if (!Setze(Teilart.Halde, "Halde " + (i + 1), _z.Zwischen(42, 80) * 1000, _z.Zwischen(40, 50) * 1000, 0) && i == 0) return null;
+        }
+        foreach (var (art, noetig, anzahl) in new[] { (Fahrzeugart.Zug, stapler, 6), (Fahrzeugart.Stapler, stapler, 3), (Fahrzeugart.Portal, portal, 5), (Fahrzeugart.Radlader, kies, 2), (Fahrzeugart.Mulde, kies, 4) })
+        {
+            if (!noetig) continue;
+            var (l, tt) = Muster.Parkumriss(art, anzahl);
+            if (!Setze(Teilart.Parkplatz, "Plätze " + Fahrzeugart.Alle[art].Name, l, tt, art)) return null;
+        }
+        if (_z.Unter(2) == 0) { var (l, tt) = Muster.Parkumriss(Fahrzeugart.Lkw, 4); Setze(Teilart.Parkplatz, "Warteplätze", l, tt, Fahrzeugart.Lkw); }
+        return new Start("Zufall " + _nr, b, t, tore, [.. teile], _nr);
+    }
+
+    /// <summary>Sucht eine freie Stelle mit Abstand zu allem anderen.</summary>
+    private (int X, int Y, int W)? Platz(int b, int t, IEnumerable<Bauteil> andere, Teilart art, int laenge, int tiefe)
+    {
+        int w = _z.Unter(10) switch { < 4 => 0, < 7 => Zahl.Halb, 7 => Zahl.Viertel, 8 => 3 * Zahl.Viertel, _ => _z.Unter(Zahl.Voll) };
+        int x = _z.Zwischen(20, b / 1000 - 20) * 1000, y = _z.Zwischen(50, t / 1000 - 20) * 1000;
+        var r = new Rechteck(x, y, w, laenge / 2, tiefe / 2, "");
+        var (hx, hy) = r.Halb();
+        if (x - hx < 14_000 || y - hy < 34_000 || x + hx > b - 14_000 || y + hy > t - 16_000) return null;
+        foreach (var a in andere) foreach (var q in Muster.Stelle(a, 0, new Nummern().Platz).Umrisse) if (r.Trifft(q, 17_000)) return null;
+        return (x, y, w);
+    }
+
+    /// <summary>Was nicht erreichbar ist. Null heißt: Jede Kette ist geschlossen.</summary>
+    public static string? Unverbunden(Hafen h)
+    {
+        bool Geht(IEnumerable<Halteplatz> von, IEnumerable<Halteplatz> nach, int art) => von.Any(x => x.Nimmt(art) && nach.Any(y => y.Nimmt(art) && h.Netz.Hole(x.Nummer, y.Nummer, 0) != null));
+        IEnumerable<Halteplatz> Von(Func<Halteplatz, bool> f) => h.Anlagen.Where(a => a.Steht).SelectMany(a => a.Plaetze).Where(f);
+        foreach (var a in h.Anlagen)
+        {
+            if (!a.Steht) continue;
+            int kunde = a is Halde ? Fahrzeugart.Kipper : Fahrzeugart.Lkw;
+            if (a is Lager or Halde)
+            {
+                var stellen = a.Plaetze.Where(p => p.Art is Platzart.Lager or Platzart.Uebergabe or Platzart.Laden).ToList();
+                foreach (var p in stellen.Where(p => p.Nimmt(kunde)))
+                    if (!Geht(Von(q => q.Art == Platzart.Einfahrt), [p], kunde) || !Geht([p], Von(q => q.Art == Platzart.Ausfahrt), kunde)) return $"{a.Name}: Lkw kommt nicht zu Platz {p.Nummer}";
+            }
+            foreach (var p in a.Plaetze)
+            {
+                if (p.Art is not (Platzart.Lager or Platzart.Uebergabe or Platzart.Laden)) continue;
+                int g = p.Art == Platzart.Lager ? Fahrzeugart.Stapler : p.Art == Platzart.Laden ? Fahrzeugart.Radlader : Fahrzeugart.Portal;
+                var heime = Von(q => q.Art == Platzart.Heim && q.Nimmt(g)).ToList();
+                if (heime.Count > 0 && !heime.Any(x => h.Machbar(p, x.Nummer))) return $"{a.Name}: {Fahrzeugart.Alle[g].Name} kann Platz {p.Nummer} {p.Art} nicht bedienen";
+            }
+            foreach (var p in a.Plaetze)
+            {
+                if (p.Art is not (Platzart.Stapler or Platzart.Feld or Platzart.Ueber or Platzart.Schaufel or Platzart.Kippen or Platzart.Boden or Platzart.Abkippen or Platzart.Kran or Platzart.Lager)) continue;
+                for (int art = 0; art < Fahrzeugart.Anzahl; art++)
+                {
+                    if (!p.Nimmt(art) || Fahrzeugart.Alle[art].Kunde && p.Art != Platzart.Kran) continue;
+                    var heim = Fahrzeugart.Alle[art].Kunde ? Von(q => q.Art == Platzart.Einfahrt) : Von(q => q.Art is Platzart.Heim or Platzart.Stellplatz && q.Nimmt(art));
+                    var weg = Fahrzeugart.Alle[art].Kunde ? Von(q => q.Art == Platzart.Ausfahrt) : heim;
+                    if (!heim.Any()) continue;
+                    bool geraet = art is Fahrzeugart.Stapler or Fahrzeugart.Portal or Fahrzeugart.Radlader;
+                    if (geraet ? !heim.Any(x => x.Nimmt(art) && Geht([x], [p], art) && Geht([p], [x], art)) : !Geht(heim, [p], art) || !Geht([p], weg, art)) return $"{a.Name}: {Fahrzeugart.Alle[art].Name} kommt nicht zu Platz {p.Nummer} {p.Art}";
+                }
+            }
+        }
+        return null;
+    }
+
+    private int Tue(Befehlsart art, string text, params int[] zahlen)
+    {
+        Befehle++;
+        var a = Spiel.Tue(art, text, zahlen);
+        if (!a.Ja) Abgelehnt++;
+        else if (art is Befehlsart.Bauen or Befehlsart.Ersetzen or Befehlsart.Abreissen) Umbauten++;
+        return a.Ja ? a.Nr : -1;
+    }
+    private void Tue(Befehlsart art, params int[] zahlen) => Tue(art, "", zahlen);
+
+    private Hafen H => Spiel.Hafen;
+    private void Kaufe()
+    {
+        foreach (var b in H.Bedarfe())
+        {
+            int fehlt = Math.Min(b.Plaetze, b.Soll - b.Da);
+            if (fehlt > 0) Tue(Befehlsart.Kaufen, b.Art, fehlt);
+        }
+        if (H.Anlagen.Count(a => a is Halde) > 1 && H.Anzahl(Fahrzeugart.Mulde) == 0) Tue(Befehlsart.Kaufen, Fahrzeugart.Mulde, 2);
+    }
+
+    private Anlage? Eine(Func<Anlage, bool> f) { var l = H.Anlagen.Where(f).ToList(); return l.Count == 0 ? null : l[_z.Unter(l.Count)]; }
+
+    private int _neubau = -1;
+    private long _geprueft;
+
+    private void Laune()
+    {
+        // Hat der letzte Neubau jemandem den Weg zugebaut, muss er wieder weg
+        if (_geprueft != H.Zaehler.Umbauten && H.Baustelle == null)
+        {
+            _geprueft = H.Zaehler.Umbauten;
+            if (H.Anlage(_neubau) is { Phase: Anlagenphase.Steht } neu && Unverbunden(H) != null) { Tue(Befehlsart.Abreissen, neu.Nr); Zugebaut++; }
+        }
+        int was = _z.Unter(100);
+        switch (was)
+        {
+            case < 22:
+                if (Eine(a => a is Kran) is Kran k) Tue(Befehlsart.SchiffRufen, k.Greifer ? 2 + _z.Unter(2) : _z.Unter(5) == 0 && Strom > 0 ? 1 : 0, k.Greifer ? _z.Zwischen(20, 90) * 10_000 + _z.Unter(5000) : _z.Zwischen(8, 40), _z.Unter(2) == 0 ? k.Nr : -1);
+                break;
+            case < 28: Tue(Befehlsart.LkwRufen, _z.Unter(4), _z.Zwischen(1, 4)); break;
+            case < 38:
+                if (Eine(a => a is Kran) is { } kr) Tue(Befehlsart.Linie, kr.Nr, _z.Unter(3) == 0 ? -1 : Eine(a => a is Lager or Halde)?.Nr ?? -1, _z.Unter(3));
+                break;
+            case < 43: if (Eine(a => a is Lager or Halde) is { } an) Tue(Befehlsart.Annahme, an.Nr, _z.Unter(2)); break;
+            case < 49: if (Eine(a => a is Lager or Halde) is { } ra) Tue(Befehlsart.Raeumen, ra.Nr, _z.Unter(3) == 0 ? 0 : 1); break;
+            case < 57:
+                if (Eine(a => a is Lager) is Lager e)
+                {
+                    int art = e.Portal ? Fahrzeugart.Stapler : Fahrzeugart.Portal;
+                    if (!H.Anlagen.Any(a => a.Teil.Art == Teilart.Parkplatz && a.Teil.Wert == art)) { Neubau(Teilart.Parkplatz, art); if (art == Fahrzeugart.Stapler && !H.Anlagen.Any(a => a.Teil.Art == Teilart.Parkplatz && a.Teil.Wert == Fahrzeugart.Zug)) Neubau(Teilart.Parkplatz, Fahrzeugart.Zug); }
+                    else Tue(Befehlsart.Ersetzen, e.Nr, (int)(e.Portal ? Teilart.StaplerLager : Teilart.PortalLager));
+                }
+                break;
+            case < 65:
+                // Nie das Letzte seiner Art, sonst hat der Hafen kein Ziel mehr
+                if (Eine(a => a is Lager && H.Anlagen.Count(b => b is Lager) > 1 && (a.Teil.Wert == 0 || Strom > 1) || a is Halde && H.Anlagen.Count(b => b is Halde) > 1 || a.Teil.Art == Teilart.Gebaeude || a.Teil.Art == Teilart.Parkplatz && H.Anlagen.Count(b => b.Teil.Art == Teilart.Parkplatz && b.Teil.Wert == a.Teil.Wert) > 1) is { } ab) Tue(Befehlsart.Abreissen, ab.Nr);
+                break;
+            case < 76: Neubau(_z.Unter(5) switch { 0 => Teilart.StaplerLager, 1 => Teilart.PortalLager, 2 => Teilart.Halde, 3 => Teilart.Parkplatz, _ => Teilart.Gebaeude }, _z.Unter(6)); break;
+            case < 84: Kaufe(); break;
+            case < 89: Tue(Befehlsart.Verkaufen, _z.Unter(6), 1); break;
+            case < 94: if (Eine(a => a is Lager or Halde) is { } fu) Tue(Befehlsart.Fuellen, fu.Nr, fu is Halde ? 2 + _z.Unter(2) : _z.Unter(2), fu is Halde ? _z.Zwischen(1, 60) * 10_000 : _z.Zwischen(1, 60)); break;
+            case < 96: if (Eine(a => a is Lager or Halde) is { } le) Tue(Befehlsart.Leeren, le.Nr); break;
+            case < 98: Tue(Befehlsart.Regler, (int)(_z.Unter(2) == 0 ? Wert.VorrangLkwKunde : Wert.VorrangReichweite), _z.Unter(2)); break;
+            default: Tue(Befehlsart.Tageszeit, _z.Unter(1440)); break;
+        }
+    }
+
+    private int Strom => H.Anlagen.Count(a => a is Lager && a.Teil.Wert == 1);
+    private bool Parkt(int art) => H.Anlagen.Any(a => a.Teil.Art == Teilart.Parkplatz && a.Teil.Wert == art);
+
+    private void Neubau(Teilart art, int wert)
+    {
+        // Ohne Stellplatz lässt sich das Gerät für das neue Lager nicht kaufen
+        foreach (int noetig in art switch { Teilart.StaplerLager => [Fahrzeugart.Stapler, Fahrzeugart.Zug], Teilart.PortalLager => [Fahrzeugart.Portal], Teilart.Halde => [Fahrzeugart.Radlader], _ => (int[])[] })
+            if (!Parkt(noetig)) { Neubau(Teilart.Parkplatz, noetig); return; }
+        if (art == Teilart.Parkplatz && wert == Fahrzeugart.Lkw + 5) return;
+        var (l, t) = art switch
+        {
+            Teilart.StaplerLager => (_z.Zwischen(56, 80) * 1000, 42_000), Teilart.PortalLager => (_z.Zwischen(50, 80) * 1000, 54_000), Teilart.Halde => (_z.Zwischen(42, 60) * 1000, 41_000),
+            Teilart.Parkplatz => Muster.Parkumriss(wert, wert == Fahrzeugart.Stapler ? 3 : 4), _ => (_z.Zwischen(8, 30) * 1000, _z.Zwischen(8, 20) * 1000),
+        };
+        for (int v = 0; v < 40; v++)
+            if (Platz(H.Gelaende.Breite, H.Gelaende.Hoehe, H.Anlagen.Select(a => a.Teil), art, l, t) is var (x, y, w)) { _neubau = Tue(Befehlsart.Bauen, art + " " + H.Takt, (int)art, x, y, w, l, t, art == Teilart.Parkplatz ? wert : 0); return; }
+    }
+
+    public void Laufe()
+    {
+        Kaufe();
+        long naechste = 60;
+        for (int i = 0; i < Stunden * Hafen.TakteJeStunde; i++)
+        {
+            if (H.Takt == naechste) { Laune(); naechste = H.Takt + _z.Zwischen(300, 2400); }
+            H.Schritt();
+            Pruefer.Takt();
+        }
+        // Der Spieler räumt auf: alles wieder erlauben, fehlende Geräte kaufen. Danach muss alles hinaus.
+        long ende = H.Takt + (long)HoechstensLeeren * Hafen.TakteJeStunde;
+        for (int runde = 0; H.Takt < ende; runde++)
+        {
+            foreach (var l in H.Linien.ToList()) Tue(Befehlsart.Linie, l.Kran, l.Ziel, 0);
+            foreach (var a in H.Anlagen.ToList()) if (a is Lager { Annahme: false } or Halde { Annahme: false }) Tue(Befehlsart.Annahme, a.Nr, 1);
+            foreach (var a in H.Anlagen.ToList()) if (a.Raeumt) Tue(Befehlsart.Raeumen, a.Nr, 0);
+            if (runde == 0) { Tue(Befehlsart.Regler, (int)Wert.AbholungContainerJeStunde, 15); Tue(Befehlsart.Regler, (int)Wert.AbholungTonnenJeStunde, 250); }
+            Kaufe();
+            for (int i = 0; i < Hafen.TakteJeStunde; i++) { H.Schritt(); Pruefer.Takt(); }
+            if (Leer() || Pruefer.Ewig > 20) break;
+        }
+        Pruefer.Bilanz();
+        if (!Leer()) Problem = "läuft nicht leer: " + Rest();
+        if (Pruefer.Ewig > 0) Problem += string.Concat(H.Fahrzeuge.Where(f => f.Heim >= 0).Select(f => $"\n        {f.Name} {f.Phase} Platz {f.Ort} {H.PlatzVon(f).Art}, Partner {f.Partner}, {H.Text(H.Warum(f))}"));
+    }
+
+    private static bool h1(Fahrzeug f) => !f.Faehrt && f.Grund.Art is Grundart.SpaeterFrei or Grundart.WegVersperrt or Grundart.WuerdeEinsperren && f.Grund.B >= 0 && !f.Faehrt;
+    private bool Leer() => H.Schiffe.Count == 0 && H.Container.Count == 0 && H.Anlagen.All(a => a is not Halde { Kg: > 0 }) && H.Fahrzeuge.All(f => f.Kg == 0 && !f.Art.Kunde) && H.Baustelle == null;
+
+    private string Rest() => string.Join("; ", H.Schiffe.Where(s => s.Phase != Schiffsphase.Wartet).Select(s => $"{s.Name} {s.Phase} {H.Ware(s.Ware).Name}: {H.Text(H.Warum(s))}").Concat(H.Anlagen.Where(a => a is Lager { Bestand: > 0 } or Halde { Kg: > 0 }).Select(a => $"{a.Name} {(a is Lager l ? l.Bestand : ((Halde)a).Kg)}"))
+        .Concat(H.Fahrzeuge.Where(f => f.Kg > 0 || f.Container != null || f.Art.Kunde).Take(4).Select(f => $"{f.Name} {f.Phase}: {H.Text(H.Warum(f))}")).Concat(H.Hinweise().Select(x => H.Text(x))).Concat(H.Baustelle == null ? [] : [$"Baustelle {H.Baustelle.Anlage.Name} {H.Baustelle.Anlage.Phase}"])) + string.Concat(H.Fahrzeuge.Where(f => h1(f)).Take(4).Select(f => $"\n      {f.Name} Platz {f.Ort} {H.PlatzVon(f).Art} > {f.Grund.B}: {H.Felder.Dauerhaft(f, f.Grund.B)}")) + (Unverbunden(H) is { } u ? " | UNVERBUNDEN " + u : "");
+}

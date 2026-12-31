@@ -152,7 +152,7 @@ public sealed partial class Hafen
                 int blockiert = -1;
                 foreach (var p in k.Plaetze)
                 {
-                    if (p.Art != Platzart.Boden || _gesperrt.Hat(p.Nummer)) continue;
+                    if (p.Art != Platzart.Boden || _gesperrt.Hat(p.Nummer) || !Erreicht(p, Fahrzeugart.Portal)) continue;
                     if (!Boden.Hat(p.Nummer) && !Besetzt.Hat(p.Nummer) && !p.Konflikt.Trifft(Besetzt) && Felder.Stelle(p.Nummer)) { k.ZielPlatz = p.Nummer; break; }
                     if (blockiert < 0) blockiert = p.Nummer;
                 }

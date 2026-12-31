@@ -79,7 +79,7 @@ public sealed partial class Hafen
         if (art >= 0)
             foreach (var p in k.Plaetze)
             {
-                if (!p.Nimmt(art) || p.Art is not (Platzart.Kran or Platzart.Boden)) continue;
+                if (!p.Nimmt(art) || p.Art is not (Platzart.Kran or Platzart.Boden) || !Erreicht(p, art)) continue;
                 foreach (var q in a.Plaetze)
                 {
                     if (!q.Nimmt(art) || q.Art is not (Platzart.Lager or Platzart.Feld or Platzart.Abkippen)) continue;

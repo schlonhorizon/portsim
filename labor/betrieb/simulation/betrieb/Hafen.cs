@@ -117,6 +117,7 @@ public sealed partial class Hafen
             if (a is Halde h) h.Kapazitaet = (int)((long)(h.Teil.Laenge / 100) * ((h.Teil.Tiefe - Muster.Ladeplatz) / 100) / 100 * W(Wert.HaldeKgJeQuadratmeter));
         }
         _entfernung.Clear();
+        _machbar.Clear();
         ReserviereNeu();
     }
 

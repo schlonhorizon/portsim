@@ -281,6 +281,8 @@ public sealed partial class Hafen
     /// </summary>
     internal bool Sicher(Fahrzeug f, Halteplatz ziel)
     {
+        // Der Radlader pendelt vor der Halde zwischen Schaufel und Mulde, von dort kommt er immer zurück
+        if (f.Art.Nummer == Fahrzeugart.Radlader && ziel.Art is Platzart.Schaufel or Platzart.Kippen && Math.Abs(ziel.Nummer - f.Ort) == 1 && PlatzVon(f) is { Art: Platzart.Schaufel or Platzart.Kippen } hier && hier.Werk == ziel.Werk) return true;
         // Wer die Fläche verlässt, schließt niemanden ein
         if (ziel.Art == Platzart.Ausfahrt || Gefangene(f, ziel.Nummer) == 0) return true;
         // Steckt schon vorher jemand fest, darf die Fahrt es wenigstens nicht schlimmer machen

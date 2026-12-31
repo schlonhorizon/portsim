@@ -396,6 +396,8 @@ public sealed class Netz
         void Eigen(int nr)
         {
             var p = f.Platz(nr);
+            // Draußen muss der Portalhubwagen um das herum, was er gleich abholt. Darüber geht es erst auf den letzten geraden Metern.
+            if (!a.Innen && p.Art is Platzart.Ueber or Platzart.Boden && !a.Innen) return;
             ohne.Setze(nr);
             ohne.Vereinige(p.Konflikt);
             if (p.Art == Platzart.Stapler) dicht.Setze(p.Partner);
@@ -673,11 +675,14 @@ public sealed class Netz
         var r = new Route?[Varianten];
         if (_direkt.TryGetValue(von * Menge.Groesse + nach, out var d)) r[0] = Aus(d);
         if (_eigen.TryGetValue(von * Menge.Groesse + nach, out var e)) { r[1] = r[0]; r[0] = Aus(e); if (r[1] != null && r[1]!.Kosten < r[0]!.Kosten) (r[0], r[1]) = (r[1], r[0]); }
+        // Was der Portalhubwagen gerade holt oder bringt, steht noch da. Führt der Weg draußen noch einmal darüber, ist es keiner.
+        int nichtUeber1 = Unten(von), nichtUeber2 = Unten(nach);
         if (_hinaus[von] is not { } hinaus || _hinein[nach] is not { } hinein) return r;
         foreach (var (t1, a) in hinaus)
             foreach (var (t2, c) in hinein)
             {
                 if (!_frei.TryGetValue(Schluessel(t1, t2), out var b) || b == null) continue;
+                if (nichtUeber1 >= 0 && b.Beruehrt.Hat(nichtUeber1) || nichtUeber2 >= 0 && b.Beruehrt.Hat(nichtUeber2)) continue;
                 int kosten = a.Kosten + b.Kosten + c.Kosten;
                 if (r[0] == null || kosten < r[0]!.Kosten) (r[1], r[0]) = (r[0], Aus(a, b, c));
                 else if (r[1] == null || kosten < r[1]!.Kosten) r[1] = Aus(a, b, c);
@@ -686,6 +691,7 @@ public sealed class Netz
         if (r[1] != null && r[1]!.Kosten > 2 * r[0]!.Kosten + 50_000) r[1] = null;
         return r;
 
+        int Unten(int platz) => Flaeche.Platz(platz) is var p && p.Art == Platzart.Ueber ? p.Partner : p.Art == Platzart.Boden ? platz : -1;
         static Route Aus(params Strecke[] s)
         {
             var m = new Menge();

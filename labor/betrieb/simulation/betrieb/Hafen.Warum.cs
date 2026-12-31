@@ -47,6 +47,13 @@ public sealed partial class Hafen
     {
         if (_einfahrten.Count == 0 || _ausfahrten.Count == 0) return new(Grundart.KeineZufahrt);
         if (Verfuegbar(a.Ware) == 0) return new(Grundart.NichtsAbzuholen, a.Ware);
+        // Liegt die Ware nur dort, wo ein Gerät fehlt?
+        int fehlt = -1;
+        bool geht = false;
+        foreach (var b in Anlagen)
+            if (b is Kran k && DirektMoeglich(k, a.Ware)) geht = true;
+            else if (b is Lager or Halde && b.Steht && Hat(b, a.Ware, out _)) { if (Anzahl(GeraetVon(b)) == 0) fehlt = b.Nr; else geht = true; }
+        if (fehlt >= 0 && !geht) return new(Grundart.KeinGeraet, fehlt, GeraetVon(Anlage(fehlt)!));
         foreach (var e in _einfahrten) if (!Besetzt.Hat(e.Nummer)) return new(LkwZiel(a.Ware, e.Nummer, out _, out _) ? Grundart.EinfahrtBesetzt : Grundart.HofVoll);
         return new(Grundart.EinfahrtBesetzt);
     }

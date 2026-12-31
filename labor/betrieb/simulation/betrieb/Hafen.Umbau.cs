@@ -99,7 +99,12 @@ public sealed partial class Hafen
             FesteStand++;
             b.Steht = true;
         }
-        if (b.Uebernommen && (b.Steht || b.Dazu == null)) { Zaehler.Umbauten++; Baustelle = null; }
+        if (b.Uebernommen && (b.Steht || b.Dazu == null)) {
+            // Ab jetzt führt kein Weg mehr durch die Mauern. Die Sperre würde nur noch die aufhalten, die dicht davor halten oder darunter hindurchdürfen.
+            if (b.Dazu != null) Felder.Gib(b.Dazu);
+            Zaehler.Umbauten++;
+            Baustelle = null;
+        }
 
         bool Verlassen()
         {
@@ -157,6 +162,7 @@ public sealed partial class Hafen
             Netz = _besser!;
             _besserUm = -1;
             _entfernung.Clear();
+            _machbar.Clear();
             Zaehler.Nachgebessert++;
         }
         if (_besserUm >= 0 || Baustelle != null || Netz.Offen == 0) return;

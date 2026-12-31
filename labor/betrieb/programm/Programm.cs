@@ -16,6 +16,7 @@ internal static class Programm
                 foreach (string f in funde) Console.Error.WriteLine("Nicht erlaubt in der Simulation: " + f);
                 return funde.Count == 0 ? 0 : 1;
             case "probe": return Probe(int.Parse(a[1]));
+            case "zufall": return Zufaellig(int.Parse(a[1]), int.Parse(a[2]), a.Length > 3 ? int.Parse(a[3]) : 8);
             default: Console.WriteLine("probe"); return 1;
         }
     }
@@ -77,4 +78,48 @@ internal static class Programm
         Zeige(h);
         return 0;
     }
+
+    /// <summary>Häfen von „von“ an, „anzahl“ Stück, auf so vielen Kernen.</summary>
+    private static int Zufaellig(int von, int anzahl, int kerne)
+    {
+        var inhalt = Dateien.Inhalt();
+        var t0 = Stopwatch.GetTimestamp();
+        var sperre = new object();
+        long fehler = 0, probleme = 0, nichtgleich = 0, halt = 0, takte = 0, umbauten = 0, befehle = 0, fahrten = 0, geschleppt = 0, stueck = 0, tonnen = 0, fertig = 0, nachgespielt = 0;
+        System.Threading.Tasks.Parallel.For(von, von + anzahl, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = kerne }, nr =>
+        {
+            var z = new Zufallshafen(nr, inhalt);
+            string absturz = "";
+            var uhr = new Uhr();
+            long t1 = Stopwatch.GetTimestamp(), t2 = t1;
+            try { z.Baue(new Einzeln(), uhr); t2 = Stopwatch.GetTimestamp(); z.Laufe(); } catch (Exception e) { absturz = e.ToString(); }
+            // Jeden zehnten noch einmal aus dem Protokoll nachspielen, diesmal rechnet der Umbau nebenher auf mehreren Kernen
+            bool gleich = true, noch = nr % 10 == 0 && absturz == "";
+            if (noch) gleich = Spiel.Lade(z.Spiel.Start, inhalt, z.Spiel.Protokoll, z.Spiel.Hafen.Takt, new Mehrkern(2), new Nebenher()).Hafen.Summe() == z.Spiel.Hafen.Summe();
+            lock (sperre)
+            {
+                fertig++;
+                if (noch) nachgespielt++;
+                if (absturz != "") { probleme++; Console.WriteLine($"{nr}: ABSTURZ {absturz}"); return; }
+                var (h, p) = (z.Spiel.Hafen, z.Pruefer);
+                fehler += p.Fehler;
+                Console.WriteLine($"{nr}: Anfang {Stopwatch.GetElapsedTime(t1, t2).TotalSeconds:0.0} s in {z.Versuche} Versuchen, Betrieb {Stopwatch.GetElapsedTime(t2).TotalSeconds:0.0} s, davon Netz {uhr.Netz:0.0} s, Nachbessern {uhr.Besser:0.0} s, {h.Takt / 7200} h, {h.Zaehler.Umbauten} Umbauten, zugebaut {z.Zugebaut}");
+                if (!gleich) { nichtgleich++; Console.WriteLine($"{nr}: nachgespielt kommt etwas anderes heraus"); }
+                if (z.Problem != "") { probleme++; Console.WriteLine($"{nr}: {z.Problem}"); }
+                foreach (string m in p.Meldungen.Take(3)) Console.WriteLine($"{nr}: {m}");
+                if (p.LaengsterHalt > halt) { halt = p.LaengsterHalt; Console.WriteLine($"{nr}: längster Halt {halt / 120} min: {p.LaengsterGrund}"); }
+                (takte, umbauten, befehle, fahrten, geschleppt) = (takte + h.Takt, umbauten + h.Zaehler.Umbauten, befehle + z.Befehle, fahrten + h.Zaehler.Fahrten, geschleppt + h.Zaehler.Geschleppt);
+                for (int w = 0; w < h.Abgefahren.Length; w++) if (h.Stueck(w)) stueck += h.Abgefahren[w]; else tonnen += h.Abgefahren[w] / 1000;
+            }
+        });
+        Console.WriteLine($"{fertig} Häfen in {Stopwatch.GetElapsedTime(t0).TotalSeconds:0} s: {fehler} Fehler, {probleme} laufen nicht leer oder stürzen ab, {nachgespielt} nachgespielt, davon {nichtgleich} anders. {takte / 7200} Stunden, {fahrten} Fahrten, {umbauten} Umbauten, {befehle} Befehle, {stueck} Container, {tonnen} t, {geschleppt} geschleppt, längster Halt {halt / 120} min");
+        return fehler + probleme + nichtgleich == 0 ? 0 : 1;
+    }
+}
+
+internal sealed class Uhr : IHintergrund
+{
+    public double Netz, Besser;
+    public void Starte(Action arbeit, bool nachbessern = false) { long t = Stopwatch.GetTimestamp(); arbeit(); double d = Stopwatch.GetElapsedTime(t).TotalSeconds; if (nachbessern) Besser += d; else Netz += d; }
+    public void Warte() { }
 }
