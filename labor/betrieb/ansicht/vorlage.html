@@ -1,1 +1,378 @@
 <!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portsim: Betriebskern</title>
+<style>
+:root{--papier:#f6f5f0;--tinte:#1e2a32;--leise:#5d6a72;--linie:#d5d5cc;--wasser:#1f6a8c;--warte:#b4610a;--gut:#2f7a4f;--schlecht:#b3372c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#8f938f;color:var(--tinte);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+canvas.zieht{cursor:grabbing}
+.tafel{position:fixed;background:var(--papier);border-radius:8px;box-shadow:0 1px 6px rgba(20,30,35,.28)}
+button,select{font:inherit;color:inherit;background:#fff;border:1px solid var(--linie);border-radius:6px;padding:4px 10px;min-height:32px;cursor:pointer}
+button:hover,select:hover{border-color:#9aa5ab}
+button[aria-pressed=true]{background:var(--tinte);border-color:var(--tinte);color:#fff}
+:focus-visible{outline:2px solid var(--wasser);outline-offset:2px}
+#kopf{left:12px;top:12px;width:min(400px,calc(100% - 24px));padding:10px 12px}
+#kopf select{width:100%;font-weight:600}
+#spruch{margin:8px 0 0;min-height:2.8em}
+#seite{right:12px;top:12px;width:300px;max-height:calc(100% - 110px);overflow:auto;padding:12px 14px}
+#seite h2{font-size:16px;margin:0 0 6px;line-height:1.25}
+#seite h3{font-size:13px;margin:14px 0 4px;color:var(--leise);font-weight:600}
+#seite p{margin:4px 0}
+#seite ul{margin:0;padding:0;list-style:none}
+#seite li{padding:4px 0;border-top:1px solid var(--linie)}
+#seite li:first-child{border-top:0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+dt{color:var(--leise)}
+dd{margin:0;overflow-wrap:anywhere}
+.warte{color:var(--warte);font-weight:600}
+.schlecht{color:var(--schlecht);font-weight:600}
+.gut{color:var(--gut)}
+.leise{color:var(--leise)}
+.zahl{font-variant-numeric:tabular-nums}
+.titel{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+#seite .titel h2{margin:4px 0 0}
+.balken{height:6px;border-radius:3px;background:#dcdcd3;overflow:hidden;margin:4px 0 8px}
+.balken i{display:block;height:100%;background:var(--wasser)}
+.link{border:0;background:none;padding:0;min-height:0;color:var(--wasser);text-decoration:underline;text-align:left}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600}
+#leiste{left:12px;right:12px;bottom:12px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#los{width:84px}
+#zeit{flex:1 1 220px;min-width:140px;accent-color:var(--wasser);height:32px}
+#uhr{min-width:92px}
+.gruppe{display:flex;gap:4px}
+@media (max-width:760px){
+ #kopf{padding:8px 10px}#spruch{min-height:0;font-size:13px}
+ #seite{left:12px;width:auto;top:auto;bottom:150px;max-height:36%}
+ #zeit{order:-1;flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<canvas id="bild" aria-label="Hafen von oben"></canvas>
+<div class="tafel" id="kopf">
+ <select id="szene" aria-label="Szene"></select>
+ <p id="spruch"></p>
+</div>
+<div class="tafel" id="seite"></div>
+<div class="tafel" id="leiste">
+ <button id="los">Pause</button>
+ <select id="tempo" aria-label="Tempo"><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option><option value="60" selected>60×</option><option value="240">240×</option></select>
+ <input id="zeit" type="range" min="0" max="1" step="any" value="0" aria-label="Zeit">
+ <span id="uhr" class="zahl"></span>
+ <span class="gruppe"><button id="linien" aria-pressed="true">Linien</button><button id="kreise" aria-pressed="true">Reichweite</button><button id="namen" aria-pressed="false">Namen</button><button id="ganz">Alles zeigen</button></span>
+</div>
+<script>
+'use strict';
+const D = /*DATEN*/null;
+const $ = id => document.getElementById(id), cv = $('bild'), g = cv.getContext('2d');
+const W = 2 * Math.PI / 65536, BOX = ['#a8473d', '#3f6f9f', '#4d8061', '#b98a3a', '#7d8488', '#8a4f74'], GUT = { 0: '#7d8488', 1: '#7d8488', 2: '#c2ab7f', 3: '#33363a' }, WARE = ['Container', 'Kühlcontainer', 'Kies', 'Kohle'];
+const FARBE = ['#f2a62c', '#e8ecef', '#e3c22f', '#2f7f96', '#e07b2a', '#d9902f', '#dfe3e6'];
+const PHASE = ['Geplant', 'Im Bau', '', 'Wird geräumt', 'Wird abgerissen'];
+const zahl = n => n.toLocaleString('de-DE'), html = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+let S, t = 0, laeuft = true, tempo = 60, wahl = null, sicht = { x: 200, y: 120, z: 3 }, zeige = { linien: true, kreise: true, namen: false }, treffer = [];
+
+// ---------------------------------------------------------------- Daten
+function entpacke(f) {
+  const s = atob(f[4]), T = [], X = [], Y = [], R = [], H = [];
+  let i = 0, z = 0, x = 0, y = 0, r = 0, h = 0;
+  const v = () => { let n = 0, m = 1, b; do { b = s.charCodeAt(i++); n += (b & 127) * m; m *= 128; } while (b & 128); return n; };
+  const k = () => { const n = v(); return n % 2 ? -(n + 1) / 2 : n / 2; };
+  while (i < s.length) { z += v(); x += k(); y += k(); r += k(); h += k(); T.push(f[2] + z); X.push(x * .02); Y.push(y * .02); R.push(r * 16 * W); H.push(h * 16 * W); }
+  return { art: f[0], name: f[1], ab: f[2], bis: f[3], T, X, Y, R, H, fahrten: f[5], text: f[6], i: 0 };
+}
+/** Letzter Eintrag, dessen Zeit nicht nach t liegt. */
+function stelle(n, zeitVon, t) { let a = 0, b = n - 1; while (a < b) { const m = a + b + 1 >> 1; if (zeitVon(m) <= t) a = m; else b = m - 1; } return a; }
+function spur(name, wann = t) { const l = S.spuren[name]; if (!l || !l.length || l[0][0] > wann) return null; return l[stelle(l.length, i => l[i][0], wann)][1]; }
+const dreh = (a, b, p) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return a + d * p; };
+function lage(f) {
+  let i = f.i;
+  if (!(f.T[i] <= t && (i + 1 >= f.T.length || f.T[i + 1] > t))) i = f.i = stelle(f.T.length, j => f.T[j], t);
+  const j = Math.min(i + 1, f.T.length - 1), p = j > i ? (t - f.T[i]) / (f.T[j] - f.T[i]) : 0;
+  return { x: f.X[i] + (f.X[j] - f.X[i]) * p, y: f.Y[i] + (f.Y[j] - f.Y[i]) * p, r: dreh(f.R[i], f.R[j], p), h: dreh(f.H[i], f.H[j], p) };
+}
+function stand(f) {
+  const n = f.text.length / 4, i = stelle(n, j => f.text[4 * j], t) * 4, w = f.fahrten;
+  let k = 0; if (w.length && w[0] <= t) k = stelle(w.length, j => w[j], t) + 1;
+  return { auftrag: S.texte[f.text[i + 1]], grund: S.texte[f.text[i + 2]], ladung: f.text[i + 3], faehrt: k % 2 === 1, seit: k ? w[k - 1] : f.ab, bis: k < w.length ? w[k] : f.bis, danach: k + 1 < w.length ? w[k + 1] : f.bis };
+}
+function lade(nr) {
+  const z = D.szenen[nr];
+  S = Object.assign({ nr }, z, { fahrzeuge: z.wagen || (z.wagen = z.fahrzeuge.map(entpacke)) });
+  S.kreis = Object.fromEntries(S.reichweiten.map(r => [r[0], r]));
+  t = 0; wahl = null; $('szene').value = nr; $('zeit').max = S.takte; ganz(); tafel(true);
+}
+
+// ---------------------------------------------------------------- Zeichnen
+const B = a => ({ nr: a[0], art: a[1], name: a[2], x: a[3], y: a[4], w: a[5] * W, l: a[6], b: a[7], wert: a[8], phase: a[9] });
+const bauten = () => (spur('bau') || []).map(B);
+function kasten(x, y, w, u0, v0, u1, v1, farbe, rand) { g.save(); g.translate(x, y); g.rotate(w); if (farbe) { g.fillStyle = farbe; g.fillRect(u0, v0, u1 - u0, v1 - v0); } if (rand) { g.strokeStyle = rand; g.strokeRect(u0, v0, u1 - u0, v1 - v0); } g.restore(); }
+const hell = (hex, k) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k)); return `rgb(${c})`; };
+function mitte(b) { return b.art === 6 || b.art === 7 ? { x: (S.kreis[b.nr] || [0, b.x])[1], y: (S.kreis[b.nr] || [0, 0, 9.25])[2] } : b; }
+const px = n => n / sicht.z;
+function schrift(s, x, y, o = {}) {
+  g.save(); g.translate(x, y); g.scale(1 / sicht.z, -1 / sicht.z);
+  g.font = (o.fett ? '600 ' : '') + (o.gr || 12) + 'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'; g.textAlign = o.links ? 'left' : 'center'; g.textBaseline = 'middle';
+  if (o.schild) { const b = g.measureText(s).width + 12; g.fillStyle = o.schild; g.beginPath(); g.roundRect(-b / 2, -10, b, 20, 5); g.fill(); }
+  g.fillStyle = o.farbe || '#1e2a32'; g.fillText(s, 0, 1); g.restore();
+}
+function platzFuerSchild(x, y, breit) { const a = [x * sicht.z, y * sicht.z, breit]; for (const b of schilder) if (Math.abs(a[0] - b[0]) < (a[2] + b[2]) / 2 + 4 && Math.abs(a[1] - b[1]) < 22) return false; schilder.push(a); return true; }
+let schilder = [];
+
+function anlage(b) {
+  const blass = b.phase < 2, rand = blass ? 'rgba(255,255,255,.75)' : 'rgba(30,42,50,.35)';
+  g.lineWidth = px(1); g.setLineDash(blass || b.phase > 2 ? [px(6), px(4)] : []);
+  if (b.art === 1) kasten(b.x, b.y, b.w, -b.l / 2, -b.b / 2, b.l / 2, b.b / 2, '#666a6d');
+  else if (b.art === 2) kasten(b.x, b.y, b.w, -b.l / 2, -b.b / 2, b.l / 2, b.b / 2, '#666a6d');
+  else if (b.art === 8) kasten(b.x, b.y, b.w, -b.l / 2, -b.b / 2, b.l / 2, b.b / 2, '#9a9d97', rand);
+  else if (b.art === 0) kasten(b.x, b.y, b.w, -b.l / 2, -b.b / 2, b.l / 2, b.b / 2, '#b9b3a6', rand);
+  else if (b.art === 3 || b.art === 4) {
+    kasten(b.x, b.y, b.w, -b.l / 2, -b.b / 2, b.l / 2, b.b / 2, blass ? 'rgba(255,255,255,.12)' : '#a3a69f', rand); g.setLineDash([]);
+    const s = !blass && spur('stapel' + b.nr);
+    if (s) for (const [x, y, w, h] of s[3]) {
+      const n = h.length, felder = n / 3 | 0, voll = b.art === 4 ? 2 : s[2];
+      g.save(); g.translate(x, y); g.rotate(w * W);
+      for (let i = 0; i < n; i++) {
+        const v = b.art === 4 ? 0 : -(3.94 + 2.738 * (i % 3)), u = b.art === 4 ? 0 : ((i / 3 | 0) - (felder - 1) / 2) * 12.3, c = parseInt(h[i], 16);
+        if (!c) { g.fillStyle = 'rgba(255,255,255,.13)'; g.fillRect(u - 6.1, v - 1.2, 12.2, 2.4); continue; }
+        g.fillStyle = hell('#5b6c86', .3 - .5 * Math.min(1, c / voll)); g.fillRect(u - 6.1, v - 1.2, 12.2, 2.4);
+      }
+      g.restore();
+    }
+  } else if (b.art === 5) {
+    const vorn = b.b / 2 - 29, s = !blass && spur('halde' + b.nr);
+    kasten(b.x, b.y, b.w, -b.l / 2, -b.b / 2, b.l / 2, b.b / 2, blass ? 'rgba(255,255,255,.12)' : '#a3a69f', rand); g.setLineDash([]);
+    kasten(b.x, b.y, b.w, -b.l / 2, -b.b / 2, b.l / 2, vorn, 'rgba(60,55,45,.22)');
+    if (s && s[0] > 0) {
+      const f = Math.sqrt(Math.min(1, s[0] / s[1])), m = (vorn - b.b / 2) / 2, hl = b.l / 2 * (.25 + .73 * f), hb = (vorn + b.b / 2) / 2 * (.25 + .73 * f), c = GUT[s[2]];
+      g.save(); g.translate(b.x, b.y); g.rotate(b.w); g.translate(0, m);
+      for (let i = 0; i < 4; i++) { const k = 1 - i * .24; g.fillStyle = hell(c, -.16 + i * .09); g.beginPath(); g.roundRect(-hl * k, -hb * k, 2 * hl * k, 2 * hb * k, Math.min(hl, hb) * k * .7); g.fill(); }
+      g.restore();
+    }
+  }
+  g.setLineDash([]);
+}
+function schiff(k, krane) {
+  const s = spur('schiff' + k.nr); if (!s || !s.length) return;
+  const m = mitte(k), rest = s[2] / Math.max(1, s[3]), box = s[1].includes('ontainer'), l = Math.min(46, ...krane.filter(x => x !== k).map(x => Math.abs(mitte(x).x - m.x) / 2 - 3)), raum = 2 * l - 30, ab = s[4] === 0 ? -34 : s[4] === 2 ? 0 : -8;
+  g.save(); g.translate(m.x, -13 + ab); if (s[4] === 0) g.globalAlpha = .75;
+  g.fillStyle = '#6e3b33'; g.beginPath(); g.moveTo(-l, -9.5); g.lineTo(l - 14, -9.5); g.quadraticCurveTo(l, -7, l + 4, 0); g.quadraticCurveTo(l, 7, l - 14, 9.5); g.lineTo(-l, 9.5); g.closePath(); g.fill();
+  g.fillStyle = '#e4e2da'; g.fillRect(-l + 2, -8, 9, 16);
+  g.fillStyle = '#4a2a25'; g.fillRect(-l + 14, -7.6, raum, 15.2);
+  if (box) { const n = Math.ceil(6 * Math.floor(raum / 12.4) * rest); for (let i = 0; i < n; i++) { g.fillStyle = BOX[i * 7 % 6]; g.fillRect(-l + 15 + (i / 6 | 0) * 12.4, -7.4 + i % 6 * 2.5, 12, 2.3); } }
+  else if (rest > 0) { g.fillStyle = s[1] === 'Kohle' ? GUT[3] : GUT[2]; g.fillRect(-l + 14, -7.6, raum * rest, 15.2); }
+  g.restore();
+  const kurz = 2 * l * sicht.z < 210, text = kurz ? `${s[0]}: ${Math.round(100 * rest)} %` : `${s[0]}: noch ${zahl(s[2])} von ${zahl(s[3])}${box ? ' Containern' : ' t'}`;
+  if (platzFuerSchild(m.x, -28 + ab, text.length * 6.6)) schrift(text, m.x, -28 + ab, { farbe: '#fff' });
+}
+function kran(k) {
+  const m = mitte(k), a = spur('arm' + k.nr), steht = k.phase >= 2;
+  g.globalAlpha = steht ? 1 : .5;
+  kasten(m.x, m.y, 0, -7, -7, 7, 7, '#c98a2b', 'rgba(30,42,50,.5)');
+  if (a && steht) {
+    const l = S.spuren['arm' + k.nr], ab = l[stelle(l.length, i => l[i][0], t)][0], p = a[3] > ab ? Math.max(0, Math.min(1, (t - ab) / (a[3] - ab))) : 1, weich = p * p * (3 - 2 * p);
+    const sx = m.x + 5, sy = -13, z = a[0] === 3 ? weich : a[0] === 1 ? Math.max(0, 1 - weich * 1.6) : 0, zx = a[1] || sx, zy = a[2] || sy, x = sx + (zx - sx) * z, y = sy + (zy - sy) * z;
+    g.strokeStyle = '#7a5216'; g.lineCap = 'round'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(m.x, m.y); g.lineTo(x, y); g.stroke(); g.lineCap = 'butt';
+    if (a[4] >= 10) { g.fillStyle = GUT[a[4] - 10]; g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); }
+    else if (a[4]) kasten(x, y, 0, -6.1, -1.2, 6.1, 1.2, BOX[a[4] - 1]);
+    else { g.fillStyle = '#3b2a10'; g.beginPath(); g.arc(x, y, 1.3, 0, 7); g.fill(); }
+  }
+  g.globalAlpha = 1; g.fillStyle = '#5a3c10'; g.beginPath(); g.arc(m.x, m.y, 2.6, 0, 7); g.fill();
+}
+function wagen(f, s, p) {
+  const teile = D.arten[f.art].teile, c = s.ladung;
+  for (let i = teile.length - 1; i >= 0; i--) {
+    const [anh, v, h, b] = teile[i]; g.save(); g.translate(p.x, p.y); g.rotate(anh ? p.h : p.r);
+    g.fillStyle = anh ? '#50575b' : FARBE[f.art]; g.fillRect(h, -b, v - h, 2 * b);
+    g.strokeStyle = 'rgba(20,28,33,.6)'; g.lineWidth = Math.min(.35, px(1)); g.strokeRect(h, -b, v - h, 2 * b);
+    if (!anh && f.art !== 3) { g.fillStyle = 'rgba(25,35,42,.75)'; g.fillRect(f.art === 2 ? -3.4 : v - 1.7, -b * .75, 1.1, b * 1.5); }
+    if (f.art === 3) { g.fillStyle = 'rgba(20,30,36,.5)'; g.fillRect(h + .5, -b * .55, v - h - 1, b * 1.1); }
+    if (c >= 10 && (anh || f.art === 5 || f.art === 4)) { g.fillStyle = GUT[c - 10]; const x0 = f.art === 4 ? 3 : h + .5, x1 = f.art === 5 ? 1 : v - .5; g.fillRect(x0, -b * .8, x1 - x0, b * 1.6); }
+    if (c > 0 && c < 10 && (anh || f.art > 1)) {
+      g.fillStyle = BOX[c - 1];
+      if (f.art === 2) { if (!i || teile.length === 1) g.fillRect(4.6, -6.1, 2.44, 12.2); }
+      else { const e = anh ? Math.max(h + .2, v - 12.6) : -6.1; g.fillRect(e, -1.22, 12.2, 2.44); }
+    }
+    g.restore();
+  }
+}
+function pfeil(x0, y0, x1, y1, r) { const w = Math.atan2(y1 - y0, x1 - x0); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - r * Math.cos(w - .4), y1 - r * Math.sin(w - .4)); g.lineTo(x1 - r * Math.cos(w + .4), y1 - r * Math.sin(w + .4)); g.closePath(); g.fill(); }
+function verbindungen(alle) {
+  for (const k of alle) {
+    if (k.art !== 6 && k.art !== 7) continue;
+    const l = spur('linien' + k.nr); if (!l) continue;
+    const m = mitte(k), gewaehlt = wahl && wahl.anlage === k.nr;
+    if (wahl && wahl.anlage !== undefined && !gewaehlt && !l.some(x => x[0] === wahl.anlage)) continue;
+    for (const [ziel, benutzt, stellung, artText, hindernis] of l) {
+      const a = ziel < 0 ? { x: m.x + 40, y: m.y + 16 } : alle.find(b => b.nr === ziel); if (!a) continue;
+      if (ziel < 0 && !benutzt && !gewaehlt && !stellung) continue;
+      const farbe = stellung === 2 ? '#b3372c' : benutzt ? '#0f5a7a' : 'rgba(15,60,85,.6)';
+      g.strokeStyle = g.fillStyle = farbe; g.lineWidth = px(benutzt ? 4 : 1.6); g.setLineDash(stellung === 2 ? [px(9), px(7)] : []);
+      g.beginPath(); g.moveTo(m.x, m.y); g.lineTo(a.x, a.y); g.stroke(); g.setLineDash([]);
+      pfeil(m.x, m.y, a.x, a.y, px(benutzt ? 14 : 9));
+      const anteil = ziel < 0 ? 1.35 : .55, mx = m.x + (a.x - m.x) * anteil, my = m.y + (a.y - m.y) * anteil, h = S.texte[hindernis], fehlt = /^Braucht/.test(h);
+      if (stellung === 2) { g.lineWidth = px(3); for (const s of [1, -1]) { g.beginPath(); g.moveTo(mx - px(7), my - s * px(7)); g.lineTo(mx + px(7), my + s * px(7)); g.stroke(); } }
+      const s = stellung === 2 ? 'gesperrt' : fehlt ? h : (stellung === 1 ? 'bevorzugt, ' : '') + S.texte[artText];
+      if ((benutzt || stellung || fehlt || gewaehlt) && platzFuerSchild(mx, my - px(stellung === 2 ? 20 : 0), s.length * 6.6 + 12)) schrift(s, mx, my - px(stellung === 2 ? 20 : 0), { schild: fehlt ? '#b4610a' : farbe.startsWith('rgba') ? '#4a6c7e' : farbe, farbe: '#fff' });
+    }
+  }
+}
+function weg(f, s) {
+  const von = s.faehrt ? t : s.bis, bis = s.faehrt ? s.bis : s.danach; if (von >= f.bis && !s.faehrt) return;
+  const p = lage(f); g.beginPath(); g.moveTo(p.x, p.y); let ex = p.x, ey = p.y, vx = ex, vy = ey;
+  for (let i = stelle(f.T.length, j => f.T[j], von) + 1; i < f.T.length && f.T[i] <= bis + 2; i++) { if (Math.hypot(f.X[i] - ex, f.Y[i] - ey) > .5) { vx = ex; vy = ey; } ex = f.X[i]; ey = f.Y[i]; g.lineTo(ex, ey); }
+  g.lineJoin = 'round'; g.setLineDash(s.faehrt ? [] : [px(7), px(6)]);
+  g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = px(6); g.stroke(); g.strokeStyle = '#0f5a7a'; g.lineWidth = px(3); g.stroke(); g.setLineDash([]);
+  g.fillStyle = '#0f5a7a'; if (ex !== vx || ey !== vy) pfeil(vx, vy, ex, ey, px(14));
+}
+function male() {
+  const s = devicePixelRatio || 1, w = innerWidth, h = innerHeight;
+  if (cv.width !== Math.round(w * s) || cv.height !== Math.round(h * s)) { cv.width = Math.round(w * s); cv.height = Math.round(h * s); }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#7f8a7c'; g.fillRect(0, 0, cv.width, cv.height);
+  const z = sicht.z * s; g.setTransform(z, 0, 0, -z, (w / 2 - sicht.x * sicht.z) * s, (h / 2 + sicht.y * sicht.z) * s);
+  g.fillStyle = '#355a7c'; g.fillRect(-3000, -3000, 6000, 3000); g.fillStyle = '#8f938f'; g.fillRect(0, 0, S.breite, S.hoehe);
+  g.fillStyle = '#c9c8bf'; g.fillRect(0, 0, S.breite, 1.2); g.fillStyle = '#666a6d'; g.fillRect(-3000, S.hoehe + 6, 6000, 14);
+  schilder = []; treffer = [];
+  const alle = bauten();
+  for (const b of alle) if (b.art < 6 && b.art === 1) anlage(b);
+  for (const b of alle) if (b.art !== 1 && b.art !== 6 && b.art !== 7) anlage(b);
+  for (const [x, y, r] of spur('boden') || []) kasten(x, y, r * W, -6.1, -1.22, 6.1, 1.22, '#7d8488', '#33424c');
+  const krane = alle.filter(b => b.art === 6 || b.art === 7);
+  if (zeige.kreise) for (const k of krane) { const m = mitte(k), r = k.wert / 1000 || S.kreis[k.nr][3]; g.save(); g.beginPath(); g.rect(0, 0, S.breite, S.hoehe); g.clip(); g.beginPath(); g.arc(m.x, m.y, r, 0, 7); g.fillStyle = 'rgba(255,255,255,.07)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = px(1.5); g.setLineDash([px(5), px(5)]); g.stroke(); g.setLineDash([]); g.restore(); }
+  for (const k of krane) schiff(k, krane);
+  const da = []; for (const f of S.fahrzeuge) if (t >= f.ab && t <= f.bis) da.push([f, stand(f), lage(f)]);
+  const einer = wahl && wahl.wagen && da.find(x => x[0] === wahl.wagen);
+  if (einer) weg(einer[0], einer[1]);
+  for (const [f, s, p] of da) { wagen(f, s, p); const q = D.arten[f.art].teile, e = q[q.length - 1]; treffer.push([f, p, e[0] ? p.h : p.r]); }
+  for (const k of krane) kran(k);
+  if (zeige.linien) verbindungen(alle);
+  if (einer) { const p = einer[2]; g.strokeStyle = '#fff'; g.lineWidth = px(5); g.beginPath(); g.arc(p.x, p.y, Math.max(8, px(16)), 0, 7); g.stroke(); g.strokeStyle = '#0f5a7a'; g.lineWidth = px(2.5); g.stroke(); if (platzFuerSchild(p.x, p.y + Math.max(8, px(16)) + px(14), 110)) schrift(einer[0].name, p.x, p.y + Math.max(8, px(16)) + px(14), { schild: '#0f5a7a', farbe: '#fff', fett: true }); }
+  if (wahl && wahl.anlage !== undefined) { const b = alle.find(x => x.nr === wahl.anlage); if (b) { g.lineWidth = px(3); const m = mitte(b); if (b.art === 6 || b.art === 7) kasten(m.x, m.y, 0, -8, -8, 8, 8, null, '#0f5a7a'); else kasten(b.x, b.y, b.w, -b.l / 2 - 1, -b.b / 2 - 1, b.l / 2 + 1, b.b / 2 + 1, null, '#0f5a7a'); } }
+  // Namen der Anlagen immer, die der Fahrzeuge auf Wunsch
+  for (const b of alle) {
+    if (b.art === 1 && !zeige.namen) continue; const m = mitte(b), hoch = Math.abs(Math.sin(b.w)) * b.l / 2 + Math.abs(Math.cos(b.w)) * b.b / 2, kr = b.art === 6 || b.art === 7, x = kr ? m.x - 8 - px(b.name.length * 3.6 + 4) : m.x, y = kr ? 5 : b.art === 2 ? b.y - 14 : m.y + hoch + px(11), text = b.name + (PHASE[b.phase] ? ': ' + PHASE[b.phase].toLowerCase() : '');
+    if (b.art !== 8 || sicht.z > 1.7) if (platzFuerSchild(x, y, text.length * 6.6)) schrift(text, x, y, { fett: b.art !== 8 });
+  }
+  if (zeige.namen && sicht.z > 1.5) for (const [f, , p] of da) if (platzFuerSchild(p.x, p.y + 4, f.name.length * 6)) schrift(f.name, p.x, p.y + 4, { gr: 11 });
+}
+
+// ---------------------------------------------------------------- Tafeln
+const dauer = n => { const m = Math.floor(n / 120); return m < 1 ? 'unter 1 min' : m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + m % 60 + ' min'; };
+const ladung = (f, l) => l >= 10 ? WARE[l - 10] : l ? 'Container' : 'leer';
+const zeilen = l => '<dl>' + l.filter(x => x[1]).map(x => `<dt>${x[0]}</dt><dd${x[2] ? ` class="${x[2]}"` : ''}>${html(x[1])}</dd>`).join('') + '</dl>';
+const titel = s => `<div class="titel"><h2>${html(s)}</h2><button data-zu>Schließen</button></div>`;
+let tafelAlt = '', tafelUm = 0;
+function tafel(jetzt) {
+  const n = performance.now(); if (!jetzt && n - tafelUm < 200) return; tafelUm = n;
+  let spruch = ''; for (const [a, s] of S.sprueche) if (a <= t) spruch = s;
+  if ($('spruch').textContent !== spruch) $('spruch').textContent = spruch;
+  const alle = bauten(), h = spur('hinweise') || [], name = nr => (alle.find(b => b.nr === nr) || {}).name || 'Hafen';
+  let o = '';
+  if (wahl && wahl.wagen) {
+    const f = wahl.wagen;
+    if (t < f.ab || t > f.bis) o = `${titel(f.name)}<p>Ist gerade nicht im Hafen. Da von ${zeit(f.ab)} bis ${zeit(f.bis)}.</p>`;
+    else {
+      const s = stand(f), ruht = /^(Kein Auftrag|Fährt|)$/.test(s.grund);
+      o = titel(f.name) + zeilen([['Auftrag', s.auftrag], ['Ladung', ladung(f, s.ladung)], ['Jetzt', s.faehrt ? 'Fährt, noch ' + dauer(s.bis - t) : 'Steht seit ' + dauer(t - s.seit)], ['Wartet, weil', s.faehrt || ruht || s.grund === s.auftrag ? '' : s.grund, 'warte'], ['Weg', s.faehrt ? 'Blaue Linie' : s.bis < f.bis ? 'Gestrichelt: die nächste Fahrt' : 'Keine weitere Fahrt']]);
+    }
+  } else if (wahl && wahl.anlage !== undefined) {
+    const b = alle.find(x => x.nr === wahl.anlage);
+    if (!b) { wahl = null; return tafel(true); }
+    o = titel(b.name);
+    if (PHASE[b.phase]) o += `<p class="warte">${PHASE[b.phase]}</p>`;
+    const e = h.filter(x => x[0] === b.nr); for (const x of e) o += `<p class="warte">${html(S.texte[x[1]])}</p>`;
+    if (b.art === 6 || b.art === 7) {
+      const k = spur('kran' + b.nr), s = spur('schiff' + b.nr), l = spur('linien' + b.nr) || [];
+      if (k) o += zeilen([['Jetzt', S.texte[k[0]]], ['Weg gewählt', S.texte[k[1]]], ['Wartet auf Fahrzeuge', k[2] < 0 ? 'Noch zu wenig gemessen' : k[2] + ' % der Zeit'], ['Hübe', zahl(k[3])]]);
+      if (s && s.length) o += '<h3>Schiff</h3>' + zeilen([['Name', s[0]], ['Ladung', s[1]], ['Noch an Bord', `${zahl(s[2])} von ${zahl(s[3])}` + (/ontainer/.test(s[1]) ? '' : ' t')], ['Stand', S.texte[s[5]]]]);
+      o += '<h3>Arbeitet mit</h3><ul>' + l.map(x => { const st = x[2] === 1 ? ', bevorzugt' : x[2] === 2 ? ', gesperrt' : '', hi = S.texte[x[4]]; return `<li>${x[1] ? '<b>' : ''}${html(x[0] < 0 ? 'Lkw der Kunden' : name(x[0]))}${x[1] ? '</b>' : ''}: ${html(S.texte[x[3]])}${st}${hi && x[2] !== 2 ? `<br><span class="leise">${html(hi)}</span>` : ''}</li>`; }).join('') + '</ul>';
+    } else if (b.art === 3 || b.art === 4) {
+      const s = spur('stapel' + b.nr); if (s) o += `<p class="zahl">${zahl(s[0])} von ${zahl(s[1])} Containern</p><div class="balken"><i style="width:${Math.min(100, 100 * s[0] / Math.max(1, s[1]))}%"></i></div>`;
+      o += zeilen([['Verfahren', b.art === 3 ? 'Reach Stacker' : 'Portalhubwagen'], ['Größe', `${zahl(b.l)} × ${zahl(b.b)} m`], ['Kühlcontainer', b.wert ? 'Ja, mit Strom' : 'Nein, kein Strom']]);
+    } else if (b.art === 5) {
+      const s = spur('halde' + b.nr); if (s) o += `<p class="zahl">${zahl(s[0])} von ${zahl(s[1])} t${s[0] ? ' ' + (WARE[s[2]] || '') : ''}</p><div class="balken"><i style="width:${Math.min(100, 100 * s[0] / Math.max(1, s[1]))}%"></i></div>`;
+      o += zeilen([['Größe', `${zahl(b.l)} × ${zahl(b.b)} m, mit Ladeplatz`]]);
+    } else o += zeilen([['Größe', `${zahl(b.l)} × ${zahl(b.b)} m`]]);
+  } else {
+    const da = spur('bedarf') || [], d = spur('draussen') || [0];
+    const fehlt = h.filter(x => !/reichen$/.test(S.texte[x[1]])).map(x => `<li>${x[0] < 0 ? '' : `<button class="link" data-anlage="${x[0]}">${html(name(x[0]))}</button><br>`}<span class="warte">${html(S.texte[x[1]])}</span></li>`).join('');
+    o = `<h2>Was fehlt</h2>${fehlt ? `<ul>${fehlt}</ul>` : '<p class="leise">Gerade nichts.</p>'}<h3>Fahrzeuge, da und empfohlen</h3>` + (da.length ? '<ul>' + da.map(x => { const m = /(\d+) von (\d+)$/.exec(x); return `<li${m && +m[1] < +m[2] ? ' class="warte"' : ''}>${html(x)}</li>`; }).join('') + '</ul>' : '<p class="leise">Noch keine nötig.</p>') + `<h3>Kunden</h3><p>${d[0] ? d[0] + ' Lkw warten auf der Straße' : 'Niemand wartet auf der Straße'}</p><p class="leise">Klick auf Fahrzeug, Kran oder Lager zeigt mehr.</p>`;
+    const gut = S.proben.filter(p => p[0]).length;
+    o += `<details${offen ? ' open' : ''}><summary>${gut} von ${S.proben.length} Prüfungen bestanden</summary><ul>${S.proben.map(p => `<li class="${p[0] ? '' : 'schlecht'}">${p[0] ? '<span class="gut">✓</span> ' : 'Fehler: '}${html(p[1])}</li>`).join('')}</ul></details>`;
+  }
+  if (o !== tafelAlt) { tafelAlt = o; $('seite').innerHTML = o; }
+}
+let offen = false;
+$('seite').addEventListener('toggle', e => { if (e.target.isConnected) offen = e.target.open; }, true);
+$('seite').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.zu !== undefined) wahl = null; else if (+b.dataset.anlage >= 0) wahl = { anlage: +b.dataset.anlage }; tafel(true); });
+
+// ---------------------------------------------------------------- Bedienung
+function zeit(n) { const u = spur('uhr', n), m = Math.floor(n / 120) + (u ? u[0] : 0); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+function ganz() {
+  const schmal = innerWidth <= 760, l = schmal ? 10 : 20, r = schmal ? 10 : 325, o = schmal ? 120 : 20, u = schmal ? 150 + innerHeight * .3 : 80, b = innerWidth - l - r, h = innerHeight - o - u;
+  sicht.z = Math.max(.3, Math.min(b / (S.breite + 20), h / (S.hoehe + 62)));
+  sicht.x = S.breite / 2 + (r - l) / 2 / sicht.z; sicht.y = (S.hoehe - 22) / 2 + (o - u) / 2 / sicht.z;
+}
+const welt = (x, y) => [sicht.x + (x - innerWidth / 2) / sicht.z, sicht.y - (y - innerHeight / 2) / sicht.z];
+function zoome(x, y, k) { const [a, b] = welt(x, y); sicht.z = Math.max(.4, Math.min(30, sicht.z * k)); sicht.x = a - (x - innerWidth / 2) / sicht.z; sicht.y = b + (y - innerHeight / 2) / sicht.z; }
+function klick(x, y) {
+  const [a, b] = welt(x, y); let bester = null, d0 = Math.max(3, 10 / sicht.z);
+  for (const [f, p, w] of treffer) for (const [anh, v, h, br] of D.arten[f.art].teile) {
+    const r = anh ? p.h : p.r, dx = a - p.x, dy = b - p.y, u = dx * Math.cos(r) + dy * Math.sin(r), q = -dx * Math.sin(r) + dy * Math.cos(r), d = Math.hypot(Math.max(0, h - u, u - v), Math.max(0, Math.abs(q) - br));
+    if (d < d0) { d0 = d; bester = { wagen: f }; }
+  }
+  if (!bester || d0 > 0) for (const c of bauten()) {
+    const m = mitte(c), kr = c.art === 6 || c.art === 7, w = kr ? 0 : c.w, dx = a - m.x, dy = b - m.y, u = dx * Math.cos(w) + dy * Math.sin(w), q = -dx * Math.sin(w) + dy * Math.cos(w);
+    if (Math.abs(u) <= (kr ? 9 : c.l / 2) && Math.abs(q) <= (kr ? 9 : c.b / 2) && (!bester || kr)) bester = { anlage: c.nr };
+  }
+  wahl = bester; tafel(true);
+}
+const finger = new Map(); let bewegt = 0, abstand = 0;
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); finger.set(e.pointerId, [e.clientX, e.clientY]); if (finger.size === 1) bewegt = 0; else bewegt = 99; abstand = 0; });
+cv.addEventListener('pointermove', e => {
+  const f = finger.get(e.pointerId); if (!f) return; const dx = e.clientX - f[0], dy = e.clientY - f[1]; finger.set(e.pointerId, [e.clientX, e.clientY]);
+  if (finger.size === 2) { const [p, q] = [...finger.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (abstand) zoome((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, d / abstand); abstand = d; sicht.x -= dx / 2 / sicht.z; sicht.y += dy / 2 / sicht.z; return; }
+  bewegt += Math.abs(dx) + Math.abs(dy); if (bewegt > 4) { cv.classList.add('zieht'); sicht.x -= dx / sicht.z; sicht.y += dy / sicht.z; }
+});
+for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, e => { if (!finger.delete(e.pointerId)) return; cv.classList.remove('zieht'); if (n === 'pointerup' && bewegt <= 4) klick(e.clientX, e.clientY); });
+// Zwei Finger auf dem Trackpad schieben, zusammenziehen zoomt. Ein Mausrad zoomt.
+cv.addEventListener('wheel', e => {
+  e.preventDefault();
+  const rad = e.deltaMode === 1 || !e.deltaX && Math.abs(e.deltaY) >= 100 && Number.isInteger(e.deltaY);
+  if (e.ctrlKey || rad) zoome(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.ctrlKey && !rad ? .012 : e.deltaMode === 1 ? .05 : .0016)));
+  else { sicht.x += e.deltaX / sicht.z; sicht.y -= e.deltaY / sicht.z; }
+}, { passive: false });
+const los = an => { laeuft = an; $('los').textContent = an ? 'Pause' : 'Weiter'; };
+$('los').onclick = () => { if (!laeuft && t >= S.takte) t = 0; los(!laeuft); };
+$('tempo').onchange = e => { tempo = +e.target.value; };
+$('zeit').oninput = e => { t = Math.round(+e.target.value); tafel(true); };
+$('szene').onchange = e => { lade(+e.target.value); los(true); };
+for (const n of ['linien', 'kreise', 'namen']) $(n).onclick = () => { zeige[n] = !zeige[n]; $(n).setAttribute('aria-pressed', zeige[n]); };
+$('ganz').onclick = ganz;
+addEventListener('keydown', e => {
+  if (e.target.matches('select') || e.metaKey || e.ctrlKey) return;
+  if (e.key === ' ' && !e.target.matches('button')) { e.preventDefault(); $('los').click(); }
+  else if (e.key === 'Escape') { wahl = null; tafel(true); }
+  else if (!e.target.matches('input') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { t = Math.max(0, Math.min(S.takte, t + (e.key === 'ArrowRight' ? 1200 : -1200))); tafel(true); }
+});
+addEventListener('resize', () => ganz());
+
+let alt = 0;
+function bild(n) {
+  const d = Math.min(100, n - alt); alt = n;
+  if (laeuft) { t += d / 500 * tempo; if (t >= S.takte) { t = S.takte; los(false); } }
+  male(); tafel(); if (document.activeElement !== $('zeit') || laeuft) $('zeit').value = t; $('uhr').textContent = zeit(t) + ' Uhr';
+  requestAnimationFrame(bild);
+}
+D.szenen.forEach((s, i) => $('szene').add(new Option(s.titel, i)));
+const wunsch = new URLSearchParams(location.hash.slice(1));
+lade(Math.min(D.szenen.length - 1, +wunsch.get('s') || 0));
+if (wunsch.has('t')) { t = +wunsch.get('t'); los(false); }
+requestAnimationFrame(bild);
+</script>
+</body>
+</html>
