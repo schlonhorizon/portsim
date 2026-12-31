@@ -278,7 +278,7 @@ public sealed partial class Hafen
             {
                 bool hier = false;
                 foreach (var p in a.Plaetze) hier |= p.Nummer == f.Heim;
-                if (hier) f.Heim = frei[i++].Nummer;
+                if (hier) (f.Heim, f.StehtSeit) = (frei[i++].Nummer, Takt);
             }
         }
         MessungNeu();
