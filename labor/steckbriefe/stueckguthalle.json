@@ -1,0 +1,193 @@
+{
+  "id": "stueckguthalle",
+  "art": "gebaeude",
+  "vorbild": "duisport logport I – Hallen E, F, G (Stückgut- und Umschlaghallen-Komplex mit 44 Ladetoren, Hafen Duisburg-Rheinhausen)",
+  "masse": {
+    "grundstuecksflaeche": {
+      "wert": 49460,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf (S. 3 nennt 'Grundstücksgröße rd. 49.460 m²'; wegen 'rd.' als abgeleitet eingestuft)"
+    },
+    "hallenflaeche": {
+      "wert": 27407,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf (S. 1 & 3 nennen 'Lagerfläche / Hallengröße rd. 27.407 m²'; wegen 'rd.' als abgeleitet eingestuft)"
+    },
+    "buero_und_sozialflaeche": {
+      "wert": 2525,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf (S. 3 nennt 'Büro- & Sozialflächen rd. 2.525 m²'; wegen 'rd.' als abgeleitet eingestuft)"
+    },
+    "nutzflaeche_gesamt": {
+      "wert": 29932,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "27.407 m² Hallenfläche + 2.525 m² Büro-/Sozialfläche = 29.932 m² aus https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf (S. 3)"
+    },
+    "freiflaeche_hof_rechnerisch": {
+      "wert": 22053,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "49.460 m² Grundstücksgröße − 27.407 m² Hallengrundfläche = 22.053 m² unbebaute Hof-, Rangier-, Fahr- und Stellplatzfläche (Büro-/Sozialflächen liegen als Obergeschoss über der Rampenzone, sichtbar S. 1/4/8) aus https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf"
+    },
+    "hallenabschnitte_anzahl": {
+      "wert": 3,
+      "einheit": "Hallen",
+      "art": "belegt",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf (S. 1 & 3: Hallen E, F, G)"
+    },
+    "hallenflaeche_je_abschnitt_mittel": {
+      "wert": 9136,
+      "einheit": "m²",
+      "art": "abgeleitet",
+      "quelle": "27.407 m² ÷ 3 Hallenabschnitte (E, F, G) = 9.135,7 m² im Mittel aus https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf (S. 3)"
+    },
+    "hallenhoehe_ukb": {
+      "wert": 10.6,
+      "einheit": "m",
+      "art": "abgeleitet",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf (S. 3 nennt 'Hallenhöhe rd. 10,60 m UKB'; wegen 'rd.' als abgeleitet eingestuft)"
+    },
+    "ladetore_gesamt": {
+      "wert": 44,
+      "einheit": "Tore",
+      "art": "abgeleitet",
+      "quelle": "30 Tore mit Überladebrücken + 8 Tore mit Jumbobrücken + 6 ebenerdige Tore = 44 Ladetore gesamt aus https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf (S. 3)"
+    },
+    "tore_ueberladebruecken": {
+      "wert": 30,
+      "einheit": "Tore",
+      "art": "belegt",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf (S. 3: '30 Tore mit Überladebrücken')"
+    },
+    "tore_jumbobruecken": {
+      "wert": 8,
+      "einheit": "Tore",
+      "art": "belegt",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf (S. 3: '8 Tore mit Jumbobrücken')"
+    },
+    "tore_ebenerdig": {
+      "wert": 6,
+      "einheit": "Tore",
+      "art": "belegt",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf (S. 3: '6 ebenerdige Tore')"
+    },
+    "pkw_stellplaetze": {
+      "wert": 78,
+      "einheit": "Stellplätze",
+      "art": "belegt",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf (S. 3: '78 PKW-Stellplätze')"
+    },
+    "lkw_stellplaetze": {
+      "wert": 4,
+      "einheit": "Stellplätze",
+      "art": "belegt",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf (S. 3: '4 LKW-Stellplätze')"
+    }
+  },
+  "grundflaeche": "Rund 27.407 m² überbaute Hallenfläche (3 gekoppelte Hallenabschnitte E, F, G mit durchschnittlich rund 9.136 m² je Abschnitt, zzgl. rd. 2.525 m² aufgesetzter/integrierter Büro- und Sozialflächen) auf einem rd. 49.460 m² großen Grundstück",
+  "freier_platz": "Rund 22.053 m² unbebaute Hof-, Rangier- und Verkehrsfläche auf dem 49.460-m²-Grundstück: durchgängig asphaltierter/gepflasterter Lkw-Vorhof vor der gesamten Andienungsfront (markierte Rückwärts-Andockspuren vor den 38 Rampen-/Jumbotoren und Vorfahrt für 6 ebenerdige Tore), 78 PKW-Stellplätze, 4 LKW-Warteplätze sowie rückwärtige Umfahrts- und Gleisrandzone",
+  "anfahrt": "Straßenseitige Andienung über den breiten Lkw-Vorhof längs der gesamten Hauptfassade an 30 Standard-Überladebrücken, 8 Jumbobrücken (für Wechselbrücken/Volumen-Lkw) und 6 ebenerdige Sektionaltore (direkte Einfahrt für Stapler/Seitenentladung); direkte Terminalnähe zu den Containerterminals DIT, D3T und DKT sowie unmittelbar entlang der Hallenrückseite verlaufendes Hafengleis (auf Luftbild S. 6 sichtbar)",
+  "was_sich_bewegt": "44 Sektionaltore (30 Rampentore, 8 Jumbotore, 6 ebenerdige Tore) fahren vertikal nach oben auf; 38 hydraulische Überlade- und Jumbobrücken klappen bzw. schieben auf die Lkw-Ladefläche aus; auf dem Vorhof rangieren Sattelzüge rückwärts an die Torabdichtungen, an den ebenerdigen Toren fahren Gabelstapler ein und aus; der Hallen-Baukörper ist starr",
+  "groessen": "Ein einzelner Hallenabschnitt entspricht rund 9.136 m² Lagerfläche (mit rund 14–15 Ladetoren) bei rd. 10,60 m lichter Höhe UKB; kleinere Hafen-Stückguthallen beginnen bei ca. 3.000–5.000 m² (z. B. 6–10 Tore), der gezeigte 3-fach-Komplex Hallen E–G erreicht rd. 27.407 m² Lagerfläche mit 44 Toren auf rd. 49.460 m² Grundstück",
+  "wiederholung_beim_wachsen": "Ein kompletter Hallenabschnitt (ca. 9.000 m² Lagerfeld mit eigener Reihe aus Überladebrücken-Toren, ebenerdigem Tor, Querdach-Lichtbändern und einem der markanten dunkelblauen geschwungenen Treppentürme als Schnittstelle) wird linear längs des Lkw-Vorhofs angereiht; Zufahrtstor, zentraler PKW-Parkplatz und LKW-Wartebereich bleiben einmalig auf dem Grundstück",
+  "silhouette": [
+    "Sehr langgestreckter, flachgedeckter Stahl-/Stahlbeton-Hallenriegel (3 gekoppelte Abschnitte E, F, G, rd. 10,60 m UKB) mit weißer/silbergrauer vertikal profilierter Trapezblech-Fassade",
+    "Rhythmisch vor die Lkw-Fassade gesetzte, leicht gewölbte dunkelblaue Treppenhaus-Türme mit vertikal übereinander angeordneten Bullaugen-Fenstern und stirnseitiger Verglasung",
+    "Durchgehende erdgeschossige Ladezone aus dicht gereihten, dunkel gerahmten Torabdichtungen (Lkw-Docks) mit weißen Sektionaltoren, Rampenpuffern und gelben Einfahrhilfen am Boden, darüber zwei schmale Fensterbänder der Büro-/Mezzaninebene",
+    "Großflächiges graues Flachdach mit parallel quer über die gesamte Hallenbreite laufenden, gewölbten Lichtbändern / RWA-Kuppeln",
+    "Glatte, fensterarme Rück- und Giebelfassaden mit Stahlbetonsockel, Regenfallrohren und direkt an der Rückseite vorbeiführendem Eisenbahngleis"
+  ],
+  "bauteile": [
+    {
+      "name": "lagerhallen_e_f_g",
+      "beschreibung": "Drei aneinandergebaute, flachgedeckte Stückgut- und Logistikhallen (zusammen rd. 27.407 m² Lagerfläche, rd. 10,60 m UKB) mit Beton-Sockelzone, hellgrauer/weißer vertikal profilierter Metall-Fassade, FM-Global-Sprinkleranlage, Fernwärmeheizung, LED-Beleuchtung und quer angeordneten Dach-Lichtbändern",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "ladetor_und_rampenzone",
+      "beschreibung": "Durchgehende Lkw-Andienungsfront mit 30 Rampentoren samt hydraulischen Überladebrücken, 8 Toren mit Jumbobrücken (für tiefere Wechselbrücken/Volumenfahrzeuge) und 6 ebenerdigen Toren für seitliche/flurgebundene Entladung; schwarze Torabdichtungen, weiße Sektionaltore, Anfahrpuffer, gelbe Radführungsbügel und weiße Leitlinien auf dem Hof",
+      "beweglich": "Sektionaltore öffnen vertikal; Überladebrücken heben/senken und klappen aus",
+      "grenzen": "Tore vertikal über volle Torhöhe; Überladebrücken im Lkw-Pritschenbereich"
+    },
+    {
+      "name": "buero_mezzanin_und_treppentuerme",
+      "beschreibung": "Rd. 2.525 m² Büro- und Sozialflächen in der zweigeschossigen Rand-/Mezzaninzone über den Ladetoren (mit dunklen Fensterbändern) sowie markante vorgebaute, dunkelblaue geschwungene Treppenhaus-Türme mit runden Bullaugen-Fenstern und überdachtem Personaleingang an der Stirnseite",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    },
+    {
+      "name": "lkw_vorhof_und_stellplaetze",
+      "beschreibung": "Breiter asphaltierter/gepflasterter Andienungs- und Rangierhof vor allen 44 Ladetoren mit markierten Lkw-Andockspuren, 4 LKW-Warteplätzen, 78 PKW-Stellplätzen und umlaufender Umzäunung/Begrünung (zusammen ca. 22.053 m² unbebaute Grundstücksfläche)",
+      "beweglich": "starr",
+      "grenzen": "starr"
+    }
+  ],
+  "pflichtpunkte": [
+    "ladetor_rampe_1",
+    "ladetor_rampe_2",
+    "ladetor_rampe_3",
+    "ladetor_jumbo_1",
+    "tor_ebenerdig_1",
+    "zufahrt_lkw_hof",
+    "lkw_warteplatz_1",
+    "pkw_parkplatz",
+    "gleis_rueckseite",
+    "leuchte_ladetor_1",
+    "leuchte_ladetor_2"
+  ],
+  "farben": "Helle silbergraue/lichtgraue bis weiße vertikal profilierte Trapezblech-Fassade über grauem Stahlbetonsockel, dunkelblaue (marine-/anthrazitblaue) geschwungene Treppentürme und Fensterrahmen, schwarze Torabdichtungen mit weißen Sektionaltoren, signalgelbe Radführungsbügel an jedem Dock, mittelgraues Flachdach mit hellen transluzenten Lichtbändern",
+  "varianten": [
+    "Einzelmodul (1 Hallenabschnitt, ca. 9.000 m² Lagerfläche, ca. 14–15 Ladetore) als kompakte Hafen-Stückguthalle für mittelgroße Terminals",
+    "Kompakte Kaischuppen-Variante (ca. 5.000 m², z. B. 8 Rampentore + 1 ebenerdiges Tor) direkt hinter der Kaimauer für konventionelles Stückgut",
+    "Trimodale Schwerlast-Umschlaghalle mit eingezogenem Hallengleis und Hallen-Brückenkranen für witterungsempfindliche Stahlcoils und Projektladung"
+  ],
+  "ansichten": [
+    {
+      "blick": "expose_luftbild_tore_rueckseite_pdf",
+      "link": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf"
+    }
+  ],
+  "fehlt": [
+    "Exakte Außenlänge, Außenbreite und Attika-Gesamthöhe des Hallenriegels in Metern (nur Grundstücksfläche rd. 49.460 m², Hallenfläche rd. 27.407 m² und lichte Höhe rd. 10,60 m UKB belegt)",
+    "Zulässige Hallenbodenbelastung in t/m² bzw. kN/m² sowie exakte Rampenhöhe über Hofniveau (m)",
+    "Exakte lichte Breite und Höhe der einzelnen Rampen-, Jumbo- und ebenerdigen Tore sowie Abstand von Tor zu Tor (Achsmaß)",
+    "Genauere Aufteilung der 44 Tore auf die einzelnen Abschnitte Halle E, F und G"
+  ],
+  "gegenprobe": [
+    {
+      "wert": "grundstuecksflaeche = rd. 49.460 m², hallenflaeche = rd. 27.407 m², buero_und_sozialflaeche = rd. 2.525 m²",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (duisport-Exposé S. 1 & 3 direkt geöffnet: 'Grundstücksgröße rd. 49.460 m²', 'Hallengröße rd. 27.407 m²', 'Büro- & Sozialflächen rd. 2.525 m²')"
+    },
+    {
+      "wert": "hallenhoehe_ukb = rd. 10,60 m",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (duisport-Exposé S. 3 direkt geöffnet: 'Hallenhöhe rd. 10,60 m UKB')"
+    },
+    {
+      "wert": "tore_ueberladebruecken = 30, tore_ebenerdig = 6, tore_jumbobruecken = 8 (gesamt 44 Tore)",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (duisport-Exposé S. 3 direkt geöffnet: '30 Tore mit Überladebrücken, 6 ebenerdige Tore, 8 Tore mit Jumbobrücken')"
+    },
+    {
+      "wert": "pkw_stellplaetze = 78, lkw_stellplaetze = 4",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (duisport-Exposé S. 3 direkt geöffnet: '78 PKW-Stellplätze & 4 LKW-Stellplätze')"
+    },
+    {
+      "wert": "hallenabschnitte = 3 (Hallen E, F, G), Ausstattung LED, Fernwärme, FM-Global Sprinkleranlage",
+      "quelle": "https://duisport.de/wp-content/uploads/2025/05/duisport_Expose_Hallen_E_F_G_logport_I.pdf",
+      "geprueft_am": "2026-12-31",
+      "ergebnis": "bestätigt (duisport-Exposé S. 1, 3, 6 & 7 direkt geöffnet)"
+    }
+  ]
+}
