@@ -86,8 +86,13 @@ public sealed partial class Hafen
     private int Abholbar(int ware)
     {
         int n = 0;
-        if (Stueck(ware)) { foreach (var c in Container) if (c.Ware == ware && c.Ort == Ort.Stapel && !c.Vergeben && Anlage(c.Lager)!.Steht) n++; }
-        else foreach (var a in Anlagen) if (a is Halde { Steht: true } h && h.Ware == ware) n += Math.Max(0, h.Kg - h.Zugesagt);
+        if (Stueck(ware))
+        {
+            foreach (var a in Anlagen)
+                if (a is Lager { Steht: true, Bestand: > 0 } l && Brauchbar(l, Fahrzeugart.Lkw))
+                    foreach (var p in l.Felder) foreach (var s in l.Stapel[p.Nummer]) foreach (var c in s) if (c.Ware == ware && !c.Vergeben) n++;
+        }
+        else foreach (var a in Anlagen) if (a is Halde { Steht: true } h && h.Ware == ware && Brauchbar(h, Fahrzeugart.Kipper)) n += Math.Max(0, h.Kg - h.Zugesagt);
         return n;
     }
 }

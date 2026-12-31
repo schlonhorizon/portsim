@@ -214,7 +214,7 @@ public sealed class Fahrzeug
 /// <summary>Zähler für den Bericht. Sie beeinflussen nichts.</summary>
 public sealed class Zaehler
 {
-    public long Fahrten, KeinPlan, Geschleppt, Umbauten, Nachgebessert, Umgestapelt, Schiffe, LkwBeladen, Leer, Umgeleitet, Schaufeln;
+    public long Fahrten, KeinPlan, Geschleppt, Umbauten, Nachgebessert, Umgestapelt, Schiffe, LkwBeladen, Leer, Umgeleitet, Schaufeln, Verkeilt;
 }
 
 /// <summary>Rechnet etwas nebenher. Die Simulation kennt keine Threads, das Programm reicht ihr so etwas herein.</summary>

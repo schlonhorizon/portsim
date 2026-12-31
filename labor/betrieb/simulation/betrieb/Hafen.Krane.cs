@@ -75,10 +75,12 @@ public sealed partial class Hafen
                 k.Grund = new(Grundart.KranArbeitet, k.Nr);
                 if (Takt < k.FertigUm) return;
                 k.Zustand = Kranphase.Haelt;
+                WaehleNeu(k);
                 SetzeAb(k);
                 break;
             case Kranphase.Haelt:
-                if (Takt % 20 == k.Nr % 20) WaehleNeu(k);
+                if (Takt % 4 != k.Nr % 4) return;
+                WaehleNeu(k);
                 SetzeAb(k);
                 break;
             case Kranphase.SetztAb:
@@ -282,7 +284,9 @@ public sealed partial class Hafen
         bool passt = nochmal && (f.Ware < 0 || f.Ware == k!.Schiff!.Ware);
         int braucht = k == null ? -1 : k.Wahl.Art == Wegart.Kunde ? Fahrzeugart.Kipper : Braucht(k.Wahl.Art);
         // Drei Minuten lang hat der Kran nichts für diese Fahrzeugart, oder das Ziel ist ein anderes geworden
-        bool vergeblich = !passt || Takt - f.WartetSeit > 360 && braucht != f.Art.Nummer || f.Kg > 0 && f.Art.Nummer == Fahrzeugart.Mulde && f.Quelle != k!.Wahl.Ziel;
+        bool vergeblich = !passt || Takt - f.WartetSeit > 360 && braucht != f.Art.Nummer || f.Kg > 0 && f.Art.Nummer == Fahrzeugart.Mulde && f.Quelle != k!.Wahl.Ziel
+            // Der nächste Griff passt nicht mehr hinein. Bliebe er stehen, warteten Kran und Fahrzeug aufeinander.
+            || f.Kg > 0 && k!.Kg > 0 && f.Kg + k.Kg > Nutzlast(f);
         if (f.Kg > 0 && vergeblich) { Voll(f); return; }
         if (!vergeblich) { f.Grund = k!.Wahl.Art == Wegart.Keiner ? new(Grundart.KranHatNichts, k.Nr) : new(Grundart.WartetAufKran, k.Nr); return; }
         if (f.Art.Kunde) { SucheHalde(f); return; }

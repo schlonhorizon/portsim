@@ -91,6 +91,7 @@ public sealed partial class Hafen
         if (hier.Art == Platzart.Kranschlange && AnlageVon(hier.Werk) == k) { f.Grund = grund; return; }
         foreach (var p in k.Plaetze) if (p.Art == Platzart.Kranschlange && p.Nimmt(f.Art.Nummer) && Losfahren(f, p)) return;
         f.Grund = grund;
+        if (f.Art.Kunde && Takt - f.WartetSeit > 2 * TakteJeStunde) { Hinaus(f); if (f.Faehrt) GibAuf(f); else f.Grund = grund; }
     }
 
     /// <summary>Beladen ins Lager oder zur Halde.</summary>
@@ -110,7 +111,7 @@ public sealed partial class Hafen
                 if (Losfahren(f, p)) return;
                 grund = f.Grund;
             }
-            f.Grund = grund;
+            f.Grund = Brauchbar(l, f.Art.Nummer) ? grund : new(Grundart.GeraetKommtNicht, l.Nr, GeraetVon(l));
             // Zehn Minuten vergeblich: ein anderes Lager versuchen, falls es eins gibt
             if (Takt - f.WartetSeit > 1200 && Takt / 4 % 60 == f.Nummer % 60) NeuesLager(f, c);
             return;
@@ -132,7 +133,7 @@ public sealed partial class Hafen
     private bool NeuesLager(Fahrzeug f, Container c)
     {
         Lager? beste = null;
-        foreach (var a in Anlagen) if (a is Lager l && l.Nr != f.Ziel && Aufnahme(l, c.Ware).Leer && FreiIn(l, true) > 0 && Erreichbar(f.Ort, l, f.Art.Nummer) && (beste == null || FreiIn(l, true) > FreiIn(beste, true))) beste = l;
+        foreach (var a in Anlagen) if (a is Lager l && l.Nr != f.Ziel && Aufnahme(l, c.Ware).Leer && FreiIn(l, true) > 0 && Erreichbar(f.Ort, l, f.Art.Nummer) && Brauchbar(l, f.Art.Nummer) && (beste == null || FreiIn(l, true) > FreiIn(beste, true))) beste = l;
         if (beste == null) { if (f.Grund.Leer || Anlage(f.Ziel) is not Lager { Steht: true }) f.Grund = new(Grundart.KeinLagerFrei, c.Ware); return false; }
         if (Anlage(c.Lager) is Lager alt) alt.Unterwegs--;
         beste.Unterwegs++;
@@ -151,7 +152,7 @@ public sealed partial class Hafen
     /// <summary>Gibt es überhaupt einen Weg von hier in dieses Lager?</summary>
     private bool Erreichbar(int von, Anlage a, int art)
     {
-        foreach (var p in a.Plaetze) if (p.Nimmt(art) && p.Art is Platzart.Lager or Platzart.Uebergabe or Platzart.Abkippen or Platzart.Laden && (p.Nummer == von || Netz.Hole(von, p.Nummer, 0) != null)) return true;
+        foreach (var p in a.Plaetze) if (p.Nimmt(art) && p.Art is Platzart.Lager or Platzart.Uebergabe or Platzart.Abkippen or Platzart.Laden && Gangbar(von, p.Nummer, -1)) return true;
         return false;
     }
 
@@ -170,14 +171,15 @@ public sealed partial class Hafen
                 if (Losfahren(f, p)) return;
                 grund = f.Grund;
             }
-            f.Grund = grund;
+            f.Grund = Brauchbar(h, f.Art.Nummer) ? grund : new(Grundart.GeraetKommtNicht, h.Nr, Fahrzeugart.Radlader);
+            GibNach(f);
             return;
         }
         if (f.Holt is not { } c) { if (f.Art.Kunde) (f.Phase, f.WartetSeit) = (Phase.Hinaus, Takt); else (f.Phase, f.Ziel, f.Quelle, f.WartetSeit) = (Phase.Frei, -1, -1, Takt); return; }
         // Ein Umzug holt genau diesen Container, ein Kunde nimmt den, an den er am schnellsten herankommt
         if (ZumContainer(f, c)) return;
         var g = f.Grund;
-        if (!f.Art.Kunde && !(Takt - f.WartetSeit > 600)) return;
+        if (!f.Art.Kunde && Takt - f.WartetSeit <= 600) return;
         int genug = Felder.Aufwand + AufwandJeTakt;
         foreach (var a in Anlagen)
         {
@@ -198,7 +200,22 @@ public sealed partial class Hafen
                 if (ZumContainer(f, d)) { Hole(f, d); f.Quelle = l.Nr; return; }
             }
         }
-        f.Grund = g;
+        f.Grund = Brauchbar((Lager)Anlage(c.Lager)!, f.Art.Nummer) ? g : new(Grundart.GeraetKommtNicht, c.Lager, GeraetVon(Anlage(c.Lager)!));
+        GibNach(f);
+    }
+
+    /// <summary>
+    /// Wer leer kommt und nichts bekommt, wartet nicht ewig: Kunden fahren nach zwei Stunden leer hinaus, wie die auf der Straße.
+    /// Eigene Fahrzeuge geben den Auftrag nach einer Stunde zurück. Kommt gar kein Gerät hin, gilt das nach zehn Minuten.
+    /// </summary>
+    private void GibNach(Fahrzeug f)
+    {
+        long lang = Takt - f.WartetSeit;
+        if (lang < (f.Grund.Art == Grundart.GeraetKommtNicht ? 1200 : f.Art.Kunde ? 2 * TakteJeStunde : TakteJeStunde)) return;
+        if (f.Art.Kunde) { var g = f.Grund; Hinaus(f); if (f.Faehrt) GibAuf(f); else f.Grund = g; return; }
+        if (f.Art.Nummer == Fahrzeugart.Mulde) Zugesagt(f, -1);
+        else { Hole(f, null); if (Anlage(f.Ziel) is Lager l) l.Unterwegs--; }
+        (f.Phase, f.Ziel, f.Quelle, f.WartetSeit) = (Phase.Frei, -1, -1, Takt);
     }
 
     private bool ZumContainer(Fahrzeug f, Container c)
@@ -334,16 +351,37 @@ public sealed partial class Hafen
         bool Pruefe()
         {
             int ziel = Arbeitsplatz(p);
-            if (ziel < 0 || Netz.Hole(ziel, heim, 0) == null) return false;
-            bool hin = false;
-            for (int v = 0; v < Netz.Varianten; v++) hin |= Netz.Hole(heim, ziel, v) is { } r && (p.Art == Platzart.Uebergabe || !r.Beruehrt.Hat(p.Nummer));
-            if (!hin) return false;
-            if (p.Art == Platzart.Laden) return Kippplatz(p) is >= 0 and var k && Netz.Hole(ziel, k, 0) is { } a && !a.Beruehrt.Hat(p.Nummer) && Netz.Hole(k, ziel, 0) != null;
+            if (ziel < 0 || !Gangbar(ziel, heim, heim)) return false;
+            if (!Gangbar(heim, ziel, heim, p.Art == Platzart.Uebergabe ? -1 : p.Nummer)) return false;
+            if (p.Art == Platzart.Laden) return Kippplatz(p) is >= 0 and var k && Gangbar(ziel, k, heim, p.Nummer) && Gangbar(k, ziel, heim);
             if (p.Art != Platzart.Uebergabe) return true;
             foreach (var q in AnlageAm(p.Nummer)!.Plaetze)
-                if (q.Art == Platzart.Feld && Netz.Hole(heim, q.Nummer, 0) != null && Netz.Hole(q.Nummer, ziel, 0) != null && Netz.Hole(ziel, q.Nummer, 0) != null && Netz.Hole(q.Nummer, heim, 0) != null) return true;
+                if (q.Art == Platzart.Feld && Gangbar(heim, q.Nummer, heim) && Gangbar(q.Nummer, ziel, heim) && Gangbar(ziel, q.Nummer, heim) && Gangbar(q.Nummer, heim, heim)) return true;
             return false;
         }
+    }
+
+    private Menge _staemme;
+    /// <summary>Stammplätze aller eigenen Fahrzeuge. Darauf steht fast immer jemand, also führt darüber auf Dauer kein Weg.</summary>
+    private void StaemmeNeu()
+    {
+        _staemme = new Menge();
+        foreach (var f in Fahrzeuge) if (f.Heim >= 0) _staemme.Setze(f.Heim);
+        _machbar.Clear();
+        _entfernung.Clear();
+    }
+
+    /// <summary>Gibt es einen Weg, der über keinen fremden Stammplatz führt und auch „frei“ nicht berührt?</summary>
+    public bool Gangbar(int von, int nach, int heim, int frei = -1)
+    {
+        if (von == nach) return true;
+        var weg = _staemme;
+        if (heim >= 0) weg.Loesche(heim);
+        weg.Loesche(von);
+        weg.Loesche(nach);
+        if (frei >= 0) weg.Setze(frei);
+        for (int v = 0; v < Netz.Varianten; v++) if (Netz.Hole(von, nach, v) is { } r && !r.Beruehrt.Trifft(weg)) return true;
+        return false;
     }
 
     /// <summary>Kommt eins der Fahrzeuge dieser Art von seinem Stammplatz hierher und wieder zurück? Gibt es noch keins, zählen alle freien Stammplätze.</summary>
@@ -361,7 +399,31 @@ public sealed partial class Hafen
         return !gibts;
     }
 
-    private bool Rundweg(int platz, int heim) => Netz.Hole(heim, platz, 0) != null && Netz.Hole(platz, heim, 0) != null;
+    /// <summary>
+    /// Kann hier überhaupt ein vorhandenes Gerät arbeiten? Nach einem Umbau ist der Weg vielleicht zugebaut, dann hilft Warten nicht.
+    /// Fehlt das Gerät ganz, gilt der Platz als brauchbar: Der Spieler soll sehen, dass er eins kaufen muss.
+    /// </summary>
+    public bool Brauchbar(Halteplatz p)
+    {
+        int art = Geraet(p);
+        bool gibts = false;
+        foreach (var f in Fahrzeuge)
+        {
+            if (f.Art.Nummer != art) continue;
+            gibts = true;
+            if (Machbar(p, f.Heim)) return true;
+        }
+        return !gibts;
+    }
+
+    /// <summary>Gibt es in dieser Anlage einen Halteplatz, an dem diese Fahrzeugart bedient werden kann?</summary>
+    public bool Brauchbar(Anlage a, int art)
+    {
+        foreach (var p in a.Plaetze) if (p.Nimmt(art) && p.Art is Platzart.Lager or Platzart.Uebergabe or Platzart.Laden && p.Nimmt(art) && Brauchbar(p)) return true;
+        return false;
+    }
+
+    private bool Rundweg(int platz, int heim) => Gangbar(heim, platz, heim) && Gangbar(platz, heim, heim);
 
     // ---------------------------------------------------------------- Aufträge verteilen
 
@@ -416,7 +478,7 @@ public sealed partial class Hafen
         foreach (var g in Fahrzeuge)
         {
             if (g.Art.Nummer != art || g.Phase != Phase.Bereit || g.Faehrt || Takt < g.PauseBis || g.Partner >= 0 || g.Verkauft && g.Ort == g.Heim) continue;
-            if (kunde >= 0 ? !Machbar(Flaeche.Platz(kunde), g.Heim) : Netz.Hole(ziel, g.Heim, 0) == null) continue;
+            if (kunde >= 0 ? !Machbar(Flaeche.Platz(kunde), g.Heim) : !Gangbar(ziel, g.Heim, g.Heim)) continue;
             if (g.Ort == ziel) return g;
             var weg = ImWeg(Besetzt, g.Ort, ziel);
             weg.Loesche(g.Ort);
@@ -457,7 +519,8 @@ public sealed partial class Hafen
     }
 
     private bool ErreichtKran(Fahrzeug f, Kran k) { foreach (var p in k.Plaetze) if (p.Art == Platzart.Kran && p.Nimmt(f.Art.Nummer) && HinUndZurueck(f, p)) return true; return false; }
-    private bool HinUndZurueck(Fahrzeug f, Halteplatz p) => (p.Nummer == f.Ort || Netz.Hole(f.Ort, p.Nummer, 0) != null) && (f.Heim < 0 || Netz.Hole(p.Nummer, f.Heim, 0) != null);
+    private bool HinUndZurueck(Fahrzeug f, Halteplatz p) => Gangbar(f.Ort, p.Nummer, f.Heim) && (f.Heim < 0 ? KommtHinaus(p.Nummer) : Gangbar(p.Nummer, f.Heim, f.Heim));
+    private bool KommtHinaus(int platz) { foreach (var p in _ausfahrten) if (Gangbar(platz, p.Nummer, -1)) return true; return false; }
 
     private static bool SollLeer(Anlage a) => a.Raeumt && a.Phase == Anlagenphase.Steht || a.Phase == Anlagenphase.WirdGeraeumt;
 
@@ -466,7 +529,7 @@ public sealed partial class Hafen
     {
         foreach (var a in Anlagen)
         {
-            if (!SollLeer(a) || !Erreichbar(f.Ort, a, f.Art.Nummer)) continue;
+            if (!SollLeer(a) || !Erreichbar(f.Ort, a, f.Art.Nummer) || !Brauchbar(a, f.Art.Nummer)) continue;
             if (f.Art.Nummer == Fahrzeugart.Mulde && a is Halde { Ware: >= 0 } h && h.Kg - h.Zugesagt > 0)
             {
                 int kg = Math.Min(W(Wert.MuldeKg), h.Kg - h.Zugesagt);

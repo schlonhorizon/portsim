@@ -103,6 +103,7 @@ public sealed partial class Hafen
             case Grundart.HeimBesetzt: return "Der eigene Stellplatz ist noch nicht frei";
             case Grundart.AusfahrtBesetzt: return "Die Ausfahrt ist nicht frei";
             case Grundart.NachbarIstDran: return "Fährt gleich los";
+            case Grundart.GeraetKommtNicht: return $"{Mehrzahl(g.B)} kommen nicht zu {Name(g.A)}";
             case Grundart.KeinSchiff: return "Kein Schiff da";
             case Grundart.SchiffLegtAn: return "Das Schiff legt an";
             case Grundart.SchiffLegtAb: return "Das Schiff legt ab";

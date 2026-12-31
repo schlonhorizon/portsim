@@ -207,8 +207,8 @@ internal sealed class Pruefer(Hafen h)
             if (f.Heim >= 0 && f.Kg == 0 && f.Container == null && f.Holt == null && f.Phase is Phase.Frei or Phase.Bereit or Phase.ZumKran or Phase.AmKran && f.Heim >= 0 && f.Container == null) continue;
             long lang = h.Takt - b.Seit;
             if (lang > LaengsterHalt) (LaengsterHalt, LaengsterGrund) = (lang, Kurz(f) + ": " + h.Text(g));
-            // Fehlt ein Gerät ganz, muss der Spieler es kaufen. Der Grund sagt ihm das.
-            if (g.Art == Grundart.KeinGeraet && h.Anzahl(g.B) == 0) { b.Seit = h.Takt; continue; }
+            // Fehlt ein Gerät ganz oder ist ihm der Weg zugebaut, muss der Spieler ran. Der Grund sagt ihm das.
+            if (g.Art == Grundart.KeinGeraet && h.Anzahl(g.B) == 0 || g.Art == Grundart.GeraetKommtNicht) { b.Seit = h.Takt; continue; }
             if (lang == Grenze / 10 * 10) Melde(ref Ewig, $"steht seit {lang / Hafen.TakteJeStunde} h: {Kurz(f)}, {h.Text(g)}");
         }
         foreach (var a in h.Anlagen) if (a is Kran k && h.Text(h.Warum(k)).Length == 0) Melde(ref OhneGrund, k.Name + " wartet ohne Grund");

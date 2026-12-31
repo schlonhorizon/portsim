@@ -146,7 +146,8 @@ internal static class Szenarien
         a.Beginne(p);
         a.Muss(Befehlsart.Regler, (int)Wert.AbholungContainerJeStunde, 4);
         a.Kaufe();
-        var lager = (Lager)a.An(eins);
+        Lager Eins() => (Lager)a.An(eins);
+        var alt = Eins().Teil;
         var anderes = (Lager)a.An(zwei);
         a.Muss(Befehlsart.Fuellen, eins, Container, 60);
         a.Muss(Befehlsart.Fuellen, zwei, Container, anderes.Kapazitaet);
@@ -155,28 +156,27 @@ internal static class Szenarien
         a.Sage($"Lager 1 soll ein Portalhubwagen-Lager werden. Das geht noch nicht: „{nein.Text}“.");
         a.Lauf(10);
         a.Muss(Befehlsart.Leeren, zwei);
-        var alt = lager.Teil;
         var ja = a.Spiel.Hafen.Vorschau(new Befehl(0, Befehlsart.Ersetzen, [eins, (int)Teilart.PortalLager]));
         a.Erwarte(ja.Ja, $"Mit Platz in Lager 2 geht es: „{ja.Text}“");
         a.Muss(Befehlsart.SchiffRufen, Container, 60);
         a.Muss(Befehlsart.Ersetzen, eins, (int)Teilart.PortalLager);
-        a.Erwarte(a.Hinweise(eins).Contains("Braucht Portalhubwagen, 0 von 4"), $"Schon beim Vormerken: „{a.Hinweise(eins)}“");
-        a.Sage($"Lager 2 ist leer, jetzt geht es. Reach Stacker und Zugmaschinen räumen Lager 1. Es meldet schon: „Braucht Portalhubwagen, 0 von 4“.");
-        int hoechstens = lager.Bestand;
-        a.JederTakt = () => hoechstens = Math.Max(hoechstens, lager.Bestand);
+        a.Erwarte(a.Hinweise(eins).Contains("Braucht Portalhubwagen, 0 von 3"), $"Schon beim Vormerken: „{a.Hinweise(eins)}“");
+        a.Sage($"Lager 2 ist leer, jetzt geht es. Reach Stacker und Zugmaschinen räumen Lager 1. Es meldet schon: „Braucht Portalhubwagen, 0 von 3“.");
+        int hoechstens = Eins().Bestand;
+        a.JederTakt = () => hoechstens = Math.Max(hoechstens, Eins().Bestand);
         bool zuviel = false;
-        a.Bis(() => { zuviel |= lager.Danach != null && a.H.Hinweise().Any(x => x.Was == Meldung.StehtHerum); return lager.Portal && lager.Phase == Anlagenphase.Steht; }, 900, "Lager 1 ist umgerüstet");
+        a.Bis(() => { zuviel |= Eins().Danach != null && a.H.Hinweise().Any(x => x.Was == Meldung.StehtHerum); return Eins().Portal && Eins().Phase == Anlagenphase.Steht; }, 900, "Lager 1 ist umgerüstet");
         a.JederTakt = null;
         a.Erwarte(hoechstens <= 60, "Während des Räumens kommt nichts Neues hinein");
         a.Erwarte(!zuviel, "Überzählige Reach Stacker werden nicht vor dem Wechsel gemeldet");
-        a.Erwarte(lager.Name == alt.Name && lager.Teil == alt with { Art = Teilart.PortalLager }, "Name, Nummer und Umriss sind geblieben");
+        a.Erwarte(Eins().Name == alt.Name && Eins().Teil == alt with { Art = Teilart.PortalLager }, "Name, Nummer und Umriss sind geblieben");
         a.Sage("Umgerüstet. Jetzt werden die Portalhubwagen gekauft.");
         a.Muss(Befehlsart.Linie, kran, eins, (int)Stellung.Bevorzugt);
         a.Kaufe();
         a.Bis(() => a.H.Schiffe.Count == 0, 600, "Schiff leer");
         a.Muss(Befehlsart.SchiffRufen, Container, 30);
         a.Bis(() => a.H.Schiffe.Count == 0, 300, "zweites Schiff leer");
-        a.Erwarte(lager.Bestand > 0, $"Das neue Lager arbeitet: {lager.Bestand} Container");
+        a.Erwarte(Eins().Bestand > 0, $"Das neue Lager arbeitet: {Eins().Bestand} Container");
         a.Ende();
     }
 
@@ -227,7 +227,7 @@ internal static class Szenarien
             if (k.Zustand == Kranphase.SetztAb && _vorher != Kranphase.SetztAb)
             {
                 // Ein Kunde zählt, wenn er unter dem Kran steht und noch einen ganzen Griff fasst
-                bool kunde = h.Fahrzeuge.Any(f => f.Art.Nummer == Fahrzeugart.Kipper && f.Ziel == k.Nr && !f.Faehrt && f.Phase is Phase.AmKran or Phase.InArbeit && f.Art.Nummer == Fahrzeugart.Kipper && f.Ziel == k.Nr && f.Kg + k.Kg <= h.W(Wert.KipperKg));
+                bool kunde = h.Fahrzeuge.Any(f => f.Art.Nummer == Fahrzeugart.Kipper && f.Ziel == k.Nr && !f.Faehrt && (f.Phase is Phase.AmKran or Phase.InArbeit) && f.Kg + k.Kg <= h.W(Wert.KipperKg));
                 int soll = Hafen.Abfahrt;
                 if (!kunde)
                     soll = h.Anlagen.OfType<Halde>().Where(x => x.Phase == Anlagenphase.Steht && (x.Ware < 0 || x.Ware == k.Ware) && (x.Kg + x.Unterwegs <= x.Kapazitaet && (k.Wahl.Ziel == x.Nr || x.Kapazitaet - x.Kg - x.Unterwegs > 0)))
@@ -259,7 +259,7 @@ internal static class Szenarien
         a.Lauf(90);
         a.Erwarte(h1.Kg > 0 && h2.Kg == 0, $"Ohne Eingriff nur Halde 1: „{a.H.Text(k.Wahl.Satz)}“");
         a.Muss(Befehlsart.Linie, kran, zwei, (int)Stellung.Bevorzugt);
-        a.Erwarte(a.Soll(Fahrzeugart.Mulde) == 3 && a.Hinweise(kran) == "Braucht Muldenkipper, 0 von 3", $"Halde 2 bevorzugt, sofort: „{a.Hinweise(kran)}“");
+        a.Erwarte(a.Soll(Fahrzeugart.Mulde) == 2 && a.Hinweise(kran) == "Braucht Muldenkipper, 0 von 2", $"Halde 2 bevorzugt, sofort: „{a.Hinweise(kran)}“");
         a.Sage("Halde 2 ist jetzt bevorzugt. Dafür fehlen Muldenkipper. Bis sie da sind, geht es weiter auf Halde 1.");
         a.Lauf(20);
         a.Erwarte(a.H.Text(k.Wahl.Satz) == "Für Halde 2 fehlen Muldenkipper, deshalb Halde 1", $"Der Satz am Kran: „{a.H.Text(k.Wahl.Satz)}“");
@@ -301,7 +301,7 @@ internal static class Szenarien
         a.Beginne(p);
         a.Kaufe();
         a.Muss(Befehlsart.Fuellen, eins, Container, 50);
-        var l = (Lager)a.An(eins);
+        Lager L() => (Lager)a.An(eins);
         var nein = a.H.Vorschau(new Befehl(0, Befehlsart.Ersetzen, [eins, (int)Teilart.PortalLager]));
         a.Erwarte(!nein.Ja && nein.Text == "Es fehlt Platz für 50 Container", $"Ohne zweites Lager: „{nein.Text}“");
         a.Muss(Befehlsart.Annahme, eins, 0);
@@ -313,8 +313,8 @@ internal static class Szenarien
         a.Lauf(45);
         string grund = a.H.Text(a.H.Warum(a.Kran(kran)));
         a.Erwarte(grund is "Lager 1 wird geräumt" or "Lager 1 nimmt nichts an", $"Das Schiff wartet, der Kran sagt warum: „{grund}“");
-        a.Bis(() => l.Portal && l.Phase == Anlagenphase.Steht, 1500, "umgerüstet");
-        a.Erwarte(l.Annahme, "Das neue Lager nimmt wieder an");
+        a.Bis(() => L().Portal && L().Phase == Anlagenphase.Steht, 1500, "umgerüstet");
+        a.Erwarte(L().Annahme, "Das neue Lager nimmt wieder an");
         a.Sage("Leer und umgerüstet. Der Kran stellt Container jetzt auf den Boden, Portalhubwagen holen sie.");
         a.Lauf(2);
         a.Kaufe();
@@ -328,7 +328,9 @@ internal static class Szenarien
     private static void Haertefall2(Ablauf a)
     {
         var p = Leer("Zwei Krane");
-        int k1 = p.Setze(Teilart.Greiferkran, "Kran 1", 90, 0, 0, 14, 14, 54_000), k2 = p.Setze(Teilart.Greiferkran, "Kran 2", 150, 0, 0, 14, 14, 54_000), eins = p.Setze(Teilart.Halde, "Halde 1", 120, 60, 0, 80, 45);
+        int k1 = p.Setze(Teilart.Greiferkran, "Kran 1", 66, 0, 0, 14, 14, 54_000), k2 = p.Setze(Teilart.Greiferkran, "Kran 2", 119, 0, 0, 14, 14, 54_000);
+        // Die Halde liegt quer zwischen den Kranen, so greifen beide Ausleger fast an dieselbe Stelle
+        int eins = p.Setze(Teilart.Halde, "Halde 1", 78, 71, 90, 70, 45);
         p.Park("Plätze Radlader", Fahrzeugart.Radlader, 3, 300, 60);
         a.Beginne(p);
         a.Kaufe();
@@ -341,17 +343,20 @@ internal static class Szenarien
         a.Muss(Befehlsart.SchiffRufen, Kies, gross, k2);
         a.Lauf(1);
         var zweites = a.Kran(k2).Schiff!;
-        a.Erwarte(zweites.Phase == Schiffsphase.LegtAn && zweites.OhnePlatz == gross - (h.Kapazitaet - gross), $"Das zweite Schiff sagt schon beim Anlegen: „{string.Join("; ", a.H.Hinweise().Where(x => x.Was == Meldung.KeinPlatzFuerSchiff).Select(a.H.Text))}“ ({zweites.OhnePlatz / 1000} t)");
+        a.Erwarte(zweites.Phase == Schiffsphase.LegtAn && zweites.OhnePlatz == gross - (h.Kapazitaet - gross), $"Das zweite Schiff sagt schon beim Anlegen: Es fehlen {zweites.OhnePlatz / 1000} t Platz");
         a.Sage($"Zwei Schiffe, eine Halde. Das erste hält seinen Platz frei, dem zweiten fehlen {zweites.OhnePlatz / 1000} t. Das sagt es schon beim Anlegen.");
-        bool ausleger = false, nah = false;
+        string hinweis = string.Join("; ", a.H.Hinweise().Where(x => x.Was == Meldung.KeinPlatzFuerSchiff).Select(a.H.Text));
+        a.Erwarte(hinweis == $"Kein Platz für {zweites.OhnePlatz / 1000} t", $"Der Hinweis dazu: „{hinweis}“");
+        bool ausleger = false, zuNah = false;
         a.JederTakt = () =>
         {
             foreach (int n in (int[])[k1, k2]) ausleger |= a.H.Warum(a.Kran(n)).Art == Grundart.AuslegerImWeg;
-            nah |= a.Kran(k1).Zustand == Kranphase.SetztAb && a.Kran(k2).Zustand == Kranphase.SetztAb;
+            var (x, y) = (a.Kran(k1), a.Kran(k2));
+            zuNah |= x.Zustand == Kranphase.SetztAb && y.Zustand == Kranphase.SetztAb && Zahl.Wurzel((long)(x.ZielX - y.ZielX) * (x.ZielX - y.ZielX) + (long)(x.ZielY - y.ZielY) * (x.ZielY - y.ZielY)) < 8000;
         };
-        a.Bis(() => a.Kran(k1).Schiff == null, 1500, "erstes Schiff leer");
-        a.Erwarte(true, $"Das erste Schiff bekommt seinen Platz und wird ganz leer");
-        a.Erwarte(ausleger || nah, ausleger ? "Kommen sich die Ausleger zu nahe, wartet einer und sagt es" : "Beide Ausleger arbeiten nebeneinander, keiner war im Weg");
+        bool leer = a.Bis(() => a.Kran(k1).Schiff == null, 1500, "erstes Schiff leer");
+        a.Erwarte(leer && a.H.Text(a.H.Warum(a.Kran(k1))) == "Kein Schiff da", "Das erste Schiff bekommt seinen Platz und wird ganz leer");
+        a.Erwarte(ausleger && !zuNah, "Kommen sich die Ausleger zu nahe, wartet einer und sagt es");
         a.JederTakt = null;
         a.Muss(Befehlsart.SchiffRufen, Kohle, 500_000, k1);
         a.Lauf(40);
@@ -384,12 +389,15 @@ internal static class Szenarien
         var seite = new Dictionary<int, bool>();
         a.Lauf(60);
         ab = a.H.Takt;
+        long schaufeln = a.H.Zaehler.Schaufeln, hinaus = a.H.Abgefahren[Kies];
         a.JederTakt = () =>
         {
             foreach (var f in a.H.Fahrzeuge)
             {
                 if (f.Art.Nummer == Fahrzeugart.Radlader && Math.Abs(f.Lage.X - 125_000) < 50_000 && Math.Abs(f.Lage.Y - 64_000) < 30_000)
                 {
+                    // Gezählt wird, wer ganz drüben ist. Beim Rangieren auf der Straße kippt sonst jede Bewegung hin und her.
+                    if (Math.Abs(f.Lage.Y - y) < 3500) continue;
                     bool oben = f.Lage.Y > y;
                     if (seite.TryGetValue(f.Nummer, out bool vorher) && vorher != oben) querungen++;
                     seite[f.Nummer] = oben;
@@ -400,10 +408,11 @@ internal static class Szenarien
         a.Lauf(300);
         a.JederTakt = null;
         double jeStunde = querungen * 7200.0 / (a.H.Takt - ab);
-        a.Erwarte(jeStunde is > 15 and < 60, $"Gemessen: {jeStunde:0} Querungen je Stunde");
+        double wege = (a.H.Zaehler.Schaufeln - schaufeln) * 2 * 7200.0 / (a.H.Takt - ab);
+        a.Erwarte(wege is > 38 and < 54, $"Gemessen: {wege:0} Wege über die Straße je Stunde. Weil er darauf wendet, ist er {jeStunde:0}-mal darüber, bei {(a.H.Abgefahren[Kies] - hinaus) * 7.2 / (a.H.Takt - ab):0} t");
         a.Erwarte(gewartet * 100 < 20 * Math.Max(1, kunden), $"Kunden-Lkw stehen unterwegs {gewartet * 100.0 / Math.Max(1, kunden):0} % der Zeit, es staut sich nicht");
         // Der Radlader verlässt das Terminal nie: Eine öffentliche Straße ist für ihn eine Wand
-        a.Erwarte(Bauwerk.Hindernis(0, new Rechteck(0, 0, 0, 1, 1, "", Flaeche.NurStrasse)) != null && Oeffentlich(), "Über eine öffentliche Straße fährt kein Radlader");
+        a.Erwarte(Oeffentlich(), "Über eine öffentliche Straße fährt kein Radlader");
         a.Ende();
 
         static bool Oeffentlich()

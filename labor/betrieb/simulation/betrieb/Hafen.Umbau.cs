@@ -50,11 +50,11 @@ public sealed partial class Hafen
         {
             var (hx, hy) = r.Halb();
             bool offen = t.Art == Teilart.Zufahrt;
-            if (!offen && (r.X - hx < 0 || r.Y - hy < 0 || r.X + hx > Gelaende.Breite || r.Y + hy > Gelaende.Hoehe)) return "Liegt nicht ganz auf der Fläche";
+            // 5 mm Spiel, weil das Drehen rundet: Ein Kran beginnt genau an der Kaikante
+            if (!offen && (r.X - hx < -5 || r.Y - hy < -5 || r.X + hx > Gelaende.Breite + 5 || r.Y + hy > Gelaende.Hoehe + 5)) return "Liegt nicht ganz auf der Fläche";
             foreach (var a in Anlagen)
             {
-                if (Vertraegt(t, a.Teil)) continue;
-                foreach (var q in Umriss(a)) if (r.Trifft(q, 0)) return $"Überdeckt {a.Name}";
+                if (Ueberdeckt(t, b, a.Teil, a.Werk)) return $"Überdeckt {a.Name}";
             }
         }
         werk = b;
@@ -63,7 +63,15 @@ public sealed partial class Hafen
 
     private static bool Vertraegt(Bauteil a, Bauteil b) => a.Art == Teilart.Strasse && b.Art is Teilart.Halde or Teilart.Strasse or Teilart.Zufahrt || b.Art == Teilart.Strasse && a.Art is Teilart.Halde or Teilart.Zufahrt;
 
-    private static List<Rechteck> Umriss(Anlage a) => a.Werk?.Umrisse ?? Muster.Stelle(a.Teil, 0, new Nummern().Platz).Umrisse;
+    private static bool Ueberdeckt(Bauteil a, Bauwerk wa, Bauteil b, Bauwerk? wb)
+    {
+        wb ??= Muster.Stelle(b, 0, new Nummern().Platz);
+        // Eine Straße darf über den Ladeplatz, aber nicht durch die Schüttung
+        bool nurFest = Vertraegt(a, b) && (a.Art == Teilart.Halde || b.Art == Teilart.Halde);
+        if (Vertraegt(a, b) && !nurFest) return false;
+        foreach (var r in nurFest ? wa.Fest : wa.Umrisse) foreach (var q in nurFest ? wb.Fest : wb.Umrisse) if (r.Trifft(q, 0)) return true;
+        return false;
+    }
 
     private void Bauarbeit()
     {
@@ -161,8 +169,7 @@ public sealed partial class Hafen
             _hintergrund.Warte();
             Netz = _besser!;
             _besserUm = -1;
-            _entfernung.Clear();
-            _machbar.Clear();
+            StaemmeNeu();
             Zaehler.Nachgebessert++;
         }
         if (_besserUm >= 0 || Baustelle != null || Netz.Offen == 0) return;

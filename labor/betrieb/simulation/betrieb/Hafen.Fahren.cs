@@ -85,6 +85,7 @@ public sealed partial class Hafen
     {
         Fahrzeuge.Remove(f);
         _nach[f.Nummer] = null;
+        if (f.Heim >= 0) StaemmeNeu();
     }
 
     private void Belege(Fahrzeug f, int platz)
@@ -368,6 +369,12 @@ public sealed partial class Hafen
             Gefangene(fest, fest.Ort);
             fest = null;
             foreach (var u in _uebrig) if (Nummer(u.Wer) is { } f && Lose(f) && Takt - f.StehtSeit > 2400 && (fest == null || f.StehtSeit < fest.StehtSeit)) fest = f;
+        }
+        if (fest == null)
+        {
+            // Letzte Sicherung: Vier in einer Gasse, die alle aufeinander warten. Nach einer Stunde kommt der Wagen auch für sie.
+            foreach (var f in Fahrzeuge) if (Lose(f) && ImWegStehend(PlatzVon(f)) && f.Phase != Phase.AmKran && Takt - f.StehtSeit > TakteJeStunde && f.Container == null && f.Kg == 0 && (fest == null || f.StehtSeit < fest.StehtSeit)) fest = f;
+            if (fest != null) Zaehler.Verkeilt++;
         }
         // Auch in einem Bauwerk, das abgerissen wird, darf niemand ewig stehen
         if (fest == null && Baustelle is { Weg: not null } b && Takt - b.Seit > 2400) foreach (var f in Fahrzeuge) if (Lose(f) && _gesperrt.Hat(f.Ort)) { fest = f; break; }

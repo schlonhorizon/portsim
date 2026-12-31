@@ -61,7 +61,7 @@ public sealed partial class Hafen
             var a = Neu(t);
             a.Werk = Muster.Stelle(t, _nummern.Werk(), _nummern.Platz);
             a.Phase = Anlagenphase.Steht;
-            foreach (var w in werke) foreach (var r in a.Werk.Umrisse) foreach (var q in w.Umrisse) if (w != werke[0] && r.Trifft(q, 0)) throw new ArgumentException($"{t.Name} überdeckt etwas");
+            foreach (var b in Anlagen) if (b != a && b.Werk != null && Ueberdeckt(t, a.Werk, b.Teil, b.Werk)) throw new ArgumentException($"{t.Name} überdeckt {b.Name}");
             werke.Add(a.Werk);
             _naechsteAnlage = Math.Max(_naechsteAnlage, t.Nr + 1);
         }
@@ -116,8 +116,7 @@ public sealed partial class Hafen
             if (a is Lager l) Richte(l);
             if (a is Halde h) h.Kapazitaet = (int)((long)(h.Teil.Laenge / 100) * ((h.Teil.Tiefe - Muster.Ladeplatz) / 100) / 100 * W(Wert.HaldeKgJeQuadratmeter));
         }
-        _entfernung.Clear();
-        _machbar.Clear();
+        StaemmeNeu();
         ReserviereNeu();
     }
 

@@ -88,7 +88,7 @@ public sealed partial class Hafen
     /// <summary>Beginnt die Messung neu, weil sich an der Kette etwas geändert hat.</summary>
     private void MessungNeu()
     {
-        _entfernung.Clear();
+        StaemmeNeu();
         foreach (var a in Anlagen) if (a is Kran k) { (k.Arbeit, k.Bewegungen, k.Schiffe) = (0, 0, 0); Array.Clear(k.Gewartet); }
         foreach (var f in Fahrzeuge) (f.Beschaeftigt, f.Daheim) = (0, 0);
     }
@@ -134,7 +134,7 @@ public sealed partial class Hafen
                     }
                     else if (Braucht(w.Value.Art) is >= 0 and var art && art != Fahrzeugart.Portal) Geraet(k.Nr, art);
                     if (Warteanteil(k) >= W(Wert.WarteanteilMelden)) alle.Add(new(Meldung.WartetAufFahrzeuge, k.Nr, w == null ? -1 : Braucht(w.Value.Art), Warteanteil(k)));
-                    if (k.Schiff is { OhnePlatz: > 0, Phase: Schiffsphase.LegtAn or Schiffsphase.Entlaedt } sch && !(k.Greifer && Ware(sch.Ware).DirektInLkw && StellungVon(k.Nr, Abfahrt) != Stellung.Gesperrt)) alle.Add(new(Meldung.KeinPlatzFuerSchiff, k.Nr, sch.Ware, sch.OhnePlatz));
+                    if (k.Schiff is { OhnePlatz: > 0, Phase: Schiffsphase.LegtAn or Schiffsphase.Entlaedt } sch && !(w == null && k.Greifer && Ware(sch.Ware).DirektInLkw && StellungVon(k.Nr, Abfahrt) != Stellung.Gesperrt)) alle.Add(new(Meldung.KeinPlatzFuerSchiff, k.Nr, sch.Ware, sch.OhnePlatz));
                     break;
             }
         }
@@ -156,10 +156,10 @@ public sealed partial class Hafen
         int art = a is Halde ? Fahrzeugart.Kipper : Fahrzeugart.Lkw;
         foreach (var p in a.Plaetze)
         {
-            if (!p.Nimmt(art) || p.Art is not (Platzart.Lager or Platzart.Uebergabe or Platzart.Laden)) continue;
+            if (!p.Nimmt(art) || p.Art is not (Platzart.Lager or Platzart.Uebergabe or Platzart.Laden) || !Brauchbar(p)) continue;
             bool rein = false, raus = false;
-            foreach (var e in _einfahrten) rein |= Netz.Hole(e.Nummer, p.Nummer, 0) != null;
-            foreach (var e in _ausfahrten) raus |= rein && Netz.Hole(p.Nummer, e.Nummer, 0) != null;
+            foreach (var e in _einfahrten) rein |= Gangbar(e.Nummer, p.Nummer, -1);
+            foreach (var e in _ausfahrten) raus |= rein && Gangbar(p.Nummer, e.Nummer, -1);
             if (rein && raus) return true;
         }
         return false;

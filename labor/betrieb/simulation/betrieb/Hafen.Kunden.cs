@@ -98,7 +98,7 @@ public sealed partial class Hafen
         int beste = int.MaxValue;
         foreach (var a in Anlagen)
         {
-            if (!a.Steht || !Hat(a, ware, out var d) || Anzahl(GeraetVon(a)) == 0) continue;
+            if (!a.Steht || Anzahl(GeraetVon(a)) == 0 || !Brauchbar(a, art) || !Hat(a, ware, out var d)) continue;
             int plaetze = 0;
             foreach (var p in a.Plaetze) if (p.Art is Platzart.Lager or Platzart.Uebergabe or Platzart.Laden && p.Nimmt(art)) plaetze++;
             int grenze = a is Lager { Portal: false } ? Math.Max(1, plaetze * 2 / 3) : plaetze, dort = Dorthin(a.Nr);
@@ -108,7 +108,7 @@ public sealed partial class Hafen
         return ziel != null;
     }
 
-    private bool KommtZu(Kran k, int von, int art) { foreach (var p in k.Plaetze) if (p.Art == Platzart.Kran && p.Nimmt(art) && Netz.Hole(von, p.Nummer, 0) != null) return true; return false; }
+    private bool KommtZu(Kran k, int von, int art) { foreach (var p in k.Plaetze) if (p.Art == Platzart.Kran && p.Nimmt(art) && Gangbar(von, p.Nummer, -1) && KommtHinaus(p.Nummer)) return true; return false; }
 
     private bool Hat(Anlage a, int ware, out Container? c)
     {

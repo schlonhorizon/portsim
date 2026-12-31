@@ -92,7 +92,11 @@ internal sealed class Zufallshafen
     /// <summary>Was nicht erreichbar ist. Null heißt: Jede Kette ist geschlossen.</summary>
     public static string? Unverbunden(Hafen h)
     {
-        bool Geht(IEnumerable<Halteplatz> von, IEnumerable<Halteplatz> nach, int art) => von.Any(x => x.Nimmt(art) && nach.Any(y => y.Nimmt(art) && h.Netz.Hole(x.Nummer, y.Nummer, 0) != null));
+        // Der Weg darf über keinen Stammplatz führen: Früher oder später steht dort jemand
+        var staemme = new Menge();
+        foreach (var a in h.Anlagen) if (a.Steht) foreach (var p in a.Plaetze) if (p.Art == Platzart.Heim || p.Art == Platzart.Stellplatz && p.Nimmt(Fahrzeugart.Zug)) staemme.Setze(p.Nummer);
+        bool Weg(int von, int nach) { var m = staemme; m.Loesche(von); m.Loesche(nach); for (int v = 0; v < Netz.Varianten; v++) if (h.Netz.Hole(von, nach, v) is { } r && !r.Beruehrt.Trifft(m)) return true; return false; }
+        bool Geht(IEnumerable<Halteplatz> von, IEnumerable<Halteplatz> nach, int art) => von.Any(x => x.Nimmt(art) && nach.Any(y => y.Nimmt(art) && Weg(x.Nummer, y.Nummer)));
         IEnumerable<Halteplatz> Von(Func<Halteplatz, bool> f) => h.Anlagen.Where(a => a.Steht).SelectMany(a => a.Plaetze).Where(f);
         foreach (var a in h.Anlagen)
         {
@@ -109,7 +113,7 @@ internal sealed class Zufallshafen
                 if (p.Art is not (Platzart.Lager or Platzart.Uebergabe or Platzart.Laden)) continue;
                 int g = p.Art == Platzart.Lager ? Fahrzeugart.Stapler : p.Art == Platzart.Laden ? Fahrzeugart.Radlader : Fahrzeugart.Portal;
                 var heime = Von(q => q.Art == Platzart.Heim && q.Nimmt(g)).ToList();
-                if (heime.Count > 0 && !heime.Any(x => h.Machbar(p, x.Nummer))) return $"{a.Name}: {Fahrzeugart.Alle[g].Name} kann Platz {p.Nummer} {p.Art} nicht bedienen";
+                if (heime.Count > 0 && !heime.All(x => h.Machbar(p, x.Nummer))) return $"{a.Name}: {Fahrzeugart.Alle[g].Name} kann Platz {p.Nummer} {p.Art} nicht bedienen";
             }
             foreach (var p in a.Plaetze)
             {
@@ -117,11 +121,11 @@ internal sealed class Zufallshafen
                 for (int art = 0; art < Fahrzeugart.Anzahl; art++)
                 {
                     if (!p.Nimmt(art) || Fahrzeugart.Alle[art].Kunde && p.Art != Platzart.Kran) continue;
+                    bool jeder = !Fahrzeugart.Alle[art].Kunde;
                     var heim = Fahrzeugart.Alle[art].Kunde ? Von(q => q.Art == Platzart.Einfahrt) : Von(q => q.Art is Platzart.Heim or Platzart.Stellplatz && q.Nimmt(art));
                     var weg = Fahrzeugart.Alle[art].Kunde ? Von(q => q.Art == Platzart.Ausfahrt) : heim;
                     if (!heim.Any()) continue;
-                    bool geraet = art is Fahrzeugart.Stapler or Fahrzeugart.Portal or Fahrzeugart.Radlader;
-                    if (geraet ? !heim.Any(x => x.Nimmt(art) && Geht([x], [p], art) && Geht([p], [x], art)) : !Geht(heim, [p], art) || !Geht([p], weg, art)) return $"{a.Name}: {Fahrzeugart.Alle[art].Name} kommt nicht zu Platz {p.Nummer} {p.Art}";
+                    if (jeder ? !heim.All(x => x.Nimmt(art) && Geht([x], [p], art) && Geht([p], [x], art)) : !Geht(heim, [p], art) || !Geht([p], weg, art)) return $"{a.Name}: {Fahrzeugart.Alle[art].Name} kommt nicht zu Platz {p.Nummer} {p.Art}";
                 }
             }
         }
@@ -151,17 +155,36 @@ internal sealed class Zufallshafen
 
     private Anlage? Eine(Func<Anlage, bool> f) { var l = H.Anlagen.Where(f).ToList(); return l.Count == 0 ? null : l[_z.Unter(l.Count)]; }
 
-    private int _neubau = -1;
     private long _geprueft;
+
+    /// <summary>
+    /// Hat ein Umbau jemandem den Weg zugebaut, nimmt der Spieler ihn zurück: Das Neueste kommt wieder weg, ein ersetztes Lager wird zurückgetauscht.
+    /// Ohne das stünde der Hafen zu Recht still, und die Prüfung sagte nichts über den Betrieb.
+    /// </summary>
+    private void NimmZurueck()
+    {
+        if (H.Baustelle != null || _geprueft == H.Zaehler.Umbauten) return;
+        _geprueft = H.Zaehler.Umbauten;
+        if (Unverbunden(H) == null) return;
+        for (int i = _folge.Count - 1; i >= 0; i--)
+        {
+            var (nr, zurueck) = _folge[i];
+            if (H.Anlage(nr) is not { } a) { _folge.RemoveAt(i); continue; }
+            if (a.Phase != Anlagenphase.Steht) return;
+            if (a is Lager or Halde) { Tue(Befehlsart.Annahme, nr, 0); Tue(Befehlsart.Leeren, nr); }
+            // Geht es noch nicht, etwa weil gerade jemand etwas holt, dann in einer Minute wieder
+            if ((zurueck < 0 ? Tue(Befehlsart.Abreissen, "", nr) : Tue(Befehlsart.Ersetzen, "", nr, zurueck)) < 0) { _geprueft = -1; return; }
+            _folge.RemoveAt(i);
+            Zugebaut++;
+            return;
+        }
+    }
+
+    /// <summary>Was seit dem Anfang gebaut oder ersetzt wurde. Beim Ersetzen steht dabei, was vorher dort war.</summary>
+    private readonly List<(int Nr, int Zurueck)> _folge = [];
 
     private void Laune()
     {
-        // Hat der letzte Neubau jemandem den Weg zugebaut, muss er wieder weg
-        if (_geprueft != H.Zaehler.Umbauten && H.Baustelle == null)
-        {
-            _geprueft = H.Zaehler.Umbauten;
-            if (H.Anlage(_neubau) is { Phase: Anlagenphase.Steht } neu && Unverbunden(H) != null) { Tue(Befehlsart.Abreissen, neu.Nr); Zugebaut++; }
-        }
         int was = _z.Unter(100);
         switch (was)
         {
@@ -179,7 +202,7 @@ internal sealed class Zufallshafen
                 {
                     int art = e.Portal ? Fahrzeugart.Stapler : Fahrzeugart.Portal;
                     if (!H.Anlagen.Any(a => a.Teil.Art == Teilart.Parkplatz && a.Teil.Wert == art)) { Neubau(Teilart.Parkplatz, art); if (art == Fahrzeugart.Stapler && !H.Anlagen.Any(a => a.Teil.Art == Teilart.Parkplatz && a.Teil.Wert == Fahrzeugart.Zug)) Neubau(Teilart.Parkplatz, Fahrzeugart.Zug); }
-                    else Tue(Befehlsart.Ersetzen, e.Nr, (int)(e.Portal ? Teilart.StaplerLager : Teilart.PortalLager));
+                    else { var vorher = e.Teil.Art; if (Tue(Befehlsart.Ersetzen, "", e.Nr, (int)(e.Portal ? Teilart.StaplerLager : Teilart.PortalLager)) >= 0) _folge.Add((e.Nr, (int)vorher)); }
                 }
                 break;
             case < 65:
@@ -211,7 +234,7 @@ internal sealed class Zufallshafen
             Teilart.Parkplatz => Muster.Parkumriss(wert, wert == Fahrzeugart.Stapler ? 3 : 4), _ => (_z.Zwischen(8, 30) * 1000, _z.Zwischen(8, 20) * 1000),
         };
         for (int v = 0; v < 40; v++)
-            if (Platz(H.Gelaende.Breite, H.Gelaende.Hoehe, H.Anlagen.Select(a => a.Teil), art, l, t) is var (x, y, w)) { _neubau = Tue(Befehlsart.Bauen, art + " " + H.Takt, (int)art, x, y, w, l, t, art == Teilart.Parkplatz ? wert : 0); return; }
+            if (Platz(H.Gelaende.Breite, H.Gelaende.Hoehe, H.Anlagen.Select(a => a.Teil), art, l, t) is var (x, y, w)) { int neu = Tue(Befehlsart.Bauen, art + " " + H.Takt, (int)art, x, y, w, l, t, art == Teilart.Parkplatz ? wert : 0); if (neu >= 0) _folge.Add((neu, -1)); return; }
     }
 
     public void Laufe()
@@ -221,6 +244,7 @@ internal sealed class Zufallshafen
         for (int i = 0; i < Stunden * Hafen.TakteJeStunde; i++)
         {
             if (H.Takt == naechste) { Laune(); naechste = H.Takt + _z.Zwischen(300, 2400); }
+            if (H.Takt % 120 == 0) NimmZurueck();
             H.Schritt();
             Pruefer.Takt();
         }
@@ -233,7 +257,7 @@ internal sealed class Zufallshafen
             foreach (var a in H.Anlagen.ToList()) if (a.Raeumt) Tue(Befehlsart.Raeumen, a.Nr, 0);
             if (runde == 0) { Tue(Befehlsart.Regler, (int)Wert.AbholungContainerJeStunde, 15); Tue(Befehlsart.Regler, (int)Wert.AbholungTonnenJeStunde, 250); }
             Kaufe();
-            for (int i = 0; i < Hafen.TakteJeStunde; i++) { H.Schritt(); Pruefer.Takt(); }
+            for (int i = 0; i < Hafen.TakteJeStunde; i++) { if (H.Takt % 120 == 0) NimmZurueck(); H.Schritt(); Pruefer.Takt(); }
             if (Leer() || Pruefer.Ewig > 20) break;
         }
         Pruefer.Bilanz();
