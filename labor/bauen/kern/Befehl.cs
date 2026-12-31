@@ -64,6 +64,17 @@ public sealed class Befehl
 
     internal P Punkt(int nr) => new(Zahlen[2 * nr], Zahlen[2 * nr + 1]);
 
+    /// <summary>Der Befehl als eine Zeile Text: Art, Wert, Spieler, dann die Zahlen. Zum Aufheben und Wiedereinspielen.</summary>
+    public string Zeile => $"{Art} {Wert} {Spieler}" + (Zahlen.Length > 0 ? " " + string.Join(' ', Zahlen) : "");
+
+    /// <summary>Liest, was <see cref="Zeile"/> geschrieben hat.</summary>
+    public static Befehl AusZeile(string zeile)
+    {
+        var w = zeile.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (w.Length < 3) throw new FormatException("Ein Befehl braucht Art, Wert und Spieler.");
+        return new Befehl(Enum.Parse<BefehlArt>(w[0]), int.Parse(w[1]), w.Skip(3).Select(int.Parse).ToArray(), int.Parse(w[2]));
+    }
+
     public static Befehl Strasse(Strassentyp typ, Bogen form) =>
         new(BefehlArt.StrasseBauen, (int)typ, [form.Von.X, form.Von.Y, form.Mitte.X, form.Mitte.Y, form.Nach.X, form.Nach.Y, form.Gerade ? 1 : 0]);
     public static Befehl Typ(int stueck, Strassentyp typ) => new(BefehlArt.StrasseTyp, stueck, [(int)typ]);
@@ -142,6 +153,13 @@ public sealed class Plan
 public sealed class Bau
 {
     private readonly Stack<Zustand> _zurueck = new(), _vor = new();
+    private readonly List<(Befehl Befehl, string Grund)> _protokoll = new();
+
+    /// <summary>
+    /// Jeder Befehl seit dem leeren Zustand, in der Reihenfolge, in der er kam. Grund ist leer, wenn er ausgeführt wurde.
+    /// Spielt man die ausgeführten der Reihe nach wieder ein, steht genau derselbe Zustand da, mit derselben Geschichte für Rückgängig.
+    /// </summary>
+    public IReadOnlyList<(Befehl Befehl, string Grund)> Protokoll => _protokoll;
 
     public Karte Karte { get; }
     public Zustand Jetzt { get; private set; } = Zustand.Leer;
@@ -184,6 +202,7 @@ public sealed class Bau
             }
             Jetzt = plan.Danach;
         }
+        _protokoll.Add((b, plan.Grund));
         Gemeldet?.Invoke(plan);
         return plan;
     }
@@ -193,6 +212,7 @@ public sealed class Bau
     {
         _zurueck.Clear();
         _vor.Clear();
+        _protokoll.Clear();
         Jetzt = Zustand.Leer;
     }
 }

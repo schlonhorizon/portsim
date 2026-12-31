@@ -281,6 +281,7 @@ public partial class Oberflaeche : CanvasLayer
         rechts.AddChild(Knopf("Tageszeit", Tageszeit, "L"));
         rechts.AddChild(Knopf("Container", () => _haupt.Werke.SchalteContainer(), "B: Beispielcontainer in den Lagern zeigen"));
         rechts.AddChild(Knopf("Von oben", () => _haupt.Kamera.Draufsicht(), "T"));
+        rechts.AddChild(Knopf("Fehler merken", FehlerMerken, "F9: hebt Bild, Bauzustand und die letzten Befehle auf, mit einem Satz von dir"));
         rechts.AddChild(Knopf("Hilfe", () => _hilfe.Visible = !_hilfe.Visible, "F1"));
         var rechtsFeld = Feld(rechts);
         _wurzel.AddChild(rechtsFeld);
@@ -408,6 +409,7 @@ public partial class Oberflaeche : CanvasLayer
         _zeigerbild.AddChild(new Line2D { Points = [.. pfeil, pfeil[0]], Width = 1.4f, DefaultColor = Colors.Black });
         _wurzel.AddChild(_symbolRahmen);
         _wurzel.AddChild(_zeigerbild);
+        BaueFehlermerker();
 
         BaueHilfe();
     }
@@ -467,6 +469,7 @@ public partial class Oberflaeche : CanvasLayer
             case Key.B: _haupt.Werke.SchalteContainer(); break;
             case Key.T: _haupt.Kamera.Draufsicht(); break;
             case Key.F1: _hilfe.Visible = !_hilfe.Visible; break;
+            case Key.F9: FehlerMerken(); break;
             case Key.F11: _haupt.Vollbild = !_haupt.Vollbild; break;
         }
     }

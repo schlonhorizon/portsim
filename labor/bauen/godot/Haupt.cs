@@ -9,6 +9,7 @@ namespace Portsim.Labor.Bild;
 /// Das Baulabor: nur bauen, sonst nichts. Der Bauzustand liegt in <see cref="Bau"/> und ändert sich nur über Befehle.
 /// Das Bild liest ihn und zeichnet nach jedem Befehl genau das neu, was sich geändert hat.
 /// Start mit Bildern per Befehlszeile: Baulabor.exe -- --skript=Datei --bilder=Ordner
+/// Start mit einem gemerkten Fehler: Baulabor.exe -- --fehler=Ordner
 /// </summary>
 public partial class Haupt : Node3D
 {
@@ -46,6 +47,9 @@ public partial class Haupt : Node3D
         var angaben = OS.GetCmdlineUserArgs();
         string? skript = angaben.FirstOrDefault(a => a.StartsWith("--skript="))?["--skript=".Length..];
         string? bilder = angaben.FirstOrDefault(a => a.StartsWith("--bilder="))?["--bilder=".Length..];
+        // Ein gemerkter Fehler: genau dieser Bauzustand, dieselbe Kamera
+        string? fehler = angaben.FirstOrDefault(a => a.StartsWith("--fehler="))?["--fehler=".Length..];
+        if (fehler != null) Oberflaeche.LadeFehler(fehler);
         if (skript != null) AddChild(new Skript(this, skript, bilder ?? "."));
     }
 

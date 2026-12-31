@@ -24,6 +24,9 @@ public partial class Kamera : Camera3D
     /// <summary>Der Punkt, um den sich die Kamera gerade wirklich dreht.</summary>
     public Vector3 Punkt => _blick;
     public float Abstand => _abstandZiel;
+    /// <summary>Gier und Neigung in Grad, wie <see cref="Stelle"/> sie nimmt.</summary>
+    public float Gier => Mathf.RadToDeg(_gierZiel);
+    public float Neigung => Mathf.RadToDeg(_neigungZiel);
 
     /// <param name="boden">Höhe der Oberfläche an einer Stelle im Bild, Land oder Wasserspiegel.</param>
     /// <param name="karte">Die bebaubare Fläche in x und z.</param>

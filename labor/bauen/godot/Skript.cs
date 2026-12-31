@@ -253,6 +253,10 @@ public partial class Skript : Node
             case "option": werkzeug.Option(w[1], w[2]); return true;
             case "maus": werkzeug.Zeige(Stelle(w[1], w[2])); return true;
             case "zeiger": werkzeug.ZeigerWeg(); return true;
+            // „fehler Ein Satz“ hebt den Stand auf wie die Taste „Fehler merken“, in den Ordner „fehler“ bei den Bildern
+            case "fehler":
+                _haupt.Oberflaeche.SpeichereFehler(string.Join(' ', w.Skip(1)), GetViewport().GetTexture().GetImage(), Path.Combine(_ordner, "fehler"));
+                return true;
             // Hinweise: „hinweis 0“ zeigt den Satz des ersten Symbols, „hinweis aus“ keinen, „hinweis weiter“ drückt den Zähler oben
             case "hinweis":
                 if (w[1] == "weiter") _haupt.Oberflaeche.NaechsterHinweis();

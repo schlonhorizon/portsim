@@ -1,44 +1,34 @@
-# Baulabor: Ergebnis der zweiten Runde
+# Baulabor, Auftrag O: Zwischenstand vom 2026-12-31
 
-Auftrag K aus `docs/NACHT.md`, Stand 2026-12-30. Urteile der Abnehmer in `ABNAHME.md`, Bedienung und alle eigenen Entscheidungen in `README.md`, Bilder in `bilder/` mit `bilder/LIES-MICH.md`.
+Der Auftrag ist **nicht fertig**. Die Arbeit brach ab, weil das Nutzungslimit des Agenten erreicht war. Teil 1 bis 7 sind gebaut und gesichert, die Abnahme fehlt.
 
-## Mängel
+## Mängel und Offenes, zuerst
 
-- **Vier Straßen auf engem Raum sind nicht abgenommen.** `vier-strassen` ist bei zwei fremden Abnehmern durchgefallen. Die Vorfahrt ist jetzt lesbar, aber es bleiben zwei Asphaltkeile von rund 25 × 35 m ohne Markierung. Ursache: Münden zwei Arme im spitzen Winkel nebeneinander, teilen sie sich den Belag, bis ihre Ränder auseinanderlaufen. Abhilfe wäre ein Mindestwinkel oder eine Sperrfläche. Das habe ich nicht entschieden.
-- **Kreuzungen:** Hat eine gemeinsame Form keine zweite durchgehende Straße, warten an der Nachbarkreuzung alle Arme (`abriss-neben-c`). Die Einbahn hat mit 12 m Eckradius die größte Kreuzung.
-- **Einfahrten:** Der Übergang ist bündig, schräg aber eckig, mit Knick in der Randlinie. Eine Einfahrt, an der eine Straße endet, lässt sich nicht wegnehmen. Ein Abnehmer wertet das als Verstoß gegen Regel 6. Erlaubt man es, stehen Straße und Parkplatz ineinander.
-- **Küste:** Kein Einschnitt mehr. An Mauerenden im Wasser ragt eine Steinschüttung über die Kaikante, daneben gibt es kleine Stufen in der Uferlinie (`leon4-ende-west`). Hinter der Auffüllung bleibt ein Streifen alter Strand.
-- **Krane:** Die Ringe sind nur in Vorschau und Auswahl zu sehen. Nach dem Bau zeigt nur das Schild, dass zwei Krane einander im Weg stehen.
-- **Parken:** Der große Parkplatz bleibt ein Rechteck. `PKW` am Boden ist größer als vorher, aber die kleinste Schrift.
-- **Nur von mir geprüft:** vier Änderungen nach dem letzten Urteil (Zeiger in `echte-maus-6`, Beckenrot beim Mauerabriss, Ausschnitt von `mitte`, Meldung in `einfahrt-besetzt`).
-- **Kein Mensch hat das Labor bedient.** Es fehlen Bilder für: Straße, die an einer Einfahrt endet statt beginnt, Abstellfläche mit Zufahrt, leicht schräge Straße in `leon1`.
-- Sehr schmale Splitterflächen werden gebaut. Schilder benachbarter Bauwerke überlappen.
+- **Abnahme fehlt ganz:** keine zwölf Abläufe als Bildfolge, keine `ablaeufe.html`, kein Urteil fremder Agenten. Auch `vier-strassen` hat noch kein Fremder beurteilt.
+- **Die startbare Windows-Fassung im Ordner `labor-bauen` ist alt** (Stand Teil 1 und 2). Neu bauen: `powershell -ExecutionPolicy Bypass -File labor/bauen/bauen.ps1 -Ziel <Ordner>`.
+- **Die Mac-Fassung ist alt** (Stand Beginn von Teil 1 und 2, einmal über GitHub Actions gebaut und gestartet). Auf einem echten Mac ist sie nicht geprüft. „Fehler merken“ ist auf dem Mac ungeprüft.
+- **Der Ordner `bilder/`, `README.md` und `bilder/LIES-MICH.md` zeigen noch den Stand von Auftrag K.**
+- `vier-strassen`: Die Keile sind kleiner und haben eine Mittellinie, eine Sperrfläche gibt es nicht. Zwischen der senkrechten Straße und der Schrägen bleibt Belag ohne Linie. Die Schräge wird in der Szene ohne Winkelhilfe gezogen, mit 45-Grad-Einrasten lehnt die Regel gegen Überlagern sie ab.
+- „Fehler merken“: Solange die Frage nach dem Satz offen ist, baut ein Klick daneben weiter. Geprüft ist das Speichern und Laden per Skript, nicht die Frage mit echter Tastatur.
+- Der weiche Übergang vor einer Einfahrt ist nur gezeichnet und nicht gegen Bebauung geschützt.
+- Nicht gebaut: Teil 8 ganz (Reach-Stacker- und Portalhubwagen-Lager, Belag aus der Look-Probe, Einsinken), Typ ändern durch Darüberziehen, Reihen um 90 Grad drehen, geteilte Gasse.
 
 ## Was geht
 
-- **Abriss-Vorschau:** Rot ist der Belag, der nach dem Klick fehlt. Prüfung `flaechen`: 3.000 zufällige Netze, 31.365 Abrisse, 8.154.900 Stellen, 0 Abweichungen. 3.562 Stücke verloren dabei ihre Nummer, keines war rot. Verglichen werden Flächen, nicht Nummern. Abnehmer: behoben.
-- **Kreuzungen:** gemeinsame Form bei dichten Kreuzungen. Genau eine durchgehende Straße je Form, ihre Mittelstriche laufen durch, ihre Randlinie läuft gestrichelt weiter. Haltelinien an allen anderen Armen. Eckradius je Straßenart.
-- **Anschlüsse:** Lagergassen und große Parkplätze haben Einfahrten mit Pfosten und Pfeilen. Straßen rasten dort ein, auch schräg.
-- **Parken:** Parkstreifen an einer Straße, freie Abstellfläche mit beliebigen Ecken, großer Parkplatz mit setzbaren Einfahrten. Der Zweck steht am Boden. Fehlt die Zufahrt, sagt es ein Schild.
-- **Küste:** Neben dem Becken wird kein Strand mehr abgegraben. 313 zufällige Mauern am Ufer, 838.770 Stellen an Land, keine abgegraben.
-- **Krane:** Wendekreis grün oder gelb, Reichweite als dünne Linie, rot nur der belegte Standplatz.
-- **Prüfung im Kern:** 12.000 zufällige Eingriffe, 6.431 ausgeführt, 637.578 Höhen verglichen, 0 Abweichungen bei Unberührtem.
-- **Selbst gesucht:** 18.000 zufällige Klicks im laufenden Labor, kein Absturz.
-- **Bilder:** 425 Bilder zu 58 Szenen, von neun fremden Abnehmern in zwei Durchgängen beurteilt. Nach Rückgängig überall 0 Bildpunkte, außer in der Gegenprobe. Beide Gegenproben wurden jedes Mal gefunden. Leons vier Szenen bestehen. Von seinen fünf Situationen bestehen vier.
+1. Straßen ziehen: Gerade, Bogen, freie Kurve, Rechtsklick nimmt einen Klick zurück, parallel, Punkte verschieben, Pipette.
+2. Einrasten auf 90, 45 und 15 Grad mit Winkelbogen, Länge, Halbmesser, Hilfslinien und Rasterpunkten. Umschalt setzt aus.
+3. Ruhe: Symbole statt Sätze, der Satz beim Draufzeigen, oben „N Hinweise“ zum Durchspringen.
+4. Lager und Straße als Einheit: Die Straße läuft durch die Gasse, eigener Boden nur unter den Stellplätzen, auch am Parkplatz. Das Lager rastet parallel ein und zeigt Reihen und Plätze als Zahl.
+5. Krane: Kreis ist die ganze Reichweite, grün frei, gelb mit Kran darin, ohne Schild.
+6. Kreuzungen: kleinere Ausrundung in spitzen Ecken, Einfahrten ohne Knick.
+7. „Fehler merken“ (F9 oder Knopf oben): legt im Ordner `fehler` neben dem Programm Bild, Bauzustand, die letzten 200 Befehle und den Satz ab. Doppelklick auf `laden.cmd` im Ordner lädt genau diesen Stand, oder `Baulabor.exe -- --fehler=<Ordner>`.
+
+Prüfungen (`Pruefung.dll alles`) nach Teil 7: nebenbei, flaechen, formen, szenen, gasse, leuchten (12000 Züge), alle mit 0 Abweichungen.
 
 ## Selbst entschieden
 
-Die ganze Liste steht in `README.md` unter „Zweite Runde“. Das Wichtigste:
+Winkelfenster 8, 6 und 4 Grad. Rasterschritt 10 m. Einfahrten fangen auf ganzer Breite. Rechtsklick nimmt nur gesetzte Klicks zurück, Gebautes nimmt Strg+Z zurück. Symbole gruppieren unter 36 Bildpunkten Abstand. Die Meldung oben zeigt nur die erste Zeile, 2,5 s. Im Krankreis zählt der Abstand der Mitten. Lager ohne Rahmen, Pfosten und Pfeile. Straße durch die Gasse nur bei geraden Straßen und Containerlagern, 1,5 m Toleranz. Lagerlänge rastet auf ganze Plätze. Ausrundung schrumpft unter 80 Grad. Fehlerordner auf dem Mac: `Dokumente/Baulabor-Fehler`.
 
-- Gearbeitet wurde im Klon `klon-k`, weil der Ordner `klon-i` schon einer anderen Sitzung gehörte.
-- Vorfahrt: Durch fährt die breiteste Straße, bei gleicher Breite die ältere. Leon hat keine Regel genannt.
-- Eckradius 6 m, mit einer vierspurigen Straße 5 m, an einer Einbahn 12 m. Abgeleitet, nicht nachgemessen.
-- Wenderadius 9 m, Reichweite 54 m (Mobilkran) und 40 m (Greiferkran), geschätzt. Der Ring wird nie rot.
-- Stellplatzmaße und der Zweck „Autos“ sind geschätzt. Parkstreifen und Abstellflächen haben keine eigenen Einfahrten.
-- Neben dem Becken wird nur Grund unter Wasser abgegraben. Am Beckenrand hält eine Wand den Boden.
+## Mac-Fassung laden
 
-## Starten
-
-Doppelklick auf `G:\Coding Workspace\Portsim\labor-bauen\Baulabor.exe`. F1 zeigt die Bedienung, 7 ist Parken mit Art und Zweck.
-Neu bauen: `powershell -ExecutionPolicy Bypass -File labor\bauen\bauen.ps1 -Ziel "G:\Coding Workspace\Portsim\labor-bauen"`.
-Bilder neu aufnehmen: `powershell -ExecutionPolicy Bypass -File labor\bauen\bilder.ps1`.
+GitHub, Repo, „Actions“, „Baulabor für macOS bauen“, neuester grüner Lauf, unter „Artifacts“ `Baulabor-mac.zip` laden und entpacken. `Baulabor.app` nach „Programme“ ziehen, doppelklicken, die Meldung schließen, dann in den Systemeinstellungen unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.
