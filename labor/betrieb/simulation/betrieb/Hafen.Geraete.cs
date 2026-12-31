@@ -124,6 +124,15 @@ public sealed partial class Hafen
         if (f.Container is { } c)
         {
             if (Anlage(f.Ziel) is not Lager l || !l.Steht || !Aufnahme(l, c.Ware).Leer && l.Phase != Anlagenphase.Steht || c.Lager != l.Nr) { if (!NeuesLager(f, c) && Anlage(f.Ziel) is not Lager { Steht: true }) return; l = (Lager)Anlage(f.Ziel)!; }
+            // Das Lager soll weg, und kein Gerät kommt mehr hin. Wartete der Abriss auf diese Ladung und sie auf das Gerät, würde beides nie fertig.
+            // Sie bleibt auf dem Fahrzeug, bis es wieder ein Lager gibt, meistens das neue an derselben Stelle.
+            if (l.Phase == Anlagenphase.WirdGeraeumt && AnlageAm(f.Ort) != l && !Brauchbar(l, f.Art.Nummer))
+            {
+                if (NeuesLager(f, c)) return;
+                l.Unterwegs--;
+                (c.Lager, f.Ziel, f.Grund) = (-1, -1, new(Grundart.KeinLagerFrei, c.Ware));
+                return;
+            }
             var grund = new Grund(Grundart.LagerplatzBesetzt, l.Nr);
             int genug = Felder.Aufwand + AufwandJeTakt, n = l.Portal ? l.Plaetze.Count : l.Felder.Count, ab = (f.Nummer + (int)(Takt / 4 % 7)) % n;
             for (int k = 0; k < n && Felder.Aufwand < genug; k++)
