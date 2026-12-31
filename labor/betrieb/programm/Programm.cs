@@ -15,11 +15,15 @@ internal static class Programm
                 var funde = Waechter.Suche(typeof(Hafen).Assembly.GetTypes());
                 foreach (string f in funde) Console.Error.WriteLine("Nicht erlaubt in der Simulation: " + f);
                 return funde.Count == 0 ? 0 : 1;
+            case "bedarf": return Messung.Bedarf();
+            case "gegenprobe": return Gegenprobe.Alle();
+            case "gleich": return Gleichheit.Pruefe(a.Length > 1 && !a[1].StartsWith("--") ? a[1] : "pruefsummen.txt", a.Contains("--neu"));
+            case "lade": return Lade(a[1]);
             case "probe": return Probe(int.Parse(a[1]));
             case "zufall": return Zufaellig(int.Parse(a[1]), int.Parse(a[2]), a.Length > 3 ? int.Parse(a[3]) : 8);
             case "szenarien": return Szenen(a.Skip(1).Where(x => !x.StartsWith("--")).ToArray(), a.Contains("--genau"));
             case "ansicht": return Ansicht(a.Length > 1 ? a[1] : "ansicht.html");
-            default: Console.WriteLine("szenarien [Name …] | bedarf | gegenprobe | gleich | zufall VON ANZAHL KERNE | ansicht DATEI | lade ORDNER | sauber"); return 1;
+            default: Console.WriteLine("szenarien [Name …] | bedarf | gegenprobe | gleich | zufall VON ANZAHL KERNE | ansicht DATEI | lade ORDNER | probe 1–3 | sauber\n„gleich“ vergleicht mit pruefsummen.txt, mit --neu schreibt es sie"); return 1;
         }
     }
 
@@ -43,6 +47,20 @@ internal static class Programm
         });
         foreach (string z in zeilen) Console.WriteLine(z);
         return gut ? 0 : 1;
+    }
+
+    /// <summary>Lädt, was „Fehler merken“ abgelegt hat, und spielt es eine Stunde weiter.</summary>
+    private static int Lade(string ordner)
+    {
+        var (s, gleich, stand) = Dateien.Lade(System.IO.Path.Combine(ordner, "stand.json"));
+        Console.WriteLine($"„{stand.Satz}“, {s.Hafen.Takt / 7200.0:0.0} h. {(gleich ? "Genau derselbe Stand." : "FEHLER: Es kommt etwas anderes heraus als beim Merken.")}");
+        Zeige(s.Hafen);
+        var p = new Pruefer(s.Hafen);
+        for (int i = 0; i < Hafen.TakteJeStunde; i++) { s.Hafen.Schritt(); p.Takt(); }
+        Console.WriteLine($"Eine Stunde später, {p.Fehler} Fehler:");
+        foreach (string m in p.Meldungen) Console.WriteLine("  " + m);
+        Zeige(s.Hafen);
+        return gleich && p.Fehler == 0 ? 0 : 1;
     }
 
     /// <summary>Nimmt alle Szenarien auf und schreibt eine einzelne HTML-Datei.</summary>

@@ -252,7 +252,8 @@ public sealed partial class Hafen
         bool raus = _gesperrt.Hat(f.Ort) || AnlageAm(f.Ort) is not { Steht: true };
         // Gibt es gar keins mehr, wartet ein Kunde nicht darauf, dass der Spieler eins kauft
         bool umsonst = f.Art.Kunde && f.Kg == 0 && Anzahl(art) == 0;
-        if (!raus && (Takt - f.WartetSeit < 1200 || !umsonst && !EinerFrei(art))) return;
+        if (!raus && (Takt - f.WartetSeit < 1200 || !umsonst && !EinerFrei(art) && Takt - f.WartetSeit < TakteJeStunde)) return;
+        umsonst |= f.Art.Kunde && f.Kg == 0 && Takt - f.WartetSeit > 2 * TakteJeStunde;
         if (umsonst) { Hinaus(f); if (f.Faehrt) GibAuf(f); return; }
         if (f.Kg > 0) { Zugesagt(f, -1, f.Zusage - f.Kg); Voll(f); return; }
         var alt = f.Phase;
@@ -333,11 +334,36 @@ public sealed partial class Hafen
             for (int v = 0; v < Netz.Varianten; v++)
             {
                 if (Netz.Hole(f.Heim, ziel, v) is not { } w) break;
-                if (!w.Beruehrt.Trifft(steht)) return true;
+                if (w.Beruehrt.Trifft(steht)) continue;
+                // Es muss auch wieder heimkommen, solange die anderen noch dastehen
+                if (KommtZurueck(p, ziel, f.Heim, steht)) return true;
+                break;
             }
         }
         // Ohne Gerät darf er trotzdem hin, sonst sähe niemand, dass eins fehlt
         return !gibts;
+    }
+
+    /// <summary>
+    /// Kommt das Gerät nach der Arbeit wieder heim? Entweder an dem bedienten Fahrzeug vorbei, oder dieses kann zuerst wegfahren, während das Gerät noch dasteht.
+    /// Sonst versperren sich beide gegenseitig den Weg.
+    /// </summary>
+    private bool KommtZurueck(Halteplatz p, int ziel, int heim, Menge steht)
+    {
+        steht.Setze(p.Nummer);
+        if (Frei(ziel, heim, steht)) return true;
+        steht.Loesche(p.Nummer);
+        if (!Frei(ziel, heim, steht)) return false;
+        steht.Setze(ziel);
+        if (_ausfahrten.Count == 0) return true;
+        foreach (var a in _ausfahrten) if (Frei(p.Nummer, a.Nummer, steht)) return true;
+        return false;
+
+        bool Frei(int von, int nach, in Menge m)
+        {
+            for (int v = 0; v < Netz.Varianten; v++) if (Netz.Hole(von, nach, v) is { } r && !r.Beruehrt.Trifft(m)) return true;
+            return false;
+        }
     }
 
     private readonly Dictionary<(int Platz, int Heim), bool> _machbar = [];
@@ -351,7 +377,7 @@ public sealed partial class Hafen
         bool Pruefe()
         {
             int ziel = Arbeitsplatz(p);
-            if (ziel < 0 || !Gangbar(ziel, heim, heim)) return false;
+            if (ziel < 0 || !Gangbar(ziel, heim, heim) || p.Art != Platzart.Uebergabe && !KommtZurueck(p, ziel, heim, default)) return false;
             if (!Gangbar(heim, ziel, heim, p.Art == Platzart.Uebergabe ? -1 : p.Nummer)) return false;
             if (p.Art == Platzart.Laden) return Kippplatz(p) is >= 0 and var k && Gangbar(ziel, k, heim, p.Nummer) && Gangbar(k, ziel, heim, p.Nummer);
             if (p.Art != Platzart.Uebergabe) return true;

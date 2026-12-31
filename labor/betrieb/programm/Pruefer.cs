@@ -13,7 +13,7 @@ internal sealed class Pruefer(Hafen h)
     private sealed class Bild
     {
         public Lage Lage;
-        public bool Neu = true, Bewegt;
+        public bool Neu = true, Bewegt, Ohne;
         public Kasten[] Kaesten = [];
         public int Mx, My;
         public long Gesehen, Seit;
@@ -203,6 +203,8 @@ internal sealed class Pruefer(Hafen h)
             if (steht && (g.Leer || h.Text(g).Length == 0)) Melde(ref OhneGrund, "wartet ohne Grund: " + Kurz(f));
             var stand = (f.Phase, f.Ort, f.Kg);
             if (!steht || stand != b.Stand) { b.Stand = stand; b.Seit = h.Takt; continue; }
+            // „Fährt gleich los“ ist nur die ersten Sekunden ein Grund
+            if (g.Art == Grundart.NachbarIstDran && h.Takt - b.Seit > 120) { if (!b.Ohne) Melde(ref OhneGrund, "sagt seit einer Minute, es fahre gleich los: " + Kurz(f)); b.Ohne = true; } else b.Ohne = false;
             // Wer leer auf seinem Stellplatz auf Arbeit wartet, darf das beliebig lange
             if (f.Heim >= 0 && f.Kg == 0 && f.Container == null && f.Holt == null && f.Phase is Phase.Frei or Phase.Bereit or Phase.ZumKran or Phase.AmKran && f.Heim >= 0 && f.Container == null) continue;
             long lang = h.Takt - b.Seit;
