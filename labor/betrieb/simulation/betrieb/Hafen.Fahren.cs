@@ -226,6 +226,8 @@ public sealed partial class Hafen
 
     private int _vorrang = -1;
     private Menge _freihalten;
+    /// <summary>Wartet der mit dem Vorrecht auf ein Gerät, steht hier, wer es ist.</summary>
+    private int _wartetAufGeraet = -1;
 
     /// <summary>
     /// Kommt jemand zehn Minuten nicht weg, weil ihm andere immer wieder zuvorkommen, darf niemand mehr auf Plätze fahren, die er braucht.
@@ -233,7 +235,7 @@ public sealed partial class Hafen
     /// </summary>
     private void Vorrang()
     {
-        _vorrang = -1;
+        _vorrang = _wartetAufGeraet = -1;
         // Wer im Weg steht und wer vergeblich auf ein Gerät wartet, wechseln sich vorn ab
         int vorn = (int)(Takt / 1800 % 2);
         for (int i = 0; i < 3; i++)
@@ -300,6 +302,7 @@ public sealed partial class Hafen
         if (g == null) foreach (var x in Fahrzeuge) if (x.Art.Nummer == Geraet(p) && x.Phase == Phase.Bereit && Machbar(p, x.Heim)) { g = x; break; }
         if (ziel < 0 || g == null || g.Faehrt || g.Ort == ziel || Netz.Hole(g.Ort, ziel, 0) is not { } r) return;
         _vorrang = g.Nummer;
+        _wartetAufGeraet = f.Nummer;
         _freihalten = r.Beruehrt;
         AuchZurueck(f, p);
         if (Netz.Hole(ziel, g.Heim, 0) is { } h) _freihalten.Vereinige(h.Beruehrt);
@@ -452,8 +455,11 @@ public sealed partial class Hafen
         {
             Gefangene(fest, fest.Ort);
             fest = null;
-            foreach (var u in _uebrig) if (Nummer(u.Wer) is { } f && Lose(f) && Takt - f.StehtSeit > 2400 && (fest == null || f.StehtSeit < fest.StehtSeit)) fest = f;
+            // Ein Container am Boden oder ein Gerät bei der Arbeit versperrt den Weg nur kurz. Eingeschlossen ist, wer es zehn Minuten am Stück bleibt.
+            foreach (var f in Fahrzeuge) if (!_uebrig.Exists(u => u.Wer == f.Nummer)) f.FestSeit = -1; else if (f.FestSeit < 0) f.FestSeit = Takt;
+            foreach (var u in _uebrig) if (Nummer(u.Wer) is { } f && Lose(f) && Takt - f.StehtSeit > 2400 && Takt - f.FestSeit > 1200 && (fest == null || f.StehtSeit < fest.StehtSeit)) fest = f;
         }
+        else foreach (var f in Fahrzeuge) f.FestSeit = -1;
         if (fest == null)
         {
             // Letzte Sicherung: Vier in einer Gasse, die alle aufeinander warten. Nach einer Stunde kommt der Wagen auch für sie.
@@ -471,6 +477,7 @@ public sealed partial class Hafen
         fest.Lage = Flaeche.Platz(fest.Heim).Lage(fest.Art);
         Belege(fest, fest.Heim);
         fest.StehtSeit = fest.WartetSeit = Takt;
+        fest.FestSeit = -1;
         fest.Phase = fest.Phase switch { Phase.AnLadung => Phase.ZurLadung, Phase.AmLager => Phase.ZumLager, Phase.AmKran => fest.Kg > 0 || fest.Container != null ? Phase.ZumLager : Phase.ZumKran, var p => p };
         Felder.Setze(fest);
     }

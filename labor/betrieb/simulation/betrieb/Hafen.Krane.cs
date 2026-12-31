@@ -152,12 +152,16 @@ public sealed partial class Hafen
             case Wegart.Boden:
                 k.ZielPlatz = -1;
                 int blockiert = -1;
+                bool vorrang = false;
                 foreach (var p in k.Plaetze)
                 {
                     if (p.Art != Platzart.Boden || _gesperrt.Hat(p.Nummer) || !Erreicht(p, Fahrzeugart.Portal)) continue;
+                    // Wartet jemand schon lange darauf, hier vorbeizukommen, stellt der Kran ihm keinen neuen Container in den Weg
+                    if (_vorrang >= 0 && _freihalten.Hat(p.Nummer)) { vorrang = true; continue; }
                     if (!Boden.Hat(p.Nummer) && !Besetzt.Hat(p.Nummer) && !p.Konflikt.Trifft(Besetzt) && Felder.Stelle(p.Nummer)) { k.ZielPlatz = p.Nummer; break; }
                     if (blockiert < 0) blockiert = p.Nummer;
                 }
+                if (k.ZielPlatz < 0 && vorrang && blockiert < 0) { k.Grund = new(Grundart.PlatzFreigehalten, _vorrang); return; }
                 if (k.ZielPlatz < 0) { k.Grund = new(Anzahl(Fahrzeugart.Portal) == 0 ? Grundart.FehltGeraet : Grundart.BodenVoll, k.Wahl.Ziel, Fahrzeugart.Portal); return; }
                 Boden.Setze(k.ZielPlatz);
                 Bodenstand++;

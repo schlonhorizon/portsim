@@ -35,6 +35,7 @@ public sealed partial class Hafen
             fahren.Wert(f.Partner * 16L + f.Schrittnr % 16);
             fahren.Wert(f.WartetSeit);
             fahren.Wert(f.StehtSeit);
+            fahren.Wert(f.FestSeit);
             fahren.Wert(f.FertigUm);
             fahren.Wert(f.WiederUm);
             fahren.Wert(f.PauseBis);

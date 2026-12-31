@@ -190,6 +190,8 @@ public sealed class Fahrzeug
 
     /// <summary>Takt, seit dem es ohne Bedienung steht.</summary>
     public long StehtSeit;
+    /// <summary>Seit wann es ohne Unterbrechung eingeschlossen ist. -1, wenn es wegkommt.</summary>
+    public long FestSeit = -1;
     /// <summary>Takt, seit dem es auf seinen nächsten Auftrag oder Platz wartet. Danach richtet sich die Reihenfolge.</summary>
     public long WartetSeit;
     public long FertigUm, WiederUm;

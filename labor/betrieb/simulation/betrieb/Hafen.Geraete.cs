@@ -530,9 +530,15 @@ public sealed partial class Hafen
             if (c.Ort == Ort.Boden && !c.Vergeben && Anlage(c.Lager) is Lager { Steht: true }) liste.Add(new(Fahrzeugart.Portal, c.Bei, -1, c.Nr, c.Seit - 600));
         liste.Sort((a, b) => a.Seit != b.Seit ? a.Seit.CompareTo(b.Seit) : a.Fahrzeug != b.Fahrzeug ? a.Fahrzeug - b.Fahrzeug : a.Container - b.Container);
         Span<bool> leer = stackalloc bool[Fahrzeugart.Anzahl];
-        foreach (var a in liste) if (!leer[a.Art] && !Vergib(a)) leer[a.Art] = !EinerFrei(a.Art);
+        foreach (var a in liste) if (!leer[a.Art] && !Zurueckgestellt(a) && !Vergib(a)) leer[a.Art] = !EinerFrei(a.Art);
         UmzugPortal();
     }
+
+    /// <summary>
+    /// Wartet jemand schon lange, weil in der Gasse davor ständig andere bedient werden, kommen die erst nach ihm dran.
+    /// Wer selbst auf seinem Weg steht, wird trotzdem bedient, sonst führe er nie weg.
+    /// </summary>
+    private bool Zurueckgestellt(Arbeit a) => _wartetAufGeraet >= 0 && a.Fahrzeug != _wartetAufGeraet && a.Art != Fahrzeugart.Portal && _freihalten.Hat(a.Platz) && Nummer(a.Fahrzeug) is { } f && !_freihalten.Hat(f.Ort);
 
     /// <summary>Schickt das nächste freie Gerät, das einen freien Weg hat.</summary>
     private bool Vergib(Arbeit a)

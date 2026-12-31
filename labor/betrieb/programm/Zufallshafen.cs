@@ -25,6 +25,8 @@ internal sealed class Zufallshafen
         {
             if (Grundriss() is not { } start) continue;
             Spiel = new Spiel(start, _inhalt, laeufer, hintergrund);
+            // Erst mit den Fahrzeugen auf ihren Stammplätzen zeigt sich, ob es zu eng ist
+            Kaufe();
             if (Unverbunden(Spiel.Hafen) == null) break;
         }
         Pruefer = new Pruefer(Spiel.Hafen);
@@ -251,7 +253,6 @@ internal sealed class Zufallshafen
 
     public void Laufe()
     {
-        Kaufe();
         long naechste = 60;
         for (int i = 0; i < Stunden * Hafen.TakteJeStunde; i++)
         {

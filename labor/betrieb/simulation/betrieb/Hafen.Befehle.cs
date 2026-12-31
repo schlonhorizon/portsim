@@ -169,6 +169,8 @@ public sealed partial class Hafen
                 // Reservierter Platz bleibt frei, sonst stünde ein Schiff plötzlich ohne da
                 int frei = FreiIn(an);
                 if (frei == 0) return Nein("Voll");
+                // Wo kein Reach Stacker hinkommt, holte den Container niemand mehr ab
+                if (an is Lager { Portal: false } sl && !sl.Felder.Exists(Brauchbar)) return Nein(Text(new Grund(Grundart.GeraetKommtNicht, an.Nr, Fahrzeugart.Stapler)));
                 menge = Math.Min(menge, frei);
                 tu = () =>
                 {
@@ -181,7 +183,7 @@ public sealed partial class Hafen
                         {
                             var p = l.Felder[i % l.Felder.Count];
                             // Wo gerade jemand abladen will, bleibt eine Lücke
-                            if (Freie(l, p.Nummer) <= (Besetzt.Hat(p.Nummer) ? 1 : 0)) continue;
+                            if (Freie(l, p.Nummer) <= (Besetzt.Hat(p.Nummer) ? 1 : 0) || !l.Portal && !Brauchbar(p)) continue;
                             var c = NeuerContainer(ware);
                             l.Unterwegs++;
                             Lege(c, l, p.Nummer);
