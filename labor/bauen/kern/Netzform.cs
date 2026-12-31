@@ -95,6 +95,8 @@ public sealed class Knotenform
     public List<V[]> Ketten { get; } = new();
     /// <summary>Die Einfahrt, an der dieser Knoten liegt, oder null.</summary>
     public Tor? Tor { get; internal set; }
+    /// <summary>An einer Einfahrt: die Mitte der Fahrbahn vom gekürzten Ende der Straße bis in die Einfahrt. Darauf laufen die Mittelstriche weiter.</summary>
+    public V[] Achse { get; internal set; } = [];
     internal bool Fertig;
     public bool Kreuzung => Arme.Count >= 3;
 
@@ -377,27 +379,46 @@ public sealed class Netzform
     }
 
     /// <summary>
-    /// Die Einfahrt in ein Lager oder einen Parkplatz: Die Straße endet etwas davor, und von dort läuft der Belag ohne Kante
-    /// bis an die Pfosten der Einfahrt, auch wenn die Straße schräg ankommt.
+    /// Die Einfahrt in ein Lager oder einen Parkplatz. Die Straße läuft als Ganzes hinein: Über eine längere Strecke davor gehen ihre Ränder
+    /// in einem weichen Schwung auf die Breite der Gasse, die Randlinien laufen mit. Kommt die Straße schräg an, biegt sie auf demselben Weg
+    /// in die Richtung der Gasse. Am Rand des Bauwerks selbst ändert sich nichts mehr, dort ist kein Trichter (docs/BAUEN.md, Abschnitt 10).
     /// </summary>
     private static void Trichter(Knotenform f, Tor tor)
     {
         var a = f.Arme[0];
         f.Tor = tor;
-        V mitte = V.Aus(tor.Ort), hinaus = V.Aus(tor.Hinaus).Einheit, quer = hinaus.Links;
-        double halbTor = tor.Breite / 2000.0;
-        // Derselbe Wert, mit dem die Bauregeln die Fahrbahn vor der Einfahrt kürzen
-        double weit = Inhalt.Torschnitt(a.Stueck.Halbe, Inhalt.Weg(a.Stueck, f.Knoten.Id), tor) / 1000.0;
+        V mitte = V.Aus(tor.Ort), hinaus = V.Aus(tor.Hinaus).Einheit;
+        double halbTor = tor.Breite / 2000.0, randTor = Stueck.Rand(Strassentyp.ZweiSpuren) / 1000.0;
+        double weit = Inhalt.Torlauf(a.Stueck.Halbe, Inhalt.Weg(a.Stueck, f.Knoten.Id), tor) / 1000.0;
         a.Roh = weit;
         a.Schnitt = Math.Min(weit, a.Lang * 0.48);
-        V rechts = a.Rechts(a.Schnitt), links = a.Links(a.Schnitt);
-        // Der linke Rand der Straße läuft zu dem Pfosten, der links von der Ausfahrtrichtung steht
-        V pfostenL = mitte + quer * halbTor, pfostenR = mitte - quer * halbTor;
-        f.Teile.Add([rechts, links, pfostenL, pfostenR]);
-        f.Ketten.Add([links, pfostenL]);
-        f.Ketten.Add([pfostenR, rechts]);
-        f.Linien.Add(new Farblinie(Versetzt([links, pfostenL], a.Rand, a.Rand, -a.Bei(a.Schnitt).Richtung, -hinaus), 0.15, false));
-        f.Linien.Add(new Farblinie(Versetzt([pfostenR, rechts], a.Rand, a.Rand, hinaus, a.Bei(a.Schnitt).Richtung), 0.15, false));
+        // Von der Straße (i = 0) zur Einfahrt (i = n)
+        int n = Math.Clamp((int)Math.Ceiling(a.Schnitt / 1.5), 2, 24);
+        var achse = new V[n + 1];
+        var anteil = new double[n + 1];
+        for (int i = 0; i <= n; i++)
+        {
+            double t = (double)(n - i) / n, w = a.Schnitt * t;
+            anteil[i] = t * t * (3 - 2 * t);
+            achse[i] = (mitte + hinaus * w).Zu(a.Bei(w).Ort, anteil[i]);
+        }
+        V[] links = new V[n + 1], rechts = new V[n + 1], linieL = new V[n + 1], linieR = new V[n + 1];
+        for (int i = 0; i <= n; i++)
+        {
+            // Die Richtung vom Knoten weg. An beiden Enden genau die der Straße und die der Einfahrt, damit nichts knickt
+            V weg = i == 0 ? a.Bei(a.Schnitt).Richtung : i == n ? hinaus : (achse[i - 1] - achse[i + 1]).Einheit;
+            double halb = halbTor + (a.Halb - halbTor) * anteil[i], rand = randTor + (a.Rand - randTor) * anteil[i];
+            links[i] = achse[i] + weg.Links * halb;
+            rechts[i] = achse[i] - weg.Links * halb;
+            linieL[i] = achse[i] + weg.Links * (halb - rand - 0.075);
+            linieR[i] = achse[i] - weg.Links * (halb - rand - 0.075);
+        }
+        for (int i = 0; i < n; i++) f.Teile.Add([rechts[i], links[i], links[i + 1], rechts[i + 1]]);
+        f.Ketten.Add(links);
+        f.Ketten.Add([.. rechts.Reverse()]);
+        f.Linien.Add(new Farblinie(linieL, 0.15, false));
+        f.Linien.Add(new Farblinie([.. linieR.Reverse()], 0.15, false));
+        f.Achse = achse;
         f.Fertig = true;
     }
 

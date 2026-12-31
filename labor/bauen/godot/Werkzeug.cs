@@ -832,27 +832,47 @@ public partial class Werkzeug : Node3D
             {
                 var art = Art switch { Werkzeugart.Lager => Rechteckart.Containerlager, Werkzeugart.Halde => Rechteckart.Halde, _ => Rechteckart.Parkplatz };
                 string name = art == Rechteckart.Parkplatz ? $"Großer Parkplatz für {Stellflaeche.Name(Zweck)}" : Rechteck.Name(art);
+                _flaechenzahl = null;
                 if (_punkte.Count == 0)
                 {
+                    // Ecken und Kanten fangen zuerst. Sonst rastet die Ecke am Rand einer Straße ein oder in Flucht mit einem Nachbarn
                     _ziel = Raste(_roh, null, null, false, true);
+                    if (_fang == null && !OhneRaster) _ziel = Frage(new Fangfrage { Flaeche = true, Ziele = false }).Ort;
                     Anleitung = $"{name}: Klick setzt die erste Ecke der Vorderkante.";
                     break;
                 }
                 if (_punkte.Count == 1)
                 {
-                    _ziel = Raste(_roh, _punkte[0], Nachbarrichtung(_punkte[0]), false, true);
+                    _ziel = Raste(_roh, _punkte[0], null, false, true);
+                    if (_fang == null && !OhneRaster)
+                    {
+                        // Die Vorderkante rastet parallel oder senkrecht zu Straße, Kai und Nachbarlager ein, ihre Länge auf ganze Stellplätze
+                        var frage = new Fangfrage { Flaeche = true, Ziele = false, Von = _punkte[0], Bezuege = Bezuege(_punkte[0], false) };
+                        if (art == Rechteckart.Containerlager) (frage.Schritt, frage.SchrittAb, frage.SchrittImmer) = (Inhalt.ContainerLang + 400, 2 * Inhalt.Lagerrand - 400, true);
+                        if (art == Rechteckart.Parkplatz) (frage.Schritt, frage.SchrittAb, frage.SchrittImmer) = (Inhalt.Platz(Zweck).Breit, 2 * Inhalt.Platz(Zweck).Gasse, true);
+                        _ziel = Frage(frage).Ort;
+                    }
                     Anleitung = $"{name}: Klick setzt die zweite Ecke. Die Kante darf in jedem Winkel liegen.";
                     versuch.Add(_punkte[0]);
                     versuch.Add(_ziel);
                     versuchBreite = 0.5f;
+                    if (art != Rechteckart.Halde && _ziel != _punkte[0])
+                    {
+                        // Wie viele Plätze an dieser Kante liegen, steht schon jetzt da. Die Tiefe dafür ist reichlich angenommen
+                        int kante0 = _punkte[0].Bis(_ziel), je = Inhalt.Teile(art, kante0, 200_000, Zweck).Plaetze;
+                        P neben = (_ziel - _punkte[0]).Links.Auf((int)(3_000 * Mathf.Max(1, JePixel * 8)));
+                        _flaechenzahl = (_punkte[0] + (_ziel - _punkte[0]).Bruch(1, 2) + neben, $"{Inhalt.Meter(kante0)} m · {je} {(je == 1 ? "Platz" : "Plätze")} je Reihe");
+                    }
                     break;
                 }
                 P a = _punkte[0], b = _punkte[1];
                 Vector2 kante = (D(b) - D(a)).Normalized(), quer = new(-kante.Y, kante.X);
                 float tiefe = (D(_roh) - D(a)).Dot(quer);
-                if (!OhneRaster) tiefe = Mathf.Round(tiefe / 500) * 500;
                 bool links = tiefe >= 0;
-                int t = Mathf.RoundToInt(Mathf.Abs(tiefe)), l = a.Bis(b);
+                int l = a.Bis(b), t = Mathf.RoundToInt(Mathf.Abs(tiefe));
+                // Die Tiefe rastet dort ein, wo die Reihen gerade hineinpassen: Dazwischen käme nur leerer Rand dazu
+                if (!OhneRaster) t = art == Rechteckart.Halde || !Wirksam.HasFlag(Hilfe.Raster) ? Mathf.RoundToInt(t / 500f) * 500 : Reihentiefe(art, Zweck, l, t);
+                tiefe = links ? t : -t;
                 // Die gezogene Kante ist die Vorderkante: Von ihr aus liegt das Rechteck zur Seite des Zeigers
                 P richtungMm = (links ? b - a : a - b).Auf(Rechteck.Eins);
                 Vector2 mitte = (D(a) + D(b)) / 2 + quer * (links ? t : -t) / 2f;
@@ -862,6 +882,18 @@ public partial class Werkzeug : Node3D
                 versuch.AddRange([a, b, Mm(D(b) + quer * tiefe), Mm(D(a) + quer * tiefe)]);
                 versuchBreite = 0.5f;
                 versuchZu = true;
+                var passt = Inhalt.Teile(art, l, t, Zweck);
+                if (passt.Mangel.Length == 0)
+                {
+                    int alle = passt.Reihen * passt.Plaetze;
+                    string was = art switch
+                    {
+                        Rechteckart.Containerlager => $"{passt.Reihen} {(passt.Reihen == 1 ? "Reihe" : "Reihen")} · {alle} {(alle == 1 ? "Platz" : "Plätze")}",
+                        Rechteckart.Parkplatz => $"{passt.Reihen} {(passt.Reihen == 1 ? "Reihe" : "Reihen")} · {alle} {(alle == 1 ? "Stellplatz" : "Stellplätze")}",
+                        _ => passt.Kurz,
+                    };
+                    _flaechenzahl = (Mm(mitte), was);
+                }
                 break;
             }
 
@@ -1183,6 +1215,11 @@ public partial class Werkzeug : Node3D
             {
                 ZeichneStrassenhilfen(mass);
                 if (Zeigertext.Length == 0 && _fangJetzt?.Wort is { Length: > 0 } wort) Zeigertext = wort;
+            }
+            if (Art is Werkzeugart.Lager or Werkzeugart.Halde or Werkzeugart.Parkplatz)
+            {
+                ZeichneFlaechenhilfen(mass);
+                if (Zeigertext.Length == 0 && _fangJetzt?.Wort is { Length: > 0 } woran) Zeigertext = woran;
             }
             // Beim Straßenbau sind alle Einfahrten zu sehen, an die noch keine Straße führt
             if (Art == Werkzeugart.Strasse)

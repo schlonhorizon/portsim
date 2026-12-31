@@ -236,9 +236,9 @@ public partial class Werkzeug
     }
 
     /// <summary>Hilfslinien, Rasterpunkte, Winkel und Längen des aktuellen Zuges.</summary>
-    private void ZeichneStrassenhilfen(float mass)
+    /// <summary>Die Hilfslinien des letzten Fangs: kräftig die, an der der Zeiger einrastet, die übrigen blass.</summary>
+    private void ZeichneHilfslinien(Fang fang, float mass)
     {
-        if (_fangJetzt is not { } fang) return;
         float weiter = 10_000 * Mathf.Max(1, mass);
         foreach (var h in fang.Linien)
         {
@@ -249,6 +249,51 @@ public partial class Werkzeug
             Strich(N(h.Stark ? "stark" : "blass"), [h.Von, bis], (h.Stark ? 0.16f : 0.09f) * Mathf.Max(1, mass));
             if (h.Stark && h.Art is not "Winkel") Ring(N("stark"), h.Von, 0.5f * mass);
         }
+    }
+
+    /// <summary>Beim Aufziehen einer Fläche: Hilfslinien, der Winkel der Vorderkante und am Boden, wie viel hineinpasst.</summary>
+    private void ZeichneFlaechenhilfen(float mass)
+    {
+        if (_fangJetzt is { } fang)
+        {
+            ZeichneHilfslinien(fang, mass);
+            if (_punkte.Count == 1 && fang.Winkel is { } w)
+            {
+                Vector2 a = new((float)w.BezugX, (float)w.BezugY), b = new((float)w.NachX, (float)w.NachY);
+                if (a.Dot(b) < 0 && w.Grad > 90.05) { a = -a; w = w with { Grad = 180 - w.Grad }; }
+                if (w.Grad is > 0.5 and < 179.5)
+                {
+                    Strich(N("blass"), [w.Scheitel, Mm(D(w.Scheitel) + a * Mathf.Clamp(7f * mass, 5f, 60f) * 1300)], 0.09f * Mathf.Max(1, mass));
+                    Winkelbild(w.Scheitel, a, b, w.Grad, mass, w.Zu.Length > 0 ? " zu " + w.Zu : "");
+                }
+                else if (w.Glatt && w.Zu.Length > 0) Masse.Add(new Bodenmass(Am(Mm((D(_punkte[0]) + D(_ziel)) / 2)), "parallel zu " + w.Zu, 1));
+            }
+        }
+        if (_flaechenzahl is { } zahl) Masse.Add(new Bodenmass(Am(zahl.Ort), zahl.Text, 3));
+    }
+
+    /// <summary>Was in die Fläche passt, die gerade aufgezogen wird, und wo es am Boden steht.</summary>
+    private (P Ort, string Text)? _flaechenzahl;
+
+    /// <summary>
+    /// Die Tiefe, bei der sich in einem Lager oder auf einem Parkplatz etwas ändert: Zwischen zwei Stufen käme nur leerer Rand dazu.
+    /// Gewählt wird die nähere von beiden: so viel Tiefe, wie die Reihen gerade brauchen, oder so viel, dass eine mehr hineinpasst.
+    /// </summary>
+    private static int Reihentiefe(Rechteckart art, Parkzweck zweck, int laenge, int tiefe)
+    {
+        int Reihen(int t) { var e = Inhalt.Teile(art, laenge, t, zweck); return e.Reihen * 100 + e.Gassen.Count; }
+        int jetzt = Reihen(tiefe);
+        if (jetzt == 0) return tiefe;
+        int knapp = tiefe, mehr = 0;
+        while (knapp - 100 > 0 && Reihen(knapp - 100) == jetzt) knapp -= 100;
+        for (int t = tiefe + 100; t <= tiefe + 18_000 && mehr == 0; t += 100) if (Reihen(t) != jetzt && Inhalt.Teile(art, laenge, t, zweck).Reihen > jetzt / 100) mehr = t;
+        return mehr != 0 && mehr - tiefe < tiefe - knapp ? mehr : knapp;
+    }
+
+    private void ZeichneStrassenhilfen(float mass)
+    {
+        if (_fangJetzt is not { } fang) return;
+        ZeichneHilfslinien(fang, mass);
         if (_punkte.Count == 0) return;
 
         // Die aktive Linie: vom letzten festen Punkt zum Zeiger. Darauf liegen die Rasterpunkte

@@ -416,6 +416,13 @@ public static class Inhalt
         return (int)Math.Max(3_000, Math.Max(schraeg, breiter));
     }
 
+    /// <summary>
+    /// Über diese Strecke vor einer Einfahrt gleicht die Straße ihre Breite an die Gasse an: lang genug, dass kein Trichter zu sehen ist.
+    /// Je Meter Unterschied an einer Seite fünf Meter Weg, dazu acht Meter. Nie kürzer als der Schnitt, mit dem die Bauregeln rechnen.
+    /// </summary>
+    public static int Torlauf(int halb, P weg, Tor tor) =>
+        Math.Max(Torschnitt(halb, weg, tor), 8_000 + 5 * Math.Abs(tor.Breite / 2 - halb));
+
     /// <summary>Liegt dieses Ende des Stücks an einer Einfahrt, dann die Länge, um die seine Fahrbahn dort kürzer ist. Sonst 0.</summary>
     public static int Torkuerzung(Zustand z, Stueck s, bool amAnfang)
     {

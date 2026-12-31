@@ -425,14 +425,33 @@ public partial class Werkbild : Node3D
         bool innen = z.Form.IstInnen(s);
         Arm? vorn = z.Form.ArmVon(s, true), hinten = z.Form.ArmVon(s, false);
         bool durchVorn = vorn is { Durch: true } && z.Form.Form(s.Von).Kreuzung, durchHinten = hinten is { Durch: true } && z.Form.Form(s.Nach).Kreuzung;
+        // An einer Einfahrt laufen die Mittelstriche weiter bis in die Gasse: Die Straße hört dort nicht auf
+        V[] torVorn = z.Form.Form(s.Von).Achse, torHinten = z.Form.Form(s.Nach).Achse;
         switch (innen && !(durchVorn && durchHinten) ? 0 : s.Typ)
         {
             case Strassentyp.ZweiSpuren:
             {
                 var striche = fein;
-                if (durchVorn || durchHinten)
+                // Wo die Striche enden: An der Einfahrt bleibt kein Krümel stehen
+                float strichVon = float.NaN, strichBis = float.NaN;
+                if (durchVorn || durchHinten || torVorn.Length > 1 || torHinten.Length > 1)
                 {
                     striche = new List<(Vector2 Ort, Vector2 Richtung, float Weg)>();
+                    if (torVorn.Length > 1)
+                    {
+                        var teil = new List<(Vector2 Ort, Vector2 Richtung, float Weg)>();
+                        float weg = verlauf[0].Weg;
+                        for (int i = 1; i < torVorn.Length; i++)
+                        {
+                            Vector2 o = F(torVorn[i]), davor = F(torVorn[i - 1]);
+                            weg -= o.DistanceTo(davor);
+                            teil.Add((o, (davor - o).Normalized(), weg));
+                        }
+                        teil.Reverse();
+                        striche.AddRange(teil);
+                        strichVon = weg;
+                    }
+                    else
                     if (durchVorn)
                         for (double w = 0; w < vorn!.Schnitt - 0.05; w += 1)
                         {
@@ -440,14 +459,26 @@ public partial class Werkbild : Node3D
                             striche.Add((F(ort), F(richtung), verlauf[0].Weg - (float)(vorn.Schnitt - w)));
                         }
                     striche.AddRange(fein);
-                    if (durchHinten)
+                    if (torHinten.Length > 1)
+                    {
+                        float weg = verlauf[^1].Weg;
+                        for (int i = 1; i < torHinten.Length; i++)
+                        {
+                            Vector2 o = F(torHinten[i]), davor = F(torHinten[i - 1]);
+                            weg += o.DistanceTo(davor);
+                            striche.Add((o, (o - davor).Normalized(), weg));
+                        }
+                        strichBis = weg;
+                    }
+                    else if (durchHinten)
                         for (double w = Math.Ceiling(hinten!.Schnitt - 0.05) - 1; w >= -0.5; w -= 1)
                         {
                             var (ort, richtung) = hinten.Bei(Math.Max(0, w));
                             striche.Add((F(ort), -F(richtung), verlauf[^1].Weg + (float)(hinten.Schnitt - Math.Max(0, w))));
                         }
                 }
-                Band(farbe, boden, striche, -0.075f, 0.075f, Weiss, 3, 6, durchVorn ? float.NegativeInfinity : verlauf[0].Weg, durchHinten ? float.PositiveInfinity : verlauf[^1].Weg);
+                Band(farbe, boden, striche, -0.075f, 0.075f, Weiss, 3, 6,
+                    !float.IsNaN(strichVon) ? strichVon : durchVorn ? float.NegativeInfinity : verlauf[0].Weg, !float.IsNaN(strichBis) ? strichBis : durchHinten ? float.PositiveInfinity : verlauf[^1].Weg);
                 break;
             }
             case Strassentyp.VierSpuren:
@@ -708,38 +739,52 @@ public partial class Werkbild : Node3D
             Feld(farbe, u1 - dick, v0 + dick, u1, v1 - dick, c);
         }
 
-        // Der Boden in Streifen, Gassen etwas heller. Nichts liegt doppelt übereinander, sonst flimmert es aus der Ferne
-        Color grund = r.Art == Rechteckart.Halde ? Beton.Darkened(0.25f) : PlatzGrau, hellgrau = PlatzGrau.Lightened(0.06f);
-        float bisher = 0;
-        if (r.Art == Rechteckart.Containerlager)
-            foreach (var g in teile.Gassen.OrderBy(g => g.V0))
-            {
-                float v0 = g.V0 / 1000f, v1 = Mathf.Min(T, g.V1 / 1000f);
-                if (v0 > bisher) Feld(boden, 0, bisher, L, v0, grund);
-                Feld(boden, 0, v0, L, v1, hellgrau);
-                bisher = v1;
-            }
-        if (r.Art == Rechteckart.Parkplatz && teile.Bloecke.Count > 0)
+        // Fahrflächen sind Straße: derselbe Belag wie draußen. Eigenen Boden hat nur, was unter den Stellplätzen liegt (docs/BAUEN.md, Abschnitt 10)
+        var fahr = new Netz();
+        Color grund = r.Art == Rechteckart.Halde ? Beton.Darkened(0.25f) : PlatzGrau;
+        float randlinie = Stueck.Rand(Strassentyp.ZweiSpuren) / 1000f;
+        if (r.Art == Rechteckart.Halde || teile.Bloecke.Count == 0) Feld(boden, 0, 0, L, T, grund);
+        else if (r.Art == Rechteckart.Containerlager)
         {
-            // Fahrfläche hell: die Umfahrt am Rand und die Gassen. Dunkel sind nur die Reihen der Stellplätze
-            float u0 = teile.U0 / 1000f, u1 = (teile.U0 + teile.Plaetze * teile.SchrittU) / 1000f;
+            float u0 = Mathf.Max(0, teile.U0 / 1000f - 0.3f), u1 = Mathf.Min(L, (teile.U0 + (teile.Plaetze - 1) * teile.SchrittU + teile.PlatzU) / 1000f + 0.3f);
+            foreach (var b in teile.Bloecke)
+            {
+                float v0 = b.V0 / 1000f, v1 = (b.V0 + (b.Reihen - 1) * teile.SchrittV + teile.PlatzV) / 1000f;
+                // Zur Gasse hin endet der Boden an ihrem Rand, sonst steht er eine Handbreit über
+                bool gasseDahinter = teile.Gassen.Any(g => g.V0 >= b.V0 + (b.Reihen - 1) * teile.SchrittV && g.V0 <= b.V0 + b.Reihen * teile.SchrittV + 400);
+                Feld(boden, u0, v0, u1, gasseDahinter ? teile.Gassen.Where(g => g.V0 >= b.V0).Min(g => g.V0) / 1000f : Mathf.Min(T, v1 + 0.3f), grund);
+            }
+            foreach (var g in teile.Gassen)
+            {
+                float v0 = g.V0 / 1000f, v1 = Mathf.Min(T, g.V1 / 1000f), m = (v0 + v1) / 2;
+                Feld(fahr, 0, v0, L, v1, StrasseGrau);
+                // Randlinien und Mittelstriche wie auf der Straße davor
+                Feld(farbe, 0, v0 + randlinie, L, v0 + randlinie + 0.15f, Weiss);
+                Feld(farbe, 0, v1 - randlinie - 0.15f, L, v1 - randlinie, Weiss);
+                for (float u = 3; u + 3 <= L; u += 9) Feld(farbe, u, m - 0.075f, u + 3, m + 0.075f, Weiss);
+            }
+        }
+        else
+        {
+            // Der große Parkplatz: Umfahrt und Gassen sind Fahrbahn, dunkel wie die Straße. Eigenen Boden haben nur die Reihen der Stellplätze
+            float u0 = teile.U0 / 1000f, u1 = (teile.U0 + teile.Plaetze * teile.SchrittU) / 1000f, bisher = 0;
             foreach (var b in teile.Bloecke.OrderBy(b => b.V0))
             {
                 float v0 = b.V0 / 1000f, v1 = (b.V0 + teile.PlatzV) / 1000f;
-                if (v0 > bisher) Feld(boden, 0, bisher, L, v0, hellgrau);
-                Feld(boden, 0, v0, u0, v1, hellgrau);
+                if (v0 > bisher) Feld(fahr, 0, bisher, L, v0, StrasseGrau);
+                Feld(fahr, 0, v0, u0, v1, StrasseGrau);
                 Feld(boden, u0, v0, u1, v1, grund);
-                Feld(boden, u1, v0, L, v1, hellgrau);
+                Feld(fahr, u1, v0, L, v1, StrasseGrau);
                 bisher = v1;
             }
-            grund = hellgrau;
+            if (bisher < T) Feld(fahr, 0, bisher, L, T, StrasseGrau);
         }
-        if (bisher < T) Feld(boden, 0, bisher, L, T, grund);
 
-        // Der Rand ist an jeder Ein- und Ausfahrt offen. Dort stehen zwei kurze Balken wie Pfosten, dazwischen ein Pfeil hinein und einer hinaus
+        // Der Rand ist an jeder Ein- und Ausfahrt offen, sonst nichts: keine Pfosten, keine Pfeile. Die Straße läuft dort einfach weiter.
+        // Das Containerlager hat keinen Rahmen um alles: Es besteht aus seinen Stellplätzen, die an der Straße sitzen. Ein Lager ohne Reihen zeigt seinen Umriss
         Color randfarbe = r.Art == Rechteckart.Parkplatz ? Weiss : Gelb;
         var tore = Inhalt.Tore(r);
-        for (int seite = 0; seite < 4; seite++)
+        for (int seite = 0; seite < 4 && (r.Art != Rechteckart.Containerlager || teile.Bloecke.Count == 0); seite++)
         {
             // Jede Seite läuft von ihrer ersten Ecke gegen den Uhrzeigersinn. Innen liegt links davon
             Vector2 anfang = seite switch { 0 => ecke, 1 => ecke + laengs * L, 2 => ecke + laengs * L + quer * T, _ => ecke + quer * T };
@@ -757,20 +802,6 @@ public partial class Werkbild : Node3D
                 if (hinaus.Dot(hinein) > -0.7f) continue;
                 float stelle = (F(tor.Ort) - anfang).Dot(entlang), halbTor = tor.Breite / 2000f;
                 luecken.Add((stelle - halbTor, stelle + halbTor));
-                // Pfosten: zwei Balken quer zum Rand, weiß, 2,5 m lang
-                float pfosten = Mathf.Min(2.5f, lang * 0.2f);
-                Stueckchen(stelle - halbTor - 0.4f, stelle - halbTor, pfosten, Weiss);
-                Stueckchen(stelle + halbTor, stelle + halbTor + 0.4f, pfosten, Weiss);
-                // Rechts hinein, links hinaus, von außen gesehen
-                float pfeil = Mathf.Min(3f, halbTor * 0.55f), breit = pfeil * 0.32f;
-                foreach (int richtung in new[] { 1, -1 })
-                {
-                    // Wer hineinfährt, hat den Rand in Laufrichtung links von sich: Er fährt auf der Seite mit der größeren Stelle
-                    Vector2 m = anfang + entlang * (stelle + richtung * halbTor / 2) + hinein * (0.9f + pfeil / 2), spitze = hinein * richtung;
-                    farbe.Viereck(Eben(m - spitze * pfeil / 2 - entlang * breit * 0.3f, oben), Eben(m - spitze * pfeil / 2 + entlang * breit * 0.3f, oben),
-                        Eben(m + spitze * pfeil * 0.1f + entlang * breit * 0.3f, oben), Eben(m + spitze * pfeil * 0.1f - entlang * breit * 0.3f, oben), Weiss, Vector3.Up);
-                    farbe.Dreieck(Eben(m + spitze * pfeil * 0.1f - entlang * breit, oben), Eben(m + spitze * pfeil * 0.1f + entlang * breit, oben), Eben(m + spitze * pfeil / 2, oben), Weiss, Vector3.Up);
-                }
             }
             float hier = ab;
             foreach (var (von, bis) in luecken.OrderBy(x => x.Von))
@@ -783,12 +814,6 @@ public partial class Werkbild : Node3D
         switch (r.Art)
         {
             case Rechteckart.Containerlager:
-                foreach (var g in teile.Gassen)
-                {
-                    // Gasse: mit Mittelstrich
-                    float m = (g.V0 + g.V1) / 2000f;
-                    for (float u = 6; u + 3 < L - 6; u += 9) Feld(farbe, u, m - 0.08f, u + 3, m + 0.08f, Weiss);
-                }
                 foreach (var b in teile.Bloecke)
                     for (int reihe = 0; reihe < b.Reihen; reihe++)
                         for (int platz = 0; platz < teile.Plaetze; platz++)
@@ -856,7 +881,7 @@ public partial class Werkbild : Node3D
                 }
                 break;
         }
-        var bild = Knoten3D((boden, Platz.Value), (farbe, Farbe.Value), (fest, Fest.Value));
+        var bild = Knoten3D((boden, Platz.Value), (fahr, Asphalt.Value), (farbe, Farbe.Value), (fest, Fest.Value));
         if (schrift)
         {
             // Alle Schrift liegt innerhalb der Umrisse, am Rand der Vorderkante. Passt sie nicht, wird sie kleiner, dann entfällt sie (R21, Abschnitt 4)

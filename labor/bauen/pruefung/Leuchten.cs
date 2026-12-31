@@ -192,7 +192,8 @@ internal static class Leuchten
                         else if (fremde.Count > 0 || jetzt.Knoten.ContainsKey(endknoten.Id)) Fehler($"nichts hat geleuchtet, aber das Ende hängt an {string.Join(", ", fremde.Select(s => s.Id))} (Maus {roh}, Ziel {fang.Ort})");
                         break;
                     case Zielart.Knoten:
-                        if (endknoten.Id != fang.Ziel) Fehler($"Knoten {fang.Ziel} hat geleuchtet, verbunden ist Knoten {endknoten.Id}");
+                        // Liegt der Knoten am anderen Ende einer Lagergasse, endet das gebaute Stück davor: Die Gasse selbst ist die Straße bis zu ihm
+                        if (endknoten.Id != fang.Ziel && !DurchGasse(danach, endknoten.Ort, jetzt.Knoten[fang.Ziel].Ort)) Fehler($"Knoten {fang.Ziel} hat geleuchtet, verbunden ist Knoten {endknoten.Id}");
                         break;
                     case Zielart.Strasse:
                     {
@@ -212,5 +213,17 @@ internal static class Leuchten
         Console.WriteLine($"  {unterMaus} mal stand die Maus auf genau einer Fahrbahn, und die blieb das Ziel · {geschoben} mal hat die Winkelhilfe den Punkt auf der Straße verschoben, höchstens {weitestes / 1000.0:0.00} m");
         Console.WriteLine($"  {glatt} mal stand ein glatter Winkel am Boden, davon {knapp} mal weniger als 1 Grad neben der Maus, jeder nachgerechnet");
         return fehler;
+    }
+    /// <summary>Die beiden Punkte sind die zwei Enden derselben Gasse eines Containerlagers.</summary>
+    private static bool DurchGasse(Zustand z, P a, P b)
+    {
+        foreach (var r in z.Rechtecke.Values)
+        {
+            if (r.Art != Rechteckart.Containerlager) continue;
+            var tore = Inhalt.Tore(r);
+            for (int i = 0; i + 1 < tore.Count; i += 2)
+                if ((a.Bis(tore[i].Ort) <= Inhalt.Torfang && b.Bis(tore[i + 1].Ort) <= Inhalt.Torfang) || (b.Bis(tore[i].Ort) <= Inhalt.Torfang && a.Bis(tore[i + 1].Ort) <= Inhalt.Torfang)) return true;
+        }
+        return false;
     }
 }

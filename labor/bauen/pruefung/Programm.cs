@@ -6,7 +6,7 @@ using System.Linq;
 namespace Portsim.Labor.Bauen.Pruefung;
 
 /// <summary>
-/// Aufruf: Pruefung alles | nebenbei [Läufe] [Schritte] [Startwert] | flaechen [Netze] [Startwert] | formen | szenen | leuchten [Züge] [Startwert]
+/// Aufruf: Pruefung alles | nebenbei [Läufe] [Schritte] [Startwert] | flaechen [Netze] [Startwert] | formen | szenen | gasse | leuchten [Züge] [Startwert]
 /// „nebenbei“ ist die Abnahme aus docs/BAUEN.md, Abschnitt 8, Punkt 1: tausende zufällige Eingriffe, und nichts, was nicht angefasst wurde, darf sich ändern.
 /// </summary>
 public static class Programm
@@ -22,6 +22,7 @@ public static class Programm
         if (teil is "alles" or "flaechen") fehler += Flaechen.Laufe(teil == "flaechen" && a.Length > 1 ? int.Parse(a[1]) : 3000, teil == "flaechen" && a.Length > 2 ? int.Parse(a[2]) : 1);
         if (teil is "alles" or "formen") fehler += Formen.Laufe();
         if (teil is "alles" or "szenen") fehler += Szenen.Laufe();
+        if (teil is "alles" or "gasse") fehler += Gasse.Laufe(600, 1);
         if (teil is "alles" or "leuchten") fehler += Leuchten.Laufe(teil == "leuchten" && a.Length > 1 ? int.Parse(a[1]) : 12000, teil == "leuchten" && a.Length > 2 ? int.Parse(a[2]) : 1);
         Console.WriteLine(fehler == 0 ? $"\nAlles in Ordnung ({uhr.Elapsed.TotalSeconds:0.0} s)." : $"\n{fehler} FEHLER ({uhr.Elapsed.TotalSeconds:0.0} s).");
         return fehler == 0 ? 0 : 1;

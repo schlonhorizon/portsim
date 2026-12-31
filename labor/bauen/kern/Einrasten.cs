@@ -57,6 +57,12 @@ public sealed class Fangfrage
     public bool Sehne;
     /// <summary>Diese Länge rastet zusätzlich ein, etwa der erste Schenkel eines Bogens.</summary>
     public int GleicheLaenge;
+    /// <summary>Die Länge rastet in diesen Schritten ein, gezählt ab diesem Maß. Beim Lager ist ein Schritt ein Stellplatz.</summary>
+    public int Schritt = Einrasten.Rasterschritt, SchrittAb;
+    /// <summary>Die Länge steht immer auf einem Schritt, nicht nur in seiner Nähe.</summary>
+    public bool SchrittImmer;
+    /// <summary>Gesucht wird die Ecke oder Kante einer Fläche, nicht das Ende einer Straße: Dann liegen die Hilfslinien am Rand der Straßen und in Flucht der Lagerkanten.</summary>
+    public bool Flaeche;
     /// <summary>Was beim letzten Mal eingerastet war. Losgelassen wird erst etwas später, damit nichts flackert.</summary>
     public Fang? Gehalten;
 }
@@ -438,9 +444,10 @@ public static class Einrasten
             double l = (ziel - von).Laenge;
             // Dieselbe Länge wie der erste Schenkel: Dann wird der Bogen gleichmäßig
             if (f.GleicheLaenge > 0 && Math.Abs(l - f.GleicheLaenge) < Weite(f, 14, 4_000, 1_000)) { l = f.GleicheLaenge; fang.Wort = "gleiche Schenkel"; }
-            else if (f.Hilfen.HasFlag(Hilfe.Raster) && Math.Abs(l - Math.Round(l / Rasterschritt) * Rasterschritt) < Weite(f, 22, 1_500, 500) && Math.Round(l / Rasterschritt) >= 1)
+            else if (f.Hilfen.HasFlag(Hilfe.Raster) && Math.Round((l - f.SchrittAb) / f.Schritt) >= 1
+                && (f.SchrittImmer || Math.Abs(l - f.SchrittAb - Math.Round((l - f.SchrittAb) / f.Schritt) * f.Schritt) < Weite(f, 22, 1_500, 500)))
             {
-                l = Math.Round(l / Rasterschritt) * Rasterschritt;
+                l = f.SchrittAb + Math.Round((l - f.SchrittAb) / f.Schritt) * f.Schritt;
                 fang.AufRaster = true;
             }
             else l = Math.Max(1_000, Math.Round(l / 1000) * 1000);
@@ -507,7 +514,8 @@ public static class Einrasten
 
         if (f.Hilfen.HasFlag(Hilfe.Kanten))
         {
-            int halb = Stueck.Breite(f.Typ) / 2 + Kantenluft;
+            // Eine Straße läuft mit etwas Luft an der Kante entlang, eine Fläche liegt in ihrer Flucht
+            int halb = f.Flaeche ? 0 : Stueck.Breite(f.Typ) / 2 + Kantenluft;
             foreach (var r in z.Rechtecke.Values)
             {
                 var e = r.Ecken;
@@ -517,9 +525,27 @@ public static class Einrasten
                 {
                     Vek a = Vek.Aus(e[i]), b = Vek.Aus(e[(i + 1) % 4]), d = (b - a).Eins, aussen = d.Links;
                     if ((a - mitte).Mal(aussen) < 0) aussen *= -1;
-                    Dazu(a + aussen * halb, d, "Kante", "an der Kante von " + z.Name(r.Id));
+                    Dazu(a + aussen * halb, d, "Kante", (f.Flaeche ? "in Flucht mit " : "an der Kante von ") + z.Name(r.Id));
+                }
+                // Die Mitte jeder Gasse: Eine Straße auf dieser Linie läuft durch das Lager hindurch
+                if (!f.Flaeche && r.Art == Rechteckart.Containerlager)
+                {
+                    var tore = Inhalt.Tore(r);
+                    for (int i = 0; i + 1 < tore.Count; i += 2)
+                        Dazu(Vek.Aus(tore[i].Ort), Vek.Aus(tore[i + 1].Ort) - Vek.Aus(tore[i].Ort), "Gasse", "durch die Gasse von " + z.Name(r.Id));
                 }
             }
+            // Eine Fläche sitzt am Rand der Straße
+            if (f.Flaeche)
+                foreach (var s in z.Stuecke.Values)
+                {
+                    if (!s.Form.Gerade) continue;
+                    P pa = z.Knoten[s.Von].Ort, pb = z.Knoten[s.Nach].Ort;
+                    if (pa == pb || !Rahmen.Um([pa, pb]).Weiter(40_000).Enthaelt(f.Roh)) continue;
+                    Vek a = Vek.Aus(pa), d = (Vek.Aus(pb) - a).Eins;
+                    double seite = (roh - a).Kreuz(d) > 0 ? -1 : 1;
+                    Dazu(a + d.Links * (seite * (s.Halbe + Kantenluft)), d, "Kante", "am Rand der Straße");
+                }
             // Am Kai entlang in Schritten von 10 m ab der Kante
             foreach (var kai in z.Kais.Values)
                 foreach (var a in Inhalt.Abschnitte(kai))

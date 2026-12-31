@@ -10,6 +10,8 @@ public static partial class Regeln
     private readonly record struct Halt(int T, int Knoten, int Stueck, int TStueck, P Ort);
 
     public const int Knotenfang = 1_500, Knotennah = 3_000;
+    /// <summary>So weit darf eine gerade Straße neben der Mitte einer Lagergasse liegen und läuft trotzdem durch sie hindurch.</summary>
+    public const int Gassenfang = 1_500;
 
     private static Zustand? StrasseBauen(Lauf l, Strassentyp typ, Bogen form)
     {
@@ -68,6 +70,34 @@ public static partial class Regeln
             if (bester < Knotenfang) halte.Add(new Halt(tNeu, k.Id, 0, 0, k.Ort));
         }
 
+        // Führt die gerade Linie durch die Gasse eines Containerlagers, von einem Ende zum anderen, dann ist die Gasse die Straße:
+        // Gebaut wird nur davor und dahinter, und beide Teile schließen an die Einfahrten der Gasse an (docs/BAUEN.md, Abschnitt 10)
+        var durchfahrten = new List<(P A, P B, int Werk)>();
+        if (form.Gerade)
+            foreach (var r in z.Rechtecke.Values)
+            {
+                if (r.Art != Rechteckart.Containerlager || !Rahmen.Um(r.Ecken).Trifft(rahmenNeu)) continue;
+                var tore = Inhalt.Tore(r);
+                for (int i = 0; i + 1 < tore.Count; i += 2)
+                {
+                    P qa = Zahl.AufStrecke(form.Von, form.Nach, tore[i].Ort, out int ta), qb = Zahl.AufStrecke(form.Von, form.Nach, tore[i + 1].Ort, out int tb);
+                    if (qa.Bis(tore[i].Ort) > Gassenfang || qb.Bis(tore[i + 1].Ort) > Gassenfang) continue;
+                    durchfahrten.Add((tore[i].Ort, tore[i + 1].Ort, r.Id));
+                    foreach (var (tor, t) in new[] { (tore[i], ta), (tore[i + 1], tb) })
+                    {
+                        int da = 0;
+                        foreach (var k in z.Knoten.Values) if (k.Ort.Bis(tor.Ort) <= Inhalt.Torfang) { da = k.Id; break; }
+                        if (da == 0 || (da != anfang.Knoten && da != ende.Knoten)) halte.Add(new Halt(t, da, 0, 0, tor.Ort));
+                    }
+                }
+            }
+        bool InGasse(P a, P b)
+        {
+            foreach (var d in durchfahrten)
+                if ((a.Bis(d.A) < 1_000 && b.Bis(d.B) < 1_000) || (a.Bis(d.B) < 1_000 && b.Bis(d.A) < 1_000)) return true;
+            return false;
+        }
+
         // Der Reihe nach, doppelte Stellen nur einmal
         var folge = new List<Halt> { anfang };
         foreach (var h in halte.OrderBy(h => h.T).ThenBy(h => h.Knoten == 0 ? 1 : 0).ThenBy(h => h.Stueck).ThenBy(h => h.Knoten))
@@ -107,7 +137,7 @@ public static partial class Regeln
                 z2 = z2.Mit(rest);
             }
         }
-        foreach (int i in new[] { 0, folge.Count - 1 })
+        for (int i = 0; i < folge.Count; i++)
         {
             if (knoten[i] != 0) continue;
             var k = new Knoten(z2.NaechsteId, folge[i].Ort);
@@ -119,12 +149,14 @@ public static partial class Regeln
         int kurve = z2.NaechsteKurve;
         z2 = z2.MitKurve();
         var neue = new List<int>();
+        bool durch = false;
         for (int i = 0; i + 1 < folge.Count; i++)
         {
             int ka = knoten[i], kb = knoten[i + 1], ta = folge[i].T, tb = folge[i + 1].T;
             if (ka == kb || tb - ta < 16) continue;
             P pa = z2.Knoten[ka].Ort, pb = z2.Knoten[kb].Ort;
             if (pa.Bis(pb) < 300) continue;
+            if (InGasse(pa, pb)) { durch = true; continue; }
             Stueck st;
             if (pa.Bis(form.Bei(ta)) <= 50 && pb.Bis(form.Bei(tb)) <= 50) st = new Stueck(z2.NaechsteId, ka, kb, typ, kurve, form, ta, tb);
             else
@@ -137,7 +169,7 @@ public static partial class Regeln
             z2 = z2.Mit(st);
             neue.Add(st.Id);
         }
-        if (neue.Count == 0) return l.Nein("Hier liegt schon eine Straße. Zieh die neue woanders hin.", form.Nach);
+        if (neue.Count == 0) return l.Nein(durch ? "Die Gasse ist schon die Straße. Zieh die neue Straße bis vor das Lager oder dahinter weiter." : "Hier liegt schon eine Straße. Zieh die neue woanders hin.", form.Nach);
 
         foreach (int id in neue)
             if (!Standfest(l, z2, z2.Stuecke[id], true)) return null;
@@ -158,7 +190,10 @@ public static partial class Regeln
         for (int i = 0; i < folge.Count; i++)
             if (folge[i].Knoten != 0 || folge[i].Stueck != 0) l.Anschluesse.Add(z2.Knoten[knoten[i]].Ort);
         long laenge = neue.Sum(id => (long)Inhalt.Laenge(z2.Stuecke[id], z2));
-        l.Hinweis = $"{Inhalt.Meter(laenge)} m" + (l.Anschluesse.Count == 1 ? ", 1 Anschluss" : l.Anschluesse.Count > 1 ? $", {l.Anschluesse.Count} Anschlüsse" : "");
+        // Jede Stelle zählt einmal, auch wenn sie Knoten und Einfahrt zugleich ist
+        for (int i = l.Anschluesse.Count - 1; i > 0; i--)
+            if (l.Anschluesse.Take(i).Any(o => o.Bis(l.Anschluesse[i]) <= Inhalt.Torfang)) l.Anschluesse.RemoveAt(i);
+        l.Hinweis = $"{Inhalt.Meter(laenge)} m" + (durch ? ", durch die Gasse" : "") + (l.Anschluesse.Count == 1 ? ", 1 Anschluss" : l.Anschluesse.Count > 1 ? $", {l.Anschluesse.Count} Anschlüsse" : "");
         var fehlt = neue.SelectMany(id => Maengel(l.Karte, z2, id)).Distinct().ToList();
         if (fehlt.Count > 0) l.Hinweis += "\nWird gebaut, aber: " + string.Join(" ", fehlt);
         return z2;
