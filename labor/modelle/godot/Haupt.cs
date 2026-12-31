@@ -96,6 +96,8 @@ public partial class Haupt : Node3D
                 fenster.Scaling3DScale = 0.5f;
                 fenster.Msaa3D = Viewport.Msaa.Msaa2X;
                 _anzeige.Regler("Bildschärfe", "", 50, v => fenster.Scaling3DScale = v / 100, 35, 100, 5, "%");
+                if (Wert("direkt") != null) Himmel.Indirekt = false;
+                _anzeige.Regler("Indirektes Licht aus", "an", Himmel.Indirekt ? 1 : 0, v => Himmel.Indirekt = v > 0.5f, 0, 1, 1);
             }
             Blicke_(0, true);
             GD.Print($"Bereit nach {uhr.ElapsedMilliseconds} ms");

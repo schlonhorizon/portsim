@@ -81,8 +81,9 @@ jobs:
             wait "$nummer"
           }
           art="mit Fenster"
+          # Ohne indirektes Licht: Die Grafik des GitHub-Rechners kann es nicht, ein echter M-Prozessor schon
           # Bildläufe beenden sich hart, der Rückgabewert sagt deshalb nichts. Es zählt, ob Bilder da sind
-          starte -- "--bilder=$nachweis" "--blick=uebersicht,kai" "--zeit=tag,nacht" "--jpg" || true
+          starte -- "--bilder=$nachweis" "--blick=uebersicht,kai" "--zeit=tag,nacht" "--jpg" "--direkt" || true
           if [ "$(find "$nachweis" -name '*.jpg' -size +30k | wc -l)" -ge 1 ]; then
             cat "$protokoll"
           else
@@ -116,7 +117,8 @@ jobs:
 
           Warum die Rückfrage: Die App ist nur ad hoc signiert und nicht bei Apple angemeldet.
           Im Ordner nachweis liegen Bilder vom Probelauf auf dem Mac-Rechner von GitHub.
-          Die Tasten zeigt F1 im Programm, dort liegt auch der Regler „Bildschärfe“.
+          Die Tasten zeigt F1 im Programm, dort liegen auch die Regler „Bildschärfe“ und „Indirektes Licht“.
+          Ruckelt es oder stimmt das Licht nicht: zuerst „Indirektes Licht“ ausschalten, dann die Bildschärfe senken.
           ENDE
       - name: "Prüfen: weder Rechnername noch Pfade dieses Laufs im Paket"
         run: |

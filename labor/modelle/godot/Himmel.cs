@@ -56,6 +56,9 @@ public partial class Himmel : Node3D
         AddChild(new WorldEnvironment { Environment = _umgebung });
     }
 
+    /// <summary>Indirektes Licht (SDFGI). Teuer, und ältere Apple-Grafik kann es gar nicht.</summary>
+    public bool Indirekt { get => _umgebung.SdfgiEnabled; set => _umgebung.SdfgiEnabled = value; }
+
     /// <summary>Dieselbe Luft ohne teure Effekte, für die Spiegelkamera. Ohne Tonwertkurve, die kommt erst im fertigen Bild.</summary>
     public Godot.Environment FuerSpiegel() => new()
     {
