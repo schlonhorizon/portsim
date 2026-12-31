@@ -18,7 +18,7 @@ function Test-Ruhe([int]$sekunden) {
     $r = & (Join-Path $PSScriptRoot 'ruhe.ps1') -Sekunden $sekunden | Select-Object -Last 1
     if (-not $r.Ruhig) { Write-Host 'Es wird nicht gemessen. Beendet wurde nichts. Später denselben Befehl noch einmal starten.'; exit 2 }
 }
-Write-Host 'Zwei Minuten Ruheprüfung. Bitte Maus und Tastatur in Ruhe lassen.'
+if (-not $Probe) { Write-Host 'Zwei Minuten Ruheprüfung. Bitte Maus und Tastatur in Ruhe lassen.' }
 Test-Ruhe 120
 
 # Ergebnisse eines anderen Programmstands nicht mischen
