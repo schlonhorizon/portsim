@@ -254,7 +254,7 @@ function male() {
   if (wahl && wahl.anlage !== undefined) { const b = alle.find(x => x.nr === wahl.anlage); if (b) { g.lineWidth = px(3); const m = mitte(b); if (b.art === 6 || b.art === 7) kasten(m.x, m.y, 0, -8, -8, 8, 8, null, '#0f5a7a'); else kasten(b.x, b.y, b.w, -b.l / 2 - 1, -b.b / 2 - 1, b.l / 2 + 1, b.b / 2 + 1, null, '#0f5a7a'); } }
   // Namen der Anlagen immer, die der Fahrzeuge auf Wunsch
   for (const b of alle) {
-    if (b.art === 1 && !zeige.namen) continue; const m = mitte(b), hoch = Math.abs(Math.sin(b.w)) * b.l / 2 + Math.abs(Math.cos(b.w)) * b.b / 2, kr = b.art === 6 || b.art === 7, x = kr ? m.x - 8 - px(b.name.length * 3.6 + 4) : m.x, y = kr ? 5 : b.art === 2 ? b.y - 14 : m.y + hoch + px(11), text = b.name + (PHASE[b.phase] ? ': ' + PHASE[b.phase].toLowerCase() : '');
+    if (b.art === 1 && !zeige.namen) continue; const m = mitte(b), hoch = Math.abs(Math.sin(b.w)) * b.l / 2 + Math.abs(Math.cos(b.w)) * b.b / 2, kr = b.art === 6 || b.art === 7, x = kr ? m.x - 8 - px(b.name.length * 3.6 + 4) : m.x, y = kr ? 5 : b.art === 2 ? b.y - 14 : m.y + hoch + px(11), text = b.name + (PHASE[b.phase] ? ': ' + PHASE[b.phase][0].toLowerCase() + PHASE[b.phase].slice(1) : '');
     if (b.art !== 8 || sicht.z > 1.7) if (platzFuerSchild(x, y, text.length * 6.6)) schrift(text, x, y, { fett: b.art !== 8 });
   }
   if (zeige.namen && sicht.z > 1.5) for (const [f, , p] of da) if (platzFuerSchild(p.x, p.y + 4, f.name.length * 6)) schrift(f.name, p.x, p.y + 4, { gr: 11 });

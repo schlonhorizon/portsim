@@ -1,0 +1,10 @@
+aufgabe1 330da67eeff72695
+aufgabe2 d62831101313f61a
+aufgabe3 00551ae9e10a5e1e
+aufgabe4 ca3f51c6f7928b01
+haertefall1 a7e61ed262a80225
+haertefall2 b18aa603225c9934
+haertefall3 95826eadc05cd54b
+werkzeug 9dcbfb35544cbdb2
+hafen42 bcd821fd9660d13d
+hafen47 ce63c3a7176a6da7

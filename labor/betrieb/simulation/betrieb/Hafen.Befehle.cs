@@ -53,11 +53,9 @@ public sealed partial class Hafen
                 if (Muster.Mangel(neu) is { } mangel) return Nein(mangel);
                 // Umriss und Name bleiben, deshalb kann sich dabei nichts überdecken
                 if (Wegnehmbar(an) is { Length: > 0 } fehlt) return Nein(fehlt);
-                int minuten = l.Bestand * 60 / Math.Max(1, W(Wert.BedarfStaplerJeStunde) * Math.Max(1, Anzahl(l.Portal ? Fahrzeugart.Portal : Fahrzeugart.Stapler))) + 2 * Vorlauf / 120;
-                int um = (Tagesminute + minuten) % 1440;
                 bool andere = Anlagen.Exists(a => a != l && a is Lager { Steht: true, Annahme: true });
                 tu = () => { l.DanachAnnehmen = true; Raeume(l, neu); return l.Nr; };
-                return new(true, (andere ? "Nimmt nichts an" : "Kein Platz für Container") + $", voraussichtlich bis {um / 60:00}:{um % 60:00}");
+                return new(true, (andere ? "Nimmt nichts an" : "Kein Platz für Container") + Voraussichtlich(RaeumtMinuten(l)));
             }
             case Befehlsart.Raeumen:
             {
@@ -242,6 +240,37 @@ public sealed partial class Hafen
     }
 
     /// <summary>Darf das weg? Leer heißt ja, sonst steht da, was fehlt.</summary>
+    private string Voraussichtlich(long minuten)
+    {
+        if (minuten < 0) return ", solange niemand etwas abholt";
+        if (minuten >= 1440) return $", voraussichtlich {minuten / 60} Stunden lang";
+        long um = (Tagesminute + minuten) % 1440;
+        return $", voraussichtlich bis {um / 60:00}:{um % 60:00}";
+    }
+
+    /// <summary>Wie lange das Räumen und Umrüsten ungefähr dauert, oder -1, wenn niemand abholt.</summary>
+    public long RaeumtMinuten(Lager l)
+    {
+        long heben = Math.Max(1, W(Wert.BedarfStaplerJeStunde) * Math.Max(1, Anzahl(l.Portal ? Fahrzeugart.Portal : Fahrzeugart.Stapler))), umbau = 2 * Vorlauf / 120;
+        if (l.Bestand == 0) return umbau;
+        long menge = 0;
+        if (Umzugsplatz(l).Ja)
+        {
+            // Umziehen heißt zweimal heben, hier heraus und dort hinein. Was Schiffe bringen, brauchen dieselben Geräte.
+            menge = 2L * l.Bestand;
+            foreach (var s in Schiffe) if (Stueck(s.Ware)) menge += s.Rest(true);
+        }
+        else
+        {
+            // Ohne Platz woanders holen es nur die Kunden ab, und die nehmen aus allen Lagern
+            long kunden = W(Wert.AbholungContainerJeStunde) * (long)Krane(false);
+            if (kunden <= 0) return -1;
+            heben = Math.Min(heben, kunden);
+            foreach (var a in Anlagen) if (a is Lager b) menge += b.Bestand;
+        }
+        return (menge * 60 + heben - 1) / heben + umbau;
+    }
+
     private string Wegnehmbar(Anlage a)
     {
         switch (a)

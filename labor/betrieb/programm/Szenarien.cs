@@ -156,9 +156,10 @@ internal static class Szenarien
         a.Sage($"Lager 1 soll ein Portalhubwagen-Lager werden. Das geht noch nicht: „{nein.Text}“.");
         a.Lauf(10);
         a.Muss(Befehlsart.Leeren, zwei);
+        a.Muss(Befehlsart.SchiffRufen, Container, 60);
         var ja = a.Spiel.Hafen.Vorschau(new Befehl(0, Befehlsart.Ersetzen, [eins, (int)Teilart.PortalLager]));
         a.Erwarte(ja.Ja, $"Mit Platz in Lager 2 geht es: „{ja.Text}“");
-        a.Muss(Befehlsart.SchiffRufen, Container, 60);
+        long gedacht = a.H.RaeumtMinuten(Eins()), ab = a.H.Takt;
         a.Muss(Befehlsart.Ersetzen, eins, (int)Teilart.PortalLager);
         a.Erwarte(a.Hinweise(eins).Contains("Braucht Portalhubwagen, 0 von 3"), $"Schon beim Vormerken: „{a.Hinweise(eins)}“");
         a.Sage($"Lager 2 ist leer, jetzt geht es. Reach Stacker und Zugmaschinen räumen Lager 1. Es meldet schon: „Braucht Portalhubwagen, 0 von 3“.");
@@ -166,6 +167,7 @@ internal static class Szenarien
         a.JederTakt = () => hoechstens = Math.Max(hoechstens, Eins().Bestand);
         bool zuviel = false;
         a.Bis(() => { zuviel |= Eins().Danach != null && a.H.Hinweise().Any(x => x.Was == Meldung.StehtHerum); return Eins().Portal && Eins().Phase == Anlagenphase.Steht; }, 900, "Lager 1 ist umgerüstet");
+        StimmtVorschau(a, gedacht, ab);
         a.JederTakt = null;
         a.Erwarte(hoechstens <= 60, "Während des Räumens kommt nichts Neues hinein");
         a.Erwarte(!zuviel, "Überzählige Reach Stacker werden nicht vor dem Wechsel gemeldet");
@@ -290,6 +292,13 @@ internal static class Szenarien
         a.Ende();
     }
 
+    /// <summary>Stimmt die Vorschau? Ein Viertel daneben darf sie liegen.</summary>
+    private static void StimmtVorschau(Ablauf a, long gedacht, long ab)
+    {
+        long wirklich = (a.H.Takt - ab) / 120;
+        a.Erwarte(Math.Abs(wirklich - gedacht) * 4 <= wirklich, $"Die Vorschau stimmt ungefähr: {gedacht} min gedacht, {wirklich} min gemessen");
+    }
+
     /// <summary>Das einzige Lager wird umgerüstet. Ohne zweites Lager hilft nur, die Annahme zu stoppen.</summary>
     private static void Haertefall1(Ablauf a)
     {
@@ -307,6 +316,7 @@ internal static class Szenarien
         a.Muss(Befehlsart.Annahme, eins, 0);
         var ja = a.H.Vorschau(new Befehl(0, Befehlsart.Ersetzen, [eins, (int)Teilart.PortalLager]));
         a.Erwarte(ja.Ja && ja.Text.StartsWith("Kein Platz für Container, voraussichtlich bis"), $"Annahme gestoppt, die Vorschau warnt: „{ja.Text}“");
+        long gedacht = a.H.RaeumtMinuten(L()), ab = a.H.Takt;
         a.Muss(Befehlsart.Ersetzen, eins, (int)Teilart.PortalLager);
         a.Muss(Befehlsart.SchiffRufen, Container, 20);
         a.Sage($"Es gibt nur ein Lager. Die Annahme ist gestoppt, die Kunden holen den Rest ab. Vorschau: „{ja.Text}“.");
@@ -314,6 +324,7 @@ internal static class Szenarien
         string grund = a.H.Text(a.H.Warum(a.Kran(kran)));
         a.Erwarte(grund is "Lager 1 wird geräumt" or "Lager 1 nimmt nichts an", $"Das Schiff wartet, der Kran sagt warum: „{grund}“");
         a.Bis(() => L().Portal && L().Phase == Anlagenphase.Steht, 1500, "umgerüstet");
+        StimmtVorschau(a, gedacht, ab);
         a.Erwarte(L().Annahme, "Das neue Lager nimmt wieder an");
         a.Sage("Leer und umgerüstet. Der Kran stellt Container jetzt auf den Boden, Portalhubwagen holen sie.");
         a.Lauf(2);
